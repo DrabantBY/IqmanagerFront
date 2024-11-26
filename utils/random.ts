@@ -20,11 +20,11 @@ export const random = {
     return num;
   },
   color() {
-    let chars = "1234567890abcdef";
+    const chars = '1234567890abcdef';
     return `#${Array.from(Array(6))
-      .map((char) => {
-        return "1234567890abcdef"[random.between(0, chars.length)];
+      .map(() => {
+        return '1234567890abcdef'[random.between(0, chars.length)];
       })
-      .join("")}`;
+      .join('')}`;
   },
 };

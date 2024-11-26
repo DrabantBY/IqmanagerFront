@@ -1,4 +1,4 @@
-import LoaderAbsolute from "../Loaders/LoaderAbsolute";
+import LoaderAbsolute from '../Loaders/LoaderAbsolute';
 
 interface Props {
   children: React.ReactNode;
@@ -6,17 +6,20 @@ interface Props {
   widthAspect?: number;
   loading?: boolean;
   style?: string;
+  id?: string;
 }
 
+// Crops image with a certain aspect ratio
 const AspectImage = ({
-  children,
-  heightAspect = 1,
+  children, // NextJS Image
+  heightAspect = 1, // default aspect is 1:1 - square
   widthAspect = 1,
   loading = false,
-  style = "",
+  style = '',
+  id,
 }: Props) => {
   return (
-    <div className={`aspectRatioSizer shrink-0 w-full h-auto ${style}`}>
+    <div id={id} className={`aspectRatioSizer shrink-0 w-full h-auto ${style}`}>
       {/* SVG IS NEEDED TO KEEP THE RATIO */}
       <svg viewBox={`0 0 ${widthAspect} ${heightAspect}`}></svg>
       <div className="relative w-full h-full">

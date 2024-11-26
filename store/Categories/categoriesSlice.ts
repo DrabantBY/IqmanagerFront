@@ -1,7 +1,8 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { HYDRATE } from "next-redux-wrapper";
-import { LocalesEnum } from "../../components/Modal/LanguageAndLocation/LanguageSelection";
-import { AppState, AppThunk } from "../store";
+import { createSlice } from '@reduxjs/toolkit';
+import { HYDRATE } from 'next-redux-wrapper';
+import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
+import { CLIENT_SERVER_BASE } from '../../consts/url';
+import { AppState, AppThunk } from '../store';
 
 export interface Category {
   id: number;
@@ -10,6 +11,8 @@ export interface Category {
   image: string;
   categoryNames: string;
   blurImage: string;
+  hidden: boolean;
+  history: string;
 }
 
 interface CategoriesState {
@@ -25,7 +28,7 @@ const initialState: CategoriesState = {
 };
 
 export const categoriesSlice = createSlice({
-  name: "categories",
+  name: 'categories',
 
   initialState,
 
@@ -38,7 +41,7 @@ export const categoriesSlice = createSlice({
           loading: boolean;
           categoriesList: Category[];
         };
-      }
+      },
     ) => {
       return action.payload;
     },
@@ -64,13 +67,11 @@ export const fetchCategories =
           loading: true,
           error: null,
           categoriesList: [],
-        })
+        }),
       );
 
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/?lg=${
-          language ? language : "ru"
-        }`
+        `${CLIENT_SERVER_BASE}/api/?lg=${language ? language : 'ru'}`,
       );
       const data = await res.json();
 
@@ -79,15 +80,15 @@ export const fetchCategories =
           categoriesList: data,
           error: null,
           loading: false,
-        })
+        }),
       );
     } catch (error) {
       dispatch(
         categoriesSlice.actions.setCategories({
-          error: "failed to fetch categories",
+          error: 'failed to fetch categories',
           loading: false,
           categoriesList: [],
-        })
+        }),
       );
     }
   };

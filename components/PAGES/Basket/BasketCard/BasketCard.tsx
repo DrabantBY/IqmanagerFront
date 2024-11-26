@@ -1,29 +1,28 @@
-import { useState } from "react";
-import { IBasketItem } from "../BasketPageContainer";
-import BottomControls from "./Components/BottomControls/BottomControls";
-import OrderHead from "./Components/OrderHead";
-import DeleteConfirmation from "./Components/DeleteConfirmation";
-import OrderBody from "./Components/OrderBody";
+import { useState } from 'react';
+import { IBasketItem } from '../BasketPageContainer';
+import BottomControls from './Components/BottomControls/BottomControls';
+import OrderHead from './Components/OrderHead';
+import DeleteConfirmation from './Components/DeleteConfirmation';
+import PurchaseModal from '../../../Modal/PurchaseModal/PurchaseModal';
 
 interface Props {
   basketItem: IBasketItem;
+  // onOrderDeletion: (id: number[]) => void;
 }
 
 const BasketCard = ({ basketItem }: Props) => {
   const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
   return (
-    <div className="w-full relative p-3 h-auto shadow-md shadow-slate-100 bg-white flex flex-col justify-between rounded-xl overflow-hidden">
+    <div className="w-full relative p-4 bg-white flex flex-col gap-y-3 justify-between rounded-iqL">
       {showDeleteConfirmation && (
         <DeleteConfirmation
           basketItem={basketItem}
           setShowDeleteConfirmation={setShowDeleteConfirmation}
         />
       )}
-
-      <div>
-        <OrderHead basketItem={basketItem} />
-        <OrderBody basketItem={basketItem} />
-      </div>
+      <OrderHead basketItem={basketItem} />
+      {/* <OrderBody basketItem={basketItem} /> */}
+      <PurchaseModal basketItemData={basketItem} />
       <BottomControls
         basketItem={basketItem}
         setShowDeleteConfirmation={setShowDeleteConfirmation}

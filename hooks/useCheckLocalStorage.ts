@@ -1,6 +1,6 @@
-import { isServer } from "../utils/isServer";
-import { checkLSBasket } from "./lsBasket/checkLSBasket";
-import { checkLSFavorites } from "./lsFavorites/checkLSFavorites";
+import { isServer } from '../utils/isServer';
+import { checkLSBasket } from './lsBasket/checkLSBasket';
+import { checkLSFavorites } from './lsFavorites/checkLSFavorites';
 
 export const checkLocalStorage = () => {
   if (isServer) {
@@ -14,7 +14,7 @@ export const checkLocalStorage = () => {
 
 export const checkLSLocation = () => {
   try {
-    const key = "lsLocation";
+    const key = 'lsLocation';
     const lsLocation = localStorage.getItem(key);
     if (!lsLocation) {
       localStorage.setItem(key, JSON.stringify({}));
@@ -26,10 +26,10 @@ export const checkLSLocation = () => {
 
 export const checkLSLanguage = () => {
   try {
-    const key = "lsLanguage";
+    const key = 'lsLanguage';
     const lsLanguage = localStorage.getItem(key);
     if (!lsLanguage) {
-      localStorage.setItem(key, JSON.stringify(""));
+      localStorage.setItem(key, JSON.stringify(''));
     }
   } catch (error) {
     console.log(error);

@@ -1,65 +1,124 @@
-import { ChevronDownIcon } from "@heroicons/react/outline";
-import React, { useState } from "react";
+/* eslint-disable no-unsafe-optional-chaining */
+import { ChevronDownIcon } from '@heroicons/react/outline';
+import clsx from 'clsx';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
+import SwipeableViews from 'react-swipeable-views';
 
-const TabsContainer = ({
-  panels,
-}: {
-  panels: { title: string; component: JSX.Element }[];
-}) => {
-  const [selectedPanel, setSelectedPanel] = useState<string>(() => {
-    return panels[0].title;
+export type Panel = { title: string; component: JSX.Element; query: string };
+
+interface TabsContainerProps {
+  panels: Panel[];
+  isSelect?: boolean;
+}
+
+const TabsContainer = (props: TabsContainerProps) => {
+  const { panels, isSelect = false } = props;
+  const { query: queryParams, push} = useRouter();
+
+  const [selectedPanel, setSelectedPanel] = useState<Panel>(() => {
+    return (
+      panels.find(({ query }) => queryParams.section === query) || panels[0]
+    );
   });
+
+  useEffect(() => {
+    setSelectedPanel(
+      panels.find(({ query }) => queryParams.section === query) || panels[0],
+    );
+  }, [queryParams.section, panels]);
+
+  const onTabClick = (panel: Panel) => {
+    setSelectedPanel(panel);
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-ignore
+    const slug = queryParams.slug ? [...queryParams?.slug] : null;
+    if (!slug) {
+      push(`?section=${panel.query}`, null, { scroll: false });
+    } else {
+      return;
+    }
+  };
+
   return (
-    <div className="w-full h-auto space-y-8 ">
+    <div className="w-full flex flex-col gap-y-6">
       {/* TABS */}
-      <div className="">
-        <div className="w-full hidden md:flex h-auto min-h-[48px] space-x-6">
-          {panels.map((tab) => {
-            const selected = tab.title === selectedPanel;
-            return (
-              <div
-                onClick={() => setSelectedPanel(tab.title)}
-                className={`h-full text-sm py-2 cursor-pointer ${
-                  selected
-                    ? "text-orange-600 border-b-orange-400"
-                    : "border-transparent text-slate-500/80 hover:text-black"
-                }  border-b-[3px] transition-all
-            `}
-                key={`tab-${tab.title}`}
+      <div className="w-full flex gap-x-2 flex-wrap gap-y-2 shrink">
+        {panels.map((panel) => {
+          const selected = panel.title === selectedPanel.title;
+          const widthPanel = `${100 / panels.length - 1}%`;
+          return (
+            <div
+              key={panel.title}
+              onClick={() => onTabClick(panel)}
+              style={{ width: widthPanel, minWidth: 'max-content' }}
+              className={clsx(
+                {
+                  'bg-iqGradientColor': selected,
+                  'bg-white group cursor-pointer hover:bg-iqGradientColor transition-colors duration-200':
+                    !selected,
+                },
+                'flex justify-center items-center rounded-iqL h-10 p-2 boldText transition-colors duration-200',
+              )}
+            >
+              <span
+                className={clsx({
+                  'textGradient group-hover:text-white transition-colors duration-200':
+                    !selected,
+                  'text-white': selected,
+                })}
               >
-                {tab.title}
-              </div>
-            );
-          })}
-        </div>
-        <div className="md:hidden mx-auto w-full relative">
-          <select className="flex w-full text-sm  btn-secondary sm:h-full px-2 appearance-none">
-            {panels.map((tab) => {
-              const selected = tab.title === selectedPanel;
+                {panel.title}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+      {isSelect && (
+        <div className="mx-auto w-full relative">
+          <select
+            className="flex w-full text-sm btn-secondary sm:h-full px-2 appearance-none"
+            onChange={(e) =>
+              onTabClick(
+                panels.find(({ title }) => title === e.target.value) ||
+                  panels[0],
+              )
+            }
+          >
+            {panels.map((panel) => {
+              const selected = panel.title === selectedPanel.title;
               return (
                 <option
-                  onClick={() => setSelectedPanel(tab.title)}
-                  className={`h-full text-sm flex items-center justify-center w-full py-2 cursor-pointer ${
-                    selected
-                      ? "text-orange-600 border-b-orange-400"
-                      : "border-transparent text-slate-500/80 hover:text-black"
-                  }  border-b-[3px] transition-all
-            `}
-                  key={`tab-${tab.title}`}
+                  className={clsx({
+                    textGradient: selected,
+                    'border-transparent text-slate-500/80 hover:text-black':
+                      !selected,
+                  })}
+                  key={`tab-${panel.title}`}
                 >
-                  {tab.title}
+                  {panel.title}
                 </option>
               );
             })}
           </select>
           <ChevronDownIcon className="absolute text-blue-500 h-5 w-5 top-1/2 right-3 -translate-y-1/2" />
         </div>
-      </div>
+      )}
 
       {/* PANELS */}
-      <div className="w-full h-auto">
-        {panels.find((item) => item.title === selectedPanel).component}
-      </div>
+      <SwipeableViews
+        className="w-full h-full"
+        index={panels.findIndex((panel) => panel.title === selectedPanel.title)}
+        disabled
+      >
+        {panels.map((panel) => {
+          return (
+            <div className="w-full h-auto" key={panel.title}>
+              {selectedPanel.component}
+            </div>
+          );
+        })}
+      </SwipeableViews>
     </div>
   );
 };

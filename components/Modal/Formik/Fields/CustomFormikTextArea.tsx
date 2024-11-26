@@ -1,5 +1,5 @@
-import { FieldProps } from "formik";
-import { getMapValueByString } from "../../../../utils/getMapValueByString";
+import { FieldProps } from 'formik';
+import { getMapValueByString } from '../../../../utils/getMapValueByString';
 
 const CustomFormikTextArea:
   | string
@@ -17,14 +17,23 @@ const CustomFormikTextArea:
   return (
     <div className="w-full relative flex flex-col items-start mb-3">
       <label className="text-sm mb-2">{label}</label>
-      <textarea
-        placeholder={placeholder}
-        className="w-full py-2 placeholder:text-sm bg-slate-50 px-2 rounded outline-none ring-1 ring-slate-300/70 focus:ring-2 focus:ring-blue-600 transition-all"
-        rows={5}
-        {...field}
-        {...props}
-      />
-
+      <div className='textArea'>
+        <textarea
+          placeholder={placeholder}
+          className="textArea"
+          rows={5}
+          style={{
+            width: '100%',
+            paddingBottom: '4px',
+            paddingTop: '4px',
+            paddingLeft: '8px',
+            paddingRight: '8px',
+            outline: 'none'
+          }}
+          {...field}
+          {...props}
+        />
+      </div>
       {touchedCheck && errorCheck && (
         <div className="error text-left animate-fadein w-full h-auto my-1 text-sm text-red-700">
           {errorCheck}

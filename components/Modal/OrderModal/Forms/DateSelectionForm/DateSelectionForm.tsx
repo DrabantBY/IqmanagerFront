@@ -1,19 +1,65 @@
-import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/outline";
-import { useField } from "formik";
-import { useRouter } from "next/router";
-import { Fragment } from "react";
-import { toTitleCase } from "../../../../../utils/strings/toTitleCase";
-import { LocalesEnum } from "../../../LanguageAndLocation/LanguageSelection";
-import { FormikStepProps } from "../../../Formik/FormikStep";
-import { DateType, DayTypeEnum, getDayInfo } from "../../OrderModal";
+import { useField } from 'formik';
+import { Fragment } from 'react';
+import { toTitleCase } from '../../../../../utils/strings/toTitleCase';
+import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
+import { FormikStepProps } from '../../../Formik/FormikStepComponent';
+import clsx from 'clsx';
+import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/solid';
+import { DateType, DayTypeEnum, getDayInfo } from '../../OrderContent';
+import { useGetCalendarDataByIdQuery } from '../../../../../store/api/iqmApi';
+import { useSelector } from 'react-redux';
+import { AppState } from '../../../../../store/store';
+import { CalendarStatusEnum } from '../TimeSelectionForm/TimeSelectionForm';
+import { useRouter } from 'next/router';
 
 const DateSelectionForm = ({
-  children,
-  label,
   name,
 }: FormikStepProps & {
-  name: string;
-}) => {
+    name: string;
+  }) => {
+
+  const selectedEventId = useSelector((state: AppState) => state.selectedEvent.id);
+
+  const { data: calendarDataByPostId } = useGetCalendarDataByIdQuery(selectedEventId);
+
+  // const isPerformerBusy = (date: DateType) => {
+  //   const selectedDate = new Date(
+  //     date.year,
+  //     date.month,
+  //     date.date,
+  //   );
+
+  //   const dayOffDates = calendarDataByPostId?.filter(
+  //     (date) => {
+  //       const beginDate = new Date(date.beginDate * 1000).getTime();
+  //       const endDate = new Date(date.endDate * 1000).getTime();
+  //       const dayOff = beginDate === endDate;
+
+  //       // TO DO CHECK STATUS BUSY?
+  //       return date.status === CalendarStatusEnum.DAY_OFF && dayOff;
+  //     }).map((date) => new Date(date.beginDate * 1000).getTime());
+  //   return dayOffDates?.includes(selectedDate.getTime());
+  // };
+
+  const isPerformerBusy = (date: DateType) => {
+    const selectedDate = new Date(date.year, date.month, date.date);
+    const selectedDateString = selectedDate.toISOString().split('T')[0];
+
+    const dayOffDates = calendarDataByPostId
+      ?.filter((date) => {
+        const beginDate = new Date(date.beginDate);
+        const endDate = new Date(date.endDate);
+        const dayOff = beginDate.getTime() === endDate.getTime();
+        return date.status === CalendarStatusEnum.DAY_OFF && dayOff;
+      })
+      .map((date) => {
+        const dayOffDate = new Date(date.beginDate);
+        return dayOffDate.toISOString().split('T')[0];
+      });
+
+    return dayOffDates?.includes(selectedDateString);
+  };
+
   const handleSelectDay = (date) => {
     helpers.setValue({
       year: date.year,
@@ -21,7 +67,8 @@ const DateSelectionForm = ({
       month: date.month,
     });
   };
-  const [value, meta, helpers] = useField(name);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [value, _, helpers] = useField(name);
   const today = getDayInfo(new Date());
   const router = useRouter();
   const locale = router.locale;
@@ -53,89 +100,96 @@ const DateSelectionForm = ({
   };
 
   return (
-    <Fragment key={"Date Selection Form"}>
-      <div className="flex w-full justify-between items-center mb-6">
-        <span
-          onClick={goMonthBack}
-          className={`h-8 w-8 rounded-md  p-1 mx-1 cursor-pointer ${
-            value.value.year === today.year && value.value.month === today.month
-              ? "bg-slate-100 opacity-30 pointer-events-none"
-              : "bg-slate-100 hover:bg-slate-200"
-          }`}
-        >
-          <ChevronLeftIcon className="h-full w-auto" />
-        </span>
-        <div className="text-lg font-medium">
-          {returnYearMonthString(
-            value.value.year,
-            value.value.month,
-            locale as LocalesEnum
-          )}
+    <Fragment key={'Date Selection Form'}>
+      <div id="CALENDAR" className="w-full bg-iqPurple rounded-iqXS py-4 px-6 mb-6">
+        <div className="flex w-full justify-between items-center mb-5">
+          <ArrowLeftIcon
+            strokeWidth={4}
+            onClick={goMonthBack}
+            className={clsx(
+              {
+                'opacity-50 pointer-events-none':
+                  value.value.year === today.year &&
+                  value.value.month === today.month,
+                'opacity-100 pointer-events-auto cursor-pointer hover:stroke-iqDarkGradientColor transition-colors duration-200':
+                  !(
+                    value.value.year === today.year &&
+                    value.value.month === today.month
+                  ),
+              },
+              'h-[20px] w-[26px] stroke-iqGradientColor',
+            )}
+          />
+          {/* </span> */}
+          <div className="boldText text-white">
+            {returnYearMonthString(
+              value.value.year,
+              value.value.month,
+              locale as LocalesEnum,
+            )}
+          </div>
+          <ArrowRightIcon
+            onClick={goMonthForward}
+            strokeWidth={4}
+            className={clsx(
+              'h-[20px] w-[26px] stroke-iqGradientColor cursor-pointer hover:stroke-iqDarkGradientColor transition-colors duration-200',
+            )}
+          />
+          {/* </span> */}
         </div>
-        <span
-          onClick={goMonthForward}
-          className="h-8 w-8 bg-slate-100 hover:bg-slate-200 rounded-md  p-1 mx-1 cursor-pointer"
-        >
-          <ChevronRightIcon className="h-full w-auto" />
-        </span>
-      </div>
-      <div className="w-full">
         {/* WEEKDAY NAMES */}
         <div className="grid grid-cols-7">
           {getWeekdaysByLocale(month[2], locale as LocalesEnum).map(
-            (weekday, index) => (
+            (weekday) => (
               <span
                 key={`weekday-name-${weekday}`}
-                className="text-lg overflow-hidden font-medium text-center  text-slate-800"
+                className="overflow-hidden text text-center textGradient"
               >
                 {weekday}
               </span>
-            )
+            ),
           )}
         </div>
-      </div>
-      <div className="mt-6">
-        {month.map((week, index) => (
-          <div key={`week-${index}`} className="grid grid-cols-7">
-            {week.map((date, index) => {
-              const isSelected =
-                date.year === value.value.year &&
-                date.month === value.value.month &&
-                date.date === value.value.date;
+        <div className="mt-5">
+          {month.map((week, index) => (
+            <div key={`week-${index}`} className="grid grid-cols-7">
+              {week.map((date, index) => {
+                const isSelected =
+                  date.year === value.value.year &&
+                  date.month === value.value.month &&
+                  date.date === value.value.date;
 
-              return (
-                <div
-                  className="flex items-center justify-center "
-                  key={`calendar-date-val-${date.date}-${index}`}
-                >
-                  <button
-                    type="button"
-                    disabled={date.type === DayTypeEnum.NOT_AVAILABLE}
-                    onClick={() => handleSelectDay(date)}
-                    className={`shrink-0 h-9 w-9 transition-colors select-none ${
-                      date.date
-                        ? `${
-                            isSelected
-                              ? "bg-indigo-700 text-white font-medium hover:bg-indigo-600"
-                              : "bg-white hover:bg-slate-200"
-                          } cursor-pointer`
-                        : "opacity-0 hidden select-none"
-                    }
-              ${
-                date.type === DayTypeEnum.NOT_AVAILABLE
-                  ? "pointer-events-none opacity-30 select-none"
-                  : ""
-              }
-              
-              mb-2 rounded-full p-2 md:p-3 flex items-center justify-center aspect-w-1 aspect-h-1`}
+                return (
+                  <div
+                    className="flex items-center justify-center"
+                    key={`calendar-date-val-${date.date}-${index}`}
                   >
-                    {date.date}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        ))}
+                    <button
+                      type="button"
+                      disabled={date.type === DayTypeEnum.NOT_AVAILABLE || isPerformerBusy(date)}
+                      onClick={() => handleSelectDay(date)}
+                      className={clsx(
+                        {
+                          'pointer-events-none opacity-50 select-none bg-iqDarkGray':
+                            date.type === DayTypeEnum.NOT_AVAILABLE || isPerformerBusy(date),
+                          'opacity-0 hidden select-none': !date.date,
+                          'cursor-pointer': date.date,
+                          'bg-iqGradient text-white font-medium hover:bg-iqDarkGradientColor transition-colors duration-200':
+                            date.date && isSelected,
+                          'bg-transparent hover:bg-iqGradient transition-colors duration-200 text-white':
+                            date.date && !isSelected,
+                        },
+                        'shrink-0 h-9 w-9 transition-colors select-none mb-2 rounded-full p-2 md:p-3 flex items-center justify-center aspect-w-1 aspect-h-1',
+                      )}
+                    >
+                      {date.date}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </div>
       </div>
     </Fragment>
   );
@@ -146,34 +200,34 @@ export default DateSelectionForm;
 export const returnYearMonthString = (
   year: number,
   month: number,
-  loc: LocalesEnum
+  loc: LocalesEnum,
 ) => {
   // TESTED
   const date = new Date(year, month);
   return toTitleCase(
-    date.toLocaleString(loc, { year: "numeric", month: "long" })
+    date.toLocaleString(loc, { year: 'numeric', month: 'long' }),
   )
-    .split(" ")
+    .split(' ')
     .slice(0, loc === LocalesEnum.ru ? 2 : undefined)
-    .join(" ");
+    .join(' ');
 };
 
 export const getWeekdaysByLocale = (
   thirdWeek: DateType[],
-  loc: LocalesEnum
+  loc: LocalesEnum,
 ) => {
   // TESTED
   const sampleWeek = thirdWeek;
   const res: string[] = [];
   sampleWeek.forEach((day) => {
     const date = new Date(day.year, day.month, day.date);
-    const str = date.toLocaleString(loc, { weekday: "short" });
+    const str = date.toLocaleString(loc, { weekday: 'short' });
     res.push(toTitleCase(str));
   });
   return res;
 };
 
-export const generateMonth = (year: number, month: number) => {
+export const generateMonth = (year: number, month: number): DateType[][] => {
   // TESTED
   const totalDays = daysInMonth(month, year);
   const days: DateType[] = [];
@@ -201,9 +255,6 @@ export const generateMonth = (year: number, month: number) => {
         year: null,
         weekday: upToWeekday - i - 1, // since .weekDay()'s 0 is Sunday,
         type: DayTypeEnum.NOT_AVAILABLE,
-        // date: null,
-        // weekday: upToWeekday - i,
-        // calendarType: CalendarStatus.BUSY,
       });
     }
   }

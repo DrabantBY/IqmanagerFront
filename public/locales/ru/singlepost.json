@@ -30,7 +30,7 @@
   "delivery-price": "Стоимость доставки",
   "person-delivery-price": "Стоимость выезда",
   "per-km": "за километр",
-  "free-within-radus": "Бесплатно (в пределах ###radius### км. от ###address###)",
+  "free-within-radius": "Бесплатно (в пределах ###radius### км. от ###address###)",
   "free-with-radius": "###price### (при выезде за ###radius### км. от ###address###)",
   "paid-per-km": "###price### за километр (при выезде за ###radius### км. от ###address###)",
   "region": "Регион",

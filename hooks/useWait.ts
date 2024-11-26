@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 
 export const useWait = (delay = 400) => {
   const [wait, setWait] = useState(true);

@@ -1,61 +1,74 @@
-import { useTranslation } from "next-i18next";
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { toggleModalOff } from "../../../../../../store/Modal/modalSlice";
-import { AppState } from "../../../../../../store/store";
-import { IBasketItem } from "../../../BasketPageContainer";
+import React, { useEffect, useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { useDeleteOrderByBasketItemIdMutation } from '../../../../../../store/api/iqmApi';
+import { incrementBasketToggle } from '../../../../../../store/HeaderData/headerSlice';
+import { IBasketItem, OrderStatusEnum } from '../../../BasketPageContainer';
+import { addMilliseconds, differenceInHours, formatTimeLeft } from '../model/libs/formatTime';
+import { getAutoRejectTime, getCancelTime } from '../model/libs/getIntervals';
 
 const CountdownTimer = ({ basketItem }: { basketItem: IBasketItem }) => {
-  const { t } = useTranslation("basket");
-  const [currentTime, setCurrenttime] = useState(() => {
-    return Number(new Date());
-  });
-  const modal = useSelector((state: AppState) => state.modal);
-  useEffect(() => {
-    const interval = setInterval(
-      () => setCurrenttime((val) => val + 1000),
-      1000
-    );
-    return () => {
-      clearInterval(interval);
-    };
-  }, []);
+  const dispatch = useDispatch();
+  const [deleteOrder] = useDeleteOrderByBasketItemIdMutation();
+  const [timeLeft, setTimeLeft] = useState(null);
+  const hasBeenDeleted = useRef(null);
+  const [isDeleted, setIsDeleted] = useState(false);
 
-  const getTimeRemaining = () => {
-    const offset = new Date().getTimezoneOffset() * 60 * 1000;
-    const total = basketItem.dateEvent * 1000 - currentTime - offset;
-    const seconds = Math.floor((total / 1000) % 60);
-    const minutes = Math.floor((total / 1000 / 60) % 60);
-    const hours = Math.floor((total / (1000 * 60 * 60)) % 24);
-    const days = Math.floor(total / (1000 * 60 * 60 * 24));
-
-    return {
-      total,
-      days,
-      hours,
-      minutes,
-      seconds,
-    };
+  const handleOrderDeletion = async () => {
+    if (!hasBeenDeleted.current) {
+      try {
+        const res = await deleteOrder([basketItem.id]).unwrap();
+        hasBeenDeleted.current = true;
+        if (res === 'Successfully') {
+          dispatch(incrementBasketToggle());
+        }
+      } catch {
+        console.log('Ошибка при удалении заказа');
+      }
+    }
   };
-  const { total, days, hours, minutes, seconds } = getTimeRemaining();
+
+  useEffect(() => {
+    const orderDate = new Date(basketItem.dateOrder * 1000);
+    const eventDate = new Date(basketItem.dateEvent * 1000);
+    const hoursUntilEvent = differenceInHours(orderDate, eventDate);
+
+    let timeUntilAction = 0;
+    if (basketItem.status === OrderStatusEnum.WAITING_PERFORMER) {
+      timeUntilAction = getAutoRejectTime(hoursUntilEvent);
+    } else if (
+      basketItem.status === OrderStatusEnum.WAITING_PAYMENT ||
+      basketItem.status === OrderStatusEnum.ADVANCE_PAID
+    ) {
+      timeUntilAction = getCancelTime(hoursUntilEvent);
+    }
+
+    if (timeUntilAction === 0) {
+      setTimeLeft(0);
+      return;
+    }
+    const timerEnd = addMilliseconds(orderDate, timeUntilAction);
+
+    const intervalId = setInterval(() => {
+      const remainingTime = timerEnd.getTime() - new Date().getTime();
+      if (remainingTime <= 0) {
+        console.log(remainingTime);
+        clearInterval(intervalId);
+        setTimeLeft(0);
+        handleOrderDeletion();
+      } else {
+        setTimeLeft(remainingTime);
+      }
+    }, 1000);
+
+    return () => clearInterval(intervalId);
+  }, [basketItem.id, basketItem.status, basketItem.dateOrder, basketItem.dateEvent, handleOrderDeletion]);
 
   return (
     <>
-      {total > 0 ? (
-        <div className="w-full items-baseline flex justify-start space-x-4">
-          {days > 0 && (
-            <div className="w-fit text-sm flex justify-center items-baseline">
-              {t("num-days")}: {days}
-            </div>
-          )}
-          <div className="flex text-sm w-fit justify-center">
-            {t("num-hours")}: {hours > 9 ? hours : `0${hours}`}:
-            {minutes > 9 ? minutes : `0${minutes}`}:
-            {seconds > 9 ? seconds : `0${seconds}`}
-          </div>
-        </div>
+      {timeLeft !== null ? (
+        <p>{timeLeft > 0 ? formatTimeLeft(timeLeft) : 'Время истекло'}</p>
       ) : (
-        <></>
+        <p>Загрузка таймера...</p>
       )}
     </>
   );

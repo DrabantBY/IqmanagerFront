@@ -1,11 +1,11 @@
 export const formatViews = (n: number) => {
   if (n <= 0) {
-    return "0 просмотров";
+    return '0 просмотров';
   }
   // 1 просмотр
   // 2, 3, 4 просмотра
   // 0, 5,6,7,8,9 просмотров
-  let lastDigit = n % 10;
+  const lastDigit = n % 10;
   switch (lastDigit) {
     case 1:
       return `${n} просмотр`;
@@ -28,6 +28,6 @@ export const formatViews = (n: number) => {
     case 0:
       return `${n} просмотров`;
     default:
-      return "";
+      return '';
   }
 };

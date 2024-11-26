@@ -1,0 +1,38 @@
+.parentSearch {
+  path {
+    transition: opacity 0.2s ease;
+    &:nth-child(2) {
+      opacity: 0;
+      &:hover {
+        opacity: 1;
+      }
+    }
+    &:nth-child(4) {
+      opacity: 0;
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+.inputParent {
+  position: relative;
+  background-color: #f5f2f2;
+  &::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    left: -4px;
+    right: -4px;
+    border-radius: 34px;
+    background: transparent;
+    z-index: -1;
+    transition: background 0.2s ease;
+  }
+}
+
+.inputParent:focus-within::before {
+  background: linear-gradient(180deg, #A18BFF 0%, #7A58FB 100%);
+}

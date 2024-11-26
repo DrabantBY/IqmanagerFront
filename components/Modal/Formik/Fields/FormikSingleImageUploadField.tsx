@@ -1,18 +1,20 @@
-import { HandIcon } from "@heroicons/react/outline";
-import { useFormikContext } from "formik";
-import { useTranslation } from "next-i18next";
-import Image from "next/image";
-import React, { ChangeEvent, ReactNode, useRef, useState } from "react";
-import LoaderAbsolute from "../../../UI/Loaders/LoaderAbsolute";
+import { HandIcon } from '@heroicons/react/outline';
+import { useFormikContext } from 'formik';
+import { useTranslation } from 'next-i18next';
+import Image from 'next/image';
+import React, { ChangeEvent, ReactNode, useRef, useState } from 'react';
+import LoaderAbsolute from '../../../UI/Loaders/LoaderAbsolute';
 
-export const isImage = (file: File) => {
+export const isImage = (file: File, name: string, callback: ({ name, message } : { name: string; message: string })=>void) => {
   if (file.size === 0) {
-    throw new Error("Not an image");
+    callback({ name, message: 'Это не изображение!' });
+    throw new Error('Not an image');
 
     return false;
   }
-  if (!file.type.match("image.*")) {
-    throw new Error("Not an image");
+  if (!file.type.match('image.*')) {
+    callback({ name, message: 'Это не изображение!' });
+    throw new Error('Not an image');
 
     return false;
   }
@@ -21,38 +23,40 @@ export const isImage = (file: File) => {
 
 const FormikSingleImageUploadField = ({
   name,
-  label = "",
+  label = '',
   children,
+  description = '',
 }: {
   name: string;
   label?: string;
+  description?: string;
   children?: ReactNode;
 }) => {
-  const { t } = useTranslation("modals");
-  if (label === "") {
-    label = t("upload-photo");
+  const { t } = useTranslation('modals');
+  if (label === '') {
+    label = t('upload-photo');
   }
-  const { setFieldValue } = useFormikContext();
-  const [image, setImage] = useState("");
+  const { setFieldValue, setErrors } = useFormikContext();
+  const [image, setImage] = useState('');
   const [isHovered, setIsHovered] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
 
   const resize = async (file: File) => {
     const img = await createImageBitmap(file, {
-      resizeQuality: "high",
+      resizeQuality: 'high',
     });
 
     const canvas = resizerCanvasRef.current;
     // canvas.width = 16;
     canvas.width = 1280;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext('2d');
     const multiplier = 0.5;
     // set size proportional to image
     canvas.height = canvas.width * (img.height / img.width);
 
     // step 1 - resize to 50%
-    const oc = document.createElement("canvas"),
-      octx = oc.getContext("2d");
+    const oc = document.createElement('canvas'),
+      octx = oc.getContext('2d');
 
     oc.width = img.width * multiplier;
     oc.height = img.height * multiplier;
@@ -71,7 +75,7 @@ const FormikSingleImageUploadField = ({
       0,
       0,
       canvas.width * 2,
-      canvas.height * 2
+      canvas.height * 2,
     );
     canvas.toBlob(
       async (blob) => {
@@ -80,8 +84,8 @@ const FormikSingleImageUploadField = ({
         setFieldValue(name, blob);
         setImageLoading(false);
       },
-      "image/jpeg",
-      1
+      'image/jpeg',
+      1,
     );
   };
 
@@ -90,19 +94,15 @@ const FormikSingleImageUploadField = ({
     setIsHovered(false);
     e.preventDefault();
     e.stopPropagation();
-    // console.log(e);
 
     try {
       const file = e.dataTransfer.files[0];
-      // console.log(file);
 
-      if (!isImage(file)) {
+      if (!isImage(file, name, setErrors)) {
         return;
       }
       if (file.size > 4_000_000) {
-        // console.log("should resize!");
         resize(file);
-        // console.log("RETURN");
         return;
       }
       const img = await file.arrayBuffer();
@@ -115,8 +115,8 @@ const FormikSingleImageUploadField = ({
   };
 
   const handleDeleteImage = () => {
-    setImage("");
-    setFieldValue(name, "");
+    setImage('');
+    setFieldValue(name, '');
   };
 
   const inputFieldRef = useRef<HTMLInputElement>(null);
@@ -129,15 +129,12 @@ const FormikSingleImageUploadField = ({
 
     try {
       const file = e.target.files[0];
-      console.log(file.type);
 
-      if (!isImage(file)) {
+      if (!isImage(file, name, setErrors)) {
         return;
       }
       if (file.size > 4_000_000) {
-        // console.log("should resize!");
         resize(file);
-        // console.log("RETURN");
         return;
       }
       const imgBuff = await file.arrayBuffer();
@@ -152,7 +149,8 @@ const FormikSingleImageUploadField = ({
   const resizerCanvasRef = useRef<HTMLCanvasElement>(null);
   return (
     <>
-      <div className="text-sm w-full text-left mb-2">{label}</div>
+      <div className="boldText mb-6">{label}</div>
+      <p className='smallText mb-3'>{description}</p>
       {children}
       <canvas className="h-0 w-0" ref={resizerCanvasRef} />
       {(image.length < 1 || imageLoading) && (
@@ -189,6 +187,7 @@ const FormikSingleImageUploadField = ({
           )}
           <input
             type="file"
+            name="file"
             ref={inputFieldRef}
             className="hidden scale-0"
             onChange={handleInputFieldChange}
@@ -199,11 +198,11 @@ const FormikSingleImageUploadField = ({
                 <div className="absolute pointer-events-none inset-2 border-slate-400/80 animate-fadein border-dashed border-[3px] h-auto w-auto"></div>
               )}
               <div className="text-sm animate-fadein pointer-events-none absolute w-full space-y-2 h-full flex flex-col items-center justify-center top-0 left-0 text-slate-500/80 group-hover:hidden">
-                <span>{t("drag-img-here")}</span>
+                <span>{t('drag-img-here')}</span>
                 <HandIcon className="h-5 w-5 text-slate-500/80" />
               </div>
               <span className="text-sm animate-fadein pointer-events-none absolute w-full h-full hidden items-center justify-center top-0 left-0 text-slate-500/80 group-hover:flex">
-                {t("select-file")}...
+                {t('select-file')}...
               </span>
             </>
           )}
@@ -225,7 +224,7 @@ const FormikSingleImageUploadField = ({
               type="button"
               className="btn-transparent"
             >
-              {t("delete")}
+              {t('delete')}
             </button>
           </div>
         </>
@@ -237,7 +236,7 @@ const FormikSingleImageUploadField = ({
 export default FormikSingleImageUploadField;
 
 export function _arrayBufferToBase64(buffer) {
-  let binary = "";
+  let binary = '';
   const bytes = new Uint8Array(buffer);
   const len = bytes.byteLength;
   for (let i = 0; i < len; i++) {

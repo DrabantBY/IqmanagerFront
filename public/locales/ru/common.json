@@ -26,6 +26,7 @@
   "main-page": "Главная",
   "sign-in": "Войти",
   "sign-up": "Регистрация",
+  "PERFORMER REGISTRATION": "РЕГИСТРАЦИЯ ИСПОЛНИТЕЛЯ",
   "sign-out": "Выйти",
   "client-office": "Личный кабинет",
   "performer-signin": "Вход для исполнителя",
@@ -36,5 +37,6 @@
   "other": "Остальное",
   "map-fail-add-waypoint": "Не удалось добавить точку",
   "map-fail-load": "Не удалось загрузить карту",
-  "performer-entry": "Вход для исполнителя"
+  "performer-entry": "Вход для исполнителя",
+  "contract-offer": "Договор оферта"
 }

@@ -1,0 +1,142 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import {
+  CurrencyEnum,
+  getCurrencyIcon,
+} from '../../../../utils/currency/getCurrencyIcon';
+import fallbackBase64Img from '../../../../utils/fallbackBase64Img';
+import truncateString from '../../../../utils/strings/truncateString';
+import { LocalesEnum } from '../../../Modal/LanguageAndLocation/LanguageSelection';
+import RatingContainer from './RatingContainer';
+import { ReactNode, useCallback } from 'react';
+import { Post } from '../../../../store/Posts/postsSlice';
+import { useSelector } from 'react-redux';
+import { AppState } from '../../../../store/store';
+
+export interface CardContentDataInterface extends Post {
+  id: number;
+  name: string;
+  title: string;
+  address: string;
+  zipImage: string;
+  price: number;
+  like: boolean;
+  stars: number;
+  currency: CurrencyEnum;
+}
+
+interface Props {
+  data: CardContentDataInterface;
+  categoryId?: number;
+  controlBtn?: ReactNode;
+}
+
+const CardContent = ({ data, categoryId, controlBtn }: Props) => {
+  const { locale } = useRouter();
+  const userRole = useSelector((state: AppState) => state.header.data.role);
+  const isUserPerformer = userRole === 'ROLE_PERFORMER';
+  const { asPath } = useRouter();
+  const isSectionAdvertisements = asPath === '/office?section=advertisements' ? true : false;
+
+  const linkURL = `/post/${data.id}${
+    categoryId ? `?id_category=${categoryId}` : ''
+    }`;
+
+  const getPostStatus = useCallback((post: CardContentDataInterface) => {
+      switch (post.status) {
+        case 'ON_MODERATION':
+          return 'На модерации';
+        case 'HIDDEN':
+          return 'Снято с публикации';
+        case 'PUBLISHED':
+          return 'Опубликовано';
+        case 'DELETED':
+          return 'Удалено';
+        case 'DENIED':
+          return 'Отклонено модератором';
+      }
+    },  [data]);
+
+  return (
+    <div className="relative animate-fadein w-full bg-white md:rounded-iqL sm:rounded-iqM flex md:flex-row md:items-stretch sm:flex-col sm:items-center md:gap-x-4 xl:gap-x-6 sm:gap-y-3 py-2 px-2">
+      <>
+        <Link href={linkURL}>
+          <a className="w-[304px] shrink-0 h-full sm:rounded-iqM md:rounded-iqL overflow-hidden">
+            <Image
+              placeholder="blur"
+              blurDataURL={fallbackBase64Img}
+              alt={`${data.name} image`}
+              src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${data.zipImage}`}
+              width={304}
+              height={281}
+              objectFit="cover"
+              objectPosition="top"
+              className="animate-fadein aspect-[304/281] sm:rounded-iqM md:rounded-iqL h-full w-full"
+            />
+          </a>
+        </Link>
+        {/* BODY */}
+        <div className="w-full flex flex-col gap-y-2 xl:pb-[6px] md:py-[10px] sm:py-0 sm:px-0 md:pr-[10px] lg:py-4 lg:pr-4">
+          <div className="flex w-full flex-col gap-y-2 mb-2">
+            {/* NAME AND NUMBER */}
+            <div className="flex w-full justify-between gap-x-2">
+              <Link href={linkURL}>
+                <a className="w-fit boldText text-transparent bg-iqGradient bg-clip-text">
+                  <h3 className="cursor-pointer w-fit">
+                    {truncateString(data.name, 120)}
+                  </h3>
+                </a>
+              </Link>
+              <div className="flex items-center justify-center rounded-iqM bg-iqBg backdrop-blur-[1px] py-1 px-2">
+                <span className="text-sm text-iqDarkGray">{data.id}</span>
+              </div>
+            </div>
+            {/* ADDRESS*/}
+            <address className="text-iqDarkGray smallText not-italic">
+              {data.address}
+            </address>
+            {/* RATING */}
+            <RatingContainer stars={data.stars} like={data.like} />
+          </div>
+          <div className="flex-grow text max-w-[830px] sm:min-w-[302px] sm:max-w-full md:max-w-[372px] lg:max-w-[550px] xl:max-w-[719px] 2xl:max-w-[872px] mb-5 truncate">
+            {data.title}
+          </div>
+          {isUserPerformer && isSectionAdvertisements && (
+            <div className="flex-grow text max-w-[830px] sm:min-w-[302px] sm:max-w-full md:max-w-[372px] lg:max-w-[550px] xl:max-w-[719px] 2xl:max-w-[872px] mb-5 truncate">
+              <span className="subtitle font-bold">Статус: </span>
+              <span className="text textGradient">{getPostStatus(data)}</span>
+            </div>
+          )}
+          {/* PRICE */}
+          <div>
+            <div className="flex w-full md:gap-x-[18px] md:justify-normal sm:justify-center sm:gap-x-1 items-center">
+              <div className="flex gap-x-2 gap-y-1 shrink-0 items-center flex-col md:flex-row">
+                <span className="boldText shrink-0">Цена за час</span>
+                <div className="flex gap-x-1 items-center">
+                  <span className="title xl:text-4xl xl:tracking-[-0.72px] sm:text-base sm:tracking-[-0.36px] sm:leading-[80%] text-transparent bg-iqGradient bg-clip-text">
+                    {data.price}
+                  </span>
+                  <span className="title xl:text-4xl xl:tracking-[-0.72px] sm:text-base sm:tracking-[-0.36px] sm:leading-[80%] text-transparent bg-iqGradient bg-clip-text">
+                    {getCurrencyIcon(data.currency)}
+                    {locale !== LocalesEnum.ru &&
+                    data.currency === CurrencyEnum.RUB
+                      ? `(${data.currency})`
+                      : ''}
+                  </span>
+                </div>
+              </div>
+              {controlBtn && (
+                <div className="flex gap-x-[4px] items-center">
+                  {controlBtn}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </>
+    </div>
+  );
+};
+
+export default CardContent;

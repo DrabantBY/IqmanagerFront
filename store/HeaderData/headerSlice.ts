@@ -1,9 +1,12 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { HYDRATE } from "next-redux-wrapper";
-import { getLSBasketIds } from "../../hooks/lsBasket/LSBasket";
-import { getLsFavoritesIds } from "../../hooks/lsFavorites/LSFavorites";
-import { isServer } from "../../utils/isServer";
-import { AppState, AppThunk } from "../store";
+import { createSlice } from '@reduxjs/toolkit';
+import { HYDRATE } from 'next-redux-wrapper';
+import { getLSBasketIds } from '../../hooks/lsBasket/LSBasket';
+import { getLsFavoritesIds } from '../../hooks/lsFavorites/LSFavorites';
+import { isServer } from '../../utils/isServer';
+import { AppState, AppThunk } from '../store';
+import { USER_ROLE } from '../../consts/localStorage';
+import { ADMIN_SERVER_BASE, CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from '../../consts/url';
+
 
 const initialState = {
   data: {
@@ -14,6 +17,7 @@ const initialState = {
     name: null,
     agent: false,
     role: null,
+    blockStatus: false,
   },
   isLoggedIn: false,
   loading: false,
@@ -29,7 +33,7 @@ interface ISetIds {
 }
 
 export const headerSlice = createSlice({
-  name: "header",
+  name: 'header',
   initialState,
   reducers: {
     incrementRefetchBasketToggle: (state): void => {
@@ -54,7 +58,7 @@ export const headerSlice = createSlice({
         payload: {
           data: number;
         };
-      }
+      },
     ) => {
       state.data.basketIds = [...state.data.basketIds, action.payload.data];
       state.data.basketCount = state.data.basketCount + 1;
@@ -65,10 +69,10 @@ export const headerSlice = createSlice({
         payload: {
           data: number;
         };
-      }
+      },
     ) => {
       state.data.basketIds = state.data.basketIds.filter(
-        (id) => id !== action.payload.data
+        (id) => id !== action.payload.data,
       );
       state.data.basketCount = Math.max(0, state.data.basketCount - 1);
     },
@@ -78,7 +82,7 @@ export const headerSlice = createSlice({
         payload: {
           data: number;
         };
-      }
+      },
     ) => {
       state.data.favoritesIds = [
         ...state.data.favoritesIds,
@@ -92,10 +96,10 @@ export const headerSlice = createSlice({
         payload: {
           data: number;
         };
-      }
+      },
     ) => {
       state.data.favoritesIds = state.data.favoritesIds.filter(
-        (id) => id !== action.payload.data
+        (id) => id !== action.payload.data,
       );
       state.data.favoritesCount = Math.max(0, state.data.favoritesCount - 1);
     },
@@ -112,7 +116,7 @@ export const headerSlice = createSlice({
         payload: {
           data: boolean;
         };
-      }
+      },
     ) => {
       state.loading = action.payload.data;
     },
@@ -122,7 +126,7 @@ export const headerSlice = createSlice({
         payload: {
           data: string;
         };
-      }
+      },
     ) => {
       state.error = action.payload.data;
     },
@@ -145,7 +149,8 @@ interface HeaderApiData {
   agent: boolean;
   favorites: number[];
   basket: number[];
-  role: string;
+  role: Role;
+  blockStatus: boolean;
 }
 
 export const incrementBasketToggle = (): AppThunk => (dispatch) => {
@@ -158,7 +163,7 @@ export const setBasketIds =
     dispatch(
       headerSlice.actions.setBasketIds({
         data: ids,
-      })
+      }),
     );
   };
 export const updateHeaderBasketAndFavs = (): AppThunk => async (dispatch) => {
@@ -166,20 +171,19 @@ export const updateHeaderBasketAndFavs = (): AppThunk => async (dispatch) => {
     dispatch(
       headerSlice.actions.setLoading({
         data: true,
-      })
+      }),
     );
     dispatch(
       headerSlice.actions.setError({
         data: null,
-      })
+      }),
     );
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/header`,
-      {
-        method: "GET",
-        credentials: "include",
-      }
-    );
+
+
+    const res = await fetch(`${CLIENT_SERVER_BASE}/api/header`, {
+      method: 'GET',
+      credentials: 'include',
+    });
     const data: HeaderApiData = (await res.json()) as HeaderApiData;
     if (res.ok) {
       dispatch(headerSlice.actions.setBasketIds({ data: data.basket }));
@@ -189,12 +193,12 @@ export const updateHeaderBasketAndFavs = (): AppThunk => async (dispatch) => {
     dispatch(
       headerSlice.actions.setLoading({
         data: true,
-      })
+      }),
     );
     dispatch(
       headerSlice.actions.setError({
-        data: "Failed to update data",
-      })
+        data: 'Failed to update data',
+      }),
     );
   }
 };
@@ -204,7 +208,7 @@ export const setFavoritesIds =
     dispatch(
       headerSlice.actions.setFavoritesIds({
         data: ids,
-      })
+      }),
     );
   };
 
@@ -214,7 +218,7 @@ export const addBasketId =
     dispatch(
       headerSlice.actions.addBasketId({
         data: id,
-      })
+      }),
     );
   };
 export const removeBasketId =
@@ -223,7 +227,7 @@ export const removeBasketId =
     dispatch(
       headerSlice.actions.removeBasketId({
         data: id,
-      })
+      }),
     );
   };
 export const addFavoriteId =
@@ -232,7 +236,7 @@ export const addFavoriteId =
     dispatch(
       headerSlice.actions.addFavoriteId({
         data: id,
-      })
+      }),
     );
   };
 export const removeFavoriteId =
@@ -241,72 +245,99 @@ export const removeFavoriteId =
     dispatch(
       headerSlice.actions.removeFavoriteId({
         data: id,
-      })
+      }),
     );
   };
 
-export const fetchHeaderData = (): AppThunk => async (dispatch) => {
-  try {
-    dispatch(
-      headerSlice.actions.setHeader({
-        loading: true,
-        error: null,
-        data: initialState.data,
-        isLoggedIn: false,
-        // triedToFetch: false,
-        refetchBasketToggle: 0,
-      })
-    );
+export const fetchHeaderData =
+  (role: Role): AppThunk =>
+  async (dispatch) => {
+    try {
+      dispatch(
+        headerSlice.actions.setHeader({
+          loading: true,
+          error: null,
+          data: initialState.data,
+          isLoggedIn: false,
+          // triedToFetch: false,
+          refetchBasketToggle: 0,
+        }),
+      );
 
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/header`,
-      {
-        method: "GET",
-        credentials: "include",
+      const baseUrl =
+        role === 'ROLE_USER'
+          ? `${CLIENT_SERVER_BASE}` : (role === "ROLE_PERFORMER") ? `${PERFORMER_SERVER_BASE}` : `${ADMIN_SERVER_BASE}`;
+
+      const res = await fetch(`${baseUrl}/api/header`, {
+        method: 'GET',
+        credentials: 'include',
+      });
+      const data: HeaderApiData = (await res.json()) as HeaderApiData;
+      let userRole = data.role;
+      if (Array.isArray(userRole)) {
+        localStorage.setItem(USER_ROLE, JSON.stringify(userRole));
+        document.cookie = `userRole=${encodeURIComponent(JSON.stringify(userRole))}; path=/`;
+      } else {
+        localStorage.setItem(USER_ROLE, userRole);
+        document.cookie = `userRole=${encodeURIComponent(userRole)}; path=/`;
       }
-    );
-    const data: HeaderApiData = (await res.json()) as HeaderApiData;
+      // if(Array.isArray(data.role)) {
+      //   userRole = data.role[0];
+      // }else {
+      //   userRole = data.role;
+      // }
 
-    dispatch(
-      headerSlice.actions.setHeader({
-        data: {
-          basketCount: data.basket.length,
-          favoritesCount: data.favorites.length,
-          agent: data.agent,
-          name: data.name,
-          role: data.role,
-          basketIds: data.basket,
-          favoritesIds: data.favorites,
-        },
-        error: null,
-        loading: false,
-        isLoggedIn: true,
-        // triedToFetch: true,
-        refetchBasketToggle: 0,
-      })
-    );
-  } catch (error) {
-    dispatch(
-      headerSlice.actions.setHeader({
-        data: initialState.data,
-        error: "failed to fetch header data",
-        loading: false,
-        isLoggedIn: false,
-        // triedToFetch: true,
-        refetchBasketToggle: 0,
-      })
-    );
-    // if login failed, it means user is not logged in, so header data get updated from localStorage:
-    if (!isServer) {
-      dispatch(setFavoritesIds(getLsFavoritesIds()));
-      dispatch(setBasketIds(getLSBasketIds()));
+      // localStorage.setItem(USER_ROLE, userRole);
+      // document.cookie = `userRole=${encodeURIComponent(userRole)}; path=/`;
+
+
+      dispatch(
+        headerSlice.actions.setHeader({
+          data: {
+            basketCount: data.basket?.length,
+            favoritesCount: data.favorites?.length,
+            agent: data.agent,
+            name: data.name,
+            role: data.role,
+            blockStatus: data.blockStatus,
+            basketIds: data.basket,
+            favoritesIds: data.favorites ?? [],
+          },
+          error: null,
+          loading: false,
+          isLoggedIn: true,
+          // triedToFetch: true,
+          refetchBasketToggle: 0,
+        }),
+      );
+    } catch (error) {
+      // console.log(error)
+      dispatch(
+        headerSlice.actions.setHeader({
+          data: initialState.data,
+          error: 'failed to fetch header data',
+          loading: false,
+          isLoggedIn: false,
+          // triedToFetch: true,
+          refetchBasketToggle: 0,
+        }),
+      );
+      // if login failed, it means user is not logged in, so header data get updated from localStorage:
+      if (!isServer) {
+        dispatch(setFavoritesIds(getLsFavoritesIds()));
+        dispatch(setBasketIds(getLSBasketIds()));
+      }
     }
-  }
-};
+  };
 
 export const getHeaderData = () => (state: AppState) =>
   state?.[headerSlice.name].data;
 export const clearHeader = () => () => headerSlice.actions.clearHeader();
+
+export type UserRole = 'ROLE_PERFORMER' | 'ROLE_USER';
+export type AdminRoles = 'SUPER_ADMIN' | 'SEO'  |'MODERATOR' |'ACCOUNTANT' | 'KATALOG' | 'CONTRACT' | 'ORDERS' | 'PATTERN' | 'CLIENT' | 'APPLICATION';
+export type Role = UserRole | AdminRoles[];
+
 
 export type UserData = {
   name: string | null;
@@ -315,7 +346,8 @@ export type UserData = {
   basketIds: number[];
   basketCount: number;
   agent: boolean;
-  role: string | null;
+  role: Role;
+  blockStatus: boolean;
 };
 
 export interface HeaderDataState {
@@ -337,5 +369,6 @@ export interface IUpdateHeader {
     name?: string | null;
     agent?: boolean;
     role?: string | null;
+    blockStatus?: boolean | null;
   };
 }

@@ -1,24 +1,23 @@
 // loc ok
 // seo ok
 
-import { EmojiSadIcon } from "@heroicons/react/outline";
-import { useTranslation } from "next-i18next";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import Head from "next/head";
-import Image from "next/image";
-import { useState } from "react";
-import { ImagesModal } from "../components/ImagesModal/ImagesModal";
-import FooterPageNavbar from "../components/PAGES/FooterPages/FooterPageNavbar";
-import ErrorContainer from "../components/UI/Errors/ErrorContainer";
-import AspectImage from "../components/UI/Images/AspectImage";
-import { LoaderMain } from "../components/UI/Loaders/LoaderMain";
-import PageHeader from "../components/UI/PageHeader";
-import { useGetPhotoReportsQuery } from "../store/api/footerApi";
-import { ImageType } from "../store/Posts/postByIdSlice";
-import fallbackBase64Img from "../utils/fallbackBase64Img";
+import { EmojiSadIcon } from '@heroicons/react/outline';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import Head from 'next/head';
+import Image from 'next/image';
+import { useState } from 'react';
+import { ImagesModal } from '../components/ImagesModal/ImagesModal';
+import ErrorContainer from '../components/UI/Errors/ErrorContainer';
+import AspectImage from '../components/UI/Images/AspectImage';
+import { LoaderMain } from '../components/UI/Loaders/LoaderMain';
+import PageHeader from '../components/UI/PageHeader';
+import { useGetPhotoReportsQuery } from '../store/api/footerApi';
+import { ImageType } from '../store/Posts/postByIdSlice';
+import fallbackBase64Img from '../utils/fallbackBase64Img';
 
 const OurEvents = () => {
-  const { t } = useTranslation("our-events");
+  const { t } = useTranslation('our-events');
   const { data, error, isLoading } = useGetPhotoReportsQuery(null);
   const [showImagesModal, setShowImagesModal] = useState(false);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -35,50 +34,59 @@ const OurEvents = () => {
   return (
     <>
       <Head>
-        <title>{t("our-events-header")} | IQManager</title>
-        <meta name="description" content={t("seoDesc")} />
+        <title>{t('our-events-header')} | IQManager</title>
+        <meta name="description" content={t('seoDesc')} />
       </Head>
       {data && (
-        <div className="flex  flex-col w-full max-w-8xl mb-32">
+        <div className="animate-fadein">
           <ImagesModal
             setShowImagesModal={setShowImagesModal}
             showImagesModal={showImagesModal}
             images={images}
             selectedImage={selectedImage}
           />
-
-          <PageHeader title={t("our-events-header")}></PageHeader>
-          <FooterPageNavbar />
-
-          <div className="grid  bg-white p-8 lg:p-16 shadow-sm rounded-lg grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-            {data.map((item, index) => (
+          <PageHeader title={t('our-events-header')}></PageHeader>
+          <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
+            <div className="our-events__container">
               <div
-                onClick={() => {
-                  setSelectedImage(index);
-                  setShowImagesModal(true);
-                }}
-                className="relative rounded-sm overflow-hidden shadow-sm cursor-pointer "
-                key={`event-photo-${item.id}`}
+                id="our-events"
+                className="grid md:grid-cols-3 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-4 md:gap-x-6 md:gap-y-6 h-auto"
               >
-                <AspectImage>
-                  <Image
-                    src={`${process.env.NEXT_PUBLIC_SERVER_BASE}/api/downloadImage?key=${item.path}`}
-                    layout="fill"
-                    placeholder="blur"
-                    blurDataURL={fallbackBase64Img}
-                    objectFit="cover"
-                    alt={`${t("image-alt")} ${item.name}`}
-                  />
-                </AspectImage>
+                {data.map((item, index) => (
+                  <div
+                    onClick={() => {
+                      setSelectedImage(index);
+                      setShowImagesModal(true);
+                    }}
+                    className="relative rounded-iqL overflow-hidden max-w-[424px] w-full h-auto place-self-center cursor-pointer"
+                    key={`event-photo-${item.id}`}
+                  >
+                    <AspectImage
+                      heightAspect={302}
+                      widthAspect={424}
+                      style="rounded-iqL"
+                    >
+                      <Image
+                        src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${item.path}`}
+                        layout="fill"
+                        placeholder="blur"
+                        blurDataURL={fallbackBase64Img}
+                        objectFit="cover"
+                        objectPosition="top"
+                        alt={`${t('image-alt')} ${item.name}`}
+                      />
+                    </AspectImage>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          </section>
         </div>
       )}
       {isLoading && <LoaderMain />}
       {error && (
         <ErrorContainer
-          title={t("error-text")}
+          title={t('error-text')}
           icon={<EmojiSadIcon />}
         ></ErrorContainer>
       )}
@@ -92,12 +100,12 @@ export const getStaticProps = async ({ locale }) => {
   return {
     props: {
       ...(await serverSideTranslations(locale as string, [
-        "common",
-        "header",
-        "footer",
-        "sidebar",
-        "modals",
-        "our-events",
+        'common',
+        'header',
+        'footer',
+        'sidebar',
+        'modals',
+        'our-events',
       ])),
     },
   };

@@ -1,12 +1,13 @@
-import { useRouter } from "next/router";
-import React, { useEffect, useRef, useState } from "react";
-import { Category } from "../../../store/Categories/categoriesSlice";
-import { LocalesEnum } from "../../Modal/LanguageAndLocation/LanguageSelection";
-import Link from "next/link";
-import { LoaderSmall } from "../Loaders/LoaderSmall";
-import { useTranslation } from "next-i18next";
-import { useWindowSize } from "../../../hooks/useWindowSize";
-import { useGetAllCategoriesQuery } from "../../../store/api/categoriesApi";
+import { useRouter } from 'next/router';
+import React, { useEffect, useRef, useState } from 'react';
+import { Category } from '../../../store/Categories/categoriesSlice';
+import { LocalesEnum } from '../../Modal/LanguageAndLocation/LanguageSelection';
+import Link from 'next/link';
+import { LoaderSmall } from '../Loaders/LoaderSmall';
+import { useTranslation } from 'next-i18next';
+import { useWindowSize } from '../../../hooks/useWindowSize';
+import { useGetAllCategoriesQuery } from '../../../store/api/categoriesApi';
+import clsx from 'clsx';
 
 interface Props {
   delayToggle?: boolean;
@@ -15,14 +16,14 @@ interface Props {
 
 const CategoriesGrid = ({
   delayToggle = false,
-  containerStyles = "mt-20",
+  containerStyles = 'mt-20',
 }: Props) => {
   const maxChildrenNum = 6;
   const router = useRouter();
   const { data, isLoading, error } = useGetAllCategoriesQuery({
     lg: router.locale as LocalesEnum,
   });
-  const { t } = useTranslation("common");
+  const { t } = useTranslation('common');
   const { width } = useWindowSize();
 
   type CategoriesByParent = {
@@ -36,7 +37,7 @@ const CategoriesGrid = ({
     }
     const result: CategoriesByParent = [];
     const parentCategories = data.filter((cat) =>
-      cat ? cat.idParent === 0 : false
+      cat ? cat.idParent === 0 : false,
     );
     parentCategories.forEach((pcat) => {
       const children = data.filter((cat) => cat.idParent === pcat.id);
@@ -86,12 +87,9 @@ const CategoriesGrid = ({
             {isLoading && <LoaderSmall heightPx={82} />}
             {formatCategories && (
               <>
-                <h3 className="mb-4 text-xl font-medium md:hidden">
-                  {t("categories")}
-                </h3>
                 <div
                   ref={gridRef}
-                  className="grid grid-cols-1 gap-y-3  md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-x-8 md:gap-y-12 text-sm "
+                  className="grid grid-cols-1 gap-y-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-x-8 md:gap-y-12 text-sm "
                 >
                   {formatCategories.map((item) => {
                     const parentLink = item.parent.itsEnd
@@ -99,19 +97,22 @@ const CategoriesGrid = ({
                       : `/categories/${item.parent.id}?lg=${router.locale}`;
                     return (
                       <div
-                        className="w-full bg-white shadow shadow-neutral-100/80 rounded-lg py-2 px-3 mx-auto text-left"
+                        className="w-full bg-gray-100 shadow shadow-neutral-100/80 rounded-lg py-2 px-3 mx-auto text-left"
                         key={`cat-grid-parent-${item.parent.id}`}
                       >
                         <Link href={parentLink}>
                           <a
-                            className={`${
-                              item.children.length > 0 ? "mb-2" : ""
-                            } font-medium group hover:text-orange-600 flex items-baseline  text-left p-3 rounded-md transition-colors  cursor-pointer`}
+                            className={clsx(
+                              {
+                                'mb-2': item.children.length > 0,
+                              },
+                              'font-medium group hover:text-orange-600 flex items-baseline  text-left p-3 rounded-md transition-colors  cursor-pointer',
+                            )}
                           >
                             <span>{item.parent.categoryNames}</span>
                             {item.children.length > 0 && (
                               <span className="ml-4 group-hover:text-orange-600 transition-colors text-xs text-slate-500/80 min-w-fit">
-                                {t("categories")}: {item.children.length}
+                                {t('categories')}: {item.children.length}
                               </span>
                             )}
                           </a>
@@ -137,7 +138,7 @@ const CategoriesGrid = ({
                           {item.children.length > maxChildrenNum && (
                             <Link href={`/categories/${item.parent.id}`}>
                               <a className="p-3 mb-2 text-slate-500 rounded-md transition-colors hover:bg-slate-100/80 cursor-pointer">
-                                {t("other")}
+                                {t('other')}
                               </a>
                             </Link>
                           )}

@@ -1,25 +1,26 @@
 //loc ok
 //seo todo
 
-import { useSelector } from "react-redux";
-import { LoaderMain } from "../components/UI/Loaders/LoaderMain";
-import { fetchCategories } from "../store/Categories/categoriesSlice";
-import { AppState } from "../store/store";
-import { wrapper } from "../store/store";
-import CategoriesPageContainer from "../components/PAGES/Categories/CategoriesPageContainer";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import ErrorContainer from "../components/UI/Errors/ErrorContainer";
-import { EmojiSadIcon } from "@heroicons/react/outline";
-import { LocalesEnum } from "../components/Modal/LanguageAndLocation/LanguageSelection";
-import { useTranslation } from "next-i18next";
-import { useSelectUserLocation } from "../hooks/useSelectUserLocation";
-import Head from "next/head";
+import { useSelector } from 'react-redux';
+import { LoaderMain } from '../components/UI/Loaders/LoaderMain';
+import { fetchCategories } from '../store/Categories/categoriesSlice';
+import { AppState } from '../store/store';
+import { wrapper } from '../store/store';
+import CategoriesPageContainer from '../components/PAGES/Categories/CategoriesPageContainer';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import ErrorContainer from '../components/UI/Errors/ErrorContainer';
+import { EmojiSadIcon } from '@heroicons/react/outline';
+import { LocalesEnum } from '../components/Modal/LanguageAndLocation/LanguageSelection';
+import { useTranslation } from 'next-i18next';
+import { useSelectUserLocation } from '../hooks/useSelectUserLocation';
+import Head from 'next/head';
+import { CLIENT_SERVER_BASE } from '../consts/url';
 
 const Categories = ({ seoData }: Props) => {
   const { loading, error, categoriesList } = useSelector(
-    (state: AppState) => state.categories
+    (state: AppState) => state.categories,
   );
-  const { t } = useTranslation("common");
+  const { t } = useTranslation('common');
   useSelectUserLocation();
 
   return (
@@ -34,7 +35,7 @@ const Categories = ({ seoData }: Props) => {
           </>
         ) : (
           <>
-            <title>{t("categories")} | IQManager</title>
+            <title>{t('categories')} | IQManager</title>
           </>
         )}
       </Head>
@@ -42,7 +43,7 @@ const Categories = ({ seoData }: Props) => {
       {error && (
         <ErrorContainer
           showCategoriesGrid={true}
-          title={t("something-went-wrong")}
+          title={t('something-went-wrong')}
           icon={<EmojiSadIcon />}
         />
       )}
@@ -76,7 +77,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
       let seoData;
       try {
         const seoDataRes = await fetch(
-          `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/seoCategories/0`
+          `${CLIENT_SERVER_BASE}/api/seoCategories/0`,
         );
         seoData = await seoDataRes.json();
       } catch (error) {
@@ -86,15 +87,15 @@ export const getServerSideProps = wrapper.getServerSideProps(
       return {
         props: {
           ...(await serverSideTranslations(locale, [
-            "common",
-            "header",
-            "footer",
-            "modals",
-            "sidebar",
-            "categories",
+            'common',
+            'header',
+            'footer',
+            'modals',
+            'sidebar',
+            'categories',
           ])),
           seoData: seoData ? seoData : null,
         },
       };
-    }
+    },
 );

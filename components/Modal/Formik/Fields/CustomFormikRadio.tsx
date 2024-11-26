@@ -1,6 +1,7 @@
-import { CheckIcon } from "@heroicons/react/outline";
-import { Field, useField } from "formik";
-import { useEffect } from "react";
+import { CheckIcon } from '@heroicons/react/outline';
+import clsx from 'clsx';
+import { Field, useField } from 'formik';
+import { useEffect } from 'react';
 
 const CustomFormikRadio = (props: {
   name: string;
@@ -9,7 +10,7 @@ const CustomFormikRadio = (props: {
     [key: string]: string;
   };
   default?: string;
-  onSelect?: (any?: any) => any;
+  onSelect?: (any?: unknown) => unknown;
 }) => {
   const [value, , helpers] = useField(props.name);
   const optionsArray = Object.keys(props.options);
@@ -26,23 +27,28 @@ const CustomFormikRadio = (props: {
         const selected: boolean = value.value === option;
         return (
           <label
-            className={`${
-              selected ? "border-indigo-500" : ""
-            } border-2 text-sm transition-colors cursor-pointer py-4 px-6 mb-3 last:mb-0 flex justify-between items-center rounded-lg`}
+            className={clsx(
+              { 'border-indigo-500': selected },
+              'border-2 text-sm transition-colors cursor-pointer py-4 px-6 mb-3 last:mb-0 flex justify-between items-center rounded-lg',
+            )}
             key={`radio option ${option}`}
             onClick={() => props.onSelect(option)}
           >
             <Field
-              className={`opacity-0 scale-0`}
+              className="opacity-0 scale-0"
               type="radio"
               name={props.name}
               value={option}
             />
             {props.options[option]}
             <div
-              className={`h-7 w-7 ml-4 shrink-0 rounded-full ${
-                selected ? "bg-indigo-500 text-white" : "bg-slate-200/70"
-              } transition-colors overflow-hidden`}
+              className={clsx(
+                {
+                  'bg-indigo-500 text-white': selected,
+                  'bg-slate-200/70': !selected,
+                },
+                'h-7 w-7 ml-4 shrink-0 rounded-full transition-colors overflow-hidden',
+              )}
             >
               {selected && (
                 <CheckIcon className="h-full w-full p-1 animate-popup" />

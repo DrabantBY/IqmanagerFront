@@ -1,52 +1,97 @@
-import { useFormikContext } from "formik";
-import { useTranslation } from "next-i18next";
-import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import { useGetPostByIdQuery } from "../../../../../store/api/iqmApi";
+import { useFormikContext } from 'formik';
+import { useTranslation } from 'next-i18next';
+import { useRouter } from 'next/router';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { DEFAULT_ADDRESS } from '../../../../../consts/ymaps';
+import { useGetPostByIdQuery } from '../../../../../store/api/iqmApi';
+import { setRouteDistance } from '../../../../../store/Geolocation/geolocationSlice';
+// import { addNotification } from '../../../../../store/Notifications/notificationsSlice';
 import {
   DeliveryTypes,
-  PostTypes,
-} from "../../../../../store/Posts/postByIdSlice";
-import { AppState } from "../../../../../store/store";
-import GoogleMap from "../../../../GoogleMap/GoogleMap";
-import { LocalesEnum } from "../../../LanguageAndLocation/LanguageSelection";
-import NewAddresInputs from "./NewAddresInputs";
+} from '../../../../../store/Posts/postByIdSlice';
+import { AppState } from '../../../../../store/store';
+// import { getGeoCoordsByAdress } from '../../../../../utils/getGeoCoordsByAdress/getGeoCoordsByAdress';
+// import GoogleMap from '../../../../GoogleMap/GoogleMap';
+// import { useFetchPointCoords } from '../../../../GoogleMap/useFetchPointCoords';
+import { useUserCoords } from '../../../../YandexMap/model/selectors/getUserCoords';
+import { YandexMap } from '../../../../YandexMap/YandexMap';
+import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
+import NewAddresInputs from './NewAddresInputs';
 
 const AddressForm = () => {
   const locale = useRouter().locale;
-  const { t } = useTranslation("modals");
+  const { t } = useTranslation('modals');
+  const dispatch = useDispatch();
 
-  const defaultAddress = "Москва, Россия";
-  const selectedEvent = useSelector((state: AppState) => state.selectedEvent);
-  const {
-    data: postData,
-    isLoading,
-    error,
-  } = useGetPostByIdQuery({
-    id: selectedEvent.id,
-    language: locale as LocalesEnum,
-  });
+  const selectedEventID = useSelector((state: AppState) => state.selectedEvent.id);
+
+  const { data: postData } = useGetPostByIdQuery(
+    {
+      id: selectedEventID,
+      language: locale as LocalesEnum,
+    },
+    { skip: !selectedEventID },
+  );
+
+  useEffect(() => {
+    dispatch(setRouteDistance(0));
+  }, [dispatch]);
 
   const { setFieldValue, values } = useFormikContext();
 
   const [addresses, setAddresses] = useState<string[]>(() => {
-    return values["address"];
+    return values['address'];
   });
 
+
+  // const [defaultCoords, setDefaultCoords] = useState<{ lat: number; lng: number }>(null);
+  const { coordinates: defaultCoords } = useUserCoords();
+
+  // useEffect(() => {
+  //   let isMounted = true;
+  //   async function fetchData() {
+  //     const res = await getGeoCoordsByAdress(DEFAULT_ADDRESS);
+  //     if (isMounted) {
+  //       setDefaultCoords(res);
+  //     }
+  //   }
+
+  //   fetchData();
+  //   return () => {
+  //     isMounted = false;
+  //   };
+  // }, []);
+
   useEffect(() => {
-    if (addresses !== values["address"]) {
-      setFieldValue("address", addresses);
+    if (addresses !== values['address']) {
+      setFieldValue('address', addresses);
     }
   }, [addresses, setFieldValue, values]);
-  console.log("rerender");
+
 
   return (
     <>
       {postData && (
         <>
           <div className="w-full min-h-[400px] rounded-md overflow-hidden">
-            <GoogleMap
+            {defaultCoords && (
+              <YandexMap
+                defaultCoords={defaultCoords}
+                origin={postData.address ? postData.address : DEFAULT_ADDRESS}
+                addresses={[
+                  postData.address ? postData.address : DEFAULT_ADDRESS,
+                  ...addresses,
+                ]}
+                mode={
+                  postData.address &&
+                  postData.deliveryType === DeliveryTypes.NO_DELIVERY
+                    ? 'POINT'
+                    : 'ROUTE'
+                }
+              />
+            )}
+            {/* <GoogleMap
               origin={postData.address ? postData.address : defaultAddress}
               addresses={[
                 postData.address ? postData.address : defaultAddress,
@@ -55,10 +100,10 @@ const AddressForm = () => {
               mode={
                 postData.address &&
                 postData.deliveryType === DeliveryTypes.NO_DELIVERY
-                  ? "POINT"
-                  : "ROUTE"
+                  ? 'POINT'
+                  : 'ROUTE'
               }
-            />
+            /> */}
             {/* <YandexMap
           origin={postData.address ? postData.address : defaultAddress}
           route={selectedEvent.address}
@@ -73,10 +118,10 @@ const AddressForm = () => {
           <div className="w-full h-auto flex text-sm">
             {postData.deliveryType === DeliveryTypes.NO_DELIVERY && (
               <div className="my-3">
-                <div className="w-full text-left mb-2">
-                  {t("service-on-place")}
+                <div className="w-full text-left mb-2 text">
+                  {t('service-on-place')}
                 </div>
-                <div className=" w-full text-justify font-medium">
+                <div className="w-full text-justify text">
                   {postData.address}
                 </div>
               </div>
@@ -84,24 +129,25 @@ const AddressForm = () => {
             {postData.deliveryType !== DeliveryTypes.NO_DELIVERY &&
               postData.address && (
                 <div className="my-3 flex w-full">
-                  <div className=" text-left w-1/4 shrink-0">
-                    {t("delivery-starting-point")}:
+                  <div className="smallText w-1/4 shrink-0">
+                    {t('delivery-starting-point')}:
                   </div>
-                  <div className="w-full text-right  font-medium">
+                  <div className="w-full text-right smallText">
                     {postData.address}
                   </div>
                 </div>
               )}
           </div>
-          {postData.conditions.askForTheAddress && (
+          {postData.conditions?.askForTheAddress && (
             <div className="w-full flex flex-col items-start">
-              <div className="text-sm mb-3">{t("your-address")}:</div>
+              <div className="text mb-3">{t('your-address')}:</div>
               <NewAddresInputs
                 setAddresses={setAddresses}
                 addresses={addresses}
-                type={
-                  postData.postType === PostTypes.TRANSPORT ? "ROUTE" : "POINT"
-                }
+                type={'POINT'}
+                // type={
+                //   postData.postType === PostTypes.TRANSPORT ? 'ROUTE' : 'POINT'
+                // }
               />
             </div>
           )}

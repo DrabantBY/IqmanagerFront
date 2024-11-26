@@ -1,17 +1,18 @@
 //loc ok
 //seo ok
 
-import React from "react";
-import { AppState, wrapper } from "../../store/store";
-import { connect, useSelector } from "react-redux";
-import { LoaderMain } from "../../components/UI/Loaders/LoaderMain";
-import { fetchPostById } from "../../store/Posts/postByIdSlice";
-import PostPageContainer from "../../components/PAGES/SinglePost/PostPageContainer";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import ErrorContainer from "../../components/UI/Errors/ErrorContainer";
-import { EmojiSadIcon } from "@heroicons/react/outline";
-import { LocalesEnum } from "../../components/Modal/LanguageAndLocation/LanguageSelection";
-import Head from "next/head";
+import React from 'react';
+import { AppState, wrapper } from '../../store/store';
+import { connect, useSelector } from 'react-redux';
+import { LoaderMain } from '../../components/UI/Loaders/LoaderMain';
+import { fetchPostById } from '../../store/Posts/postByIdSlice';
+import PostPageContainer from '../../components/PAGES/SinglePost/PostPageContainer';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import ErrorContainer from '../../components/UI/Errors/ErrorContainer';
+import { EmojiSadIcon } from '@heroicons/react/outline';
+import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
+import Head from 'next/head';
+import { CLIENT_SERVER_BASE } from '../../consts/url';
 
 const Posts = ({ seoData }: Props) => {
   const post = useSelector((state: AppState) => state.postById);
@@ -40,9 +41,9 @@ const Posts = ({ seoData }: Props) => {
         <ErrorContainer title="Что-то пошло не так" icon={<EmojiSadIcon />} />
       )}
       {post && post.postData && (
-        <div className="flex flex-col items-center w-full h-auto min-h-screen ">
+        <section className="flex animate-fadein flex-col items-center w-full h-auto min-h-screen ">
           <PostPageContainer post={post.postData} />
-        </div>
+        </section>
       )}
     </>
   );
@@ -55,13 +56,13 @@ export const getServerSideProps = wrapper.getServerSideProps(
     async ({ query, locale }) => {
       const id = parseInt(query.slug[0]);
       await store.dispatch(
-        fetchPostById(id || id === 0 ? id : -1, locale as LocalesEnum)
+        fetchPostById(id || id === 0 ? id : -1, locale as LocalesEnum),
       );
 
       let seoData;
       try {
         const seoDataRes = await fetch(
-          `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/seoPost/${id}`
+          `${CLIENT_SERVER_BASE}/api/seoPost/${id}`,
         );
         seoData = await seoDataRes.json();
       } catch (error) {
@@ -71,17 +72,17 @@ export const getServerSideProps = wrapper.getServerSideProps(
       return {
         props: {
           ...(await serverSideTranslations(locale, [
-            "common",
-            "header",
-            "footer",
-            "modals",
-            "sidebar",
-            "singlepost",
+            'common',
+            'header',
+            'footer',
+            'modals',
+            'sidebar',
+            'singlepost',
           ])),
           seoData: seoData ? seoData : null,
         },
       };
-    }
+    },
 );
 
 interface Props {

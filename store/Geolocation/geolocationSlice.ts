@@ -1,5 +1,5 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { LocationType } from "../../components/Layout/Header/ClientHeader/Header";
+import { createSlice } from '@reduxjs/toolkit';
+import { LocationType } from '../../components/Layout/Header/ClientHeader/Header';
 
 export interface GeolocationState {
   coordinates: {
@@ -9,6 +9,7 @@ export interface GeolocationState {
     accuracy?: number;
   };
   userLocation: LocationType;
+  routeDistance?: number;
 }
 
 export interface IGeolocationAction {
@@ -32,6 +33,7 @@ const initialState: GeolocationState = {
     country: null,
     region: null,
   },
+  routeDistance: null,
 };
 
 interface ISetUserLocation {
@@ -41,7 +43,7 @@ interface ISetUserLocation {
 }
 
 export const geolocationSlice = createSlice({
-  name: "geolocationSlice",
+  name: 'geolocationSlice',
   initialState,
   reducers: {
     askLocation: (state, action: IGeolocationAction) => {
@@ -53,9 +55,12 @@ export const geolocationSlice = createSlice({
     setUserRegion: (state, action: ISetUserLocation) => {
       state.userLocation = action.payload.location;
     },
+    setRouteDistance: (state, { payload: routeDistance }: { payload: number }) => {
+      state.routeDistance = routeDistance;
+    }
   },
 });
 
-export const { askLocation, setUserRegion } = geolocationSlice.actions;
+export const { askLocation, setUserRegion, setRouteDistance } = geolocationSlice.actions;
 
 export default geolocationSlice.reducer;

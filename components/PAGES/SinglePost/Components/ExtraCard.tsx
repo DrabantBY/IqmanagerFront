@@ -1,34 +1,36 @@
 // TRANSLATION DONE
-import { CheckIcon, DocumentTextIcon } from "@heroicons/react/outline";
-import { useRouter } from "next/router";
-import { memo, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { DocumentTextIcon, PlusIcon } from '@heroicons/react/outline';
+import clsx from 'clsx';
+import { useRouter } from 'next/router';
+import { memo, useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useTranslate } from '../../../../hooks/useTranslate';
 import {
   ExtraType,
   ExtraTypesEnum,
   ImageType,
   RatesAndServicesType,
-} from "../../../../store/Posts/postByIdSlice";
-import "../../../../store/SelectedEvent/selectedEventSlice";
-import { setSelectedEventExtraById } from "../../../../store/SelectedEvent/selectedEventSlice";
-import { AppState } from "../../../../store/store";
-import { CurrencyEnum } from "../../../../utils/currency/getCurrencyIcon";
-import { formatPrice } from "../../../../utils/strings/formatPrice";
-import { ImagesModal } from "../../../ImagesModal/ImagesModal";
-import { LocalesEnum } from "../../../Modal/LanguageAndLocation/LanguageSelection";
+} from '../../../../store/Posts/postByIdSlice';
+import '../../../../store/SelectedEvent/selectedEventSlice';
+import { setSelectedEventExtraById } from '../../../../store/SelectedEvent/selectedEventSlice';
+import { AppState } from '../../../../store/store';
+import { CurrencyEnum } from '../../../../utils/currency/getCurrencyIcon';
+import { formatPrice } from '../../../../utils/strings/formatPrice';
+import { ImagesModal } from '../../../ImagesModal/ImagesModal';
+import { LocalesEnum } from '../../../Modal/LanguageAndLocation/LanguageSelection';
 interface Props {
   item: RatesAndServicesType;
   mode: ExtraTypesEnum;
   extra: ExtraType;
   postCurrency: CurrencyEnum;
-  translationSpan: JSX.Element;
+  showTranslation: boolean;
 }
 const ExtraCard = ({
   item,
   extra,
   mode,
   postCurrency,
-  translationSpan,
+  showTranslation,
 }: Props) => {
   const dispatch = useDispatch();
   const selectedEvent = useSelector((state: AppState) => state.selectedEvent);
@@ -36,8 +38,8 @@ const ExtraCard = ({
   const extraSelected = () => {
     const selectedExtraIds = [];
     selectedEvent.extras.forEach((largeExtra) => {
-      largeExtra.ratesAndServices.forEach((extra) => {
-        selectedExtraIds.push(extra.id);
+      largeExtra.ratesAndServices?.forEach((extra) => {
+        selectedExtraIds.push(extra?.id);
       });
     });
     if (selectedExtraIds.includes(item.id)) {
@@ -79,8 +81,8 @@ const ExtraCard = ({
                 },
               ],
             },
-            extra.id
-          )
+            extra.id,
+          ),
         );
       } else {
         dispatch(
@@ -93,8 +95,8 @@ const ExtraCard = ({
                 .find((item) => item.id === extra.id)
                 .ratesAndServices.filter((extra) => extra.id !== item.id),
             },
-            extra.id
-          )
+            extra.id,
+          ),
         );
       }
     } else {
@@ -113,11 +115,21 @@ const ExtraCard = ({
               },
             ],
           },
-          extra.id
-        )
+          extra.id,
+        ),
       );
     }
   };
+
+  const router = useRouter();
+  const { value, toggleTranslate } = useTranslate(
+    item.name,
+    null,
+    router.locale,
+  );
+  useEffect(() => {
+    toggleTranslate(showTranslation ? true : false);
+  }, [showTranslation, toggleTranslate]);
 
   return (
     <>
@@ -129,21 +141,12 @@ const ExtraCard = ({
       />
       <div
         onClick={handleSelect}
-        className={`w-auto group overflow-hidden min-w-[120px] h-auto ring-2 cursor-pointer px-6 py-6 transition-all rounded-xl shadow-md hover:shadow-lg  ${
-          mode === ExtraTypesEnum.SELECT_MULTIPLE || extraSelected()
-            ? ` pointer-events-auto opacity-100 ${
-                extraSelected()
-                  ? "bg-white text-indigo-700 ring-indigo-600 shadow-indigo-200"
-                  : "bg-white ring-transparent"
-              }`
-            : "bg-slate-100/60 ring-transparent text-slate-500 "
-        } flex flex-col justify-between items-center `}
+        className="group bg-white cursor-pointer px-6 py-4 transition-all rounded-iqL flex justify-between items-center"
       >
-        <h4 className="text-base mb-3 w-full text-left text-current font-medium ">
-          {translationSpan}
-        </h4>
-        <div className="flex w-full justify-between items-center">
-          <div className="text-center md:text-left">
+        <h4 className="text">{value}</h4>
+
+        <div className="flex gap-x-2 items-center">
+          <div className="boldText">
             {formatPrice(item.price, postCurrency, locale as LocalesEnum)}
           </div>
           <div className="flex w-auto space-x-4 justify-between">
@@ -155,24 +158,25 @@ const ExtraCard = ({
                   setSelectedImage(0);
                   setShowImagesModal(true);
                 }}
-                className={`  border-indigo-900/20 hover:bg-slate-100
-                 h-8 w-8 border-2 rounded-full  flex shrink-0 items-center justify-center overflow-hidden`}
+                className="border-indigo-900/20 hover:bg-slate-100 h-8 w-8 border-2 rounded-full  flex shrink-0 items-center justify-center overflow-hidden"
               >
                 <DocumentTextIcon className=" h-5 w-5 outline-white" />
               </div>
             )}
             <div
-              className={`h-8 w-8  flex shrink-0 items-center justify-center   ${
-                extraSelected()
-                  ? "bg-indigo-500"
-                  : "border-2 border-indigo-900/20"
-              } rounded-full overflow-hidden`}
+              className={clsx(
+                {
+                  'bg-iqGradient': extraSelected(),
+                  'bg-iqBg': !extraSelected(),
+                },
+                'h-9 w-9 flex shrink-0 items-center justify-center rounded-full overflow-hidden group-hover:bg-iqGradientColor transition-colors duration-200',
+              )}
             >
               {extraSelected() && (
-                <CheckIcon className="animate-popup h-5 w-5 text-white outline-white" />
+                <PlusIcon className="animate-popup h-5 w-5 text-white outline-white" />
               )}
               {!extraSelected() && (
-                <CheckIcon className="h-5 w-5 text-slate-200 group-hover:text-slate-500/80/70 outline-white" />
+                <PlusIcon className="h-5 w-5 text-slate-300 opacity-0 group-hover:text-slate-500/80/70 group-hover:opacity-100 outline-white transition-opacity" />
               )}
             </div>
           </div>

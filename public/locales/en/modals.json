@@ -3,7 +3,7 @@
   "invalid-login-data": "Invalid login data",
   "error": "Error",
   "connection-error": "Could not connect to the server",
-  "phone": "Phone number",
+  "phone": "Phone",
   "password": "Password",
   "password-reset": "Password reset",
   "enter-new-password": "Enter a new password",
@@ -61,7 +61,6 @@
   "transport-payment-note": "Transport price is calculated based on rent hours and not on the distance of the ride",
   "add-transport-waypoints": "Add your waypoints",
   "add-waypoint": "Add a waypoint",
-
   "your-address": "Your address",
   "address": "Address",
   "delivery-price": "Delivery price",
@@ -86,5 +85,6 @@
   "no-search-results": "Nothing found",
   "show-all-search-results": "Show all",
   "history": "History",
-  "clear-history": "Clear history"
+  "clear-history": "Clear history",
+  "personalnye-dannye": "Personal data"
 }

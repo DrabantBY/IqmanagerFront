@@ -1,8 +1,8 @@
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { ImageType } from "../../store/Posts/postByIdSlice";
-import fallbackBase64Img from "../../utils/fallbackBase64Img";
-import AspectImage from "../UI/Images/AspectImage";
+import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
+import { ImageType } from '../../store/Posts/postByIdSlice';
+import fallbackBase64Img from '../../utils/fallbackBase64Img';
+import AspectImage from '../UI/Images/AspectImage';
 
 interface Props {
   images: ImageType[];
@@ -13,7 +13,9 @@ const ImageWindow = ({ images, currentImage }: Props) => {
   const [mouseY, setMouseY] = useState(50);
 
   const [zoom, setZoom] = useState(false);
-
+  const toggleZoomOn = () => {
+    setZoom(true);
+  };
   const imageWindowRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const refCopy = imageWindowRef.current;
@@ -23,29 +25,28 @@ const ImageWindow = ({ images, currentImage }: Props) => {
       setMouseY((e.clientY - rect.top) / refCopy.clientHeight - 0.5);
     };
     if (refCopy) {
-      refCopy.addEventListener("mousemove", callback);
+      refCopy.addEventListener('mousemove', callback);
     }
     return () => {
       if (refCopy) {
-        refCopy.removeEventListener("mousemove", callback);
+        refCopy.removeEventListener('mousemove', callback);
       }
     };
   }, []);
   return (
     <div
-      onClick={() => {
-        setZoom(true);
-      }}
+      onClick={toggleZoomOn}
       ref={imageWindowRef}
       className="w-full pointer-events-none lg:cursor-zoom-in lg:pointer-events-auto h-auto lg:max-w-[620px] xl:max-w-[768px]"
     >
       <AspectImage heightAspect={3} widthAspect={4}>
         <Image
-          className={zoom ? "opacity-0" : "opacity-100"}
-          src={`${process.env.NEXT_PUBLIC_SERVER_BASE}/api/downloadImage?key=${images[currentImage].path}`}
+          className={zoom ? 'opacity-0' : 'opacity-100'}
+          src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${images[currentImage].path}`}
           layout="fill"
           objectFit="contain"
           blurDataURL={fallbackBase64Img}
+          placeholder="blur"
           alt={`Photo ${images[currentImage].id}`}
         />
         {zoom && (
@@ -62,14 +63,15 @@ const ImageWindow = ({ images, currentImage }: Props) => {
             className="w-full h-full relative cursor-zoom-out "
           >
             <Image
-              src={`${process.env.NEXT_PUBLIC_SERVER_BASE}/api/downloadImage?key=${images[currentImage].path}`}
+              src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${images[currentImage].path}`}
               layout="fill"
               blurDataURL={fallbackBase64Img}
+              placeholder="blur"
               objectFit="contain"
               alt={`Photo ${images[currentImage].id}`}
             />
           </div>
-        )}{" "}
+        )}{' '}
       </AspectImage>
     </div>
   );

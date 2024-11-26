@@ -1,19 +1,19 @@
-import { useField } from "formik";
-import { useTranslation } from "next-i18next";
-import React, { useRef, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { addNotification } from "../../../../../../../store/Notifications/notificationsSlice";
-import { ConditionsType } from "../../../../../../../store/Posts/postByIdSlice";
-import { AppState } from "../../../../../../../store/store";
+import { useField } from 'formik';
+import { useTranslation } from 'next-i18next';
+import React, { useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
+import { ConditionsType } from '../../../../../../../store/Posts/postByIdSlice';
+import { AppState } from '../../../../../../../store/store';
 import {
   CalendarDataType,
   CalendarStatusEnum,
   getHourMinuteString,
   TimeIntervalType,
-} from "../../TimeSelectionForm";
-import CalendarNoteIndicator from "./CalendarNoteIndicator";
-import CalendarNotePopup from "./CalendarNotePopup";
-import IntervalStartIndicator from "./IntervalStartIndicator";
+} from '../../TimeSelectionForm';
+import CalendarNoteIndicator from './CalendarNoteIndicator';
+import CalendarNotePopup from './CalendarNotePopup';
+import IntervalStartIndicator from './IntervalStartIndicator';
 
 export const HourMinuteButton = ({
   interval,
@@ -26,40 +26,59 @@ export const HourMinuteButton = ({
   conditions: ConditionsType;
   index: number;
 }) => {
-  const { t } = useTranslation("modals");
-  const [time, meta, helpers] = useField("time");
+  const { t } = useTranslation('modals');
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const [time, _, helpers] = useField('time');
   const dispatch = useDispatch();
   const allStatuses = interval.status.map((item) => item.status);
-  const status: TimeButtonStatusEnum = allStatuses.includes(
-    CalendarStatusEnum.BUSY
+
+
+  // console.log('interval', interval)
+  // console.log('calendarData', calendarData)
+  // console.log('allStatuses', allStatuses)
+
+  const busyStatuses = [
+    CalendarStatusEnum.BUSY,
+    CalendarStatusEnum.DAY_OFF,
+    CalendarStatusEnum.NOT_FULLY_OCCUPIED,
+  ];
+  // const status: TimeButtonStatusEnum = allStatuses.includes(
+  //   CalendarStatusEnum.BUSY,
+  // )
+  const status: TimeButtonStatusEnum = busyStatuses.some((status) =>
+    allStatuses.includes(status),
   )
     ? TimeButtonStatusEnum.busy
     : Number(interval.start) === Number(time.value.startStamp)
-    ? TimeButtonStatusEnum.rangeStart
-    : Number(interval.start) === Number(time.value.endStamp)
-    ? TimeButtonStatusEnum.rangeEnd
-    : Number(interval.start) < Number(time.value.endStamp) &&
-      Number(interval.start) > Number(time.value.startStamp)
-    ? TimeButtonStatusEnum.inRange
-    : TimeButtonStatusEnum.notSelected;
+      ? TimeButtonStatusEnum.rangeStart
+      : Number(interval.start) === Number(time.value.endStamp)
+        ? TimeButtonStatusEnum.rangeEnd
+        : Number(interval.start) < Number(time.value.endStamp) &&
+            Number(interval.start) > Number(time.value.startStamp)
+          ? TimeButtonStatusEnum.inRange
+          : TimeButtonStatusEnum.notSelected;
 
   const timeIntervalOk = (start: Date, end: Date) => {
     const busyIntervals = calendarData.filter(
-      (item) => item.status === CalendarStatusEnum.BUSY
+      (item) => item.status === CalendarStatusEnum.BUSY || item.status === CalendarStatusEnum.DAY_OFF || item.status === CalendarStatusEnum.NOT_FULLY_OCCUPIED,
     );
-    const offsetMilliseconds = new Date().getTimezoneOffset() * 60;
+    // const offsetMilliseconds = new Date().getTimezoneOffset() * 60;
 
     let isOk = true;
     busyIntervals.forEach((busyInt) => {
       if (
-        busyInt.beginDate + offsetMilliseconds <= Number(end) / 1000 &&
-        busyInt.endDate + offsetMilliseconds >= Number(end) / 1000
+        // busyInt.beginDate + offsetMilliseconds <= Number(end) / 1000 &&
+        // busyInt.endDate + offsetMilliseconds >= Number(end) / 1000
+        new Date(busyInt.beginDate).getTime() <= Number(end) / 1000 &&
+        new Date(busyInt.endDate).getTime() >= Number(end) / 1000
       ) {
         isOk = false;
       }
       if (
-        busyInt.beginDate + offsetMilliseconds >= Number(start) / 1000 &&
-        busyInt.beginDate + offsetMilliseconds <= Number(end) / 1000
+        // busyInt.beginDate + offsetMilliseconds >= Number(start) / 1000 &&
+        // busyInt.beginDate + offsetMilliseconds <= Number(end) / 1000
+        new Date(busyInt.beginDate).getTime() >= Number(start) / 1000 &&
+        new Date(busyInt.endDate).getTime() <= Number(end) / 1000
       ) {
         isOk = false;
       }
@@ -70,9 +89,9 @@ export const HourMinuteButton = ({
       isOk = false;
       dispatch(
         addNotification({
-          styles: "ERROR",
-          message: t("max-duration") + " " + conditions.maxTime,
-        })
+          styles: 'ERROR',
+          message: t('max-duration') + ' ' + conditions.maxTime,
+        }),
       );
       return isOk;
     }
@@ -84,17 +103,16 @@ export const HourMinuteButton = ({
       isOk = false;
       dispatch(
         addNotification({
-          styles: "ERROR",
-          message: t("min-duration") + " " + conditions.minTime,
-        })
+          styles: 'ERROR',
+          message: t('min-duration') + ' ' + conditions.minTime,
+        }),
       );
       return isOk;
     }
-    console.log(selectedDuration);
 
     if (!isOk) {
       dispatch(
-        addNotification({ styles: "ERROR", message: t("timerange-busy") })
+        addNotification({ styles: 'ERROR', message: t('timerange-busy') }),
       );
     }
     return isOk;
@@ -104,7 +122,7 @@ export const HourMinuteButton = ({
     if (
       !timeIntervalOk(
         time.value.startStamp ? time.value.startStamp : interval.start,
-        interval.start
+        interval.start,
       )
     ) {
       return;
@@ -151,7 +169,7 @@ export const HourMinuteButton = ({
   const header = useSelector((state: AppState) => state.header);
   const isAgent = header.data.agent;
   const calendarText = (() => {
-    let res = "";
+    let res = '';
     interval.status.forEach((status) => {
       if (
         status.status === CalendarStatusEnum.PRICE_DOWN_FOR_AGENT &&
@@ -161,16 +179,25 @@ export const HourMinuteButton = ({
       }
       switch (status.status) {
         case CalendarStatusEnum.BUSY:
-          res += `${t("timerange-busy")}\n\n`;
+          res += `${t('timerange-busy')}\n\n`;
+          break;
+        case CalendarStatusEnum.DAY_OFF:
+          res += `${t('timerange-busy')}\n\n`;
+          break;
+        case CalendarStatusEnum.NOT_FULLY_OCCUPIED:
+          res += `${t('timerange-busy')}\n\n`;
+          break;
+        case CalendarStatusEnum.CONSIDERATION_OF_ORDER:
+          res += `Исполнитель возможно будет занят\n\n`;
           break;
         case CalendarStatusEnum.PRICE_DOWN:
-          res += `${t("price-down")} (${status.changePrice}%)\n\n`;
+          res += `${t('price-down')} (${status.changePrice}%)\n\n`;
           break;
         case CalendarStatusEnum.PRICE_DOWN_FOR_AGENT:
-          res += `${t("price-down-agent")} (${status.changePrice}%)\n\n`;
+          res += `${t('price-down-agent')} (${status.changePrice}%)\n\n`;
           break;
         case CalendarStatusEnum.PRICE_UP:
-          res += `${t("price-up")} (${status.changePrice}%)\n\n`;
+          res += `${t('price-up')} (${status.changePrice}%)\n\n`;
           break;
         default:
           break;
@@ -179,6 +206,19 @@ export const HourMinuteButton = ({
 
     return res.trim();
   })();
+
+  const getColor = () => {
+    return status === TimeButtonStatusEnum.rangeStart
+      ? 'bg-iqGreen'
+      : status === TimeButtonStatusEnum.rangeEnd
+        ? 'bg-iqGreen'
+        : status === TimeButtonStatusEnum.inRange
+          ? 'bg-iqLightGreen'
+          : status === TimeButtonStatusEnum.busy
+            ? 'bg-iqRed pointer-events-none'
+            : 'bg-slate-100/70 hover:bg-slate-100';
+  };
+
   return (
     <div
       ref={buttonRef}
@@ -195,20 +235,7 @@ export const HourMinuteButton = ({
         });
       }}
       onClick={handleSelect}
-      className={`w-full group relative font-medium text-sm rounded text-center cursor-pointer py-[10px] px-2 bg-slate-100
-  ${
-    status === TimeButtonStatusEnum.rangeStart
-      ? "bg-green-200"
-      : status === TimeButtonStatusEnum.rangeEnd
-      ? "bg-green-200"
-      : status === TimeButtonStatusEnum.inRange
-      ? "bg-green-100"
-      : status === TimeButtonStatusEnum.busy
-      ? "bg-red-200"
-      : "bg-slate-100/70 hover:bg-slate-100"
-  }
-  ${interval.status}
-  `}
+      className={`${getColor()} w-full group relative font-medium text-sm rounded text-center cursor-pointer py-[10px] px-2 bg-iqGray`}
       key={`${interval.start}-interval`}
     >
       {interval.status.length > 0 &&

@@ -1,4 +1,4 @@
-import { LocalesEnum } from "../components/Modal/LanguageAndLocation/LanguageSelection";
+import { LocalesEnum } from '../components/Modal/LanguageAndLocation/LanguageSelection';
 
 const formatEventDate = ({
   dateEvent,
@@ -14,11 +14,11 @@ const formatEventDate = ({
 
   const timeWithOffset = new Date(Number(date) - offset);
   const withTime = new Intl.DateTimeFormat(locale, {
-    dateStyle: "medium",
-    timeStyle: "medium",
+    dateStyle: 'medium',
+    timeStyle: 'medium',
   }).format(timeWithOffset);
   const withoutTime = new Intl.DateTimeFormat(locale, {
-    dateStyle: "medium",
+    dateStyle: 'medium',
   }).format(timeWithOffset);
   return needTime ? withTime : withoutTime;
 };

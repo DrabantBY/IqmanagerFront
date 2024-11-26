@@ -1,46 +1,49 @@
 //seo ok
 //loc ok
 
-import { useTranslation } from "next-i18next";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import Head from "next/head";
-import Image from "next/image";
-import Link from "next/link";
-import FooterPageNavbar from "../components/PAGES/FooterPages/FooterPageNavbar";
-import PageHeader from "../components/UI/PageHeader";
-import fallbackBase64Img from "../utils/fallbackBase64Img";
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import Head from 'next/head';
+import Image from 'next/image';
+import Link from 'next/link';
+import PageHeader from '../components/UI/PageHeader';
+import fallbackBase64Img from '../utils/fallbackBase64Img';
 
 const Clients = () => {
-  const { t } = useTranslation("clients");
+  const { t } = useTranslation('clients');
+
   return (
     <>
       <Head>
-        <title>{t("clients-header")} | IQManager</title>
-        <meta name="description" content={t("seoDesc")} />
+        <title>{t('clients-header')} | IQManager</title>
+        <meta name="description" content={t('seoDesc')} />
       </Head>
-      <div className="flex flex-col w-full max-w-8xl mb-32">
-        <PageHeader title={t("clients-header")}></PageHeader>
-        <FooterPageNavbar />
-
-        <div className="grid grid-cols-1 md:grid-cols-3 items-center p-8 bg-white rounded-lg shadow">
-          {data.map((item) => (
-            <Link key={`logo-${item.altText}`} href={item.link}>
-              <a
-                target="_blank"
-                className="relative h-64 w-48 place-self-center"
-              >
-                <Image
-                  blurDataURL={fallbackBase64Img}
-                  alt={item.altText}
-                  layout="fill"
-                  objectFit="contain"
-                  src={`${item.img}`}
-                  // src={`${process.env.NEXT_PUBLIC_SERVER_BASE}/api/getResources?key=${item.img}`}
-                />
-              </a>
-            </Link>
-          ))}
-        </div>
+      <div className="animate-fadein">
+        <PageHeader title={t('clients-header')}></PageHeader>
+        <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
+          <div className="clients__container">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(98px,1fr))] gap-3 md:gap-6 items-center">
+              {data.map((item) => (
+                <Link key={`logo-${item.altText}`} href={item.link}>
+                  <a
+                    target="_blank"
+                    className="relative flex justify-center items-center min-w-[98px] min-h-[58px] aspect-[98/58] bg-white rounded-iqXS md:rounded-iqL"
+                  >
+                    <Image
+                      blurDataURL={fallbackBase64Img}
+                      alt={item.altText}
+                      layout="fill"
+                      objectFit="none"
+                      objectPosition={'center'}
+                      src={`${item.img}`}
+                      // src={`${CLIENT_SERVER_BASE}/api/getResources?key=${item.img}`}
+                    />
+                  </a>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
     </>
   );
@@ -53,31 +56,31 @@ const data: {
   img: string;
 }[] = [
   {
-    link: "https://www.fesco.ru/ru/",
-    altText: "FESCO client",
-    img: "/assets/partners/Logo_FESCO.jpg",
+    link: 'https://www.fesco.ru/ru/',
+    altText: 'FESCO client',
+    img: '/assets/partners/Logo_FESCO.jpg',
   },
   {
-    link: "https://kassir.ru/",
-    altText: "Кассир.ру client",
-    img: "/assets/partners/logotip-kassir-ru.jpg",
+    link: 'https://kassir.ru/',
+    altText: 'Кассир.ру client',
+    img: '/assets/partners/logotip-kassir-ru.jpg',
   },
   {
-    link: "https://hk-kapitan.com/",
-    altText: "ХК Капитан client",
-    img: "/assets/partners/hk-kapitan.jpg",
+    link: 'https://hk-kapitan.com/',
+    altText: 'ХК Капитан client',
+    img: '/assets/partners/hk-kapitan.jpg',
   },
 ];
 
 export const getStaticProps = async ({ locale }) => ({
   props: {
     ...(await serverSideTranslations(locale as string, [
-      "common",
-      "header",
-      "footer",
-      "sidebar",
-      "modals",
-      "clients",
+      'common',
+      'header',
+      'footer',
+      'sidebar',
+      'modals',
+      'clients',
     ])),
   },
 });

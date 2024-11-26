@@ -1,25 +1,24 @@
-import { LocalesEnum } from "../../../LanguageAndLocation/LanguageSelection";
+import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
+
 import {
   CalendarDataType,
   CalendarStatusEnum,
-} from "../../../OrderModal/OrderSections/TimeSelectionSection";
-import {
   getHourMinuteString,
   getIntervalCalendarStatus,
   returnDayMonth,
-} from "./TimeSelectionForm";
+} from './TimeSelectionForm';
 
-it("formats hours and minuts correctly", () => {
+it('formats hours and minuts correctly', () => {
   let a = new Date(2022, 1, 1, 0, 0);
-  expect(getHourMinuteString(a)).toBe("00:00");
+  expect(getHourMinuteString(a)).toBe('00:00');
   a = new Date(2022, 1, 1, 10, 0);
-  expect(getHourMinuteString(a)).toBe("10:00");
+  expect(getHourMinuteString(a)).toBe('10:00');
   a = new Date(2022, 1, 1, 10, 10);
-  expect(getHourMinuteString(a)).toBe("10:10");
+  expect(getHourMinuteString(a)).toBe('10:10');
   a = new Date(2022, 1, 1, 10, 10);
 });
 
-it("get a list of calendar statuses", () => {
+it('get a list of calendar statuses', () => {
   // getIntervalCalendarStatus
   const timestamp = new Date(2022, 4, 21, 15); //may 21 2022
   const calendarData: CalendarDataType[] = [
@@ -69,18 +68,22 @@ it("get a list of calendar statuses", () => {
 
   const res = getIntervalCalendarStatus(timestamp, calendarData);
   expect(res).toHaveLength(2);
-  expect(res).toContain(CalendarStatusEnum.PRICE_DOWN);
-  expect(res).toContain(CalendarStatusEnum.PRICE_DOWN_FOR_AGENT);
+  expect(res.map((item) => item.status)).toContain(
+    CalendarStatusEnum.PRICE_DOWN,
+  );
+  expect(res.map((item) => item.status)).toContain(
+    CalendarStatusEnum.PRICE_DOWN_FOR_AGENT,
+  );
 });
 
-it("formats day and month according to locale", () => {
-  expect(returnDayMonth(2022, 1, 1, LocalesEnum.ru)).toBe("1 Фев.");
-  expect(returnDayMonth(2022, 1, 10, LocalesEnum.ru)).toBe("10 Фев.");
-  expect(returnDayMonth(2022, 0, 1, LocalesEnum.ru)).toBe("1 Янв.");
-  expect(returnDayMonth(2022, 0, 10, LocalesEnum.ru)).toBe("10 Янв.");
+it('formats day and month according to locale', () => {
+  expect(returnDayMonth(2022, 1, 1, LocalesEnum.ru)).toBe('1 Февр.');
+  expect(returnDayMonth(2022, 1, 10, LocalesEnum.ru)).toBe('10 Февр.');
+  expect(returnDayMonth(2022, 0, 1, LocalesEnum.ru)).toBe('1 Янв.');
+  expect(returnDayMonth(2022, 0, 10, LocalesEnum.ru)).toBe('10 Янв.');
 
-  expect(returnDayMonth(2022, 1, 1, LocalesEnum.en)).toBe("Feb 1");
-  expect(returnDayMonth(2022, 1, 10, LocalesEnum.en)).toBe("Feb 10");
-  expect(returnDayMonth(2022, 0, 1, LocalesEnum.en)).toBe("Jan 1");
-  expect(returnDayMonth(2022, 0, 10, LocalesEnum.en)).toBe("Jan 10");
+  expect(returnDayMonth(2022, 1, 1, LocalesEnum.en)).toBe('Feb 1');
+  expect(returnDayMonth(2022, 1, 10, LocalesEnum.en)).toBe('Feb 10');
+  expect(returnDayMonth(2022, 0, 1, LocalesEnum.en)).toBe('Jan 1');
+  expect(returnDayMonth(2022, 0, 10, LocalesEnum.en)).toBe('Jan 10');
 });

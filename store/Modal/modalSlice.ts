@@ -1,44 +1,33 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 import {
   IBasketItem,
-  IOrderItem,
-} from "../../components/PAGES/Basket/BasketPageContainer";
-import { ImageType, VideoType } from "../Posts/postByIdSlice";
-
-type LOGIN = "LOGIN";
-type ORDER = "ORDER";
-type ORDER_SUCCESS = "ORDER_SUCCESS";
-type EDIT_ORDER = "EDIT_ORDER";
-type REGISTER = "REGISTER";
-type RESET_PASSWORD = "RESET_PASSWORD";
-type REQUEST = "REQUEST";
-type NONE = "";
-type SUCCESS = "SUCCESS";
-type REGISTER_PERSONAL_DATA = "REGISTER_PERSONAL_DATA";
-type LANGUAGE_SELECTION = "LANGUAGE_SELECTION";
-type LOCATION_SELECTION = "LOCATION_SELECTION";
-type PERFORMER_DATA = "PERFORMER_DATA";
-type SEARCH = "SEARCH";
-type PURCHASE = "PURCHASE";
-type GET_PERFORMER_PHONE = "GET_PERFORMER_PHONE";
+} from '../../components/PAGES/Basket/BasketPageContainer';
+import { ImageType, VideoType } from '../Posts/postByIdSlice';
 
 export type modalContentType =
-  | LOGIN
-  | SUCCESS
-  | REGISTER
-  | ORDER
-  | PURCHASE
-  | ORDER_SUCCESS
-  | NONE
-  | REQUEST
-  | GET_PERFORMER_PHONE
-  | LANGUAGE_SELECTION
-  | LOCATION_SELECTION
-  | REGISTER_PERSONAL_DATA
-  | RESET_PASSWORD
-  | EDIT_ORDER
-  | SEARCH
-  | PERFORMER_DATA;
+  | 'LOGIN'
+  | 'SUCCESS'
+  | 'REGISTER'
+  | 'ORDER'
+  | 'PURCHASE'
+  | 'ORDER_SUCCESS'
+  | ''
+  | 'REQUEST'
+  | 'GET_PERFORMER_PHONE'
+  | 'LANGUAGE_SELECTION'
+  | 'LOCATION_SELECTION'
+  | 'REGISTER_PERSONAL_DATA'
+  | 'PERFORMER_RESET_PASSWORD'
+  | 'RESET_PASSWORD'
+  | 'EDIT_ORDER'
+  | 'SEARCH'
+  // | 'PERFORMER_DATA'
+  | 'REGISTER_PERFORMER'
+  | 'PERFORMER_LOGIN'
+  | 'ADMIN_LOGIN'
+  | 'PERFORMER_REGISTER_PERSONAL_DATA'
+  | 'FEEDBACK_FORM'
+  | 'PERFORMER_ORDER_INFO';
 
 export interface ModalState {
   open: boolean;
@@ -80,7 +69,7 @@ export interface ISetOrderData {
 }
 
 export const modalSlice = createSlice({
-  name: "modal",
+  name: 'modal',
   initialState,
   reducers: {
     toggleModalOff: (state) => {

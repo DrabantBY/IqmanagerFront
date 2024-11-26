@@ -1,41 +1,77 @@
-import { CheckCircleIcon, CheckIcon } from "@heroicons/react/outline";
-import { useTranslation } from "next-i18next";
-import { useRouter } from "next/router";
-import { useDispatch } from "react-redux";
-import { toggleModalOff } from "../../../../store/Modal/modalSlice";
-import ModalWrapper from "../../Components/ModalWrapper";
+import { CheckIcon } from '@heroicons/react/outline';
+import { useTranslation } from 'next-i18next';
+import { useRouter } from 'next/router';
+import { useDispatch } from 'react-redux';
+import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
+import { toggleModalOff } from '../../../../store/Modal/modalSlice';
+import { useOrderDrawerActions } from '../../../PAGES/Posts/model/slice/orderDrawerSlice';
+import Button from '../../../UI/Buttons/Button';
+import ModalWrapper from '../../Components/ModalWrapper';
 
 const OrderSuccess = () => {
   const dispatch = useDispatch();
   const router = useRouter();
+
+  const isMobile = useDeviceDetect();
+  const { setIsOrderDrawerOpen } = useOrderDrawerActions();
+
   const handleGoToBasket = () => {
-    dispatch(toggleModalOff());
-    router.push("/basket");
+    if (isMobile) {
+      setIsOrderDrawerOpen(false);
+    }
+    if (!isMobile) {
+      dispatch(toggleModalOff());
+    }
+    router.push('/basket');
   };
   const handleCloseModal = () => {
-    dispatch(toggleModalOff());
+    if (isMobile) {
+      setIsOrderDrawerOpen(false);
+    }
+    if (!isMobile) {
+      dispatch(toggleModalOff());
+    }
   };
-  const { t } = useTranslation("modals");
-  return (
-    <ModalWrapper>
-      <div className="relative flex flex-col items-center justify-center h-full w-full min-h-[500px]">
-        <div className="h-24 w-24 rounded-full bg-green-400 sm:h-36 sm:w-36 flex items-center justify-center">
-          <CheckIcon className="h-16 w-16 sm:h-20 sm:w-20 text-white" />
+
+  const { t } = useTranslation('modals');
+
+  const OrderSuccessContent = () => {
+    return (
+      <div className="relative flex flex-col items-center justify-center h-full w-full min-h-[200px] pt-2">
+        <div className="h-18 w-18 rounded-full bg-iqGreen sm:h-36 sm:w-36 flex items-center justify-center">
+          <CheckIcon className="h-20 w-20 text-white" />
         </div>
-        <div className="mt-12 w-full">
-          <div className="text-base mt-6 mb-16">{t("order-success")}</div>
-          <div className="flex w-full justify-center space-x-4 mt-6">
-            <button onClick={handleGoToBasket} className="btn-primary">
-              {t("see-orders")}
-            </button>
-            <button onClick={handleCloseModal} className="btn-secondary">
-              {t("stay")}
-            </button>
-          </div>
+        <div className="flex w-full justify-center items-center gap-x-2 mt-6">
+          <Button
+            type="button"
+            onClick={handleGoToBasket}
+            title={t('see-orders')}
+            style="FANCY"
+            overwriteBtnStyle="w-[50%]"
+          />
+          <Button
+            type="button"
+            onClick={handleCloseModal}
+            title={t('stay')}
+            style="FANCY"
+            overwriteBtnStyle="w-[50%]"
+          />
         </div>
       </div>
-    </ModalWrapper>
-  );
+    );
+  }
+
+  if (isMobile) {
+    return (
+      <OrderSuccessContent />
+    );
+  } else {
+    return (
+      <ModalWrapper>
+        <OrderSuccessContent />
+      </ModalWrapper>
+    );
+  }
 };
 
 export default OrderSuccess;

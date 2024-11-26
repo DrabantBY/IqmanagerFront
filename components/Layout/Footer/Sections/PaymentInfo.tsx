@@ -1,12 +1,12 @@
-import Image from "next/image";
+import Image from 'next/image';
 interface Props {
   title: string;
 }
 const PaymentInfo = (props: Props) => {
   const links = [
-    { title: "visa", img: "/footer/visa.webp" },
-    { title: "mastercard", img: "/footer/mastercard.webp" },
-    { title: "mir", img: "/footer/mir.webp" },
+    { title: 'visa', img: '/footer/visa.webp' },
+    { title: 'mastercard', img: '/footer/mastercard.webp' },
+    { title: 'mir', img: '/footer/mir.webp' },
   ];
   return (
     <div className="flex flex-col p-4 lg:p-0  md:max-w-fit justify-between md:justify-start  md:border-none">

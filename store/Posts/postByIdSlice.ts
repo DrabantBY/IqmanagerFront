@@ -1,9 +1,10 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { HYDRATE } from "next-redux-wrapper";
-import { LocalesEnum } from "../../components/Modal/LanguageAndLocation/LanguageSelection";
-import { CurrencyEnum } from "../../utils/currency/getCurrencyIcon";
-import { BreadcrumbEntry } from "../Categories/categoriesByIdSlice";
-import { AppThunk } from "../store";
+import { createSlice } from '@reduxjs/toolkit';
+import { HYDRATE } from 'next-redux-wrapper';
+import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
+import { CLIENT_SERVER_BASE } from '../../consts/url';
+import { CurrencyEnum } from '../../utils/currency/getCurrencyIcon';
+import { BreadcrumbEntry } from '../Categories/categoriesByIdSlice';
+import { AppThunk } from '../store';
 
 const initialState: PostByIdState = {
   postData: null,
@@ -11,7 +12,7 @@ const initialState: PostByIdState = {
   error: null,
 };
 export const postByIdSlice = createSlice({
-  name: "postById",
+  name: 'postById',
 
   initialState,
 
@@ -43,10 +44,10 @@ export const fetchPostById =
           loading: true,
           error: null,
           data: null,
-        })
+        }),
       );
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/post/${id}?lg=${language}`
+        `${CLIENT_SERVER_BASE}/api/post/${id}?lg=${language}`,
       );
       const data: IndividualPost = await res.json();
 
@@ -55,7 +56,7 @@ export const fetchPostById =
           data: data,
           error: null,
           loading: false,
-        })
+        }),
       );
     } catch (error) {
       dispatch(
@@ -63,7 +64,7 @@ export const fetchPostById =
           error: `failed to fetch post by id ${id}`,
           loading: false,
           data: null,
-        })
+        }),
       );
     }
   };
@@ -90,37 +91,37 @@ export type ConditionsType = {
 };
 
 export enum DeliveryTypes {
-  NO_DELIVERY = "NO_DELIVERY",
-  FREE_UNLIMITED = "FREE_UNLIMITED",
-  FREE_LIMITED_KILOMETER = "FREE_LIMITED_KILOMETER", // если выехал за радиукс плата за км
-  FREE_LIMITED_FIXED = "FREE_LIMITED_FIXED", // если выехал за радиукс плата фикс
-  PER_KILOMETER = "PER_KILOMETER", //  плата за км
-  FIXED = "FIXED",
-  FIXED_AND_PER_KILOMETER = "FIXED_AND_PER_KILOMETER", // фикс + за км
-  FIXED_PLUS_FIXED = "FIXED_PLUS_FIXED", // платная + плата фикс при выезде за радиус
+  NO_DELIVERY = 'NO_DELIVERY',
+  FREE_UNLIMITED = 'FREE_UNLIMITED',
+  FREE_LIMITED_KILOMETER = 'FREE_LIMITED_KILOMETER', // если выехал за радиукс плата за км
+  FREE_LIMITED_FIXED = 'FREE_LIMITED_FIXED', // если выехал за радиукс плата фикс
+  PER_KILOMETER = 'PER_KILOMETER', //  плата за км
+  FIXED = 'FIXED',
+  FIXED_AND_PER_KILOMETER = 'FIXED_AND_PER_KILOMETER', // фикс + за км
+  FIXED_PLUS_FIXED = 'FIXED_PLUS_FIXED', // платная + плата фикс при выезде за радиус
 }
 
 export enum PostTypes {
-  SERVICES = "SERVICES",
-  RENT = "RENT",
-  TRANSPORT = "TRANSPORT",
-  PRODUCT = "PRODUCT",
+  SERVICES = 'SERVICES',
+  RENT = 'RENT',
+  TRANSPORT = 'TRANSPORT',
+  PRODUCT = 'PRODUCT',
 }
 export enum PaymentTypes {
-  FIX = "FIX",
-  PEOPLE = "PEOPLE",
-  HOURS = "HOURS",
-  HOURS_AND_FIX = "HOURS_AND_FIX",
+  FIX = 'FIX',
+  PEOPLE = 'PEOPLE',
+  HOURS = 'HOURS',
+  HOURS_AND_FIX = 'HOURS_AND_FIX',
 }
 export enum PaymentMethods {
-  SBERBANK = "SBERBANK",
-  BANK_ACCOUNT = "BANK_ACCOUNT",
-  MANDARINPAY = "MANDARINPAY",
+  SBERBANK = 'SBERBANK',
+  BANK_ACCOUNT = 'BANK_ACCOUNT',
+  MANDARINPAY = 'MANDARINPAY',
 }
 
 export enum ExtraTypesEnum {
-  SELECT_SINGLE = "SELECT_SINGLE",
-  SELECT_MULTIPLE = "SELECT_MULTIPLE",
+  SELECT_SINGLE = 'SELECT_SINGLE',
+  SELECT_MULTIPLE = 'SELECT_MULTIPLE',
 }
 
 export type ExtraType = {
@@ -131,7 +132,7 @@ export type ExtraType = {
 };
 
 export type RatesAndServicesType = {
-  id: number;
+  id?: number;
   name: string;
   price: number;
   image: string;
@@ -140,10 +141,12 @@ export type ImageType = {
   id: number | string;
   path: string;
 };
+
 export type VideoType = {
   id: number;
   path: string;
 };
+
 export type PDFType = {
   id: number;
   path: string;
@@ -165,20 +168,20 @@ export interface IndividualPost {
   postType: PostTypes;
   paymentType: PaymentTypes;
   prepayment: number;
-  deliveryType: DeliveryTypes;
+  deliveryType?: DeliveryTypes;
   priceForDeliveryFix: number;
   priceForDeliveryKm: number;
   country: string;
   region: string;
   city: string | null;
   performerId: number;
-  imagesSet: ImageType[];
-  videoSet: VideoType[];
+  imagesSet?: ImageType[];
+  videoSet?: VideoType[];
   pdfSet: PDFType[];
   extra: ExtraType[];
   comments: CommentType[];
-  conditions: ConditionsType;
-  history: BreadcrumbEntry[];
+  conditions?: ConditionsType;
+  history?: BreadcrumbEntry[];
 }
 
 interface PostByIdState {

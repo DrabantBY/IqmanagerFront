@@ -1,9 +1,9 @@
 //loc todo
 //seo todo
 
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import Head from "next/head";
-import CmsWrapper from "../components/PAGES/CMS/Wrapper/CmsWrapper";
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import Head from 'next/head';
+import CmsWrapper from '../components/PAGES/CMS/Wrapper/CmsWrapper';
 
 const Cmspage = () => {
   return (
@@ -22,11 +22,11 @@ export const getStaticProps = async ({ locale }) => {
   return {
     props: {
       ...(await serverSideTranslations(locale as string, [
-        "common",
-        "header",
-        "footer",
-        "sidebar",
-        "modals",
+        'common',
+        'header',
+        'footer',
+        'sidebar',
+        'modals',
       ])),
     },
   };

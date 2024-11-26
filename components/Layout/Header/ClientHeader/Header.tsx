@@ -1,19 +1,29 @@
-import { useEffect } from "react";
+import { useCallback, useEffect } from 'react';
 import {
   fetchHeaderData,
+  headerSlice,
+  Role,
   setBasketIds,
   setFavoritesIds,
   updateHeaderBasketAndFavs,
-} from "../../../../store/HeaderData/headerSlice";
-import { useDispatch, useSelector } from "react-redux";
-import { useRouter } from "next/router";
-import { AppState } from "../../../../store/store";
-import { toggleModalOn } from "../../../../store/Modal/modalSlice";
-import { checkLocalStorage } from "../../../../hooks/useCheckLocalStorage";
-import { getLSBasketIds } from "../../../../hooks/lsBasket/LSBasket";
-import { getLsFavoritesIds } from "../../../../hooks/lsFavorites/LSFavorites";
-import PerformerPromptHeader from "./PerformerPromptHeader";
-import { HeaderMain } from "./HeaderContents/HeaderMain";
+} from '../../../../store/HeaderData/headerSlice';
+import { useDispatch, useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
+import { AppState } from '../../../../store/store';
+import { toggleModalOn } from '../../../../store/Modal/modalSlice';
+import { checkLocalStorage } from '../../../../hooks/useCheckLocalStorage';
+import { getLSBasketIds } from '../../../../hooks/lsBasket/LSBasket';
+import { getLsFavoritesIds } from '../../../../hooks/lsFavorites/LSFavorites';
+import { HeaderMain } from './HeaderContents/HeaderMain';
+import { USER_ROLE } from '../../../../consts/localStorage';
+import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
+import { useAvatarDrawerActions } from '../../AvatarDropdown/model/slice/avatarDrawerSlice';
+import {
+  ADMIN_SERVER_BASE,
+  CLIENT_SERVER_BASE,
+  PERFORMER_SERVER_BASE,
+} from '../../../../consts/url';
+import { addNotification } from '../../../../store/Notifications/notificationsSlice';
 
 export type LocationType = {
   country: string;
@@ -26,11 +36,71 @@ const Header = () => {
   const router = useRouter();
   const currentURL = router.asPath;
   const dispatch = useDispatch();
-  const headerData = useSelector((state: AppState) => state.header);
-  const isLoggedIn = headerData.isLoggedIn;
+
+  const isMobile = useDeviceDetect();
+  const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
+
+  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
+  const headerName = useSelector((state: AppState) => state.header.data.name);
+  const role = useSelector((state: AppState) => state.header.data.role);
+  const isBlocked = useSelector(
+    (state: AppState) => state.header.data.blockStatus,
+  );
+  const refetchBasketToggle = useSelector(
+    (state: AppState) => state.header.refetchBasketToggle,
+  );
+
   // Initial load: fetches data. If fails, set header data to the data in localStorage inside fetchHeaderData
+
+  const handleLogout = useCallback(async (baseURL) => {
+    try {
+      const res = await fetch(`${baseURL}/api/logout`, {
+        method: 'POST',
+        credentials: 'include',
+      });
+      if (res.ok) {
+        dispatch(headerSlice.actions.clearHeader());
+        router.push('/');
+        document.cookie = 'userRole=; path=/; max-age=0';
+      }
+    } catch (error) {
+      dispatch(addNotification({ message: 'Ошибка', styles: 'ERROR' }));
+    }
+  }, [dispatch, router]);
+
   useEffect(() => {
-    dispatch(fetchHeaderData());
+    const baseUrl =
+      role === 'ROLE_USER'
+        ? `${CLIENT_SERVER_BASE}`
+        : role === 'ROLE_PERFORMER'
+          ? `${PERFORMER_SERVER_BASE}`
+          : `${ADMIN_SERVER_BASE}`;
+
+    if (isBlocked) {
+      dispatch(
+        addNotification({
+          message: 'Вы заблокированы на этом сайте',
+          styles: 'ERROR',
+        }),
+      );
+      handleLogout(baseUrl);
+      return;
+    }
+  }, [isBlocked, role, dispatch, handleLogout]);
+
+  useEffect(() => {
+    let userRole = localStorage.getItem(USER_ROLE);
+    if (userRole) {
+      try {
+        if (Array.isArray(userRole)) {
+          userRole = JSON.parse(userRole);
+        }
+      } catch {
+        console.log('Error parsing userRole');
+      }
+    }
+
+    dispatch(fetchHeaderData(userRole as Role));
   }, [dispatch]);
 
   useEffect(() => {
@@ -41,25 +111,47 @@ const Header = () => {
   }, [dispatch, isLoggedIn]);
 
   useEffect(() => {
-    if (isLoggedIn && !headerData.data.name) {
-      dispatch(toggleModalOn("REGISTER_PERSONAL_DATA"));
+    if (isLoggedIn && !headerName && !isMobile) {
+      if (role === 'ROLE_PERFORMER') {
+        dispatch(toggleModalOn('PERFORMER_REGISTER_PERSONAL_DATA'));
+      } else if (role === 'ROLE_USER') {
+        dispatch(toggleModalOn('REGISTER_PERSONAL_DATA'));
+      } else {
+        return;
+      }
+    } else if (isLoggedIn && !headerName && isMobile) {
+      if (role === 'ROLE_PERFORMER') {
+        setDrawerChildren('PERFORMER_REGISTER_PERSONAL_DATA');
+        setIsDrawerOpen(true);
+      } else if (role === 'ROLE_USER') {
+        setDrawerChildren('REGISTER_PERSONAL_DATA');
+        setIsDrawerOpen(true);
+      } else {
+        return;
+      }
     }
-  }, [dispatch, headerData.data.name, isLoggedIn, currentURL]);
+  }, [
+    dispatch,
+    headerName,
+    role,
+    isLoggedIn,
+    currentURL,
+    isMobile,
+    setDrawerChildren,
+    setIsDrawerOpen,
+  ]);
 
   // refetch basket ids and favs in header if basketToggle changes
   useEffect(() => {
-    if (headerData.refetchBasketToggle === 0) {
+    if (refetchBasketToggle === 0) {
       return;
     }
     dispatch(updateHeaderBasketAndFavs());
-  }, [dispatch, headerData.refetchBasketToggle]);
+  }, [dispatch, refetchBasketToggle]);
 
   return (
     <>
-      <PerformerPromptHeader />
-      <header
-        className={`bg-white  border-b flex justify-center items-center h-16 w-full font-inter`}
-      >
+      <header>
         <HeaderMain />
       </header>
     </>

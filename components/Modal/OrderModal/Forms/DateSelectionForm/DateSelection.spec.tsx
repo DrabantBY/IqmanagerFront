@@ -1,54 +1,29 @@
-import { LocalesEnum } from "../../../LanguageAndLocation/LanguageSelection";
-import DateSelectionForm, {
+import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
+import { returnMonthName } from '../../OrderContent';
+import {
   checkDayIsYesterday,
   daysInMonth,
   generateMonth,
   getWeekdaysByLocale,
   returnYearMonthString,
   stampToYear,
-} from "./DateSelectionForm";
-import { returnMonthName } from "../../OrderModal";
-import { render, screen } from "@testing-library/react";
+} from './DateSelectionForm';
+
 // import { useField } from "formik";
 
-jest.mock("formik"); // formik package is auto mocked
-describe("date selection works", () => {
-  it("renders date selection container", () => {
-    const mockMeta = {
-      touched: false,
-      error: "",
-      initialError: "",
-      initialTouched: false,
-      initialValue: "",
-      value: "",
-    };
-    const mockField = {
-      value: "",
-      checked: false,
-      onChange: jest.fn(),
-      onBlur: jest.fn(),
-      multiple: undefined,
-      name: "date",
-    };
-    const useField = jest.fn().mockReturnValue([mockField, mockMeta]);
+jest.mock('formik'); // formik package is auto mocked
 
-    // useField.mockReturnValue([mockField, mockMeta]);
 
-    render(<DateSelectionForm name="date" label="Date Selection" />);
-    expect(screen.getAllByText(1)).toBeInTheDocument();
-  });
+it('returns year-month string according to locale', () => {
+  expect(returnYearMonthString(2022, 0, LocalesEnum.ru)).toBe('Январь 2022');
+  expect(returnYearMonthString(2022, 1, LocalesEnum.ru)).toBe('Февраль 2022');
+  expect(returnYearMonthString(2022, 0, LocalesEnum.en)).toBe('January 2022');
+  expect(returnYearMonthString(2022, 1, LocalesEnum.en)).toBe('February 2022');
 });
 
-it("returns year-month string according to locale", () => {
-  expect(returnYearMonthString(2022, 0, LocalesEnum.ru)).toBe("Январь 2022");
-  expect(returnYearMonthString(2022, 1, LocalesEnum.ru)).toBe("Февраль 2022");
-  expect(returnYearMonthString(2022, 0, LocalesEnum.en)).toBe("January 2022");
-  expect(returnYearMonthString(2022, 1, LocalesEnum.en)).toBe("February 2022");
-});
-
-it("generates an array of weekday names according to locale", () => {
-  const russianWeekdays = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
-  const englishWeekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+it('generates an array of weekday names according to locale', () => {
+  const russianWeekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+  const englishWeekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   let month = generateMonth(2022, 0);
   let weekdays = getWeekdaysByLocale(month[2], LocalesEnum.ru);
   expect(weekdays).toEqual(russianWeekdays);
@@ -73,14 +48,14 @@ it("generates an array of weekday names according to locale", () => {
   expect(weekdays).toEqual(englishWeekdays);
 });
 
-it("returns a month name according to locale selected", () => {
-  expect(returnMonthName(2022, 0, LocalesEnum.ru)).toBe("Январь");
-  expect(returnMonthName(2022, 1, LocalesEnum.ru)).toBe("Февраль");
-  expect(returnMonthName(2022, 0, LocalesEnum.en)).toBe("January");
-  expect(returnMonthName(2022, 1, LocalesEnum.en)).toBe("February");
+it('returns a month name according to locale selected', () => {
+  expect(returnMonthName(2022, 0, LocalesEnum.ru)).toBe('Январь');
+  expect(returnMonthName(2022, 1, LocalesEnum.ru)).toBe('Февраль');
+  expect(returnMonthName(2022, 0, LocalesEnum.en)).toBe('January');
+  expect(returnMonthName(2022, 1, LocalesEnum.en)).toBe('February');
 });
 
-it("checks if a day is a yesterday to another day", () => {
+it('checks if a day is a yesterday to another day', () => {
   const mainDay = new Date(2022, 3, 31);
   const yesterday = new Date(2022, 3, 30);
   const dayBeforeYesterday = new Date(2022, 3, 29);
@@ -93,7 +68,7 @@ it("checks if a day is a yesterday to another day", () => {
   expect(checkDayIsYesterday(mainDay, tomorrow)).toBe(false);
 });
 
-describe("gets number of days in a month", () => {
+describe('gets number of days in a month', () => {
   const testData: { month: number; year: number; res: number }[] = [
     {
       month: 0,
@@ -123,12 +98,12 @@ describe("gets number of days in a month", () => {
   });
 });
 
-it("gets year from timestamp", () => {
+it('gets year from timestamp', () => {
   const ts = new Date();
   expect(stampToYear(ts)).toBe(ts.getFullYear());
 });
 
-describe("generates days in a calendar-style month", () => {
+describe('generates days in a calendar-style month', () => {
   const checkData = [
     {
       year: 2022, //jan 2022

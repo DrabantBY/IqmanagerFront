@@ -1,17 +1,17 @@
-import React from "react";
+import React from 'react';
 
 interface Props {
   title: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
   styles?: string;
 }
 
 const ModalHeader = (props: Props) => {
   return (
     <div
-      className={`flex font-inter mb-8 mt-8 md:mt-0 text-3xl  items-center justify-between w-auto ${props.styles} `}
+      className={`pt-3 xl:mb-[49px] md:mb-[38px] sm:mb-6 xl:text-4xl md:text-[32px] sm:text-lg leading-[0.8] xl:tracking-[-0.72px] md:tracking-[-0.64px] sm:tracking-[-0.36px] font-extrabold text-iqPurple text-center ${props.styles}`}
     >
-      <span className="mr-2">{props.title}</span>
+      <span>{props.title}</span>
       {props.children}
     </div>
   );

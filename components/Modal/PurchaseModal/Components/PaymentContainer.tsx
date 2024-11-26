@@ -1,31 +1,58 @@
-import { useTranslation } from "next-i18next";
-import { useRouter } from "next/router";
-import React from "react";
-import { formatPrice } from "../../../../utils/strings/formatPrice";
+import { nanoid } from '@reduxjs/toolkit';
+import { useRouter } from 'next/router';
+import React from 'react';
+import { formatPrice } from '../../../../utils/strings/formatPrice';
 import {
   IBasketItem,
   OrderStatusEnum,
-} from "../../../PAGES/Basket/BasketPageContainer";
-import FancyBtn from "../../../UI/Buttons/FancyBtn";
-import { LocalesEnum } from "../../LanguageAndLocation/LanguageSelection";
+} from '../../../PAGES/Basket/BasketPageContainer';
+import Button from '../../../UI/Buttons/Button';
+import { LocalesEnum } from '../../LanguageAndLocation/LanguageSelection';
+import { useCreatePaymentMutation } from '../api/paymentsApi';
+import { usePaymentActions } from '../model/slice/paymentSlice';
 
 const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
   const locale = useRouter().locale;
-  const { t } = useTranslation("modals");
+  const { push } = useRouter();
+  const paymentActions = usePaymentActions();
+
+  const [createPayment, { isLoading }] = useCreatePaymentMutation();
+
+  const handlePayment = async () => {
+
+    const key = nanoid();
+    try {
+      const result = await createPayment({
+        amount: {
+          // value: basketItem.status === OrderStatusEnum.WAITING_PAYMENT && basketItem.prepayment > 0 ? (basketItem.leftToPay / 100) * basketItem.prepayment : basketItem.leftToPay,
+          value: basketItem.leftToPay,
+          currency: basketItem.currency,
+        },
+        description: `${basketItem.name}+${basketItem.id_post}`,
+        idempotenceKey: key,
+        orderId: basketItem.id,
+      }).unwrap();
+    if(result.confirmation.type === 'redirect' && result.status === 'pending') {
+      await paymentActions.setField({ key: 'transactionId', value: result.id });
+      localStorage.setItem('transactionId', result.id);
+      push(result.confirmation.confirmation_url);
+    }
+    } catch (error) {
+      console.error('Ошибка при создании платежа:', error);
+    }
+  };
+  const title = 'Оплатить';
   return (
-    <div className="w-full h-auto py-8 my-4 border-t">
-      <div className="w-fit min-w-[280px] mx-auto">
-        <FancyBtn title={t("pay")} />
+    <div className="w-full py-4 my-4 border-t flex items-center justify-between gap-x-2">
+      <div className="w-fit min-w-[280px]">
+        <Button
+          type="button"
+          style="FANCY"
+          title={title}
+          onClick={handlePayment}
+          disabled={isLoading}
+        />
       </div>
-      {/* todo */}
-      {basketItem.prepayment > 0 &&
-        basketItem.status === OrderStatusEnum.WAITING_PAYMENT && (
-          <button className="btn-transparent my-2">{`Внести аванс (${formatPrice(
-            (basketItem.leftToPay / 100) * basketItem.prepayment,
-            basketItem.currency,
-            locale as LocalesEnum
-          )})`}</button>
-        )}
     </div>
   );
 };

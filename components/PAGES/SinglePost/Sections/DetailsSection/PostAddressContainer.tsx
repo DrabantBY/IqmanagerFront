@@ -1,7 +1,7 @@
 // TRANLATION DONE
 
-import { useTranslation } from "next-i18next";
-import FancyTable, { ITableEntry } from "../../../../UI/FancyTable/FancyTable";
+import { useTranslation } from 'next-i18next';
+import FancyTable, { ITableEntry } from '../../../../UI/FancyTable/FancyTable';
 
 interface Props {
   country: string | null;
@@ -10,23 +10,23 @@ interface Props {
   address: string | null;
 }
 const PostAddressContainer = ({ country, region, city, address }: Props) => {
-  const { t } = useTranslation("singlepost");
+  const { t } = useTranslation('singlepost');
   const formatWhereabouts = () => {
-    const c = country ? country : "";
-    const r = region ? region : "";
-    const ct = city ? city : "";
-    return [ct, r, c].filter((item) => item.length > 0).join(", ");
+    const c = country ? country : '';
+    const r = region ? region : '';
+    const ct = city ? city : '';
+    return [ct, r, c].filter((item) => item.length > 0).join(', ');
   };
   const formatData = () => {
     const data: ITableEntry[] = [];
     if (address) {
       data.push({
-        title: t("address"),
+        title: t('address'),
         values: [address],
       });
     }
     data.push({
-      title: t("region"),
+      title: t('region'),
       values: [formatWhereabouts()],
     });
     return data;
@@ -38,7 +38,7 @@ const PostAddressContainer = ({ country, region, city, address }: Props) => {
       disablePaddingX={true}
       noBold={true}
       data={formatData()}
-      tableHeader={t("location")}
+      tableHeader={t('location')}
       rowTitleStyle="DIM"
       tableStyle="mb-3"
     />

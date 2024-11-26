@@ -1,10 +1,10 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { HYDRATE } from "next-redux-wrapper";
-import { AppThunk } from "../store";
+import { createSlice } from '@reduxjs/toolkit';
+import { HYDRATE } from 'next-redux-wrapper';
+import { AppThunk } from '../store';
 
 export interface NotificationItem {
   message: string;
-  styles: "ERROR" | "SUCCESS" | "INFO";
+  styles: 'ERROR' | 'SUCCESS' | 'INFO';
   timeout?: number;
 }
 
@@ -21,7 +21,7 @@ interface IAddNotification {
 }
 
 export const notificationsSlice = createSlice({
-  name: "notifications",
+  name: 'notifications',
   initialState: {
     data: [],
     error: null,
@@ -35,7 +35,7 @@ export const notificationsSlice = createSlice({
       if (state.data.length > 0) {
         if (
           state.data.filter(
-            (item) => item.message === action.payload.data?.message
+            (item) => item.message === action.payload.data?.message,
           )
         ) {
           state.data = state.data.slice();
@@ -51,7 +51,7 @@ export const notificationsSlice = createSlice({
       // ...state,
       state.data = action.payload.data
         ? state.data.filter(
-            (item) => item.message !== action.payload.data.message
+            (item) => item.message !== action.payload.data.message,
           )
         : state.data;
       state.error = action.payload.error;
@@ -77,14 +77,14 @@ export const addNotification =
         notificationsSlice.actions.addNotification({
           data: message,
           error: null,
-        })
+        }),
       );
     } catch (error) {
       dispatch(
         notificationsSlice.actions.addNotification({
           data: null,
-          error: "Failed to add the notification",
-        })
+          error: 'Failed to add the notification',
+        }),
       );
     }
   };
@@ -97,14 +97,14 @@ export const removeNotification =
         notificationsSlice.actions.removeNotification({
           data: message,
           error: null,
-        })
+        }),
       );
     } catch (error) {
       dispatch(
         notificationsSlice.actions.removeNotification({
           data: null,
-          error: "Failed to remove the notification",
-        })
+          error: 'Failed to remove the notification',
+        }),
       );
     }
   };

@@ -1,0 +1,9 @@
+{
+  "singleQuote": true,
+  "bracketSpacing": true,
+  "useTabs": false,
+  "trailingComma": "all",
+  "semi": true,
+  "jsxSingleQuote": false,
+  "tabWidth": 2
+}

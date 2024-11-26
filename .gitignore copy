@@ -1,0 +1,7 @@
+node_modules
+.next
+
+
+# todo: comment this out
+# .env*
+/pages/test/index.tsx

@@ -6,7 +6,6 @@ import {
   mapPostType,
   PaymentTypeResponse,
   PostTypeResponse, 
-  SubcategoryResponse 
   } from "../../../../../../../NewPostForm/api/newPostFormApi";
 import { DeliveryType, PaymentType, PostType, Subcategory } from "../../../../../../../NewPostForm/model/types/post";
 import { Template } from "../../../../TemplatesSection/model/types/templateTypes";
@@ -249,7 +248,7 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
           label: mapDeliveryType[item],
         })),
     }),
-    getSubcategories: build.query<SubcategoryResponse[], { id: number }>({
+    getSubcategories: build.query<Subcategory[][], { id: number }>({
       query: ({ id }) => ({
         url: '/api/getPublishedCatalogCategories',
         method: 'GET',
@@ -257,11 +256,11 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
           templateId: id,
         },
       }),
-      transformResponse: (response: Subcategory[]) =>
-        response.map((item) => ({
-          value: item.id,
-          label: item.name,
-        })),
+      // transformResponse: (response: Subcategory[]) =>
+      //   response.map((item) => ({
+      //     value: item.id,
+      //     label: item.name,
+      //   })),
     }),
 
     getPostTypes: build.query<PostTypeResponse[], void | undefined>({

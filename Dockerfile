@@ -1,48 +1,19 @@
-# Base image
-FROM node:18-alpine AS base
+# Build stage
+FROM node:18.17.0-alpine AS builder
 WORKDIR /app
-
-# Install dependencies
-FROM base AS deps
-RUN apk add --no-cache libc6-compat
-COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* ./
-RUN \
-  if [ -f yarn.lock ]; then yarn install --frozen-lockfile --prefer-offline; \
-  elif [ -f package-lock.json ]; then npm ci --prefer-offline; \
-  elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm install --frozen-lockfile; \
-  else echo "Lockfile not found." && exit 1; \
-  fi
-
-# Build the app
-FROM base AS builder
-COPY --from=deps /app/node_modules ./node_modules
+COPY package*.json ./
+RUN npm install --production
 COPY . .
-RUN \
-  if [ -f yarn.lock ]; then yarn build; \
-  elif [ -f package-lock.json ]; then npm run build; \
-  elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm run build; \
-  else echo "Lockfile not found." && exit 1; \
-  fi
+RUN npm run build
 
-# Prepare the final image
-FROM base AS runner
-
-ENV NODE_ENV=production
-ENV NEXT_TELEMETRY_DISABLED=1
-
+# Production stage
+FROM node:18.17.0-alpine
+WORKDIR /app
+COPY --from=builder /app/next.config.js ./next.config.js
+COPY --from=builder /app/next-i18next.config.js ./next-i18next.config.js
 COPY --from=builder /app/public ./public
-COPY --from=builder /app/.next/standalone ./
-COPY --from=builder /app/.next/static ./.next/static
+COPY --from=builder /app/.next ./.next
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package.json ./package.json
 
-# Set permissions and ownership
-RUN addgroup --system --gid 1001 nodejs \
-    && adduser --system --uid 1001 nextjs \
-    && chown -R nextjs:nodejs /app/.next
-
-USER nextjs
-
-EXPOSE 3000
-ENV PORT 3000
-
-# Start the server
-CMD ["node", "server.js"]
+CMD ["npm", "run", "start"]

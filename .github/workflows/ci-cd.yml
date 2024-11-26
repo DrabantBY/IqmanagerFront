@@ -1,0 +1,61 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: self-hosted
+    strategy:
+      matrix: 
+        node-version: [ 22.x ]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Starting Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install dependencies
+        run: yarn install
+
+      - name: Build frontend
+        run: yarn build
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.TOKEN_GITHUB }}
+
+      - name: Build Docker Image
+        run: docker build -t ghcr.io/iqmanagersite/iqmanager-front:latest .
+
+      - name: Push Docker Image
+        run: docker push ghcr.io/iqmanagersite/iqmanager-front:latest
+
+      # - name: Deploy frontend via SSH
+      #   env:
+      #     SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      #   run: |
+      #     mkdir -p ~/.ssh
+      #     echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+      #     chmod 600 ~/.ssh/id_rsa
+      #     ssh-keyscan -H 91.197.98.105 >> ~/.ssh/known_hosts
+
+      #     # Pull latest frontend image
+      #     ssh -i ~/.ssh/id_rsa iq@91.197.98.105 << 'EOF'
+      #       docker pull ghcr.io/iqmanagersite/iqmanager-front:latest
+      #       docker stop iqmanager-front || true
+      #       docker rm iqmanager-front || true
+      #       docker run -d -p 80:80 --name iqmanager-front ghcr.io/iqmanagersite/iqmanager-front:latest
+      #     EOF

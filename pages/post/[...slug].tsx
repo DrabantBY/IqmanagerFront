@@ -1,0 +1,99 @@
+//loc ok
+//seo ok
+
+import React from "react";
+import { AppState, wrapper } from "../../store/store";
+import { connect, useSelector } from "react-redux";
+import { LoaderMain } from "../../components/UI/Loaders/LoaderMain";
+import { fetchPostById } from "../../store/Posts/postByIdSlice";
+import PostPageContainer from "../../components/PAGES/SinglePost/PostPageContainer";
+import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import ErrorContainer from "../../components/UI/Errors/ErrorContainer";
+import { EmojiSadIcon } from "@heroicons/react/outline";
+import { LocalesEnum } from "../../components/Modal/LanguageAndLocation/LanguageSelection";
+import Head from "next/head";
+
+const Posts = ({ seoData }: Props) => {
+  const post = useSelector((state: AppState) => state.postById);
+
+  return (
+    <>
+      <Head>
+        {seoData ? (
+          <React.Fragment>
+            <title>{seoData.title}</title>
+            <meta name="keywords" content={seoData.keyword} />
+            <link rel="canonical" href={seoData.canonical} />
+            <meta name="description" content={seoData.description} />
+          </React.Fragment>
+        ) : post && post.postData ? (
+          <React.Fragment>
+            <title>{post.postData.name}</title>
+            <meta name="description" content={post.postData.title} />
+          </React.Fragment>
+        ) : (
+          <></>
+        )}
+      </Head>
+      {post.loading && <LoaderMain />}
+      {post.error && (
+        <ErrorContainer title="Что-то пошло не так" icon={<EmojiSadIcon />} />
+      )}
+      {post && post.postData && (
+        <div className="flex flex-col items-center w-full h-auto min-h-screen ">
+          <PostPageContainer post={post.postData} />
+        </div>
+      )}
+    </>
+  );
+};
+
+export default connect((state: AppState) => state)(Posts);
+
+export const getServerSideProps = wrapper.getServerSideProps(
+  (store) =>
+    async ({ query, locale }) => {
+      const id = parseInt(query.slug[0]);
+      await store.dispatch(
+        fetchPostById(id || id === 0 ? id : -1, locale as LocalesEnum)
+      );
+
+      let seoData;
+      try {
+        const seoDataRes = await fetch(
+          `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/seoPost/${id}`
+        );
+        seoData = await seoDataRes.json();
+      } catch (error) {
+        console.log(error);
+      }
+
+      return {
+        props: {
+          ...(await serverSideTranslations(locale, [
+            "common",
+            "header",
+            "footer",
+            "modals",
+            "sidebar",
+            "singlepost",
+          ])),
+          seoData: seoData ? seoData : null,
+        },
+      };
+    }
+);
+
+interface Props {
+  seoData: {
+    title: string; //ok
+    description: string; //ok
+    keyword: string; //ok
+    canonical: string; //ok
+
+    postId: number; //not needed
+    id: number; // not needed
+    robot: string; // not needed
+    contentType: string; // not needed
+  };
+}

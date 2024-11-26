@@ -1,0 +1,18 @@
+{
+  "main-link": "Home",
+  "categories-link": "Categories",
+  "search": "Search",
+  "error-without-status": "An error occurred on the server",
+  "login": "Log In",
+  "title": "Home | IQManager",
+  "description": "English selected",
+  "stay-on-ru": "Мой язык русский",
+  "stay-on-en": "Stay on the English version",
+  "start-searching": "Start searching",
+  "formatted-price": "from ###price###",
+  "found-search-results": "Number of results",
+  "no-search-results": "Nothing found",
+  "show-all-search-results": "Show all",
+  "history": "History",
+  "clear-history": "Clear history"
+}

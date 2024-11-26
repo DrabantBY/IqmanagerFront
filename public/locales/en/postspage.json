@@ -1,0 +1,23 @@
+{
+  "sort-type": "Sort",
+  "results-plural": "Results",
+  "cheap-first": "Price up",
+  "expensive-first": "Price down",
+  "rating-up": "Rating up",
+  "rating-down": "Rating down",
+  "parameters": "Parameters",
+  "price": "Price",
+  "from": "from",
+  "to": "to",
+  "rating": "Rating",
+  "apply-btn": "Apply",
+  "reset-btn": "Reset",
+  "see-more": "See more",
+  "order-verb": "Order",
+  "ordered": "Ordered",
+  "page-not-exists": "Page does not exist",
+  "no-results-found": "No results found. Try adjusting your parameters",
+  "number": "Number",
+  "location": "Location",
+  "translate-verb": "Translate"
+}

@@ -1,0 +1,42 @@
+import React, { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { removeNotification } from "../../../store/Notifications/notificationsSlice";
+
+interface Props {
+  message: string;
+  styles: "ERROR" | "SUCCESS" | "INFO";
+}
+const SingleNotification = ({ message, styles }: Props) => {
+  const dispatch = useDispatch();
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      dispatch(removeNotification({ message: message, styles: styles }));
+    }, 3000);
+    return () => {
+      clearTimeout(timer);
+    };
+  });
+  const returnStyle = (style: "ERROR" | "SUCCESS" | "INFO") => {
+    switch (style) {
+      case "ERROR":
+        return "bg-black text-white shadow-lg";
+      case "SUCCESS":
+        return "bg-green-400 text-white shadow-green-300";
+      case "INFO":
+        return "bg-indigo-400 text-white shadow-sky-300";
+      default:
+        return "bg-indigo-400 text-white shadow-sky-300";
+    }
+  };
+  return (
+    <div
+      className={`w-80 z-[1000] h-auto ${returnStyle(
+        styles
+      )} opacity-100 shadow-md text-center pointer-events-auto animate-popup rounded-md mb-4 md:mr-8 flex items-center justify-center  font-medium text-base p-8`}
+    >
+      {message}
+    </div>
+  );
+};
+
+export default SingleNotification;

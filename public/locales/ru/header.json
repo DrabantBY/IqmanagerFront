@@ -1,0 +1,11 @@
+{
+  "main-link": "Главная",
+  "categories-link": "Категории",
+  "search": "Поиск",
+  "error-without-status": "An error occurred on the server",
+  "login": "Войти",
+  "title": "Главная | IQManager",
+  "description": "Выбран русский язык",
+  "stay-on-ru": "Мой язык русский",
+  "stay-on-en": "Stay on the English version"
+}

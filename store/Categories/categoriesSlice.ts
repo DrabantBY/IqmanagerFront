@@ -1,0 +1,96 @@
+import { createSlice } from "@reduxjs/toolkit";
+import { HYDRATE } from "next-redux-wrapper";
+import { LocalesEnum } from "../../components/Modal/LanguageAndLocation/LanguageSelection";
+import { AppState, AppThunk } from "../store";
+
+export interface Category {
+  id: number;
+  idParent: number;
+  itsEnd: boolean;
+  image: string;
+  categoryNames: string;
+  blurImage: string;
+}
+
+interface CategoriesState {
+  categoriesList: Category[];
+  loading: boolean;
+  error: string | null;
+}
+
+const initialState: CategoriesState = {
+  error: null,
+  loading: false,
+  categoriesList: null,
+};
+
+export const categoriesSlice = createSlice({
+  name: "categories",
+
+  initialState,
+
+  reducers: {
+    setCategories: (
+      state,
+      action: {
+        payload: {
+          error: string;
+          loading: boolean;
+          categoriesList: Category[];
+        };
+      }
+    ) => {
+      return action.payload;
+    },
+  },
+
+  extraReducers: {
+    [HYDRATE]: (state, action) => {
+      // console.log("HYDRATE", state, action.payload);
+      return {
+        ...state,
+        ...action.payload.categories,
+      };
+    },
+  },
+});
+
+export const fetchCategories =
+  (language: LocalesEnum): AppThunk =>
+  async (dispatch) => {
+    try {
+      dispatch(
+        categoriesSlice.actions.setCategories({
+          loading: true,
+          error: null,
+          categoriesList: [],
+        })
+      );
+
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/?lg=${
+          language ? language : "ru"
+        }`
+      );
+      const data = await res.json();
+
+      dispatch(
+        categoriesSlice.actions.setCategories({
+          categoriesList: data,
+          error: null,
+          loading: false,
+        })
+      );
+    } catch (error) {
+      dispatch(
+        categoriesSlice.actions.setCategories({
+          error: "failed to fetch categories",
+          loading: false,
+          categoriesList: [],
+        })
+      );
+    }
+  };
+
+export const getCategories = () => (state: AppState) =>
+  state?.[categoriesSlice.name].categoriesList;

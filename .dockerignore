@@ -19,5 +19,6 @@ pnpm-debug.log
 
 # Tests and reports
 coverage
-test
-*.spec.ts
+test/
+cypress/
+**/*.spec.ts

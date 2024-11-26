@@ -44,14 +44,8 @@ import AreaSelectionInput from './AreaSelectionInput.tsx/AreaSelectionInput';
 import { ExtraPostForm } from './ExtraPostForm';
 import IconButton from '@mui/material/IconButton';
 import { PERFORMER_SERVER_BASE } from '../../../consts/url';
-import { VideoComponent } from '../../UI/VideoComponent/VideoComponent';
 import { VideoType } from '../../../store/Posts/postByIdSlice';
-import { nanoid } from '@reduxjs/toolkit';
-import Link from 'next/link';
-import { indexOf } from 'cypress/types/lodash';
 import ErrorMessages from './ErrorMessage';
-import CalendarSection from '../../PAGES/Backoffice/Sections/CalendarSection/CalendarSection';
-import PostCalendar from './PostCalendar/ui/PostCalendar';
 import { useCalendarsWithPostSelectQuery } from '../../PAGES/Backoffice/Sections/CalendarSection/model/api/calendarEventApi';
 import SubcategoriesComponent from './SubcategoriesComponent/SubcategoriesComponent';
 

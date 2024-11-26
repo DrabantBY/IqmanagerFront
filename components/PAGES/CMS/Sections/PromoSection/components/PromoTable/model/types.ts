@@ -1,5 +1,3 @@
-import { Dayjs } from 'dayjs';
-
 export interface PromoImageI {
   id: number;
   path: string;
@@ -8,7 +6,7 @@ export interface PromoImageI {
 export type PromoStatusI = "ACTIVE" | "INACTIVE";
 
 export interface PromoI {
-  date: string | Dayjs;
+  date: string;
   id: number;
   imagesSet: PromoImageI[];
   name: string;

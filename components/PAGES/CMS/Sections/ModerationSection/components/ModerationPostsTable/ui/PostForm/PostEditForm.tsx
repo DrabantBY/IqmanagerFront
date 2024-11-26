@@ -584,7 +584,7 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
                 </Typography>
               </Grid>
 
-              <Grid item container xs={12}>
+              {/* <Grid item container xs={12}>
                 {subcategories && subcategories.length > 0 &&
                   subcategories.map((subcategory) => (
                     <Grid item xs={12} key={subcategory.value}>
@@ -597,7 +597,7 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
                      </Grid>
                   ))
                 }
-              </Grid>
+              </Grid> */}
 
               <Grid item xs={12}>
                 <FormikSelectField

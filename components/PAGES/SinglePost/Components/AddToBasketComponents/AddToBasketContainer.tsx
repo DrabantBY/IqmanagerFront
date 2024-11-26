@@ -1,116 +1,156 @@
 // TRANSLATION DONE
-
-import { HeartIcon } from "@heroicons/react/outline";
-import { ShoppingCartIcon } from "@heroicons/react/solid";
-import { useTranslation } from "next-i18next";
-import { useRouter } from "next/router";
-import { useDispatch, useSelector } from "react-redux";
-import { useLikeButton } from "../../../../../hooks/userActions/useLikeButton";
-import { toggleModalOn } from "../../../../../store/Modal/modalSlice";
+import { useTranslation } from 'next-i18next';
+import { useRouter } from 'next/router';
+import { useEffect, useMemo } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { toggleModalOn } from '../../../../../store/Modal/modalSlice';
 import {
   ExtraTypesEnum,
   IndividualPost,
   PaymentTypes,
-} from "../../../../../store/Posts/postByIdSlice";
+} from '../../../../../store/Posts/postByIdSlice';
 import {
   selectedEventSlice,
   setSelectedEventId,
-} from "../../../../../store/SelectedEvent/selectedEventSlice";
-import { AppState } from "../../../../../store/store";
-import { formatPrice } from "../../../../../utils/strings/formatPrice";
-import { LocalesEnum } from "../../../../Modal/LanguageAndLocation/LanguageSelection";
-import FancyBtn from "../../../../UI/Buttons/FancyBtn";
-import FancyTable, { ITableEntry } from "../../../../UI/FancyTable/FancyTable";
+} from '../../../../../store/SelectedEvent/selectedEventSlice';
+import { AppState } from '../../../../../store/store';
+import { formatPrice } from '../../../../../utils/strings/formatPrice';
+import { LocalesEnum } from '../../../../Modal/LanguageAndLocation/LanguageSelection';
+import NewOrderModal from '../../../../Modal/OrderModal/OrderModal';
+import { mapPaymentType } from '../../../../NewPostForm/api/newPostFormApi';
+import Button from '../../../../UI/Buttons/Button';
+import FancyTable, { ITableEntry } from '../../../../UI/FancyTable/FancyTable';
 
 interface Props {
   post: IndividualPost;
 }
 
 const AddToBasketContainer = ({ post }: Props) => {
-  const { t } = useTranslation("singlepost");
+  const { t } = useTranslation('singlepost');
   const locale = useRouter().locale;
   const dispatch = useDispatch();
-  const header = useSelector((state: AppState) => state.header);
-  const isLoggedIn = header.isLoggedIn;
-  const postInFavorites = header.data.favoritesIds.includes(post.id);
+
   const selectedEvent = useSelector((state: AppState) => state.selectedEvent);
-  const handleToggleOrderModal = () => {
+  const role = useSelector((state: AppState) => state.header.data.role);
+
+  useEffect(() => {
     if (post.id !== selectedEvent.id) {
       dispatch(selectedEventSlice.actions.reset());
     }
     dispatch(setSelectedEventId(post.id));
-    dispatch(toggleModalOn("ORDER"));
-  };
-  const { handleLikeClick } = useLikeButton();
+
+  }, [selectedEvent, dispatch, post.id]);
+
+  // const handleToggleOrderModal = () => {
+  //   if (post.id !== selectedEvent.id) {
+  //     dispatch(selectedEventSlice.actions.reset());
+  //   }
+  //   dispatch(setSelectedEventId(post.id));
+  //   dispatch(toggleModalOn('ORDER'));
+  // };
+  // const { handleLikeClick } = useLikeButton();
 
   const handleShowPhoneNumber = () => {
-    dispatch(toggleModalOn("GET_PERFORMER_PHONE"));
+    dispatch(toggleModalOn('GET_PERFORMER_PHONE'));
   };
 
-  const returnPriceString = () => {
+  const services = useMemo(() => {
+    return selectedEvent.extras
+      .filter((item) => item.type === ExtraTypesEnum.SELECT_MULTIPLE)
+  }, [selectedEvent.extras]);
+
+  const returnBasePriceString = () => {
+    let basePrice = post.price;
     if (
       selectedEvent.extras.filter(
-        (item) => item.type === ExtraTypesEnum.SELECT_SINGLE
+        (item) => item.type === ExtraTypesEnum.SELECT_SINGLE,
       ).length > 0
     ) {
       const selectedTariffPrice = selectedEvent.extras.filter(
-        (item) => item.type === ExtraTypesEnum.SELECT_SINGLE
-      )[0].ratesAndServices[0].price;
+        (item) => item.type === ExtraTypesEnum.SELECT_SINGLE,
+      )[0].ratesAndServices[0]?.price;
 
+      basePrice = selectedTariffPrice;
       return `${formatPrice(
-        selectedTariffPrice,
+        basePrice,
+        // selectedTariffPrice,
         post.currency,
-        locale as LocalesEnum
+        locale as LocalesEnum,
       )}${
         post.paymentType === PaymentTypes.HOURS ||
         post.paymentType === PaymentTypes.HOURS_AND_FIX
-          ? `/${t("hour")}`
-          : ""
+          ? `/${t('hour')}`
+          : ''
       } `;
     }
     if (post.paymentType === PaymentTypes.FIX) {
-      return `${formatPrice(post.price, post.currency, locale as LocalesEnum)}`;
+      return `${formatPrice(
+        basePrice,
+        // post.price,
+        post.currency,
+        locale as LocalesEnum)}`;
     }
     if (post.paymentType === PaymentTypes.HOURS_AND_FIX) {
       return `${formatPrice(
-        post.price,
+        basePrice,
+        // post.price,
         post.currency,
-        locale as LocalesEnum
-      )}/${t("hour")}`;
+        locale as LocalesEnum,
+      )}/${t('hour')}`;
     }
     if (post.paymentType === PaymentTypes.PEOPLE) {
       return `${formatPrice(
-        post.price,
+        basePrice,
+        // post.price,
         post.currency,
-        locale as LocalesEnum
-      )} ${t("per-person")}`;
+        locale as LocalesEnum,
+      )} ${t('per-person')}`;
     }
     if (post.paymentType === PaymentTypes.HOURS) {
       return `${formatPrice(
-        post.price,
+        basePrice,
+        // post.price,
         post.currency,
-        locale as LocalesEnum
-      )}/${t("hour")}`;
+        locale as LocalesEnum,
+      )}/${t('hour')}`;
     }
+  };
+
+  const extrasPrices = () => {
+    let extrasPrice = 0;
+    if (
+      selectedEvent.extras.filter(
+        (item) => item.type === ExtraTypesEnum.SELECT_MULTIPLE,
+      ).length > 0
+    ) {
+      selectedEvent.extras
+        .filter((item) => item.type === ExtraTypesEnum.SELECT_MULTIPLE)
+        .forEach((largeExtra) => {
+          largeExtra.ratesAndServices.forEach(
+            (extra) => (extrasPrice += extra.price),
+          );
+        });
+    }
+    return formatPrice(extrasPrice, post.currency, locale as LocalesEnum);
   };
 
   const tarifName = (() => {
     const selectedTarif = selectedEvent.extras.filter(
-      (item) => item.type === ExtraTypesEnum.SELECT_SINGLE
+      (item) => item.type === ExtraTypesEnum.SELECT_SINGLE,
     );
     if (selectedTarif.length > 0) {
       if (
         selectedTarif[0].ratesAndServices &&
         selectedTarif[0].ratesAndServices.length === 1
       )
-        return selectedTarif[0].ratesAndServices[0].name;
+        return selectedTarif[0].ratesAndServices[0]?.name;
     }
-    return "";
+    return '';
   })();
   const extraNames = (() => {
     const list: string[] = [];
     const selectedExtras = selectedEvent.extras.filter(
-      (item) => item.type === ExtraTypesEnum.SELECT_MULTIPLE
+      (item) => item.type === ExtraTypesEnum.SELECT_MULTIPLE,
     );
     if (selectedExtras.length > 0) {
       selectedExtras.forEach((item) => {
@@ -124,30 +164,38 @@ const AddToBasketContainer = ({ post }: Props) => {
   })();
   const getRatesTableData = () => {
     const data: ITableEntry[] = [];
-    if (tarifName.length > 0) {
+    if (tarifName?.length > 0) {
       data.push({
-        title: t("rate"),
+        title: t('rate'),
         values: [tarifName],
       });
     }
     if (extraNames.length > 0) {
       data.push({
-        title: t("services"),
+        title: t('services'),
         values: extraNames,
       });
     }
+
     return data;
   };
 
   return (
-    <div className="flex flex-col  p-6 lg:px-8 bg-white">
-      <div className="flex flex-col shrink-0">
-        <div className="w-full">
-          <div className="text-base text-slate-500/80">{t("price")}</div>
-          <div className="text-base font-medium text-blue-500">
-            {returnPriceString()}
-          </div>
+    <div id="ADD_TO_BASKET" className="flex flex-col gap-y-6">
+      <div className="flex flex-col shrink-0 gap-y-1">
+        <div className="text-lg font-medium text-iqPurple">{t('price')}</div>
+        <div className="text-lg font-medium bg-clip-text text-transparent bg-iqGradient">
+          <span>Базовая стоимость:</span> <span className='text'>{returnBasePriceString()}</span>
         </div>
+        <div className="text-lg font-medium bg-clip-text text-transparent bg-iqGradient">
+          <span>Тип оплаты:</span> <span className='text'>{mapPaymentType[post.paymentType]}</span>
+        </div>
+
+        {services.length > 0 && (
+          <div className="text-lg font-medium bg-clip-text text-transparent bg-iqGradient">
+            <span>Стоимость услуг:</span> <span className='text'>{extrasPrices()}</span>
+          </div>
+        )}
       </div>
       {getRatesTableData().length > 0 && (
         <FancyTable
@@ -155,36 +203,25 @@ const AddToBasketContainer = ({ post }: Props) => {
           compact={true}
           disablePaddingX={true}
           data={getRatesTableData()}
+          noBold
         />
       )}
       {/* SEPARATION */}
-      <div className="w-full border-b border-slate-200 my-3" />
+      <div className="w-full border-b border-slate-200" />
       {/* SEPARATION */}
-
-      <div className={`flex w-full  justify-center items-center`}>
-        <FancyBtn title={t("order-verb")} onClick={handleToggleOrderModal}>
-          <ShoppingCartIcon className="h-5 w-5 mr-2 text-white" />
-        </FancyBtn>
-        <button className="ml-4">
-          <HeartIcon
-            className={`h-7 w-7 ${
-              postInFavorites
-                ? "fill-rose-500/80 text-rose-500/80"
-                : "hover:text-rose-400 text-slate-500/80"
-            }
-          `}
-            onClick={() => handleLikeClick(post.id)}
-          />
-        </button>
-      </div>
-      <div className="mt-2 w-full flex justify-center">
-        <button
-          onClick={handleShowPhoneNumber}
-          className="btn-transparent w-fit"
-        >
-          {t("get-performer-phone")}
-        </button>
-      </div>
+      {role === 'ROLE_USER' && (
+        <>
+          <NewOrderModal />
+          <div className="w-full flex justify-center">
+            <Button
+              onClick={handleShowPhoneNumber}
+              style="TRANSPARENT"
+              title={t('get-performer-phone')}
+              overwriteBtnStyle="w-fit"
+            />
+          </div>
+        </>
+      )}
     </div>
   );
 };

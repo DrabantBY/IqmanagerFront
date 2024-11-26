@@ -1,20 +1,19 @@
-import { useTranslation } from "next-i18next";
+// import { useTranslation } from 'next-i18next';
 import {
   IndividualPost,
   PostTypes,
-} from "../../../../../store/Posts/postByIdSlice";
-import DeliveryContainer from "./DeliveryContainer";
-import PostAddressContainer from "./PostAddressContainer";
-import PricingContainer from "./PricingContainer";
+} from '../../../../../store/Posts/postByIdSlice';
+import DeliveryContainer from './DeliveryContainer';
+import PostAddressContainer from './PostAddressContainer';
+import PricingContainer from './PricingContainer';
 
 interface Props {
   post: IndividualPost;
 }
 const DetailsSection = ({ post }: Props) => {
-  const { t } = useTranslation("singlepost");
+  // const { t } = useTranslation('singlepost');
   return (
-    <>
-      <h2 className="subheader mt-0 mb-4 font-medium">{t("details")}</h2>
+    <div className="w-full md:rounded-iqL sm:rounded-iqM bg-white p-6">
       <PricingContainer post={post} />
       <PostAddressContainer
         address={post.address}
@@ -23,7 +22,7 @@ const DetailsSection = ({ post }: Props) => {
         region={post.region}
       />
       {post.postType !== PostTypes.RENT && <DeliveryContainer post={post} />}
-    </>
+    </div>
   );
 };
 

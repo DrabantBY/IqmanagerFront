@@ -1,17 +1,18 @@
-import { Dialog, Transition } from "@headlessui/react";
-import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/outline";
-import { XCircleIcon } from "@heroicons/react/solid";
-import Image from "next/image";
+import { Dialog, Transition } from '@headlessui/react';
+import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/outline';
+import { XCircleIcon } from '@heroicons/react/solid';
+import clsx from 'clsx';
+import Image from 'next/image';
 import React, {
   Dispatch,
   Fragment,
   SetStateAction,
   useEffect,
   useState,
-} from "react";
-import { ImageType } from "../../store/Posts/postByIdSlice";
-import fallbackBase64Img from "../../utils/fallbackBase64Img";
-import ImageWindow from "./ImageWindow";
+} from 'react';
+import { ImageType } from '../../store/Posts/postByIdSlice';
+import fallbackBase64Img from '../../utils/fallbackBase64Img';
+import ImageWindow from './ImageWindow';
 
 interface Props {
   showImagesModal: boolean;
@@ -40,7 +41,7 @@ export const ImagesModal = ({
   }
 
   const keyDown = (e: KeyboardEvent) => {
-    if (e.code === "ArrowLeft") {
+    if (e.code === 'ArrowLeft') {
       const nextImageIndex = currentImage - 1;
       if (nextImageIndex < 0) {
         setCurrentImage(images.length - 1);
@@ -48,7 +49,7 @@ export const ImagesModal = ({
         setCurrentImage(nextImageIndex);
       }
     }
-    if (e.code === "ArrowRight") {
+    if (e.code === 'ArrowRight') {
       const nextImageIndex = currentImage + 1;
       if (nextImageIndex > images.length - 1) {
         setCurrentImage(0);
@@ -60,21 +61,32 @@ export const ImagesModal = ({
 
   useEffect(() => {
     if (showImagesModal) {
-      document.addEventListener("keydown", keyDown);
+      document.addEventListener('keydown', keyDown);
     }
     return () => {
       if (showImagesModal) {
-        document.removeEventListener("keydown", keyDown);
+        document.removeEventListener('keydown', keyDown);
       }
     };
   });
+
+  const handlePrevImage = () => {
+    if (currentImage === 0) {
+      setCurrentImage(images.length - 1);
+    } else {
+      setCurrentImage(currentImage - 1);
+    }
+  };
+  const handleNextImage = () => {
+    setCurrentImage((currentImage + 1) % images.length);
+  };
 
   return (
     <>
       <Transition appear show={showImagesModal} as={Fragment}>
         <Dialog
           as="div"
-          className="fixed inset-0 z-50 overflow-y-auto "
+          className="fixed inset-0 z-50 overflow-y-auto"
           onClose={closeModal}
         >
           <Dialog.Overlay className="fixed inset-0 bg-slate-50" />
@@ -107,36 +119,31 @@ export const ImagesModal = ({
               leaveFrom="opacity-100 scale-100"
               leaveTo="opacity-0 scale-95"
             >
-              <div
-                className={`inline-flex  w-full h-auto flex-col justify-center items-center transition-all transform relative`}
-              >
+              <div className="inline-flex w-full h-auto flex-col justify-center items-center transition-all transform relative">
                 <button
-                  className={`absolute flex flex-col justify-center items-center rounded-full top-3 right-3 z-50`}
+                  className="absolute flex flex-col justify-center items-center rounded-full top-3 right-3 z-50"
                   onClick={closeModal}
                 >
-                  <XCircleIcon className="border-none fill-slate-600  hover:fill-slate-900 h-8 w-8" />
+                  <XCircleIcon className="border-none fill-slate-600 hover:stroke-white  hover:fill-iqPurple h-8 w-8" />
                 </button>
-                <div className="mt-32 md:mt-16 md:p-2 w-full h-full  flex flex-col items-center justify-center ">
+                <div className="mt-32 md:mt-16 md:p-2 w-full h-full  flex flex-col items-center justify-center">
                   {/* IMAGE */}
                   <ImageWindow currentImage={currentImage} images={images} />
                   {/* CONTROLS */}
-                  <div className="relative bg-slate-50 rounded-xl max-w-2xl  mt-10 bottom-0 md:px-0 w-full h-20 flex justify-between items-center">
+                  <div className="relative bg-slate-50 rounded-xl max-w-2xl mt-10 bottom-0 md:px-0 w-full h-20 flex justify-between items-center">
                     <ChevronLeftIcon
-                      onClick={() => {
-                        if (currentImage === 0) {
-                          setCurrentImage(images.length - 1);
-                        } else {
-                          setCurrentImage(currentImage - 1);
-                        }
-                      }}
+                      onClick={handlePrevImage}
                       // RELATIVE CONTAINER
-                      className={`${
-                        images.length > 1
-                          ? "opacity-100"
-                          : "opacity-20 pointer-events-none cursor-default"
-                      }text-black mx-3  h-10 w-10 p-1  cursor-pointer hover:bg-slate-100 rounded-full transition-colors duration-75 shrink-0`}
+                      className={clsx(
+                        {
+                          'opacity-100': images.length > 1,
+                          'opacity-20 pointer-events-none cursor-default':
+                            images.length <= 1,
+                        },
+                        'text-iqGradientColor mx-3 h-10 w-10 p-1 cursor-pointer hover:bg-slate-100 rounded-full transition-colors duration-75 shrink-0',
+                      )}
                     />
-                    <div className="w-full h-full flex items-center overflow-hidden relative ">
+                    <div className="w-full h-full flex items-center overflow-hidden relative">
                       {images.map((image, index) => (
                         <div
                           style={{
@@ -145,37 +152,39 @@ export const ImagesModal = ({
                             }px))`,
                             left: `50%`,
                           }}
-                          onClick={() => {
-                            setCurrentImage(index);
-                          }}
-                          className={`w-16 h-16  shrink-0 cursor-pointer absolute rounded-md overflow-hidden border-2 duration-300  transition-transform ${
-                            index === currentImage
-                              ? "border-sky-500"
-                              : "border-transparent"
-                          }`}
+                          onClick={() => setCurrentImage(index)}
+                          className={clsx(
+                            {
+                              'border-iqGradientColor': index === currentImage,
+                              'border-transparent': index !== currentImage,
+                            },
+                            'w-16 h-16 shrink-0 cursor-pointer absolute rounded-md overflow-hidden border-2 duration-300 transition-transform',
+                          )}
                           key={`modal-carousel-image-${image.path}-${index}`}
                         >
                           <div className="relative shrink-0 w-full h-full">
                             <Image
-                              src={`${process.env.NEXT_PUBLIC_SERVER_BASE}/api/downloadImage?key=${image.path}`}
+                              src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${image.path}`}
                               layout="fill"
                               objectFit="cover"
                               alt={`Photo ${image.id}`}
                               blurDataURL={fallbackBase64Img}
+                              placeholder="blur"
                             />
                           </div>
                         </div>
                       ))}
                     </div>
                     <ChevronRightIcon
-                      onClick={() => {
-                        setCurrentImage((currentImage + 1) % images.length);
-                      }}
-                      className={`${
-                        images.length > 1
-                          ? "opacity-100"
-                          : "opacity-20 pointer-events-none cursor-default"
-                      } text-black mx-3 h-10 w-10 p-1 cursor-pointer hover:bg-slate-100 rounded-full transition-colors duration-75 shrink-0`}
+                      onClick={handleNextImage}
+                      className={clsx(
+                        {
+                          'opacity-100': images.length > 1,
+                          'opacity-20 pointer-events-none cursor-default':
+                            images.length <= 1,
+                        },
+                        'text-iqGradientColor mx-3 h-10 w-10 p-1 cursor-pointer hover:bg-slate-100 rounded-full transition-colors duration-75 shrink-0',
+                      )}
                     />
                   </div>
                 </div>

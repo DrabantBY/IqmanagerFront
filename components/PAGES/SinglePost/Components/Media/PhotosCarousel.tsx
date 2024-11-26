@@ -1,11 +1,11 @@
-import Image from "next/image";
-import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/solid";
-import { ImageType } from "../../../../../store/Posts/postByIdSlice";
-import AspectImage from "../../../../UI/Images/AspectImage";
-import fallbackBase64Img from "../../../../../utils/fallbackBase64Img";
+import Image from 'next/image';
+import { ImageType } from '../../../../../store/Posts/postByIdSlice';
+// import AspectImage from '../../../../UI/Images/AspectImage';
+import fallbackBase64Img from '../../../../../utils/fallbackBase64Img';
+import clsx from 'clsx';
+import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/outline';
 
 interface Props {
-  alignment?: "HORIZONTAL" | "VERTICAL";
   media: ImageType[];
   currentPhoto?: number | null;
   setCurrentPhoto?: React.Dispatch<React.SetStateAction<number>>;
@@ -13,52 +13,46 @@ interface Props {
 
 const PhotosCarousel = ({
   media,
-  alignment = "HORIZONTAL",
   currentPhoto = null,
   setCurrentPhoto,
 }: Props) => {
+  const decrementCurrentIndex = () => {
+    setCurrentPhoto(currentPhoto === 0 ? 0 : currentPhoto - 1);
+  };
+  const incrementCurrentIndex = () => {
+    setCurrentPhoto(
+      currentPhoto === media.length - 1 ? media.length - 1 : currentPhoto + 1,
+    );
+  };
   return (
     <div
-      className={`${
-        alignment === "HORIZONTAL"
-          ? "h-16 mt-2 md:mt-8 w-full max-w-lg justify-between items-center  flex-row flex"
-          : "md:mr-8 lg:mr-2  h-[512px] w-16 flex-col items-center justify-between hidden md:flex"
-      }  shrink-0 `}
+      className={clsx(
+        'shrink-0 w-full flex-row items-center gap-x-3 justify-center flex',
+      )}
     >
       <div
-        className={`flex rotate-90 ${
-          currentPhoto < 1 ? "opacity-10 pointer-events-none" : "cursor-pointer"
-        }`}
-        onClick={() => {
-          setCurrentPhoto(currentPhoto === 0 ? 0 : currentPhoto - 1);
-        }}
+        className={clsx(
+          {
+            'opacity-10 pointer-events-none': currentPhoto < 1,
+            'cursor-pointer': currentPhoto >= 1,
+          },
+          'flex justify-center items-center w-[30px] h-[30px] rounded-full bg-iqBg hover:bg-iqGray transition-colors',
+        )}
+        onClick={decrementCurrentIndex}
       >
-        <ChevronLeftIcon className="h-10 w-10" />
+        <ArrowLeftIcon
+          strokeWidth={4}
+          className="h-[15px] w-[15px] stroke-iqGradientColor"
+        />
       </div>
 
-      <div
-        className={` ${
-          alignment === "HORIZONTAL"
-            ? "w-full h-full md:w-[416px] overflow-hidden"
-            : "w-16 h-[416px]  overflow-hidden"
-        } relative rounded-md ${
-          alignment === "HORIZONTAL" && media.length < 4
-            ? "justify-center"
-            : "justify-between"
-        } `}
-      >
+      <div className={clsx({}, 'relative w-[300px] h-[70px] overflow-hidden')}>
         <div
-          className={`absolute flex ${
-            alignment === "HORIZONTAL"
-              ? "w-auto h-full  flex-row"
-              : "w-16 h-auto  flex-col"
-          }`}
+          className={clsx(
+            'absolute flex w-full h-full flex-row gap-x-2 justify-center items-center',
+          )}
           style={{
-            transform: `${
-              alignment === "HORIZONTAL"
-                ? `translateX(-${80 * (currentPhoto - 2)}px)`
-                : `translateY(-${80 * (currentPhoto - 2)}px)`
-            }`,
+            // transform: `translateY(-${80 * (currentPhoto - 2)}px)`,
             transition: `0.3s ease`,
           }}
         >
@@ -70,38 +64,47 @@ const PhotosCarousel = ({
                 }
               }}
               key={`video-thumbnail-${index}`}
-              className={`
-              ${
-                (currentPhoto || currentPhoto === 0) &&
-                currentPhoto === index &&
-                "border-4 border-indigo-500"
-              }
-              ${
-                alignment === "HORIZONTAL"
-                  ? "h-full mx-2 first:ml-0  last:mr-0"
-                  : "w-full my-2 first:mt-2 last:mb-2 "
-              } cursor-pointer relative overflow-hidden  rounded-lg flex items-center justify-center`}
-            >
-              <AspectImage>
-                <Image
-                  className={`${
+              className={clsx(
+                {
+                  'border-2 border-iqPurple':
                     (currentPhoto || currentPhoto === 0) &&
-                    currentPhoto === index &&
-                    "scale-[1.15]"
-                  }`}
-                  blurDataURL={fallbackBase64Img}
-                  objectFit="cover"
-                  layout="fill"
-                  src={`${process.env.NEXT_PUBLIC_SERVER_BASE}/api/downloadImage?key=${item.path}`}
-                  alt="photo carousel preview"
-                />
-              </AspectImage>
+                    currentPhoto === index,
+                },
+                'w-[70px] h-[53px] cursor-pointer relative overflow-hidden rounded-[10px] flex items-center justify-center',
+              )}
+            >
+              {/* <AspectImage > */}
+              <Image
+                className={clsx(
+                  {
+                    'scale-[1.05]':
+                      (currentPhoto || currentPhoto === 0) &&
+                      currentPhoto === index,
+                  },
+                  'rounded-[10px]',
+                )}
+                blurDataURL={fallbackBase64Img}
+                placeholder="blur"
+                objectFit="cover"
+                objectPosition="top"
+                layout="fill"
+                src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${item.path}`}
+                alt="photo carousel preview"
+              />
+              {/* </AspectImage> */}
               <div
-                className={`transition-colors ${
-                  (currentPhoto || currentPhoto === 0) && index === currentPhoto
-                    ? "bg-transparent"
-                    : "bg-white/40"
-                }  absolute w-full h-full flex items-center justify-center hover:bg-transparent fill-indigo-800`}
+                className={clsx(
+                  {
+                    'bg-transparent':
+                      (currentPhoto || currentPhoto === 0) &&
+                      index === currentPhoto,
+                    'bg-white/40': !(
+                      (currentPhoto || currentPhoto === 0) &&
+                      index === currentPhoto
+                    ),
+                  },
+                  'transition-colors absolute w-full h-full flex items-center justify-center rounded-[10px] hover:bg-transparent fill-indigo-800',
+                )}
               ></div>
             </div>
           ))}
@@ -109,18 +112,19 @@ const PhotosCarousel = ({
       </div>
 
       <div
-        className={`flex rotate-90 ${
-          currentPhoto === media.length - 1
-            ? "opacity-10 pointer-events-none"
-            : "cursor-pointer"
-        }`}
-        onClick={() => {
-          setCurrentPhoto(
-            currentPhoto === media.length ? media.length : currentPhoto + 1
-          );
-        }}
+        className={clsx(
+          {
+            'opacity-10 pointer-events-none': currentPhoto === media.length - 1,
+            'cursor-pointer': currentPhoto !== media.length - 1,
+          },
+          'flex justify-center items-center w-[30px] h-[30px] rounded-full bg-iqBg hover:bg-iqGray transition-colors',
+        )}
+        onClick={incrementCurrentIndex}
       >
-        <ChevronRightIcon className="h-10 w-10" />
+        <ArrowRightIcon
+          strokeWidth={4}
+          className="h-[15px] w-[15px] stroke-iqGradientColor"
+        />
       </div>
     </div>
   );

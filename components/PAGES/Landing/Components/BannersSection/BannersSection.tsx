@@ -1,0 +1,163 @@
+import clsx from "clsx";
+import { useState } from "react";
+import SwipeableViews from "react-swipeable-views";
+import {autoPlay} from 'react-swipeable-views-utils';
+import { useGetBannersQuery } from "../../../../../store/api/imagesApi";
+import ErrorContainer from "../../../../UI/Errors/ErrorContainer";
+import { ArrowRight } from "../../../../UI/Icons";
+import { LoaderMain } from "../../../../UI/Loaders/LoaderMain";
+import st from './BannersSection.module.scss';
+
+export const BannersSection = () => {
+  const { data: banners, isLoading, error } = useGetBannersQuery();
+  const [currentBanner, setCurrentBanner] = useState(0);
+
+  const AutoPlaySwipeableViews = autoPlay(SwipeableViews);
+
+  // const banners = [
+  //   {
+  //     bannerBackgroundImage: 'child.png',
+  //     linkAddress: 'https://iqmanager.org/',
+  //     linkInscription: 'iqmanager.org',
+  //     linkPresence: true,
+  //     serialNumber: 0,
+  //     title: 'Детский праздник',
+  //   },
+  //   {
+  //     bannerBackgroundImage: 'svadby.png',
+  //     linkAddress: 'https://iqmanager.org/',
+  //     linkInscription: 'iqmanager.org',
+  //     linkPresence: true,
+  //     serialNumber: 1,
+  //     title: 'Свадьба',
+  //   },
+  //   {
+  //     bannerBackgroundImage: 'season.png',
+  //     linkAddress: 'https://iqmanager.org/',
+  //     linkInscription: 'iqmanager.org',
+  //     linkPresence: true,
+  //     serialNumber: 2,
+  //     title: "Сезонное мероприятие",
+  //   },
+  // ];
+
+  if (isLoading) {
+    return <LoaderMain/>;
+  }
+
+  if (error) {
+    return <ErrorContainer title="Произошла ошибка при загрузке баннеров"/>
+  }
+
+
+  const handleChangeIndex = (index: number) => {
+    setCurrentBanner(index);
+  };
+
+  return (
+    <section>
+      <div className="banners__container animate-fadein">
+        {banners && banners.length > 0 && (
+          <div className="relative flex flex-col items-center">
+            <AutoPlaySwipeableViews
+              index={currentBanner}
+              onChangeIndex={handleChangeIndex}
+              className="w-full h-full md:rounded-iqL sm:rounded-iqM animate-slideFromRight"
+              enableMouseEvents
+              interval={5000}
+            >
+              {banners.map((banner, index) => (
+              <div
+                key={`carousel-photo-${index}`}
+                className="relative select-none md:rounded-iqL sm:rounded-iqM overflow-hidden sm:w-full sm:h-[50vh] min-h-[229px] flex items-center justify-center"
+                style={{
+                  backgroundImage: `url(${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${banner.bannerBackgroundImage})`,
+                  // backgroundImage: `url(https://images.unsplash.com/photo-1729558598089-27f66be9603f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw4fHx8ZW58MHx8fHx8)`,
+                  backgroundPosition: 'center',
+                  backgroundRepeat: 'no-repeat',
+                  backgroundSize: 'cover',
+                }}
+              >
+                <h2 className="bigTitle left-10 top-10 absolute">
+                  {banner.title}
+                </h2>
+                <div className="absolute bottom-5 left-10 bg-opacity-70 bg-black text-white p-4 rounded">
+                  {banner.linkPresence && (
+                  <a
+                    href={banner.linkAddress}
+                    className="subtitle text-iqBg font-bold"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {banner.linkInscription}
+                  </a>
+                  )}
+                </div>
+              </div>
+              ))}
+            </AutoPlaySwipeableViews>
+
+            {/* DOTS UNDER THE MAIN PHOTO */}
+            {banners.length > 1 && (
+              <div className="flex absolute bottom-5 w-full h-10 items-center justify-center gap-x-2 max-w-[260px] sm:max-w-xs overflow-hidden">
+                {banners.map((i, index) => (
+                  <div
+                    onClick={() => handleChangeIndex(index)}
+                    key={`carousel-indicator-btn-${index}`}
+                    className={clsx(
+                      {
+                        'bg-iqDarkGradientColor': index === currentBanner,
+                        'bg-slate-300': index !== currentBanner,
+                      },
+                      'flex p-1 my-2 md:my-4  h-3 w-3 mx-3 rounded-full cursor-pointer transition-colors duration-300',
+                    )}
+                  ></div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+        {banners.length === 0 && (
+        <div className="flex md:gap-6 sm:gap-4 mt-20 animate-fadein">
+          <div
+            className={clsx(
+              st.bgImageDoubleGradient,
+              'title lg:w-4/12 md:w-2/6 sm:w-2/4 bg-iqGradient xl:rounded-iqXL md:rounded-iqL sm:rounded-iqM flex items-center xl:py-[121px] lg:py-[102px] lg:px-6 md:py-[66px] md:px-[18px] sm:py-[45px] sm:px-2',
+            )}
+          >
+            <h2 className="xl:w-[162px] md:w-[135px] sm:w-[81px] text-white">
+              Соберите праздник cами
+            </h2>
+          </div>
+          <div
+            className={clsx(
+              st.bgImageGradient,
+              'lg:w-8/12 md:w-4/6 sm:w-2/4 xl:rounded-iqXL md:rounded-iqL sm:rounded-iqM 2xl:px-6 2xl:py-[150px] xl:px-[130px] xl:py-[109px] lg:px-[115px] lg:py-[105px] md:px-[34px] md:py-[68px] sm:px-[7px] sm:py-[35px] items-center justify-center xl:gap-y-[35px] md:gap-y-[18px] sm:gap-y-3 gap-x-1 content-center flex text-center flex-wrap',
+            )}
+          >
+            <h2 className="title text-white xl:text-4xl md:text-[30px] sm:text-lg">
+              Выберите услугу
+            </h2>
+            <ArrowRight
+              width={40}
+              height={40}
+              className="shrink-0 xl:w-[40px] xl:h-[40px] md:w-[30px] md:h-[30px] sm:w-[20px] sm:h-[20px]"
+            />
+            <h2 className="title text-white xl:text-4xl md:text-[30px] sm:text-lg">
+              Закажите
+            </h2>
+            <ArrowRight
+              width={40}
+              height={40}
+              className="shrink-0 xl:w-[40px] xl:h-[40px] md:w-[30px] md:h-[30px] sm:w-[20px] sm:h-[20px]"
+            />
+            <h2 className="title text-white xl:text-4xl md:text-[30px] sm:text-lg">
+              Оплатите картой
+            </h2>
+          </div>
+        </div>
+        )}
+      </div>
+    </section>
+  );
+}

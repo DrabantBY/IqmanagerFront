@@ -1,10 +1,10 @@
-import { XCircleIcon } from "@heroicons/react/solid";
-import { useFormikContext } from "formik";
-import { useTranslation } from "next-i18next";
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { useWindowSize } from "../../../../hooks/useWindowSize";
-import { _arrayBufferToBase64 } from "./FormikSingleImageUploadField";
+import { XCircleIcon } from '@heroicons/react/solid';
+import { useFormikContext } from 'formik';
+import { useTranslation } from 'next-i18next';
+import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
+import { useWindowSize } from '../../../../hooks/useWindowSize';
+import { _arrayBufferToBase64 } from './FormikSingleImageUploadField';
 
 const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -36,9 +36,9 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
     const rect = refCopy.current.getBoundingClientRect();
     const scaleX = refCopy.current.width / rect.width; // relationship bitmap vs. element for x
     const scaleY = refCopy.current.height / rect.height; // relationship bitmap vs. element for y
-    const ctx = refCopy.current.getContext("2d");
-    ctx.strokeStyle = "#000000";
-    ctx.filter = "blur(0.1px)";
+    const ctx = refCopy.current.getContext('2d');
+    ctx.strokeStyle = '#000000';
+    ctx.filter = 'blur(0.1px)';
 
     ctx.moveTo(lastX, lastY);
     const handleMouseStart = (e: MouseEvent) => {
@@ -106,24 +106,24 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
       setLastY(null);
     };
     if (refCopy.current) {
-      refCopy.current.addEventListener("resize", handleResize);
-      refCopy.current.addEventListener("mousedown", handleMouseStart);
-      refCopy.current.addEventListener("mouseup", handleMouseEnd);
-      refCopy.current.addEventListener("mousemove", handleMouseMove);
-      refCopy.current.addEventListener("touchstart", handleTouchStart);
-      refCopy.current.addEventListener("touchend", handleTouchEnd);
-      refCopy.current.addEventListener("touchmove", handleTouchMove);
+      refCopy.current.addEventListener('resize', handleResize);
+      refCopy.current.addEventListener('mousedown', handleMouseStart);
+      refCopy.current.addEventListener('mouseup', handleMouseEnd);
+      refCopy.current.addEventListener('mousemove', handleMouseMove);
+      refCopy.current.addEventListener('touchstart', handleTouchStart);
+      refCopy.current.addEventListener('touchend', handleTouchEnd);
+      refCopy.current.addEventListener('touchmove', handleTouchMove);
     }
     return () => {
       if (refCopy.current) {
-        refCopy.current.removeEventListener("resize", handleResize);
+        refCopy.current.removeEventListener('resize', handleResize);
 
-        refCopy.current.removeEventListener("mousedown", handleMouseStart);
-        refCopy.current.removeEventListener("mouseup", handleMouseEnd);
-        refCopy.current.removeEventListener("mousemove", handleMouseMove);
-        refCopy.current.removeEventListener("touchstart", handleTouchStart);
-        refCopy.current.removeEventListener("touchend", handleTouchEnd);
-        refCopy.current.removeEventListener("touchmove", handleTouchMove);
+        refCopy.current.removeEventListener('mousedown', handleMouseStart);
+        refCopy.current.removeEventListener('mouseup', handleMouseEnd);
+        refCopy.current.removeEventListener('mousemove', handleMouseMove);
+        refCopy.current.removeEventListener('touchstart', handleTouchStart);
+        refCopy.current.removeEventListener('touchend', handleTouchEnd);
+        refCopy.current.removeEventListener('touchmove', handleTouchMove);
       }
     };
   }, [lastX, lastY, height, width, largeCanvas, needSkip, signature]);
@@ -146,13 +146,11 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
         setSignature(_arrayBufferToBase64(buf));
         setFieldValue(fieldName, blob);
       },
-      "image/png",
-      1
+      'image/png',
+      1,
     );
   };
-  console.log(canvasTouched);
-
-  const { t } = useTranslation("modals");
+  const { t } = useTranslation('modals');
 
   return (
     <>
@@ -160,36 +158,36 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
         <>
           <div
             className={`${
-              largeCanvas ? " w-full h-64 scale-150  " : "w-full h-64"
+              largeCanvas ? 'w-full h-64 scale-150' : 'w-full h-64'
             } cursor-crosshair group  bg-white transition-all relative border rounded`}
           >
             <div
               className={`absolute ${
-                canvasTouched ? "opacity-0" : "opacity-100"
+                canvasTouched ? 'opacity-0' : 'opacity-100'
               } group-hover:opacity-0 transition-opacity pointer-events-none text-slate-500/70 p-6 top-0 left-0 h-full w-full flex items-center justify-center`}
             >
-              {t("sign-mouse-finger")}
+              {t('sign-mouse-finger')}
             </div>
 
             <canvas ref={canvasRef} className="h-full bg-transparent w-full" />
             {largeCanvas && (
-              <div className="absolute  top-0 right-0 items-center animate-fadein flex justify-between">
+              <div className="absolute top-0 right-0 items-center animate-fadein flex justify-between">
                 <button
                   type="button"
                   onClick={() => {
                     setLargeCanvas(false);
                     setNeedSkip(true);
                   }}
-                  className=" text-[10px] mr-2 btn-transparent p-0"
+                  className="text-[10px] mr-2 btn-transparent p-0"
                 >
-                  {t("done-btn")}
+                  {t('done-btn')}
                 </button>
                 <button
                   type="button"
                   onClick={handleClearCanvas}
-                  className="text-[10px] mr-2 btn-transparent p-0 "
+                  className="text-[10px] mr-2 btn-transparent p-0"
                 >
-                  {t("clear")}
+                  {t('clear')}
                 </button>
                 <XCircleIcon
                   onClick={() => {
@@ -208,7 +206,7 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
               onClick={handleClearCanvas}
               className="btn-transparent"
             >
-              {t("clear")}
+              {t('clear')}
             </button>
             <button
               type="button"
@@ -218,7 +216,7 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
               }}
               className="hidden md:block btn-transparent"
             >
-              {t("magnify")}
+              {t('magnify')}
             </button>
           </div>
         </>
@@ -239,7 +237,7 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
           onClick={handleSaveSignature}
           className="btn-secondary animate-fadein w-full"
         >
-          {t("confirm")}
+          {t('confirm')}
         </button>
       )}
       {signature && (
@@ -249,7 +247,7 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
             className="btn-transparent"
             onClick={handleClearCanvas}
           >
-            {t("delete")}
+            {t('delete')}
           </button>
         </div>
       )}

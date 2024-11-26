@@ -1,11 +1,13 @@
 // TRANSLATION DONE
 
-import { useTranslation } from "next-i18next";
-import React, { useEffect, useState } from "react";
-import { useWindowSize } from "../../../../../hooks/useWindowSize";
-import ControlButtons from "./ControlButtons";
-import PriceRangeSection from "./PriceRangeSection";
-import RatingSection from "./RatingSection";
+import clsx from 'clsx';
+// import { useTranslation } from 'next-i18next';
+import React, { useEffect, useState } from 'react';
+import { useWindowSize } from '../../../../../hooks/useWindowSize';
+import ControlButtons from './ControlButtons';
+import DatePicker from './DatePicker';
+import PriceRangeSection from './PriceRangeSection';
+import RatingSection from './RatingSection';
 
 export type UserLocationType = {
   country: string;
@@ -14,7 +16,7 @@ export type UserLocationType = {
 };
 interface Props {
   pageOptions: {
-    sorting?: "su" | "pu" | "pd" | "sd" | "none";
+    sorting?: 'su' | 'pu' | 'pd' | 'sd' | 'none';
     currentPage: number;
     postsPerPage: number;
     searchValue?: string;
@@ -24,32 +26,34 @@ interface Props {
     country?: string;
     region?: string;
     city?: string;
+    date?: string;
   };
   // pageData?: PostsPageDataType;
   setShowMobileMenu: React.Dispatch<React.SetStateAction<boolean>>;
-  menuMode: "MOBILE" | "DESKTOP";
+  menuMode: 'MOBILE' | 'DESKTOP';
   linkForSubmit: string;
   linkForReset: string;
 }
 
 const PostsMenu = ({
   setShowMobileMenu,
-  menuMode,
+  // menuMode,
   linkForSubmit,
   pageOptions,
   linkForReset,
 }: Props) => {
   const { width } = useWindowSize();
-  const { t } = useTranslation("postspage");
+  // const { t } = useTranslation('postspage');
   const [minPrice, setMinPrice] = useState(() => {
-    return pageOptions.minPrice ? pageOptions.minPrice : null;
+    return pageOptions.minPrice ? pageOptions.minPrice : 500;
   });
   const [maxPrice, setMaxPrice] = useState(() => {
-    return pageOptions.maxPrice ? pageOptions.maxPrice : null;
+    return pageOptions.maxPrice ? pageOptions.maxPrice : 5000;
   });
   const [minStars, setMinStars] = useState(() => {
     return pageOptions.minStars;
   });
+  const [date, setDate] = useState<string | null>(null);
 
   useEffect(() => {
     if (width >= 768) {
@@ -58,47 +62,20 @@ const PostsMenu = ({
   }, [width, setShowMobileMenu]);
 
   return (
-    <div
-      className={`w-full p-4 md:p-0  ${
-        menuMode === "MOBILE"
-          ? "z-50 relative flex flex-col h-auto bg-white p-4"
-          : "h-auto sticky top-6"
-      } `}
-    >
-      <div className={`flex h-auto border-b items-start justify-between z-50`}>
-        <div
-          className={`text-base ${
-            menuMode === "MOBILE" ? "pt-4 pb-6 md:pb-4 " : "pb-5"
-          } font-medium flex h-full items-center`}
-        >
-          {t("parameters")}
-        </div>
-        {menuMode === "MOBILE" && (
-          <button
-            onClick={() => setShowMobileMenu(false)}
-            className={` flex flex-col h-10 w-10 justify-center items-center hover:bg-slate-100 rounded-full`}
-          >
-            <div
-              className={`h-0.5 w-7 my-1 rounded-full bg-black transition ease transform duration-100 rotate-45 translate-y-2.5 opacity-100`}
-            />
-            <div
-              className={`h-0.5 w-7 my-1 rounded-full bg-black transition ease transform duration-100 opacity-0`}
-            />
-            <div
-              className={`h-0.5 w-7 my-1 rounded-full bg-black transition ease transform duration-100 -rotate-45 -translate-y-2.5 opacity-100`}
-            />
-          </button>
-        )}
+    <div className="flex flex-col gap-y-2">
+      <div className={clsx('grid gap-2 lg:grid-cols-[auto_auto_auto] sm:grid-cols-1 md:grid-cols-2 items-center')}>
+        {/* PRICE */}
+        <PriceRangeSection
+          maxPrice={maxPrice}
+          minPrice={minPrice}
+          setMaxPrice={setMaxPrice}
+          setMinPrice={setMinPrice}
+        />
+        {/* RATING */}
+        <RatingSection minStars={minStars} setMinStars={setMinStars} />
+        {/* DATE */}
+        <DatePicker date={date} setDate={setDate} />
       </div>
-      {/* PRICE */}
-      <PriceRangeSection
-        maxPrice={maxPrice}
-        minPrice={minPrice}
-        setMaxPrice={setMaxPrice}
-        setMinPrice={setMinPrice}
-      />
-      {/* RATING */}
-      <RatingSection minStars={minStars} setMinStars={setMinStars} />
       {/* BUTTONS */}
       <ControlButtons
         maxPrice={maxPrice}
@@ -107,6 +84,8 @@ const PostsMenu = ({
         setMinPrice={setMinPrice}
         setMinStars={setMinStars}
         minStars={minStars}
+        date={date}
+        setDate={setDate}
         setShowMobileMenu={setShowMobileMenu}
         linkForSubmit={linkForSubmit}
         linkForReset={linkForReset}

@@ -1,22 +1,30 @@
-import { SearchIcon } from "@heroicons/react/outline";
-import { useTranslation } from "next-i18next";
-import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useWait } from "../../../../hooks/useWait";
-import { useGetBasketQuery } from "../../../../store/api/iqmApi";
-import { incrementBasketToggle } from "../../../../store/HeaderData/headerSlice";
-import { AppState } from "../../../../store/store";
-import TransparentBtn from "../../../UI/Buttons/TransparentBtn";
-import ErrorContainer from "../../../UI/Errors/ErrorContainer";
-import LoaderAbsolute from "../../../UI/Loaders/LoaderAbsolute";
-import BasketCard from "../BasketCard/BasketCard";
-import { OrderStatusEnum } from "../BasketPageContainer";
-import OrdersGrid from "../OrdersGrid";
+import { SearchIcon } from '@heroicons/react/outline';
+import { useTranslation } from 'next-i18next';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useWait } from '../../../../hooks/useWait';
+import { useGetBasketQuery } from '../../../../store/api/iqmApi';
+import { incrementBasketToggle } from '../../../../store/HeaderData/headerSlice';
+import { AppState } from '../../../../store/store';
+import Button from '../../../UI/Buttons/Button';
+import ErrorContainer from '../../../UI/Errors/ErrorContainer';
+import LoaderAbsolute from '../../../UI/Loaders/LoaderAbsolute';
+import BasketCard from '../BasketCard/BasketCard';
+import { OrderStatusEnum } from '../BasketPageContainer';
+import OrdersGrid from '../OrdersGrid';
 
 const RecentOrders = () => {
-  const header = useSelector((state: AppState) => state.header);
-  const isLoggedIn = header.isLoggedIn;
-  const { t } = useTranslation("basket");
+  const [currentPage, _] = useState(0);
+  const [ordersPerPage, setOrdersPerPage] = useState(10);
+  const basketIds = useSelector((state: AppState) => state.header.data.basketIds);
+  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
+  const userName = useSelector((state: AppState) => state.header.data.name);
+
+  const refetchBasketToggle = useSelector(
+    (state: AppState) => state.header.refetchBasketToggle,
+  );
+
+  const { t } = useTranslation('basket');
   const [currentTime, setCurrentTime] = useState(() => {
     return Number(new Date());
   });
@@ -24,7 +32,7 @@ const RecentOrders = () => {
   useEffect(() => {
     const interval = setInterval(
       () => setCurrentTime((val) => val + 1000),
-      1000
+      1000,
     );
     return () => {
       clearInterval(interval);
@@ -32,33 +40,34 @@ const RecentOrders = () => {
   }, []);
   const { wait } = useWait();
 
-  const {
-    data,
-    isLoading: loading,
-    isFetching,
-    error,
-  } = useGetBasketQuery(
+  const { data, isLoading, isFetching, error } = useGetBasketQuery(
     {
-      ids: isLoggedIn ? null : header.data.basketIds,
-      refetchToggle: header.refetchBasketToggle,
+      ids: isLoggedIn ? null : basketIds,
+      refetchToggle: refetchBasketToggle,
       orderStatuses: [
-        OrderStatusEnum.WAITING_EXECUTION,
         OrderStatusEnum.WAITING_PAYMENT,
         OrderStatusEnum.WAITING_PERFORMER,
         OrderStatusEnum.ADVANCE_PAID,
       ],
+      page: currentPage,
+      size: ordersPerPage,
     },
     {
       refetchOnMountOrArgChange: true,
       refetchOnFocus: true,
-    }
+    },
   );
-  const isLoading = loading || isFetching;
+
+  useEffect(()=>{
+    if(data?.size && data?.size > ordersPerPage){
+      setOrdersPerPage(data.size)
+    }
+  }, [data, ordersPerPage])
 
   // to no longer show orders which dateEvent is before now
   const filteredOrders =
-    data && data.length > 0
-      ? data
+    data && data.basket.length > 0
+      ? data.basket
           .filter((order) => {
             const remainingTime = () => {
               const offset = new Date().getTimezoneOffset() * 60 * 1000;
@@ -85,16 +94,32 @@ const RecentOrders = () => {
 
   return (
     <div className="w-full h-auto">
-      {data && data.length > 0 && (
-        <div className="flex w-fit items-baseline space-x-6">
-          <div className="text-sm w-full mb-6 text-slate-500/80">
-            {t("quantity")}: {filteredOrders.length}
+      <div>
+        <h3 className="boldText mb-4">Уважаемый(-ая) {userName},</h3>
+        <p className="smallText mb-4">
+          Ваша заявка отправлена исполнителю! Дождитесь, пожалуйста,
+          подтверждения по СМС и/или электронной почте. Подтверждение обычно
+          занимает не более часа. После этого зайдите снова в свой личный
+          кабинет и проверьте статусы заявок. Заявки со статусом
+          &quot;Отказано&quot; можно удалить и создать для них новый заказ, при
+          необходимости. Заявки, оставшиеся без ответа, будут аннулированы
+          автоматически. После ответов по всем заявкам и при наличии статусов
+          &quot;Подтверждено&quot; вам будет предложено оплатить заказ.
+        </p>
+      </div>
+      {data && data.basket.length > 0 && (
+        <div className="flex w-fit h-10 items-center mb-6 space-x-6">
+          <div className="smallText  text-iqGray">
+            {t('quantity')}: {filteredOrders.length}
           </div>
           <div>
-            <TransparentBtn
-              title={t("update")}
-              handleClick={handleUpdate}
-              loading={isLoading || isFetching}
+            {/* это кнопка обновить */}
+            <Button
+              style="TRANSPARENT"
+              title={t('update')}
+              onClick={handleUpdate}
+              isLoading={isFetching}
+              overwriteBtnStyle="w-fit h-fit px-0 "
             />
           </div>
         </div>
@@ -110,16 +135,16 @@ const RecentOrders = () => {
         </div>
       )}
       {((filteredOrders && filteredOrders.length < 1) ||
-        (data && data.length < 1)) &&
+        (data && data.basket.length < 1)) &&
         !wait && (
           <ErrorContainer
-            title={t("nothing-here")}
+            title={t('nothing-here')}
             icon={<SearchIcon />}
           ></ErrorContainer>
         )}
       {error && !wait && (
         <ErrorContainer
-          title={t("load-err")}
+          title={t('load-err')}
           icon={<SearchIcon />}
         ></ErrorContainer>
       )}

@@ -1,12 +1,13 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { PosterType } from "../../pages/posters";
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { CLIENT_SERVER_BASE } from '../../consts/url';
+import { PosterType } from '../../pages/posters';
 
 // Define a service using a base URL and expected endpoints
 export const footerApi = createApi({
-  reducerPath: "footerApi",
+  reducerPath: 'footerApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: process.env.NEXT_PUBLIC_SERVER_BASE,
-    credentials: "include",
+    baseUrl: CLIENT_SERVER_BASE,
+    credentials: 'include',
   }),
   endpoints: (builder) => ({
     getPosters: builder.query<PosterType[], null>({

@@ -1,7 +1,6 @@
-import CustomFormikCanvasInput from "../../Formik/Fields/CustomFormikCanvasInput";
-import { FormStepType, PerformerDataFormsEnum } from "../PerformerDataModal";
-import * as Yup from "yup";
-import { useTranslation } from "next-i18next";
+import CustomFormikCanvasInput from '../../Formik/Fields/CustomFormikCanvasInput';
+import * as Yup from 'yup';
+import { FormStepType, PerformerDataFormsEnum } from '../model/types/performerDataTypes';
 
 interface Props {
   debug?: boolean;
@@ -13,15 +12,16 @@ const SignatureForm = ({ debug = false }: Props) => {
     </>
   );
   const normalSchema = Yup.object().shape({
-    signature: Yup.mixed().required(),
+    signature: Yup.mixed().required("Поле обязательно к заполнению"),
   });
   const debugSchema = Yup.object().shape({
     signature: Yup.mixed().notRequired(),
   });
-  const { t } = useTranslation("modals");
+
+
   const data: FormStepType = {
     component,
-    header: t("your-signature"),
+    header: "Ваша подпись",
     step: PerformerDataFormsEnum.SIGNATURE,
     validationSchema: debug ? debugSchema : normalSchema,
   };

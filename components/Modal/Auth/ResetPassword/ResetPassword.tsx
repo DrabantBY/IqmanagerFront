@@ -1,109 +1,137 @@
-import { KeyIcon } from "@heroicons/react/outline";
-import { Formik, Form, Field } from "formik";
-import { useDispatch, useSelector } from "react-redux";
-import { toggleModalOn } from "../../../../store/Modal/modalSlice";
-import { addNotification } from "../../../../store/Notifications/notificationsSlice";
-import ModalHeader from "../../Components/ModalHeader";
-import ModalWrapper from "../../Components/ModalWrapper";
-import CustomFormikPasswordField from "../../Formik/Fields/CustomFormikPasswordField";
-import CustomFormikPhoneField from "../../Formik/Fields/CustomFormikPhoneField";
-import { FormikPhoneVerificationField } from "../RegistrationForm/RegistrationForm";
-import ResetPasswordModalFooter from "./ResetPasswordModalFooter";
-import * as Yup from "yup";
-import { AppState } from "../../../../store/store";
-import { useTranslation } from "next-i18next";
+import { Formik, Form, Field, FormikValues } from 'formik';
+import { useDispatch, useSelector } from 'react-redux';
+import { toggleModalOn } from '../../../../store/Modal/modalSlice';
+import { addNotification } from '../../../../store/Notifications/notificationsSlice';
+import ModalHeader from '../../Components/ModalHeader';
+import ModalWrapper from '../../Components/ModalWrapper';
+import CustomFormikPasswordField from '../../Formik/Fields/CustomFormikPasswordField';
+import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
 
-const ResetPassword = ({ showFooter = true, showHeader = true }) => {
+import ResetPasswordModalFooter from './ResetPasswordModalFooter';
+import * as Yup from 'yup';
+import { AppState } from '../../../../store/store';
+import { useTranslation } from 'next-i18next';
+import { phoneRegExp } from '../../../../consts/regex';
+import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
+import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
+import { CLIENT_SERVER_BASE } from '../../../../consts/url';
+import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
+import { CloseIcon } from '../../../UI/Icons';
+import { FormikPhoneVerificationField } from '../RegistrationForm/RegistrationFormGeneral';
+
+const ResetPassword = ({
+  showFooter = true,
+  showHeader = true,
+  showCloseIcon = true,
+}: {
+  showFooter?: boolean;
+  showHeader?: boolean;
+  showCloseIcon?: boolean;
+}) => {
   const dispatch = useDispatch();
-  const { t } = useTranslation("modals");
+  const { t } = useTranslation('modals');
+  const isMobile = useDeviceDetect();
+  const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
+  const { handleCancel } = useCancelFormAction();
+
   const modal = useSelector((state: AppState) => state.modal);
   const initialValues = {
-    phone: "",
-    password: "",
-    repeatPassword: "",
+    phone: '',
+    password: '',
+    repeatPassword: '',
     codeSent: false,
-    verificationCode: "",
+    verificationCode: '',
     passwordHidden: false,
   };
-  // const { resetForm } = useFormikContext();
-  const handleSubmit = async (values) => {
+
+  const handleSubmit = async (values: FormikValues, {resetForm}) => {
     try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/passwordReset`,
-        {
-          method: "POST",
-          credentials: "include",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            username: values.phone,
-            password: values.password,
-            code: values.verificationCode,
-          }),
-        }
-      );
+      const res = await fetch(`${CLIENT_SERVER_BASE}/api/passwordReset`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          username: values.phone,
+          password: values.password,
+          code: values.verificationCode,
+        }),
+      });
       if (res.ok) {
-        dispatch(toggleModalOn("SUCCESS"));
-        if (modal.open) {
-          setTimeout(() => dispatch(toggleModalOn("LOGIN")), 1000);
+        if (!isMobile) {
+          dispatch(toggleModalOn('SUCCESS'));
+          if (modal.open) {
+            setTimeout(() => dispatch(toggleModalOn('LOGIN')), 1000);
+          }
+        } else {
+          setIsDrawerOpen(true);
+          setDrawerChildren('LOGIN');
         }
-      } else {
         dispatch(
           addNotification({
-            message: t("pass-reset-fail"),
-            styles: "ERROR",
-          })
+            message: "Пароль успешно изменен",
+            styles: 'SUCCESS',
+          }),
         );
+        resetForm();
+      } else {
+        setIsDrawerOpen(false);
+        dispatch(
+          addNotification({
+            message: t('pass-reset-fail'),
+            styles: 'ERROR',
+          }),
+        );
+        resetForm();
       }
     } catch (error) {
       console.log(error);
     }
   };
   return (
-    <ModalWrapper shouldBeWide={true}>
-      {showHeader && (
-        <ModalHeader title={t("RESET-PASSWORD")}>
-          <KeyIcon className="h-7 w-7" />
-        </ModalHeader>
+    <ModalWrapper>
+      {showCloseIcon && isMobile && (<CloseIcon
+        onClick={handleCancel}
+        className="absolute top-[20px] right-[20px] cursor-pointer"
+        width={18}
+        height={18}
+        color="#CCCCCC"
+      />
       )}
-      <div className="max-w-sm">
+      {showHeader && (
+        <ModalHeader title={t('RESET-PASSWORD')}/>
+      )}
+      <div className="w-full">
         <Formik
           initialValues={initialValues}
           onSubmit={handleSubmit}
           validationSchema={Yup.object().shape({
             phone: Yup.string()
-              .required(t("field-required"))
-              .min(6, t("phone-error")),
+              .matches(phoneRegExp, 'Некорректный номер телефона')
+              .required('Поле Телефон обязательно для заполнения'),
             password: Yup.string()
-              .min(8, t("register-password-min"))
-              // .matches(/[a-zA-Z]/)
-              .required(t("field-required")),
+              .min(8, t('register-password-min'))
+              .required('Поле Пароль обязательно для заполнения'),
             repeatPassword: Yup.string()
-              .min(8, "")
-              // .matches(/[a-zA-Z]/)
-              .required(t("field-required"))
-              .oneOf([Yup.ref("password"), "", null], t("passwords-not-same")),
-            verificationCode: Yup.string().required(t("field-required")),
-            codeSent: Yup.bool().required(t("field-required")).isTrue(),
+              .min(8, '')
+              .required('Поле Пароль обязательно для заполнения')
+              .oneOf([Yup.ref('password'), '', null], t('passwords-not-same')),
+            verificationCode: Yup.string().required(
+              'Поле Код обязательно для заполнения',
+            ),
+            codeSent: Yup.bool().required(t('field-required')).isTrue(),
             passwordHidden: Yup.bool(),
           })}
         >
-          {({ errors, values, setFieldError, resetForm }) => {
+          {({ values }) => {
             return (
               <>
-                {/* {JSON.stringify(values, null, 2)} */}
-                {/* {registerError && (
-                <div className="w-full h-auto p-4 bg-red-500/80 mb-4 rounded flex items-center justify-center">
-                  <div className="text-white font-medium">{registerError}</div>
-                </div>
-              )} */}
                 <Form className="w-full">
-                  {/* {JSON.stringify(values, null, 2)} */}
                   <Field
                     component={CustomFormikPhoneField}
-                    name={"phone"}
-                    label={t("phone")}
+                    name={'phone'}
+                    label={t('phone')}
                     disabled={values.codeSent}
                   />
                   {values.phone && <FormikPhoneVerificationField />}
@@ -111,20 +139,18 @@ const ResetPassword = ({ showFooter = true, showHeader = true }) => {
                     <>
                       <Field
                         component={CustomFormikPasswordField}
-                        showPasswordFieldName={"showPassword"}
+                        showPasswordFieldName={'showPassword'}
                         showIndicator={true}
-                        name={"password"}
-                        label={t("password")}
-                        // disabled={values.codeSent}
+                        name={'password'}
+                        label={t('password')}
                       />
                       <Field
                         component={CustomFormikPasswordField}
-                        showPasswordFieldName={"showPassword"}
+                        showPasswordFieldName={'showPassword'}
                         hideControls={true}
                         showIndicator={true}
-                        name={"repeatPassword"}
-                        label={t("repeat-password")}
-                        // disabled={values.codeSent}
+                        name={'repeatPassword'}
+                        label={t('repeat-password')}
                       />
                     </>
                   )}

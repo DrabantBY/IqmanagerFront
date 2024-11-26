@@ -1,0 +1,178 @@
+import clsx from 'clsx';
+import { useTranslation } from 'next-i18next';
+import { useRouter } from 'next/router';
+import { useCallback, useMemo } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { adminRoles } from '../../../consts/adminRoles';
+import { ADMIN_SERVER_BASE, CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from '../../../consts/url';
+import { useDeviceDetect } from '../../../hooks/useDeviceDetect';
+import { headerSlice } from '../../../store/HeaderData/headerSlice';
+import { toggleModalOn } from '../../../store/Modal/modalSlice';
+import { addNotification } from '../../../store/Notifications/notificationsSlice';
+import { AppState } from '../../../store/store';
+import Drawer, { Anchor } from '../../UI/Drawer/Drawer';
+import { Dropdown } from '../../UI/Dropdown/Dropdown';
+import { UserIcon } from '../../UI/Icons';
+import { AvatarItem } from '../../UI/types/avatarItem';
+import st from './AvatarDropdown.module.scss';
+import {
+  getAdminDropdownItems,
+  getClientDropdownItems,
+  getInitialDropdownItems,
+  getPerformerDropdownItems,
+} from './model/libs/getAvatarItems';
+import { getDrawerChildren } from './model/libs/getDrawerChildren';
+import { useAvatarDrawerState } from './model/selectors/avatarDrawerselectors';
+import { useAvatarDrawerActions } from './model/slice/avatarDrawerSlice';
+
+const directions: Anchor[] = ['bottom'];
+
+interface AvatarDropdownProps {
+  className?: string;
+}
+
+export const AvatarDropdown = (props: AvatarDropdownProps) => {
+  const { className } = props;
+  const { t } = useTranslation('common');
+  const dispatch = useDispatch();
+  const isMobile = useDeviceDetect();
+  const {push} = useRouter();
+  const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
+
+  const { isOpen, children: drawerChildrenContent } = useAvatarDrawerState();
+
+  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
+  const headerDataName = useSelector(
+    (state: AppState) => state.header.data.name,
+  );
+  const userRole = useSelector((state: AppState) => state.header.data.role);
+
+  const isUserPerformer = userRole === 'ROLE_PERFORMER';
+  const isUserClient = userRole === 'ROLE_USER';
+  const isAdmin = Array.isArray(userRole) && userRole.some((role) => adminRoles.includes(role));
+
+  const userName = headerDataName || '';
+  const userRoleString = isUserPerformer
+    ? 'исполн.'
+    : isUserClient
+      ? 'заказчик'
+      : isAdmin
+        ? 'админ'
+        : '';
+
+  const userDropdownTitle = `${userName} (${userRoleString})`;
+
+    const handleGlobalDrawer = useCallback(
+      (isOpen: boolean) => {
+        dispatch(setIsDrawerOpen(isOpen));
+      },
+      [dispatch, setIsDrawerOpen],
+    );
+
+  const handleLoginBtn = useCallback(() => {
+    if (isMobile) {
+      setDrawerChildren('LOGIN');
+      setIsDrawerOpen(true);
+    } else {
+      dispatch(toggleModalOn('LOGIN'));
+    }
+  }, [dispatch, isMobile, setIsDrawerOpen, setDrawerChildren]);
+
+  const handleSignInBtn = useCallback(() => {
+    if (isMobile) {
+      setDrawerChildren('REGISTER');
+      setIsDrawerOpen(true);
+    } else {
+      dispatch(toggleModalOn('REGISTER'));
+    }
+  }, [dispatch, isMobile, setIsDrawerOpen, setDrawerChildren]);
+
+  const handleLogout = useCallback(async () => {
+    const baseURL = isUserPerformer ? `${PERFORMER_SERVER_BASE}` : isUserClient ? `${CLIENT_SERVER_BASE}` : `${ADMIN_SERVER_BASE}`;
+    try {
+      const res = await fetch(`${baseURL}/api/logout`, {
+        method: 'POST',
+        credentials: 'include',
+      });
+      if (res.ok) {
+        dispatch(headerSlice.actions.clearHeader());
+        push('/');
+        document.cookie="userRole=; path=/; max-age=0";
+      }
+    } catch (error) {
+      dispatch(addNotification({ message: t('error'), styles: 'ERROR' }));
+    }
+  }, [dispatch, t, isUserClient, isUserPerformer, push]);
+
+  const avatarItems: AvatarItem[] = useMemo(() => {
+    if (!isLoggedIn) {
+      const initialItems = getInitialDropdownItems(
+        handleLoginBtn,
+        handleSignInBtn,
+      );
+
+      return initialItems;
+    }
+    if (isLoggedIn && isUserPerformer) {
+      const performerDropdownItems = getPerformerDropdownItems(
+        userDropdownTitle,
+        handleLogout,
+      );
+      return performerDropdownItems;
+    }
+    if (isLoggedIn && isUserClient) {
+      const clientDropdownItems = getClientDropdownItems(
+        userDropdownTitle,
+        handleLogout,
+      );
+      return clientDropdownItems;
+    }
+    if (isLoggedIn && isAdmin) {
+      const adminDropdownItems = getAdminDropdownItems(
+        userDropdownTitle,
+        handleLogout,
+      );
+      return adminDropdownItems;
+    }
+  }, [
+    isLoggedIn,
+    isUserPerformer,
+    isUserClient,
+    isAdmin,
+    handleLoginBtn,
+    handleSignInBtn,
+    handleLogout,
+    userDropdownTitle,
+  ]);
+
+  if (isMobile) {
+    return (
+      <Drawer
+        isOpen={isOpen}
+        isCloseOnBoxClick={
+          headerDataName && !drawerChildrenContent ? true : false
+        }
+        items={avatarItems}
+        directions={directions}
+        classNameBox={clsx(
+          drawerChildrenContent ? st.boxWithChildrenDrawer : st.boxDrawer,
+        )}
+        classNameItem={clsx(drawerChildrenContent ? '' : st.itemDrawer)}
+        classNameTrigger={st.triggerDrawer}
+        trigger={<UserIcon width={20} height={20} />}
+        toggleGlobalDrawer={handleGlobalDrawer}
+      >
+        {drawerChildrenContent && getDrawerChildren(drawerChildrenContent)}
+      </Drawer>
+    );
+  }
+  return (
+    <Dropdown
+      items={avatarItems}
+      direction="bottomL"
+      trigger={
+        <UserIcon width={20} height={20} className={clsx([className])} />
+      }
+    />
+  );
+};

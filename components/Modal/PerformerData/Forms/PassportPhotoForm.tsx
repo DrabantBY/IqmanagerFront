@@ -1,7 +1,6 @@
-import Image from "next/image";
-import FormikSingleImageUploadField from "../../Formik/Fields/FormikSingleImageUploadField";
-import { FormStepType, PerformerDataFormsEnum } from "../PerformerDataModal";
-import * as Yup from "yup";
+import FormikSingleImageUploadField from '../../Formik/Fields/FormikSingleImageUploadField';
+import * as Yup from 'yup';
+import { FormStepType, PerformerDataFormsEnum } from '../model/types/performerDataTypes';
 
 interface Props {
   debug?: boolean;
@@ -10,42 +9,45 @@ const PassportPhotosForm = ({ debug = false }: Props) => {
   const component = (
     <>
       <FormikSingleImageUploadField
-        label={"Фото главной страницы паспорта"}
-        name="passportMainPhoto"
+        label={'Фото главной страницы паспорта'}
+        description={'Загрузите фото главной страницы вашего паспорта:'}
+        name="passportMain"
       />
       <FormikSingleImageUploadField
-        label={"Фото страницы с регистрацией"}
-        name="passportRegistrationPhoto"
+        label={'Фото страницы с регистрацией'}
+        description={'Загрузите фото страницы паспорта с регистрацией:'}
+        name="passportRegistration"
       />
 
       <FormikSingleImageUploadField
-        label={"Ваше фото с паспортом"}
-        name="passportWithFacePhoto"
+        label={'Ваше фото с паспортом'}
+        description={'Загрузите ваше фото с паспортом:'}
+        name="passportWithPerson"
       >
-        <div className="relative w-full h-48 my-4">
+        {/* <div className="relative w-full h-48 my-4">
           <Image
             layout="fill"
             objectFit="cover"
-            src={"/assets/misc/face_with_passport.jpg"}
-            alt={"face with passport image"}
+            src={'/assets/misc/face_with_passport.jpg'}
+            alt={'face with passport image'}
           />
-        </div>
+        </div> */}
       </FormikSingleImageUploadField>
     </>
   );
   const normalSchema = Yup.object().shape({
-    passportMainPhoto: Yup.mixed().required(),
-    passportRegistrationPhoto: Yup.mixed().required(),
-    passportWithFacePhoto: Yup.mixed().required(),
+    passportMain: Yup.mixed().required('Это обязательное поле'),
+    passportRegistration: Yup.mixed().required('Это обязательное поле'),
+    passportWithPerson: Yup.mixed().required('Это обязательное поле'),
   });
   const debugSchema = Yup.object().shape({
-    passportMainPhoto: Yup.mixed().notRequired(),
-    passportRegistrationPhoto: Yup.mixed().notRequired(),
-    passportWithFacePhoto: Yup.mixed().notRequired(),
+    passportMain: Yup.mixed().notRequired(),
+    passportRegistration: Yup.mixed().notRequired(),
+    passportWithPerson: Yup.mixed().notRequired(),
   });
   const data: FormStepType = {
     component,
-    header: "Фото паспорта",
+    header: 'Фото паспорта',
     step: PerformerDataFormsEnum.PASSPORT_PHOTOS,
     validationSchema: debug ? debugSchema : normalSchema,
   };

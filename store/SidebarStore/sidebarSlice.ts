@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 export interface SidebarState {
   isOpen: boolean;
@@ -9,7 +9,7 @@ const initialState: SidebarState = {
 };
 
 export const sidebarSlice = createSlice({
-  name: "sidebar",
+  name: 'sidebar',
   initialState,
   reducers: {
     toggleSidebarOff: (state) => {
@@ -24,3 +24,4 @@ export const sidebarSlice = createSlice({
 export const { toggleSidebarOff, toggleSidebarOn } = sidebarSlice.actions;
 
 export default sidebarSlice.reducer;
+

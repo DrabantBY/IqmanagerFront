@@ -1,21 +1,34 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { HYDRATE } from "next-redux-wrapper";
-import { LocalesEnum } from "../../components/Modal/LanguageAndLocation/LanguageSelection";
-import { CurrencyEnum } from "../../utils/currency/getCurrencyIcon";
-import { BreadcrumbEntry } from "../Categories/categoriesByIdSlice";
-import { AppThunk } from "../store";
+import { createSlice } from '@reduxjs/toolkit';
+import { HYDRATE } from 'next-redux-wrapper';
+import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
+import { CLIENT_SERVER_BASE } from '../../consts/url';
+import { DEFAULT_ADDRESS } from '../../consts/ymaps';
+import { CurrencyEnum } from '../../utils/currency/getCurrencyIcon';
+import { getGeocodeURL } from '../../utils/getGeocodeURL';
+import { BreadcrumbEntry } from '../Categories/categoriesByIdSlice';
+import { AppThunk } from '../store';
 
 export interface Post {
   id: number;
   name: string;
   title: string;
-  image: string;
+  image?: string;
   address: string | null;
-  views: number | null;
+  views?: number | null;
   stars: number;
   like: boolean;
   currency: CurrencyEnum;
   price: number;
+  dateCreation?: string;
+  dateEdit?: string;
+  status?: PostStatus;
+}
+
+export type PostStatus = 'ON_MODERATION' | 'PUBLISHED' | 'DELETED' | 'HIDDEN' | 'DENIED';
+
+interface Coords {
+  lat: number;
+  lng: number;
 }
 
 type PostsByCategoryIdType = {
@@ -30,6 +43,7 @@ type PostsByCategoryIdType = {
 
 interface PostsState {
   [id: number]: PostsByCategoryIdType;
+  coords: Coords;
 }
 
 interface ISetPosts {
@@ -38,52 +52,78 @@ interface ISetPosts {
   };
 }
 
-const initialState: PostsState = {};
+interface ISetOriginCoords {
+  payload: {
+    lat: number;
+    lng: number;
+  };
+}
+
+const initialState: PostsState = {
+  coords: {
+    lat: 0,
+    lng: 0,
+  },
+};
 
 export const postsSlice = createSlice({
-  name: "posts",
+  name: 'posts',
   initialState,
   reducers: {
     setPosts: (state, action: ISetPosts) => {
       return { ...state, ...action.payload };
     },
+    setQuantityPosts: (
+      state,
+      action: { payload: { categoryId: number; postsNumber: number | null } },
+    ) => {
+      return {
+        ...state,
+        [action.payload.categoryId]: {
+          ...state[action.payload.categoryId],
+          postsNumber: action.payload.postsNumber,
+        },
+      };
+    },
+    setOriginCoordinates: (state, action: ISetOriginCoords) => {
+      return { ...state, coords: { ...action.payload } };
+    },
   },
-
   extraReducers: {
     [HYDRATE]: (state, action) => {
-      // console.log("HYDRATE", state, action.payload);
       return {
         ...state,
         ...action.payload.posts,
+        // ...action.payload.posts.coords
       };
     },
   },
 });
 
-export const setPosts =
-  (
-    id: number,
-    prevState: PostsByCategoryIdType,
-    sortedPostsList: Post[]
-  ): AppThunk =>
-  async (dispatch) => {
-    dispatch(
-      postsSlice.actions.setPosts({
-        [id]: {
-          error: null,
-          loading: false,
-          postsList:
-            sortedPostsList.length === prevState.postsNumber
-              ? sortedPostsList
-              : prevState.postsList,
-          postsNumber: prevState ? prevState.postsNumber : null,
-          currentCategoryName: prevState ? prevState.currentCategoryName : null,
-          breadcrumbData: prevState ? prevState.breadcrumbData : [],
-          currentId: id,
-        },
-      })
-    );
-  };
+// export const setPosts =
+//   (
+//     id: number,
+//     prevState: PostsByCategoryIdType,
+//     sortedPostsList: Post[],
+//   ): AppThunk =>
+//   async (dispatch) => {
+//     dispatch(
+//       postsSlice.actions.setPosts({
+//         [id]: {
+//           error: null,
+//           loading: false,
+//           postsList:
+//             sortedPostsList.length === prevState.postsNumber
+//               ? sortedPostsList
+//               : prevState.postsList,
+//           postsNumber: prevState ? prevState.postsNumber : null,
+//           currentCategoryName: prevState ? prevState.currentCategoryName : null,
+//           breadcrumbData: prevState ? prevState.breadcrumbData : [],
+//           currentId: id,
+//         },
+//       }),
+//     );
+//   };
 
 export const clearPosts =
   (id: number, prevState?: PostsByCategoryIdType): AppThunk =>
@@ -99,7 +139,7 @@ export const clearPosts =
           breadcrumbData: [],
           currentId: id,
         },
-      })
+      }),
     );
   };
 
@@ -114,7 +154,8 @@ export const fetchPosts =
     rating = 0,
     quantity = 10,
     page = 0,
-    language: LocalesEnum = LocalesEnum.ru
+    language: LocalesEnum = LocalesEnum.ru,
+    date = null,
   ): AppThunk =>
   async (dispatch) => {
     try {
@@ -129,11 +170,11 @@ export const fetchPosts =
             breadcrumbData: [],
             currentId: id,
           },
-        })
+        }),
       );
 
       let URL = `/api/posts?id=${id}&c=${encodeURI(country)}&r=${encodeURI(
-        region
+        region,
       )}`;
       if (quantity) {
         URL += `&q=${quantity}`;
@@ -164,51 +205,49 @@ export const fetchPosts =
       } else {
         URL += `&lg=ru`;
       }
+      if (date) {
+        URL += `&date=${date}`;
+      }
 
-      const dataRes = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_BASE}${URL}`,
-        {
-          method: "GET",
-          credentials: "include",
-        }
-      );
+      const dataRes = await fetch(`${CLIENT_SERVER_BASE}${URL}`, {
+        method: 'GET',
+        credentials: 'include',
+      });
       const nameFromHeader = await Buffer.from(
-        dataRes.headers.get("category"),
-        "base64"
-      ).toString("utf-8");
+        dataRes.headers.get('category'),
+        'base64',
+      ).toString('utf-8');
       const data = await dataRes.json();
 
-      let quantityURL = `/api/getQuantityPosts?id=${id}`;
-      if (country) {
-        quantityURL += `&c=${country}`;
-      } else {
-        quantityURL += `&c=Россия`;
-      }
-      if (region) {
-        quantityURL += `&r=${region}`;
-      } else {
-        quantityURL += `&c=Москва и Московская обл.`;
-      }
-      if (minPrice) {
-        quantityURL += `&min=${minPrice}`;
-      }
-      if (maxPrice) {
-        quantityURL += `&max=${maxPrice}`;
-      }
-      if (rating) {
-        quantityURL += `&s=${rating}`;
-      }
-      const numberRes = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_BASE}${quantityURL}`
-      );
-      const number = await numberRes.json();
+      // let quantityURL = `/api/getQuantityPosts?id=${id}`;
+      // if (country) {
+      //   quantityURL += `&c=${country}`;
+      // } else {
+      //   quantityURL += `&c=Россия`;
+      // }
+      // if (region) {
+      //   quantityURL += `&r=${region}`;
+      // } else {
+      //   quantityURL += `&r=Москва и Московская обл.`;
+      // }
+      // if (minPrice) {
+      //   quantityURL += `&min=${minPrice}`;
+      // }
+      // if (maxPrice) {
+      //   quantityURL += `&max=${maxPrice}`;
+      // }
+      // if (rating) {
+      //   quantityURL += `&s=${rating}`;
+      // }
+      // const numberRes = await fetch(`${CLIENT_SERVER_BASE}${quantityURL}`);
+      // const number = await numberRes.json();
 
       const breadcrumbRes = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/history/${id}?lg=${language}`,
+        `${CLIENT_SERVER_BASE}/api/history/${id}?lg=${language}`,
         {
-          method: "GET",
-          credentials: "include",
-        }
+          method: 'GET',
+          credentials: 'include',
+        },
       );
       const breadcrumbData = await breadcrumbRes.json();
 
@@ -218,12 +257,12 @@ export const fetchPosts =
             error: null,
             loading: false,
             postsList: data,
-            postsNumber: number,
+            postsNumber: null,
             currentCategoryName: nameFromHeader,
             breadcrumbData: breadcrumbData,
             currentId: id,
           },
-        })
+        }),
       );
     } catch (error) {
       dispatch(
@@ -237,7 +276,79 @@ export const fetchPosts =
             breadcrumbData: [],
             currentId: id,
           },
-        })
+        }),
       );
     }
   };
+export const fetchQuantityPosts =
+  (
+    id: number,
+    country: string,
+    region: string,
+    minPrice = 0,
+    maxPrice = 0,
+    rating = 0,
+    date = null,
+  ): AppThunk =>
+  async (dispatch) => {
+    try {
+      dispatch(
+        postsSlice.actions.setQuantityPosts({categoryId: id, postsNumber: null}),
+      );
+      let quantityURL = `/api/getQuantityPosts?id=${id}`;
+      if (country) {
+        quantityURL += `&c=${country}`;
+      } else {
+        quantityURL += `&c=Россия`;
+      }
+      if (region) {
+        quantityURL += `&r=${region}`;
+      } else {
+        quantityURL += `&r=Москва и Московская обл.`;
+      }
+      if (minPrice) {
+        quantityURL += `&min=${minPrice}`;
+      }
+      if (maxPrice) {
+        quantityURL += `&max=${maxPrice}`;
+      }
+      if (rating) {
+        quantityURL += `&s=${rating}`;
+      }
+      if (date) {
+        quantityURL += `&date=${date}`;
+      }
+      const numberRes = await fetch(`${CLIENT_SERVER_BASE}${quantityURL}`);
+      const number = await numberRes.json();
+      dispatch(postsSlice.actions.setQuantityPosts({ categoryId: id, postsNumber: number }));
+      return number;
+    } catch (error) {
+      dispatch(
+        postsSlice.actions.setQuantityPosts({categoryId: id, postsNumber: null}),
+      );
+    }
+  };
+
+export const fetchGeoCoords = (): AppThunk => async (dispatch) => {
+  try {
+    const res = await fetch(getGeocodeURL(DEFAULT_ADDRESS));
+    const data = await res.json();
+    if (res.ok) {
+      const coords = data.response.GeoObjectCollection.featureMember.map(
+        (res) => {
+          return {
+            lat: res.GeoObject.Point.pos.split(' ')[1],
+            lng: res.GeoObject.Point.pos.split(' ')[0],
+          };
+        },
+      )[0];
+      console.log(coords);
+      dispatch(postsSlice.actions.setOriginCoordinates(coords));
+      return coords;
+    } else {
+      throw new Error('Fail fetch coords');
+    }
+  } catch (error) {
+    console.log(error);
+  }
+};

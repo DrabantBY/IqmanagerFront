@@ -1,16 +1,24 @@
-import { XIcon } from "@heroicons/react/outline";
-import { TrendingDownIcon, TrendingUpIcon } from "@heroicons/react/solid";
-import React from "react";
-import { useSelector } from "react-redux";
-import { AppState } from "../../../../../../../store/store";
-import { ButtonStatusType, CalendarStatusEnum } from "../../TimeSelectionForm";
+import { XIcon } from '@heroicons/react/outline';
+import { TrendingDownIcon, TrendingUpIcon } from '@heroicons/react/solid';
+import React from 'react';
+import { useSelector } from 'react-redux';
+import { AppState } from '../../../../../../../store/store';
+import { ButtonStatusType, CalendarStatusEnum } from '../../TimeSelectionForm';
 
 const CalendarNoteIndicator = ({ status }: { status: ButtonStatusType[] }) => {
   const header = useSelector((state: AppState) => state.header);
   const isAgent = header.data.agent;
   const allStatuses = status.map((item) => item.status);
+  const busyStatuses = [
+    CalendarStatusEnum.BUSY,
+    CalendarStatusEnum.DAY_OFF,
+    CalendarStatusEnum.NOT_FULLY_OCCUPIED,
+  ];
   const getStatus = (() => {
-    if (allStatuses.includes(CalendarStatusEnum.BUSY)) {
+    // if (allStatuses.includes(CalendarStatusEnum.BUSY)) {
+    //   return CalendarStatusEnum.BUSY;
+    // }
+    if (busyStatuses.some((status)=> allStatuses.includes(status))) {
       return CalendarStatusEnum.BUSY;
     }
     if (
@@ -25,7 +33,7 @@ const CalendarNoteIndicator = ({ status }: { status: ButtonStatusType[] }) => {
   })();
 
   const baseStyle =
-    "absolute h-5 w-5 md:h-6 md:w-6 p-1 -top-2 -right-2 rounded-full";
+    'absolute h-5 w-5 md:h-6 md:w-6 p-1 -top-2 -right-2 rounded-full';
   return (
     <>
       {getStatus === CalendarStatusEnum.BUSY && (

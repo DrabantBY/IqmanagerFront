@@ -1,6 +1,7 @@
-import { ChevronRightIcon } from "@heroicons/react/outline";
-import { useState } from "react";
-import Link from "next/link";
+// import { ChevronRightIcon } from '@heroicons/react/outline';
+import { useState } from 'react';
+import Link from 'next/link';
+import clsx from 'clsx';
 type LinkType = {
   title: string;
   path: string;
@@ -10,30 +11,46 @@ interface Props {
   links: LinkType[];
 }
 const Collapsible = ({ title, links }: Props) => {
-  const [showSection, setShowsection] = useState(false);
+  const [showSection, setShowSection] = useState(false);
+
+  const toggleShowSection = () => {
+    setShowSection(!showSection);
+  };
   return (
-    <div className="w-full group flex flex-col h-auto items-start justify-center">
+    <div
+      data-id="collapsible"
+      className="w-full group flex flex-col sm:gap-3 h-auto items-start justify-center"
+    >
       <div
-        onClick={() => setShowsection(!showSection)}
-        className="flex cursor-pointer items-center h-14 border-b  w-full"
+        onClick={toggleShowSection}
+        className={clsx(
+          { 'text-transparent bg-iqGradient bg-clip-text': showSection },
+          'sm:text-[13px] font-bold text-iqPurple',
+        )}
+      >
+        {title}
+      </div>
+      {/* <div
+        onClick={toggleShowSection}
+        className="flex cursor-pointer items-center h-14 w-full"
       >
         <div>
           <ChevronRightIcon
-            className={`h-5 w-5 mx-3 transition-transform ${
-              showSection ? "rotate-90" : "rotate-0"
-            }`}
+            className={clsx(
+              { 'rotate-90': showSection },
+              'h-5 w-5 mx-3 transition-transform',
+            )}
           />
         </div>
-        <div className="text-lg font-normal">{title}</div>
-      </div>
+      </div> */}
 
       <div
         style={{
-          height: showSection ? `${links.length * 64}px` : 0,
+          height: showSection ? `${links.length * 30}px` : 0,
         }}
-        className={`flex ${
-          showSection && "border-b"
-        } bg-slate-50 w-full flex-col ml-1 overflow-hidden transition-[height] duration-300 `}
+        className={clsx(
+          'flex w-full flex-col sm:gap-3 overflow-hidden transition-[height] duration-300',
+        )}
       >
         {links.map((child, child_index) => (
           <Link
@@ -41,11 +58,12 @@ const Collapsible = ({ title, links }: Props) => {
             href={child.path}
             passHref
           >
-            <a className="cursor-pointer hover:text-orange-600">
+            <a className="cursor-pointer">
               <div
-                className={`h-10 first:mt-3 last:mb-3 mx-10 text-base flex items-center transition-opacity duration-300 delay-75 ${
-                  showSection ? "opacity-100" : "opacity-0"
-                }`}
+                className={clsx(
+                  { 'opacity-100': showSection, 'opacity-0': !showSection },
+                  'transition-all duration-300 delay-75 cursor-pointer text-iqDarkGray sm:text-[10px] hover:text-transparent hover:bg-iqGradient bg-clip-text',
+                )}
               >
                 {child.title}
               </div>

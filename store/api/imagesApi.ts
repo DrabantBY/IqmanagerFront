@@ -1,15 +1,17 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { HYDRATE } from "next-redux-wrapper";
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { HYDRATE } from 'next-redux-wrapper';
+import { Banner } from '../../components/PAGES/Landing/model/types/banners';
+import { CLIENT_SERVER_BASE } from '../../consts/url';
 
 // Define a service using a base URL and expected endpoints
 export const imagesApi = createApi({
-  reducerPath: "imagesApi",
+  reducerPath: 'imagesApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: process.env.NEXT_PUBLIC_SERVER_BASE,
-    credentials: "include",
-    headers: {
-      "Content-Type": "image/jpeg",
-    },
+    baseUrl: CLIENT_SERVER_BASE,
+    credentials: 'include',
+    // headers: {
+    //   'Content-Type': 'image/jpeg',
+    // },
   }),
   extractRehydrationInfo(action, { reducerPath }) {
     if (action.type === HYDRATE) {
@@ -28,9 +30,16 @@ export const imagesApi = createApi({
         };
       },
     }),
+    getBanners: builder.query<Banner[], void>({
+      query: () => {
+        return {
+          url: `/api/getAllBanners`,
+        };
+      },
+    }),
   }),
 });
 
 // Export hooks for usage in functional components, which are
 // auto-generated based on the defined endpoints
-export const { useGetImageQuery } = imagesApi;
+export const { useGetImageQuery, useGetBannersQuery } = imagesApi;

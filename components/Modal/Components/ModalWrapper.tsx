@@ -1,23 +1,31 @@
+import clsx from 'clsx';
+import { ReactNode } from 'react';
+
 interface Props {
-  children: React.ReactNode;
+  children: ReactNode;
   styles?: string;
   shouldBeWide?: boolean;
   shouldBeFullWidth?: boolean;
   extraYPadding?: boolean;
+  isCanGrow?: boolean;
+  max?: boolean;
 }
 
 const ModalWrapper = (props: Props) => {
   return (
-    <div
-      className={`flex py-8 w-full ${
-        props.shouldBeFullWidth
-          ? "max-w-full sm:px-4 md:px-12"
-          : !props.shouldBeWide
-          ? "max-w-md md:max-w-sm"
-          : "max-w-lg"
-      } ${
-        props.extraYPadding ? "py-16" : ""
-      } flex-col justify-start items-center ${props.styles}`}
+    <div data-id="MODALWRAPPER"
+      className={clsx(
+        {
+          'max-w-full sm:px-4 md:px-12': props.shouldBeFullWidth,
+          'md:px-[30px] xl:px-[66px] 2xl:px-[110px] sm:w-full sm:rounded-iqXS': !props.shouldBeWide && !props.max,
+          'xl:w-4/6 md:w-full': props.shouldBeWide && !props.max,
+          'py-16': props.extraYPadding,
+          'flex-auto': props.isCanGrow,
+          'w-full px-[30px]': props.max,
+        },
+        'flex-col flex w-full justify-start items-center',
+        props.styles,
+      )}
     >
       {props.children}
     </div>

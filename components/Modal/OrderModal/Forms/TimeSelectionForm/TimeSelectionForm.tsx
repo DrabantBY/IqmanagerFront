@@ -1,29 +1,37 @@
-import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/outline";
-import { useField, useFormikContext } from "formik";
-import { useTranslation } from "next-i18next";
-import { useRouter } from "next/router";
-import { useEffect } from "react";
-import { useSelector } from "react-redux";
+import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/solid';
+import clsx from 'clsx';
+import { useField, useFormikContext } from 'formik';
+import { useTranslation } from 'next-i18next';
+import { useRouter } from 'next/router';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
 import {
   useGetCalendarDataByIdQuery,
   useGetPostByIdQuery,
-} from "../../../../../store/api/iqmApi";
-import { AppState } from "../../../../../store/store";
-import { toTitleCase } from "../../../../../utils/strings/toTitleCase";
-import FancyTable from "../../../../UI/FancyTable/FancyTable";
-import { LocalesEnum } from "../../../LanguageAndLocation/LanguageSelection";
-import { getDayInfo } from "../../OrderModal";
-import { HourMinuteButton } from "./components/HourMinuteButton";
+} from '../../../../../store/api/iqmApi';
+import { AppState } from '../../../../../store/store';
+import { toTitleCase } from '../../../../../utils/strings/toTitleCase';
+import ErrorContainer from '../../../../UI/Errors/ErrorContainer';
+import FancyTable from '../../../../UI/FancyTable/FancyTable';
+import { LoaderSmall } from '../../../../UI/Loaders/LoaderSmall';
+import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
+import { getDayInfo } from '../../OrderContent';
+import { HourMinuteButton } from './components/HourMinuteButton';
 
 const TimeSelectionForm = () => {
-  const { t } = useTranslation("modals");
-  const [date, , dateHelpers] = useField("date");
+  const { t } = useTranslation('modals');
+  const [date, , dateHelpers] = useField('date');
   const stepMinutes = 15;
   const locale = useRouter().locale;
-  const [time, timeMeta, timeHelpers] = useField("time");
+  const [time, timeMeta, timeHelpers] = useField('time');
+  const [selectedDate, setSelectedDate] = useState(new Date(
+    date.value.year,
+    date.value.month,
+    date.value.date,
+  ))
 
   const selectedEventId = useSelector(
-    (state: AppState) => state.selectedEvent.id
+    (state: AppState) => state.selectedEvent.id,
   );
 
   const {
@@ -31,6 +39,7 @@ const TimeSelectionForm = () => {
     isLoading: calendarLoading,
     error: calendarError,
   } = useGetCalendarDataByIdQuery(selectedEventId);
+
   const {
     data: postData,
     isLoading: postLoading,
@@ -39,19 +48,32 @@ const TimeSelectionForm = () => {
     id: selectedEventId,
     language: locale as LocalesEnum,
   });
-  const selectedDate = new Date(
-    date.value.year,
-    date.value.month,
-    date.value.date
-  );
-  const todayTimestamp = new Date();
-  const today = new Date(
-    todayTimestamp.getFullYear(),
-    todayTimestamp.getMonth(),
-    todayTimestamp.getDate()
-  );
 
-  const handleNextDay = () => {
+  const { validateForm } = useFormikContext();
+
+  useEffect(() => {
+    if (!timeMeta.touched) {
+      validateForm();
+    }
+  }, [timeMeta.touched, validateForm]);
+
+  useEffect(() => {
+    if(date.value){
+      handleResetTime()
+      setSelectedDate(new Date(date.value.year, date.value.month, date.value.date));
+    }
+  }, [date.value.year, date.value.month, date.value.date]);
+
+  const today = useMemo(() => {
+    const todayTimestamp = new Date();
+    return new Date(
+      todayTimestamp.getFullYear(),
+      todayTimestamp.getMonth(),
+      todayTimestamp.getDate()
+    );
+  }, []);
+
+  const handleNextDay = useCallback(() => {
     const dayMs = 1000 * 60 * 60 * 24;
     const nextDay = getDayInfo(new Date(Number(selectedDate) + dayMs));
     dateHelpers.setValue({
@@ -59,8 +81,15 @@ const TimeSelectionForm = () => {
       month: nextDay.month,
       date: nextDay.date,
     });
-  };
-  const handlePrevDay = () => {
+
+    const defaultTime = {
+      endStamp: 0,
+      startStamp: 0,
+    };
+    timeHelpers.setValue(defaultTime);
+  }, [dateHelpers, selectedDate]);
+
+  const handlePrevDay = useCallback(() => {
     const dayMs = 1000 * 60 * 60 * 24;
     const prevDay = getDayInfo(new Date(Number(selectedDate) - dayMs));
     dateHelpers.setValue({
@@ -68,23 +97,40 @@ const TimeSelectionForm = () => {
       month: prevDay.month,
       date: prevDay.date,
     });
-  };
+
+    const defaultTime = {
+      endStamp: 0,
+      startStamp: 0,
+    };
+    timeHelpers.setValue(defaultTime);
+  }, [dateHelpers, selectedDate]);
 
   const isToday =
     Number(today) ===
     Number(new Date(date.value.year, date.value.month, date.value.date));
 
+  const handleResetTime = () => {
+    const defaultTime = {
+      endStamp: 0,
+      startStamp: 0,
+    };
+    timeHelpers.setValue(defaultTime);
+  }
+
   const handleReset = () => {
     const todayInfo = getDayInfo(today);
+    
     const defaultDate = {
       date: todayInfo.date,
       month: todayInfo.month,
       year: todayInfo.year,
     };
+    
     const defaultTime = {
       endStamp: 0,
       startStamp: 0,
     };
+
     dateHelpers.setValue(defaultDate);
     timeHelpers.setValue(defaultTime);
   };
@@ -120,15 +166,13 @@ const TimeSelectionForm = () => {
 
   const header = useSelector((state: AppState) => state.header);
   const isAgent = header.data.agent;
-  const offsetMilliseconds = new Date().getTimezoneOffset() * 60;
+  // const offsetMilliseconds = new Date().getTimezoneOffset() * 60;
 
-  const todayCalendarData = (() => {
+  const todayCalendarData = useMemo(() => {
     return calendarData.filter((item) => {
       if (
-        item.beginDate * 1000 + offsetMilliseconds * 1000 >=
-          Number(selectedDate) &&
-        item.endDate * 1000 + offsetMilliseconds * 1000 <=
-          Number(selectedDate) + 1000 * 60 * 60 * 24
+        item.beginDate * 1000 >= Number(selectedDate) &&
+        item.endDate * 1000 <= Number(selectedDate) + 1000 * 60 * 60 * 24
       ) {
         if (
           item.status === CalendarStatusEnum.PRICE_DOWN_FOR_AGENT &&
@@ -140,44 +184,80 @@ const TimeSelectionForm = () => {
       }
       return false;
     });
-  })();
+  }, [calendarData, selectedDate, isAgent]);
 
-  const { validateForm } = useFormikContext();
-  useEffect(() => {
-    if (!timeMeta.touched) {
-      validateForm();
+  const intervals = useMemo(() => 
+  getTimeIntervals(
+    date.value.year,
+    date.value.month,
+    date.value.date,
+    stepMinutes,
+    calendarData,
+  ).filter((interval) => {
+    if (interval.start < time.value.startStamp) {
+      return false;
     }
-  }, [timeMeta.touched, validateForm]);
+    if (Number(interval.start) < Number(new Date())) {
+      return false;
+    }
+    if (
+      Number(interval.start) > Number(time.value.endStamp) &&
+      time.value.startStamp &&
+      time.value.endStamp
+    ) {
+      return false;
+    }
+    return true;
+  }), [date.value.year, date.value.month, date.value.date, stepMinutes, calendarData, time.value.startStamp, time.value.endStamp]);
+
+
+  if (calendarLoading || postLoading) {
+    return <LoaderSmall/>
+  }
+
+  if (calendarError || postError) {
+    return <ErrorContainer title="Произошла ошибка" />;
+  }
 
   return (
     <>
-      <div className="">
+      <div className="mb-6">
         {todayCalendarData.length > 0 && (
           <FancyTable
-            tableHeader={t("performer-calendar")}
+            tableHeader={t('performer-calendar')}
             data={todayCalendarData.map((item) => {
               return {
                 title: (() => {
                   switch (item.status) {
                     case CalendarStatusEnum.BUSY:
-                      return t("performer-busy");
+                      return t('performer-busy');
+                    case CalendarStatusEnum.DAY_OFF:
+                      return t('performer-busy');
+                    case CalendarStatusEnum.NOT_FULLY_OCCUPIED:
+                      return t('performer-busy');
+                    case CalendarStatusEnum.CONSIDERATION_OF_ORDER:
+                      return 'Исполнитель возможно будет занят';
                     case CalendarStatusEnum.PRICE_UP:
-                      return t("price-up") + ` (${item.changePrice}%)`;
+                      return t('price-up') + ` (${item.changePrice}%)`;
                     case CalendarStatusEnum.PRICE_DOWN:
-                      return t("price-down") + ` (${item.changePrice}%)`;
+                      return t('price-down') + ` (${item.changePrice}%)`;
                     case CalendarStatusEnum.PRICE_DOWN_FOR_AGENT:
-                      return t("price-down-agent") + ` (${item.changePrice}%)`;
+                      return t('price-down-agent') + ` (${item.changePrice}%)`;
                     default:
                       break;
                   }
                 })(),
                 values: [
                   `${formatTimestamp(
-                    new Date(item.beginDate * 1000 + offsetMilliseconds * 1000),
-                    locale as LocalesEnum
+                    // new Date(item.beginDate * 1000 + offsetMilliseconds * 1000),
+                    // locale as LocalesEnum,
+                    new Date(item.beginDate * 1000),
+                    locale as LocalesEnum,
                   )} - ${formatTimestamp(
-                    new Date(item.endDate * 1000 + offsetMilliseconds * 1000),
-                    locale as LocalesEnum
+                    // new Date(item.endDate * 1000 + offsetMilliseconds * 1000),
+                    // locale as LocalesEnum,
+                    new Date(item.endDate * 1000),
+                    locale as LocalesEnum,
                   )}`,
                 ],
               };
@@ -188,77 +268,50 @@ const TimeSelectionForm = () => {
           <button
             onClick={handleReset}
             type="button"
-            className="btn-transparent"
+            className="btn-transparent p-2"
           >
-            {t("reset")}
+            {t('reset')}
           </button>
-          <div className="flex space-x-4">
-            <button
+          <div className="flex space-x-4 items-center">
+            <ArrowLeftIcon
+              strokeWidth={4}
               onClick={handlePrevDay}
-              type="button"
-              disabled={disablePrevDay}
-              className={`w-8 h-8 flex items-center justify-center rounded ${
-                disablePrevDay ? "opacity-50" : ""
-              } bg-slate-50 hover:bg-slate-100 transition-colors`}
-            >
-              <ChevronLeftIcon className="h-6 w-6" />
-            </button>
-            <div className="text-lg font-medium">
+              className={clsx(
+                { 'opacity-50 pointer-events-none': disablePrevDay },
+                { 'pointer-events-auto': !disablePrevDay },
+                'h-[20px] w-[26px] stroke-iqGradientColor hover:stroke-iqDarkGradientColor transition-colors duration-200',
+              )}
+            />
+            <div className="text">
               {returnDayMonth(
                 date.value.year,
                 date.value.month,
                 date.value.date,
-                locale as LocalesEnum
+                locale as LocalesEnum,
               )}
             </div>
-            <button
+            <ArrowRightIcon
               onClick={handleNextDay}
-              disabled={disableNextDay}
-              type="button"
-              className={`w-8 h-8 flex items-center justify-center rounded ${
-                disableNextDay ? "opacity-50" : ""
-              } bg-slate-50 hover:bg-slate-100 transition-colors`}
-            >
-              <ChevronRightIcon className="h-6 w-6" />
-            </button>
+              strokeWidth={4}
+              className={clsx(
+                { 'opacity-50, pointer-events-none': disableNextDay },
+                { 'pointer-events-auto': !disableNextDay },
+                'h-[20px] w-[26px] stroke-iqGradientColor cursor-pointer hover:stroke-iqDarkGradientColor transition-colors duration-200',
+              )}
+            />
           </div>
         </div>
-        {calendarData && postData && (
-          <div className="w-full grid grid-cols-4 gap-x-2 gap-y-4">
-            {getTimeIntervals(
-              date.value.year,
-              date.value.month,
-              date.value.date,
-              stepMinutes,
-              calendarData
-            )
-              .filter((interval) => {
-                if (interval.start < time.value.startStamp) {
-                  return false;
-                }
-                if (Number(interval.start) < Number(new Date())) {
-                  return false;
-                }
-                if (
-                  Number(interval.start) > Number(time.value.endStamp) &&
-                  time.value.startStamp &&
-                  time.value.endStamp
-                ) {
-                  return false;
-                }
-                return true;
-              })
-              .map((interval, index) => {
-                return (
-                  <HourMinuteButton
-                    key={`time-button-${interval.start}-${interval.end}`}
-                    interval={interval}
-                    calendarData={calendarData}
-                    conditions={postData.conditions}
-                    index={index}
-                  />
-                );
-              })}
+        {calendarData && postData && intervals && intervals.length > 0 && (
+          <div className="w-full grid grid-cols-4 gap-x-2 gap-y-4 py-4 px-6 rounded-iqS bg-iqPurple">
+            {intervals.map((interval, index) => (
+              <HourMinuteButton
+                key={`time-button-${interval.start}-${interval.end}`}
+                interval={interval}
+                calendarData={calendarData}
+                conditions={postData.conditions}
+                index={index}
+              />
+            ))}
           </div>
         )}
       </div>
@@ -267,20 +320,20 @@ const TimeSelectionForm = () => {
           <FancyTable
             data={[
               {
-                title: t("start-time"),
+                title: t('start-time'),
                 values: [
                   formatTimestamp(
                     new Date(time.value.startStamp),
-                    locale as LocalesEnum
+                    locale as LocalesEnum,
                   ),
                 ],
               },
               {
-                title: t("end-time"),
+                title: t('end-time'),
                 values: [
                   formatTimestamp(
                     new Date(time.value.endStamp),
-                    locale as LocalesEnum
+                    locale as LocalesEnum,
                   ),
                 ],
               },
@@ -296,10 +349,10 @@ export default TimeSelectionForm;
 
 export const formatTimestamp = (t: Date, loc: LocalesEnum) => {
   return t.toLocaleString(loc, {
-    day: "numeric",
-    month: "long",
-    hour: "2-digit",
-    minute: "2-digit",
+    day: 'numeric',
+    month: 'long',
+    hour: '2-digit',
+    minute: '2-digit',
   });
 };
 
@@ -308,7 +361,7 @@ export const getTimeIntervals = (
   month: number,
   day: number,
   step: number,
-  calendarData: CalendarDataType[]
+  calendarData: CalendarDataType[],
 ) => {
   let intervals: TimeIntervalType[] = [];
   for (let i = 0; i < 24; i++) {
@@ -316,11 +369,13 @@ export const getTimeIntervals = (
     for (let m = 0; m < 60; m += step) {
       const startStamp = new Date(year, month, day, i, m);
       const endStamp = new Date(Number(startStamp) + 1000 * 60 * step);
+      const newStatus = getIntervalCalendarStatus(startStamp, calendarData)
+
       hour.push({
         start: startStamp,
         end: endStamp,
         selected: false,
-        status: getIntervalCalendarStatus(startStamp, calendarData),
+        status: newStatus,
       });
     }
     intervals = intervals.concat(hour);
@@ -332,8 +387,8 @@ export const getHourMinuteString = (stamp: Date) => {
   //tested
   const hours = stamp.getHours();
   const minute = stamp.getMinutes();
-  return `${hours > 9 ? hours : "0" + hours}:${
-    minute > 9 ? minute : "0" + minute
+  return `${hours > 9 ? hours : '0' + hours}:${
+    minute > 9 ? minute : '0' + minute
   }`;
 };
 
@@ -345,19 +400,30 @@ export type CalendarDataType = {
   status: CalendarStatusEnum;
 };
 
+const cache = new Map<string, Map<string, ButtonStatusType[]>>();
+
 export const getIntervalCalendarStatus = (
   timestamp: Date,
-  calendarData: CalendarDataType[]
+  calendarData: CalendarDataType[],
 ) => {
-  // TESTED
+  const dateKey = timestamp.toISOString().split('T')[0];
+  const timeKey = timestamp.toISOString().split('T')[1];
+
+  if (cache.has(dateKey)) {
+    const dayCache = cache.get(dateKey);
+    if (dayCache?.has(timeKey)) {
+      return dayCache.get(timeKey) || [];
+    }
+  }
+
+  const timestampMs = timestamp.getTime();
   const statuses: ButtonStatusType[] = [];
-  const offsetMilliseconds = new Date().getTimezoneOffset() * 60;
 
   calendarData.forEach((item) => {
-    if (
-      Number(timestamp) / 1000 <= item.endDate + offsetMilliseconds &&
-      Number(timestamp) / 1000 >= item.beginDate + offsetMilliseconds
-    ) {
+    const beginDateMs = new Date(item.beginDate).getTime();
+    const endDateMs = new Date(item.endDate).getTime();
+
+    if (timestampMs >= beginDateMs && timestampMs <= endDateMs) {
       statuses.push({
         status: item.status,
         changePrice: item.changePrice,
@@ -365,15 +431,25 @@ export const getIntervalCalendarStatus = (
     }
   });
 
+  if (!cache.has(dateKey)) {
+    cache.set(dateKey, new Map());
+  }
+  cache.get(dateKey)?.set(timeKey, statuses);
+
   return statuses;
 };
 
+
 export enum CalendarStatusEnum {
-  NORMAL = "NORMAL",
-  PRICE_UP = "PRICE_UP",
-  PRICE_DOWN = "PRICE_DOWN",
-  BUSY = "BUSY",
-  PRICE_DOWN_FOR_AGENT = "PRICE_DOWN_FOR_AGENT",
+  NORMAL = 'NORMAL',
+  PRICE_UP = 'PRICE_UP',
+  PRICE_DOWN = 'PRICE_DOWN',
+  BUSY = 'BUSY',
+  PRICE_DOWN_FOR_AGENT = 'PRICE_DOWN_FOR_AGENT',
+  NOT_FULLY_OCCUPIED = 'NOT_FULLY_OCCUPIED',
+  DAY_OFF = 'DAY_OFF',
+  /** на рассмотрении заказа */
+  CONSIDERATION_OF_ORDER = 'CONSIDERATION_OF_ORDER',
 }
 
 export type ButtonStatusType = {
@@ -385,12 +461,12 @@ export const returnDayMonth = (
   year: number,
   month: number,
   day: number,
-  loc: LocalesEnum
+  loc: LocalesEnum,
 ) => {
   // TESTED
   const date = new Date(year, month, day);
   return toTitleCase(
-    date.toLocaleString(loc, { day: "numeric", month: "short" })
+    date.toLocaleString(loc, { day: 'numeric', month: 'short' }),
   );
 };
 

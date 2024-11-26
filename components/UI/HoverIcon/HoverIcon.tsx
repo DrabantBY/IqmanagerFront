@@ -1,8 +1,8 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState } from 'react';
 
 const HoverIcon = ({
-  child,
-  text,
+  child, // icon
+  text, // text that will be shown as a popup on hover
 }: {
   child: React.ReactNode;
   text?: string;

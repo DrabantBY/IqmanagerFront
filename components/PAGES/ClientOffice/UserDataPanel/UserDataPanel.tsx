@@ -1,20 +1,29 @@
-import { useTranslation } from "next-i18next";
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useGetUserDataQuery } from "../../../../store/api/iqmApi";
-import { toggleModalOn } from "../../../../store/Modal/modalSlice";
-import { AppState } from "../../../../store/store";
-import FancyTable, { ITableEntry } from "../../../UI/FancyTable/FancyTable";
-import LoaderAbsolute from "../../../UI/Loaders/LoaderAbsolute";
+import { useTranslation } from 'next-i18next';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
+import { useGetUserDataQuery } from '../../../../store/api/iqmApi';
+import { toggleModalOn } from '../../../../store/Modal/modalSlice';
+import { AppState } from '../../../../store/store';
+import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
+import Button from '../../../UI/Buttons/Button';
+import FancyTable, { ITableEntry } from '../../../UI/FancyTable/FancyTable';
+import LoaderAbsolute from '../../../UI/Loaders/LoaderAbsolute';
 
 const UserDataPanel = () => {
-  const { t } = useTranslation("clientoffice");
+  const { t } = useTranslation('clientoffice');
   const [refetchToggle, setRefetchToggle] = useState(false);
+
   const { data, isLoading, error } = useGetUserDataQuery(refetchToggle, {
     refetchOnMountOrArgChange: true,
   });
   const modal = useSelector((state: AppState) => state.modal);
   const modalContent = modal.content;
+
+  const isMobile = useDeviceDetect();
+  const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
+
+
   const formattedData = (() => {
     let values: ITableEntry[] = [];
     if (!data) {
@@ -24,63 +33,69 @@ const UserDataPanel = () => {
     values = [
       {
         values: [data.name],
-        title: t("name"),
+        title: t('name'),
       },
       {
         values: [data.lastName],
-        title: t("surname"),
+        title: t('surname'),
       },
       {
         values: [data.email],
-        title: t("email"),
+        title: t('email'),
       },
       {
         values: [data.web],
-        title: t("social-net"),
+        title: t('social-net'),
       },
       {
         values: [data.country],
-        title: t("country"),
+        title: t('country'),
       },
       {
         values: [data.region],
-        title: t("region"),
+        title: t('region'),
       },
       {
         values: [data.city],
-        title: t("city"),
+        title: t('city'),
       },
     ];
 
     return values;
   })();
+
   const dispatch = useDispatch();
+
   const toggleChangeModal = () => {
-    dispatch(toggleModalOn("REGISTER_PERSONAL_DATA"));
+    if (isMobile) {
+      setIsDrawerOpen(true);
+      setDrawerChildren('REGISTER_PERSONAL_DATA');
+    } else {
+      dispatch(toggleModalOn('REGISTER_PERSONAL_DATA'));
+    }
   };
 
   useEffect(() => {
-    if (modalContent === "") {
+    if (modalContent === '') {
       setRefetchToggle((refetchToggle) => !refetchToggle);
     }
   }, [modalContent]);
   return (
     <>
       {data && (
-        <div className="mx-auto animate-fadein flex flex-col items-center justify-start w-full max-w-lg py-6">
-          <h3 className="mb-12 text-xl font-medium w-fit mx-auto">
-            {t("your-data")}
+        <div className="animate-fadein flex flex-col items-left">
+          <h3 className="mb-12 boldText">
+            {t('your-data')}
           </h3>
-          <FancyTable data={formattedData} />
+          <FancyTable data={formattedData} tableStyle='md:w-1/2 sm:w-full rounded-iqXS bg-iqBg'/>
 
-          <div className="flex mt-6 w-full justify-end">
-            <button
+          <Button
+            type='button'
+              title={t('change')}
+              style="FANCY"
               onClick={toggleChangeModal}
-              className="btn-secondary my-3  w-fit"
-            >
-              {t("change")}
-            </button>
-          </div>
+              overwriteBtnStyle="my-3  w-fit"
+            />
         </div>
       )}
       {isLoading && (
@@ -90,7 +105,7 @@ const UserDataPanel = () => {
       )}
       {error && (
         <div className="mx-auto flex items-center justify-center relative animate-fadein min-w-[320px] min-h-[400px]  w-full max-w-lg py-6">
-          {t("failed-to-load-data")}
+          {t('failed-to-load-data')}
         </div>
       )}
     </>

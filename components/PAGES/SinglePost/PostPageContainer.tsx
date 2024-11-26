@@ -1,88 +1,105 @@
-import { IndividualPost } from "../../../store/Posts/postByIdSlice";
-import AddToBasketContainer from "./Components/AddToBasketComponents/AddToBasketContainer";
-import PhotosContainer from "./Components/Media/PhotosContainer";
-import PostHeader from "./Sections/PostHeader";
-import ExtrasContainer from "./Sections/ExtrasContainer";
-import TranslatableDescription from "./Sections/TranslatableDescription";
-import PDFContainer from "./Sections/PDFContainer";
-import DetailsSection from "./Sections/DetailsSection/DetailsSection";
-import { useEffect } from "react";
-import { useDispatch } from "react-redux";
+import { IndividualPost } from '../../../store/Posts/postByIdSlice';
+import AddToBasketContainer from './Components/AddToBasketComponents/AddToBasketContainer';
+import PhotosContainer from './Components/Media/PhotosContainer';
+import PostHeader from './Sections/PostHeader';
+import ExtrasContainer from './Sections/ExtrasContainer';
+import TranslatableDescription from './Sections/TranslatableDescription';
+import PDFContainer from './Sections/PDFContainer';
+import DetailsSection from './Sections/DetailsSection/DetailsSection';
+import { useEffect, useMemo } from 'react';
+import { useDispatch } from 'react-redux';
 import {
   selectedEventSlice,
   setSelectedEventId,
-} from "../../../store/SelectedEvent/selectedEventSlice";
-import PostReviews from "./Sections/PostReviews/PostReviews";
+} from '../../../store/SelectedEvent/selectedEventSlice';
+import PostReviews from './Sections/PostReviews/PostReviews';
+import Breadcrumb from '../Categories/Breadcrumb';
+import clsx from 'clsx';
+import TabsContainer, { Panel } from '../../UI/TabsContainer/TabsContainer';
+
 interface Props {
   post: IndividualPost;
 }
 
 const PostPageContainer = ({ post }: Props) => {
+  const Panels: Panel[] = useMemo(() => [
+    {
+      title: 'Характеристики',
+      component: <DetailsSection post={post}/>,
+      query: 'details',
+    },
+    {
+      title: 'Отзывы',
+      component: post.comments?.length > 0 ? <PostReviews comments={post.comments} /> : null,
+      query: 'reviews'
+    },
+  ], [post]);
+
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(selectedEventSlice.actions.reset());
 
     dispatch(setSelectedEventId(post.id));
   }, [dispatch, post.extra, post.id]);
+
   return (
     post && (
-      <div className="h-auto w-full flex flex-row mb-32 max-w-8xl">
-        <div className="flex flex-col h-auto w-full">
-          <PostHeader post={post} />
-          <div className="flex w-full">
-            <div className="flex flex-col shrink-0 w-full justify-center md:justify-between xl:max-w-[920px]">
-              <div className="flex flex-col md:flex-row justify-center">
+      <div
+        id="POST_PAGE_CONTAINER"
+        className={clsx(
+          'post__container h-auto w-full flex flex-row sm:mb-[48px] md:mb-[109px] lg:mb-[189px]',
+        )}
+      >
+        <div className="flex flex-col gap-y-6 h-auto w-full">
+          <Breadcrumb data={post.history} origin="POST_PAGE" />
+          <div className="flex w-full gap-x-6 gap-y-6 lg:flex-row sm:flex-col">
+            <div className="flex flex-col lg:w-[65%] lg:gap-y-12 md:gap-y-9 sm:gap-y-6 justify-start">
+              <div className="flex flex-col gap-y-6 md:flex-row gap-x-6 justify-center bg-white md:rounded-iqL sm:rounded-iqM xl:py-6 xl:px-6 md:pt-2 md:pl-2 md:pr-[18px] md:pb-[18px] sm:px-2 sm:pt-2 sm:pb-6">
                 <PhotosContainer
                   photos={[
                     { id: post.image, path: post.image },
                     ...post.imagesSet,
                   ]}
                   videos={post.videoSet}
+                  width={'400px'}
                 />
-                <div className="flex flex-col-reverse md:flex-col  w-full md:ml-8 lg:mt-10 ">
-                  <div className="flex flex-col w-full xl:max-w-sm shrink-0">
-                    <DetailsSection post={post} />
-                  </div>
-                  <div className=" w-full h-full mt-6 xl:mt-0 lg:sticky top-8  mb-8  md:mb-0 lg:mt-11 xl:hidden">
-                    <div className="shadow-md rounded-lg overflow-hidden">
-                      <AddToBasketContainer post={post} />
-                    </div>
-                  </div>
+                <div className="flex flex-col md:flex-col w-full gap-y-6">
+                  <PostHeader post={post} />
+                  <TranslatableDescription description={post.title} />
                 </div>
               </div>
-              <TranslatableDescription description={post.title} />
-              <div className="flex  self-start w-full h-auto flex-col ">
-                <div className="">
-                  {post.extra.map((extra, index) => (
-                    <ExtrasContainer
-                      postCurrency={post.currency}
-                      mode="NORMAL"
-                      extra={extra}
-                      key={`post-extra-section-${extra.title}-${index}`}
-                    />
-                  ))}
-                </div>
+              <div
+                id="extras_container"
+                className="flex self-start w-full h-auto flex-col gap-y-2"
+              >
+                {post.extra.map((extra, index) => {
+                  const isExtra = extra.ratesAndServices.length > 0;
+                  if (!isExtra) return null;
+                  return (<ExtrasContainer
+                    postCurrency={post.currency}
+                    mode="NORMAL"
+                    extra={extra}
+                    key={`post-extra-section-${extra.title}-${index}`}
+                  />)
+                })}
               </div>
-              {/* REVIEWS */}
-              {post.comments && post.comments.length > 0 && (
-                <div className="w-full -scroll-mt-8   h-auto flex flex-col justify-start self-start ">
-                  <PostReviews comments={post.comments} />
-                </div>
-              )}
+
+              {/* TABS */}
+              <TabsContainer panels={Panels} />
+
               {/* PDFS */}
               {post.pdfSet && post.pdfSet.length > 0 && (
-                <div className="w-full -scroll-mt-8   h-auto flex flex-col justify-start self-start ">
+                <div className="w-full -scroll-mt-8 h-auto flex flex-col justify-start self-start">
                   <PDFContainer pdfSet={post.pdfSet} />
                 </div>
               )}
             </div>
-            <div className="hidden xl:block w-full ml-6 8xl:ml-10">
-              <div className="w-full flex justify-end sticky top-8 ">
-                <div className="max-w-sm w-full mt-10 rounded-lg shadow-md overflow-hidden">
-                  <AddToBasketContainer post={post} />
-                </div>
-              </div>
-            </div>
+            <aside
+              id="bascket_container"
+              className="w-full lg:w-[35%] h-max bg-white md:rounded-iqL sm:rounded-iqM p-6"
+            >
+              <AddToBasketContainer post={post} />
+            </aside>
           </div>
         </div>
       </div>

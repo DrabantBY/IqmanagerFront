@@ -1,5 +1,5 @@
-import { isServer } from "../../utils/isServer";
-import { lsFavoritesType } from "./checkLSFavorites";
+import { isServer } from '../../utils/isServer';
+import { lsFavoritesType } from './checkLSFavorites';
 
 export const useLSFavorites = () => {
   return { getLsFavoritesIds, setLsFavoritesIds };
@@ -10,10 +10,10 @@ export const setLsFavoritesIds = (ids: number[]) => {
     return;
   }
   localStorage.setItem(
-    "lsFavorites",
+    'lsFavorites',
     JSON.stringify({
       ids: ids,
-    })
+    }),
   );
 };
 
@@ -21,7 +21,7 @@ export const getLsFavoritesIds = () => {
   if (isServer) {
     return [];
   }
-  const key = "lsFavorites";
+  const key = 'lsFavorites';
 
   const data = localStorage.getItem(key);
   try {
@@ -41,7 +41,7 @@ export const getLsFavoritesIds = () => {
 };
 
 export const clearLSFavorites = () => {
-  const key = "lsFavorites";
+  const key = 'lsFavorites';
   try {
     localStorage.setItem(key, JSON.stringify({ ids: [] }));
   } catch (error) {

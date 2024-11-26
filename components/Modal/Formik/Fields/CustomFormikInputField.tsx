@@ -1,48 +1,70 @@
-import { CheckIcon, XIcon } from "@heroicons/react/solid";
-import { FieldProps } from "formik";
-import { getMapValueByString } from "../../../../utils/getMapValueByString";
+import { CheckIcon, XIcon } from '@heroicons/react/solid';
+import { FieldProps } from 'formik';
+import { getMapValueByString } from '../../../../utils/getMapValueByString';
+import 'tailwindcss/tailwind.css';
+import clsx from 'clsx';
 
 const CustomFormikInputField:
   | string
   | React.ComponentType<
-      FieldProps & { label: string; showIndicator?: boolean; maxLen?: number }
+      FieldProps & { label: string; showIndicator?: boolean; maxLen?: number, type?: string, inputWidth?:string, labelWidth?: string }
     > = ({
   field, // { name, value, onChange, onBlur }
   form: { touched, errors }, // also values, setXXXX, handleXXXX, dirty, isValid, status, etc.
   label,
   showIndicator = false,
   maxLen = 1000,
+  type = 'text',
+  labelWidth,
+  inputWidth,
   ...props
 }) => {
   const touchedCheck = getMapValueByString(touched, field.name);
   const errorCheck = getMapValueByString(errors, field.name);
   return (
-    <div className="w-full relative flex flex-col items-start mb-3">
-      <label className="text-sm mb-2">{label}</label>
-      <div className="flex w-full justify-between relative items-center">
-        <input
-          className="w-full h-10 bg-slate-50 px-2 pr-9 md:pr-2 rounded outline-none ring-1 ring-slate-300/70 focus:ring-2 focus:ring-blue-600 transition-all"
-          type="text"
-          maxLength={maxLen}
-          {...field}
-          {...props}
-        />
-        {showIndicator && (
-          <>
-            {!errorCheck && touchedCheck && (
-              <CheckIcon className=" absolute animate-fadein h-6 w-6 text-green-500 top-2 right-2 md:-right-10" />
-            )}
-            {errorCheck && touchedCheck && (
-              <XIcon className=" absolute animate-fadein h-6 w-6 text-red-500 top-2 right-2 md:-right-10" />
-            )}
-          </>
-        )}
+    <div className="formField">
+      <div className="inputWrapper">
+        <label className="inputLabel" style={{ maxWidth: labelWidth || null }}>{label}</label>
+        <div
+          className={clsx(
+            'inputModal',
+            { 'border-iqRed border-2': touchedCheck && errorCheck },
+            'inputContainer',
+            'flex justify-between relative',
+          )}
+          style={{ width: inputWidth || null }}
+        >
+          <input
+            className="inputField"
+            style={{
+              width: '100%',
+              paddingRight: '8px',
+              paddingLeft: '8px',
+              outline: 'none',
+              borderRadius: '10px',
+              backgroundColor: '#F5F2F2',
+            }}
+            type={type}
+            maxLength={maxLen}
+            {...field}
+            {...props}
+            // style={{ boxSizing: "border-box" }}
+          />
+          {showIndicator && (
+            <>
+              {!errorCheck && touchedCheck && (
+                <CheckIcon className="absolute animate-fadein h-6 w-6 text-iqGreen top-2 sm:right-[-24px]" />
+              )}
+              {errorCheck && touchedCheck && (
+                <XIcon className="absolute animate-fadein h-6 w-6 text-iqRed top-2 sm:right-[-24px]" />
+              )}
+            </>
+          )}
+        </div>
       </div>
 
       {touchedCheck && errorCheck && (
-        <div className="error text-left animate-fadein w-full h-auto my-1 text-sm text-red-700">
-          {errorCheck}
-        </div>
+        <div className="error-field">{errorCheck}</div>
       )}
     </div>
   );

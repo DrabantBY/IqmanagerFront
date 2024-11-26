@@ -31,7 +31,7 @@
   "delivery-price": "Delivery Price",
   "person-delivery-price": "Transportation Price",
   "per-km": "per kilometer",
-  "free-within-radus": "Free (within ###radius### km from ###address###)",
+  "free-within-radius": "Free (within ###radius### km from ###address###)",
   "free-with-radius": "###price### (if you are not within ###radius### km from ###address###)",
   "paid-per-km": "###price### per kilometer (if you are not within ###radius### km from ###address###)",
   "region": "Region",

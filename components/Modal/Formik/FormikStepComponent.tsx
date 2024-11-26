@@ -1,5 +1,6 @@
-import { ReactElement } from "react";
-import * as Yup from "yup";
+import { FormikConfig, FormikValues } from 'formik';
+import { ReactElement } from 'react';
+import * as Yup from 'yup';
 interface IStepProps {
   validationSchema: Yup.AnySchema;
   stepHeader: string;
@@ -10,3 +11,8 @@ const FormikStepComponent: React.FC<IStepProps> = (props) => {
 };
 
 export default FormikStepComponent;
+
+export interface FormikStepProps
+  extends Pick<FormikConfig<FormikValues>, 'children' | 'validationSchema'> {
+  label: string;
+}

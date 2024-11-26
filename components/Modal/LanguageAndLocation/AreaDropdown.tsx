@@ -1,13 +1,6 @@
-import { CheckIcon, XCircleIcon } from "@heroicons/react/solid";
-import { CityType, CountryType, RegionType } from "../../../store/api/iqmApi";
-
-// type Entry = {
-//   id: number;
-//   country?: string;
-//   city?: string;
-//   region?: string;
-//   parent_id?: number;
-// };
+import { CheckIcon } from '@heroicons/react/solid';
+import clsx from 'clsx';
+import { CityType, CountryType, RegionType } from '../../../store/api/iqmApi';
 
 interface Props {
   userInput?: string;
@@ -21,39 +14,44 @@ export const AreaDropdown = ({
   entries,
   tabIndex,
 }: Props) => {
+
   const newEntries = entries.map((entry) => {
     return {
       ...entry,
       value: entry.city
         ? entry.city
         : entry.country
-        ? entry.country
-        : entry.region,
+          ? entry.country
+          : entry.region,
     };
   });
+
   return (
     <>
       {newEntries && Array.isArray(newEntries) && (
         <div
           tabIndex={tabIndex}
-          className="absolute animate-fadein w-full pb-4 border  max-h-64 overflow-y-scroll bg-slate-50 top-[76px] rounded-md drop-shadow-xl z-10"
+          className="absolute animate-fadein w-[70%] pt-4 max-h-[160px] overflow-y-scroll bg-white top-[50%] left-[30%] rounded-[10px] drop-shadow-xl z-50"
         >
-          <div className="flex justify-end h-auto w-auto">
+          {/* <div className="flex justify-end h-auto w-auto">
             <XCircleIcon className="h-7 w-7 cursor-pointer p-1" />
-          </div>
+          </div> */}
 
           {newEntries.map((entry) => (
             <button
               type="button"
               tabIndex={tabIndex + 1}
               key={`dropdown-entry-${entry.value}-${entry.id}`}
-              className="flex w-full group cursor-pointer py-[2px] items-center h-auto hover:bg-sky-400 hover:text-white transition-colors duration-75"
-              onClick={(e) => {
+              className={clsx(
+                'areaDropdownBtn',
+                'flex w-full group cursor-pointer py-[2px] items-center h-auto rounded-[10px] focus:bg-iqPurple focus:text-white hover:bg-iqPurple hover:text-white transition-colors',
+              )}
+              onClick={() => {
                 handleClickDropdownEntry(entry.value);
               }}
             >
-              <div className="relative flex items-center justify-center h-9 w-9 px-1 mt-1">
-                <CheckIcon className=" group-hover:block hidden h-5 w-5 fill-white" />
+              <div className="relative flex items-center justify-center h-9 w-9 px-1 mt-1 rounded-t-[10px]">
+                <CheckIcon className="group-hover:block hidden h-5 w-5 fill-white" />
               </div>
               <span className="text-left">{entry.value}</span>
             </button>

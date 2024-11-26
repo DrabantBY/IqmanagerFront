@@ -1,20 +1,20 @@
-import { useTranslation } from "next-i18next";
-import { PDFType } from "../../../../store/Posts/postByIdSlice";
+import { useTranslation } from 'next-i18next';
+import { PDFType } from '../../../../store/Posts/postByIdSlice';
 
 interface Props {
   pdfSet: PDFType[];
 }
 
 const PDFContainer = ({ pdfSet }: Props) => {
-  const { t } = useTranslation("singlepost");
+  const { t } = useTranslation('singlepost');
   return (
     <>
-      <h3 className="subheader font-medium">{t("documents-pdf")} (PDF)</h3>
-      <div className="w-full h-auto  flex ">
+      <h3 className="subheader font-medium">{t('documents-pdf')} (PDF)</h3>
+      <div className="w-full h-auto flex">
         {pdfSet.map((item, index) => (
           <a
             className=" "
-            target={"_blank"}
+            target={'_blank'}
             rel="noreferrer"
             href={item.path}
             key={`pdf-item-${item.id}`}

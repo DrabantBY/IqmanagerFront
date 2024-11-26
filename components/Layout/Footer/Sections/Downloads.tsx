@@ -1,5 +1,5 @@
-import Image from "next/image";
-import AspectImage from "../../../UI/Images/AspectImage";
+import Image from 'next/image';
+import AspectImage from '../../../UI/Images/AspectImage';
 interface Props {
   title: string;
 }
@@ -23,7 +23,7 @@ const Downloads = (props: Props) => {
                 src="/footer/googlePlay.svg"
               />
             </AspectImage>
-          </div>{" "}
+          </div>{' '}
         </a>
 
         <a

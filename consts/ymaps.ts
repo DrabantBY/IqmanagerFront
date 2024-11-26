@@ -1,0 +1,1 @@
+export const DEFAULT_ADDRESS = 'Москва, Красная площадь';

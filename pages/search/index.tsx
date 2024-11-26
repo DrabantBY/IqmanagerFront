@@ -1,16 +1,16 @@
 //loca ok ?
 //seo ok
 
-import { EmojiSadIcon } from "@heroicons/react/outline";
-import { useTranslation } from "next-i18next";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import Head from "next/head";
-import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
-import SearchPageContainer from "../../components/PAGES/Posts/SearchPageContainer";
-import ErrorContainer from "../../components/UI/Errors/ErrorContainer";
-import { LoaderMain } from "../../components/UI/Loaders/LoaderMain";
-import { useSearchPostsQuery } from "../../store/api/iqmApi";
+import { EmojiSadIcon } from '@heroicons/react/outline';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import Head from 'next/head';
+import { useRouter } from 'next/router';
+import { useEffect, useState } from 'react';
+import SearchPageContainer from '../../components/PAGES/Posts/SearchPageContainer';
+import ErrorContainer from '../../components/UI/Errors/ErrorContainer';
+import { LoaderMain } from '../../components/UI/Loaders/LoaderMain';
+import { useSearchPostsQuery } from '../../store/api/iqmApi';
 
 const SearchPage = () => {
   const {
@@ -43,14 +43,16 @@ const SearchPage = () => {
     },
     {
       skip: !searchValue,
-    }
+    },
   );
-  const { t } = useTranslation("postspage");
+
+  const { t } = useTranslation('postspage');
+
   return (
     <>
       <Head>
         <title>
-          {t("search") + (data ? `: ${data.searchValue}` : "")} | IQManager
+          {t('search') + (data ? `: ${data.searchValue}` : '')} | IQManager
         </title>
         <meta
           name="description"
@@ -60,7 +62,7 @@ const SearchPage = () => {
       {isLoading && <LoaderMain />}
       {data && <SearchPageContainer data={data} pageOptions={pageOptions} />}
       {error && (
-        <ErrorContainer title={"Произошла ошибка"} icon={<EmojiSadIcon />} />
+        <ErrorContainer title={'Произошла ошибка'} icon={<EmojiSadIcon />} />
       )}
     </>
   );
@@ -69,7 +71,7 @@ const SearchPage = () => {
 export default SearchPage;
 
 const parseURLQuery = (query: string | string[]) => {
-  return query ? (typeof query === "string" ? query : query[0]) : "";
+  return query ? (typeof query === 'string' ? query : query[0]) : '';
 };
 
 const useSearchPageOptions = () => {
@@ -87,12 +89,13 @@ const useSearchPageOptions = () => {
       ? parseInt(parseURLQuery(router.query.perPage))
       : 16;
   });
-  const [sorting, setSorting] = useState<"none" | "pu" | "pd" | "su" | "sd">(
+  const [sorting, setSorting] = useState<'pu' | 'pd' | 'su' | 'sd'>(
     () => {
-      const variants = ["pu", "pd", "su", "sd"];
+      const variants = ['pu', 'pd', 'su', 'sd'];
       const value = parseURLQuery(router.query.sort);
-      return variants.includes(value) ? (value as any) : "none";
-    }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      return variants.includes(value) ? (value as any) : 'pu';
+    },
   );
   const [minPrice, setMinPrice] = useState<number>(() => {
     const value = parseURLQuery(router.query.minPrice);
@@ -112,17 +115,18 @@ const useSearchPageOptions = () => {
     setCurrentPage(
       parseInt(parseURLQuery(router.query.p)) >= 0
         ? parseInt(parseURLQuery(router.query.p))
-        : 1
+        : 1,
     );
     setPostsPerPage(
       parseInt(parseURLQuery(router.query.perPage)) >= 8
         ? parseInt(parseURLQuery(router.query.perPage))
-        : 16
+        : 16,
     );
     setSorting(() => {
-      const variants = ["pu", "pd", "su", "sd"];
+      const variants = ['pu', 'pd', 'su', 'sd'];
       const value = parseURLQuery(router.query.sort);
-      return variants.includes(value) ? (value as any) : "none";
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      return variants.includes(value) ? (value as any) : 'pu';
     });
     setMinPrice(parseInt(parseURLQuery(router.query.minPrice)));
     setMaxPrice(parseInt(parseURLQuery(router.query.maxPrice)));
@@ -144,12 +148,12 @@ export const getStaticProps = async ({ locale }) => {
   return {
     props: {
       ...(await serverSideTranslations(locale, [
-        "common",
-        "header",
-        "footer",
-        "sidebar",
-        "modals",
-        "postspage",
+        'common',
+        'header',
+        'footer',
+        'sidebar',
+        'modals',
+        'postspage',
       ])),
     },
   };

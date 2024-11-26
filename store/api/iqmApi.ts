@@ -1,17 +1,19 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { HYDRATE } from "next-redux-wrapper";
-import { LocalesEnum } from "../../components/Modal/LanguageAndLocation/LanguageSelection";
-import { CalendarDataType } from "../../components/Modal/OrderModal/Forms/TimeSelectionForm/TimeSelectionForm";
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { HYDRATE } from 'next-redux-wrapper';
+import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
+import { CalendarDataType } from '../../components/Modal/OrderModal/Forms/TimeSelectionForm/TimeSelectionForm';
+import { PaymentCallBackStatus, PaymentNotification, PaymentNotificationResponse } from '../../components/Modal/PurchaseModal/model/types/payments';
 import {
   IBasketItem,
   OrderStatusEnum,
-} from "../../components/PAGES/Basket/BasketPageContainer";
+} from '../../components/PAGES/Basket/BasketPageContainer';
+import { CardContentDataInterface } from '../../components/UI/PostCard/components/CardContent';
+import { CLIENT_SERVER_BASE } from '../../consts/url';
 
-import { CardContentDataInterface } from "../../components/UI/PostCard/CardContent";
-import { CurrencyEnum } from "../../utils/currency/getCurrencyIcon";
-import { Category } from "../Categories/categoriesSlice";
-import { IndividualPost } from "../Posts/postByIdSlice";
-import { Post } from "../Posts/postsSlice";
+import { CurrencyEnum } from '../../utils/currency/getCurrencyIcon';
+import { Category } from '../Categories/categoriesSlice';
+import { IndividualPost } from '../Posts/postByIdSlice';
+import { Post } from '../Posts/postsSlice';
 
 type UserDataType = {
   id: number;
@@ -28,11 +30,12 @@ type UserDataType = {
 
 // Define a service using a base URL and expected endpoints
 export const iqmanagerApi = createApi({
-  reducerPath: "iqmanagerApi",
+  reducerPath: 'iqmanagerApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: process.env.NEXT_PUBLIC_SERVER_BASE,
-    credentials: "include",
+    baseUrl: CLIENT_SERVER_BASE,
+    credentials: 'include',
   }),
+  // tagTypes: ['BasketOrders'],
   extractRehydrationInfo(action, { reducerPath }) {
     if (action.type === HYDRATE) {
       return action.payload[reducerPath];
@@ -44,7 +47,7 @@ export const iqmanagerApi = createApi({
       query: () => {
         return {
           url: `/api/user`,
-          credentials: "include",
+          credentials: 'include',
         };
       },
     }),
@@ -57,61 +60,71 @@ export const iqmanagerApi = createApi({
           return {
             url: `/api/favorites`,
             body: args.favoritesArray,
-            method: "POST",
+            method: 'POST',
             headers: {
-              "Content-Type": "application/json",
+              'Content-Type': 'application/json',
             },
-            credentials: "include",
+            credentials: 'include',
           };
         }
         return {
           url: `/api/favorites`,
-          method: "POST",
+          method: 'POST',
           body: null,
-          credentials: "include",
+          credentials: 'include',
           headers: {
-            "Content-Type": "application/json",
+            'Content-Type': 'application/json',
           },
         };
       },
     }),
 
     getBasket: builder.query<
-      IBasketItem[],
-      { ids?: number[]; refetchToggle?: any; orderStatuses?: OrderStatusEnum[] }
+      { basket: IBasketItem[]; size: number },
+      {
+        ids?: number[];
+        refetchToggle?: any;
+        orderStatuses?: OrderStatusEnum[];
+        page?: number;
+        size?: number;
+      }
     >({
       query: (args) => {
-        if (args.ids) {
+        const { ids, orderStatuses, page = 0, size = 10 } = args;
+
+        const url = `/api/basket?page=${page}&size=${size}${
+          orderStatuses && orderStatuses.length > 0
+            ? `&filter=${orderStatuses.join(',')}`
+            : ''
+        }`;
+
+        if (ids) {
           return {
-            url: `/api/basket`,
-            credentials: "include",
-            body: args.ids,
-            method: "POST",
+            url,
+            credentials: 'include',
+            body: ids,
+            method: 'GET',
             headers: {
-              "Content-Type": "application/json",
+              'Content-Type': 'application/json',
             },
           };
         }
         return {
-          url: `/api/basket${
-            args.orderStatuses && args.orderStatuses.length > 0
-              ? "?filter=" + args.orderStatuses.join(",")
-              : ""
-          }`,
-          credentials: "include",
-          method: "POST",
+          url,
+          credentials: 'include',
+          method: 'GET',
           headers: {
-            "Content-Type": "application/json",
+            'Content-Type': 'application/json',
           },
         };
       },
+      // providesTags: ['BasketOrders'],
     }),
-
     getPurchasedPhones: builder.query<PurchasedPhoneType[], string>({
       query: (country) => {
         return {
           url: `/api/getPurchasedPhone`,
-          credentials: "include",
+          credentials: 'include',
         };
       },
       extraOptions: {},
@@ -149,7 +162,7 @@ export const iqmanagerApi = createApi({
         searchEntry: string;
         page: number;
         quantity: number;
-        sortingType?: "pu" | "pd" | "su" | "sd" | "none";
+        sortingType?: 'pu' | 'pd' | 'su' | 'sd';
         minPrice?: number;
         maxPrice?: number;
         minStars?: number;
@@ -159,7 +172,7 @@ export const iqmanagerApi = createApi({
         searchEntry,
         page,
         quantity,
-        sortingType,
+        sortingType = 'pu',
         maxPrice,
         minPrice,
         minStars,
@@ -176,13 +189,13 @@ export const iqmanagerApi = createApi({
         if (minStars) {
           baseURL += `&stars=${minStars}`;
         }
-        if (sortingType && sortingType !== "none") {
+        if (sortingType) {
           baseURL += `&${sortingType}=true`;
         }
         return {
           url: baseURL,
           responseHandler: async (response) => {
-            const numPosts: number = await parseInt(response.headers.get("QP"));
+            const numPosts: number = await parseInt(response.headers.get('QP'));
             const data = await response.json();
             const searchValue = searchEntry;
             return {
@@ -193,6 +206,39 @@ export const iqmanagerApi = createApi({
           },
         };
       },
+    }),
+    getOrderByTransactionId: builder.query<PaymentNotificationResponse, string>(
+      {
+        query: (transactionId) => ({
+          url: `/api/getPaymentByTransactionId/${transactionId}`,
+          method: 'GET',
+        }),
+      },
+    ),
+    // requestRefund: builder.query<void,  number>({
+    //   query: (arg) => ({
+    //     url: `api/requestRefund/${arg}`,
+    //     method: 'GET',
+    //   }),
+    // }),
+    addPayment: builder.mutation<
+      PaymentNotificationResponse,
+      PaymentNotification
+    >({
+      query: (data) => ({
+        url: '/api/addPayment',
+        method: 'POST',
+        body: data,
+      }),
+    }),
+    deleteOrderByBasketItemId: builder.mutation<string, number[]>({
+      query: (data) => ({
+        url: '/api/delElOr',
+        method: 'DELETE',
+        body: data,
+        responseHandler: (res) => res.text(),
+      }),
+      // invalidatesTags: ['BasketOrders'],
     }),
   }),
 });
@@ -210,6 +256,10 @@ export const {
   useGetBasketQuery,
   useGetUserDataQuery,
   useGetPurchasedPhonesQuery,
+  useGetOrderByTransactionIdQuery,
+  // useRequestRefundQuery,
+  useAddPaymentMutation,
+  useDeleteOrderByBasketItemIdMutation,
 } = iqmanagerApi;
 
 export type CountryType = {

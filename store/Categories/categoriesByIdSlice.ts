@@ -1,8 +1,9 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { HYDRATE } from "next-redux-wrapper";
-import { LocalesEnum } from "../../components/Modal/LanguageAndLocation/LanguageSelection";
-import { AppState, AppThunk } from "../store";
-import { Category } from "./categoriesSlice";
+import { createSlice } from '@reduxjs/toolkit';
+import { HYDRATE } from 'next-redux-wrapper';
+import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
+import { CLIENT_SERVER_BASE } from '../../consts/url';
+import { AppState, AppThunk } from '../store';
+import { Category } from './categoriesSlice';
 
 interface CategoriesState {
   categoriesList: Category[];
@@ -25,7 +26,7 @@ const initialState: CategoriesState = {
 export type BreadcrumbEntry = [string, number];
 
 export const categoriesByIdSlice = createSlice({
-  name: "categoriesById",
+  name: 'categoriesById',
 
   initialState,
 
@@ -41,7 +42,7 @@ export const categoriesByIdSlice = createSlice({
           error: string;
           breadcrumbData: BreadcrumbEntry[];
         };
-      }
+      },
     ) => {
       return action.payload;
     },
@@ -70,30 +71,30 @@ export const fetchCategoriesById =
           categoriesList: null,
           breadcrumbData: null,
           categoryName: null,
-        })
+        }),
       );
 
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/category/${id}?lg=${language}`,
+        `${CLIENT_SERVER_BASE}/api/category/${id}?lg=${language}`,
         {
-          method: "GET",
-          credentials: "include",
-        }
+          method: 'GET',
+          credentials: 'include',
+        },
       );
 
       const nameFromHeader = await Buffer.from(
-        res.headers.get("category"),
-        "base64"
-      ).toString("utf-8");
+        res.headers.get('category'),
+        'base64',
+      ).toString('utf-8');
 
       const data = await res.json();
 
       const breadcrumbRes = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/history/${id}?lg=${language}`,
+        `${CLIENT_SERVER_BASE}/api/history/${id}?lg=${language}`,
         {
-          method: "GET",
-          credentials: "include",
-        }
+          method: 'GET',
+          credentials: 'include',
+        },
       );
       const breadcrumbData = await breadcrumbRes.json();
 
@@ -105,7 +106,7 @@ export const fetchCategoriesById =
           loading: false,
           categoryName: nameFromHeader,
           breadcrumbData: breadcrumbData,
-        })
+        }),
       );
     } catch (error) {
       dispatch(
@@ -116,7 +117,7 @@ export const fetchCategoriesById =
           categoriesList: null,
           categoryName: null,
           breadcrumbData: null,
-        })
+        }),
       );
     }
   };

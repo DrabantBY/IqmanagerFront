@@ -1,5 +1,5 @@
-import { checkLSBasket } from "./checkLSBasket";
-const key = "lsBasket";
+import { checkLSBasket } from './checkLSBasket';
+const key = 'lsBasket';
 
 export type lsBasketType = {
   ids: number[];

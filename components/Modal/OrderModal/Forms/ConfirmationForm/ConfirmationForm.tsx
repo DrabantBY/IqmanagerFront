@@ -1,8 +1,8 @@
-import { useFormikContext } from "formik";
-import { useTranslation } from "next-i18next";
-import { useRouter } from "next/router";
-import { useSelector } from "react-redux";
-import { useGetPostByIdQuery } from "../../../../../store/api/iqmApi";
+import { useFormikContext } from 'formik';
+import { useTranslation } from 'next-i18next';
+import { useRouter } from 'next/router';
+import { useSelector } from 'react-redux';
+import { useGetPostByIdQuery } from '../../../../../store/api/iqmApi';
 import {
   DeliveryTypes,
   ExtraType,
@@ -10,24 +10,26 @@ import {
   IndividualPost,
   PaymentTypes,
   PostTypes,
-} from "../../../../../store/Posts/postByIdSlice";
-import { AppState } from "../../../../../store/store";
-import { formatPrice } from "../../../../../utils/strings/formatPrice";
-import truncateString from "../../../../../utils/strings/truncateString";
-import FancyTable, { ITableEntry } from "../../../../UI/FancyTable/FancyTable";
-import { LoaderMain } from "../../../../UI/Loaders/LoaderMain";
-import { LocalesEnum } from "../../../LanguageAndLocation/LanguageSelection";
-import { formatTimestamp } from "../TimeSelectionForm/TimeSelectionForm";
+} from '../../../../../store/Posts/postByIdSlice';
+import { AppState } from '../../../../../store/store';
+import { formatPrice } from '../../../../../utils/strings/formatPrice';
+import truncateString from '../../../../../utils/strings/truncateString';
+import FancyTable, { ITableEntry } from '../../../../UI/FancyTable/FancyTable';
+import { LoaderMain } from '../../../../UI/Loaders/LoaderMain';
+import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
+import { formatTimestamp } from '../TimeSelectionForm/TimeSelectionForm';
 
 const ConfirmationForm = () => {
-  const { t } = useTranslation("modals");
+  const { t } = useTranslation('modals');
   const { values: formValues } = useFormikContext<OrderFormValuesType>();
   const selectedEvent = useSelector((state: AppState) => state.selectedEvent);
+  const distance = useSelector(
+    (state: AppState) => state.geolocationSlice.routeDistance,
+  );
+
   const locale = useRouter().locale;
   const {
     data: postData,
-    isLoading,
-    error,
   } = useGetPostByIdQuery({
     id: formValues.postId,
     language: locale as LocalesEnum,
@@ -41,50 +43,50 @@ const ConfirmationForm = () => {
     );
   }
 
-  const calculatedPrice = calculatePrice(formValues, postData);
+  const calculatedPrice = calculatePrice(formValues, postData, distance);
   const formatData = () => {
     const data: ITableEntry[] = [];
     data.push({
-      title: t("selected-service"),
+      title: t('selected-service'),
       values: [postData.name],
     });
     if (formValues.comments && formValues.comments.eventName) {
       data.push({
-        title: t("order-name"),
+        title: t('order-name'),
         values: [formValues.comments.eventName],
       });
     }
     if (formValues.time && formValues.time.startStamp) {
       data.push({
-        title: t("start-time"),
+        title: t('start-time'),
         values: [
           formatTimestamp(
             new Date(formValues.time.startStamp),
-            locale as LocalesEnum
+            locale as LocalesEnum,
           ),
         ],
       });
     }
     if (formValues.time && formValues.time.endStamp) {
       data.push({
-        title: t("end-time"),
+        title: t('end-time'),
         values: [
           formatTimestamp(
             new Date(formValues.time.endStamp),
-            locale as LocalesEnum
+            locale as LocalesEnum,
           ),
         ],
       });
     }
     if (formValues.people && formValues.people.numPeople) {
       data.push({
-        title: t("number-people"),
+        title: t('number-people'),
         values: [formValues.people.numPeople.toString()],
       });
     }
     if (formValues.items && formValues.items.numItems) {
       data.push({
-        title: t("number"),
+        title: t('number'),
         values: [formValues.items.numItems.toString()],
       });
     }
@@ -107,13 +109,13 @@ const ConfirmationForm = () => {
 
       if (tariff) {
         data.push({
-          title: t("rate"),
+          title: t('rate'),
           values: [tariff as string],
         });
       }
       if (services && services.length > 0) {
         data.push({
-          title: t("services"),
+          title: t('services'),
           values: services,
         });
       }
@@ -122,28 +124,28 @@ const ConfirmationForm = () => {
     // //todo
     // // !!! FIX :: add points for transport
     data.push({
-      title: t("address"),
+      title: t('address'),
       values: [
         postData.deliveryType === DeliveryTypes.NO_DELIVERY
           ? postData.address
-          : formValues.address.join("  ->  "),
+          : formValues.address.join('  ->  '),
       ],
       // : formValues.address[formValues.address.length - 1],
     });
     if (formValues.comments && formValues.comments.comment) {
       data.push({
-        title: t("comment"),
+        title: t('comment'),
         values: [truncateString(formValues.comments.comment, 180)],
       });
     }
 
     data.push({
-      title: t("price"),
+      title: t('price'),
       values: [
         `${formatPrice(
           calculatedPrice,
           postData.currency,
-          locale as LocalesEnum
+          locale as LocalesEnum,
         )}*`,
       ],
     });
@@ -151,13 +153,13 @@ const ConfirmationForm = () => {
       data.push({
         title:
           postData.postType === PostTypes.PRODUCT
-            ? t("delivery")
-            : t("transportation"),
+            ? t('delivery')
+            : t('transportation'),
         values: [
           `${formatPrice(
             selectedEvent.priceDelivery,
             postData.currency,
-            locale as LocalesEnum
+            locale as LocalesEnum,
           )}*`,
         ],
       });
@@ -169,19 +171,24 @@ const ConfirmationForm = () => {
     <>
       <FancyTable data={formatData()} />
       <div className="w-full flex justify-between border-t  items-center mt-6 pt-4">
-        <div className="text-base font-medium">{t("order-price")}</div>
+        <div className="text-base font-medium">{t('order-price')}</div>
         <div className="text-base font-medium">
-          {formatPrice(
+          {/* {formatPrice(
             calculatedPrice +
               (selectedEvent.priceDelivery ? selectedEvent.priceDelivery : 0),
             postData.currency,
-            locale as LocalesEnum
+            locale as LocalesEnum,
+          )} */}
+          {formatPrice(
+            calculatedPrice,
+            postData.currency,
+            locale as LocalesEnum,
           )}
           *
         </div>
       </div>
       <div className="w-full mt-2 mb-16 flex justify-between items-center text-sm text-slate-500/80">
-        *{t("final-price-in-basket")}
+        *{t('final-price-in-basket')}
       </div>
     </>
   );
@@ -191,7 +198,8 @@ export default ConfirmationForm;
 
 const calculatePrice = (
   formValues: OrderFormValuesType,
-  postData: IndividualPost
+  postData: IndividualPost,
+  distance: number,
 ) => {
   let sum = 0;
   let basePrice = postData.price;
@@ -229,19 +237,53 @@ const calculatePrice = (
     }
   } else if (postData.paymentType === PaymentTypes.HOURS_AND_FIX) {
     sum += basePrice;
-    sum += postData.conditions.additionalPrice * (duration / 1000 / 60 / 60);
+    sum += postData.conditions.additionalPrice * duration;
   }
+
   // CALCUCATE SELECTED EXTRAS
   formValues.extras.forEach((largeExtra) => {
     if (largeExtra.type === ExtraTypesEnum.SELECT_MULTIPLE) {
       let currentExtrasSum = 0;
       largeExtra.ratesAndServices.forEach(
-        (extra) => (currentExtrasSum += extra.price)
+        (extra) => (currentExtrasSum += extra.price),
       );
       sum += currentExtrasSum;
     }
   });
-  return sum;
+
+  // Calculate price for delivery
+  if (postData.deliveryType === DeliveryTypes.FIXED) {
+    sum += postData.priceForDeliveryFix;
+  }
+
+  if(postData.deliveryType === DeliveryTypes.FIXED_AND_PER_KILOMETER) {
+    sum += postData.priceForDeliveryFix;
+    sum += postData.priceForDeliveryKm * distance;
+  }
+
+  if (postData.deliveryType === DeliveryTypes.FIXED_PLUS_FIXED) {
+    if(distance <= postData.conditions.radius) {
+      sum += postData.priceForDeliveryFix;
+    } else {
+      sum += postData.priceForDeliveryFix + postData.priceForDeliveryFix;
+    }
+  }
+  if (postData.deliveryType === DeliveryTypes.FREE_LIMITED_FIXED) {
+    if(distance > postData.conditions.radius) {
+      sum += postData.priceForDeliveryFix;
+    }
+  }
+
+  if (postData.deliveryType === DeliveryTypes.FREE_LIMITED_KILOMETER) {
+    if (distance > postData.conditions.radius) {
+      sum += postData.priceForDeliveryKm * distance;
+    }
+  }
+
+  if (postData.deliveryType === DeliveryTypes.PER_KILOMETER) {
+    sum += postData.priceForDeliveryKm * distance;
+  }
+  return Math.round(sum);
 };
 
 export type OrderFormValuesType = {
@@ -267,4 +309,5 @@ export type OrderFormValuesType = {
     numItems: number;
   };
   address?: string[];
+  distance?: string;
 };

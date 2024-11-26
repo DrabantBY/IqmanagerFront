@@ -1,31 +1,31 @@
-import { Field } from "formik";
-import { useTranslation } from "next-i18next";
-import CustomFormikInputField from "../../../Formik/Fields/CustomFormikInputField";
-import FormikAreaSelectionField from "../../../Formik/Fields/FormikAreaSelectionField";
+import { Field } from 'formik';
+import { useTranslation } from 'next-i18next';
+import CustomFormikInputField from '../../../Formik/Fields/CustomFormikInputField';
+import FormikAreaSelectionField from '../../../Formik/Fields/FormikAreaSelectionField';
 
 const PersonalDataForm = () => {
-  const { t } = useTranslation("modals");
+  const { t } = useTranslation('modals');
   return (
     <>
       <Field
         component={CustomFormikInputField}
         name="firstName"
-        label={t("name")}
+        label={t('name')}
       />
       <Field
         component={CustomFormikInputField}
         name="secondName"
-        label={t("surname")}
+        label={t('surname')}
       />
       <Field
         component={CustomFormikInputField}
         name="email"
-        label={t("email")}
+        label={t('email')}
       />
       <Field
         component={CustomFormikInputField}
         name="socialLink"
-        label={t("social-media-link")}
+        label={t('social-media-link')}
       />
       <FormikAreaSelectionField
         cityFieldName="city"

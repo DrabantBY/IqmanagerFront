@@ -1,10 +1,10 @@
-import React, { useRef } from "react";
-import { TimeIntervalType } from "../../TimeSelectionForm";
+import React, { useRef } from 'react';
+import { TimeIntervalType } from '../../TimeSelectionForm';
 
 const CalendarNotePopup = ({
   index,
   mouseCoords,
-  interval,
+  // interval,
   text,
 }: {
   index: number;

@@ -3,7 +3,7 @@ export type lsFavoritesType = {
 };
 
 export const checkLSFavorites = () => {
-  const key = "lsFavorites";
+  const key = 'lsFavorites';
   const data = localStorage.getItem(key);
   try {
     if (!data) {
@@ -11,23 +11,23 @@ export const checkLSFavorites = () => {
       return;
     }
     const lsFavorites: lsFavoritesType = JSON.parse(data);
-    if (typeof lsFavorites !== "object") {
+    if (typeof lsFavorites !== 'object') {
       localStorage.setItem(key, JSON.stringify({ ids: [] }));
       return;
     }
-    if (!lsFavorites || !lsFavorites["ids"]) {
+    if (!lsFavorites || !lsFavorites['ids']) {
       localStorage.setItem(key, JSON.stringify({ ids: [] }));
       return;
     }
-    if (!Array.isArray(lsFavorites["ids"])) {
+    if (!Array.isArray(lsFavorites['ids'])) {
       localStorage.setItem(key, JSON.stringify({ ids: [] }));
       return;
     }
-    if (!lsFavorites["ids"]) {
+    if (!lsFavorites['ids']) {
       localStorage.setItem(key, JSON.stringify({ ids: [] }));
       return;
     }
-    if (!Array.isArray(lsFavorites["ids"])) {
+    if (!Array.isArray(lsFavorites['ids'])) {
       localStorage.setItem(key, JSON.stringify({ ids: [] }));
       return;
     }

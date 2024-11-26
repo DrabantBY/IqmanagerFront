@@ -1,7 +1,13 @@
 // TRANSLATION DONE
-import { CardContentDataInterface } from "../../UI/PostCard/CardContent";
-import PreviewCard from "../../UI/PostCard/PreviewCard";
-import { PostsState } from "./SearchPageContainer";
+import { useCallback } from 'react';
+import { useDispatch } from 'react-redux';
+import { Drawer } from '../../UI/Drawer';
+import { CardContentDataInterface } from '../../UI/PostCard/components/CardContent';
+import PreviewCard from '../../UI/PostCard/PreviewCard';
+import { getOrderDrawerChildren } from './model/libs/getOrderDrawerChildren';
+import { useOrderDrawerState } from './model/selectors/orderDrawerSelectors';
+import { useOrderDrawerActions } from './model/slice/orderDrawerSlice';
+import { PostsState } from './SearchPageContainer';
 
 interface Props {
   posts: PostsState;
@@ -9,12 +15,19 @@ interface Props {
 }
 
 const PostCardsContainer = ({ posts, categoryId }: Props) => {
+  const dispatch = useDispatch();
+
+  const { isOpen, children: drawerChildrenContent } = useOrderDrawerState();
+  const { setIsOrderDrawerOpen } = useOrderDrawerActions();
+
+  const toggleGlobalDrawer = useCallback((isOpen: boolean) => {
+    dispatch(setIsOrderDrawerOpen(isOpen));
+  }, [dispatch, setIsOrderDrawerOpen]);
+
   return (
     <div
       id="post-cards-container"
-      className={
-        "mt-6 md:mt-0 grid w-full h-auto gap-y-8 sm:gap-x-5 md:gap-x-8 lg:gap-y-12 lg:gap-x-10 grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-      }
+      className="flex flex-col self-stretch lg:gap-y-[24px] md:gap-y-[18px] sm:gap-y-5"
     >
       {posts.postsList.map((post) => {
         const data: CardContentDataInterface = {
@@ -22,6 +35,8 @@ const PostCardsContainer = ({ posts, categoryId }: Props) => {
           id: post.id,
           like: post.like,
           name: post.name,
+          title: post.title,
+          address: post.address,
           price: post.price,
           stars: post.stars,
           zipImage: post.image,
@@ -34,6 +49,14 @@ const PostCardsContainer = ({ posts, categoryId }: Props) => {
           />
         );
       })}
+      <Drawer
+        isOpen={isOpen}
+        directions={['bottom']}
+        toggleGlobalDrawer={toggleGlobalDrawer}
+        classNameBox="bg-white p-[10px]"
+      >
+        {drawerChildrenContent && getOrderDrawerChildren(drawerChildrenContent)}
+      </Drawer>
     </div>
   );
 };

@@ -1,65 +1,8 @@
-import { useTranslation } from "next-i18next";
-import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import { addNotification } from "../../store/Notifications/notificationsSlice";
-
-export const useFetchPointCoords = (
-  placeName: string,
-  mode: "POINT" | "ROUTE",
-  key: string,
-  exactPointCoords?: {
-    lat: number;
-    lng: number;
-  }
-) => {
-  const [originCoords, setOriginCoords] = useState<{
-    lat: number;
-    lng: number;
-  }>(null);
-  const { t } = useTranslation("common");
-  const [isLoading, setLoading] = useState(false);
-  const [error, setError] = useState(false);
-  const dispatch = useDispatch();
-  useEffect(() => {
-    const fetchGeodata = async () => {
-      try {
-        setLoading(true);
-        const res = await fetch(
-          `https://maps.googleapis.com/maps/api/geocode/json?address=${placeName}&key=${key}`
-        );
-        const data: GeocoderData = (await res.json()) as GeocoderData;
-        if (res.ok) {
-          setError(false);
-          const coords = data.results.map((res) => {
-            return {
-              lat: res.geometry.location.lat,
-              lng: res.geometry.location.lng,
-            };
-          })[0];
-          setOriginCoords(coords);
-        } else {
-          setError(true);
-        }
-
-        setLoading(true);
-      } catch (error) {
-        dispatch(
-          addNotification({
-            message: t("map-fail-load"),
-            styles: "ERROR",
-          })
-        );
-      }
-    };
-    if (mode !== "POINT" || !placeName) {
-      return;
-    }
-    fetchGeodata().catch((e) => {
-      console.log(e);
-    });
-  }, [dispatch, key, mode, placeName, t]);
-  return [originCoords, isLoading, error] as const;
-};
+import { useTranslation } from 'next-i18next';
+import { useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { addNotification } from '../../store/Notifications/notificationsSlice';
+import { getGeocodeURL } from '../../utils/getGeocodeURL';
 
 // GEOCODER TYPES
 export interface AddressComponent {
@@ -112,3 +55,55 @@ export interface GeocoderData {
   results: Result[];
   status: string;
 }
+
+export const useFetchPointCoords = (
+  placeName: string,
+  mode: 'POINT' | 'ROUTE',
+) => {
+  const [originCoords, setOriginCoords] = useState<{
+    lat: number;
+    lng: number;
+  }>(null);
+  const { t } = useTranslation('common');
+  const [isLoading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+  const dispatch = useDispatch();
+  useEffect(() => {
+    const fetchGeodata = async () => {
+      try {
+        setLoading(true);
+        const res = await fetch(getGeocodeURL(placeName));
+        const data = (await res.json());
+
+        if (res.ok) {
+          setError(false);
+          const coords = data.response.GeoObjectCollection.featureMember.map((res) => {
+            return {
+              lat: res.GeoObject.Point.pos.split(' ')[1],
+              lng: res.GeoObject.Point.pos.split(' ')[0],
+            };
+          })[0];
+          setOriginCoords(coords);
+        } else {
+          setError(true);
+        }
+
+        setLoading(true);
+      } catch (error) {
+        dispatch(
+          addNotification({
+            message: t('map-fail-load'),
+            styles: 'ERROR',
+          }),
+        );
+      }
+    };
+    if (mode !== 'POINT' || !placeName) {
+      return;
+    }
+    fetchGeodata().catch((e) => {
+      console.log(e);
+    });
+  }, [dispatch, mode, placeName, t]);
+  return [originCoords, isLoading, error] as const;
+};

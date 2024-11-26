@@ -1,7 +1,11 @@
-import { useTranslation } from "next-i18next";
-import Link from "next/link";
-import { useRouter } from "next/router";
-import React from "react";
+// import { BadgeCheckIcon } from '@heroicons/react/outline';
+// import { useTranslation } from 'next-i18next';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import React from 'react';
+import { useDispatch } from 'react-redux';
+import { geolocationSlice } from '../../../../../store/Geolocation/geolocationSlice';
+// import Button from '../../../../UI/Buttons/Button';
 
 interface Props {
   minPrice: number;
@@ -13,6 +17,8 @@ interface Props {
   setMinStars: React.Dispatch<React.SetStateAction<number>>;
   linkForSubmit: string;
   linkForReset: string;
+  date: string | null;
+  setDate: React.Dispatch<React.SetStateAction<string | null>>;
 }
 const ControlButtons = ({
   maxPrice,
@@ -24,45 +30,72 @@ const ControlButtons = ({
   setMinStars,
   linkForSubmit,
   linkForReset,
+  date,
+  setDate
 }: Props) => {
-  const { t } = useTranslation("postspage");
+  // const { t } = useTranslation('postspage');
   const router = useRouter();
+  const dispatch = useDispatch();
+
 
   const getLink = (() => {
     const url = `${linkForSubmit}${
-      minPrice || minPrice === 0 ? `&minPrice=${minPrice}` : ""
-    }${maxPrice ? `&maxPrice=${maxPrice}` : ""}${
-      minStars ? `&minRating=${minStars}` : ""
-    }`;
+        minPrice || minPrice === 0 ? `&minPrice=${minPrice}` : ''
+    }${maxPrice ? `&maxPrice=${maxPrice}` : ''}${
+        minStars ? `&minRating=${minStars}` : ''
+    }${date ? `&date=${date}` : ''}`;
     return url;
-  })();
+})();
+
+  const handleApplyBtnClick = () => {
+    setShowMobileMenu(false);
+  };
+  const handleResetBtnClick = () => {
+    setShowMobileMenu(false);
+    setMinPrice(0);
+    setMaxPrice(0);
+    setMinStars(0);
+    setDate(null);
+    // router.replace(linkForReset, linkForReset);
+    const location = {
+      country: 'Россия',
+      region: 'Москва и Московская обл.',
+      city: 'Москва',
+    };
+    localStorage.setItem('lsLocation', JSON.stringify(location));
+    dispatch(geolocationSlice.actions.setUserRegion({ location }));
+    router.push(linkForReset);
+  };
 
   return (
-    <div
-      className={`w-full flex flex-col justify-center h-auto mt-4 pt-4 border-t `}
-    >
+    <div className="flex gap-x-4 items-center justify-start pl-2">
       <Link href={getLink} passHref>
-        <button
-          onClick={() => {
-            setShowMobileMenu(false);
-          }}
-          className={`btn-secondary mb-2 pointer-events-auto`}
+        <a
+          onClick={handleApplyBtnClick}
+          className="text-iqPurple text-sm cursor-pointer"
         >
-          {t("apply-btn")}
-        </button>
+          Применить
+        </a>
+        {/* <Button
+          style="GHOST"
+          title={t('apply-btn')}
+          type="button"
+          onClick={handleApplyBtnClick}
+          overwriteBtnStyle="pointer-events-auto text-sm"
+        /> */}
       </Link>
-      <button
-        onClick={() => {
-          setShowMobileMenu(false);
-          setMinPrice(0);
-          setMaxPrice(0);
-          setMinStars(0);
-          router.replace(linkForReset, linkForReset);
-        }}
-        className="btn-transparent"
+      <span
+        className="text-iqPurple text-sm cursor-pointer"
+        onClick={handleResetBtnClick}
       >
-        {t("reset-btn")}
-      </button>
+        Сбросить
+      </span>
+      {/* <Button
+        title={t('reset-btn')}
+        type="button"
+        style="GHOST"
+        onClick={handleResetBtnClick}
+      /> */}
     </div>
   );
 };

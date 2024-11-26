@@ -1,44 +1,45 @@
-import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { CLIENT_SERVER_BASE } from '../../consts/url';
 import {
   addFavoriteId,
   removeFavoriteId,
-} from "../../store/HeaderData/headerSlice";
-import { addNotification } from "../../store/Notifications/notificationsSlice";
-import { AppState } from "../../store/store";
-import { useLSFavorites } from "../lsFavorites/LSFavorites";
-import { checkLocalStorage } from "../useCheckLocalStorage";
+} from '../../store/HeaderData/headerSlice';
+import { addNotification } from '../../store/Notifications/notificationsSlice';
+import { AppState } from '../../store/store';
+import { useLSFavorites } from '../lsFavorites/LSFavorites';
+import { checkLocalStorage } from '../useCheckLocalStorage';
 
 export const useLikeButton = () => {
   const [isFetching, setIsFetching] = useState(false);
 
   checkLocalStorage();
-  const header = useSelector((state: AppState) => state.header);
+  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
+  const favoritesIds = useSelector(
+    (state: AppState) => state.header.data.favoritesIds,
+  );
   const { getLsFavoritesIds, setLsFavoritesIds } = useLSFavorites();
   const dispatch = useDispatch();
-  const isLoggedIn = header.isLoggedIn;
+
   // ONLINE LOGIC
   const likeLoggedIn = (id: number) => {
     const fetchLike = async () => {
       setIsFetching(true);
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/addF/${id}`,
-        {
-          method: "GET",
-          credentials: "include",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      const res = await fetch(`${CLIENT_SERVER_BASE}/api/addF/${id}`, {
+        method: 'GET',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
       if (res.ok) {
         dispatch(addFavoriteId(id));
       } else {
         dispatch(
           addNotification({
-            message: "Не удалось добавить в избранное",
-            styles: "ERROR",
-          })
+            message: 'Не удалось добавить в избранное',
+            styles: 'ERROR',
+          }),
         );
       }
       setIsFetching(false);
@@ -53,24 +54,21 @@ export const useLikeButton = () => {
     const fetchDislike = async () => {
       setIsFetching(true);
 
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/deleteFav/${id}`,
-        {
-          method: "DELETE",
-          credentials: "include",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      const res = await fetch(`${CLIENT_SERVER_BASE}/api/deleteFav/${id}`, {
+        method: 'DELETE',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
       if (res.ok) {
         dispatch(removeFavoriteId(id));
       } else {
         dispatch(
           addNotification({
-            message: "Не удалось удалить из избранного",
-            styles: "ERROR",
-          })
+            message: 'Не удалось удалить из избранного',
+            styles: 'ERROR',
+          }),
         );
       }
       setIsFetching(false);
@@ -94,13 +92,13 @@ export const useLikeButton = () => {
 
   const handleLikeClick = (id: number) => {
     if (isLoggedIn) {
-      if (header.data.favoritesIds.includes(id)) {
+      if (favoritesIds.includes(id)) {
         dislikeLoggedIn(id);
       } else {
         likeLoggedIn(id);
       }
     } else {
-      if (header.data.favoritesIds.includes(id)) {
+      if (favoritesIds.includes(id)) {
         dislikeLoggedOut(id);
       } else {
         likeLoggedOut(id);

@@ -1,25 +1,26 @@
 //loc ok
 //seo ok
 
-import { AppState, wrapper } from "../../store/store";
-import { fetchCategoriesById } from "../../store/Categories/categoriesByIdSlice";
-import { useSelector } from "react-redux";
-import CategoriesPageContainer from "../../components/PAGES/Categories/CategoriesPageContainer";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import ErrorContainer from "../../components/UI/Errors/ErrorContainer";
-import { EmojiSadIcon } from "@heroicons/react/outline";
-import { LocalesEnum } from "../../components/Modal/LanguageAndLocation/LanguageSelection";
-import { useTranslation } from "next-i18next";
-import { useSelectUserLocation } from "../../hooks/useSelectUserLocation";
-import Head from "next/head";
-import { ICategorySeo } from "../categories";
-import React from "react";
+import { AppState, wrapper } from '../../store/store';
+import { fetchCategoriesById } from '../../store/Categories/categoriesByIdSlice';
+import { useSelector } from 'react-redux';
+import CategoriesPageContainer from '../../components/PAGES/Categories/CategoriesPageContainer';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import ErrorContainer from '../../components/UI/Errors/ErrorContainer';
+import { EmojiSadIcon } from '@heroicons/react/outline';
+import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
+import { useTranslation } from 'next-i18next';
+import { useSelectUserLocation } from '../../hooks/useSelectUserLocation';
+import Head from 'next/head';
+import { ICategorySeo } from '../categories';
+import React from 'react';
+import { CLIENT_SERVER_BASE } from '../../consts/url';
 
 const CategoriesById = ({ seoData }: Props) => {
   useSelectUserLocation();
 
   const categoriesById = useSelector((state: AppState) => state.categoriesById);
-  const { t } = useTranslation("common");
+  const { t } = useTranslation('common');
 
   return (
     <>
@@ -46,7 +47,7 @@ const CategoriesById = ({ seoData }: Props) => {
       )}
       {categoriesById && categoriesById.error && (
         <ErrorContainer
-          title={t("something-went-wrong")}
+          title={t('something-went-wrong')}
           icon={<EmojiSadIcon />}
         />
       )}
@@ -65,12 +66,11 @@ export const getServerSideProps = wrapper.getServerSideProps(
     async ({ query, locale }) => {
       const id = parseInt(query.slug[0]);
       await store.dispatch(fetchCategoriesById(id, locale as LocalesEnum));
-
       let seoData;
 
       try {
         const seoDataRes = await fetch(
-          `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/seoCategories/${id}`
+          `${CLIENT_SERVER_BASE}/api/seoCategories/${id}`,
         );
         seoData = await seoDataRes.json();
       } catch (error) {
@@ -80,15 +80,15 @@ export const getServerSideProps = wrapper.getServerSideProps(
       return {
         props: {
           ...(await serverSideTranslations(locale, [
-            "common",
-            "header",
-            "footer",
-            "modals",
-            "sidebar",
-            "categories",
+            'common',
+            'header',
+            'footer',
+            'modals',
+            'sidebar',
+            'categories',
           ])),
           seoData: seoData ? seoData : null,
         },
       };
-    }
+    },
 );

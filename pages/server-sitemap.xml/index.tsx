@@ -1,8 +1,9 @@
 // pages/server-sitemap.xml/index.tsx
 
-import { getServerSideSitemap, ISitemapField } from "next-sitemap";
-import { GetServerSideProps } from "next";
-import { Category } from "../../store/Categories/categoriesSlice";
+import { getServerSideSitemap, ISitemapField } from 'next-sitemap';
+import { GetServerSideProps } from 'next';
+import { Category } from '../../store/Categories/categoriesSlice';
+import { CLIENT_SERVER_BASE } from '../../consts/url';
 
 // Default export to prevent next.js errors
 export default function Sitemap() {
@@ -20,7 +21,7 @@ export const getServerSideProps: GetServerSideProps = async (ctx) => {
     return {
       loc: url,
       lastmod: new Date().toISOString(),
-      changefreq: "daily",
+      changefreq: 'daily',
       priority: 0.7,
     };
   });
@@ -32,7 +33,7 @@ const getSinglePostsList = async () => {
   const list: string[] = [];
   let allIds: number[] = [];
 
-  const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_BASE}/api/allPostIds`);
+  const res = await fetch(`${CLIENT_SERVER_BASE}/api/allPostIds`);
   try {
     allIds = await res.json();
   } catch (error) {
@@ -45,9 +46,7 @@ const getSinglePostsList = async () => {
 };
 
 const fetchAllCats = async () => {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/allCategory?lg=ru`
-  );
+  const res = await fetch(`${CLIENT_SERVER_BASE}/api/allCategory?lg=ru`);
   let parsedRes: Category[] = [];
   try {
     parsedRes = await res.json();
@@ -63,7 +62,7 @@ const getCategoriesWithCatsWithin = async (cats: Category[]) => {
     .filter((cat) => cat.itsEnd === false)
     .map((item) => item.id);
   return parentalCatsIds.map(
-    (id) => `${process.env.SITE_URL}/categories/${id}?lg=ru`
+    (id) => `${process.env.SITE_URL}/categories/${id}?lg=ru`,
   );
 };
 
@@ -78,7 +77,7 @@ const getPostsLists = async (cats: Category[]) => {
         let numPosts = 0;
         const postsPerPage = 16;
         const numRes = await fetch(
-          `${process.env.NEXT_PUBLIC_SERVER_BASE}/api/getQuantityPosts?id=${id}&lang=ru&c=Россия&r=Москва и Московская обл.`
+          `${CLIENT_SERVER_BASE}/api/getQuantityPosts?id=${id}&lang=ru&c=Россия&r=Москва и Московская обл.`,
         );
         try {
           numPosts = parseInt(await numRes.text());
@@ -91,7 +90,7 @@ const getPostsLists = async (cats: Category[]) => {
           const url = `${process.env.SITE_URL}/posts/${id}/${i}`;
           set.add(url);
         }
-      })
+      }),
     );
   };
 

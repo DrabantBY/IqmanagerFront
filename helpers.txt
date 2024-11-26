@@ -1,0 +1,11 @@
+fonts:
+Qanelas Medium
+Qanelas Bold
+Qanelas ExtraBold
+***************************
+Colors:
+linear-gradient:
+linear-gradient(180deg, #A18BFF 0%, #7A58FB 100%);
+
+purple:
+#1B0B3B

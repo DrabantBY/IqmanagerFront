@@ -6,12 +6,14 @@ type Props = {
   subcategories: Subcategory[][];
   onChangeSubCategory: (e: ChangeEvent<HTMLInputElement>) => void;
   selectedSubcategories: number[];
+  disable?: boolean;
 };
 
 const SubcategoriesComponent = ({
   subcategories,
   onChangeSubCategory,
   selectedSubcategories,
+  disable
 }: Props) => {
   return (
     <div>
@@ -39,6 +41,7 @@ const SubcategoriesComponent = ({
                     checked={selectedSubcategories.includes(subcategory.id)}
                     inputClassname="cursor-pointer h-full w-full"
                     formFieldClassname="flex justify-center items-center w-10 h-10 pt-2 m-0"
+                    disable
                   />
                 ) : (
                   <span className="mx-1">→</span>

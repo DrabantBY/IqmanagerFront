@@ -8,10 +8,11 @@ interface InputProps extends InputAttributes {
   className?: string;
   inputClassname?: string;
   formFieldClassname?: string;
+  disable?: boolean;
 }
 
 const Input = (props: InputProps, ref: ForwardedRef<HTMLInputElement>) => {
-  const { className, inputClassname, formFieldClassname, label, id, multiple, required = true, type, ...restProps } = props;
+  const { className, inputClassname, formFieldClassname, label, id, multiple, required = true, disable= false, type, ...restProps } = props;
   return (
     <div className={formFieldClassname ? formFieldClassname : 'formField'}>
       <div className={clsx('w-full inputWrapper', className)}>
@@ -34,6 +35,7 @@ const Input = (props: InputProps, ref: ForwardedRef<HTMLInputElement>) => {
             'flex-shrink-0 p-2 h-10 w-[70%] bg-iqBg text-sm text-iqDarkGray rounded-[10px] transition-all outline-none border-2 border-solid border-transparent',
             inputClassname,
           )}
+          disabled={disable}
           {...restProps}
         />
       </div>

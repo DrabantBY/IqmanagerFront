@@ -7,6 +7,7 @@ import ErrorContainer from "../../../../UI/Errors/ErrorContainer";
 import { ArrowRight } from "../../../../UI/Icons";
 import { LoaderMain } from "../../../../UI/Loaders/LoaderMain";
 import st from './BannersSection.module.scss';
+import { CLIENT_SERVER_BASE } from "../../../../../consts/url";
 
 export const BannersSection = () => {
   const { data: banners, isLoading, error } = useGetBannersQuery();
@@ -71,7 +72,7 @@ export const BannersSection = () => {
                 key={`carousel-photo-${index}`}
                 className="relative select-none md:rounded-iqL sm:rounded-iqM overflow-hidden sm:w-full sm:h-[50vh] min-h-[229px] flex items-center justify-center"
                 style={{
-                  backgroundImage: `url(${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${banner.bannerBackgroundImage})`,
+                  backgroundImage: `url(${CLIENT_SERVER_BASE}/api/downloadImage?key=${banner.bannerBackgroundImage})`,
                   // backgroundImage: `url(https://images.unsplash.com/photo-1729558598089-27f66be9603f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw4fHx8ZW58MHx8fHx8)`,
                   backgroundPosition: 'center',
                   backgroundRepeat: 'no-repeat',

@@ -256,11 +256,6 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
           templateId: id,
         },
       }),
-      // transformResponse: (response: Subcategory[]) =>
-      //   response.map((item) => ({
-      //     value: item.id,
-      //     label: item.name,
-      //   })),
     }),
 
     getPostTypes: build.query<PostTypeResponse[], void | undefined>({

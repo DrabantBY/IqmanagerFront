@@ -231,10 +231,11 @@ export const iqmanagerApi = createApi({
         body: data,
       }),
     }),
-    deleteOrderByBasketItemId: builder.mutation<string, number[]>({
-      query: (data) => ({
+    deleteOrderByBasketItemId: builder.mutation<string, { data: number[], autoReject?: boolean }>({
+      query: ({ data, autoReject }) => ({
         url: '/api/delElOr',
         method: 'DELETE',
+        params: autoReject ? { autoReject } : undefined,
         body: data,
         responseHandler: (res) => res.text(),
       }),

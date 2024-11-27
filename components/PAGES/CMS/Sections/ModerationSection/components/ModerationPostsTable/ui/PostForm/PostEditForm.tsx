@@ -282,14 +282,14 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
   const onChangeSubCategory = (
     e: ChangeEvent<HTMLInputElement>,
     setFieldValue: (field: string, value: number[], shouldValidate?: boolean) => void,
-    values: { subcategory: number[] }
+    values: number[]
   ) => {
     const subcategoryValue = Number(e.target.value);
   
     const updatedSubcategories = e.target.checked
-      ? [...values.subcategory, subcategoryValue]
-      : values.subcategory.filter((id) => id !== subcategoryValue);
-  
+      ? [...values, subcategoryValue]
+      : values?.filter((id) => id !== subcategoryValue);
+
     setFieldValue("subcategory", updatedSubcategories);
   };
 
@@ -607,6 +607,7 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
                       onChangeSubCategory(e, setFieldValue, values.subcategories)
                     }
                     selectedSubcategories={values.subcategory}
+                    disable={true}
                   />
                 )}
               </Grid>

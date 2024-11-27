@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux';
 import { Form, Formik } from 'formik';
 import * as Yup from 'yup';
 import { Button } from '@mui/material';
-import { useCreateCategoryMutation, useGetAllCmsCategoriesQuery, useGetTemplatesQuery, useSetCategoryRelationShipMutation, useSetCategoryTemplateMutation, useUpdateCategoryImageMutation } from '../../api/cmsCategoriesApi';
+import { useCreateCategoryMutation, useGetAllCmsCategoriesQuery, useGetNotFinalsCategoryQuery, useGetTemplatesQuery, useSetCategoryRelationShipMutation, useSetCategoryTemplateMutation, useUpdateCategoryImageMutation } from '../../api/cmsCategoriesApi';
 import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
 import FormicTextField from '../../../../Shared/Formic/FormicTextField';
 import FormicInputImage from '../../../../Shared/Formic/FormicInputImage';
@@ -49,21 +49,29 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
   const [updateCategoryImage] = useUpdateCategoryImageMutation();
   const [setCategoryTemplate] = useSetCategoryTemplateMutation();
   const [setCategoryRelationShip] = useSetCategoryRelationShipMutation();
-  const { data: categories, refetch } = useGetAllCmsCategoriesQuery({ parentId: 0 });
   const { data: templates, isLoading: isLoadingTemplates } = useGetTemplatesQuery();
+  const { data: notFinalCategories, refetch } = useGetNotFinalsCategoryQuery();
 
   const [isPreview, setIsPreview] = useState(false);
   const [resetPreview, setResetPreview] = useState(false);
 
-  const categoriesOptions = useMemo(() =>
-  categories
-    ?.filter((cat) => !cat.itsEnd)
-    .map((category) => ({
-      value: category.id,
-      label: category.categoryNames,
-    })),
-  [categories]
-);
+  const parentCategoryOptions = useMemo(() => {
+    if (!notFinalCategories) return [];
+
+    const uniqueCategories = new Map();
+    notFinalCategories.flatMap((categoryGroup) => categoryGroup).forEach((category) => {
+      if (!uniqueCategories.has(category.id)) {
+        uniqueCategories.set(category.id, {
+          value: category.id,
+          label: category.categoryNames,
+        });
+      }
+    });
+
+    return Array.from(uniqueCategories.values()).filter(
+      (category) => category.label !== "root"
+    );
+  }, [notFinalCategories]);
 
   const onSubmit = async (values: initialValuesType, { resetForm }: { resetForm: () => void }) => {
     const categoryValues = {
@@ -178,13 +186,13 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
               <h5 className="w-2/5 shrink-0">Подкатегория</h5>
               <FormikCheckBoxField name="isChild"  />
             </div>
-            {values.isChild && categories && (
+            {values.isChild && notFinalCategories && (
               <div className="flex gap-x-2 justify-start animate-fadeIn">
                 <h5 className="w-2/5 shrink-0">Категории</h5>
                 <FormikSelectField
                   label="Выберите родительскую категорию"
                   name="idParent"
-                  options={[{ value: 0, label: 'Выберите родительскую категорию', disabled: true }, ...categoriesOptions]}
+                  options={[{ value: 0, label: 'Выберите родительскую категорию', disabled: true }, ...parentCategoryOptions]}
                 />
               </div>
             )}

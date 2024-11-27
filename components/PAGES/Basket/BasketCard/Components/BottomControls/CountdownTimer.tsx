@@ -16,7 +16,7 @@ const CountdownTimer = ({ basketItem }: { basketItem: IBasketItem }) => {
   const handleOrderDeletion = async () => {
     if (!hasBeenDeleted.current) {
       try {
-        const res = await deleteOrder([basketItem.id]).unwrap();
+        const res = await deleteOrder({data: [basketItem.id], autoReject: true}).unwrap();
         hasBeenDeleted.current = true;
         if (res === 'Successfully') {
           dispatch(incrementBasketToggle());

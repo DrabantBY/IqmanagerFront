@@ -5,7 +5,7 @@ import { Box, Button } from '@mui/material';
 import FormicTextField from '../../../../Shared/Formic/FormicTextField';
 import FormicInputImage from '../../../../Shared/Formic/FormicInputImage';
 import FormikCheckBoxField from '../../../../Shared/Formic/FormikCheckboxField';
-import { useDeleteCategoryMutation, useGetAllCmsCategoriesQuery, useGetTemplatesQuery, useSetCategoryRelationShipMutation, useUpdateCategoryImageMutation, useUpdateCategoryMutation, useUpdateTemplateInCategoryMutation } from '../../api/cmsCategoriesApi';
+import { useDeleteCategoryMutation, useGetAllCmsCategoriesQuery, useGetNotFinalsCategoryQuery, useGetTemplatesQuery, useSetCategoryRelationShipMutation, useUpdateCategoryImageMutation, useUpdateCategoryMutation, useUpdateTemplateInCategoryMutation } from '../../api/cmsCategoriesApi';
 import FormikSelectField from '../../../../Shared/Formic/FormikSelectField';
 import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
@@ -32,9 +32,11 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
   const [resetPreview, setResetPreview] = useState(false);
 
   const { data: templates, isLoading: isLoadingTemplates } =  useGetTemplatesQuery();
-  const { data: categories, refetch } = useGetAllCmsCategoriesQuery({
-    parentId: 0,
-  });
+  // const { data: categories, refetch } = useGetAllCmsCategoriesQuery({
+  //   parentId: 0,
+  // });
+
+  const { data: notFinalCategories, refetch } = useGetNotFinalsCategoryQuery();
 
   const [updateCategory] = useUpdateCategoryMutation();
   const [updateCategoryImage] = useUpdateCategoryImageMutation();
@@ -43,15 +45,23 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
   const [setCategoryRelationShip] = useSetCategoryRelationShipMutation();
   const dispatch = useDispatch();
 
-  const categoriesOptions = useMemo(() =>
-  categories
-    ?.filter((cat) => !cat.itsEnd)
-    .map((category) => ({
-      value: category.id,
-      label: category.categoryNames,
-    })),
-  [categories]
-);
+  const parentCategoryOptions = useMemo(() => {
+    if (!notFinalCategories) return [];
+
+    const uniqueCategories = new Map();
+    notFinalCategories.flatMap((categoryGroup) => categoryGroup).forEach((category) => {
+      if (!uniqueCategories.has(category.id)) {
+        uniqueCategories.set(category.id, {
+          value: category.id,
+          label: category.categoryNames,
+        });
+      }
+    });
+
+    return Array.from(uniqueCategories.values()).filter(
+      (category) => category.label !== "root"
+    );
+  }, [notFinalCategories]);
 
 const selectedTemplate = useMemo(() => {
   return templates?.find(template => template.label === category?.template) || null;
@@ -253,7 +263,7 @@ const selectedTemplate = useMemo(() => {
               <h5 className="w-2/5 shrink-0">Подкатегория</h5>
               <FormikCheckBoxField name="isChild" />
             </div>
-            {values.isChild && categories && (
+            {values.isChild && notFinalCategories && (
               <div className="flex gap-x-2 justify-start animate-fadeIn">
                 <h5 className="w-2/5 shrink-0">Категории</h5>
                 <FormikSelectField
@@ -261,7 +271,7 @@ const selectedTemplate = useMemo(() => {
                   name="idParent"
                   options={[
                     { value: 0, label: 'Выберите родительскую категорию', disabled: true },
-                    ...categoriesOptions,
+                    ...parentCategoryOptions,
                   ]}
                 />
               </div>

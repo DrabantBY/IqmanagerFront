@@ -66,10 +66,10 @@ function PaymentRow({payment, refetch}: ClientPaymentRowPropsI) {
     try {
       setIsLoading(true)
       const formData = new FormData();
-      formData.append("file", file);
-      // formData.append("transactionId", payment.transactionId);
+      formData.append("pdf", file);
+      formData.append("transactionId", payment.transactionId);
 
-      await addPayToPerfPDF({ transactionId: payment.transactionId, file: formData });
+      await addPayToPerfPDF(formData);
       refetch()
       dispatch(
         addNotification({

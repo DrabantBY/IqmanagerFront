@@ -285,11 +285,14 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
     values: number[]
   ) => {
     const subcategoryValue = Number(e.target.value);
+    console.log('subcategoryValue', subcategoryValue)
+    console.log('values', values)
   
     const updatedSubcategories = e.target.checked
       ? [...values, subcategoryValue]
       : values.filter((id) => id !== subcategoryValue);
-  
+
+      console.log('updatedSubcategories', updatedSubcategories)
     setFieldValue("subcategory", updatedSubcategories);
   };
 

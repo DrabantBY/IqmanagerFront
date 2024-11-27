@@ -21,13 +21,12 @@ const PerformerPaymentsApi = cmsApi.injectEndpoints({
         };
       },
     }),
-    addPayToPerfPDF: build.mutation<string, { transactionId: string, file: FormData }>({
-      query: ({ transactionId, file }) => {
+    addPayToPerfPDF: build.mutation<string,  FormData >({
+      query: (data) => {
         return {
           url: '/api/addPayToPerfPDF',
           method: 'POST',
-          params: { transactionId },
-          body: file,
+          body: data,
           responseHandler: (response) => response.text(),
         };
       },

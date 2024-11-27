@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useCallback } from 'react';
+import React, { useMemo, useState, useCallback, ChangeEvent } from 'react';
 import * as Yup from 'yup';
 import { Field, Form, Formik, FormikValues } from 'formik';
 import { Box, Button, Grid, Typography, Tooltip, IconButton, FormControlLabel, Checkbox, CircularProgress } from '@mui/material';
@@ -46,6 +46,7 @@ import FormicNumberField from '../../../../../../Shared/Formic/FormicNumberField
 import { ExtraType, ExtraTypesEnum } from '../../../../../../../../../store/Posts/postByIdSlice';
 import FormikMultipleCheckbox from '../../../../../../Shared/Formic/FormikMultipleCheckbox';
 import { CalendarType } from '../../../../../../../../NewPostForm/model/types/post';
+import SubcategoriesComponent from '../../../../../../../../NewPostForm/ui/SubcategoriesComponent/SubcategoriesComponent';
 
 const PostSchema = Yup.object().shape({
   id: Yup.number().required('ID поста обязателен'),
@@ -277,6 +278,20 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
     refetchPost();
     handleDialogClose();
   }
+
+  const onChangeSubCategory = (
+    e: ChangeEvent<HTMLInputElement>,
+    setFieldValue: (field: string, value: number[], shouldValidate?: boolean) => void,
+    values: { subcategory: number[] }
+  ) => {
+    const subcategoryValue = Number(e.target.value);
+  
+    const updatedSubcategories = e.target.checked
+      ? [...values.subcategory, subcategoryValue]
+      : values.subcategory.filter((id) => id !== subcategoryValue);
+  
+    setFieldValue("subcategory", updatedSubcategories);
+  };
 
   const handleSubmit = async (values: FormikValues) => {
     setIsSubmitting(true);
@@ -536,7 +551,7 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
         validationSchema={PostSchema}
         onSubmit={handleSubmit}
       >
-        {({ handleSubmit, values }) => (
+        {({ handleSubmit, setFieldValue, values }) => (
           <Form onSubmit={handleSubmit} className="flex flex-col gap-3">
             <Grid container spacing={2}>
               <Grid item xs={12}>
@@ -584,20 +599,17 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
                 </Typography>
               </Grid>
 
-              {/* <Grid item container xs={12}>
-                {subcategories && subcategories.length > 0 &&
-                  subcategories.map((subcategory) => (
-                    <Grid item xs={12} key={subcategory.value}>
-                      <FormikMultipleCheckbox
-                      key={`${subcategory.value}-subcategory`}
-                      label={subcategory.label}
-                      name="subcategory"
-                      value={subcategory.value}
-                      />
-                     </Grid>
-                  ))
-                }
-              </Grid> */}
+              <Grid item container xs={12}>
+                {isSuccessGetSubcategories && subcategories?.length > 0 && (
+                  <SubcategoriesComponent
+                    subcategories={subcategories}
+                    onChangeSubCategory={(e) =>
+                      onChangeSubCategory(e, setFieldValue, values.subcategories)
+                    }
+                    selectedSubcategories={values.subcategory}
+                  />
+                )}
+              </Grid>
 
               <Grid item xs={12}>
                 <FormikSelectField

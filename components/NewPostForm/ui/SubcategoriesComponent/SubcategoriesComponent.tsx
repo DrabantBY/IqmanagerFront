@@ -16,11 +16,11 @@ const SubcategoriesComponent = ({
   disable
 }: Props) => {
   return (
-    <div>
+    <div className="flex flex-col gap-0">
       {subcategories.map((subcategoryGroup, groupIndex) => (
         <div
           key={groupIndex}
-          className="mb-4 flex flex-wrap items-center gap-2 text-sm text-iqPurple"
+          className="flex flex-wrap items-center gap-2 text-sm text-iqPurple"
         >
           <span className="mr-2">{groupIndex + 1}.</span>
           {subcategoryGroup.map((subcategory, index) => {
@@ -41,7 +41,7 @@ const SubcategoriesComponent = ({
                     checked={selectedSubcategories.includes(subcategory.id)}
                     inputClassname="cursor-pointer h-full w-full"
                     formFieldClassname="flex justify-center items-center w-10 h-10 pt-2 m-0"
-                    disable
+                    disabled={disable}
                   />
                 ) : (
                   <span className="mx-1">→</span>

@@ -3,6 +3,7 @@ import Image from 'next/image';
 import fallbackBase64Img from '../../../utils/fallbackBase64Img';
 import Link from 'next/link';
 import AspectImage from '../../UI/Images/AspectImage';
+import { CLIENT_SERVER_BASE } from '../../../consts/url';
 
 interface Props {
   data: Category;
@@ -19,7 +20,7 @@ export const SubcategoryCard = ({ data, href }: Props) => {
         <AspectImage style="w-full rounded-iqXS aspect-[143/124]">
           <Image
             id="SubcategoryImage"
-            src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${data.image}`}
+            src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${data.image}`}
             alt="subcategory intro"
             placeholder="blur"
             layout="fill"

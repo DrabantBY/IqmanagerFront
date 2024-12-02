@@ -9,6 +9,7 @@ import fallbackBase64Img from '../../../../../utils/fallbackBase64Img';
 import AspectImage from '../../../../UI/Images/AspectImage';
 import { Like } from '../../../../UI/Like/Like';
 import { IBasketItem } from '../../BasketPageContainer';
+import { CLIENT_SERVER_BASE } from '../../../../../consts/url';
 
 const OrderHead = ({ basketItem }: { basketItem: IBasketItem }) => {
   const { handleLikeClick } = useLikeButton();
@@ -31,7 +32,7 @@ const OrderHead = ({ basketItem }: { basketItem: IBasketItem }) => {
               layout="fill"
               objectFit="contain"
               objectPosition="top"
-              src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${basketItem.image}`}
+              src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${basketItem.image}`}
               className="rounded-iqS"
             />
           </AspectImage>

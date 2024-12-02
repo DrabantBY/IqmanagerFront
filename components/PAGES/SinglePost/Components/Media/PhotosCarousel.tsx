@@ -4,6 +4,7 @@ import { ImageType } from '../../../../../store/Posts/postByIdSlice';
 import fallbackBase64Img from '../../../../../utils/fallbackBase64Img';
 import clsx from 'clsx';
 import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/outline';
+import { CLIENT_SERVER_BASE } from '../../../../../consts/url';
 
 interface Props {
   media: ImageType[];
@@ -88,7 +89,7 @@ const PhotosCarousel = ({
                 objectFit="cover"
                 objectPosition="top"
                 layout="fill"
-                src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${item.path}`}
+                src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${item.path}`}
                 alt="photo carousel preview"
               />
               {/* </AspectImage> */}

@@ -15,6 +15,7 @@ import PageHeader from '../components/UI/PageHeader';
 import { useGetPhotoReportsQuery } from '../store/api/footerApi';
 import { ImageType } from '../store/Posts/postByIdSlice';
 import fallbackBase64Img from '../utils/fallbackBase64Img';
+import { CLIENT_SERVER_BASE } from '../consts/url';
 
 const OurEvents = () => {
   const { t } = useTranslation('our-events');
@@ -67,7 +68,7 @@ const OurEvents = () => {
                       style="rounded-iqL"
                     >
                       <Image
-                        src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${item.path}`}
+                        src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${item.path}`}
                         layout="fill"
                         placeholder="blur"
                         blurDataURL={fallbackBase64Img}

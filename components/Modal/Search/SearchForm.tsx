@@ -17,6 +17,7 @@ import { SearchHistory } from './SearchHistory';
 import { useSearchHistory } from './hooks/useSearchHistory';
 import clsx from 'clsx';
 import st from './Search.module.scss';
+import { CLIENT_SERVER_BASE } from '../../../consts/url';
 
 interface SearchFormProps {
   onClose?: () => void;
@@ -176,7 +177,7 @@ const SearchForm = (props: SearchFormProps) => {
                     objectFit="cover"
                     blurDataURL={fallbackBase64Img}
                     placeholder="blur"
-                    src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${item.image}`}
+                    src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${item.image}`}
                     alt={`${item.title} image`}
                   />
                 </div>

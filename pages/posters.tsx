@@ -15,6 +15,7 @@ import PageHeader from '../components/UI/PageHeader';
 import { useGetPostersQuery } from '../store/api/footerApi';
 import { ImageType } from '../store/Posts/postByIdSlice';
 import fallbackBase64Img from '../utils/fallbackBase64Img';
+import { CLIENT_SERVER_BASE } from '../consts/url';
 
 const Posters = () => {
   const { t } = useTranslation('posters');
@@ -69,7 +70,7 @@ const Posters = () => {
                       <Image
                         blurDataURL={fallbackBase64Img}
                         placeholder="blur"
-                        src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${encodeURIComponent(item.path)}`}
+                        src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${encodeURIComponent(item.path)}`}
                         layout="fill"
                         objectFit="cover"
                         objectPosition="top"

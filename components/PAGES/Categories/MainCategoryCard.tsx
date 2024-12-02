@@ -5,6 +5,7 @@ import Image from 'next/image';
 import AspectImage from '../../UI/Images/AspectImage';
 import fallbackBase64Img from '../../../utils/fallbackBase64Img';
 import Link from 'next/link';
+import { CLIENT_SERVER_BASE } from '../../../consts/url';
 
 interface Props {
   data: Category;
@@ -31,7 +32,7 @@ export const MainCategoryCard = ({ data, href }: Props) => {
           >
             <Image
               id="CATEGORY_IMAGE"
-              src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${data.image}`}
+              src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${data.image}`}
               alt="category intro"
               placeholder="blur"
               width={110}

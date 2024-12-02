@@ -43,7 +43,7 @@ import {
 import AreaSelectionInput from './AreaSelectionInput.tsx/AreaSelectionInput';
 import { ExtraPostForm } from './ExtraPostForm';
 import IconButton from '@mui/material/IconButton';
-import { PERFORMER_SERVER_BASE } from '../../../consts/url';
+import { CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from '../../../consts/url';
 import { VideoType } from '../../../store/Posts/postByIdSlice';
 import ErrorMessages from './ErrorMessage';
 import { useCalendarsWithPostSelectQuery } from '../../PAGES/Backoffice/Sections/CalendarSection/model/api/calendarEventApi';
@@ -742,7 +742,7 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
                   alt="main post image"
                   width={100}
                   height={100}
-                  src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${formFields.image}`}
+                  src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${formFields.image}`}
                   className="pointer-events-none"
                   placeholder="blur"
                   blurDataURL={fallbackBase64Img}
@@ -770,7 +770,7 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
                     alt="current post image"
                     width={100}
                     height={100}
-                    src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${image.path}`}
+                    src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${image.path}`}
                     className="pointer-events-none"
                     placeholder="blur"
                     blurDataURL={fallbackBase64Img}

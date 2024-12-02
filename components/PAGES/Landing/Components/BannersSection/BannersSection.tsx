@@ -70,37 +70,42 @@ export const BannersSection = () => {
               {banners.map((banner, index) => (
               <div
                 key={`carousel-photo-${index}`}
-                className="relative select-none md:rounded-iqL sm:rounded-iqM overflow-hidden sm:w-full sm:h-[50vh] min-h-[229px] flex items-center justify-center"
+                className="relative select-none md:rounded-iqL sm:rounded-iqM overflow-hidden sm:w-full lg:h-[50vh] md:h-[50vh] sm:h-[35vh] min-h-[229px] flex items-center justify-center"
                 style={{
                   backgroundImage: `url(${CLIENT_SERVER_BASE}/api/downloadImage?key=${banner.bannerBackgroundImage})`,
-                  // backgroundImage: `url(https://images.unsplash.com/photo-1729558598089-27f66be9603f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw4fHx8ZW58MHx8fHx8)`,
                   backgroundPosition: 'center',
                   backgroundRepeat: 'no-repeat',
                   backgroundSize: 'cover',
                 }}
               >
-                <h2 className="bigTitle left-10 top-10 absolute">
+                <h2
+                  className="bigTitle left-10 sm:top-5 md:top-10 absolute"
+                  style={{ 
+                    whiteSpace: 'pre-wrap',
+                    lineHeight: '1', 
+                }}
+                >
                   {banner.title}
                 </h2>
-                <div className="absolute bottom-5 left-10 bg-opacity-70 bg-black text-white p-4 rounded">
-                  {banner.linkPresence && (
-                  <a
-                    href={banner.linkAddress}
-                    className="subtitle text-iqBg font-bold"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {banner.linkInscription}
-                  </a>
-                  )}
-                </div>
+                {banner.linkPresence && banner.linkAddress && (
+                  <div className="absolute md:bottom-5 lg:bottom-5 sm:bottom-9 bottom-5 left-10 bg-opacity-70 bg-black text-white p-4 rounded">
+                    <a
+                      href={banner.linkAddress}
+                      className="subtitle text-iqBg font-bold"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {banner.linkInscription}
+                    </a>
+                  </div>
+                )}
               </div>
               ))}
             </AutoPlaySwipeableViews>
 
             {/* DOTS UNDER THE MAIN PHOTO */}
             {banners.length > 1 && (
-              <div className="flex absolute bottom-5 w-full h-10 items-center justify-center gap-x-2 max-w-[260px] sm:max-w-xs overflow-hidden">
+              <div className="flex absolute sm:bottom-0 md:bottom-5 w-full h-10 items-center justify-center gap-x-2 max-w-[260px] sm:max-w-xs overflow-hidden">
                 {banners.map((i, index) => (
                   <div
                     onClick={() => handleChangeIndex(index)}

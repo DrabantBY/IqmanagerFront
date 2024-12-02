@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { HYDRATE } from 'next-redux-wrapper';
 import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
+import { PaymentType } from '../../components/NewPostForm/model/types/post';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
 import { DEFAULT_ADDRESS } from '../../consts/ymaps';
 import { CurrencyEnum } from '../../utils/currency/getCurrencyIcon';
@@ -22,6 +23,7 @@ export interface Post {
   dateCreation?: string;
   dateEdit?: string;
   status?: PostStatus;
+  paymentType: PaymentType;
 }
 
 export type PostStatus = 'ON_MODERATION' | 'PUBLISHED' | 'DELETED' | 'HIDDEN' | 'DENIED';

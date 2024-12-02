@@ -75,6 +75,7 @@ const PreviewCard = ({ parentData, categoryId }: Props) => {
         price: parentData.price,
         stars: parentData.stars,
         zipImage: parentData.zipImage,
+        paymentType: parentData.paymentType,
       };
     }
     return null;

@@ -696,7 +696,6 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
                 onChangeSubCategory={onChangeSubCategory } 
                 selectedSubcategories={formFields.subcategory}
               />
-              
               )}
             </div>
             <Select

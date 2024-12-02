@@ -79,7 +79,7 @@ export const BannersSection = () => {
                 }}
               >
                 <h2
-                  className="bigTitle left-10 sm:top-5 md:top-10 absolute"
+                  className="bigTitle left-10 sm:top-5 md:top-5 absolute"
                   style={{ 
                     whiteSpace: 'pre-wrap',
                     lineHeight: '1', 

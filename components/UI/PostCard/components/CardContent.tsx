@@ -13,6 +13,8 @@ import { ReactNode, useCallback } from 'react';
 import { Post } from '../../../../store/Posts/postsSlice';
 import { useSelector } from 'react-redux';
 import { AppState } from '../../../../store/store';
+import { PaymentType } from '../../../NewPostForm/model/types/post';
+import { mapPaymentType } from '../../../NewPostForm/api/newPostFormApi';
 
 export interface CardContentDataInterface extends Post {
   id: number;
@@ -24,6 +26,7 @@ export interface CardContentDataInterface extends Post {
   like: boolean;
   stars: number;
   currency: CurrencyEnum;
+  paymentType: PaymentType;
 }
 
 interface Props {
@@ -110,9 +113,9 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
           )}
           {/* PRICE */}
           <div>
-            <div className="flex w-full md:gap-x-[18px] md:justify-normal sm:justify-center sm:gap-x-1 items-center">
+            <div className="flex w-full md:gap-x-[18px] md:justify-normal sm:justify-between sm:gap-x-1 items-center">
               <div className="flex gap-x-2 gap-y-1 shrink-0 items-center flex-col md:flex-row">
-                <span className="boldText shrink-0">Цена за час</span>
+                <span className="boldText shrink-0">{mapPaymentType[data.paymentType] ?? 'Цена'}</span>
                 <div className="flex gap-x-1 items-center">
                   <span className="title xl:text-4xl xl:tracking-[-0.72px] sm:text-base sm:tracking-[-0.36px] sm:leading-[80%] text-transparent bg-iqGradient bg-clip-text">
                     {data.price}

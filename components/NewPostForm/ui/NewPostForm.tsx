@@ -689,7 +689,7 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
               onChange={onChangeCategory}
             />
             <h3 className="boldText my-6">Варианты подкатегорий</h3>
-            <div className="flex gap-x-2 flex-wrap">
+            <div className="flex gap-x-2 flex-wrap mb-4">
               {isSuccessGetSubcategories && subcategories?.length > 0 && (
               <SubcategoriesComponent 
                 subcategories={subcategories} 

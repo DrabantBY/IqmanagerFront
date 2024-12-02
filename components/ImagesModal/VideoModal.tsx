@@ -1,6 +1,6 @@
 import { Dialog, Transition } from '@headlessui/react';
 import { VideoType } from '../../store/Posts/postByIdSlice';
-import { Dispatch, Fragment, SetStateAction } from 'react';
+import { Dispatch, Fragment, SetStateAction, useState } from 'react';
 import { XCircleIcon } from '@heroicons/react/solid';
 import AspectImage from '../UI/Images/AspectImage';
 interface Props {
@@ -10,27 +10,33 @@ interface Props {
 }
 
 const VideoModal = ({data, showVideoModal, setShowVideoModal }: Props) => {
+  const [videoError, setVideoError] = useState(false);
   const closeModal = () => {
     setShowVideoModal(false);
   };
   
   const getEmbedUrl = (url: string) => {
-    if (url.includes("/embed/")) {
-      return url;
-    }
+    try {
+      const youtubeMatch = url.match(
+        /(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+      );
+      if (youtubeMatch && youtubeMatch[1]) {
+        return `https://www.youtube.com/embed/${youtubeMatch[1]}`;
+      }
   
-    const youtubeId = url.match(/[?&]v=([^&#]+)/)?.[1];
-    if (youtubeId) {
-      return `https://www.youtube.com/embed/${youtubeId}`;
-    }
+      const rutubeMatch = url.match(/rutube\.ru\/video\/([^/]+)/);
+      if (rutubeMatch && rutubeMatch[1]) {
+        return `https://rutube.ru/play/embed/${rutubeMatch[1]}`;
+      }
   
-    const rutubeId = url.match(/rutube\.ru\/video\/([^/]+)/)?.[1];
-    if (rutubeId) {
-      return `https://rutube.ru/play/embed/${rutubeId}`;
+      return null;
+    } catch (error) {
+      console.error("Invalid video URL:", url, error);
+      return null;
     }
-  
-    return null;
   };
+
+  const embedUrl = getEmbedUrl(data.path);
 
   return (
     <>
@@ -70,26 +76,30 @@ const VideoModal = ({data, showVideoModal, setShowVideoModal }: Props) => {
               leaveFrom="opacity-100 scale-100"
               leaveTo="opacity-0 scale-95"
             >
-              <div className="inline-flex border-none w-screen md:translate-y-1/4 md:w-auto h-auto flex-col justify-start items-center transition-all transform relative">
-                <button
-                  className="absolute border-none flex flex-col justify-center items-center  rounded-full top-3 right-3 z-50"
-                  onClick={closeModal}
-                >
-                  <XCircleIcon className="border-none fill-slate-200 hover:fill-slate-300 h-8 w-8" />
-                </button>
-                <div
-                  onClick={closeModal}
-                  className="flex items-center w-screen justify-center lg:max-w-[720px] md:p-12 lg:w-full md:w-auto h-screen md:h-auto bg-black md:bg-transparent md:rounded-xl"
-                >
+              <div className="fixed inset-0 flex items-center justify-center transition-all transform">
+                <div className="relative inline-flex flex-col w-full max-w-[720px] p-4 bg-black md:bg-transparent rounded-lg">
+                  <button
+                    className="absolute top-3 right-3 z-50 flex items-center justify-center rounded-full"
+                    onClick={closeModal}
+                  >
+                    <XCircleIcon className="h-8 w-8 fill-slate-200 hover:fill-slate-300" />
+                  </button>
                   <AspectImage heightAspect={3} widthAspect={4}>
-                    <iframe
-                      className="w-full h-full  md:rounded-md overflow-hidden"
-                      src={getEmbedUrl(data.path)}
-                      title="YouTube video player"
-                      frameBorder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    ></iframe>
+                    {!videoError && embedUrl ? (
+                      <iframe
+                        className="w-full h-full rounded-md"
+                        src={embedUrl}
+                        title="Video player"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        onError={() => setVideoError(true)}
+                      ></iframe>
+                    ) : (
+                      <div className="flex items-center justify-center w-full h-full bg-gray-800 text-white p-5">
+                        Видео недоступно
+                      </div>
+                    )}
                   </AspectImage>
                 </div>
               </div>

@@ -43,7 +43,7 @@ const ContractsSection = () => {
                   ? 'Редактировать договор'
                   : 'Oформить договор'
               }
-              disabled={isContractConfirmedByAdmin}
+              disabled={false}
               onClick={onClick}
               className="mb-12 mr-4"
             />

@@ -13,6 +13,7 @@ import React, {
 import { ImageType } from '../../store/Posts/postByIdSlice';
 import fallbackBase64Img from '../../utils/fallbackBase64Img';
 import ImageWindow from './ImageWindow';
+import { CLIENT_SERVER_BASE } from '../../consts/url';
 
 interface Props {
   showImagesModal: boolean;
@@ -164,7 +165,7 @@ export const ImagesModal = ({
                         >
                           <div className="relative shrink-0 w-full h-full">
                             <Image
-                              src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${image.path}`}
+                              src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${image.path}`}
                               layout="fill"
                               objectFit="cover"
                               alt={`Photo ${image.id}`}

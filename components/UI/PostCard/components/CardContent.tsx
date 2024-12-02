@@ -15,6 +15,7 @@ import { useSelector } from 'react-redux';
 import { AppState } from '../../../../store/store';
 import { PaymentType } from '../../../NewPostForm/model/types/post';
 import { mapPaymentType } from '../../../NewPostForm/api/newPostFormApi';
+import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 
 export interface CardContentDataInterface extends Post {
   id: number;
@@ -70,7 +71,7 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
               placeholder="blur"
               blurDataURL={fallbackBase64Img}
               alt={`${data.name} image`}
-              src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${data.zipImage}`}
+              src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${data.zipImage}`}
               width={304}
               height={281}
               objectFit="cover"

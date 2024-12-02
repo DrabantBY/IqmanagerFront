@@ -12,6 +12,7 @@ import ModalHeader from '../../Components/ModalHeader';
 import ModalWrapper from '../../Components/ModalWrapper';
 import Image from 'next/image'
 import fallbackBase64Img from '../../../../utils/fallbackBase64Img';
+import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 
 function PerformerOrderInfo() {
   const isMobile = useDeviceDetect();
@@ -118,7 +119,7 @@ function PerformerOrderInfo() {
                                 alt="current post image"
                                 width={100}
                                 height={100}
-                                src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${rate.image}`}
+                                src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${rate.image}`}
                                 className="pointer-events-none"
                                 placeholder="blur"
                                 blurDataURL={fallbackBase64Img}

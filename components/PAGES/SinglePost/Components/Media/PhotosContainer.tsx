@@ -10,6 +10,7 @@ import PreviewCarousel from './PhotosCarousel';
 import VideosCarousel from './VideosCarousel';
 import clsx from 'clsx';
 import st from './Media.module.scss';
+import { CLIENT_SERVER_BASE } from '../../../../../consts/url';
 
 interface Props {
   photos: ImageType[];
@@ -98,7 +99,7 @@ const PhotosContainer = ({ photos, videos }: Props) => {
                   layout="fill"
                   objectPosition="top"
                   key={`${img.path}`}
-                  src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${img.path}`}
+                  src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${img.path}`}
                   className="pointer-events-none"
                   placeholder="blur"
                   blurDataURL={fallbackBase64Img}

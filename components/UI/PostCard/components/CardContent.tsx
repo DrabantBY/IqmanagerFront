@@ -131,7 +131,7 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
                 </div>
               </div>
               {controlBtn && (
-                <div className="flex gap-x-[4px] items-center">
+                <div className="flex flex-wrap gap-y-2 gap-x-[4px] items-center justify-end">
                   {controlBtn}
                 </div>
               )}

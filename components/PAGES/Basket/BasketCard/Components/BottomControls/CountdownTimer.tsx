@@ -12,19 +12,20 @@ const CountdownTimer = ({ basketItem }: { basketItem: IBasketItem }) => {
   const [timeLeft, setTimeLeft] = useState(null);
   const hasBeenDeleted = useRef(null);
   const [isDeleted, setIsDeleted] = useState(false);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const handleOrderDeletion = async () => {
-    if (!hasBeenDeleted.current) {
+      if (hasBeenDeleted.current) return;
       try {
-        const res = await deleteOrder({data: [basketItem.id], autoReject: true}).unwrap();
         hasBeenDeleted.current = true;
+        const res = await deleteOrder({data: [basketItem.id], autoReject: true}).unwrap();
         if (res === 'Successfully') {
           dispatch(incrementBasketToggle());
         }
       } catch {
         console.log('Ошибка при удалении заказа');
       }
-    }
+    
   };
 
   useEffect(() => {
@@ -44,24 +45,47 @@ const CountdownTimer = ({ basketItem }: { basketItem: IBasketItem }) => {
 
     if (timeUntilAction === 0) {
       setTimeLeft(0);
+      handleOrderDeletion();
       return;
     }
     const timerEnd = addMilliseconds(orderDate, timeUntilAction);
 
-    const intervalId = setInterval(() => {
+    // const intervalId = setInterval(() => {
+    //   const remainingTime = timerEnd.getTime() - new Date().getTime();
+    //   if (remainingTime <= 0) {
+    //     clearInterval(intervalId);
+    //     setTimeLeft(0);
+    //     handleOrderDeletion();
+    //   } else {
+    //     setTimeLeft(remainingTime);
+    //   }
+    // }, 1000);
+
+    // return () => clearInterval(intervalId);
+
+    const updateTimer = () => {
       const remainingTime = timerEnd.getTime() - new Date().getTime();
       if (remainingTime <= 0) {
-        console.log(remainingTime);
-        clearInterval(intervalId);
+        clearInterval(intervalRef.current!);
+        intervalRef.current = null;
         setTimeLeft(0);
         handleOrderDeletion();
+        return
       } else {
         setTimeLeft(remainingTime);
       }
-    }, 1000);
+    };
 
-    return () => clearInterval(intervalId);
-  }, [basketItem.id, basketItem.status, basketItem.dateOrder, basketItem.dateEvent, handleOrderDeletion]);
+    updateTimer();
+    intervalRef.current = setInterval(updateTimer, 1000);
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+    };
+  }, [basketItem]);
 
   return (
     <>

@@ -1,32 +1,31 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useDeleteOrderByBasketItemIdMutation } from '../../../../../../store/api/iqmApi';
 import { incrementBasketToggle } from '../../../../../../store/HeaderData/headerSlice';
 import { IBasketItem, OrderStatusEnum } from '../../../BasketPageContainer';
 import { addMilliseconds, differenceInHours, formatTimeLeft } from '../model/libs/formatTime';
 import { getAutoRejectTime, getCancelTime } from '../model/libs/getIntervals';
+import { TimerManager } from './TimerSingleton';
 
 const CountdownTimer = ({ basketItem }: { basketItem: IBasketItem }) => {
   const dispatch = useDispatch();
   const [deleteOrder] = useDeleteOrderByBasketItemIdMutation();
-  const [timeLeft, setTimeLeft] = useState(null);
-  const hasBeenDeleted = useRef(null);
-  const [isDeleted, setIsDeleted] = useState(false);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const [timeLeft, setTimeLeft] = useState<number | null>(null);
+  const timerManager = TimerManager.getInstance();
 
-  const handleOrderDeletion = async () => {
-      if (hasBeenDeleted.current) return;
-      try {
-        hasBeenDeleted.current = true;
-        const res = await deleteOrder({data: [basketItem.id], autoReject: true}).unwrap();
-        if (res === 'Successfully') {
-          dispatch(incrementBasketToggle());
-        }
-      } catch {
-        console.log('Ошибка при удалении заказа');
+  const handleOrderDeletion = useCallback(async () => {
+    try {
+      const res = await deleteOrder({
+        data: [basketItem.id],
+        autoReject: true,
+      }).unwrap();
+      if (res === 'Successfully') {
+        dispatch(incrementBasketToggle());
       }
-    
-  };
+    } catch {
+      console.error('Ошибка при удалении заказа');
+    }
+  }, [deleteOrder, dispatch, basketItem.id]);
 
   useEffect(() => {
     const orderDate = new Date(basketItem.dateOrder * 1000);
@@ -48,44 +47,22 @@ const CountdownTimer = ({ basketItem }: { basketItem: IBasketItem }) => {
       handleOrderDeletion();
       return;
     }
+
     const timerEnd = addMilliseconds(orderDate, timeUntilAction);
+    const duration = timerEnd.getTime() - new Date().getTime();
 
-    // const intervalId = setInterval(() => {
-    //   const remainingTime = timerEnd.getTime() - new Date().getTime();
-    //   if (remainingTime <= 0) {
-    //     clearInterval(intervalId);
-    //     setTimeLeft(0);
-    //     handleOrderDeletion();
-    //   } else {
-    //     setTimeLeft(remainingTime);
-    //   }
-    // }, 1000);
+    const timer = timerManager.getTimer(basketItem.id);
 
-    // return () => clearInterval(intervalId);
+    const updateTime = (remainingTime: number) => setTimeLeft(remainingTime);
 
-    const updateTimer = () => {
-      const remainingTime = timerEnd.getTime() - new Date().getTime();
-      if (remainingTime <= 0) {
-        clearInterval(intervalRef.current!);
-        intervalRef.current = null;
-        setTimeLeft(0);
-        handleOrderDeletion();
-        return
-      } else {
-        setTimeLeft(remainingTime);
-      }
-    };
-
-    updateTimer();
-    intervalRef.current = setInterval(updateTimer, 1000);
+    timer.subscribe(updateTime);
+    timer.startTimer(duration, handleOrderDeletion);
 
     return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-      }
+      timer.unsubscribe(updateTime);
+      timerManager.clearTimer(basketItem.id);
     };
-  }, [basketItem]);
+  }, [basketItem, handleOrderDeletion, timerManager]);
 
   return (
     <>
@@ -99,3 +76,84 @@ const CountdownTimer = ({ basketItem }: { basketItem: IBasketItem }) => {
 };
 
 export default CountdownTimer;
+
+
+// const CountdownTimer = ({ basketItem }: { basketItem: IBasketItem }) => {
+//   const dispatch = useDispatch();
+//   const [deleteOrder] = useDeleteOrderByBasketItemIdMutation();
+//   const [timeLeft, setTimeLeft] = useState(null);
+//   const hasBeenDeleted = useRef(null);
+//   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
+//   const handleOrderDeletion = useCallback(async () => {
+//     if (hasBeenDeleted.current) return;
+//     hasBeenDeleted.current = true;
+//       try {
+//         const res = await deleteOrder({data: [basketItem.id], autoReject: true}).unwrap();
+//         if (res === 'Successfully') {
+//           dispatch(incrementBasketToggle());
+//         }
+//       } catch {
+//         console.log('Ошибка при удалении заказа');
+//       }
+    
+//   }, [deleteOrder, dispatch, basketItem.id]);
+
+//   useEffect(() => {
+//     const orderDate = new Date(basketItem.dateOrder * 1000);
+//     const eventDate = new Date(basketItem.dateEvent * 1000);
+//     const hoursUntilEvent = differenceInHours(orderDate, eventDate);
+
+//     let timeUntilAction = 0;
+//     if (basketItem.status === OrderStatusEnum.WAITING_PERFORMER) {
+//       timeUntilAction = getAutoRejectTime(hoursUntilEvent);
+//     } else if (
+//       basketItem.status === OrderStatusEnum.WAITING_PAYMENT ||
+//       basketItem.status === OrderStatusEnum.ADVANCE_PAID
+//     ) {
+//       timeUntilAction = getCancelTime(hoursUntilEvent);
+//     }
+
+//     if (timeUntilAction === 0) {
+//       setTimeLeft(0);
+//       handleOrderDeletion();
+//       return;
+//     }
+//     const timerEnd = addMilliseconds(orderDate, timeUntilAction);
+
+//     const updateTimer = () => {
+//       const remainingTime = timerEnd.getTime() - new Date().getTime();
+//       if (remainingTime <= 0) {
+//         clearInterval(intervalRef.current!);
+//         intervalRef.current = null;
+//         setTimeLeft(0);
+//         handleOrderDeletion();
+//         return
+//       } else {
+//         setTimeLeft(remainingTime);
+//       }
+//     };
+
+//     updateTimer();
+//     intervalRef.current = setInterval(updateTimer, 1000);
+
+//     return () => {
+//       if (intervalRef.current) {
+//         clearInterval(intervalRef.current);
+//         intervalRef.current = null;
+//       }
+//     };
+//   }, [basketItem, handleOrderDeletion]);
+
+//   return (
+//     <>
+//       {timeLeft !== null ? (
+//         <p>{timeLeft > 0 ? formatTimeLeft(timeLeft) : 'Время истекло'}</p>
+//       ) : (
+//         <p>Загрузка таймера...</p>
+//       )}
+//     </>
+//   );
+// };
+
+// export default CountdownTimer;

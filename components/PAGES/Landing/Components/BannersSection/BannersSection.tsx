@@ -66,6 +66,9 @@ export const BannersSection = () => {
               className="w-full h-full md:rounded-iqL sm:rounded-iqM animate-slideFromRight"
               enableMouseEvents
               interval={5000}
+              springConfig={{
+                easeFunction: 'ease-in-out',
+              }}
             >
               {banners.map((banner, index) => (
               <div
@@ -88,7 +91,7 @@ export const BannersSection = () => {
                   {banner.title}
                 </h2>
                 {banner.linkPresence && banner.linkAddress && (
-                  <div className="absolute md:bottom-5 lg:bottom-5 sm:bottom-9 bottom-5 left-10 bg-opacity-70 bg-black text-white p-4 rounded">
+                  <div className="absolute md:bottom-5 sm:bottom-9 left-10 bg-opacity-70 bg-black text-white p-4 rounded">
                     <a
                       href={banner.linkAddress}
                       className="subtitle text-iqBg font-bold"
@@ -105,7 +108,7 @@ export const BannersSection = () => {
 
             {/* DOTS UNDER THE MAIN PHOTO */}
             {banners.length > 1 && (
-              <div className="flex absolute sm:bottom-0 md:bottom-5 w-full h-10 items-center justify-center gap-x-2 max-w-[260px] sm:max-w-xs overflow-hidden">
+              <div className="flex absolute sm:bottom-0 w-full h-10 items-center justify-center gap-x-2 max-w-[260px] sm:max-w-xs overflow-hidden">
                 {banners.map((i, index) => (
                   <div
                     onClick={() => handleChangeIndex(index)}

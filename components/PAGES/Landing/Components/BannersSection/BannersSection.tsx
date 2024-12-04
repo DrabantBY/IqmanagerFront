@@ -66,8 +66,11 @@ export const BannersSection = () => {
               className="w-full h-full md:rounded-iqL sm:rounded-iqM animate-slideFromRight"
               enableMouseEvents
               interval={5000}
+              animateTransitions={true}
               springConfig={{
                 easeFunction: 'ease-in-out',
+                duration: '0.3s',
+                delay: '0s',
               }}
             >
               {banners.map((banner, index) => (

@@ -12,35 +12,11 @@ import { CLIENT_SERVER_BASE } from "../../../../../consts/url";
 export const BannersSection = () => {
   const { data: banners, isLoading, error } = useGetBannersQuery();
   const [currentBanner, setCurrentBanner] = useState(0);
+  const [isSwiping, setIsSwiping] = useState(false);
+  const [animateTransitions, setAnimateTransitions] = useState(true);
 
   const AutoPlaySwipeableViews = autoPlay(SwipeableViews);
 
-  // const banners = [
-  //   {
-  //     bannerBackgroundImage: 'child.png',
-  //     linkAddress: 'https://iqmanager.org/',
-  //     linkInscription: 'iqmanager.org',
-  //     linkPresence: true,
-  //     serialNumber: 0,
-  //     title: 'Детский праздник',
-  //   },
-  //   {
-  //     bannerBackgroundImage: 'svadby.png',
-  //     linkAddress: 'https://iqmanager.org/',
-  //     linkInscription: 'iqmanager.org',
-  //     linkPresence: true,
-  //     serialNumber: 1,
-  //     title: 'Свадьба',
-  //   },
-  //   {
-  //     bannerBackgroundImage: 'season.png',
-  //     linkAddress: 'https://iqmanager.org/',
-  //     linkInscription: 'iqmanager.org',
-  //     linkPresence: true,
-  //     serialNumber: 2,
-  //     title: "Сезонное мероприятие",
-  //   },
-  // ];
 
   if (isLoading) {
     return <LoaderMain/>;
@@ -50,8 +26,10 @@ export const BannersSection = () => {
     return <ErrorContainer title="Произошла ошибка при загрузке баннеров"/>
   }
 
-
   const handleChangeIndex = (index: number) => {
+    if (!isSwiping && !animateTransitions) {
+      setAnimateTransitions(true);
+    }
     setCurrentBanner(index);
   };
 
@@ -63,15 +41,21 @@ export const BannersSection = () => {
             <AutoPlaySwipeableViews
               index={currentBanner}
               onChangeIndex={handleChangeIndex}
-              className="w-full h-full md:rounded-iqL sm:rounded-iqM animate-slideFromRight"
+              onSwitching={(index, type) => {
+                if (type === "move") {
+                  setIsSwiping(true);
+                  setAnimateTransitions(false);
+                } else if (type === "end") {
+                  setIsSwiping(false);
+                }
+              }}
+              animateTransitions={animateTransitions}
+              className={clsx(
+                "w-full h-full md:rounded-iqL sm:rounded-iqM",
+                animateTransitions ? "animate-slideFromRight" : "disable-animation"
+              )}
               enableMouseEvents
               interval={5000}
-              animateTransitions={true}
-              springConfig={{
-                easeFunction: 'ease-in-out',
-                duration: '0.3s',
-                delay: '0s',
-              }}
             >
               {banners.map((banner, index) => (
               <div
@@ -85,7 +69,7 @@ export const BannersSection = () => {
                 }}
               >
                 <h2
-                  className="bigTitle left-10 sm:top-5 md:top-5 absolute"
+                  className="bigTitle sm:left-5 md:left-10 sm:top-5 md:top-5 absolute"
                   style={{ 
                     whiteSpace: 'pre-wrap',
                     lineHeight: '1', 
@@ -94,7 +78,7 @@ export const BannersSection = () => {
                   {banner.title}
                 </h2>
                 {banner.linkPresence && banner.linkAddress && (
-                  <div className="absolute md:bottom-5 sm:bottom-9 left-10 bg-opacity-70 bg-black text-white p-4 rounded">
+                  <div className="absolute md:bottom-5 sm:bottom-9 sm:left-5 md:left-10 bg-opacity-70 bg-black text-white p-4 rounded">
                     <a
                       href={banner.linkAddress}
                       className="subtitle text-iqBg font-bold"

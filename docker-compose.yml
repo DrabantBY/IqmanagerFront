@@ -14,6 +14,11 @@ services:
     container_name: nextjs
     ports:
       - "3000:3000"
+    environment:
+      - YOOKASSA_API_KEY=${YOOKASSA_API_KEY}
+      - YOOKASSA_SHOP_ID=${YOOKASSA_SHOP_ID}
+      - YOOKASSA_TEST_SHOP_ID=${YOOKASSA_TEST_SHOP_ID}
+      - YOOKASSA_TEST_API_KEY=${YOOKASSA_TEST_API_KEY}
     env_file:
       - .env
     volumes:

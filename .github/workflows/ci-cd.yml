@@ -35,6 +35,13 @@ jobs:
       - name: Install dependencies
         run: yarn install
 
+      - name: Create .env file
+        run: |
+          echo "YOOKASSA_API_KEY=${{ secrets.YOOKASSA_API_KEY }}" >> .env
+          echo "YOOKASSA_SHOP_ID=${{ secrets.YOOKASSA_SHOP_ID }}" >> .env
+          echo "YOOKASSA_TEST_SHOP_ID=${{ secrets.YOOKASSA_TEST_SHOP_ID }}" >> .env
+          echo "YOOKASSA_TEST_API_KEY=${{ secrets.YOOKASSA_TEST_API_KEY }}" >> .env
+
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v2
         with:

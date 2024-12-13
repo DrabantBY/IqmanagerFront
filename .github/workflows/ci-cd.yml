@@ -42,8 +42,8 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.TOKEN_GITHUB }}
 
-      - name: Build Docker Images with Docker Compose
-        run: docker-compose build
+      - name: Build Docker Image
+        run: docker build -t ghcr.io/iqmanagersite/iqmanager-front:latest .
 
       - name: Push Docker Image to GHCR
         run: docker push ghcr.io/iqmanagersite/iqmanager-front:latest

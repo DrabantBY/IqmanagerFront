@@ -1,3 +1,6 @@
 node_modules
 .next
 default.conf
+.env
+nginx.conf
+.env.example

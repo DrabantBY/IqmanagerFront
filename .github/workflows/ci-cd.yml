@@ -53,14 +53,15 @@ jobs:
             --build-arg NEXT_PUBLIC_MODE=prod \
             --build-arg NEXT_PUBLIC_YANDEX_MAP_API_KEY=${{ secrets.NEXT_PUBLIC_YANDEX_MAP_API_KEY }} \
             --build-arg NEXT_PUBLIC_YANDEX_MAP_GEOCODE_BASE_URL=${{ secrets.NEXT_PUBLIC_YANDEX_MAP_GEOCODE_BASE_URL }} \
-             -t ghcr.io/iqmanagersite/iqmanager-front:$TAG .
+            -t ghcr.io/iqmanagersite/iqmanager-front:$TAG .
+
 
       - name: Push Docker Image to GHCR
         run: docker push ghcr.io/iqmanagersite/iqmanager-front:$TAG
 
       - name: Deploy to Server
         env:
-          SSH_PRIVATE_KEY_TEST: ${{ secrets.SSH_PRIVATE_KEY_TEST }}
+          SSH_PRIVATE_KEY_TEST: ${{ secrets.SSH_PRIVATE_KEY }}
           TAG: ${{ github.ref_name }}
         run: |
           echo "SSH_PRIVATE_KEY: ${SSH_PRIVATE_KEY_TEST}"
@@ -68,9 +69,9 @@ jobs:
           mkdir -p ~/.ssh
           echo "$SSH_PRIVATE_KEY_TEST" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
-          ssh-keyscan -H ${{ secrets.HOST_TEST }} >> ~/.ssh/known_hosts
+          ssh-keyscan -H ${{ secrets.HOST }} >> ~/.ssh/known_hosts
 
-          ssh -i ~/.ssh/id_rsa ${{ secrets.USER_TEST }}@${{ secrets.HOST_TEST }} << EOF
+          ssh -i ~/.ssh/id_rsa ${{ secrets.USER }}@${{ secrets.HOST }} << EOF
             cd /root/server/docker-compose
 
             docker-compose pull frontend:${TAG}

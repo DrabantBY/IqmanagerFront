@@ -71,7 +71,7 @@ jobs:
       - name: Deploy to Server
         env:
           SSH_PRIVATE_KEY_TEST: ${{ secrets.SSH_PRIVATE_KEY_TEST }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ env.TAG }}
         run: |
           echo "SSH_PRIVATE_KEY: ${SSH_PRIVATE_KEY_TEST}"
 

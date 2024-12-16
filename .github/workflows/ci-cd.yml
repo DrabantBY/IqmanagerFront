@@ -75,5 +75,6 @@ jobs:
             export TAG=${TAG}
             cd ~/server/docker-compose
             docker-compose pull frontend
-            docker-compose up -d frontend nginx
+            docker-compose down
+            docker-compose up -d
           EOF

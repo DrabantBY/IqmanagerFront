@@ -71,8 +71,8 @@ jobs:
           chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -H ${{ secrets.HOST }} >> ~/.ssh/known_hosts
 
-          ssh -i ~/.ssh/id_rsa ${{ secrets.USER }}@${{ secrets.HOST }} << EOF
-            cd home/iq/server/docker-compose/
+          ssh -t -i ~/.ssh/id_rsa ${{ secrets.USER }}@${{ secrets.HOST }} << EOF
+            cd ~/server/docker-compose
             docker-compose pull frontend:${TAG}
             docker-compose up -d frontend nginx
           EOF

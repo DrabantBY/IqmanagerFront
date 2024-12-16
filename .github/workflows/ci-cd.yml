@@ -45,9 +45,16 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.TOKEN_GITHUB }}
 
-      - name: Build Docker image
+      - name: Normalize Tag
         run: |
           TAG=${{ github.ref_name }}
+          # Заменяем все символы '/' на '-' в теге
+          TAG=$(echo "$TAG" | tr '/' '-')
+          echo "Normalized TAG: $TAG"
+          echo "TAG=$TAG" >> $GITHUB_ENV
+
+      - name: Build Docker image
+        run: |
           echo "Building Docker image with tag: $TAG"
 
           docker build \

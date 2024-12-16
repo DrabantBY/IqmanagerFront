@@ -61,13 +61,13 @@ jobs:
 
       - name: Deploy to Server
         env:
-          SSH_PRIVATE_KEY_TEST: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           TAG: ${{ github.ref_name }}
         run: |
-          echo "SSH_PRIVATE_KEY: ${SSH_PRIVATE_KEY_TEST}"
+          echo "SSH_PRIVATE_KEY: ${SSH_PRIVATE_KEY}"
 
           mkdir -p ~/.ssh
-          echo "$SSH_PRIVATE_KEY_TEST" > ~/.ssh/id_rsa
+          echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -H ${{ secrets.HOST }} >> ~/.ssh/known_hosts
 

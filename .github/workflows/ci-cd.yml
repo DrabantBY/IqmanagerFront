@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: self-hosted
+    env:
+      TAG: ${{ github.ref_name }}
     strategy:
       matrix: 
         node-version: [ 22.x ]

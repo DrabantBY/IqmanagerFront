@@ -4,9 +4,6 @@ on:
   push:
     tags:
       - 'v*'
-  pull_request:
-    branches:
-      - main
 
 jobs:
   build:
@@ -45,16 +42,9 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.TOKEN_GITHUB }}
 
-      - name: Normalize Tag
-        run: |
-          TAG=${{ github.ref_name }}
-          # Заменяем все символы '/' на '-' в теге
-          TAG=$(echo "$TAG" | tr '/' '-')
-          echo "Normalized TAG: $TAG"
-          echo "TAG=$TAG" >> $GITHUB_ENV
-
       - name: Build Docker image
         run: |
+          TAG=${{ github.ref_name }}
           echo "Building Docker image with tag: $TAG"
 
           docker build \
@@ -71,7 +61,7 @@ jobs:
       - name: Deploy to Server
         env:
           SSH_PRIVATE_KEY_TEST: ${{ secrets.SSH_PRIVATE_KEY_TEST }}
-          TAG: ${{ env.TAG }}
+          TAG: ${{ github.ref_name }}
         run: |
           echo "SSH_PRIVATE_KEY: ${SSH_PRIVATE_KEY_TEST}"
 

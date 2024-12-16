@@ -1,6 +1,9 @@
 name: CI/CD Pipeline
 
 on:
+  push:
+    tags:
+      - 'v*'
   pull_request:
     branches:
       - main
@@ -44,28 +47,35 @@ jobs:
 
       - name: Build Docker image
         run: |
+          TAG=${{ github.ref_name }}
+          echo "Building Docker image with tag: $TAG"
+
           docker build \
             --build-arg NEXT_PUBLIC_HCAPTCHA_KEY=${{ secrets.NEXT_PUBLIC_HCAPTCHA_KEY }} \
             --build-arg NEXT_PUBLIC_GOOGLE_TRANSLATE_API_KEY=${{ secrets.NEXT_PUBLIC_GOOGLE_TRANSLATE_API_KEY }} \
             --build-arg NEXT_PUBLIC_MODE=prod \
             --build-arg NEXT_PUBLIC_YANDEX_MAP_API_KEY=${{ secrets.NEXT_PUBLIC_YANDEX_MAP_API_KEY }} \
             --build-arg NEXT_PUBLIC_YANDEX_MAP_GEOCODE_BASE_URL=${{ secrets.NEXT_PUBLIC_YANDEX_MAP_GEOCODE_BASE_URL }} \
-             -t ghcr.io/iqmanagersite/iqmanager-front:latest .
+             -t ghcr.io/iqmanagersite/iqmanager-front:$TAG .
 
       - name: Push Docker Image to GHCR
-        run: docker push ghcr.io/iqmanagersite/iqmanager-front:latest
+        run: docker push ghcr.io/iqmanagersite/iqmanager-front:$TAG
 
-      - name: Deploy frontend via SSH
+      - name: Deploy to Server
         env:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_PRIVATE_KEY_TEST: ${{ secrets.SSH_PRIVATE_KEY_TEST }}
+          TAG: ${{ github.ref_name }}
         run: |
-          mkdir -p ~/.ssh
-          echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
-          ssh-keyscan -H 91.197.98.105 >> ~/.ssh/known_hosts
+          echo "SSH_PRIVATE_KEY: ${SSH_PRIVATE_KEY_TEST}"
 
-          ssh -i ~/.ssh/id_rsa iq@91.197.98.105 << 'EOF'
-            docker pull ghcr.io/iqmanagersite/iqmanager-front:latest
-            docker-compose down
-            docker-compose up -d
+          mkdir -p ~/.ssh
+          echo "$SSH_PRIVATE_KEY_TEST" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H ${{ secrets.HOST_TEST }} >> ~/.ssh/known_hosts
+
+          ssh -i ~/.ssh/id_rsa ${{ secrets.USER_TEST }}@${{ secrets.HOST_TEST }} << EOF
+            cd /root/server/docker-compose
+
+            docker-compose pull frontend:${TAG}
+            docker-compose up -d frontend
           EOF

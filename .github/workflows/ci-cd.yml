@@ -70,8 +70,7 @@ jobs:
           ssh-keyscan -H ${{ secrets.HOST }} >> ~/.ssh/known_hosts
 
           ssh -i ~/.ssh/id_rsa ${{ secrets.USER }}@${{ secrets.HOST }} << EOF
-            cd /root/server/docker-compose
-
+            cd home/iq/server/docker-compose/
             docker-compose pull frontend:${TAG}
-            docker-compose up -d frontend
+            docker-compose up -d frontend nginx
           EOF

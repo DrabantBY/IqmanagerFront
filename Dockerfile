@@ -37,4 +37,4 @@ COPY --from=build /app/package.json ./package.json
 
 EXPOSE 3000
 
-CMD ["npm", "start", ">>", "/app/logs/app.log", "2>&1"]
+CMD ["npm", "start"]

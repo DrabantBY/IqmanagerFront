@@ -8,6 +8,10 @@ export default async function handler(req, res) {
     const idempotenceKey =
       req.headers['idempotence-key'] || '<Ключ идемпотентности>';
 
+    const host = req.headers.host;
+    const protocol = req.headers['x-forwarded-proto'] || 'https';
+    const returnUrl = `${protocol}://${host}/basket?section=PAID&order_id=${metaData}`;
+
     const url = YOOKASSA_PAYMENT_URL;
     const body = JSON.stringify({
       amount: {
@@ -17,7 +21,7 @@ export default async function handler(req, res) {
       capture: true,
       confirmation: {
         type: 'redirect',
-        return_url: `${YOOKASSA_PAYMENT_RETURN_URL}&order_id=${metaData}`,
+        return_url: returnUrl,
       },
       description: description,
       metadata: {

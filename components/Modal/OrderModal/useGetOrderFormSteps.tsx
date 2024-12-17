@@ -47,9 +47,6 @@ export const useGetOrderFormSteps = (
   })();
   const validationSchemas = getValidationSchemas(postData, t);
 
-  console.log('postData ', postData)
-  console.log('neededSteps ', neededSteps)
-
   const steps = [
     {
       step: OrderStepsEnum.date,

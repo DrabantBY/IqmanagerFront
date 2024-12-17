@@ -25,6 +25,8 @@ export const useGetOrderFormSteps = (
     return [];
   }
 
+  console.log('postData', postData)
+
   const neededSteps = (() => {
     const steps = [];
     if (postData.conditions?.askTheDuration) {

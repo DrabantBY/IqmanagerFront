@@ -22,5 +22,5 @@ export const YOOKASSA_REFUND_URL = 'https://api.yookassa.ru/v3/refunds';
 
 export const YOOKASSA_PAYMENT_RETURN_URL =
   process.env.NODE_ENV === 'production'
-    ? 'https://iqmanager.org/basket?section=PAID'
+    ? 'https://www.iqmanager.org/basket?section=PAID'
     : 'http://localhost:3000/basket?section=PAID';

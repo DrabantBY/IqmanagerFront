@@ -23,7 +23,7 @@ const PromoPage: React.FC<PromoPageProps> = ({ promo }) => {
 
   const handleDownloadClick = useCallback(async () => {
     try {
-      const response = await fetch(`${CLIENT_SERVER_BASE}/api/downloadPDF?key=${promo.rules}`, {
+      const response = await fetch(`${CLIENT_SERVER_BASE}/api/downloadPdf?key=${promo.rules}`, {
         method: 'GET',
         headers: { 'Content-Type': 'application/pdf' },
         credentials: 'include',

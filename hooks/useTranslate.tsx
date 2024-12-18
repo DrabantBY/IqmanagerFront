@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import LoaderAbsolute from '../components/UI/Loaders/LoaderAbsolute';
 import sleep from '../utils/sleep';
 
-const apiKey = process.env.NEXT_PUBLIC_GOOGLE_TRANSLATE_API_KEY;
+const apiKey = process.env.NEXT_PUBLIC_GOOGLE_TRANSLATE_API_KEY ?? '';
+const DISABLE_TRANSLATION = true; 
 
 export const useTranslate = (
   value: string,
@@ -15,6 +16,12 @@ export const useTranslate = (
   const [showTranslation, setShowTranslation] = useState(false);
   const [isLoading, setLoading] = useState(false);
   useEffect(() => {
+    //Disable translation hook
+    if (DISABLE_TRANSLATION) {
+      setTranslation(null);
+      return;
+    }
+
     if (translation === null && showTranslation) {
       const fetchTranslation = async () => {
         setLoading(true);

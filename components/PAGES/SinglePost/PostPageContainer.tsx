@@ -66,6 +66,10 @@ const PostPageContainer = ({ post }: Props) => {
                 <div className="flex flex-col md:flex-col w-full gap-y-6">
                   <PostHeader post={post} />
                   <TranslatableDescription description={post.title} />
+                  {/* PDFS */}
+                  {post.pdfSet && post.pdfSet.length > 0 && (
+                    <PDFContainer pdfSet={post.pdfSet} />
+                  )}
                 </div>
               </div>
               <div
@@ -87,12 +91,6 @@ const PostPageContainer = ({ post }: Props) => {
               {/* TABS */}
               <TabsContainer panels={Panels} />
 
-              {/* PDFS */}
-              {post.pdfSet && post.pdfSet.length > 0 && (
-                <div className="w-full -scroll-mt-8 h-auto flex flex-col justify-start self-start">
-                  <PDFContainer pdfSet={post.pdfSet} />
-                </div>
-              )}
             </div>
             <aside
               id="bascket_container"

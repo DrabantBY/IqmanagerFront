@@ -16,7 +16,7 @@ const PDFContainer = ({ pdfSet }: Props) => {
 
   const handleDownloadClick = async (path: string, name: string) => {
     try {
-      const response = await fetch(`${CLIENT_SERVER_BASE}/api/downloadPDF?key=${path}`, {
+      const response = await fetch(`${CLIENT_SERVER_BASE}/api/downloadPdf?key=${path}`, {
         method: 'GET',
         headers: { 'Content-Type': 'application/pdf' },
         credentials: 'include',

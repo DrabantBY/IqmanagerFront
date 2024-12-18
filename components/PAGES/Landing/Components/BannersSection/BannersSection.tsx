@@ -55,6 +55,8 @@ export const BannersSection = () => {
                 animateTransitions ? "animate-slideFromRight" : "disable-animation"
               )}
               enableMouseEvents
+              hysteresis={0.2}
+              resistance   
               interval={5000}
             >
               {banners.map((banner, index) => (

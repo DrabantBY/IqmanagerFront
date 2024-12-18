@@ -41,7 +41,7 @@ const PDFContainer = ({ pdfSet }: Props) => {
   return (
     <div>
       <h3 className="subheader font-medium mr-4">{t('documents-pdf')}</h3>
-      <div className="w-full h-auto flex flex-wrap">
+      <div className="w-full h-auto flex flex-col gap-2">
         {pdfSet.map((item, index) => (
           <div key={index} className="relative h-auto w-fit mr-4 text-iqPurple border-b border-transparent flex items-center">
             <span className="mr-2 text-sm">

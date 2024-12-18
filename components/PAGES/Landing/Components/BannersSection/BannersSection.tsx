@@ -56,7 +56,7 @@ export const BannersSection = () => {
               )}
               enableMouseEvents
               hysteresis={0.2}
-              resistance   
+              // resistance   
               interval={5000}
             >
               {banners.map((banner, index) => (

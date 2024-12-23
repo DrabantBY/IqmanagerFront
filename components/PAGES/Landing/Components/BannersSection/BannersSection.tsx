@@ -12,8 +12,6 @@ import { CLIENT_SERVER_BASE } from "../../../../../consts/url";
 export const BannersSection = () => {
   const { data: banners, isLoading, error } = useGetBannersQuery();
   const [currentBanner, setCurrentBanner] = useState(0);
-  const [isSwiping, setIsSwiping] = useState(false);
-  const [animateTransitions, setAnimateTransitions] = useState(true);
 
   const AutoPlaySwipeableViews = autoPlay(SwipeableViews);
 
@@ -27,9 +25,6 @@ export const BannersSection = () => {
   }
 
   const handleChangeIndex = (index: number) => {
-    if (!isSwiping && !animateTransitions) {
-      setAnimateTransitions(true);
-    }
     setCurrentBanner(index);
   };
 
@@ -39,25 +34,24 @@ export const BannersSection = () => {
         {banners && banners.length > 0 && (
           <div className="relative flex flex-col items-center">
             <AutoPlaySwipeableViews
+              axis="x"
               index={currentBanner}
               onChangeIndex={handleChangeIndex}
-              onSwitching={(index, type) => {
-                if (type === "move") {
-                  setIsSwiping(true);
-                  setAnimateTransitions(false);
-                } else if (type === "end") {
-                  setIsSwiping(false);
-                }
-              }}
-              animateTransitions={animateTransitions}
-              className={clsx(
-                "w-full h-full md:rounded-iqL sm:rounded-iqM",
-                animateTransitions ? "animate-slideFromRight" : "disable-animation"
-              )}
+              animateTransitions={true}
+              className={"w-full h-full md:rounded-iqL sm:rounded-iqM"}
               enableMouseEvents
-              hysteresis={0.2}
-              // resistance   
+              hysteresis={0.4}
               interval={5000}
+              springConfig={{
+                duration: '0.5s',
+                easeFunction: 'ease-out',
+                delay: '0s',
+              }}
+              containerStyle={{
+                animationName: 'slideFromRight',
+                animationDuration: '0.5s',
+                animationTimingFunction: 'ease',
+              }}
             >
               {banners.map((banner, index) => (
               <div

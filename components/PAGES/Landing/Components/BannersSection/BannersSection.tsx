@@ -50,7 +50,7 @@ export const BannersSection = () => {
               slideStyle={{
                 animationName: 'slideFromRight',
                 animationDuration: '0.6s',
-                animationTimingFunction: 'ease',
+                animationTimingFunction: 'ease-out',
               }}
             >
               {banners.map((banner, index) => (

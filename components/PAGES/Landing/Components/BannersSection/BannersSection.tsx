@@ -42,11 +42,11 @@ export const BannersSection = () => {
               enableMouseEvents
               hysteresis={0.1}
               interval={5000}
-              springConfig={{
-                duration: '0.5s',
-                easeFunction: 'ease-out',
-                delay: '0s',
-              }}
+              // springConfig={{
+              //   duration: '0.5s',
+              //   easeFunction: 'ease-out',
+              //   delay: '0s',
+              // }}
               slideStyle={{
                 animationName: 'slideFromRight',
                 animationDuration: '0.6s',

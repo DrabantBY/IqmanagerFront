@@ -40,16 +40,16 @@ export const BannersSection = () => {
               animateTransitions={true}
               className={"w-full h-full md:rounded-iqL sm:rounded-iqM"}
               enableMouseEvents
-              hysteresis={0.4}
+              hysteresis={0.1}
               interval={5000}
               springConfig={{
                 duration: '0.5s',
                 easeFunction: 'ease-out',
                 delay: '0s',
               }}
-              containerStyle={{
+              slideStyle={{
                 animationName: 'slideFromRight',
-                animationDuration: '0.5s',
+                animationDuration: '0.6s',
                 animationTimingFunction: 'ease',
               }}
             >

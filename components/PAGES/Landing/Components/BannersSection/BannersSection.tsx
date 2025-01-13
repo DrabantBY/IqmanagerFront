@@ -10,13 +10,16 @@ import st from './BannersSection.module.scss';
 import { CLIENT_SERVER_BASE } from "../../../../../consts/url";
 import { toggleModalOn } from "../../../../../store/Modal/modalSlice";
 import { useDispatch } from "react-redux";
+import { useDeviceDetect } from "../../../../../hooks/useDeviceDetect";
+import { useAvatarDrawerActions } from "../../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice";
 
 export const BannersSection = () => {
   const { data: banners, isLoading, error } = useGetBannersQuery();
   const [currentBanner, setCurrentBanner] = useState(0);
   const [animationName, setAnimationName] = useState<'slideFromRight' | 'slideFromLeft'>('slideFromRight');
   const dispatch = useDispatch();
-
+  const isMobile = useDeviceDetect();
+  const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
   const AutoPlaySwipeableViews = autoPlay(SwipeableViews);
 
@@ -41,7 +44,12 @@ export const BannersSection = () => {
   const handleBannerLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, linkAddress: string) => {
     if (linkAddress.includes('/request')) {
       e.preventDefault();
-      dispatch(toggleModalOn('REQUEST'));
+      if (isMobile) {
+        setDrawerChildren('REQUEST');
+        setIsDrawerOpen(true);
+      } else {
+        dispatch(toggleModalOn('REQUEST'));
+      }
     }
   };
 

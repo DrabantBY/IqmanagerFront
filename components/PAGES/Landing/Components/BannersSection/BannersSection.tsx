@@ -8,11 +8,14 @@ import { ArrowRight } from "../../../../UI/Icons";
 import { LoaderMain } from "../../../../UI/Loaders/LoaderMain";
 import st from './BannersSection.module.scss';
 import { CLIENT_SERVER_BASE } from "../../../../../consts/url";
+import { toggleModalOn } from "../../../../../store/Modal/modalSlice";
+import { useDispatch } from "react-redux";
 
 export const BannersSection = () => {
   const { data: banners, isLoading, error } = useGetBannersQuery();
   const [currentBanner, setCurrentBanner] = useState(0);
   const [animationName, setAnimationName] = useState<'slideFromRight' | 'slideFromLeft'>('slideFromRight');
+  const dispatch = useDispatch();
 
 
   const AutoPlaySwipeableViews = autoPlay(SwipeableViews);
@@ -33,6 +36,13 @@ export const BannersSection = () => {
       setAnimationName("slideFromRight");
     }
     setCurrentBanner(index);
+  };
+
+  const handleBannerLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, linkAddress: string) => {
+    if (linkAddress.includes('/request')) {
+      e.preventDefault();
+      dispatch(toggleModalOn('REQUEST'));
+    }
   };
 
   return (
@@ -87,6 +97,7 @@ export const BannersSection = () => {
                       className="subtitle text-iqBg font-bold"
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={(e) => handleBannerLinkClick(e, banner.linkAddress)}
                     >
                       {banner.linkInscription}
                     </a>

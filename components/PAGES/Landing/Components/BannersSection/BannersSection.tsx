@@ -8,10 +8,15 @@ import { ArrowRight } from "../../../../UI/Icons";
 import { LoaderMain } from "../../../../UI/Loaders/LoaderMain";
 import st from './BannersSection.module.scss';
 import { CLIENT_SERVER_BASE } from "../../../../../consts/url";
+import { toggleModalOn } from "../../../../../store/Modal/modalSlice";
+import { useDispatch } from "react-redux";
 
 export const BannersSection = () => {
   const { data: banners, isLoading, error } = useGetBannersQuery();
   const [currentBanner, setCurrentBanner] = useState(0);
+  const [animationName, setAnimationName] = useState<'slideFromRight' | 'slideFromLeft'>('slideFromRight');
+  const dispatch = useDispatch();
+
 
   const AutoPlaySwipeableViews = autoPlay(SwipeableViews);
 
@@ -24,8 +29,20 @@ export const BannersSection = () => {
     return <ErrorContainer title="Произошла ошибка при загрузке баннеров"/>
   }
 
-  const handleChangeIndex = (index: number) => {
+  const handleChangeIndex = (index: number, indexLatest: number) => {
+    if (index < indexLatest) {
+      setAnimationName("slideFromLeft");
+    } else {
+      setAnimationName("slideFromRight");
+    }
     setCurrentBanner(index);
+  };
+
+  const handleBannerLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, linkAddress: string) => {
+    if (linkAddress.includes('/request')) {
+      e.preventDefault();
+      dispatch(toggleModalOn('REQUEST'));
+    }
   };
 
   return (
@@ -48,7 +65,7 @@ export const BannersSection = () => {
               //   delay: '0s',
               // }}
               slideStyle={{
-                animationName: 'slideFromRight',
+                animationName: animationName,
                 animationDuration: '0.6s',
                 animationTimingFunction: 'ease-out',
               }}
@@ -80,6 +97,7 @@ export const BannersSection = () => {
                       className="subtitle text-iqBg font-bold"
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={(e) => handleBannerLinkClick(e, banner.linkAddress)}
                     >
                       {banner.linkInscription}
                     </a>
@@ -94,7 +112,7 @@ export const BannersSection = () => {
               <div className="flex absolute sm:bottom-0 w-full h-10 items-center justify-center gap-x-2 max-w-[260px] sm:max-w-xs overflow-hidden">
                 {banners.map((i, index) => (
                   <div
-                    onClick={() => handleChangeIndex(index)}
+                  onClick={() => handleChangeIndex(index, index - 1)}
                     key={`carousel-indicator-btn-${index}`}
                     className={clsx(
                       {

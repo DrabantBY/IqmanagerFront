@@ -58,7 +58,7 @@ const Footer = () => {
         </div> */}
         {/* </div> */}
         <div className="text-iqGray xl:text-sm md:text-xs sm:text-[10px] col-start-1 justify-self-start">
-          &copy;IQManager 2018-2024
+          &copy;IQManager 2018-2025
         </div>
         <div className="text-iqGray xl:text-sm md:text-xs sm:text-[10px] md:col-start-2 md:col-span-2 md:justify-self-center sm:row-start-3 sm:col-start-2  sm:col-span-2 sm:justify-self-end">
           ООО «Ай Кью Менеджер»

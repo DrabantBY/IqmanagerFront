@@ -65,7 +65,7 @@ export const BannersSection = () => {
               animateTransitions={true}
               className={"w-full h-full md:rounded-iqL sm:rounded-iqM"}
               enableMouseEvents
-              hysteresis={0.1}
+              hysteresis={0.4}
               interval={5000}
               // springConfig={{
               //   duration: '0.5s',

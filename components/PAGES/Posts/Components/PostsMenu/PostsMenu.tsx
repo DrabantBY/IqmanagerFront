@@ -63,7 +63,7 @@ const PostsMenu = ({
 
   return (
     <div className="flex flex-col gap-y-2">
-      <div className={clsx('grid gap-2 lg:grid-cols-[auto_auto_auto] sm:grid-cols-1 md:grid-cols-2 items-center')}>
+      <div className={clsx('grid gap-2 lg:grid-cols-[auto_auto_auto] sm:grid-cols-1 md:grid-cols-1 items-center')}>
         {/* PRICE */}
         <PriceRangeSection
           maxPrice={maxPrice}

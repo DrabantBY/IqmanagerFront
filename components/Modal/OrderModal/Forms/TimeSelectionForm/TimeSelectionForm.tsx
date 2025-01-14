@@ -6,11 +6,13 @@ import { useRouter } from 'next/router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import {
+  useGetBasketQuery,
   useGetCalendarDataByIdQuery,
   useGetPostByIdQuery,
 } from '../../../../../store/api/iqmApi';
 import { AppState } from '../../../../../store/store';
 import { toTitleCase } from '../../../../../utils/strings/toTitleCase';
+import { OrderStatusEnum } from '../../../../PAGES/Basket/BasketPageContainer';
 import ErrorContainer from '../../../../UI/Errors/ErrorContainer';
 import FancyTable from '../../../../UI/FancyTable/FancyTable';
 import { LoaderSmall } from '../../../../UI/Loaders/LoaderSmall';
@@ -24,21 +26,57 @@ const TimeSelectionForm = () => {
   const stepMinutes = 15;
   const locale = useRouter().locale;
   const [time, timeMeta, timeHelpers] = useField('time');
+  const basketIds = useSelector(
+    (state: AppState) => state.header.data.basketIds,
+  );
+  const refetchBasketToggle = useSelector(
+    (state: AppState) => state.header.refetchBasketToggle,
+  );
+  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
   const [selectedDate, setSelectedDate] = useState(new Date(
     date.value.year,
     date.value.month,
     date.value.date,
   ))
 
+  const { data: basketData, isLoading: basketLoading } = useGetBasketQuery(
+    {
+      ids: isLoggedIn ? null : basketIds,
+      refetchToggle: refetchBasketToggle,
+      orderStatuses: [
+        OrderStatusEnum.WAITING_EXECUTION,
+        OrderStatusEnum.WAITING_PAYMENT,
+        OrderStatusEnum.WAITING_PERFORMER,
+        OrderStatusEnum.ADVANCE_PAID,
+        OrderStatusEnum.CANCELLED_ADVANCE_OVERDUE,
+        OrderStatusEnum.REFUND_REQUESTED,
+      ],
+      page: 0,
+      size: 1000,
+    },
+    {
+      refetchOnMountOrArgChange: true,
+      refetchOnFocus: true,
+    },
+  );
+
   const selectedEventId = useSelector(
     (state: AppState) => state.selectedEvent.id,
   );
+
+  const userRole = useSelector((state: AppState) => state.header.data.role);
+  const isUserClient = userRole === 'ROLE_USER';
+  const postInBasket = isUserClient && !basketLoading
+        ? basketData?.basket?.some(el => el.id_post === selectedEventId)
+        : false;
 
   const {
     data: calendarData,
     isLoading: calendarLoading,
     error: calendarError,
-  } = useGetCalendarDataByIdQuery(selectedEventId);
+  } = useGetCalendarDataByIdQuery(selectedEventId, {
+    refetchOnMountOrArgChange: true,
+  });
 
   const {
     data: postData,
@@ -63,6 +101,10 @@ const TimeSelectionForm = () => {
       setSelectedDate(new Date(date.value.year, date.value.month, date.value.date));
     }
   }, [date.value.year, date.value.month, date.value.date]);
+
+  useEffect(() => {
+     cache.clear();
+   }, [calendarData]);
 
   const today = useMemo(() => {
     const todayTimestamp = new Date();
@@ -186,30 +228,69 @@ const TimeSelectionForm = () => {
     });
   }, [calendarData, selectedDate, isAgent]);
 
-  const intervals = useMemo(() => 
-  getTimeIntervals(
+  const basketTimeRanges = useMemo(() => 
+  basketData?.basket?.map((order) => ({
+    start: new Date(order.dateEvent * 1000),
+    end: new Date(order.dateEvent * 1000 + order.duration * 3600 * 1000),
+  })) || [], 
+  [basketData]
+);
+
+const intervals = useMemo(() => {
+  const rawIntervals = getTimeIntervals(
     date.value.year,
     date.value.month,
     date.value.date,
     stepMinutes,
-    calendarData,
+    calendarData
   ).filter((interval) => {
-    if (interval.start < time.value.startStamp) {
-      return false;
-    }
-    if (Number(interval.start) < Number(new Date())) {
-      return false;
-    }
+    if (interval.start < time.value.startStamp) return false;
+    if (+interval.start < +new Date()) return false;
     if (
-      Number(interval.start) > Number(time.value.endStamp) &&
+      +interval.start > +time.value.endStamp &&
       time.value.startStamp &&
       time.value.endStamp
     ) {
       return false;
     }
     return true;
-  }), [date.value.year, date.value.month, date.value.date, stepMinutes, calendarData, time.value.startStamp, time.value.endStamp]);
+  });
 
+  if (postInBasket) {
+    return rawIntervals.map((interval) => {
+      const hasConsideration = interval.status.some(
+        (s) => s.status === CalendarStatusEnum.CONSIDERATION_OF_ORDER
+      );
+
+      const hasOverlapWithOrders = basketTimeRanges.some(({ start, end }) =>
+        (interval.start >= start && interval.start <= end) ||
+        (interval.end > start && interval.end <= end) ||
+        (interval.start < end && interval.end > start)
+      );
+
+      const isDisabled = hasConsideration && hasOverlapWithOrders;
+      return {
+        ...interval,
+        isDisabled,
+      };
+    });
+  } else {
+    return rawIntervals.map((interval) => ({
+      ...interval,
+      isDisabled: false,
+    }));
+  }
+}, [
+  date.value.year,
+  date.value.month,
+  date.value.date,
+  stepMinutes,
+  calendarData,
+  time.value.startStamp,
+  time.value.endStamp,
+  postInBasket,
+  basketTimeRanges,
+]);
 
   if (calendarLoading || postLoading) {
     return <LoaderSmall/>
@@ -310,6 +391,7 @@ const TimeSelectionForm = () => {
                 calendarData={calendarData}
                 conditions={postData.conditions}
                 index={index}
+                isDisabled={interval.isDisabled} 
               />
             ))}
           </div>

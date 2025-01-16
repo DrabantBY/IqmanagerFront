@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React from 'react';
 import { useDispatch } from 'react-redux';
+import { DEFAULT_USER_ADDRESS } from '../../../../../consts/ymaps';
 import { geolocationSlice } from '../../../../../store/Geolocation/geolocationSlice';
+import { LocationType } from '../../../Categories/CategoryCard';
 // import Button from '../../../../UI/Buttons/Button';
 
 interface Props {
@@ -57,13 +59,23 @@ const ControlButtons = ({
     setMinStars(0);
     setDate(null);
     // router.replace(linkForReset, linkForReset);
-    const location = {
-      country: 'Россия',
-      region: 'Москва и Московская обл.',
-      city: 'Москва',
-    };
-    localStorage.setItem('lsLocation', JSON.stringify(location));
-    dispatch(geolocationSlice.actions.setUserRegion({ location }));
+    const data = localStorage.getItem('lsLocation');
+    if (data) {
+      const locationLS = JSON.parse(data);
+      if (locationLS.country) {
+        dispatch(geolocationSlice.actions.setUserRegion({ location: locationLS }));
+      }
+    } else {
+      localStorage.setItem('lsLocation', JSON.stringify(DEFAULT_USER_ADDRESS))
+      dispatch(geolocationSlice.actions.setUserRegion({ location: DEFAULT_USER_ADDRESS }));
+    }
+    // const location = {
+    //   country: 'Россия',
+    //   region: 'Москва и Московская обл.',
+    //   city: 'Москва',
+    // };
+    // localStorage.setItem('lsLocation', JSON.stringify(location));
+    // dispatch(geolocationSlice.actions.setUserRegion({ location }));
     router.push(linkForReset);
   };
 

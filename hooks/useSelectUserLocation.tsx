@@ -35,12 +35,11 @@ export const useSelectUserLocation = () => {
 
       const { latitude, longitude, accuracy } = position.coords;
       const timestamp = position.timestamp;
-      dispatch(askLocation({ latitude, longitude, accuracy, timestamp }));
-
       const addressData = await fetchAddressByCoords(latitude, longitude);
 
       if (addressData) {
         localStorage.setItem('lsLocation', JSON.stringify(addressData));
+        localStorage.setItem('isLocationChecked', 'true');
         dispatch(setUserRegion({ location: addressData }));
       } else {
         handleDefaultAddress(isLocationChecked);
@@ -79,6 +78,7 @@ export const useSelectUserLocation = () => {
     }
   }, [dispatch, handleLocationFetch, fallbackToDefaultLocation]);
 };
+
 
 
 // import { useEffect } from 'react';

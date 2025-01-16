@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { LocationType } from '../../components/Layout/Header/ClientHeader/Header';
+import { DEFAULT_USER_ADDRESS } from '../../consts/ymaps';
 
 export interface GeolocationState {
   coordinates: {
@@ -28,11 +29,7 @@ const initialState: GeolocationState = {
     longitude: 37.61964832710984,
     timestamp: new Date().getTime(),
   },
-  userLocation: {
-    city: null,
-    country: null,
-    region: null,
-  },
+  userLocation: DEFAULT_USER_ADDRESS,
   routeDistance: null,
 };
 

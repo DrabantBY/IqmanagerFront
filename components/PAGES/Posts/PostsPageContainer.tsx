@@ -22,6 +22,9 @@ interface Props {
 
 const PostsPageContainer = ({ id, pageOptions }: Props) => {
   const [resetLink, setResetLink] = useState<string | null>(null);
+  const userLocation = useSelector(
+    (state: AppState) => state.geolocationSlice.userLocation,
+  );
 
   const linkRegion = useCallback(
     () =>
@@ -64,9 +67,13 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
   }, [linkPriceRating, linkRegion, pageOptions.id, pageOptions.postsPerPage, pageOptions.sorting])();
 
   const linkForReset = useCallback(() => {
-    const url = `/posts/${pageOptions.id}/0?sort=pu`;
+    const url = `/posts/${pageOptions.id}/0?sort=pu${
+      userLocation.country ? `&country=${userLocation.country}` : ''
+    }${userLocation.region ? `&region=${userLocation.region}` : ''}${
+      userLocation.city ? `&city=${userLocation.city}` : ''
+    }`;
     return url;
-  }, [pageOptions.id]);
+  }, [pageOptions.id, userLocation]);
 
   useEffect(() => {
     const url = linkForReset();

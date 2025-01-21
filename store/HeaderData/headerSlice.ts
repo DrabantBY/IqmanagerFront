@@ -335,7 +335,7 @@ export const getHeaderData = () => (state: AppState) =>
 export const clearHeader = () => () => headerSlice.actions.clearHeader();
 
 export type UserRole = 'ROLE_PERFORMER' | 'ROLE_USER';
-export type AdminRoles = 'SUPER_ADMIN' | 'SEO'  |'MODERATOR' |'ACCOUNTANT' | 'KATALOG' | 'CONTRACT' | 'ORDERS' | 'PATTERN' | 'CLIENT' | 'APPLICATION';
+export type AdminRoles = 'SUPER_ADMIN' | 'SEO'  |'MODERATOR' |'ACCOUNTANT' | 'CATALOG' | 'CONTRACT' | 'ORDERS' | 'PATTERN' | 'CLIENT' | 'APPLICATION';
 export type Role = UserRole | AdminRoles[];
 
 

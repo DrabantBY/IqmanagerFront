@@ -3,6 +3,7 @@ import { VideoType } from '../../store/Posts/postByIdSlice';
 import { Dispatch, Fragment, SetStateAction, useState } from 'react';
 import { XCircleIcon } from '@heroicons/react/solid';
 import AspectImage from '../UI/Images/AspectImage';
+import VideoPlayer from '../VideoPlayer/ui/VideoPlayer';
 interface Props {
   data: VideoType;
   showVideoModal: boolean;
@@ -11,6 +12,7 @@ interface Props {
 
 const VideoModal = ({data, showVideoModal, setShowVideoModal }: Props) => {
   const [videoError, setVideoError] = useState(false);
+  const [customVideo, setCustomVideo] = useState<VideoType | null>(null);
   const closeModal = () => {
     setShowVideoModal(false);
   };
@@ -43,68 +45,49 @@ const VideoModal = ({data, showVideoModal, setShowVideoModal }: Props) => {
       <Transition appear show={showVideoModal} as={Fragment}>
         <Dialog
           as="div"
-          className="fixed inset-0 z-50 overflow-y-auto "
+          className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center"
           onClose={closeModal}
         >
           <Dialog.Overlay className="fixed inset-0 bg-black/80" />
-          <div className="min-h-screen text-center">
-            <Transition.Child
-              as={Fragment}
-              enter="ease-out duration-150"
-              enterFrom="opacity-0"
-              enterTo="opacity-100"
-              leave="ease-in duration-100"
-              leaveFrom="opacity-100"
-              leaveTo="opacity-0"
-            >
-              <Dialog.Overlay className="fixed inset-0" />
-            </Transition.Child>
-
-            {/* This element is to trick the browser into centering the modal contents. */}
-            <span
-              className="hidden md:inline-block h-32 md:h-screen align-top sm:align-middle"
-              aria-hidden="true"
-            >
-              &#8203;
-            </span>
-            <Transition.Child
-              as={Fragment}
-              enter="ease-out duration-150"
-              enterFrom="opacity-0 scale-95"
-              enterTo="opacity-100 scale-100"
-              leave="ease-in duration-100"
-              leaveFrom="opacity-100 scale-100"
-              leaveTo="opacity-0 scale-95"
-            >
-              <div className="fixed inset-0 flex items-center justify-center transition-all transform">
-                <div className="relative inline-flex flex-col w-full max-w-[720px] p-4 bg-black md:bg-transparent rounded-lg">
+          <Transition.Child
+            as={Fragment}
+            enter="ease-out duration-150"
+            enterFrom="opacity-0 scale-95"
+            enterTo="opacity-100 scale-100"
+            leave="ease-in duration-100"
+            leaveFrom="opacity-100 scale-100"
+            leaveTo="opacity-0 scale-95"
+          >
+            <div className="flex flex-col w-full max-w-[720px] p-4 bg-black md:bg-transparent rounded-lg">
+              <div className="relative w-full" style={{ paddingBottom: '75%' }}>
+                <div className="absolute top-[5%] left-0 w-full h-[90%] flex items-center justify-center">
                   <button
-                    className="absolute top-3 right-3 z-50 flex items-center justify-center rounded-full"
+                    className="absolute top-2 right-2 z-50 flex items-center justify-center rounded-full bg-black/50 p-1 hover:bg-black/70"
                     onClick={closeModal}
                   >
-                    <XCircleIcon className="h-8 w-8 fill-slate-200 hover:fill-slate-300" />
+                    <XCircleIcon className="h-6 w-6 fill-slate-200 hover:fill-slate-300" />
                   </button>
-                  <AspectImage heightAspect={3} widthAspect={4}>
-                    {!videoError && embedUrl ? (
-                      <iframe
-                        className="w-full h-full rounded-md"
-                        src={embedUrl}
-                        title="Video player"
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        onError={() => setVideoError(true)}
-                      ></iframe>
-                    ) : (
-                      <div className="flex items-center justify-center w-full h-full bg-gray-800 text-white p-5">
-                        Видео недоступно
-                      </div>
-                    )}
-                  </AspectImage>
+                  {!videoError && embedUrl ? (
+                    <iframe
+                      className="w-full h-full rounded-md"
+                      src={embedUrl}
+                      title="Video player"
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      onError={() => setVideoError(true)}
+                    ></iframe>
+                  ) : data.path ? (
+                    <VideoPlayer videoKey={data.path} />
+                  ) : (
+                    <div className="flex items-center justify-center w-full h-full bg-gray-800 text-white p-5">
+                      Видео недоступно
+                    </div>
+                  )}
                 </div>
               </div>
-            </Transition.Child>
-          </div>
+            </div>
+          </Transition.Child>
         </Dialog>
       </Transition>
     </>

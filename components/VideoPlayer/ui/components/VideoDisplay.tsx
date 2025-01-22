@@ -1,66 +1,65 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
+import { LoaderSmall } from '../../../UI/Loaders/LoaderSmall';
+
 
 interface VideoDisplayProps {
   src: string;
-  isPlaying: boolean;
-  onPlayPause: () => void;
-  onTimeUpdate: (time: number) => void;
-  onLoadedMetadata: (duration: number) => void;
 }
 
-export default function VideoDisplay({
-  src,
-  isPlaying,
-  onPlayPause,
-  onTimeUpdate,
-  onLoadedMetadata,
-}: VideoDisplayProps) {
+export default function VideoDisplay({ src }: VideoDisplayProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
 
   useEffect(() => {
-    if (videoRef.current && !isError) {
-      isPlaying ? videoRef.current.play() : videoRef.current.pause();
-    }
-  }, [isPlaying, isError]);
+    const videoElement = videoRef.current;
 
-  useEffect(() => {
-    const handleTimeUpdate = () => {
-      if (videoRef.current) {
-        onTimeUpdate(videoRef.current.currentTime);
-      }
+    const handleCanPlay = () => {
+      setIsLoading(false);
     };
 
-    const videoElement = videoRef.current;
-    videoElement?.addEventListener('timeupdate', handleTimeUpdate);
+    const handleError = () => {
+      setIsError(true);
+      setIsLoading(false);
+    };
+
+    if (videoElement) {
+      videoElement.addEventListener('canplay', handleCanPlay);
+      videoElement.addEventListener('error', handleError);
+    }
 
     return () => {
-      videoElement?.removeEventListener('timeupdate', handleTimeUpdate);
+      if (videoElement) {
+        videoElement.removeEventListener('canplay', handleCanPlay);
+        videoElement.removeEventListener('error', handleError);
+      }
     };
-  }, [onTimeUpdate]);
+  }, []);
 
-  const handleError = () => {
-    setIsError(true);
-  };
+  if (isError) {
+    return (
+      <div className="flex items-center justify-center w-full h-full bg-slate-700 text-slate-100 text-lg">
+        Видео не может быть загружено
+      </div>
+    );
+  }
 
   return (
-    <div className="w-full h-auto">
-      {isError ? (
-        <div className="flex items-center justify-center w-full h-full bg-slate-300 text-red-500 text-lg">
-          Видео недоступно
+    <div className="relative w-full h-auto">
+      {isLoading && (
+        <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 z-10">
+          <LoaderSmall />
         </div>
-      ) : (
-        <video
-          controls
-          controlsList="nodownload"
-          ref={videoRef}
-          src={src}
-          onClick={onPlayPause}
-          onLoadedMetadata={(e) => onLoadedMetadata(e.currentTarget.duration)}
-          onError={handleError}
-          className="w-full h-auto"
-        />
       )}
+
+      <video
+        ref={videoRef}
+        src={src}
+        crossOrigin="use-credentials"
+        controls
+        controlsList="nodownload"
+        className="w-full h-auto"
+      />
     </div>
   );
 }

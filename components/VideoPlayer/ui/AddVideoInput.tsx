@@ -72,7 +72,7 @@ export default function AddVideoInput({
         accept="video/*"
         multiple
         name={name}
-        label="Добавьте видео:"
+        label="Видео (формат: mp4):"
         onChange={handleFileChange}
         required={false}
       />

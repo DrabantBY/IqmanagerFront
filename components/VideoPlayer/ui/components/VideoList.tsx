@@ -58,7 +58,7 @@ const VideoList = ({
         >
           <div className="flex items-center gap-2">
             <div
-              className="relative w-16 h-16 cursor-pointer"
+              className="relative w-20 h-16 cursor-pointer"
               onClick={() => {
                 setSelectedVideo(video);
                 setShowVideoModal(true);
@@ -77,7 +77,7 @@ const VideoList = ({
                 className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white text-opacity-90 text-3xl"
               />
             </div>
-            <span className="text-sm">{'Видео'}</span>
+            {/* <span className="text-sm">{'Видео'}</span> */}
           </div>
           <div className="flex items-center gap-2">
             <Tooltip title="Загрузить обложку для видео">

@@ -33,13 +33,13 @@ export async function fetchAddressByCoords(latitude: number, longitude: number) 
 
     if (!city) {
       console.warn('City not found in Yandex API response');
-      return { city: null, region, country };
+      return null;
     }
 
     const location = await fetchFromDatabase(normalizeCityName(city));
     if (!location || !location?.country || !location?.region || !location?.city) {
       console.warn('Location not found in database for city:', city);
-      return DEFAULT_USER_ADDRESS;
+      return null;
     }
 
     return location;

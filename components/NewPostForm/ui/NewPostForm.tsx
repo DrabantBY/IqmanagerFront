@@ -366,6 +366,8 @@ export const NewPostForm = (props: NewPostFormProps) => {
       } else {
         onErrorFinalActions('Не удалось добавить объявление, попробуйте еще раз');
       }
+    } finally {
+      setIsLoadingPost(false);
     }
   };
 
@@ -600,8 +602,6 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
       })
       .catch((err) => console.log(err));
     }
-
-    setIsLoadingPost(false);
   };
 
   const needToFixDeliveryPrice = () => {
@@ -836,6 +836,7 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
               onAddVideoLink={addVideoLink}
               onPreviewChange={handlePreviewChange}
               onPreviewRemove={handlePreviewRemove}
+              action={action}
             />
             
             <h3 className="boldText my-6">Файлы</h3>

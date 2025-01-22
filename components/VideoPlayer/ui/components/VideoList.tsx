@@ -66,7 +66,7 @@ const VideoList = ({
             >
               <img
                 src={
-                  video.preview.previewKey
+                  video?.preview?.previewKey
                     ? `${CLIENT_SERVER_BASE}/api/downloadImage?key=${video.preview.previewKey}`
                     : fallbackBase64Img
                 }
@@ -80,7 +80,7 @@ const VideoList = ({
             <span className="text-sm">{'Видео'}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Tooltip title="Заменить превью">
+            <Tooltip title="Загрузить обложку для видео">
               <IconButton component="label" size="small">
                 <UploadIcon />
                 <input

@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import clsx from 'clsx';
 import { Input } from '../../UI/Input/Input';
-import { CloseIcon } from '../../UI/Icons';
 import { Tooltip, IconButton } from '@mui/material';
 import UploadIcon from '@mui/icons-material/Upload';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import UndoIcon from '@mui/icons-material/Undo';
+import CloseIcon from '@mui/icons-material/Close';
 
 interface AddVideoInputProps {
   name: string;
@@ -57,6 +57,14 @@ export default function AddVideoInput({
     }
   };
 
+  const handlePreviewRemove = (index: number) => {
+    const updatedVideos = videos.map((item, i) =>
+      i === index ? { ...item, preview: undefined } : item
+    );
+    setVideos(updatedVideos);
+    onFilesChange && onFilesChange(updatedVideos);
+  };
+
   return (
     <div className="flex flex-col gap-4">
       <Input
@@ -94,17 +102,24 @@ export default function AddVideoInput({
                 </IconButton>
               </Tooltip>
               {item.preview && (
-                <Tooltip title="Обложка успешно добавлена">
-                  <CheckCircleIcon className="text-green-500" />
-                </Tooltip>
+                <>
+                  <Tooltip title="Обложка успешно добавлена">
+                    <CheckCircleIcon className="text-green-500" />
+                  </Tooltip>
+                  <Tooltip title="Удалить обложку">
+                    <IconButton size="small" onClick={() => handlePreviewRemove(index)}>
+                      <UndoIcon />
+                    </IconButton>
+                  </Tooltip>
+                </>
               )}
               <Tooltip title="Удалить видео">
-                <CloseIcon
-                  width={18}
-                  height={18}
-                  className="text-iqGray cursor-pointer hover:fill-iqDarkGray h-[18px] w-[18px]"
+                <IconButton
+                  size="small"
                   onClick={() => handleRemoveVideo(index)}
-                />
+                >
+                  <CloseIcon />
+                </IconButton>
               </Tooltip>
             </div>
           </div>

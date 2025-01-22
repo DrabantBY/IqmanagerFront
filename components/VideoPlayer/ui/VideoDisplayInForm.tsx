@@ -15,6 +15,7 @@ interface VideosDisplayInFormProps {
   onDeleteVideo?: (key: string, id: number) => void;
   onPreviewChange: (data: {videoId: number, preview: File}) => void;
   onPreviewRemove: (videoId: number) => void;
+  action: 'create' | 'edit';
 }
 
 const VideosDisplayInForm = ({
@@ -24,7 +25,8 @@ const VideosDisplayInForm = ({
   onAddVideoLink,
   onDeleteVideo,
   onPreviewChange,
-  onPreviewRemove
+  onPreviewRemove,
+  action
 }: VideosDisplayInFormProps) => {
   const [showVideoModal, setShowVideoModal] = useState(false);
   const [selectedVideo, setSelectedVideo] = useState<VideoType | null>(null);
@@ -48,29 +50,21 @@ const VideosDisplayInForm = ({
   return (
     <div className='flex flex-col gap-3 w-full'>
 
-      <h3 className="boldText my-6">Загруженные видео</h3>
-      {internalVideos.length > 0 ? (
-        <VideoList 
-          videos={internalVideos} 
-          onDeleteVideo={onDeleteVideo} 
-          onPreviewChange={onPreviewChange}
-          onPreviewRemove={onPreviewRemove}
-        />
-        // <VideosCarousel
-        //   videos={internalVideos}
-        //   setSelectedVideo={(video) => {
-        //     setSelectedVideo(video);
-        //     setShowVideoModal(true);
-        //   }}
-        //   setShowVideoModal={setShowVideoModal}
-        //   showVideoModal={showVideoModal}
-        //   selectedVideo={selectedVideo}
-        //   isEditable={true}
-        //   onDeleteVideo={onDeleteVideo}
-        // />
-      ) : (
-        <p className="text-iqDarkGray">Видео не загружены</p>
-      )}
+      {action === 'edit' && (
+        <>
+            <h3 className="boldText my-6">Загруженные видео</h3>
+            {internalVideos.length > 0 ? (
+              <VideoList 
+                videos={internalVideos} 
+                onDeleteVideo={onDeleteVideo} 
+                onPreviewChange={onPreviewChange}
+                onPreviewRemove={onPreviewRemove}
+              />
+            ) : (
+              <p className="text-iqDarkGray">Видео не загружены</p>
+            )}
+        </>
+      )} 
 
       <h3 className="boldText my-6">Ссылки на видео</h3>
       {externalVideos.length > 0 ? (

@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 
 interface VideoDisplayProps {
   src: string;
@@ -16,12 +16,13 @@ export default function VideoDisplay({
   onLoadedMetadata,
 }: VideoDisplayProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isError, setIsError] = useState(false);
 
   useEffect(() => {
-    if (videoRef.current) {
+    if (videoRef.current && !isError) {
       isPlaying ? videoRef.current.play() : videoRef.current.pause();
     }
-  }, [isPlaying]);
+  }, [isPlaying, isError]);
 
   useEffect(() => {
     const handleTimeUpdate = () => {
@@ -38,15 +39,28 @@ export default function VideoDisplay({
     };
   }, [onTimeUpdate]);
 
+  const handleError = () => {
+    setIsError(true);
+  };
+
   return (
-    <video
-      controls
-      controlsList="nodownload"
-      ref={videoRef}
-      src={src}
-      onClick={onPlayPause}
-      onLoadedMetadata={(e) => onLoadedMetadata(e.currentTarget.duration)}
-      className="w-full h-auto"
-    />
+    <div className="w-full h-auto">
+      {isError ? (
+        <div className="flex items-center justify-center w-full h-full bg-slate-300 text-red-500 text-lg">
+          Видео недоступно
+        </div>
+      ) : (
+        <video
+          controls
+          controlsList="nodownload"
+          ref={videoRef}
+          src={src}
+          onClick={onPlayPause}
+          onLoadedMetadata={(e) => onLoadedMetadata(e.currentTarget.duration)}
+          onError={handleError}
+          className="w-full h-auto"
+        />
+      )}
+    </div>
   );
 }

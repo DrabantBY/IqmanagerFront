@@ -20,7 +20,7 @@ function VideoPlayerInner({ videoKey }: VideoPlayerProps) {
     useVideoPlayer();
 
   if (isLoading) return <LoaderSmall />;
-  if (error) return <p>{error}</p>;
+  if (error) return <div className="flex items-center justify-center w-full h-full bg-slate-700 text-slate-100 text-lg">{error}</div>;
 
   return (
     <div className="flex flex-col w-full h-full mx-auto">

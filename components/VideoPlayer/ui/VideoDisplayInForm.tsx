@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import CloseIcon from '@heroicons/react/solid/XCircleIcon';
 import { VideoType } from '../../../store/Posts/postByIdSlice';
 import { Input } from '../../UI/Input/Input';
-import VideosCarousel from '../../PAGES/SinglePost/Components/Media/VideosCarousel';
 import VideoModal from '../../ImagesModal/VideoModal';
 import Button from '../../UI/Buttons/Button';
 import VideoList from './components/VideoList';
@@ -29,7 +28,7 @@ const VideosDisplayInForm = ({
   action
 }: VideosDisplayInFormProps) => {
   const [showVideoModal, setShowVideoModal] = useState(false);
-  const [selectedVideo, setSelectedVideo] = useState<VideoType | null>(null);
+  const [selectedVideo, _] = useState<VideoType | null>(null);
 
   const isExternalVideo = (path: string) =>
     path.includes('youtube.com') || path.includes("youtu.be") || path.includes('rutube.ru');

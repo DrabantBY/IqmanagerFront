@@ -39,6 +39,7 @@ import {
   PaymentType,
   PostSchema,
   PostType,
+  UploadRequest,
 } from '../model/types/post';
 import AreaSelectionInput from './AreaSelectionInput.tsx/AreaSelectionInput';
 import { ExtraPostForm } from './ExtraPostForm';
@@ -266,7 +267,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
         }
       };
   
-      const uploadRequests: Promise<any>[] = [];
+      const uploadRequests: UploadRequest[] = [];
 
       if (videosUploaded.length > 0) {
         const videoUploads = videosUploaded.map((video) =>

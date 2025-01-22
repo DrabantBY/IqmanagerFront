@@ -145,6 +145,10 @@ export type ImageType = {
 export type VideoType = {
   id: number;
   path: string;
+  preview?: {
+    id: number;
+    previewKey: string;
+  } | null;
 };
 
 export type PDFType = {

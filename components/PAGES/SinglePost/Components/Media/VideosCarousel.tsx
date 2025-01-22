@@ -1,10 +1,15 @@
 import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/outline';
 import { PlayIcon } from '@heroicons/react/solid';
+import { IconButton } from '@mui/material';
 import clsx from 'clsx';
 import Image from 'next/image';
 import { Dispatch, SetStateAction, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from '../../../../../consts/url';
 import { VideoType } from '../../../../../store/Posts/postByIdSlice';
+import { AppState } from '../../../../../store/store';
 import fallbackBase64Img from '../../../../../utils/fallbackBase64Img';
+import { CloseIcon } from '../../../../UI/Icons';
 
 interface Props {
   videos: VideoType[];
@@ -12,14 +17,20 @@ interface Props {
   setShowVideoModal: Dispatch<SetStateAction<boolean>>;
   selectedVideo: VideoType;
   setSelectedVideo: Dispatch<SetStateAction<VideoType>>;
+  isEditable?: boolean;
+  onDeleteVideo?: (key: string, id: number) => void;
 }
 
 const VideosCarousel = ({
   videos,
   setSelectedVideo,
   setShowVideoModal,
+  isEditable = false,
+  onDeleteVideo,
 }: Props) => {
   const [increment, setIncrement] = useState(0);
+  const userRole = useSelector((state: AppState) => state.header.data.role);
+  const baseUrl = userRole === 'ROLE_PERFORMER' ? PERFORMER_SERVER_BASE : CLIENT_SERVER_BASE;
 
   const decrementCurrentIndex = () => {
     setIncrement(increment === 0 ? 0 : increment - 1);
@@ -102,8 +113,9 @@ const VideosCarousel = ({
                 ? `https://img.youtube.com/vi/${id}/0.jpg`
                 : service === "rutube"
                 ? `https://rutube.ru/api/video/${id}/thumbnail/?redirect=1`
+                : !service && video?.preview && video.preview.previewKey
+                ? `${CLIENT_SERVER_BASE}/api/downloadImage?key=${video.preview.previewKey}`
                 : fallbackBase64Img;
-
             return (
               <div
                 onClick={() => {
@@ -117,26 +129,44 @@ const VideosCarousel = ({
                     'border-2 border-iqPurple':
                       (increment || increment === 0) && increment === index,
                   },
-                  'transition-all w-[70px] h-[53px] cursor-pointer relative overflow-hidden rounded-[10px] flex items-center justify-center',
+                  'transition-all relative w-[70px] h-[53px] cursor-pointer rounded-[10px] flex items-center justify-center',
                 )}
               >
-                <PlayIcon className="h-8 w-8 group-hover:opacity-0 opacity-100 text-sky-900 stroke-1 stroke-white absolute z-10 transition-opacity duration-300" />
-                <Image
-                  blurDataURL={fallbackBase64Img}
-                  placeholder="blur"
-                  className={clsx(
-                    {
-                      'scale-[1.05]':
-                        (increment || increment === 0) && increment === index,
-                    },
-                    'rounded-[10px] transition-transform duration-300',
-                  )}
-                  alt="video preview"
-                  objectFit="cover"
-                  objectPosition="top"
-                  layout="fill"
-                  src={thumbnailUrl}
-                />
+                <div className="relative w-full h-full overflow-hidden">
+                  <Image
+                    blurDataURL={fallbackBase64Img}
+                    placeholder="blur"
+                    className={clsx(
+                      {
+                        'scale-[1.05]':
+                          (increment || increment === 0) && increment === index,
+                      },
+                      'rounded-[10px] transition-transform duration-300',
+                    )}
+                    alt="video preview"
+                    objectFit="cover"
+                    objectPosition="top"
+                    layout="fill"
+                    src={thumbnailUrl}
+                    unoptimized
+                  />
+                  <PlayIcon className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 h-8 w-8 text-sky-900 stroke-1 stroke-white z-10 transition-opacity duration-300 group-hover:opacity-0" />
+                </div>
+                {isEditable && onDeleteVideo && (
+                  <div
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onDeleteVideo(video.path, video.id);
+                    }}
+                    className="absolute -top-3 -right-3 bg-white rounded-full p-1 shadow-lg hover:bg-gray-200 z-50"
+                  >
+                    <CloseIcon 
+                     width={13}
+                     height={13}
+                     className=" text-iqGray hover:fill-iqDarkGray h-[13px] w-[13px]" 
+                    />
+                  </div>
+                )}
                 <div
                   className={clsx(
                     {

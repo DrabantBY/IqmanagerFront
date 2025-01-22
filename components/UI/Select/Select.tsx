@@ -26,14 +26,14 @@ export const Select = <T extends string | number>(props: SelectProps<T>) => {
   return (
     <div className="formField">
       <div className={clsx('w-full inputWrapper', className)}>
-         {label && (
-          <label htmlFor={id} className={clsx('inputLabel w-[40%]', { 'noStar': !required })}>
+        {label && (
+          <label htmlFor={id} className={clsx('inputLabel w-[40%]', { noStar: !required })}>
             {label}
           </label>
         )}
         <select
           id={id}
-          value={value}
+          value={value ?? ''}
           onChange={onValueChange}
           className={clsx(
             'border border-iqGradientColor rounded-[10px] focus:border-iqDarkGradientColor outline-none px-2 py-1 w-full',

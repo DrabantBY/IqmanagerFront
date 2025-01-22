@@ -37,7 +37,7 @@ export const useVideoLoader = (videoKey: string, baseUrl: string) => {
     };
 
     loadVideo();
-  }, [videoKey]);
+  }, [videoKey, fetchVideo]);
 
   return { videoUrl, isLoading, error };
 };

@@ -16,7 +16,7 @@ function VideoPlayerInner({ videoKey }: VideoPlayerProps) {
   const baseUrl = userRole === 'ROLE_PERFORMER' ? PERFORMER_SERVER_BASE : CLIENT_SERVER_BASE;
   const { videoUrl, isLoading, error } = useVideoLoader(videoKey, baseUrl);
 
-  const { isPlaying, setIsPlaying, currentTime, setCurrentTime, duration, setDuration } =
+  const { isPlaying, setIsPlaying, setCurrentTime, setDuration } =
     useVideoPlayer();
 
   if (isLoading) return <LoaderSmall />;

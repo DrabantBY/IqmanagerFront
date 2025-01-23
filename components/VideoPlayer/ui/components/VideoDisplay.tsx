@@ -53,6 +53,7 @@ export default function VideoDisplay({ src }: VideoDisplayProps) {
       )}
 
       <video
+        autoPlay
         ref={videoRef}
         src={src}
         crossOrigin="use-credentials"

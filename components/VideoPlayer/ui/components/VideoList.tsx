@@ -54,7 +54,7 @@ const VideoList = ({
       {videos.map((video) => (
         <div
           key={video.id}
-          className="flex items-center justify-between bg-gray-100 p-2 rounded-md"
+          className="flex items-center justify-between bg-iqBg p-2 rounded-[10px]"
         >
           <div className="flex items-center gap-2">
             <div

@@ -40,4 +40,4 @@ export default function PDFPreview ({
       </IconButton>
     </div>
   );
-};
+}

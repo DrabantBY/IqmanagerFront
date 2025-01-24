@@ -1,12 +1,7 @@
-import Tooltip from '@mui/material/Tooltip';
-import Download from '@mui/icons-material/Download';
-import Image from 'next/image';
-import { ChangeEvent, useCallback, useEffect, useState, useMemo } from 'react';
+import { ChangeEvent, useEffect, useState, useMemo } from 'react';
 import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../store/Notifications/notificationsSlice';
-import fallbackBase64Img from '../../../utils/fallbackBase64Img';
 import Button from '../../UI/Buttons/Button';
-import { CloseIcon } from '../../UI/Icons';
 import { Input } from '../../UI/Input/Input';
 import { LoaderMain } from '../../UI/Loaders/LoaderMain';
 import { LoaderSmall } from '../../UI/Loaders/LoaderSmall';
@@ -43,7 +38,6 @@ import {
 } from '../model/types/post';
 import AreaSelectionInput from './AreaSelectionInput.tsx/AreaSelectionInput';
 import { ExtraPostForm } from './ExtraPostForm';
-import IconButton from '@mui/material/IconButton';
 import { CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from '../../../consts/url';
 import { VideoType } from '../../../store/Posts/postByIdSlice';
 import ErrorMessages from './ErrorMessage';

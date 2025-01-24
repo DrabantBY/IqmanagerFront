@@ -2,7 +2,6 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 import { CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from '../../../consts/url';
 import { AppState } from '../../../store/store';
-import { LoaderSmall } from '../../UI/Loaders/LoaderSmall';
 import VideoDisplay from './components/VideoDisplay';
 
 interface VideoPlayerProps {

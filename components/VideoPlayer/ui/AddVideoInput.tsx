@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Input } from '../../UI/Input/Input';
-import { Tooltip, IconButton, Button } from '@mui/material';
+import { Tooltip, IconButton } from '@mui/material';
 import UploadIcon from '@mui/icons-material/Upload';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import UndoIcon from '@mui/icons-material/Undo';

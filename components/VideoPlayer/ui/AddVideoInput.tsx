@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Input } from '../../UI/Input/Input';
-import { Tooltip, IconButton } from '@mui/material';
+import { Tooltip, IconButton, Button } from '@mui/material';
 import UploadIcon from '@mui/icons-material/Upload';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import UndoIcon from '@mui/icons-material/Undo';
@@ -10,12 +10,14 @@ interface AddVideoInputProps {
   name: string;
   maxFileSizeMb?: number;
   onFilesChange: (files: { video: File; preview?: File }[]) => void;
+  multiple?: boolean;
 }
 
 export default function AddVideoInput({
   name,
   maxFileSizeMb = 20,
   onFilesChange,
+  multiple = false,
 }: AddVideoInputProps) {
   const [videos, setVideos] = useState<{ video: File; preview?: File }[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -34,6 +36,8 @@ export default function AddVideoInput({
     setVideos(updatedVideos);
 
     onFilesChange && onFilesChange(updatedVideos);
+
+    e.target.value = '';
   };
 
   const handleRemoveVideo = (index: number) => {
@@ -67,18 +71,19 @@ export default function AddVideoInput({
 
   return (
     <div className="flex flex-col gap-4">
-      <Input
-        type="file"
-        accept="video/*"
-        multiple
-        name={name}
-        label="Видео:"
-        onChange={handleFileChange}
-        required={false}
-      />
-
       {error && <p className="text-red-500 text-sm">{error}</p>}
 
+      {multiple || videos.length === 0 ? (
+        <Input
+          type="file"
+          accept="video/*"
+          multiple={multiple}
+          name={name}
+          label={videos.length === 0 ? 'Видео (не более 20Mb):' : 'Добавить еще видео:'}
+          onChange={handleFileChange}
+          required={false}
+        />
+      ) : null}
       <div className="flex flex-col gap-2">
         {videos.map((item, index) => (
           <div
@@ -88,10 +93,7 @@ export default function AddVideoInput({
             <span className="text-sm mr-2">{item.video.name}</span>
             <div className="flex items-center gap-2">
               <Tooltip title="Загрузить обложку для видео">
-                <IconButton
-                  component="label"
-                  size="small"
-                >
+                <IconButton component="label" size="small">
                   <UploadIcon />
                   <input
                     type="file"
@@ -101,6 +103,7 @@ export default function AddVideoInput({
                   />
                 </IconButton>
               </Tooltip>
+
               {item.preview && (
                 <>
                   <Tooltip title="Обложка успешно добавлена">
@@ -114,10 +117,7 @@ export default function AddVideoInput({
                 </>
               )}
               <Tooltip title="Удалить видео">
-                <IconButton
-                  size="small"
-                  onClick={() => handleRemoveVideo(index)}
-                >
+                <IconButton size="small" onClick={() => handleRemoveVideo(index)}>
                   <CloseIcon />
                 </IconButton>
               </Tooltip>

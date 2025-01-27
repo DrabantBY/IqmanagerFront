@@ -108,9 +108,9 @@ export const getServerSideProps = wrapper.getServerSideProps(
         minRating = 0;
       }
 
-      let postsPerPage = parseInt(parseURLQuery(query.perPage, '16'));
+      let postsPerPage = parseInt(parseURLQuery(query.perPage, '10'));
       if (!Number(postsPerPage)) {
-        postsPerPage = 16;
+        postsPerPage = 10;
       }
 
       const date = parseURLQuery(query.date);

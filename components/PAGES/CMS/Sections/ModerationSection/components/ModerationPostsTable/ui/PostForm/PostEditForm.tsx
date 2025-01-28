@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useCallback, ChangeEvent } from 'react';
+import React, { useMemo, useState, useCallback, ChangeEvent, useEffect } from 'react';
 import * as Yup from 'yup';
 import { Field, Form, Formik, FormikValues } from 'formik';
 import { Box, Button, Grid, Typography, Tooltip, IconButton, FormControlLabel, Checkbox, CircularProgress } from '@mui/material';
@@ -88,10 +88,10 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
   const { data: postTypes, isLoading: isLoadingPostTypes } =  useGetPostTypesQuery();
   const { data: deliveryTypes, isLoading: isLoadingDeliveryTypes } = useGetDeliveryTypeQuery();
   const { data: paymentTypes, isLoading: isPaymentTypeLoading } = useGetPaymentTypeQuery();
-  const { data: subcategories, isSuccess: isSuccessGetSubcategories } = useGetSubcategoriesQuery(
-    { id: post?.template },
-    { skip: isLoading || !post?.template }
-  );
+  // const { data: subcategories, isSuccess: isSuccessGetSubcategories } = useGetSubcategoriesQuery(
+  //   { id: post?.template },
+  //   { skip: isLoading || !post?.template }
+  // );
 
   const [editPost] = useEditPostMutation();
   const [deleteImage] = useDeleteImageSetMutation();
@@ -115,6 +115,9 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
     { label: CalendarType.GENERAL, value: 'GENERAL' },
     { label: CalendarType.POST_SINGLE, value: 'POST_SINGLE' }
   ];
+
+  const initialTemplate = post?.template ?? '';
+  const initialSubcategories = post?.subcategory ?? [];
 
   const initialValues = useMemo(() => ({
     id: postId,
@@ -154,8 +157,8 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
     video: '',
     pdfSet: post?.pdfSet ?? [],
     pdfFiles: null,
-    template: post?.template ?? '',
-    subcategory: post?.subcategory ?? [],
+    template: initialTemplate,
+    subcategory: initialSubcategories,
     calendarType: post?.calendarType ?? '',
   }), [post, postId]);
 
@@ -321,7 +324,8 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
                           (values.price !== initialValues.price) ||
                           (values.priceForDeliveryFix !== initialValues.priceForDeliveryFix) ||
                           (values.priceForDeliveryKm !== initialValues.priceForDeliveryKm) ||
-                          (values.calendarType !== initialValues.calendarType)
+                          (values.calendarType !== initialValues.calendarType) ||
+                          (values.template !== initialValues.template)
                           ;
     const isStatusChanged = values.status !== post?.status;
     const isNewImageAdded = values?.images?.length > 0;
@@ -391,6 +395,7 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
           priceForDeliveryFix: values.priceForDeliveryFix,
           priceForDeliveryKm: values.priceForDeliveryKm,
           calendarType: values.calendarType,
+          template: values.template,
         };
         await handlePostDataChange(editPostData);
       }
@@ -545,7 +550,25 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
         validationSchema={PostSchema}
         onSubmit={handleSubmit}
       >
-        {({ handleSubmit, values }) => (
+         {({ handleSubmit, values, setFieldValue }) => {
+          const currentTemplate = values?.template;
+  
+          useEffect(() => {
+            if (!currentTemplate) return;
+
+            if (currentTemplate === initialTemplate) {
+              setFieldValue('subcategory', initialSubcategories);
+            } else {
+              setFieldValue('subcategory', []);
+            }
+          }, [currentTemplate, initialTemplate, initialSubcategories, setFieldValue]);
+
+          const { data: subcategories, isSuccess: isSuccessGetSubcategories } = useGetSubcategoriesQuery(
+            { id: values.template },
+            { skip: !values.template }
+          );
+
+          return (
           <Form onSubmit={handleSubmit} className="flex flex-col gap-3">
             <Grid container spacing={2}>
               <Grid item xs={12}>
@@ -1231,7 +1254,7 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
               </Grid>
             </Grid>
           </Form>
-        )}
+        )}}
       </Formik>
     )
   );

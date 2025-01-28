@@ -70,7 +70,7 @@ type PostFormProps = {
   handleDialogClose: () => void;
 };
 
-const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, handleDialogClose }) => {
+const PostEditForm = ({ postId, hasContract, refetch, handleDialogClose }: PostFormProps) => {
   const dispatch = useDispatch();
   const cmsState = useSelector((state: AppState) => state.CMS);
   const isPostsOnModerationFiltersApplied = cmsState.isPostsOnModerationFiltersApplied;
@@ -88,11 +88,11 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
   const { data: postTypes, isLoading: isLoadingPostTypes } =  useGetPostTypesQuery();
   const { data: deliveryTypes, isLoading: isLoadingDeliveryTypes } = useGetDeliveryTypeQuery();
   const { data: paymentTypes, isLoading: isPaymentTypeLoading } = useGetPaymentTypeQuery();
-  // const { data: subcategories, isSuccess: isSuccessGetSubcategories } = useGetSubcategoriesQuery(
-  //   { id: post?.template },
-  //   { skip: isLoading || !post?.template }
-  // );
-
+  const { data: subcategories, isSuccess: isSuccessGetSubcategories } = useGetSubcategoriesQuery(
+      { id: post?.template },
+      { skip: isLoading || !post?.template }
+   );
+  
   const [editPost] = useEditPostMutation();
   const [deleteImage] = useDeleteImageSetMutation();
   const [deleteVideo] = useDeleteVideoSetMutation();
@@ -115,9 +115,6 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
     { label: CalendarType.GENERAL, value: 'GENERAL' },
     { label: CalendarType.POST_SINGLE, value: 'POST_SINGLE' }
   ];
-
-  const initialTemplate = post?.template ?? '';
-  const initialSubcategories = post?.subcategory ?? [];
 
   const initialValues = useMemo(() => ({
     id: postId,
@@ -157,8 +154,8 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
     video: '',
     pdfSet: post?.pdfSet ?? [],
     pdfFiles: null,
-    template: initialTemplate,
-    subcategory: initialSubcategories,
+    template: post?.template ?? '',
+    subcategory: post?.subcategory ?? [],
     calendarType: post?.calendarType ?? '',
   }), [post, postId]);
 
@@ -551,23 +548,6 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
         onSubmit={handleSubmit}
       >
          {({ handleSubmit, values, setFieldValue }) => {
-          const currentTemplate = values?.template;
-  
-          useEffect(() => {
-            if (!currentTemplate) return;
-
-            if (currentTemplate === initialTemplate) {
-              setFieldValue('subcategory', initialSubcategories);
-            } else {
-              setFieldValue('subcategory', []);
-            }
-          }, [currentTemplate, initialTemplate, initialSubcategories, setFieldValue]);
-
-          const { data: subcategories, isSuccess: isSuccessGetSubcategories } = useGetSubcategoriesQuery(
-            { id: values.template },
-            { skip: !values.template }
-          );
-
           return (
           <Form onSubmit={handleSubmit} className="flex flex-col gap-3">
             <Grid container spacing={2}>
@@ -625,7 +605,7 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
 
               <Grid item container xs={12}>
                 {isSuccessGetSubcategories && subcategories?.length > 0 && (
-                  <SubcategoryComponentAdmin subcategories={subcategories} name='subcategory' />
+                  <SubcategoryComponentAdmin name='subcategory' initialTemplateId={post?.template} initialSubcategories={post?.subcategory}/>
                 )}
               </Grid>
 

@@ -1,16 +1,44 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Checkbox } from "@mui/material";
 import { useField } from "formik";
-import { Subcategory } from "../../../../../../../../../NewPostForm/model/types/post";
+import { useGetSubcategoriesQuery } from "../../../api/ModerationPostsTableApi";
 
 type Props = {
-  subcategories: Subcategory[][];
   disable?: boolean;
   name: string;
+  initialTemplateId?: number;
+  initialSubcategories?: number[];
 };
 
-const SubcategoryComponentAdmin = ({ subcategories, disable, name }: Props) => {
+const SubcategoryComponentAdmin = ({
+  disable,
+  name,
+  initialTemplateId,
+  initialSubcategories = [],
+}: Props) => {
   const [field, , helpers] = useField<number[]>(name);
+  const [fieldTemplate] = useField("template");
+  const templateId = fieldTemplate.value;
+
+  const [savedInitialSubcategories, setSavedInitialSubcategories] =
+    useState<number[]>(initialSubcategories);
+
+  const { data: subcategories } = useGetSubcategoriesQuery(
+    { id: templateId },
+    { skip: !templateId }
+  );
+
+  useEffect(() => {
+    if (templateId === initialTemplateId) {
+      const initialSubcategories = Array.from(
+        new Set([...savedInitialSubcategories])
+      );
+      helpers.setValue(initialSubcategories);
+    } else {
+      helpers.setValue([]);
+    }
+  }, [templateId, initialTemplateId, subcategories, savedInitialSubcategories, helpers]);
+  
 
   const handleCheckboxChange = (subcategoryId: number) => {
     const updatedValue = field.value.includes(subcategoryId)
@@ -22,7 +50,7 @@ const SubcategoryComponentAdmin = ({ subcategories, disable, name }: Props) => {
 
   return (
     <div className="flex flex-col gap-0">
-      {subcategories.map((subcategoryGroup, groupIndex) => (
+      {subcategories?.map((subcategoryGroup, groupIndex) => (
         <div
           key={groupIndex}
           className="flex flex-wrap items-center gap-2 text-sm text-iqPurple"

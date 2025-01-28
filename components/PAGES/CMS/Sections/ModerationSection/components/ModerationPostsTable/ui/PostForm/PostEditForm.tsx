@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useCallback, ChangeEvent, useEffect } from 'react';
+import React, { useMemo, useState, useCallback } from 'react';
 import * as Yup from 'yup';
 import { Field, Form, Formik, FormikValues } from 'formik';
 import { Box, Button, Grid, Typography, Tooltip, IconButton, FormControlLabel, Checkbox, CircularProgress } from '@mui/material';
@@ -44,9 +44,7 @@ import FormicInputTextFile from '../../../../../../Shared/Formic/FormicInputText
 import Download from '@mui/icons-material/Download';
 import FormicNumberField from '../../../../../../Shared/Formic/FormicNumberField';
 import { ExtraType, ExtraTypesEnum } from '../../../../../../../../../store/Posts/postByIdSlice';
-import FormikMultipleCheckbox from '../../../../../../Shared/Formic/FormikMultipleCheckbox';
 import { CalendarType } from '../../../../../../../../NewPostForm/model/types/post';
-import SubcategoriesComponent from '../../../../../../../../NewPostForm/ui/SubcategoriesComponent/SubcategoriesComponent';
 import SubcategoryComponentAdmin from './components/SubcategoryComponentAdmin';
 
 const PostSchema = Yup.object().shape({
@@ -534,7 +532,7 @@ const PostEditForm = ({ postId, hasContract, refetch, handleDialogClose }: PostF
         label: StatusEnum[key],
         disabled: (key === post?.status) || (key === 'PUBLISHED' && !hasContract),
       })),
-    [StatusEnum, post?.status, hasContract]
+    [post?.status, hasContract]
   );
 
   return (
@@ -547,7 +545,7 @@ const PostEditForm = ({ postId, hasContract, refetch, handleDialogClose }: PostF
         validationSchema={PostSchema}
         onSubmit={handleSubmit}
       >
-         {({ handleSubmit, values, setFieldValue }) => {
+         {({ handleSubmit, values }) => {
           return (
           <Form onSubmit={handleSubmit} className="flex flex-col gap-3">
             <Grid container spacing={2}>

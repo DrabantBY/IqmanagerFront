@@ -111,6 +111,11 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
   const [updateCategoryToPost] = useUpdateCategoryToPostMutation();
   const [deleteRatesImage] = useDeleteRatesImageMutation();
 
+  const calendarOptions = [
+    { label: CalendarType.GENERAL, value: 'GENERAL' },
+    { label: CalendarType.POST_SINGLE, value: 'POST_SINGLE' }
+  ];
+
   const initialValues = useMemo(() => ({
     id: postId,
     name: post?.name ?? '',
@@ -151,7 +156,7 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
     pdfFiles: null,
     template: post?.template ?? '',
     subcategory: post?.subcategory ?? [],
-    calendarType: CalendarType[post?.calendarType] ?? '',
+    calendarType: post?.calendarType ?? '',
   }), [post, postId]);
 
   const templateOptions = useMemo(() => {
@@ -315,7 +320,8 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
                           (values.postType !== initialValues.postType) ||
                           (values.price !== initialValues.price) ||
                           (values.priceForDeliveryFix !== initialValues.priceForDeliveryFix) ||
-                          (values.priceForDeliveryKm !== initialValues.priceForDeliveryKm)
+                          (values.priceForDeliveryKm !== initialValues.priceForDeliveryKm) ||
+                          (values.calendarType !== initialValues.calendarType)
                           ;
     const isStatusChanged = values.status !== post?.status;
     const isNewImageAdded = values?.images?.length > 0;
@@ -384,6 +390,7 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
           price: values.price,
           priceForDeliveryFix: values.priceForDeliveryFix,
           priceForDeliveryKm: values.priceForDeliveryKm,
+          calendarType: values.calendarType,
         };
         await handlePostDataChange(editPostData);
       }
@@ -560,7 +567,14 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
               </Grid>
 
               <Grid item xs={12}>
-                <FormicTextField name="calendarType" label="Тип календаря" disabled />
+                <FormikSelectField
+                  name="calendarType"
+                  label="Тип календаря"
+                  options={[
+                    { value: '', label: 'Выберите тип календаря', disabled: true },
+                    ...calendarOptions,
+                  ]}
+                />
               </Grid>
 
               <Grid item xs={12}>

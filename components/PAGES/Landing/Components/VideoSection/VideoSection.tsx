@@ -24,6 +24,7 @@ export const VideoSection = () => {
           </h2>
           <video
               controls
+              preload="auto"
               poster="/assets/video/poster.jpg"
               controlsList="nodownload"
               className="sm:rounded-iqM md:rounded-iqL lg:rounded-iqXL sm:w-[320px] sm:h-[208px] md:w-[472px] md:h-[306px] lg:w-[632px] lg:h-[410px] xl:w-[872px] xl:h-[521px]"

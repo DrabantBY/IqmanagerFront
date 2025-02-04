@@ -31,7 +31,9 @@ import {
   useAddImagesToRatesAndServiceMutation,
   useGetSubcategoriesQuery,
   useUpdateCategoryToPostMutation,
-  useDeleteRatesImageMutation
+  useDeleteRatesImageMutation,
+  useLazySwitchPostLowPriceStatusQuery,
+  useLazySwitchPostStarStatusQuery
 } from '../../api/ModerationPostsTableApi';
 import { LoaderMain } from '../../../../../../../../UI/Loaders/LoaderMain';
 import { extraTypeOptions, PostConditions, RateUpdate, StatusEnum } from '../../model/types';
@@ -108,6 +110,8 @@ const PostEditForm = ({ postId, hasContract, refetch, handleDialogClose }: PostF
   const [addImagesToRates] = useAddImagesToRatesAndServiceMutation();
   const [updateCategoryToPost] = useUpdateCategoryToPostMutation();
   const [deleteRatesImage] = useDeleteRatesImageMutation();
+  const [switchPostLowPriceStatus] = useLazySwitchPostLowPriceStatusQuery();
+  const [switchPostStarStatus] = useLazySwitchPostStarStatusQuery();
 
   const calendarOptions = [
     { label: CalendarType.GENERAL, value: 'GENERAL' },
@@ -120,6 +124,8 @@ const PostEditForm = ({ postId, hasContract, refetch, handleDialogClose }: PostF
     title: post?.title ?? '',
     status: post?.status ?? '',
     like: post?.like ?? false,
+    lowPrice: post?.lowPrice ?? false,
+    star: post?.star ?? false,
     extra: post?.extra ?? [],
     postType: post?.postType ?? '',
     country: post?.country ?? '',
@@ -368,6 +374,8 @@ const PostEditForm = ({ postId, hasContract, refetch, handleDialogClose }: PostF
                   !values.subcategory.every(value => initialValues.subcategory.includes(value)) ||
                   !initialValues.subcategory.every(value => values.subcategory.includes(value));
     const isDeletedRatesImages = deletedRatesImages.length > 0;
+    const isLowPriceStatusChanged = values?.lowPrice !== initialValues?.lowPrice;
+    const isStarStatusChanged = values?.star !== initialValues?.star;
 
 
     try {
@@ -484,6 +492,14 @@ const PostEditForm = ({ postId, hasContract, refetch, handleDialogClose }: PostF
       if(isDeletedRatesImages){
         const deletionRequests = deletedRatesImages.map((id) => deleteRatesImage({ ratesId: Number(id) }));
         await Promise.all([...deletionRequests]);
+      }
+
+      if(isLowPriceStatusChanged){
+        await switchPostLowPriceStatus(postId)
+      }
+
+      if(isStarStatusChanged){
+        await switchPostStarStatus(postId)
       }
 
       handleClose();
@@ -641,6 +657,13 @@ const PostEditForm = ({ postId, hasContract, refetch, handleDialogClose }: PostF
               </Grid>
 
               <Grid item xs={12}>
+                <Typography variant="subtitle1" fontWeight="bold">
+                  Статусы IQM
+                </Typography>
+              </Grid>
+
+              <Grid container item xs={12} spacing={2} alignItems="center">
+              <Grid item>
                 <FormControlLabel
                   control={
                     <Field
@@ -654,6 +677,35 @@ const PostEditForm = ({ postId, hasContract, refetch, handleDialogClose }: PostF
                   label="Рекомендовано IQM"
                 />
               </Grid>
+              <Grid item>
+                <FormControlLabel
+                  control={
+                    <Field
+                      as={Checkbox}
+                      name="lowPrice"
+                      color="primary"
+                      type="checkbox"
+                      checked={values.lowPrice}
+                    />
+                  }
+                  label="Низкая цена"
+                />
+              </Grid>
+              <Grid item>
+                <FormControlLabel
+                  control={
+                    <Field
+                      as={Checkbox}
+                      name="star"
+                      color="primary"
+                      type="checkbox"
+                      checked={values.star}
+                    />
+                  }
+                  label="Звезда"
+                />
+              </Grid>
+            </Grid>
 
               <Grid item xs={12}>
                 <Typography variant="subtitle1" fontWeight="bold">

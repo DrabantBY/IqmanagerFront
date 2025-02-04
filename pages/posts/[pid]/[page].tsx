@@ -1,9 +1,8 @@
 //loc todo ?
 //seo todo
-
 import { AppState, wrapper } from '../../../store/store';
 import { connect } from 'react-redux';
-import { fetchPosts, fetchQuantityPosts } from '../../../store/Posts/postsSlice';
+import { fetchPosts } from '../../../store/Posts/postsSlice';
 import PostsPageContainer from '../../../components/PAGES/Posts/PostsPageContainer';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { LocalesEnum } from '../../../components/Modal/LanguageAndLocation/LanguageSelection';
@@ -80,17 +79,25 @@ export const getServerSideProps = wrapper.getServerSideProps(
         : 0;
       const page = Number(parseURLQuery(query.page, '0'))
         ? Number(parseURLQuery(query.page, '0'))
-        : 0;
+        : 0;      
+      
       // AREA =============================================================
       const country = parseURLQuery(query.country, 'Россия');
       const region = parseURLQuery(query.region, 'Москва и Московская обл.');
       const city = parseURLQuery(query.city, 'Москва');
 
       // SORTING ==========================================================
-      let sorting = parseURLQuery(query.sort, 'pu');
-      const sortingOptions = ['pu', 'pd', 'su', 'sd'];
+      let sorting = parseURLQuery(query.order, 'price,asc');
+      const sortingOptions = [
+        'price,asc',
+        'price,desc',
+        'stars,asc',
+        'stars,desc',
+        'views,asc',
+        'views,desc',
+      ];
       if (!sortingOptions.includes(sorting)) {
-        sorting = 'pu';
+        sorting = 'price,asc';
       }
 
       let minPrice = parseInt(parseURLQuery(query.minPrice, '0'));
@@ -118,7 +125,8 @@ export const getServerSideProps = wrapper.getServerSideProps(
       //============================
 
       const PropsFetchPost: [
-        number,       
+        number,
+        string,
         string,
         string,
         string,
@@ -133,6 +141,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
         id,
         country,
         region,
+        city,
         sorting,
         minPrice,
         maxPrice,
@@ -141,37 +150,15 @@ export const getServerSideProps = wrapper.getServerSideProps(
         page,
         locale as LocalesEnum,
       ];
-      
+
       if (date) {
         PropsFetchPost.push(date);
       }
-      
+
       await store.dispatch(fetchPosts(...PropsFetchPost));
 
-      //============================
-
-      const PropsFetchQuantityPosts: [
-        number,       
-        string,
-        string,
-        number,
-        number,
-        number,
-        string?
-      ] = [
-        id, 
-        country, 
-        region, 
-        minPrice, 
-        maxPrice, 
-        minRating
-      ]
-
-      if (date) {
-        PropsFetchQuantityPosts.push(date);
-      }
-
-      const number = await store.dispatch(fetchQuantityPosts(...PropsFetchQuantityPosts));
+      const state = store.getState();
+      const quantity = state.posts[id]?.postsNumber || 0;
 
       return {
         props: {
@@ -193,22 +180,27 @@ export const getServerSideProps = wrapper.getServerSideProps(
           maxPrice,
           minRating,
           postsPerPage,
-          quantity: number,
+          quantity,
           ...(date && { date: date }),
         },
       };
     },
 );
 
-type SORT_BY_PRICE_UP = 'pu';
-type SORT_BY_PRICE_DOWN = 'pd';
-type SORT_BY_STARS_UP = 'su';
-type SORT_BY_STARS_DOWN = 'sd';
+type SORT_BY_PRICE_UP = 'price,asc';
+type SORT_BY_PRICE_DOWN = 'price,desc';
+type SORT_BY_STARS_UP = 'stars,asc';
+type SORT_BY_STARS_DOWN = 'stars,desc';
+type SORT_BY_VIEWS_UP = 'views,asc';
+type SORT_BY_VIEWS_DOWN = 'views,desc';
+
 export type SortingOptions =
   | SORT_BY_PRICE_UP
   | SORT_BY_PRICE_DOWN
   | SORT_BY_STARS_UP
-  | SORT_BY_STARS_DOWN;
+  | SORT_BY_STARS_DOWN
+  | SORT_BY_VIEWS_UP
+  | SORT_BY_VIEWS_DOWN;
 
 export type PostsPageOptionsType = {
   id?: number;

@@ -68,6 +68,8 @@ const PreviewCard = ({ parentData, categoryId }: Props) => {
       return {
         currency: parentData.currency,
         id: parentData.id,
+        lowPrice: parentData.lowPrice,
+        star: parentData.star,
         like: parentData.like,
         name: parentData.name,
         title: parentData.title,

@@ -7,7 +7,7 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import SearchPageContainer from '../../components/PAGES/Posts/SearchPageContainer';
+// import SearchPageContainer from '../../components/PAGES/Posts/SearchPageContainer';
 import ErrorContainer from '../../components/UI/Errors/ErrorContainer';
 import { LoaderMain } from '../../components/UI/Loaders/LoaderMain';
 import { useSearchPostsQuery } from '../../store/api/iqmApi';
@@ -60,7 +60,8 @@ const SearchPage = () => {
         />
       </Head>
       {isLoading && <LoaderMain />}
-      {data && <SearchPageContainer data={data} pageOptions={pageOptions} />}
+      {/* {data && <SearchPageContainer data={data} pageOptions={pageOptions} />} */}
+      {data && <div></div>}
       {error && (
         <ErrorContainer title={'Произошла ошибка'} icon={<EmojiSadIcon />} />
       )}

@@ -8,6 +8,8 @@ import { IndividualPost } from '../../../../store/Posts/postByIdSlice';
 import { formatNumReviews } from '../../../../utils/formatNumReviews';
 import { formatViews } from '../../../../utils/formatViews';
 import HoverIcon from '../../../UI/HoverIcon/HoverIcon';
+import { StarIcon } from '@heroicons/react/solid';
+import PercentIcon from '@mui/icons-material/Percent';
 // import PageHeader from '../../../UI/PageHeader';
 import RatingContainer from '../../../UI/PostCard/components/RatingContainer';
 // import Breadcrumb from '../../Categories/Breadcrumb';
@@ -38,7 +40,7 @@ const PostHeader = ({ post }: Props) => {
             {t('post-number')}: {post.id}
           </span>
         </div>
-        {post.like && (
+        {post?.like && (
           <div className="flex items-center">
             <HoverIcon
               child={
@@ -48,6 +50,34 @@ const PostHeader = ({ post }: Props) => {
             />
             <span className="smallText ml-2 md:hidden">
               {t('iqm-recommend')}
+            </span>
+          </div>
+        )}
+        {post?.lowPrice && (
+          <div className="flex items-center">
+            <HoverIcon
+              child={
+                <PercentIcon
+                className="h-5 w-5 text-iqGradientColor transition-colors"
+                />
+              }
+              text={'Низкая цена'}
+            />
+            <span className="smallText ml-2 md:hidden">
+              {'Низкая цена'}
+            </span>
+          </div>
+        )}
+        {post?.star && (
+          <div className="flex items-center">
+            <HoverIcon
+              child={
+                <StarIcon className="h-5 w-5 text-iqGradientColor transition-colors" />
+              }
+              text={'Звезда'}
+            />
+            <span className="smallText ml-2 md:hidden">
+              {'Звезда'}
             </span>
           </div>
         )}

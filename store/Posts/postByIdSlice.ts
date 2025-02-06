@@ -167,6 +167,8 @@ export interface IndividualPost {
   title: string;
   views: number;
   like: boolean;
+  star: boolean;
+  lowPrice: boolean;
   status: boolean;
   address: string | null;
   postType: PostTypes;

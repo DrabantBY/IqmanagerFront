@@ -12,24 +12,6 @@ const RatingContainer = ({ like = false, stars, lowPrice = false, star = false}:
   const starsArray = Array(5).fill(0);
   return (
     <div className="flex gap-x-2 items-center">
-      {lowPrice && (
-        <div className="flex items-center" title="Низкая цена">
-          <PercentIcon
-            fontSize="small"
-            className="text-iqGradientColor h-5 w-5"
-          />
-        </div>
-      )}
-      {star && (
-        <div className="flex items-center" title="Звезда">
-          <StarIcon className="h-5 w-5 text-iqGradientColor" />
-        </div>
-      )}
-      {like && (
-        <div className="flex h-auto items-baseline justify-center"  title="Рекомендовано IQManager">
-          <ThumbUpIcon className="h-5 w-5 text-iqGradientColor" />
-        </div>
-      )}
       {stars === 0 && (
         <div
           className={clsx(

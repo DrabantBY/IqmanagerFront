@@ -40,47 +40,50 @@ const PostHeader = ({ post }: Props) => {
             {t('post-number')}: {post.id}
           </span>
         </div>
-        {post?.like && (
-          <div className="flex items-center">
-            <HoverIcon
-              child={
-                <ThumbUpIcon className="h-5 w-5 text-iqGradientColor transition-colors" />
-              }
-              text={t('iqm-recommend')}
-            />
-            <span className="smallText ml-2 md:hidden">
-              {t('iqm-recommend')}
-            </span>
-          </div>
-        )}
-        {post?.lowPrice && (
-          <div className="flex items-center">
-            <HoverIcon
-              child={
-                <PercentIcon
-                className="h-5 w-5 text-iqGradientColor transition-colors"
-                />
-              }
-              text={'Низкая цена'}
-            />
-            <span className="smallText ml-2 md:hidden">
-              {'Низкая цена'}
-            </span>
-          </div>
-        )}
-        {post?.star && (
-          <div className="flex items-center">
-            <HoverIcon
-              child={
-                <StarIcon className="h-5 w-5 text-iqGradientColor transition-colors" />
-              }
-              text={'Звезда'}
-            />
-            <span className="smallText ml-2 md:hidden">
-              {'Звезда'}
-            </span>
-          </div>
-        )}
+        <div className='flex items-center gap-2'>
+          {post?.like && (
+            <div className="flex items-center">
+              <HoverIcon
+                child={
+                  <ThumbUpIcon className="h-5 w-5 text-iqGradientColor transition-colors" />
+                }
+                text={t('iqm-recommend')}
+              />
+              <span className="smallText ml-2 md:hidden">
+                {t('iqm-recommend')}
+              </span>
+            </div>
+          )}
+          {post?.lowPrice && (
+            <div className="flex items-center">
+              <HoverIcon
+                child={
+                  <PercentIcon
+                  className="h-5 w-5 text-iqGradientColor transition-colors"
+                  />
+                }
+                text={'Низкая цена'}
+              />
+              <span className="smallText ml-2 md:hidden">
+                {'Низкая цена'}
+              </span>
+            </div>
+          )}
+          {post?.star && (
+            <div className="flex items-center">
+              <HoverIcon
+                child={
+                  <StarIcon className="h-5 w-5 text-iqGradientColor transition-colors" />
+                }
+                text={'Звезда'}
+              />
+              <span className="smallText ml-2 md:hidden">
+                {'Звезда'}
+              </span>
+            </div>
+          )}
+        </div>
+       
         <div className="smallText text-iqDarkGray">{post.address}</div>
         <div className="flex items-center gap-x-[10px] w-full">
           {/* STARS */}

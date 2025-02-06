@@ -71,6 +71,8 @@ export interface PostI {
   status: string;
   blocked: boolean;
   like: boolean;
+  lowPrice: boolean;
+  star: boolean;
   title: string;
   dateCreation?: string;
   dateEdit?: string;

@@ -41,6 +41,8 @@ const PostCardsContainer = ({ posts, categoryId }: Props) => {
           stars: post.stars,
           zipImage: post.image,
           paymentType: post.paymentType,
+          star: post?.star,
+          lowPrice: post?.lowPrice,
         };
         return (
           <PreviewCard

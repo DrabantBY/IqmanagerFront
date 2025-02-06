@@ -25,6 +25,8 @@ export interface CardContentDataInterface extends Post {
   zipImage: string;
   price: number;
   like: boolean;
+  star: boolean;
+  lowPrice: boolean;
   stars: number;
   currency: CurrencyEnum;
   paymentType: PaymentType;
@@ -101,7 +103,7 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
               {data.address}
             </address>
             {/* RATING */}
-            <RatingContainer stars={data.stars} like={data.like} />
+            <RatingContainer stars={data.stars} like={data.like} lowPrice={data.lowPrice} star={data.star}/>
           </div>
           <div className="flex-grow text max-w-[830px] sm:min-w-[302px] sm:max-w-full md:max-w-[372px] lg:max-w-[550px] xl:max-w-[719px] 2xl:max-w-[872px] mb-5 truncate">
             {data.title}

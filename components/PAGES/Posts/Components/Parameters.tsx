@@ -15,7 +15,7 @@ import {ChevronDownIcon } from '@heroicons/react/outline';
 
 interface Props {
   setShowMobileMenu: React.Dispatch<React.SetStateAction<boolean>>;
-  sorting: 'su' | 'pu' | 'pd' | 'sd' | 'none';
+  sorting: SortingOptions | 'none';
   linkForSorting: string;
   pageOptions?: PostsPageOptionsType;
 }
@@ -36,24 +36,34 @@ const Parameters = ({
   const links = (() => {
     return [
       {
-        type: 'pu',
+        type: 'price,asc',
         title: t('cheap-first'),
-        link: `${linkForSorting}&sort=pu`,
+        link: `${linkForSorting}&order=${encodeURIComponent('price,asc')}`,
       },
       {
-        type: 'pd',
+        type: 'price,desc',
         title: t('expensive-first'),
-        link: `${linkForSorting}&sort=pd`,
+        link: `${linkForSorting}&order=${encodeURIComponent('price,desc')}`,
       },
       {
-        type: 'su',
+        type: 'stars,asc',
         title: t('rating-up'),
-        link: `${linkForSorting}&sort=su`,
+        link: `${linkForSorting}&order=${encodeURIComponent('stars,asc')}`,
       },
       {
-        type: 'sd',
+        type: 'stars,desc',
         title: t('rating-down'),
-        link: `${linkForSorting}&sort=sd`,
+        link: `${linkForSorting}&order=${encodeURIComponent('stars,desc')}`,
+      },
+      {
+        type: 'views,asc',
+        title: 'Просмотры: (по возрастанию)',
+        link: `${linkForSorting}&order=${encodeURIComponent('views,asc')}`,
+      },
+      {
+        type: 'views,desc',
+        title: 'Просмотры: (по убыванию)',
+        link: `${linkForSorting}&order=${encodeURIComponent('views,desc')}`,
       },
     ];
   })();

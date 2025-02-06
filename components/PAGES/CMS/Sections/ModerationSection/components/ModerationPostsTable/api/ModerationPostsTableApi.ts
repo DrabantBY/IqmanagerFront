@@ -43,6 +43,30 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
         }; 
       },
     }),
+    switchPostLowPriceStatus: build.query<string, number>({
+      query: (id) =>{ 
+        return {
+          url: `/api/switchPostLowPriceStatus/${id}`,
+          method: 'PATCH',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+        }; 
+      },
+    }),
+    switchPostStarStatus: build.query<string, number>({
+      query: (id) =>{ 
+        return {
+          url: `/api/switchPostStarStatus/${id}`,
+          method: 'PATCH',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+        }; 
+      },
+    }),
     updatePostStatus: build.query<string, {id: number, status: string}>({
       query: ({id, status}) =>{ 
         return {
@@ -319,4 +343,6 @@ export const {
   useDeleteMainImageMutation,
   useAddImagesToRatesAndServiceMutation,
   useDeleteRatesImageMutation,
+  useLazySwitchPostLowPriceStatusQuery,
+  useLazySwitchPostStarStatusQuery
 } = ModerationPostsTableApi;

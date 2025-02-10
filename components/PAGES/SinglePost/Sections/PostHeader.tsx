@@ -40,7 +40,48 @@ const PostHeader = ({ post }: Props) => {
             {t('post-number')}: {post.id}
           </span>
         </div>
-        <div className='flex items-center gap-2'>
+        <div className="smallText text-iqDarkGray">{post.address}</div>
+        <div className="flex justify-between  gap-2 w-full">
+          <div className='flex items-center gap-x-[10px]'>
+              {/* STARS */}
+              <div className="flex">
+              <RatingContainer stars={post.stars} like={post.like} />
+              {/* {[0, 1, 2, 3, 4].map((star, index) => (
+                <StarIcon
+                  key={`header-star-${index}`}
+                  className={clsx(
+                    {
+                      'text-yellow-500': index + 1 <= post.stars,
+                      'text-slate-300/70': !(index + 1 <= post.stars),
+                    },
+                    'h-6 w-6',
+                  )}
+                />
+              ))} */}
+            </div>
+            {/* REVIEWS */}
+            <div className="flex">
+              <a
+                href="#reviews"
+                className={clsx(
+                  {
+                    'text-iqGray hover:text-iqGradientColor cursor-pointer transition-colors':
+                      post.comments?.length > 0,
+                    'text-slate-500/80 hover:text-slate-500/80 cursor-text transition-colors':
+                      post.comments?.length <= 0,
+                  },
+                  'w-auto smallText text-iqGray',
+                )}
+              >
+                {currentLocale === 'ru'
+                  ? formatNumReviews(post.comments?.length)
+                  : `${t('reviews')}: ${post.comments?.length}`}
+              </a>
+            </div>
+
+          </div>
+          
+          <div className='flex items-center gap-2'>
           {post?.like && (
             <div className="flex items-center">
               <HoverIcon
@@ -83,44 +124,6 @@ const PostHeader = ({ post }: Props) => {
             </div>
           )}
         </div>
-       
-        <div className="smallText text-iqDarkGray">{post.address}</div>
-        <div className="flex items-center gap-x-[10px] w-full">
-          {/* STARS */}
-          <div className="flex">
-            <RatingContainer stars={post.stars} like={post.like} />
-            {/* {[0, 1, 2, 3, 4].map((star, index) => (
-              <StarIcon
-                key={`header-star-${index}`}
-                className={clsx(
-                  {
-                    'text-yellow-500': index + 1 <= post.stars,
-                    'text-slate-300/70': !(index + 1 <= post.stars),
-                  },
-                  'h-6 w-6',
-                )}
-              />
-            ))} */}
-          </div>
-          {/* REVIEWS */}
-          <div className="flex">
-            <a
-              href="#reviews"
-              className={clsx(
-                {
-                  'text-iqGray hover:text-iqGradientColor cursor-pointer transition-colors':
-                    post.comments?.length > 0,
-                  'text-slate-500/80 hover:text-slate-500/80 cursor-text transition-colors':
-                    post.comments?.length <= 0,
-                },
-                'w-auto smallText text-iqGray',
-              )}
-            >
-              {currentLocale === 'ru'
-                ? formatNumReviews(post.comments?.length)
-                : `${t('reviews')}: ${post.comments?.length}`}
-            </a>
-          </div>
         </div>
       </div>
     </div>

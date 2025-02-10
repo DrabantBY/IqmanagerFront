@@ -47,10 +47,10 @@ const PostHeader = ({ post }: Props) => {
                 child={
                   <ThumbUpIcon className="h-5 w-5 text-iqGradientColor transition-colors" />
                 }
-                text={t('iqm-recommend')}
+                text={'Рекомендовано IQM'}
               />
-              <span className="smallText ml-2 md:hidden">
-                {t('iqm-recommend')}
+              <span className="smallText ml-2 hidden">
+                {'Рекомендовано IQM'}
               </span>
             </div>
           )}
@@ -64,7 +64,7 @@ const PostHeader = ({ post }: Props) => {
                 }
                 text={'Низкая цена'}
               />
-              <span className="smallText ml-2 md:hidden">
+              <span className="smallText ml-2 hidden">
                 {'Низкая цена'}
               </span>
             </div>
@@ -77,7 +77,7 @@ const PostHeader = ({ post }: Props) => {
                 }
                 text={'Звезда'}
               />
-              <span className="smallText ml-2 md:hidden">
+              <span className="smallText ml-2 hidden">
                 {'Звезда'}
               </span>
             </div>

@@ -16,6 +16,11 @@ import { AppState } from '../../../../store/store';
 import { PaymentType } from '../../../NewPostForm/model/types/post';
 import { mapPaymentType } from '../../../NewPostForm/api/newPostFormApi';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
+import HoverIcon from '../../HoverIcon/HoverIcon';
+import { ThumbUpIcon } from '@heroicons/react/outline';
+import { StarIcon } from '@heroicons/react/solid';
+import PercentIcon from '@mui/icons-material/Percent';
+import { useTranslation } from 'next-i18next';
 
 export interface CardContentDataInterface extends Post {
   id: number;
@@ -44,6 +49,7 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
   const isUserPerformer = userRole === 'ROLE_PERFORMER';
   const { asPath } = useRouter();
   const isSectionAdvertisements = asPath === '/office?section=advertisements' ? true : false;
+  const { t } = useTranslation('singlepost');
 
   const linkURL = `/post/${data.id}${
     categoryId ? `?id_category=${categoryId}` : ''
@@ -102,8 +108,55 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
             <address className="text-iqDarkGray smallText not-italic">
               {data.address}
             </address>
-            {/* RATING */}
-            <RatingContainer stars={data.stars} like={data.like} lowPrice={data.lowPrice} star={data.star}/>
+
+            <div className='flex justify-between md:flex-col-reverse gap-2'>
+              {/* RATING */}
+              <RatingContainer stars={data.stars} like={data.like} lowPrice={data.lowPrice} star={data.star}/>
+              {/* IQM Statuses*/}
+              <div className='flex items-center gap-2'>
+                {data?.like && (
+                  <div className="flex items-center">
+                    <HoverIcon
+                      child={
+                        <ThumbUpIcon className="h-5 w-5 text-iqGradientColor transition-colors" />
+                      }
+                      text={'Рекомендовано IQM'}
+                    />
+                    <span className="smallText ml-2 hidden">
+                      {'Рекомендовано IQM'}
+                    </span>
+                  </div>
+                )}
+                {data?.lowPrice && (
+                  <div className="flex items-center">
+                    <HoverIcon
+                      child={
+                        <PercentIcon
+                        className="h-5 w-5 text-iqGradientColor transition-colors"
+                        />
+                      }
+                      text={'Низкая цена'}
+                    />
+                    <span className="smallText ml-2 hidden">
+                      {'Низкая цена'}
+                    </span>
+                  </div>
+                )}
+                {data?.star && (
+                  <div className="flex items-center">
+                    <HoverIcon
+                      child={
+                        <StarIcon className="h-5 w-5 text-iqGradientColor transition-colors" />
+                      }
+                      text={'Звезда'}
+                    />
+                    <span className="smallText ml-2 hidden">
+                      {'Звезда'}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
           <div className="flex-grow text max-w-[830px] sm:min-w-[302px] sm:max-w-full md:max-w-[372px] lg:max-w-[550px] xl:max-w-[719px] 2xl:max-w-[872px] mb-5 truncate">
             {data.title}

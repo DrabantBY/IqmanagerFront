@@ -7,10 +7,11 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-// import SearchPageContainer from '../../components/PAGES/Posts/SearchPageContainer';
+import SearchPageContainer from '../../components/PAGES/Posts/SearchPageContainer';
 import ErrorContainer from '../../components/UI/Errors/ErrorContainer';
 import { LoaderMain } from '../../components/UI/Loaders/LoaderMain';
 import { useSearchPostsQuery } from '../../store/api/iqmApi';
+import { SortingOptions } from '../posts/[pid]/[page]';
 
 const SearchPage = () => {
   const {
@@ -21,7 +22,9 @@ const SearchPage = () => {
     postsPerPage,
     searchValue,
     sorting,
+    date
   } = useSearchPageOptions();
+  
   const pageOptions = {
     sorting,
     currentPage,
@@ -30,6 +33,7 @@ const SearchPage = () => {
     minPrice,
     maxPrice,
     minStars,
+    date
   };
   const { data, isLoading, error } = useSearchPostsQuery(
     {
@@ -40,6 +44,7 @@ const SearchPage = () => {
       minStars: minStars,
       quantity: postsPerPage,
       sortingType: sorting,
+      date
     },
     {
       skip: !searchValue,
@@ -60,8 +65,7 @@ const SearchPage = () => {
         />
       </Head>
       {isLoading && <LoaderMain />}
-      {/* {data && <SearchPageContainer data={data} pageOptions={pageOptions} />} */}
-      {data && <div></div>}
+      {data && <SearchPageContainer data={data} pageOptions={pageOptions} />}
       {error && (
         <ErrorContainer title={'Произошла ошибка'} icon={<EmojiSadIcon />} />
       )}
@@ -83,19 +87,26 @@ const useSearchPageOptions = () => {
   const [currentPage, setCurrentPage] = useState<number>(() => {
     return parseInt(parseURLQuery(router.query.p)) >= 0
       ? parseInt(parseURLQuery(router.query.p))
-      : 1;
+      : 0;
   });
   const [postsPerPage, setPostsPerPage] = useState<number>(() => {
     return parseInt(parseURLQuery(router.query.perPage)) >= 8
       ? parseInt(parseURLQuery(router.query.perPage))
-      : 16;
+      : 10;
   });
-  const [sorting, setSorting] = useState<'pu' | 'pd' | 'su' | 'sd'>(
+  const [sorting, setSorting] = useState<SortingOptions>(
     () => {
-      const variants = ['pu', 'pd', 'su', 'sd'];
-      const value = parseURLQuery(router.query.sort);
+      const sortingOptions = [
+        'price,asc',
+        'price,desc',
+        'stars,asc',
+        'stars,desc',
+        'views,asc',
+        'views,desc',
+      ];
+      const value = parseURLQuery(router.query.order);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return variants.includes(value) ? (value as any) : 'pu';
+      return sortingOptions.includes(value) ? (value as any) : 'price,asc';
     },
   );
   const [minPrice, setMinPrice] = useState<number>(() => {
@@ -110,28 +121,39 @@ const useSearchPageOptions = () => {
     const value = parseURLQuery(router.query.minRating);
     return parseInt(value);
   });
+  const [date, setDate] = useState<string>(() => {
+    return parseURLQuery(router.query.date);
+  });
 
   useEffect(() => {
     setSearchValue(parseURLQuery(router.query.value));
     setCurrentPage(
       parseInt(parseURLQuery(router.query.p)) >= 0
         ? parseInt(parseURLQuery(router.query.p))
-        : 1,
+        : 0,
     );
     setPostsPerPage(
       parseInt(parseURLQuery(router.query.perPage)) >= 8
         ? parseInt(parseURLQuery(router.query.perPage))
-        : 16,
+        : 10,
     );
     setSorting(() => {
-      const variants = ['pu', 'pd', 'su', 'sd'];
-      const value = parseURLQuery(router.query.sort);
+      const sortingOptions = [
+        'price,asc',
+        'price,desc',
+        'stars,asc',
+        'stars,desc',
+        'views,asc',
+        'views,desc',
+      ];
+      const value = parseURLQuery(router.query.order);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return variants.includes(value) ? (value as any) : 'pu';
+      return sortingOptions.includes(value) ? (value as any) : 'price,asc';
     });
     setMinPrice(parseInt(parseURLQuery(router.query.minPrice)));
     setMaxPrice(parseInt(parseURLQuery(router.query.maxPrice)));
     setMinStars(parseInt(parseURLQuery(router.query.minRating)));
+    setDate(parseURLQuery(router.query.date));
   }, [router?.query]);
 
   return {
@@ -142,6 +164,7 @@ const useSearchPageOptions = () => {
     minPrice,
     minStars,
     maxPrice,
+    date
   };
 };
 

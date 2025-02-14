@@ -45,7 +45,7 @@ const SearchPageContainer = ({ data, pageOptions }: Props) => {
   // ================================
 
   const linkForSubmit = useCallback(() => {
-    const url = `/search?value=${pageOptions.searchValue}&order=${pageOptions.sorting}&q=${pageOptions.postsPerPage}&p=1`;
+    const url = `/search?value=${pageOptions.searchValue}&order=${pageOptions.sorting}&q=${pageOptions.postsPerPage}&p=0`;
     return url;
   }, [
     pageOptions.postsPerPage,

@@ -48,7 +48,7 @@ const SearchForm = (props: SearchFormProps) => {
   const { data, isFetching, error } = useSearchPostsQuery(
     {
       searchEntry: debouncedInput,
-      page: 1,
+      page: 0,
       quantity: 10,
     },
     {

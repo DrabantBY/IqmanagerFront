@@ -3,7 +3,7 @@ import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/outline';
 import clsx from 'clsx';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 
 interface Props {
   numPosts: number;
@@ -47,6 +47,10 @@ const Pagination = ({
     const index = Math.floor(currentPage / maxPages);
     return index >= 0 ? index : 0;
   });
+
+  useEffect(() => {
+    setCurrentSlide(Math.floor(currentPage / maxPages));
+  }, [currentPage]);
 
   return (
     <div className="flex gap-x-[18px] max-w-[200px] items-center">

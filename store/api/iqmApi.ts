@@ -9,6 +9,7 @@ import {
 } from '../../components/PAGES/Basket/BasketPageContainer';
 import { CardContentDataInterface } from '../../components/UI/PostCard/components/CardContent';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
+import { SortingOptions } from '../../pages/posts/[pid]/[page]';
 
 import { CurrencyEnum } from '../../utils/currency/getCurrencyIcon';
 import { Category } from '../Categories/categoriesSlice';
@@ -162,23 +163,25 @@ export const iqmanagerApi = createApi({
         searchEntry: string;
         page: number;
         quantity: number;
-        sortingType?: 'pu' | 'pd' | 'su' | 'sd';
+        sortingType?: SortingOptions;
         minPrice?: number;
         maxPrice?: number;
         minStars?: number;
+        date?: string | null;
       }
     >({
       query: ({
         searchEntry,
         page,
         quantity,
-        sortingType = 'pu',
+        sortingType = 'price,asc',
         maxPrice,
         minPrice,
         minStars,
+        date
       }) => {
         let baseURL = `/api/search?s=${searchEntry}`;
-        baseURL += `&p=${page ? page : 1}`;
+        baseURL += `&p=${page ? page : 0}`;
         baseURL += `&q=${quantity ? quantity : 10}`;
         if (maxPrice) {
           baseURL += `&max=${maxPrice}`;
@@ -190,18 +193,23 @@ export const iqmanagerApi = createApi({
           baseURL += `&stars=${minStars}`;
         }
         if (sortingType) {
-          baseURL += `&${sortingType}=true`;
+          baseURL += `&order=${sortingType}`;
         }
+        if (date) {
+          baseURL += `&date=${encodeURIComponent(date)}`;
+        }
+
         return {
           url: baseURL,
           responseHandler: async (response) => {
-            const numPosts: number = await parseInt(response.headers.get('QP'));
+            // const numPosts: number = await parseInt(response.headers.get('QP'));
             const data = await response.json();
+            const totalCount = data?.totalCount ?? 0;
             const searchValue = searchEntry;
             return {
-              data,
-              numPosts: numPosts ? numPosts : 0,
-              searchValue,
+              data: data?.posts ?? [],
+              numPosts: totalCount,
+              searchValue
             };
           },
         };

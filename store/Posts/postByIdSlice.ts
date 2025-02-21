@@ -145,6 +145,10 @@ export type ImageType = {
 export type VideoType = {
   id: number;
   path: string;
+  preview?: {
+    id: number;
+    previewKey: string;
+  } | null;
 };
 
 export type PDFType = {
@@ -163,6 +167,8 @@ export interface IndividualPost {
   title: string;
   views: number;
   like: boolean;
+  star: boolean;
+  lowPrice: boolean;
   status: boolean;
   address: string | null;
   postType: PostTypes;

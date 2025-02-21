@@ -18,6 +18,9 @@ const initialState = {
     agent: false,
     role: null,
     blockStatus: false,
+    country: null,
+    region: null,
+    city: null,
   },
   isLoggedIn: false,
   loading: false,
@@ -151,6 +154,9 @@ interface HeaderApiData {
   basket: number[];
   role: Role;
   blockStatus: boolean;
+  country?: string;
+  region?: string;
+  city?: string;
 }
 
 export const incrementBasketToggle = (): AppThunk => (dispatch) => {
@@ -302,6 +308,9 @@ export const fetchHeaderData =
             blockStatus: data.blockStatus,
             basketIds: data.basket,
             favoritesIds: data.favorites ?? [],
+            country: data.country || '',
+            region: data.region || '',
+            city: data.city || '',
           },
           error: null,
           loading: false,
@@ -335,7 +344,7 @@ export const getHeaderData = () => (state: AppState) =>
 export const clearHeader = () => () => headerSlice.actions.clearHeader();
 
 export type UserRole = 'ROLE_PERFORMER' | 'ROLE_USER';
-export type AdminRoles = 'SUPER_ADMIN' | 'SEO'  |'MODERATOR' |'ACCOUNTANT' | 'KATALOG' | 'CONTRACT' | 'ORDERS' | 'PATTERN' | 'CLIENT' | 'APPLICATION';
+export type AdminRoles = 'SUPER_ADMIN' | 'SEO'  |'MODERATOR' |'ACCOUNTANT' | 'CATALOG' | 'CONTRACT' | 'ORDERS' | 'PATTERN' | 'CLIENT' | 'APPLICATION';
 export type Role = UserRole | AdminRoles[];
 
 
@@ -348,6 +357,9 @@ export type UserData = {
   agent: boolean;
   role: Role;
   blockStatus: boolean;
+  country?: string;
+  region?: string;
+  city?: string;
 };
 
 export interface HeaderDataState {

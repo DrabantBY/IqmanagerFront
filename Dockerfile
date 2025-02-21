@@ -1,48 +1,40 @@
-# Base image
-FROM node:18-alpine AS base
+FROM node:alpine AS build
 WORKDIR /app
 
-# Install dependencies
-FROM base AS deps
-RUN apk add --no-cache libc6-compat
-COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* ./
-RUN \
-  if [ -f yarn.lock ]; then yarn install --frozen-lockfile --prefer-offline; \
-  elif [ -f package-lock.json ]; then npm ci --prefer-offline; \
-  elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm install --frozen-lockfile; \
-  else echo "Lockfile not found." && exit 1; \
-  fi
+COPY package*.json ./
+RUN npm install --legacy-peer-deps
 
-# Build the app
-FROM base AS builder
-COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN \
-  if [ -f yarn.lock ]; then yarn build; \
-  elif [ -f package-lock.json ]; then npm run build; \
-  elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm run build; \
-  else echo "Lockfile not found." && exit 1; \
-  fi
 
-# Prepare the final image
-FROM base AS runner
+# Define build arguments
+ARG NEXT_PUBLIC_HCAPTCHA_KEY
+ARG NEXT_PUBLIC_GOOGLE_TRANSLATE_API_KEY
+ARG NEXT_PUBLIC_MODE
+ARG NEXT_PUBLIC_YANDEX_MAP_API_KEY
+ARG NEXT_PUBLIC_YANDEX_MAP_GEOCODE_BASE_URL
 
-ENV NODE_ENV=production
-ENV NEXT_TELEMETRY_DISABLED=1
+# Set environment variables
+ENV NEXT_PUBLIC_HCAPTCHA_KEY=${NEXT_PUBLIC_HCAPTCHA_KEY}
+ENV NEXT_PUBLIC_GOOGLE_TRANSLATE_API_KEY=${NEXT_PUBLIC_GOOGLE_TRANSLATE_API_KEY}
+ENV NEXT_PUBLIC_MODE=production
+ENV NEXT_PUBLIC_YANDEX_MAP_API_KEY=${NEXT_PUBLIC_YANDEX_MAP_API_KEY}
+ENV NEXT_PUBLIC_YANDEX_MAP_GEOCODE_BASE_URL=${NEXT_PUBLIC_YANDEX_MAP_GEOCODE_BASE_URL}
 
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/.next/standalone ./
-COPY --from=builder /app/.next/static ./.next/static
+RUN npm run build
 
-# Set permissions and ownership
-RUN addgroup --system --gid 1001 nodejs \
-    && adduser --system --uid 1001 nextjs \
-    && chown -R nextjs:nodejs /app/.next
+FROM node:alpine AS runner
+WORKDIR /app
 
-USER nextjs
+COPY package*.json ./
+
+COPY --from=build /app/.next ./.next
+COPY --from=build /app/public ./public
+COPY --from=build /app/next.config.js ./next.config.js
+COPY --from=build /app/next-i18next.config.js ./next-i18next.config.js
+COPY --from=build /app/next-sitemap.js ./next-sitemap.js
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/package.json ./package.json
 
 EXPOSE 3000
-ENV PORT 3000
 
-# Start the server
-CMD ["node", "server.js"]
+CMD ["npm", "start"]

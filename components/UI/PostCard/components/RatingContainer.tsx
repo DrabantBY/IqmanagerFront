@@ -1,19 +1,17 @@
 import { StarIcon, ThumbUpIcon } from '@heroicons/react/solid';
+import PercentIcon from '@mui/icons-material/Percent';
 import clsx from 'clsx';
 import React from 'react';
 interface Props {
   like?: boolean;
   stars: number;
+  lowPrice?: boolean;
+  star?: boolean;
 }
-const RatingContainer = ({ like = false, stars }: Props) => {
+const RatingContainer = ({ like = false, stars, lowPrice = false, star = false}: Props) => {
   const starsArray = Array(5).fill(0);
   return (
-    <div className="flex gap-x-2">
-      {like && (
-        <div className="flex h-auto items-baseline justify-center">
-          <ThumbUpIcon className="h-[14px] w-[14px]" />
-        </div>
-      )}
+    <div className="flex gap-x-2 items-center">
       {stars === 0 && (
         <div
           className={clsx(

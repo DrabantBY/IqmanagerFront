@@ -1,4 +1,3 @@
-// TRANSLATION DONE
 import { useCallback, useEffect, useState } from 'react';
 import { useWindowSize } from '../../../hooks/useWindowSize';
 import { useSelector } from 'react-redux';
@@ -14,6 +13,7 @@ import Breadcrumb from '../Categories/Breadcrumb';
 import PageHeader from '../../UI/PageHeader';
 import { PostsPageOptionsType } from '../../../pages/posts/[pid]/[page]';
 import LocationSelectionBar from './Components/LocationSelectionBar';
+import { useLSLocation } from '../Categories/CategoryCard';
 
 interface Props {
   pageOptions: PostsPageOptionsType;
@@ -22,12 +22,13 @@ interface Props {
 
 const PostsPageContainer = ({ id, pageOptions }: Props) => {
   const [resetLink, setResetLink] = useState<string | null>(null);
+  const [userLocation] = useLSLocation();
 
   const linkRegion = useCallback(
     () =>
-      `${pageOptions.country ? `&country=${pageOptions.country}` : ''}${
-        pageOptions.region ? `&region=${pageOptions.region}` : ''
-      }${pageOptions.city ? `&city=${pageOptions.city}` : ''}`,
+      `${pageOptions.country ? `&country=${encodeURIComponent(pageOptions.country)}` : ''}${
+        pageOptions.region ? `&region=${encodeURIComponent(pageOptions.region)}` : ''
+      }${pageOptions.city ? `&city=${encodeURIComponent(pageOptions.city)}` : ''}`,
     [pageOptions.city, pageOptions.country, pageOptions.region],
   )();
 
@@ -40,7 +41,7 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
   )();
 
   const linkForSubmit = useCallback(() => {
-    const url = `/posts/${pageOptions.id}/0?sort=${pageOptions.sorting}&perPage=${pageOptions.postsPerPage}${linkRegion}`;
+    const url = `/posts/${pageOptions.id}/0?order=${encodeURIComponent(pageOptions.sorting)}&perPage=${pageOptions.postsPerPage}${linkRegion}`;
     return url;
   }, [
     linkRegion,
@@ -54,19 +55,19 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
     return url;
   }, [linkPriceRating, pageOptions.id, pageOptions.postsPerPage])();
 
-  // const linkForPagination = useCallback(() => {
-  //   const url = `/posts/${pageOptions.id}/page?perPage=${pageOptions.postsPerPage}${linkPriceRating}${linkRegion}`;
-  //   return url;
-  // }, [linkPriceRating, linkRegion, pageOptions.id, pageOptions.postsPerPage])();
   const linkForPagination = useCallback(() => {
-    const url = `/posts/${pageOptions.id}/page?perPage=${pageOptions.postsPerPage}&sort=${pageOptions.sorting}${linkPriceRating}${linkRegion}`;
+    const url = `/posts/${pageOptions.id}/page?perPage=${pageOptions.postsPerPage}&order=${encodeURIComponent(pageOptions.sorting)}${linkPriceRating}${linkRegion}`;
     return url;
   }, [linkPriceRating, linkRegion, pageOptions.id, pageOptions.postsPerPage, pageOptions.sorting])();
 
   const linkForReset = useCallback(() => {
-    const url = `/posts/${pageOptions.id}/0?sort=pu`;
+    const url = `/posts/${pageOptions.id}/0?order=${encodeURIComponent('price,asc')}${userLocation &&
+      userLocation.country ? `&country=${encodeURIComponent(userLocation.country)}` : ''
+    }${userLocation && userLocation.region ? `&region=${encodeURIComponent(userLocation.region)}` : ''}${
+      userLocation && userLocation.city ? `&city=${encodeURIComponent(userLocation.city)}` : ''
+    }`;
     return url;
-  }, [pageOptions.id]);
+  }, [pageOptions.id, userLocation]);
 
   useEffect(() => {
     const url = linkForReset();
@@ -75,7 +76,6 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
   }, [linkForReset]);
 
   // ===============================================================
-
   const posts = useSelector((state: AppState) => state.posts[id]);
   const { t } = useTranslation('postspage');
   const [showMobileMenu, setShowMobileMenu] = useState(false);
@@ -110,9 +110,9 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
         }
         title={posts.currentCategoryName}
         bannerClassName='bg-[url("/assets/redesigned/banners/category_banner.png")] bg-cover bg-center bg-no-repeat md:py-[100px] md:px-[120px] sm:py-[73px] sm:px-[45px] sm:rounded-iqM md:rounded-iqL lg:rounded-iqXl'
-      ></PageHeader>
+      />
 
-      {/*PAGE BODY */}
+      {/* PAGE BODY */}
       <section>
         <div className="posts__container lg:pb-[189px] md:pb-[109px] sm:pb-[77px]">
           <div className="flex w-full justify-between items-start 2xl:flex-row sm:flex-col-reverse 2xl:mb-[48px] md:mb-[38px] sm:mb-6 gap-x-2">
@@ -146,10 +146,7 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
               <PostCardsContainer categoryId={id} posts={posts} />
             )}
             {posts.postsList && posts.postsList.length === 0 && (
-              <ErrorContainer
-                title={t('no-results-found')}
-                icon={<SearchIcon />}
-              >
+              <ErrorContainer title={t('no-results-found')} icon={<SearchIcon />}>
                 <h2 className="title">Попробуйте изменить параметры поиска</h2>
               </ErrorContainer>
             )}
@@ -170,3 +167,4 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
 };
 
 export default PostsPageContainer;
+

@@ -74,7 +74,6 @@ const BasketPageContainer = () => {
           transactionId: result.id,
           refundedAmount: parseInt(result.refunded_amount.value) || 0,
         };
-
         await addPayment(dataToSend);
         hasPaymentBeenSent.current = true;
         setHasPaymentAdded(true);

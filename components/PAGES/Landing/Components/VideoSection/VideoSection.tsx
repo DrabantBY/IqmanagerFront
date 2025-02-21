@@ -22,7 +22,17 @@ export const VideoSection = () => {
             владельцев специализированного оборудования и всех работников
             индустрии развлечений напрямую <br/> с заказчиком
           </h2>
-          <iframe
+          <video
+              controls
+              preload="auto"
+              poster="/assets/video/poster.jpg"
+              controlsList="nodownload"
+              className="sm:rounded-iqM md:rounded-iqL lg:rounded-iqXL sm:w-[320px] sm:h-[208px] md:w-[472px] md:h-[306px] lg:w-[632px] lg:h-[410px] xl:w-[872px] xl:h-[521px]"
+            >
+              <source src="/assets/video/IQmanager_video.mp4" type="video/mp4" />
+              Ваш браузер не поддерживает тег видео.
+          </video>
+          {/* <iframe
             width="320"
             height="208"
             src="https://www.youtube.com/embed/cfiZyG8SNEI?si=_eZkZ1CHMz1MspEK"
@@ -32,7 +42,7 @@ export const VideoSection = () => {
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
             className='sm:rounded-iqM md:rounded-iqL lg:rounded-iqXL sm:w-[320px] sm:h-[208px] md:w-[472px] md:h-[306px] lg:w-[632px] lg:h-[410px] xl:w-[872px] xl:h-[521px]'
-          />
+          /> */}
         </div>
       </div>
     </section>

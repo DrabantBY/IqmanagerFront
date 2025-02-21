@@ -110,6 +110,12 @@ function ModerationPostsFilters({ page, rowsPerPage }: Props) {
     }
   }, [isPostStatusUpdatedWithFiltersApplied, handleReset]);
 
+  useEffect(() => {
+    if(isPostsOnModerationFiltersApplied){
+      loadFilteredUsers(filterValues);
+    }
+  }, [page, rowsPerPage]);
+
   const handleSubmit = (values) => {
     setFilterValues(values);
     loadFilteredUsers(values);

@@ -73,10 +73,10 @@ const LocationSelectionBar = ({
     } else {
       setCurrentPageLocation(userLocation);
       router.push(
-        `${linkForSorting}&sort=${pageOptions.sorting}${
-          userLocation.country ? `&country=${userLocation.country}` : ''
-        }${userLocation.region ? `&region=${userLocation.region}` : ''}${
-          userLocation.city ? `&city=${userLocation.city}` : ''
+        `${linkForSorting}&order=${encodeURIComponent(pageOptions.sorting)}${
+          userLocation.country ? `&country=${encodeURIComponent(userLocation.country)}` : ''
+        }${userLocation.region ? `&region=${encodeURIComponent(userLocation.region)}` : ''}${
+          userLocation.city ? `&city=${encodeURIComponent(userLocation.city)}` : ''
         }`,
       );
     }

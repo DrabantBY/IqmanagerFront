@@ -8,6 +8,8 @@ import { IndividualPost } from '../../../../store/Posts/postByIdSlice';
 import { formatNumReviews } from '../../../../utils/formatNumReviews';
 import { formatViews } from '../../../../utils/formatViews';
 import HoverIcon from '../../../UI/HoverIcon/HoverIcon';
+import { StarIcon } from '@heroicons/react/solid';
+import PercentIcon from '@mui/icons-material/Percent';
 // import PageHeader from '../../../UI/PageHeader';
 import RatingContainer from '../../../UI/PostCard/components/RatingContainer';
 // import Breadcrumb from '../../Categories/Breadcrumb';
@@ -38,56 +40,90 @@ const PostHeader = ({ post }: Props) => {
             {t('post-number')}: {post.id}
           </span>
         </div>
-        {post.like && (
-          <div className="flex items-center">
-            <HoverIcon
-              child={
-                <ThumbUpIcon className="h-5 w-5 text-iqGradientColor transition-colors" />
-              }
-              text={t('iqm-recommend')}
-            />
-            <span className="smallText ml-2 md:hidden">
-              {t('iqm-recommend')}
-            </span>
-          </div>
-        )}
         <div className="smallText text-iqDarkGray">{post.address}</div>
-        <div className="flex items-center gap-x-[10px] w-full">
-          {/* STARS */}
-          <div className="flex">
-            <RatingContainer stars={post.stars} like={post.like} />
-            {/* {[0, 1, 2, 3, 4].map((star, index) => (
-              <StarIcon
-                key={`header-star-${index}`}
+        <div className="flex justify-between  gap-2 w-full">
+          <div className='flex items-center gap-x-[10px]'>
+              {/* STARS */}
+              <div className="flex">
+              <RatingContainer stars={post.stars} like={post.like} />
+              {/* {[0, 1, 2, 3, 4].map((star, index) => (
+                <StarIcon
+                  key={`header-star-${index}`}
+                  className={clsx(
+                    {
+                      'text-yellow-500': index + 1 <= post.stars,
+                      'text-slate-300/70': !(index + 1 <= post.stars),
+                    },
+                    'h-6 w-6',
+                  )}
+                />
+              ))} */}
+            </div>
+            {/* REVIEWS */}
+            <div className="flex">
+              <a
+                href="#reviews"
                 className={clsx(
                   {
-                    'text-yellow-500': index + 1 <= post.stars,
-                    'text-slate-300/70': !(index + 1 <= post.stars),
+                    'text-iqGray hover:text-iqGradientColor cursor-pointer transition-colors':
+                      post.comments?.length > 0,
+                    'text-slate-500/80 hover:text-slate-500/80 cursor-text transition-colors':
+                      post.comments?.length <= 0,
                   },
-                  'h-6 w-6',
+                  'w-auto smallText text-iqGray',
                 )}
+              >
+                {currentLocale === 'ru'
+                  ? formatNumReviews(post.comments?.length)
+                  : `${t('reviews')}: ${post.comments?.length}`}
+              </a>
+            </div>
+
+          </div>
+          
+          <div className='flex items-center gap-2'>
+          {post?.like && (
+            <div className="flex items-center">
+              <HoverIcon
+                child={
+                  <ThumbUpIcon className="h-5 w-5 text-iqGradientColor transition-colors" />
+                }
+                text={'Рекомендовано IQM'}
               />
-            ))} */}
-          </div>
-          {/* REVIEWS */}
-          <div className="flex">
-            <a
-              href="#reviews"
-              className={clsx(
-                {
-                  'text-iqGray hover:text-iqGradientColor cursor-pointer transition-colors':
-                    post.comments?.length > 0,
-                  'text-slate-500/80 hover:text-slate-500/80 cursor-text transition-colors':
-                    post.comments?.length <= 0,
-                },
-                'w-auto smallText text-iqGray',
-              )}
-            >
-              {currentLocale === 'ru'
-                ? formatNumReviews(post.comments?.length)
-                : `${t('reviews')}: ${post.comments?.length}`}
-            </a>
-          </div>
+              <span className="smallText ml-2 hidden">
+                {'Рекомендовано IQM'}
+              </span>
+            </div>
+          )}
+          {post?.lowPrice && (
+            <div className="flex items-center">
+              <HoverIcon
+                child={
+                  <PercentIcon
+                  className="h-5 w-5 text-iqGradientColor transition-colors"
+                  />
+                }
+                text={'Низкая цена'}
+              />
+              <span className="smallText ml-2 hidden">
+                {'Низкая цена'}
+              </span>
+            </div>
+          )}
+          {post?.star && (
+            <div className="flex items-center">
+              <HoverIcon
+                child={
+                  <StarIcon className="h-5 w-5 text-iqGradientColor transition-colors" />
+                }
+                text={'Звезда'}
+              />
+              <span className="smallText ml-2 hidden">
+                {'Звезда'}
+              </span>
+            </div>
+          )}
+        </div>
         </div>
       </div>
     </div>

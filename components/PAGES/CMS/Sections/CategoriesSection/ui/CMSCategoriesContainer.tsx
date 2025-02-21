@@ -30,7 +30,7 @@ const CMSCategoriesContainer = () => {
       <div className="flex flex-col gap-y-4 w-[300px] max-w-[300px] overflow-x-hidden shrink-0">
         <CategoriesTree onSelectCategory={handleCategorySelect} selectedCategoryId={selectedCategory?.id} />
       </div>
-      <section className="bg-iqBg boldText font-bold animate-fadein flex-grow">
+      <section className="bg-iqBg p-3 boldText font-bold animate-fadein flex-grow">
         <div className="flex justify-between mb-5">
           <h2 className="subtitle font-bold mb-6">Информация о категории</h2>
           <Box display={'flex'} gap={5}>

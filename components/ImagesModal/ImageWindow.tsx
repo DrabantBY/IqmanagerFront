@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ImageType } from '../../store/Posts/postByIdSlice';
 import fallbackBase64Img from '../../utils/fallbackBase64Img';
 import AspectImage from '../UI/Images/AspectImage';
+import { CLIENT_SERVER_BASE } from '../../consts/url';
 
 interface Props {
   images: ImageType[];
@@ -42,7 +43,7 @@ const ImageWindow = ({ images, currentImage }: Props) => {
       <AspectImage heightAspect={3} widthAspect={4}>
         <Image
           className={zoom ? 'opacity-0' : 'opacity-100'}
-          src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${images[currentImage].path}`}
+          src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${images[currentImage].path}`}
           layout="fill"
           objectFit="contain"
           blurDataURL={fallbackBase64Img}
@@ -63,7 +64,7 @@ const ImageWindow = ({ images, currentImage }: Props) => {
             className="w-full h-full relative cursor-zoom-out "
           >
             <Image
-              src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${images[currentImage].path}`}
+              src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${images[currentImage].path}`}
               layout="fill"
               blurDataURL={fallbackBase64Img}
               placeholder="blur"

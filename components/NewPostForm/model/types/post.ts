@@ -100,3 +100,41 @@ export type PerformerRatesAndServicesType = Omit<RatesAndServicesType, 'id' | 'i
 export type PerformerExtraType = Omit<ExtraType, 'id' | 'ratesAndServices'>;
 export type PerformerConditionsType = Omit<ConditionsType, 'id'>;
 
+interface UploadVideoResponse {
+  success: boolean;
+  videoId: string;
+}
+
+interface DeleteVideoResponse {
+  success: boolean;
+}
+
+interface UploadImagesResponse {
+  success: boolean;
+  imageUrls: string[];
+}
+
+interface UploadPdfResponse {
+  success: boolean;
+  pdfUrls: string[];
+}
+
+interface UploadMainImageResponse {
+  success: boolean;
+  imageUrl: string;
+}
+
+interface ErrorResponse {
+  error: unknown;
+  [key: string]: unknown;
+}
+
+type VoidResponse = void | { data: void };
+
+
+export type UploadRequest =
+  | Promise<UploadVideoResponse | ErrorResponse | VoidResponse>
+  | Promise<DeleteVideoResponse | ErrorResponse | VoidResponse>
+  | Promise<UploadImagesResponse | ErrorResponse | VoidResponse>
+  | Promise<UploadPdfResponse | ErrorResponse | VoidResponse>
+  | Promise<UploadMainImageResponse | ErrorResponse | VoidResponse>;

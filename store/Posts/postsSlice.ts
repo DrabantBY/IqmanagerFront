@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { HYDRATE } from 'next-redux-wrapper';
 import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
+import { PaymentType } from '../../components/NewPostForm/model/types/post';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
 import { DEFAULT_ADDRESS } from '../../consts/ymaps';
 import { CurrencyEnum } from '../../utils/currency/getCurrencyIcon';
@@ -17,11 +18,14 @@ export interface Post {
   views?: number | null;
   stars: number;
   like: boolean;
+  star: boolean;
+  lowPrice: boolean;
   currency: CurrencyEnum;
   price: number;
   dateCreation?: string;
   dateEdit?: string;
   status?: PostStatus;
+  paymentType: PaymentType;
 }
 
 export type PostStatus = 'ON_MODERATION' | 'PUBLISHED' | 'DELETED' | 'HIDDEN' | 'DENIED';
@@ -142,12 +146,12 @@ export const clearPosts =
       }),
     );
   };
-
-export const fetchPosts =
+  export const fetchPosts =
   (
     id: number,
     country: string,
     region: string,
+    city: string,
     sorting: string,
     minPrice = 0,
     maxPrice = 0,
@@ -155,7 +159,7 @@ export const fetchPosts =
     quantity = 10,
     page = 0,
     language: LocalesEnum = LocalesEnum.ru,
-    date = null,
+    date: string | null = null,
   ): AppThunk =>
   async (dispatch) => {
     try {
@@ -173,42 +177,38 @@ export const fetchPosts =
         }),
       );
 
-      let URL = `/api/posts?id=${id}&c=${encodeURI(country)}&r=${encodeURI(
-        region,
-      )}`;
-      if (quantity) {
-        URL += `&q=${quantity}`;
-      } else {
-        URL += `&q=${10}`;
+      let URL = `/api/posts?id=${id}`;
+      if (country) {
+        URL += `&c=${encodeURIComponent(country)}`;
       }
-      if (page) {
-        URL += `&p=${page}`;
-      } else {
-        URL += `&p=${0}`;
+      if (region) {
+        URL += `&r=${encodeURIComponent(region)}`;
       }
-      if (minPrice) {
-        URL += `&min=${minPrice}`;
+      if (city) {
+        URL += `&city=${encodeURIComponent(city)}`;
       }
+      URL += `&p=${page}`;
+      URL += `&q=${quantity}`;
+      URL += `&min=${minPrice}`;
+
       if (maxPrice) {
         URL += `&max=${maxPrice}`;
       }
+
       if (rating) {
         URL += `&s=${rating}`;
       }
-      if (sorting) {
-        URL += `&${sorting}=true`;
-      } else {
-        URL += `&pu=true`;
-      }
+
       if (language) {
         URL += `&lg=${language}`;
       } else {
         URL += `&lg=ru`;
       }
       if (date) {
-        URL += `&date=${date}`;
+        URL += `&date=${encodeURIComponent(date)}`;
       }
-
+      URL += `&order=${encodeURIComponent(sorting ? sorting : 'price,asc')}`;
+      
       const dataRes = await fetch(`${CLIENT_SERVER_BASE}${URL}`, {
         method: 'GET',
         credentials: 'include',
@@ -218,29 +218,6 @@ export const fetchPosts =
         'base64',
       ).toString('utf-8');
       const data = await dataRes.json();
-
-      // let quantityURL = `/api/getQuantityPosts?id=${id}`;
-      // if (country) {
-      //   quantityURL += `&c=${country}`;
-      // } else {
-      //   quantityURL += `&c=Россия`;
-      // }
-      // if (region) {
-      //   quantityURL += `&r=${region}`;
-      // } else {
-      //   quantityURL += `&r=Москва и Московская обл.`;
-      // }
-      // if (minPrice) {
-      //   quantityURL += `&min=${minPrice}`;
-      // }
-      // if (maxPrice) {
-      //   quantityURL += `&max=${maxPrice}`;
-      // }
-      // if (rating) {
-      //   quantityURL += `&s=${rating}`;
-      // }
-      // const numberRes = await fetch(`${CLIENT_SERVER_BASE}${quantityURL}`);
-      // const number = await numberRes.json();
 
       const breadcrumbRes = await fetch(
         `${CLIENT_SERVER_BASE}/api/history/${id}?lg=${language}`,
@@ -256,8 +233,8 @@ export const fetchPosts =
           [id]: {
             error: null,
             loading: false,
-            postsList: data,
-            postsNumber: null,
+            postsList: data?.posts ?? [],
+            postsNumber: data?.totalCount ?? 0,
             currentCategoryName: nameFromHeader,
             breadcrumbData: breadcrumbData,
             currentId: id,
@@ -280,54 +257,61 @@ export const fetchPosts =
       );
     }
   };
-export const fetchQuantityPosts =
-  (
-    id: number,
-    country: string,
-    region: string,
-    minPrice = 0,
-    maxPrice = 0,
-    rating = 0,
-    date = null,
-  ): AppThunk =>
-  async (dispatch) => {
-    try {
-      dispatch(
-        postsSlice.actions.setQuantityPosts({categoryId: id, postsNumber: null}),
-      );
-      let quantityURL = `/api/getQuantityPosts?id=${id}`;
-      if (country) {
-        quantityURL += `&c=${country}`;
-      } else {
-        quantityURL += `&c=Россия`;
-      }
-      if (region) {
-        quantityURL += `&r=${region}`;
-      } else {
-        quantityURL += `&r=Москва и Московская обл.`;
-      }
-      if (minPrice) {
-        quantityURL += `&min=${minPrice}`;
-      }
-      if (maxPrice) {
-        quantityURL += `&max=${maxPrice}`;
-      }
-      if (rating) {
-        quantityURL += `&s=${rating}`;
-      }
-      if (date) {
-        quantityURL += `&date=${date}`;
-      }
-      const numberRes = await fetch(`${CLIENT_SERVER_BASE}${quantityURL}`);
-      const number = await numberRes.json();
-      dispatch(postsSlice.actions.setQuantityPosts({ categoryId: id, postsNumber: number }));
-      return number;
-    } catch (error) {
-      dispatch(
-        postsSlice.actions.setQuantityPosts({categoryId: id, postsNumber: null}),
-      );
-    }
-  };
+
+// export const fetchQuantityPosts =
+//   (
+//     id: number,
+//     country: string,
+//     region: string,
+//     city: string,
+//     minPrice = 0,
+//     maxPrice = 0,
+//     rating = 0,
+//     date = null,
+//   ): AppThunk =>
+//   async (dispatch) => {
+//     try {
+//       dispatch(
+//         postsSlice.actions.setQuantityPosts({categoryId: id, postsNumber: null}),
+//       );
+//       let quantityURL = `/api/getQuantityPosts?id=${id}`;
+//       if (country) {
+//         quantityURL += `&c=${country}`;
+//       } else {
+//         quantityURL += `&c=Россия`;
+//       }
+//       if (region) {
+//         quantityURL += `&r=${region}`;
+//       } else {
+//         quantityURL += `&r=Москва и Московская обл.`;
+//       }
+//       if (city) {
+//         quantityURL += `&city=${city}`;
+//       } else {
+//         quantityURL += `&city=Москва`;
+//       }
+//       if (minPrice) {
+//         quantityURL += `&min=${minPrice}`;
+//       }
+//       if (maxPrice) {
+//         quantityURL += `&max=${maxPrice}`;
+//       }
+//       if (rating) {
+//         quantityURL += `&s=${rating}`;
+//       }
+//       if (date) {
+//         quantityURL += `&date=${date}`;
+//       }
+//       const numberRes = await fetch(`${CLIENT_SERVER_BASE}${quantityURL}`);
+//       const number = await numberRes.json();
+//       dispatch(postsSlice.actions.setQuantityPosts({ categoryId: id, postsNumber: number }));
+//       return number;
+//     } catch (error) {
+//       dispatch(
+//         postsSlice.actions.setQuantityPosts({categoryId: id, postsNumber: null}),
+//       );
+//     }
+//   };
 
 export const fetchGeoCoords = (): AppThunk => async (dispatch) => {
   try {
@@ -342,7 +326,6 @@ export const fetchGeoCoords = (): AppThunk => async (dispatch) => {
           };
         },
       )[0];
-      console.log(coords);
       dispatch(postsSlice.actions.setOriginCoordinates(coords));
       return coords;
     } else {

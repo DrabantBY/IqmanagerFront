@@ -46,6 +46,7 @@ export const useGetOrderFormSteps = (
     return steps;
   })();
   const validationSchemas = getValidationSchemas(postData, t);
+
   const steps = [
     {
       step: OrderStepsEnum.date,
@@ -76,7 +77,6 @@ export const useGetOrderFormSteps = (
       header: stepNames.extras,
       component: <ExtraSelectionForm postData={postData} />,
     },
-
     {
       header: stepNames.address,
       validationSchema: validationSchemas.address,

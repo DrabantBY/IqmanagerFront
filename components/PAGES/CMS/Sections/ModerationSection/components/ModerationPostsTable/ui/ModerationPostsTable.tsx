@@ -26,7 +26,6 @@ const ModerationPostsTable: React.FC = () => {
   },
   {
     skip: isPostsOnModerationFiltersApplied,
-    refetchOnMountOrArgChange: true,
   });
 
   const allPosts = serverModerationPostsResponse?.post || [];

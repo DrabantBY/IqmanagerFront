@@ -20,22 +20,21 @@ export const HourMinuteButton = ({
   calendarData,
   conditions,
   index,
+  isDisabled = false,
 }: {
   interval: TimeIntervalType;
   calendarData: CalendarDataType[];
   conditions: ConditionsType;
   index: number;
+  isDisabled?: boolean;
 }) => {
   const { t } = useTranslation('modals');
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [time, _, helpers] = useField('time');
   const dispatch = useDispatch();
   const allStatuses = interval.status.map((item) => item.status);
-
-
   // console.log('interval', interval)
   // console.log('calendarData', calendarData)
-  // console.log('allStatuses', allStatuses)
 
   const busyStatuses = [
     CalendarStatusEnum.BUSY,
@@ -119,6 +118,10 @@ export const HourMinuteButton = ({
   };
 
   const handleSelect = () => {
+    if (isDisabled) {
+      return;
+    }
+
     if (
       !timeIntervalOk(
         time.value.startStamp ? time.value.startStamp : interval.start,
@@ -170,6 +173,10 @@ export const HourMinuteButton = ({
   const isAgent = header.data.agent;
   const calendarText = (() => {
     let res = '';
+    if (isDisabled) {
+      res += 'В корзину уже добавлен заказ на указанное время\n\n';
+      return res
+    }
     interval.status.forEach((status) => {
       if (
         status.status === CalendarStatusEnum.PRICE_DOWN_FOR_AGENT &&
@@ -208,15 +215,22 @@ export const HourMinuteButton = ({
   })();
 
   const getColor = () => {
-    return status === TimeButtonStatusEnum.rangeStart
-      ? 'bg-iqGreen'
-      : status === TimeButtonStatusEnum.rangeEnd
-        ? 'bg-iqGreen'
-        : status === TimeButtonStatusEnum.inRange
-          ? 'bg-iqLightGreen'
-          : status === TimeButtonStatusEnum.busy
-            ? 'bg-iqRed pointer-events-none'
-            : 'bg-slate-100/70 hover:bg-slate-100';
+    if (status === TimeButtonStatusEnum.busy) {
+      return 'bg-iqRed pointer-events-none';
+    }
+    if (isDisabled) {
+      return 'bg-slate-500 cursor-default';
+    }
+  
+    switch (status) {
+      case TimeButtonStatusEnum.rangeStart:
+      case TimeButtonStatusEnum.rangeEnd:
+        return 'bg-iqGreen cursor-pointer';
+      case TimeButtonStatusEnum.inRange:
+        return 'bg-iqLightGreen cursor-pointer';
+      default:
+        return 'bg-slate-100/70 hover:bg-slate-100 cursor-pointer';
+    }
   };
 
   return (
@@ -235,10 +249,10 @@ export const HourMinuteButton = ({
         });
       }}
       onClick={handleSelect}
-      className={`${getColor()} w-full group relative font-medium text-sm rounded text-center cursor-pointer py-[10px] px-2 bg-iqGray`}
+      className={`w-full group relative font-medium text-sm rounded text-center py-[10px] px-2 bg-iqGray ${getColor()} `}
       key={`${interval.start}-interval`}
     >
-      {interval.status.length > 0 &&
+      {(interval.status.length > 0 || isDisabled) &&
         time.value.startStamp !== Number(interval.start) && (
           <CalendarNotePopup
             interval={interval}

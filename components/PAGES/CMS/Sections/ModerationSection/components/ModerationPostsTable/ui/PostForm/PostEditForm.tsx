@@ -31,7 +31,9 @@ import {
   useAddImagesToRatesAndServiceMutation,
   useGetSubcategoriesQuery,
   useUpdateCategoryToPostMutation,
-  useDeleteRatesImageMutation
+  useDeleteRatesImageMutation,
+  useLazySwitchPostLowPriceStatusQuery,
+  useLazySwitchPostStarStatusQuery
 } from '../../api/ModerationPostsTableApi';
 import { LoaderMain } from '../../../../../../../../UI/Loaders/LoaderMain';
 import { extraTypeOptions, PostConditions, RateUpdate, StatusEnum } from '../../model/types';
@@ -44,8 +46,8 @@ import FormicInputTextFile from '../../../../../../Shared/Formic/FormicInputText
 import Download from '@mui/icons-material/Download';
 import FormicNumberField from '../../../../../../Shared/Formic/FormicNumberField';
 import { ExtraType, ExtraTypesEnum } from '../../../../../../../../../store/Posts/postByIdSlice';
-import FormikMultipleCheckbox from '../../../../../../Shared/Formic/FormikMultipleCheckbox';
 import { CalendarType } from '../../../../../../../../NewPostForm/model/types/post';
+import SubcategoryComponentAdmin from './components/SubcategoryComponentAdmin';
 
 const PostSchema = Yup.object().shape({
   id: Yup.number().required('ID поста обязателен'),
@@ -68,7 +70,7 @@ type PostFormProps = {
   handleDialogClose: () => void;
 };
 
-const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, handleDialogClose }) => {
+const PostEditForm = ({ postId, hasContract, refetch, handleDialogClose }: PostFormProps) => {
   const dispatch = useDispatch();
   const cmsState = useSelector((state: AppState) => state.CMS);
   const isPostsOnModerationFiltersApplied = cmsState.isPostsOnModerationFiltersApplied;
@@ -87,10 +89,10 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
   const { data: deliveryTypes, isLoading: isLoadingDeliveryTypes } = useGetDeliveryTypeQuery();
   const { data: paymentTypes, isLoading: isPaymentTypeLoading } = useGetPaymentTypeQuery();
   const { data: subcategories, isSuccess: isSuccessGetSubcategories } = useGetSubcategoriesQuery(
-    { id: post?.template },
-    { skip: isLoading || !post?.template }
-  );
-
+      { id: post?.template },
+      { skip: isLoading || !post?.template }
+   );
+  
   const [editPost] = useEditPostMutation();
   const [deleteImage] = useDeleteImageSetMutation();
   const [deleteVideo] = useDeleteVideoSetMutation();
@@ -108,6 +110,13 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
   const [addImagesToRates] = useAddImagesToRatesAndServiceMutation();
   const [updateCategoryToPost] = useUpdateCategoryToPostMutation();
   const [deleteRatesImage] = useDeleteRatesImageMutation();
+  const [switchPostLowPriceStatus] = useLazySwitchPostLowPriceStatusQuery();
+  const [switchPostStarStatus] = useLazySwitchPostStarStatusQuery();
+
+  const calendarOptions = [
+    { label: CalendarType.GENERAL, value: 'GENERAL' },
+    { label: CalendarType.POST_SINGLE, value: 'POST_SINGLE' }
+  ];
 
   const initialValues = useMemo(() => ({
     id: postId,
@@ -115,6 +124,8 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
     title: post?.title ?? '',
     status: post?.status ?? '',
     like: post?.like ?? false,
+    lowPrice: post?.lowPrice ?? false,
+    star: post?.star ?? false,
     extra: post?.extra ?? [],
     postType: post?.postType ?? '',
     country: post?.country ?? '',
@@ -149,7 +160,7 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
     pdfFiles: null,
     template: post?.template ?? '',
     subcategory: post?.subcategory ?? [],
-    calendarType: CalendarType[post?.calendarType] ?? '',
+    calendarType: post?.calendarType ?? '',
   }), [post, postId]);
 
   const templateOptions = useMemo(() => {
@@ -313,7 +324,9 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
                           (values.postType !== initialValues.postType) ||
                           (values.price !== initialValues.price) ||
                           (values.priceForDeliveryFix !== initialValues.priceForDeliveryFix) ||
-                          (values.priceForDeliveryKm !== initialValues.priceForDeliveryKm)
+                          (values.priceForDeliveryKm !== initialValues.priceForDeliveryKm) ||
+                          (values.calendarType !== initialValues.calendarType) ||
+                          (values.template !== initialValues.template)
                           ;
     const isStatusChanged = values.status !== post?.status;
     const isNewImageAdded = values?.images?.length > 0;
@@ -361,6 +374,8 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
                   !values.subcategory.every(value => initialValues.subcategory.includes(value)) ||
                   !initialValues.subcategory.every(value => values.subcategory.includes(value));
     const isDeletedRatesImages = deletedRatesImages.length > 0;
+    const isLowPriceStatusChanged = values?.lowPrice !== initialValues?.lowPrice;
+    const isStarStatusChanged = values?.star !== initialValues?.star;
 
 
     try {
@@ -382,6 +397,8 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
           price: values.price,
           priceForDeliveryFix: values.priceForDeliveryFix,
           priceForDeliveryKm: values.priceForDeliveryKm,
+          calendarType: values.calendarType,
+          template: values.template,
         };
         await handlePostDataChange(editPostData);
       }
@@ -477,6 +494,14 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
         await Promise.all([...deletionRequests]);
       }
 
+      if(isLowPriceStatusChanged){
+        await switchPostLowPriceStatus(postId)
+      }
+
+      if(isStarStatusChanged){
+        await switchPostStarStatus(postId)
+      }
+
       handleClose();
     } catch (e) {
       console.log(e)
@@ -523,7 +548,7 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
         label: StatusEnum[key],
         disabled: (key === post?.status) || (key === 'PUBLISHED' && !hasContract),
       })),
-    [StatusEnum, post?.status, hasContract]
+    [post?.status, hasContract]
   );
 
   return (
@@ -536,7 +561,8 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
         validationSchema={PostSchema}
         onSubmit={handleSubmit}
       >
-        {({ handleSubmit, values }) => (
+         {({ handleSubmit, values }) => {
+          return (
           <Form onSubmit={handleSubmit} className="flex flex-col gap-3">
             <Grid container spacing={2}>
               <Grid item xs={12}>
@@ -558,7 +584,14 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
               </Grid>
 
               <Grid item xs={12}>
-                <FormicTextField name="calendarType" label="Тип календаря" disabled />
+                <FormikSelectField
+                  name="calendarType"
+                  label="Тип календаря"
+                  options={[
+                    { value: '', label: 'Выберите тип календаря', disabled: true },
+                    ...calendarOptions,
+                  ]}
+                />
               </Grid>
 
               <Grid item xs={12}>
@@ -585,18 +618,9 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
               </Grid>
 
               <Grid item container xs={12}>
-                {subcategories && subcategories.length > 0 &&
-                  subcategories.map((subcategory) => (
-                    <Grid item xs={12} key={subcategory.value}>
-                      <FormikMultipleCheckbox
-                      key={`${subcategory.value}-subcategory`}
-                      label={subcategory.label}
-                      name="subcategory"
-                      value={subcategory.value}
-                      />
-                     </Grid>
-                  ))
-                }
+                {isSuccessGetSubcategories && subcategories?.length > 0 && (
+                  <SubcategoryComponentAdmin name='subcategory' initialTemplateId={post?.template} initialSubcategories={post?.subcategory}/>
+                )}
               </Grid>
 
               <Grid item xs={12}>
@@ -633,6 +657,13 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
               </Grid>
 
               <Grid item xs={12}>
+                <Typography variant="subtitle1" fontWeight="bold">
+                  Статусы IQM
+                </Typography>
+              </Grid>
+
+              <Grid container item xs={12} spacing={2} alignItems="center">
+              <Grid item>
                 <FormControlLabel
                   control={
                     <Field
@@ -646,6 +677,35 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
                   label="Рекомендовано IQM"
                 />
               </Grid>
+              <Grid item>
+                <FormControlLabel
+                  control={
+                    <Field
+                      as={Checkbox}
+                      name="lowPrice"
+                      color="primary"
+                      type="checkbox"
+                      checked={values.lowPrice}
+                    />
+                  }
+                  label="Низкая цена"
+                />
+              </Grid>
+              <Grid item>
+                <FormControlLabel
+                  control={
+                    <Field
+                      as={Checkbox}
+                      name="star"
+                      color="primary"
+                      type="checkbox"
+                      checked={values.star}
+                    />
+                  }
+                  label="Звезда"
+                />
+              </Grid>
+            </Grid>
 
               <Grid item xs={12}>
                 <Typography variant="subtitle1" fontWeight="bold">
@@ -1224,7 +1284,7 @@ const PostEditForm: React.FC<PostFormProps> = ({ postId, hasContract, refetch, h
               </Grid>
             </Grid>
           </Form>
-        )}
+        )}}
       </Formik>
     )
   );

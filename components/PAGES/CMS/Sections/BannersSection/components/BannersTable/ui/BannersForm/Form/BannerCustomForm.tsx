@@ -45,7 +45,7 @@ const BannerCustomForm: React.FC<BannerFormProps> = ({ initialValues, onSubmit, 
             </Grid>
 
             <Grid item xs={12}>
-              <FormicTextField name="title" label="Текст" />
+              <FormicTextField name="title" label="Текст" multiline/>
             </Grid>
 
             <Grid item xs={12}>

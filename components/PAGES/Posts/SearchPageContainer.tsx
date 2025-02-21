@@ -9,6 +9,7 @@ import ErrorContainer from '../../UI/Errors/ErrorContainer';
 import { SearchIcon } from '@heroicons/react/outline';
 import { useTranslation } from 'next-i18next';
 import PageHeader from '../../UI/PageHeader';
+import { SortingOptions } from '../../../pages/posts/[pid]/[page]';
 
 export interface PostsState {
   postsList?: Post[];
@@ -16,7 +17,7 @@ export interface PostsState {
 }
 interface Props {
   pageOptions: {
-    sorting: 'su' | 'pu' | 'pd' | 'sd' | 'none';
+    sorting: SortingOptions | 'none';
     currentPage: number;
     postsPerPage: number;
     searchValue: string;
@@ -44,7 +45,7 @@ const SearchPageContainer = ({ data, pageOptions }: Props) => {
   // ================================
 
   const linkForSubmit = useCallback(() => {
-    const url = `/search?value=${pageOptions.searchValue}&sort=${pageOptions.sorting}&q=${pageOptions.postsPerPage}&p=1`;
+    const url = `/search?value=${pageOptions.searchValue}&order=${pageOptions.sorting}&q=${pageOptions.postsPerPage}&p=0`;
     return url;
   }, [
     pageOptions.postsPerPage,
@@ -53,7 +54,7 @@ const SearchPageContainer = ({ data, pageOptions }: Props) => {
   ])();
 
   const linkForPagination = useCallback(() => {
-    const url = `/search?value=${pageOptions.searchValue}&sort=${
+    const url = `/search?value=${pageOptions.searchValue}&order=${
       pageOptions.sorting
     }&q=${pageOptions.postsPerPage}&p=page${
       pageOptions.minPrice ? `&minPrice=${pageOptions.minPrice}` : ''
@@ -72,7 +73,7 @@ const SearchPageContainer = ({ data, pageOptions }: Props) => {
   const linkForSorting = useCallback(() => {
     const url = `/search?value=${pageOptions.searchValue}&q=${
       pageOptions.postsPerPage
-    }&p=1${pageOptions.minPrice ? `&min=${pageOptions.minPrice}` : ''}${
+    }&p=0${pageOptions.minPrice ? `&min=${pageOptions.minPrice}` : ''}${
       pageOptions.maxPrice ? `&max=${pageOptions.maxPrice}` : ''
     }${pageOptions.minStars ? `&stars=${pageOptions.minStars}` : ''}`;
     return url;
@@ -84,7 +85,7 @@ const SearchPageContainer = ({ data, pageOptions }: Props) => {
     pageOptions.searchValue,
   ])();
   const linkForReset = useCallback(() => {
-    const url = `/search?value=${pageOptions.searchValue}&sort=none&q=16&p=1`;
+    const url = `/search?value=${pageOptions.searchValue}&order=price,asc&q=10&p=0`;
     return url;
   }, [pageOptions.searchValue])();
 
@@ -139,10 +140,11 @@ const SearchPageContainer = ({ data, pageOptions }: Props) => {
           )}
           {data && data.numPosts > 0 && (
             <Pagination
-              currentPage={pageOptions.currentPage - 1}
+              currentPage={pageOptions.currentPage}
               numPosts={data.numPosts}
               postsPerPage={pageOptions.postsPerPage}
               linkForPagination={linkForPagination}
+              decrementPageBy={1}
             />
           )}
         </div>

@@ -1,0 +1,81 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: self-hosted
+    env:
+      TAG: ${{ github.ref_name }}
+    strategy:
+      matrix: 
+        node-version: [ 22.x ]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Cache Yarn dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.yarn/cache
+          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-yarn-
+
+      - name: Install Yarn
+        run: npm install -g yarn
+
+      - name: Install dependencies
+        run: yarn install
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.TOKEN_GITHUB }}
+
+      - name: Build Docker image
+        run: |
+          TAG=${{ github.ref_name }}
+          echo "Building Docker image with tag: $TAG"
+          docker build \
+            --build-arg NEXT_PUBLIC_HCAPTCHA_KEY=${{ secrets.NEXT_PUBLIC_HCAPTCHA_KEY }} \
+            --build-arg NEXT_PUBLIC_GOOGLE_TRANSLATE_API_KEY=${{ secrets.NEXT_PUBLIC_GOOGLE_TRANSLATE_API_KEY }} \
+            --build-arg NEXT_PUBLIC_MODE=prod \
+            --build-arg NEXT_PUBLIC_YANDEX_MAP_API_KEY=${{ secrets.NEXT_PUBLIC_YANDEX_MAP_API_KEY }} \
+            --build-arg NEXT_PUBLIC_YANDEX_MAP_GEOCODE_BASE_URL=${{ secrets.NEXT_PUBLIC_YANDEX_MAP_GEOCODE_BASE_URL }} \
+            -t ghcr.io/iqmanagersite/iqmanager-front:$TAG .
+
+      - name: Push Docker Image to GHCR
+        run: docker push ghcr.io/iqmanagersite/iqmanager-front:$TAG
+
+      - name: Deploy to Server
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          echo "SSH_PRIVATE_KEY: ${SSH_PRIVATE_KEY}"
+
+          mkdir -p ~/.ssh
+          echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H ${{ secrets.HOST }} >> ~/.ssh/known_hosts
+
+          ssh -t -i ~/.ssh/id_rsa ${{ secrets.USER }}@${{ secrets.HOST }} << EOF
+            export TAG=${TAG}
+            cd ~/server/docker-compose
+            docker-compose stop frontend nginx
+            docker-compose rm -f frontend nginx
+            docker-compose pull frontend
+            docker-compose up -d frontend nginx
+          EOF

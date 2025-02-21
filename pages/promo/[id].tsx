@@ -1,6 +1,5 @@
 import { GetServerSideProps, GetStaticProps } from 'next';
 import { useRouter } from 'next/router';
-import { Dayjs } from 'dayjs';
 import React, { useCallback } from 'react';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
 import { LoaderMain } from '../../components/UI/Loaders/LoaderMain';
@@ -24,7 +23,7 @@ const PromoPage: React.FC<PromoPageProps> = ({ promo }) => {
 
   const handleDownloadClick = useCallback(async () => {
     try {
-      const response = await fetch(`${CLIENT_SERVER_BASE}/api/downloadPDF?key=${promo.rules}`, {
+      const response = await fetch(`${CLIENT_SERVER_BASE}/api/downloadPdf?key=${promo.rules}`, {
         method: 'GET',
         headers: { 'Content-Type': 'application/pdf' },
         credentials: 'include',
@@ -63,9 +62,7 @@ const PromoPage: React.FC<PromoPageProps> = ({ promo }) => {
               <p className="boldText">Срок акции:
                 <span className="text">
                   {' '} до {promo.date ?
-                    (typeof promo.date === 'string' ?
-                    new Date(formatDate(promo.date)).toLocaleDateString() :
-                    promo.date.format('DD.MM.YYYY'))
+                    (new Date(formatDate(promo.date)).toLocaleDateString())
                   : ''}
                 </span>
             </p>
@@ -115,7 +112,7 @@ export default PromoPage;
 
 
 export interface PromoI {
-  date: string | Dayjs;
+  date: string;
   id: number;
   imagesSet: PromoImageI[];
   name: string;

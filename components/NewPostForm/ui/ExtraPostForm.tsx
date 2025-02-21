@@ -31,6 +31,7 @@ import {
   PerformerExtraType,
   PostType,
 } from '../model/types/post';
+import { CLIENT_SERVER_BASE } from '../../../consts/url';
 
 const mapExtraType: Record<ExtraTypesEnum, string> = {
   SELECT_SINGLE: 'Возможно выбрать один из вариантов',
@@ -668,7 +669,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
                     alt="current post image"
                     width={100}
                     height={100}
-                    src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${formFields.ratesAndServices[key].image}`}
+                    src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${formFields.ratesAndServices[key].image}`}
                     className="pointer-events-none"
                     placeholder="blur"
                     blurDataURL={fallbackBase64Img}

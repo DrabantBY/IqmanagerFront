@@ -13,6 +13,14 @@ import { ReactNode, useCallback } from 'react';
 import { Post } from '../../../../store/Posts/postsSlice';
 import { useSelector } from 'react-redux';
 import { AppState } from '../../../../store/store';
+import { PaymentType } from '../../../NewPostForm/model/types/post';
+import { mapPaymentType } from '../../../NewPostForm/api/newPostFormApi';
+import { CLIENT_SERVER_BASE } from '../../../../consts/url';
+import HoverIcon from '../../HoverIcon/HoverIcon';
+import { ThumbUpIcon } from '@heroicons/react/outline';
+import { StarIcon } from '@heroicons/react/solid';
+import PercentIcon from '@mui/icons-material/Percent';
+import { useTranslation } from 'next-i18next';
 
 export interface CardContentDataInterface extends Post {
   id: number;
@@ -22,8 +30,11 @@ export interface CardContentDataInterface extends Post {
   zipImage: string;
   price: number;
   like: boolean;
+  star: boolean;
+  lowPrice: boolean;
   stars: number;
   currency: CurrencyEnum;
+  paymentType: PaymentType;
 }
 
 interface Props {
@@ -38,6 +49,7 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
   const isUserPerformer = userRole === 'ROLE_PERFORMER';
   const { asPath } = useRouter();
   const isSectionAdvertisements = asPath === '/office?section=advertisements' ? true : false;
+  const { t } = useTranslation('singlepost');
 
   const linkURL = `/post/${data.id}${
     categoryId ? `?id_category=${categoryId}` : ''
@@ -67,7 +79,7 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
               placeholder="blur"
               blurDataURL={fallbackBase64Img}
               alt={`${data.name} image`}
-              src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${data.zipImage}`}
+              src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${data.zipImage}`}
               width={304}
               height={281}
               objectFit="cover"
@@ -96,8 +108,55 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
             <address className="text-iqDarkGray smallText not-italic">
               {data.address}
             </address>
-            {/* RATING */}
-            <RatingContainer stars={data.stars} like={data.like} />
+
+            <div className='flex justify-between md:flex-col-reverse gap-2'>
+              {/* RATING */}
+              <RatingContainer stars={data.stars} like={data.like} lowPrice={data.lowPrice} star={data.star}/>
+              {/* IQM Statuses*/}
+              <div className='flex items-center gap-2'>
+                {data?.like && (
+                  <div className="flex items-center">
+                    <HoverIcon
+                      child={
+                        <ThumbUpIcon className="h-5 w-5 text-iqGradientColor transition-colors" />
+                      }
+                      text={'Рекомендовано IQM'}
+                    />
+                    <span className="smallText ml-2 hidden">
+                      {'Рекомендовано IQM'}
+                    </span>
+                  </div>
+                )}
+                {data?.lowPrice && (
+                  <div className="flex items-center">
+                    <HoverIcon
+                      child={
+                        <PercentIcon
+                        className="h-5 w-5 text-iqGradientColor transition-colors"
+                        />
+                      }
+                      text={'Низкая цена'}
+                    />
+                    <span className="smallText ml-2 hidden">
+                      {'Низкая цена'}
+                    </span>
+                  </div>
+                )}
+                {data?.star && (
+                  <div className="flex items-center">
+                    <HoverIcon
+                      child={
+                        <StarIcon className="h-5 w-5 text-iqGradientColor transition-colors" />
+                      }
+                      text={'Звезда'}
+                    />
+                    <span className="smallText ml-2 hidden">
+                      {'Звезда'}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
           <div className="flex-grow text max-w-[830px] sm:min-w-[302px] sm:max-w-full md:max-w-[372px] lg:max-w-[550px] xl:max-w-[719px] 2xl:max-w-[872px] mb-5 truncate">
             {data.title}
@@ -110,9 +169,9 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
           )}
           {/* PRICE */}
           <div>
-            <div className="flex w-full md:gap-x-[18px] md:justify-normal sm:justify-center sm:gap-x-1 items-center">
+            <div className="flex w-full md:gap-x-[18px] md:justify-normal sm:justify-between sm:gap-x-1 items-center">
               <div className="flex gap-x-2 gap-y-1 shrink-0 items-center flex-col md:flex-row">
-                <span className="boldText shrink-0">Цена за час</span>
+                <span className="boldText shrink-0">{mapPaymentType[data.paymentType] ?? 'Цена'}</span>
                 <div className="flex gap-x-1 items-center">
                   <span className="title xl:text-4xl xl:tracking-[-0.72px] sm:text-base sm:tracking-[-0.36px] sm:leading-[80%] text-transparent bg-iqGradient bg-clip-text">
                     {data.price}
@@ -127,7 +186,7 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
                 </div>
               </div>
               {controlBtn && (
-                <div className="flex gap-x-[4px] items-center">
+                <div className="flex flex-wrap gap-y-2 gap-x-[4px] items-center justify-end">
                   {controlBtn}
                 </div>
               )}

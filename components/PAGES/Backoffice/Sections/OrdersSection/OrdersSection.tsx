@@ -39,7 +39,7 @@ const OrdersSection = () => {
   const handleOrder = async (id: number, status: number, options?: { error: string; errorMessage: string }) => {
     try {
       const res = await takeOrder({ orderId: id, status }).unwrap();
-      if (res !== 'Successfully took order') {
+      if (res !== 'Successfully took order' && res !== 'order done') {
         if(options.error && options.errorMessage && res === options.error){
           throw new Error(options.errorMessage);
         } else {

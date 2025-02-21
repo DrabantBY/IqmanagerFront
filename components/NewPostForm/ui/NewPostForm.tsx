@@ -1,12 +1,7 @@
-import Tooltip from '@mui/material/Tooltip';
-import Download from '@mui/icons-material/Download';
-import Image from 'next/image';
-import { ChangeEvent, useCallback, useEffect, useState, useMemo } from 'react';
+import { ChangeEvent, useEffect, useState, useMemo } from 'react';
 import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../store/Notifications/notificationsSlice';
-import fallbackBase64Img from '../../../utils/fallbackBase64Img';
 import Button from '../../UI/Buttons/Button';
-import { CloseIcon } from '../../UI/Icons';
 import { Input } from '../../UI/Input/Input';
 import { LoaderMain } from '../../UI/Loaders/LoaderMain';
 import { LoaderSmall } from '../../UI/Loaders/LoaderSmall';
@@ -39,21 +34,22 @@ import {
   PaymentType,
   PostSchema,
   PostType,
+  UploadRequest,
 } from '../model/types/post';
 import AreaSelectionInput from './AreaSelectionInput.tsx/AreaSelectionInput';
 import { ExtraPostForm } from './ExtraPostForm';
-import IconButton from '@mui/material/IconButton';
-import { PERFORMER_SERVER_BASE } from '../../../consts/url';
-import { VideoComponent } from '../../UI/VideoComponent/VideoComponent';
+import { CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from '../../../consts/url';
 import { VideoType } from '../../../store/Posts/postByIdSlice';
-import { nanoid } from '@reduxjs/toolkit';
-import Link from 'next/link';
-import { indexOf } from 'cypress/types/lodash';
 import ErrorMessages from './ErrorMessage';
-import CalendarSection from '../../PAGES/Backoffice/Sections/CalendarSection/CalendarSection';
-import PostCalendar from './PostCalendar/ui/PostCalendar';
 import { useCalendarsWithPostSelectQuery } from '../../PAGES/Backoffice/Sections/CalendarSection/model/api/calendarEventApi';
 import SubcategoriesComponent from './SubcategoriesComponent/SubcategoriesComponent';
+import AddVideoInput from '../../VideoPlayer/ui/AddVideoInput';
+import { useUploadVideoMutation, useDeleteVideoMutation, useUploadVideoPreviewMutation } from '../../VideoPlayer/api/VideoApiPerformer';
+import VideosDisplayInForm from '../../VideoPlayer/ui/VideoDisplayInForm';
+import InputImages from '../../UI/InputImages/InputImages';
+import ImagePreview from '../../UI/ImagePreview/ImagePreview';
+import InputPDF from '../../UI/InputPDF/InputPDF';
+import PDFPreview from '../../UI/PDFPreview/PDFPreview';
 
 interface NewPostFormProps {
   onSuccess: () => void;
@@ -82,8 +78,12 @@ export const NewPostForm = (props: NewPostFormProps) => {
     },
   );
 
+  const [isLoadingPost, setIsLoadingPost] = useState<boolean>(false);
   const [images, setImages] = useState<File[]>([]);
   const [pdfs, setPdfs] = useState<File[]>([]);
+  const [pdfsToBeDeleted, setPdfsToBeDeleted] = useState<number[]>([])
+  const [imagesToBeDeleted, setImagesToBeDeleted] = useState<{imageId: number, keyImage: string}[]>([])
+  const [videosUploaded, setVideosUploaded] = useState<{ video: File; preview?: File }[]>([]);
   const [mainImage, setMainImage] = useState<File | null>(null);
   const [hasPostCalendar, setHasPostCalendar] = useState(formFields.calendarType === 'POST_SINGLE')
   const [isPostCreated, setIsPostCreated] = useState(false);
@@ -94,6 +94,8 @@ export const NewPostForm = (props: NewPostFormProps) => {
     useState<PaymentType | null>(null);
   const [resultPostId, setResultPostId] = useState<number | null>(null);
   const [resultPrice, setResultPrice] = useState<number | null>(null);
+  const [videoKeys, setVideoKeys] = useState<string[]>([]);
+  const [videoPreviewUploaded, setVideoPreviewUploaded] = useState<{ videoId: number; preview: File }[]>([]);
 
   const { data: paymentType, isLoading: isPaymentTypeLoading } =
     useGetPaymentTypeQuery();
@@ -123,12 +125,21 @@ export const NewPostForm = (props: NewPostFormProps) => {
   const [deleteMainImage] = useDeleteMainImageMutation();
 
   const [uploadPdfSet] = useUploadPdfSetMutation();
-  const [addVideoSet] = useAddVideoSetMutation()
+  const [addVideoSet] = useAddVideoSetMutation();
+  const [uploadVideo] = useUploadVideoMutation();
+  const [deleteVideo] = useDeleteVideoMutation();
+  const [uploadVideoPreview] = useUploadVideoPreviewMutation();
 
   const calendarOptions = useMemo(() => [
     { label: CalendarType.GENERAL, value: 'GENERAL' },
     { label: CalendarType.POST_SINGLE, value: 'POST_SINGLE' }
   ], []);
+
+  useEffect(() => {
+    if (isPostCreated) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [isPostCreated]);
 
   useEffect(() => {
     if (action === 'create') {
@@ -160,47 +171,6 @@ export const NewPostForm = (props: NewPostFormProps) => {
   }, [formFields.calendarType]);
 
   const [errors, setErrors] = useState<Errors>({});
-
-  const handleSaveFile = useCallback(
-    async (file) => {
-      try {
-        const response = await fetch(
-          `${PERFORMER_SERVER_BASE}/api/downloadPdf?key=${file.path}`,
-          {
-            method: 'GET',
-            headers: {
-              'Content-Type': 'application/pdf',
-            },
-            credentials: 'include',
-          },
-        );
-        const res = await response.blob();
-        if (res) {
-          const url = window.URL.createObjectURL(res);
-          const link = document.createElement('a');
-          link.href = url;
-          link.setAttribute('download', `file_${file.id}.pdf`);
-          document.body.appendChild(link);
-          link.click();
-          link.parentNode?.removeChild(link);
-
-          setTimeout(() => {
-            window.URL.revokeObjectURL(url);
-          }, 100);
-        } else {
-          throw new Error('Invalid response data');
-        }
-      } catch (e) {
-        dispatch(
-          addNotification({
-            message: 'Ошибка загрузки файла',
-            styles: 'ERROR',
-          }),
-        );
-      }
-    },
-    [dispatch],
-  );
 
   const onSuccessFinalActions = (
     id: number,
@@ -246,133 +216,151 @@ export const NewPostForm = (props: NewPostFormProps) => {
     );
   };
 
-  const onPostCreated = (
+  const onPostCreated = async (
     id: number,
     postType: PostType,
     deliveryType: DeliveryType,
     paymentType: PaymentType,
-    price: number,
+    price: number
   ) => {
     try {
-      if (images.length) {
-        const formData = new FormData();
-        images.forEach((item) => {
-          formData.append('images', item);
-        });
-        formData.append('id', id.toString());
+      const handleFinalActions = (success: boolean, message: string) => {
+        if (success) {
+          onSuccessFinalActions(id, postType, deliveryType, paymentType, price);
+        } else {
+          onErrorFinalActions(message);
+        }
+      };
+  
+      const uploadRequests: UploadRequest[] = [];
 
-        uploadImages(formData)
-          .unwrap()
-          .then((res) => {
-            console.log('Successfully uploaded');
-            onSuccessFinalActions(
-              id,
-              postType,
-              deliveryType,
-              paymentType,
-              price,
-            );
-            return res;
-          })
-          .catch((err) => {
-            if (err.data === 'Successfully') {
-              console.log('Successfully uploaded');
-              onSuccessFinalActions(
-                id,
-                postType,
-                deliveryType,
-                paymentType,
-                price,
-              );
-            } else {
-              onErrorFinalActions('Не удалось добавить фото для поста');
-            }
-          });
-      }
-      if (pdfs.length) {
-        const formData = new FormData();
-        pdfs.forEach((item) => {
-          formData.append('pdf', item);
+      if(!mainImage && !formFields.image){
+        const request = deleteMainImage({ postId: id })
+        .catch((err) => {
+          console.log(err);
         });
-        formData.append('id', id.toString());
-
-        uploadPdfSet(formData)
-          .unwrap()
-          .then((res) => {
-            console.log('Successfully uploaded pdf');
-            onSuccessFinalActions(
-              id,
-              postType,
-              deliveryType,
-              paymentType,
-              price,
-            );
-            return res;
-          })
-          .catch((err) => {
-            if (err.data === 'Successfully') {
-              console.log('Successfully uploaded pdf');
-              onSuccessFinalActions(
-                id,
-                postType,
-                deliveryType,
-                paymentType,
-                price,
-              );
-            } else {
-              onErrorFinalActions('Не удалось добавить pdf для поста');
-            }
-          });
+        uploadRequests.push(request);
       }
+
+      if (imagesToBeDeleted.length > 0) {
+        const imagesDelete = imagesToBeDeleted.map((image) =>
+          deleteImageFromPost({ postId: id, imageId: image.imageId, keyImage: image.keyImage })
+            .catch((err) => {
+              console.log(err);
+            })
+        );
+        uploadRequests.push(...imagesDelete);
+      }
+
+      if (videosUploaded.length > 0) {
+        const videoUploads = videosUploaded.map((video) =>
+          uploadVideo({ postId: id, file: video.video, preview: video?.preview })
+          .catch((error) => {
+            console.error(`Ошибка загрузки файла ${video.video.name}:`, error);
+            return { error, file: video };
+          })
+        );
+        uploadRequests.push(...videoUploads);
+      }
+
+      if (videoKeys.length > 0) {
+        const videoDeletes = videoKeys.map((videoKey) =>
+          deleteVideo({ postId: id, key: videoKey }).catch((error) => {
+            console.error(`Ошибка удаления файла ${videoKey}:`, error);
+            return { error };
+          })
+        );
+        uploadRequests.push(...videoDeletes);
+      }
+
+      if (videoPreviewUploaded.length > 0) {
+        const previews = videoPreviewUploaded.map((preview) =>
+          uploadVideoPreview(preview).catch((error) => {
+            console.error(`Ошибка загрузки обложки видео:`, error);
+            return { error };
+          })
+        );
+        uploadRequests.push(...previews);
+      }
+  
+      if (images.length > 0) {
+        const formData = new FormData();
+        images.forEach((item) => formData.append('images', item));
+        formData.append('id', id.toString());
+        uploadRequests.push(
+          uploadImages(formData)
+            .unwrap()
+            .then(() => console.log('Successfully uploaded images'))
+            .catch((err) => {
+              if (err.data !== 'Successfully') {
+                throw new Error('Не удалось добавить фото для поста');
+              }
+            })
+        );
+      }
+
+      if (pdfsToBeDeleted.length > 0) {
+        const pdfsDeletes = pdfsToBeDeleted.map((pdfId) =>
+          deletePdfFromPost({ postId: id, pdfId }).catch((err) => {
+            console.log(err);
+          })
+        );
+        uploadRequests.push(...pdfsDeletes);
+      }
+  
+      if (pdfs.length > 0) {
+        const formData = new FormData();
+        pdfs.forEach((item) => formData.append('pdf', item));
+        formData.append('id', id.toString());
+        uploadRequests.push(
+          uploadPdfSet(formData)
+            .unwrap()
+            .then(() => console.log('Successfully uploaded pdf'))
+            .catch((err) => {
+              if (err.data !== 'Successfully') {
+                throw new Error('Не удалось добавить pdf для поста');
+              }
+            })
+        );
+      }
+  
       if (mainImage) {
         const mainImageFormData = new FormData();
         mainImageFormData.append('mainImage', mainImage);
         mainImageFormData.append('id', id.toString());
-        console.log('mainImageFormData', mainImageFormData)
-        uploadMainImage(mainImageFormData)
-          .unwrap()
-          .then((res) => {
-            console.log('Successfully uploaded main image');
-            console.log('mainImageFormData', mainImageFormData)
-            onSuccessFinalActions(
-              id,
-              postType,
-              deliveryType,
-              paymentType,
-              price,
-            );
-            setMainImage(null);
-            return res;
-          })
-          .catch((err) => {
-            if (err.data === 'Successfully add main image') {
+        uploadRequests.push(
+          uploadMainImage(mainImageFormData)
+            .unwrap()
+            .then(() => {
               console.log('Successfully uploaded main image');
-              onSuccessFinalActions(
-                id,
-                postType,
-                deliveryType,
-                paymentType,
-                price,
-              );
               setMainImage(null);
-            } else {
-              onErrorFinalActions('Не удалось добавить главное изображение');
+            })
+            .catch((err) => {
+              if (err.data !== 'Successfully add main image') {
+                throw new Error('Не удалось добавить главное изображение');
+              }
               setMainImage(null);
-              // newPostActions.clearForm();
-            }
-          });
+            })
+        );
       }
-      onSuccessFinalActions(id, postType, deliveryType, paymentType, price);
+  
+      const results = await Promise.allSettled(uploadRequests);
+  
+      const errors = results.filter((res) => res.status === 'rejected');
+      if (errors.length > 0) {
+        console.error('Ошибки загрузки:', errors);
+      }
+  
+      handleFinalActions(errors.length === 0, 'Не удалось загрузить некоторые файлы');
     } catch (error) {
+      console.error('Ошибка в процессе создания поста:', error);
       if (action === 'edit') {
-        onErrorFinalActions(
-          'Не удалось отредактировать объявление, попробуйте еще раз',
-        );
+        onErrorFinalActions('Не удалось отредактировать объявление, попробуйте еще раз');
       } else {
-        onErrorFinalActions(
-          'Не удалось добавить объявление, попробуйте еще раз',
-        );
+        onErrorFinalActions('Не удалось добавить объявление, попробуйте еще раз');
       }
+    } finally {
+      setIsLoadingPost(false);
     }
   };
 
@@ -401,18 +389,15 @@ export const NewPostForm = (props: NewPostFormProps) => {
     newPostActions.setField({ key: name as keyof PostSchema, value: +value });
   };
 
-  const onChangeImages = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { files } = e.target;
+  const onChangeImages = (files: File[]) => {
     setImages(Array.from(files));
   };
 
-  const onChangePDF = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { files } = e.target;
+  const onChangePDF = (files: File[]) => {
     setPdfs(Array.from(files));
   };
 
-  const onChangeMainImage = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { files } = e.target;
+  const onChangeMainImage = (files: File[]) => {
     setMainImage(files[0]);
   };
 
@@ -450,6 +435,30 @@ export const NewPostForm = (props: NewPostFormProps) => {
     newPostActions.setField({ key: 'videos', value: filteredVideo });
   };
 
+  const onDeleteVideo = (key: string, id: number) => {
+    setVideoKeys((prev) => [...prev, key]); 
+    const filteredVideo = (formFields.videos as VideoType[]).filter(
+      (video) => video.id !== id,
+    );
+    newPostActions.setField({ key: 'videos', value: filteredVideo });
+  };
+
+  const handlePreviewChange = (data: { videoId: number; preview: File }) => {
+    setVideoPreviewUploaded((prev) => {
+      const existingIndex = prev.findIndex((item) => item.videoId === data.videoId);
+      if (existingIndex !== -1) {
+        const updatedPreviews = [...prev];
+        updatedPreviews[existingIndex] = data;
+        return updatedPreviews;
+      }
+      return [...prev, data];
+    });
+  };
+
+  const handlePreviewRemove = (videoId: number) => {
+    setVideoPreviewUploaded((prev) => prev.filter((item) => item.videoId !== videoId));
+  };
+
   const onChangeVideoLink = (e: ChangeEvent<HTMLInputElement>, index: number) => {
     const value = e.target.value;
     const updatedVideoLinks =formFields.videos.map((video, i) => i === index ? {...video, path: value} : video);
@@ -476,49 +485,81 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
   }
 }
 
-  const onRemoveImage = (postId: number, imageId: number, keyImage: string) => {
-    deleteImageFromPost({ postId, imageId, keyImage })
-      .unwrap()
-      .then((res) => {
-        refetchPost();
-        return res;
-      })
-      .catch((err) => {
-        console.log(err);
-        refetchPost();
-      });
+  const onRemoveImage = (imageId: number, keyImage: string) => {
+    const image = {imageId, keyImage}
+    setImagesToBeDeleted((prev) => [...prev, image]); 
+    const filteredImages = formFields.imagesSet.filter((image) => image.id !== imageId);
+    newPostActions.setField({ key: 'imagesSet', value: filteredImages });
+  }
+
+  // const onRemoveImage = (postId: number, imageId: number, keyImage: string) => {
+  //   deleteImageFromPost({ postId, imageId, keyImage })
+  //     .unwrap()
+  //     .then((res) => {
+  //       refetchPost();
+  //       return res;
+  //     })
+  //     .catch((err) => {
+  //       console.log(err);
+  //       refetchPost();
+  //     });
+  // };
+
+  const onRemoveMainImage = () => {
+    setMainImage(null)
+    newPostActions.setField({
+      key: 'image',
+      value: null,
+    });
   };
 
-  const onRemoveMainImage = (postId: number) => {
-    if (action === 'edit') {
-      deleteMainImage({ postId })
-        .unwrap()
-        .then((res) => {
-          refetchPost();
-          return res;
-        })
-        .catch((err) => {
-          console.log(err);
-          refetchPost();
-        });
+  const onRemovePDF = (pdfId: number) => {
+    setPdfsToBeDeleted((prev) => [...prev, pdfId]); 
+    const filteredPDF = formFields.pdfSet.filter((pdf) => pdf.id !== pdfId);
+    newPostActions.setField({ key: 'pdfSet', value: filteredPDF });
+  };
+
+  const handleDownloadFile = async (file) => {
+      try {
+        const response = await fetch(
+          `${PERFORMER_SERVER_BASE}/api/downloadPdf?key=${file.path}`,
+          {
+            method: 'GET',
+            headers: {
+              'Content-Type': 'application/pdf',
+            },
+            credentials: 'include',
+          },
+        );
+        const res = await response.blob();
+        if (res) {
+          const url = window.URL.createObjectURL(res);
+          const link = document.createElement('a');
+          link.href = url;
+          link.setAttribute('download', `file_${file.id}.pdf`);
+          document.body.appendChild(link);
+          link.click();
+          link.parentNode?.removeChild(link);
+
+          setTimeout(() => {
+            window.URL.revokeObjectURL(url);
+          }, 100);
+        } else {
+          throw new Error('Invalid response data');
+        }
+      } catch (e) {
+        dispatch(
+          addNotification({
+            message: 'Ошибка загрузки файла',
+            styles: 'ERROR',
+          }),
+        );
+      }
     }
-  };
-
-  const onRemovePDF = (postId: number, pdfId: number) => {
-    deletePdfFromPost({ postId, pdfId })
-      .unwrap()
-      .then((res) => {
-        refetchPost();
-        return res;
-      })
-      .catch((err) => {
-        console.log(err);
-        refetchPost();
-      });
-  };
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setIsLoadingPost(true);
     const dataToSend = {
       address: formFields.address,
       template: formFields.template,
@@ -541,6 +582,9 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
     };
 
     const isValid = validateForm();
+    if(!isValid){
+      setIsLoadingPost(false);
+    }
 
     if (action === 'edit' && typeof postId === 'number' && isValid) {
       return editPost({ id: postId, ...dataToSend })
@@ -695,14 +739,13 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
               onChange={onChangeCategory}
             />
             <h3 className="boldText my-6">Варианты подкатегорий</h3>
-            <div className="flex gap-x-2 flex-wrap">
+            <div className="flex gap-x-2 flex-wrap mb-4">
               {isSuccessGetSubcategories && subcategories?.length > 0 && (
               <SubcategoriesComponent 
                 subcategories={subcategories} 
                 onChangeSubCategory={onChangeSubCategory } 
                 selectedSubcategories={formFields.subcategory}
               />
-              
               )}
             </div>
             <Select
@@ -740,136 +783,82 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
               value={formFields.title}
             />
             <h3 className="boldText my-6">Фото</h3>
-            {formFields.image && (
-              <div
-                key={formFields.image}
-                className="relative w-[130px] flex gap-x-1"
-              >
-                <Image
+            <div className='flex flex-col gap-3'>
+              {formFields.image && (
+                <ImagePreview 
+                  src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${formFields.image}`}
                   alt="main post image"
+                  onRemove={onRemoveMainImage}
                   width={100}
                   height={100}
-                  src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${formFields.image}`}
-                  className="pointer-events-none"
-                  placeholder="blur"
-                  blurDataURL={fallbackBase64Img}
                 />
-                <CloseIcon
-                  width={18}
-                  height={18}
-                  className="absolute text-iqGray cursor-pointer hover:fill-iqDarkGray h-[18px] w-[18px] top-[2px] right-[8px] z-50"
-                  onClick={() => onRemoveMainImage(postId)}
-                />
-              </div>
-            )}
-            <Input
-              placeholder="главное фото"
-              type="file"
-              accept="image/*,.jpg,.jpeg,.png,.web"
-              name="photo"
-              label="Главное фото поста (не более 10Mb):"
-              onChange={onChangeMainImage}
-            />
-            <div className="flex gap-x-2 flex-wrap w-full">
-              {formFields.imagesSet?.map((image) => (
-                <div key={image.id} className="relative w-[130px] flex gap-x-1">
-                  <Image
+              )}
+              <InputImages 
+                name="photo"
+                onFilesChange={onChangeMainImage}
+                multiple={false}
+                maxFileSizeMb={20}
+                label={'Главное фото поста (не более 20Mb):'}
+              />
+              <div className="flex gap-x-2 flex-wrap w-full">
+                {formFields.imagesSet?.map((image) => (
+                  <ImagePreview 
+                    key={image.id} 
+                    src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${image.path}`}
                     alt="current post image"
+                    onRemove={() => onRemoveImage(+image.id, image.path)}
                     width={100}
                     height={100}
-                    src={`${process.env.NEXT_PUBLIC_CLIENT_SERVER_BASE}/api/downloadImage?key=${image.path}`}
-                    className="pointer-events-none"
-                    placeholder="blur"
-                    blurDataURL={fallbackBase64Img}
                   />
-                  <CloseIcon
-                    width={18}
-                    height={18}
-                    className="absolute text-iqGray cursor-pointer hover:fill-iqDarkGray h-[18px] w-[18px] top-[2px] right-[8px] z-50"
-                    onClick={() => onRemoveImage(postId, +image.id, image.path)}
-                  />
-                </div>
-              ))}
-            </div>
-            <Input
-              placeholder="Название"
-              type="file"
-              multiple={true}
-              accept="image/*,.jpg,.jpeg,.png,.web"
-              name="photo"
-              required={false}
-              label="Фото (не более 10Mb):"
-              onChange={onChangeImages}
-            />
-            <h3 className="boldText my-6">Ссылки на видео</h3>
-            {formFields.videos?.map((link, index) => (
-              <div
-                key={`${index}-link`}
-                className="w-full flex gap-x-2 items-start"
-              >
-                <Input
-                  placeholder="Ссылка на видео на Youtube или Rutube"
-                  name={`videos-${index}`}
-                  label="Ссылка на видео"
-                  value={link.path}
-                  required={false}
-                  onChange={(e) => onChangeVideoLink(e, index)}
-                />
-                <CloseIcon
-                  width={18}
-                  height={18}
-                  className="text-iqGray cursor-pointer hover:fill-iqDarkGray h-[18px] w-[18px]"
-                  onClick={() => onDeleteVideoLink(link.id)}
-                />
+                ))}
               </div>
-            ))}
-            <Button
-              type="button"
-              style="FANCY"
-              onClick={addVideoLink}
-              title="Добавить еще ссылку на видео"
-              className="self-end mb-4"
-            />
-            <h3 className="boldText my-6">Файлы</h3>
-            <div className="flex gap-x-2 flex-wrap w-full">
-              {formFields.pdfSet?.map((pdf) => (
-                <div
-                  key={pdf.id}
-                  className="relative w-[130px] flex gap-x-2 items-center"
-                >
-                  <div className="flex gap-x-2 items-center">
-                    <p className="text">Файл {pdf.id}</p>
-                    <Tooltip title={`Сохранить файл ${pdf.id}`}>
-                      <IconButton
-                        aria-label="download"
-                        onClick={() => handleSaveFile(pdf)}
-                        size="small"
-                      >
-                        <Download />
-                      </IconButton>
-                    </Tooltip>
-                  </div>
-                  <CloseIcon
-                    width={18}
-                    height={18}
-                    className="text-iqGray cursor-pointer hover:fill-iqDarkGray h-[18px] w-[18px]"
-                    onClick={() =>
-                      onRemovePDF(postId, Number(pdf.id))
-                    }
-                  />
-                </div>
-              ))}
+              <InputImages 
+                name="photo"
+                onFilesChange={onChangeImages}
+                multiple={true}
+                maxFileSizeMb={20}
+                label={'Фото (не более 20Mb):'}
+              />
+
             </div>
-            <Input
-              placeholder="название"
-              type="file"
+           
+            <h3 className="boldText my-6">Загрузка видео файлов</h3>
+            <AddVideoInput 
+              name="videosUploaded"
+              onFilesChange={setVideosUploaded}
               multiple={true}
-              accept="application/pdf"
-              name="pdf"
-              required={false}
-              label="Файл (формат: pdf):"
-              onChange={onChangePDF}
+              maxFileSizeMb={20}
             />
+
+            <VideosDisplayInForm 
+              videos={formFields.videos.map((video, index) =>
+                typeof video === 'string' ? { id: index, path: video } : video
+              )} 
+              onDeleteVideo={onDeleteVideo}
+              onDeleteVideoLink={onDeleteVideoLink} 
+              onChangeVideoLink={onChangeVideoLink} 
+              onAddVideoLink={addVideoLink}
+              onPreviewChange={handlePreviewChange}
+              onPreviewRemove={handlePreviewRemove}
+              action={action}
+            />
+            
+            <h3 className="boldText my-6">Файлы</h3>
+            <InputPDF 
+              name={'pdf'} 
+              multiple={true}
+              onFilesChange={onChangePDF}
+            />
+            <div className='flex flex-col gap-2'>
+              {formFields.pdfSet?.map((pdf) => (
+                  <PDFPreview
+                    key={pdf.id}
+                    fileName={pdf.name}
+                    onRemove={() => onRemovePDF(Number(pdf.id))}
+                    onDownload={() => handleDownloadFile(pdf)}
+                  />
+                ))}
+            </div>
             <>
               <h3 className="boldText my-6">Ценовые характеристики</h3>
               <Select
@@ -957,11 +946,12 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
             </>
             {Object.keys(errors).length > 0 && <ErrorMessages errors={errors} isEdit={action === 'edit' && typeof postId === 'number'}/>}
             <Button
+              isLoading={isLoadingPost}
               type="submit"
               style="FANCY"
               title="Сохранить"
               className="self-center"
-              disabled={isCreateLoading || isEditLoading}
+              disabled={isCreateLoading || isEditLoading || isLoadingPost}
             />
           </form>
         </div>

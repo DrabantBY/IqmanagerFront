@@ -14,7 +14,14 @@ module.exports = {
   i18n,
   // output: 'standalone',
   images: {
-    domains: ['img.youtube.com', 'iqmanager.org', 'localhost', '87.242.107.81', 'rutube.ru'],
+    domains: [
+      'img.youtube.com',
+      'iqmanager.org',
+      'localhost',
+      '87.242.107.81',
+      'rutube.ru',
+      '91.197.98.105'
+    ],
   },
   
   pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],

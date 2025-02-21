@@ -1,6 +1,9 @@
+// pages/office.tsx
+
 //seo ok
 //loc ok
 
+import { GetServerSideProps } from 'next';
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Head from 'next/head';
@@ -10,7 +13,11 @@ import { AppState } from '../store/store';
 import BackofficePageContainer from '../components/PAGES/Backoffice/BackofficePageContainer';
 import React from 'react';
 
-const Office = () => {
+type OfficeProps = {
+  isCalendar: boolean;
+};
+
+const Office = ({ isCalendar }: OfficeProps) => {
   const { t: tClient } = useTranslation('clientoffice');
   const { t: tPerformer } = useTranslation('backoffice');
   const userRole = useSelector((state: AppState) => state.header.data.role);
@@ -20,9 +27,29 @@ const Office = () => {
   return (
     <>
       <Head>
-        <title>{t('personal-account')} | IQManager</title>
         <meta name="description" content={t('seoDesc')} />
+        <link rel="shortcut icon" href="/favicon.ico" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+
+        {isCalendar ? (
+          <>
+            <title>IQКалендарь</title>
+            <link rel="apple-touch-icon" sizes="180x180" href="/calendar-icon-180.png" />
+            <link rel="apple-touch-icon" sizes="152x152" href="/calendar-icon-152.png" />
+            <link rel="apple-touch-icon" sizes="120x120" href="/calendar-icon-120.png" />
+            <link rel="apple-touch-icon" sizes="76x76" href="/calendar-icon-76.png" />
+          </>
+        ) : (
+          <>
+            <title>{`Личный кабинет | IQManager`}</title>
+            <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
+            <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152.png" />
+            <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120.png" />
+            <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76.png" />
+          </>
+        )}
       </Head>
+
       {isUserPerformer ? (
         <BackofficePageContainer />
       ) : (
@@ -34,18 +61,23 @@ const Office = () => {
 
 export default Office;
 
-export const getStaticProps = async ({ locale }) => {
+export const getServerSideProps: GetServerSideProps = async (context) => {
+  const { locale, query } = context;
+  const isCalendar = query.section === 'calendar';
+  const translations = await serverSideTranslations(locale as string, [
+    'common',
+    'header',
+    'footer',
+    'sidebar',
+    'modals',
+    'clientoffice',
+    'backoffice',
+  ]);
+
   return {
     props: {
-      ...(await serverSideTranslations(locale as string, [
-        'common',
-        'header',
-        'footer',
-        'sidebar',
-        'modals',
-        'clientoffice',
-        'backoffice',
-      ])),
+      ...translations,
+      isCalendar,
     },
   };
 };

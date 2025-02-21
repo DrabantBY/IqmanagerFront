@@ -1,8 +1,3 @@
-// pages/office.tsx
-
-//seo ok
-//loc ok
-
 import { GetServerSideProps } from 'next';
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
@@ -61,22 +56,24 @@ const Office = ({ isCalendar }: OfficeProps) => {
 
 export default Office;
 
-export const getServerSideProps: GetServerSideProps = async (context) => {
-  const { locale, query } = context;
+export const getServerSideProps: GetServerSideProps = async ({ req, res, locale, query }) => {
   const isCalendar = query.section === 'calendar';
-  const translations = await serverSideTranslations(locale as string, [
-    'common',
-    'header',
-    'footer',
-    'sidebar',
-    'modals',
-    'clientoffice',
-    'backoffice',
-  ]);
+
+  if (isCalendar) {
+    res.setHeader('Set-Cookie', 'isCalendarRedirect=true; Path=/; Max-Age=60; HttpOnly');
+  }
 
   return {
     props: {
-      ...translations,
+      ...(await serverSideTranslations(locale as string, [
+        'common',
+        'header',
+        'footer',
+        'sidebar',
+        'modals',
+        'clientoffice',
+        'backoffice',
+      ])),
       isCalendar,
     },
   };

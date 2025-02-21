@@ -13,7 +13,7 @@ import { ClientLayout } from '../components/Layout/ClientLayout';
 import Head from 'next/head';
 import { AdminLayout } from '../components/Layout/AdminLayout';
 
-const App = ({ Component, pageProps, ...rest }: AppProps) => {
+const App = ({ Component, ...rest }: AppProps) => {
   const { store, props } = wrapper.useWrappedStore(rest);
   const { asPath } = useRouter();
   const isCMSPage = asPath.includes('/cmspage');
@@ -26,31 +26,15 @@ const App = ({ Component, pageProps, ...rest }: AppProps) => {
   // router.isReady immediately on FE
   // if a route has params (e.g. in search page), the page gets renderd twice. we need to avoid this
 
-  // @ts-ignore
-  const isCalendar = pageProps?.isCalendar || false;
-  console.log('isCalendar', isCalendar)
   return (
     <>
       <Provider store={store}>
         <Head>
-          {isCalendar ? (
-            <>
-              <title>IQКалендарь</title>
-              <link rel="apple-touch-icon" sizes="180x180" href="/calendar-icon-180.png" />
-              <link rel="apple-touch-icon" sizes="152x152" href="/calendar-icon-152.png" />
-              <link rel="apple-touch-icon" sizes="120x120" href="/calendar-icon-120.png" />
-              <link rel="apple-touch-icon" sizes="76x76" href="/calendar-icon-76.png" />
-            </>
-          ) : (
-            <>
               <title>IQManager</title>
               <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
               <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152.png" />
               <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120.png" />
               <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76.png" />
-            </>
-          )}
-
           <link
             rel="preload"
             href="/fonts/Inter.var.woff2"

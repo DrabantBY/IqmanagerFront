@@ -17,6 +17,7 @@ const Breadcrumb = ({ data, origin }: Props) => {
   const { t } = useTranslation('common');
   const formattedData = formatData(t('categories'), data);
   const router = useRouter();
+  console.log('log')
 
   return (
     <div className="flex flex-row flex-wrap items-center text-sm text-slate-500 w-fit rounded">

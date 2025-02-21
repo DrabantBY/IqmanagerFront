@@ -26,9 +26,9 @@ const App = ({ Component, pageProps, ...rest }: AppProps) => {
   // router.isReady immediately on FE
   // if a route has params (e.g. in search page), the page gets renderd twice. we need to avoid this
 
-  // @ts-ignore
-  const isCalendar = pageProps?.isCalendar || false;
-  console.log('isCalendar', isCalendar)
+// @ts-expect-error TypeScript иногда не понимает динамические пропсы
+const isCalendar = pageProps?.isCalendar ?? false;
+
   return (
     <>
       <Provider store={store}>

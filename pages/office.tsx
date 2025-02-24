@@ -28,9 +28,6 @@ const Office = ({ isCalendar }: OfficeProps) => {
   const isMobile = useDeviceDetect(); 
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
-  console.log('isMobile', isMobile)
-
-
   useEffect(() => {
     if (isCalendar && !isLoggedIn) {
       const justLoggedOut = sessionStorage.getItem('justLoggedOut');
@@ -59,10 +56,11 @@ const Office = ({ isCalendar }: OfficeProps) => {
         {isCalendar ? (
           <>
             <title>IQКалендарь</title>
-            <link rel="apple-touch-icon" sizes="180x180" href="/calendar-icon-180.png" />
-            <link rel="apple-touch-icon" sizes="152x152" href="/calendar-icon-152.png" />
-            <link rel="apple-touch-icon" sizes="120x120" href="/calendar-icon-120.png" />
-            <link rel="apple-touch-icon" sizes="76x76" href="/calendar-icon-76.png" />
+            <link rel="manifest" href="/manifest.json" />
+            <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/calendar-icon-180.png" />
+            <link rel="apple-touch-icon" type="image/png" sizes="152x152" href="/calendar-icon-152.png" />
+            <link rel="apple-touch-icon" type="image/png" sizes="120x120" href="/calendar-icon-120.png" />
+            <link rel="apple-touch-icon" type="image/png" sizes="76x76" href="/calendar-icon-76.png" />
           </>
         ) : (
           <>

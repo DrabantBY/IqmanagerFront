@@ -26,6 +26,7 @@ const BottomControls = () => {
       });
       if (res.ok) {
         sessionStorage.setItem('justLoggedOut', 'true');
+        sessionStorage.removeItem('sessionLoggedIn');
         dispatch(headerSlice.actions.clearHeader());
       }
     } catch (error) {

@@ -60,6 +60,7 @@ const Header = () => {
       });
       if (res.ok) {
         sessionStorage.setItem('justLoggedOut', 'true');
+        sessionStorage.removeItem('sessionLoggedIn');
         dispatch(headerSlice.actions.clearHeader());
         router.push('/');
         document.cookie = 'userRole=; path=/; max-age=0';

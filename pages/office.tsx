@@ -12,6 +12,7 @@ import { toggleModalOff, toggleModalOn } from '../store/Modal/modalSlice';
 import ErrorContainer from '../components/UI/Errors/ErrorContainer';
 import { useDeviceDetect } from '../hooks/useDeviceDetect';
 import { useAvatarDrawerActions } from '../components/Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
+import { LoaderMain } from '../components/UI/Loaders/LoaderMain';
 
 type OfficeProps = {
   isCalendar: boolean;
@@ -20,18 +21,26 @@ type OfficeProps = {
 const Office = ({ isCalendar }: OfficeProps) => {
   const { t: tClient } = useTranslation('clientoffice');
   const { t: tPerformer } = useTranslation('backoffice');
+  const dispatch = useDispatch();
+  const isMobile = useDeviceDetect();
+  const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
+
+  const isLoading = useSelector((state: AppState) => state.header.loading);
   const userRole = useSelector((state: AppState) => state.header.data.role);
   const isUserPerformer = userRole === 'ROLE_PERFORMER';
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const dispatch = useDispatch();
   const t = isUserPerformer ? tPerformer : tClient;
-  const isMobile = useDeviceDetect(); 
-  const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
   useEffect(() => {
+    if (isLoggedIn) {
+      sessionStorage.setItem('sessionLoggedIn', 'true');
+    }
+
     if (isCalendar && !isLoggedIn) {
       const justLoggedOut = sessionStorage.getItem('justLoggedOut');
-      if (justLoggedOut !== 'true') {
+      const sessionLoggedIn = sessionStorage.getItem('sessionLoggedIn');
+
+      if (justLoggedOut !== 'true' && sessionLoggedIn !== 'true') {
         if (isMobile) {
           dispatch(toggleModalOff());
           setDrawerChildren('LOGIN');
@@ -44,38 +53,41 @@ const Office = ({ isCalendar }: OfficeProps) => {
         sessionStorage.removeItem('justLoggedOut');
       }
     }
-  }, [isCalendar, isLoggedIn, dispatch, isMobile, setIsDrawerOpen, setDrawerChildren]); 
+  }, [isCalendar, isLoggedIn, dispatch, isMobile, setIsDrawerOpen, setDrawerChildren]);
+
+  if(isLoading){
+    return <LoaderMain />;
+  }
 
   return (
     <>
       <Head>
-          <meta name="description" content={t('seoDesc')} />
-          <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="description" content={t('seoDesc')} />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
 
-          {isCalendar ? (
-            <>
-              <title>IQКалендарь</title>
-              <link rel="icon" sizes="16x16 32x32 64x64" href="/calendar-icon-180.ico" />
-              <link rel="manifest" href="/manifest.json" key="calendar-manifest" />
-              <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/calendar-icon-180.png" key="calendar-180" />
-              <link rel="apple-touch-icon" type="image/png" sizes="152x152" href="/calendar-icon-152.png" key="calendar-152" />
-              <link rel="apple-touch-icon" type="image/png" sizes="120x120" href="/calendar-icon-120.png" key="calendar-120" />
-              <link rel="apple-touch-icon" type="image/png" sizes="76x76" href="/calendar-icon-76.png" key="calendar-76" />
-            </>
-          ) : (
-            <>
-              <title>{`Личный кабинет | IQManager`}</title>
-              <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" key="default-180" />
-              <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152.png" key="default-152" />
-              <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120.png" key="default-120" />
-              <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76.png" key="default-76" />
-            </>
-          )}
-        </Head>
-
+        {isCalendar ? (
+          <>
+            <title>IQКалендарь</title>
+            <link rel="icon" sizes="16x16 32x32 64x64" href="/calendar-icon-180.ico" />
+            <link rel="manifest" href="/manifest.json" key="calendar-manifest" />
+            <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/calendar-icon-180.png" key="calendar-180" />
+            <link rel="apple-touch-icon" type="image/png" sizes="152x152" href="/calendar-icon-152.png" key="calendar-152" />
+            <link rel="apple-touch-icon" type="image/png" sizes="120x120" href="/calendar-icon-120.png" key="calendar-120" />
+            <link rel="apple-touch-icon" type="image/png" sizes="76x76" href="/calendar-icon-76.png" key="calendar-76" />
+          </>
+        ) : (
+          <>
+            <title>{`Личный кабинет | IQManager`}</title>
+            <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" key="default-180" />
+            <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152.png" key="default-152" />
+            <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120.png" key="default-120" />
+            <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76.png" key="default-76" />
+          </>
+        )}
+      </Head>
 
       {!isLoggedIn && isCalendar ? (
-         <ErrorContainer title="Необходимо авторизоваться, чтобы открыть календарь." />
+        <ErrorContainer title="Для просмотра календаря требуется авторизация" />
       ) : isUserPerformer ? (
         <BackofficePageContainer />
       ) : (

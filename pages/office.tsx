@@ -10,6 +10,8 @@ import React, { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { toggleModalOn } from '../store/Modal/modalSlice';
 import ErrorContainer from '../components/UI/Errors/ErrorContainer';
+import { useDeviceDetect } from '../hooks/useDeviceDetect';
+import { useAvatarDrawerActions } from '../components/Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 
 type OfficeProps = {
   isCalendar: boolean;
@@ -18,6 +20,8 @@ type OfficeProps = {
 const Office = ({ isCalendar }: OfficeProps) => {
   const { t: tClient } = useTranslation('clientoffice');
   const { t: tPerformer } = useTranslation('backoffice');
+  const isMobile = useDeviceDetect(); 
+  const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const userRole = useSelector((state: AppState) => state.header.data.role);
   const isUserPerformer = userRole === 'ROLE_PERFORMER';
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
@@ -29,13 +33,18 @@ const Office = ({ isCalendar }: OfficeProps) => {
     if (isCalendar && !isLoggedIn) {
       const justLoggedOut = sessionStorage.getItem('justLoggedOut');
       if (justLoggedOut !== 'true') {
-        dispatch(toggleModalOn('LOGIN'));
+        if (isMobile) {
+          setDrawerChildren('LOGIN');
+          setIsDrawerOpen(true);
+        } else {
+          dispatch(toggleModalOn('LOGIN'));
+        }
         sessionStorage.setItem('redirectAfterLogin', '/office?section=calendar');
       } else {
         sessionStorage.removeItem('justLoggedOut');
       }
     }
-  }, [isCalendar, isLoggedIn, dispatch]);
+  }, [isCalendar, isLoggedIn, dispatch, isMobile, setIsDrawerOpen, setDrawerChildren]);
 
   return (
     <>

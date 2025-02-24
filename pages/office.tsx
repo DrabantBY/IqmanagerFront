@@ -3,10 +3,13 @@ import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Head from 'next/head';
 import ClientOfficePageContainer from '../components/PAGES/ClientOffice/ClientOfficePageContainer';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { AppState } from '../store/store';
 import BackofficePageContainer from '../components/PAGES/Backoffice/BackofficePageContainer';
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useRouter } from 'next/router';
+import { toggleModalOn } from '../store/Modal/modalSlice';
+import ErrorContainer from '../components/UI/Errors/ErrorContainer';
 
 type OfficeProps = {
   isCalendar: boolean;
@@ -17,7 +20,22 @@ const Office = ({ isCalendar }: OfficeProps) => {
   const { t: tPerformer } = useTranslation('backoffice');
   const userRole = useSelector((state: AppState) => state.header.data.role);
   const isUserPerformer = userRole === 'ROLE_PERFORMER';
+  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
+  const dispatch = useDispatch();
   const t = isUserPerformer ? tPerformer : tClient;
+
+
+  useEffect(() => {
+    if (isCalendar && !isLoggedIn) {
+      const justLoggedOut = sessionStorage.getItem('justLoggedOut');
+      if (justLoggedOut !== 'true') {
+        dispatch(toggleModalOn('LOGIN'));
+        sessionStorage.setItem('redirectAfterLogin', '/office?section=calendar');
+      } else {
+        sessionStorage.removeItem('justLoggedOut');
+      }
+    }
+  }, [isCalendar, isLoggedIn, dispatch]);
 
   return (
     <>
@@ -45,7 +63,9 @@ const Office = ({ isCalendar }: OfficeProps) => {
         )}
       </Head>
 
-      {isUserPerformer ? (
+      {!isLoggedIn && isCalendar ? (
+         <ErrorContainer title="Необходимо авторизоваться, чтобы открыть календарь." />
+      ) : isUserPerformer ? (
         <BackofficePageContainer />
       ) : (
         <ClientOfficePageContainer />
@@ -58,10 +78,6 @@ export default Office;
 
 export const getServerSideProps: GetServerSideProps = async ({ req, res, locale, query }) => {
   const isCalendar = query.section === 'calendar';
-
-  if (isCalendar) {
-    res.setHeader('Set-Cookie', 'isCalendarRedirect=true; Path=/; Max-Age=60; HttpOnly');
-  }
 
   return {
     props: {

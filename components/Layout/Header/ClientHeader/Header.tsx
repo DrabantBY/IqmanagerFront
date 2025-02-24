@@ -59,6 +59,7 @@ const Header = () => {
         credentials: 'include',
       });
       if (res.ok) {
+        sessionStorage.setItem('justLoggedOut', 'true');
         dispatch(headerSlice.actions.clearHeader());
         router.push('/');
         document.cookie = 'userRole=; path=/; max-age=0';

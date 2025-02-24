@@ -95,6 +95,7 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
         credentials: 'include',
       });
       if (res.ok) {
+        sessionStorage.setItem('justLoggedOut', 'true');
         dispatch(headerSlice.actions.clearHeader());
         push('/');
         document.cookie="userRole=; path=/; max-age=0";

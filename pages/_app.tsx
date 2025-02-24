@@ -4,7 +4,7 @@ import { Provider } from 'react-redux';
 import { appWithTranslation } from 'next-i18next';
 import type { AppProps } from 'next/app';
 import { wrapper } from '../store/store';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { YMaps } from '@pbe/react-yandex-maps';
 import ErrorContainer from '../components/UI/Errors/ErrorContainer';
@@ -25,6 +25,15 @@ const App = ({ Component, ...rest }: AppProps) => {
   // !router.isReady on BE and
   // router.isReady immediately on FE
   // if a route has params (e.g. in search page), the page gets renderd twice. we need to avoid this
+
+  useEffect(() => {
+    if (sessionStorage.getItem('redirectAfterLogin')) {
+      sessionStorage.removeItem('redirectAfterLogin');
+    }
+    if (sessionStorage.getItem('justLoggedOut')) {
+      sessionStorage.removeItem('justLoggedOut');
+    }
+  }, []);
 
   return (
     <>

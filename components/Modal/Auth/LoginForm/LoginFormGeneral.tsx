@@ -1,5 +1,6 @@
 import { Field, Form, Formik } from 'formik';
 import { useTranslation } from 'next-i18next';
+import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import * as Yup from 'yup';
@@ -94,6 +95,7 @@ const LoginFormGeneral = () => {
 
   const { t } = useTranslation('modals');
   const [loginError, setLoginError] = useState('');
+  const router = useRouter();
 
   const handleSubmit = async (values: { phone?: string; password: string; login?: string }) => {
     const base = selectedRole === 'ROLE_USER' ? `${CLIENT_SERVER_BASE}` :
@@ -118,6 +120,11 @@ const LoginFormGeneral = () => {
           if(selectedRole === 'ROLE_USER' || selectedRole === 'ROLE_PERFORMER'){
             await handleAddLocalOrders(base);
             await handleAddLocalFavorites(base);
+            const redirectPath = sessionStorage?.getItem('redirectAfterLogin');
+            if (redirectPath) {
+              sessionStorage.removeItem('redirectAfterLogin');
+              router.push(redirectPath); 
+            }
           }
           dispatch(fetchHeaderData(selectedRole));
         } else if (res.status === 401) {

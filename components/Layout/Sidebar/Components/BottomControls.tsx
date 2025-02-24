@@ -25,6 +25,7 @@ const BottomControls = () => {
         credentials: 'include',
       });
       if (res.ok) {
+        sessionStorage.setItem('justLoggedOut', 'true');
         dispatch(headerSlice.actions.clearHeader());
       }
     } catch (error) {

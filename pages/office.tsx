@@ -12,6 +12,7 @@ import { toggleModalOff, toggleModalOn } from '../store/Modal/modalSlice';
 import ErrorContainer from '../components/UI/Errors/ErrorContainer';
 import { useDeviceDetect } from '../hooks/useDeviceDetect';
 import { useAvatarDrawerActions } from '../components/Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
+import { LoaderMain } from '../components/UI/Loaders/LoaderMain';
 
 type OfficeProps = {
   isCalendar: boolean;
@@ -20,18 +21,26 @@ type OfficeProps = {
 const Office = ({ isCalendar }: OfficeProps) => {
   const { t: tClient } = useTranslation('clientoffice');
   const { t: tPerformer } = useTranslation('backoffice');
+  const dispatch = useDispatch();
+  const isMobile = useDeviceDetect();
+  const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
+
+  const isLoading = useSelector((state: AppState) => state.header.loading);
   const userRole = useSelector((state: AppState) => state.header.data.role);
   const isUserPerformer = userRole === 'ROLE_PERFORMER';
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const dispatch = useDispatch();
   const t = isUserPerformer ? tPerformer : tClient;
-  const isMobile = useDeviceDetect(); 
-  const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
   useEffect(() => {
+    if (isLoggedIn) {
+      sessionStorage.setItem('sessionLoggedIn', 'true');
+    }
+
     if (isCalendar && !isLoggedIn) {
       const justLoggedOut = sessionStorage.getItem('justLoggedOut');
-      if (justLoggedOut !== 'true') {
+      const sessionLoggedIn = sessionStorage.getItem('sessionLoggedIn');
+
+      if (justLoggedOut !== 'true' && sessionLoggedIn !== 'true') {
         if (isMobile) {
           dispatch(toggleModalOff());
           setDrawerChildren('LOGIN');
@@ -44,13 +53,17 @@ const Office = ({ isCalendar }: OfficeProps) => {
         sessionStorage.removeItem('justLoggedOut');
       }
     }
-  }, [isCalendar, isLoggedIn, dispatch, isMobile, setIsDrawerOpen, setDrawerChildren]); 
+  }, [isCalendar, isLoggedIn, dispatch, isMobile, setIsDrawerOpen, setDrawerChildren]);
+
+  if(isLoading){
+    return <LoaderMain />;
+  }
 
   return (
     <>
       <Head>
-          <meta name="description" content={t('seoDesc')} />
-          <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="description" content={t('seoDesc')} />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
 
           {isCalendar ? (
             <>
@@ -72,9 +85,8 @@ const Office = ({ isCalendar }: OfficeProps) => {
           )}
         </Head>
 
-
       {!isLoggedIn && isCalendar ? (
-         <ErrorContainer title="Необходимо авторизоваться, чтобы открыть календарь." />
+        <ErrorContainer title="Для просмотра календаря требуется авторизация" />
       ) : isUserPerformer ? (
         <BackofficePageContainer />
       ) : (

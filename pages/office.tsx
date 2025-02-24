@@ -56,7 +56,6 @@ const Office = ({ isCalendar }: OfficeProps) => {
             <>
               <title>IQКалендарь</title>
               <link rel="icon" sizes="16x16 32x32 64x64" href="/calendar-icon-180.ico" />
-              <link rel="manifest" href="/manifest.json" key="calendar-manifest" />
               <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/calendar-icon-180.png" key="calendar-180" />
               <link rel="apple-touch-icon" type="image/png" sizes="152x152" href="/calendar-icon-152.png" key="calendar-152" />
               <link rel="apple-touch-icon" type="image/png" sizes="120x120" href="/calendar-icon-120.png" key="calendar-120" />

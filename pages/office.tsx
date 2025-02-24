@@ -8,7 +8,7 @@ import { AppState } from '../store/store';
 import BackofficePageContainer from '../components/PAGES/Backoffice/BackofficePageContainer';
 import React, { useEffect } from 'react';
 import { useRouter } from 'next/router';
-import { toggleModalOn } from '../store/Modal/modalSlice';
+import { toggleModalOff, toggleModalOn } from '../store/Modal/modalSlice';
 import ErrorContainer from '../components/UI/Errors/ErrorContainer';
 import { useDeviceDetect } from '../hooks/useDeviceDetect';
 import { useAvatarDrawerActions } from '../components/Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
@@ -20,13 +20,15 @@ type OfficeProps = {
 const Office = ({ isCalendar }: OfficeProps) => {
   const { t: tClient } = useTranslation('clientoffice');
   const { t: tPerformer } = useTranslation('backoffice');
-  const isMobile = useDeviceDetect(); 
-  const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const userRole = useSelector((state: AppState) => state.header.data.role);
   const isUserPerformer = userRole === 'ROLE_PERFORMER';
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
   const dispatch = useDispatch();
   const t = isUserPerformer ? tPerformer : tClient;
+  const isMobile = useDeviceDetect(); 
+  const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
+
+  console.log('isMobile', isMobile)
 
 
   useEffect(() => {
@@ -34,6 +36,7 @@ const Office = ({ isCalendar }: OfficeProps) => {
       const justLoggedOut = sessionStorage.getItem('justLoggedOut');
       if (justLoggedOut !== 'true') {
         if (isMobile) {
+          dispatch(toggleModalOff());
           setDrawerChildren('LOGIN');
           setIsDrawerOpen(true);
         } else {
@@ -44,7 +47,7 @@ const Office = ({ isCalendar }: OfficeProps) => {
         sessionStorage.removeItem('justLoggedOut');
       }
     }
-  }, [isCalendar, isLoggedIn, dispatch, isMobile, setIsDrawerOpen, setDrawerChildren]);
+  }, [isCalendar, isLoggedIn, dispatch, isMobile, setIsDrawerOpen, setDrawerChildren]); 
 
   return (
     <>

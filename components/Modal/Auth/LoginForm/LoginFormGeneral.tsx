@@ -101,7 +101,7 @@ const LoginFormGeneral = () => {
     const base = selectedRole === 'ROLE_USER' ? `${CLIENT_SERVER_BASE}` :
               selectedRole === 'ROLE_PERFORMER' ? `${PERFORMER_SERVER_BASE}` :
               `${ADMIN_SERVER_BASE}`;
-    const username = selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER' ? values.phone : values?.login;
+    const username = selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER' ? values.phone : values?.login.trim();
     try {
       if ((values.phone || values.login) && values.password) {
 
@@ -113,7 +113,7 @@ const LoginFormGeneral = () => {
           },
           body: JSON.stringify({
             username,
-            password: values.password,
+            password: values.password.trim(),
           }),
         });
         if (res.ok && res.status === 200) {
@@ -128,7 +128,7 @@ const LoginFormGeneral = () => {
           }
           dispatch(fetchHeaderData(selectedRole));
         } else if (res.status === 401) {
-          setLoginError(t('login-fail'));
+          setLoginError('Неправильный логин или пароль');
         } else {
           setLoginError(t('connection-error'));
         }

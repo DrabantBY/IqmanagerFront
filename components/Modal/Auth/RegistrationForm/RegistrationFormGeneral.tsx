@@ -45,12 +45,21 @@ export const FormikPhoneVerificationField = ({
       if (res.ok) {
         setFieldValue('codeSent', true);
       } else {
-        dispatch(
-          addNotification({
-            message: t('error'),
-            styles: 'ERROR',
-          }),
-        );
+        if (res.status === 409) {
+          dispatch(
+            addNotification({
+              styles: 'ERROR',
+              message: 'Аккаунт с таким номером уже существует.',
+            })
+          );
+        } else {
+          dispatch(
+            addNotification({
+              message: t('error'),
+              styles: 'ERROR',
+            }),
+          );
+        }
       }
     } catch (error) {
       dispatch(
@@ -109,15 +118,16 @@ const RegistrationFormGeneral = () => {
   const { t } = useTranslation('modals');
 
   const [registerError, setRegisterError] = useState('');
+
   const handleSubmit = async (values: FormikValues) => {
     const BASE_URL = selectedRole === 'ROLE_USER' ? CLIENT_SERVER_BASE : PERFORMER_SERVER_BASE;
     const reqBody = selectedRole === 'ROLE_USER' ? ({
       username: values.phone,
-      password: values.password,
+      password: values.password.trim(),
       code: values.verificationCode
     }) : ({
       phone: values.phone,
-      password: values.password,
+      password: values.password.trim(),
       code: values.verificationCode,
     })
     try {
@@ -139,13 +149,13 @@ const RegistrationFormGeneral = () => {
         if (isMobile) {
           setIsDrawerOpen(false);
         }
+        setRegisterError(t('registration-fail'));
         dispatch(
           addNotification({
-            styles: 'ERROR',
-            message: t('registration-fail'),
-          }),
+              styles: 'ERROR',
+              message: t('registration-fail'),
+          })
         );
-        setRegisterError(t('registration-fail'));
       }
     } catch (error) {
       if(isMobile){

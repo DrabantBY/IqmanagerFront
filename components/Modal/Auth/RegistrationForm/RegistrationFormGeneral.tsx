@@ -150,10 +150,12 @@ const RegistrationFormGeneral = () => {
           setIsDrawerOpen(false);
         }
         setRegisterError(t('registration-fail'));
-        addNotification({
-            styles: 'ERROR',
-            message: t('registration-fail'),
-        });
+        dispatch(
+          addNotification({
+              styles: 'ERROR',
+              message: t('registration-fail'),
+          })
+        );
       }
     } catch (error) {
       if(isMobile){

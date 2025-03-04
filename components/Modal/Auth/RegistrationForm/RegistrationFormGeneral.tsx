@@ -46,10 +46,12 @@ export const FormikPhoneVerificationField = ({
         setFieldValue('codeSent', true);
       } else {
         if (res.status === 409) {
-          addNotification({
-            styles: 'ERROR',
-            message: 'Аккаунт с таким номером уже существует.',
-          });
+          dispatch(
+            addNotification({
+              styles: 'ERROR',
+              message: 'Аккаунт с таким номером уже существует.',
+            })
+          );
         } else {
           dispatch(
             addNotification({

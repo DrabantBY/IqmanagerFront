@@ -24,11 +24,13 @@ import PerformerRegistrationModalFooter from './PerformerRegistrationModalFooter
 import RegistrationModalFooter from './RegistrationModalFooter';
 
 interface RegistrationFormProps {
-  isPerformer?: boolean
+  isPerformer?: boolean;
+  isPasswordReset?: boolean;
 }
 
 export const FormikPhoneVerificationField = ({
-  isPerformer,
+  isPerformer, 
+  isPasswordReset = false
 }: RegistrationFormProps) => {
   const { values, setFieldValue } = useFormikContext();
   const { t } = useTranslation('modals');
@@ -39,9 +41,11 @@ export const FormikPhoneVerificationField = ({
   const BASE_URL = isPerformer ? PERFORMER_SERVER_BASE : CLIENT_SERVER_BASE;
   const requestCode = async () => {
     try {
-      const res = await fetch(
-        `${BASE_URL}/api/getCode?p=${encodeURIComponent(phone)}`,
-      );
+      const url = isPasswordReset ? 
+      `${BASE_URL}/api/pswdResetCode?p=${encodeURIComponent(phone)}`: 
+      `${BASE_URL}/api/getCode?p=${encodeURIComponent(phone)}`;
+      
+      const res = await fetch(url);
       if (res.ok) {
         setFieldValue('codeSent', true);
       } else {

@@ -54,7 +54,7 @@ const ResetPassword = ({
         },
         body: JSON.stringify({
           username: values.phone,
-          password: values.password,
+          password: values.password.trim(),
           code: values.verificationCode,
         }),
       });
@@ -134,7 +134,7 @@ const ResetPassword = ({
                     label={t('phone')}
                     disabled={values.codeSent}
                   />
-                  {values.phone && <FormikPhoneVerificationField />}
+                  {values.phone && <FormikPhoneVerificationField isPasswordReset={true} />}
                   {values.codeSent && (
                     <>
                       <Field

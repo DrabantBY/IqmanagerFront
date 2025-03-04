@@ -52,7 +52,7 @@ const PerformerResetPassword = ({
         },
         body: JSON.stringify({
           phone: values.phone,
-          password: values.password,
+          password: values.password.trim(),
           code: values.verificationCode,
         }),
       });
@@ -135,7 +135,7 @@ const PerformerResetPassword = ({
                     disabled={values.codeSent}
                   />
                   {values.phone && (
-                    <FormikPhoneVerificationField isPerformer={true} />
+                    <FormikPhoneVerificationField isPerformer={true} isPasswordReset={true} />
                   )}
                   {values.codeSent && (
                     <>

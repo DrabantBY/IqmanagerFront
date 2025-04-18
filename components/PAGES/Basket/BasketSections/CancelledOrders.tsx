@@ -1,4 +1,4 @@
-import { SearchIcon } from '@heroicons/react/outline';
+import {SearchIcon} from "@heroicons/react/outline";
 import { useTranslation } from 'next-i18next';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';

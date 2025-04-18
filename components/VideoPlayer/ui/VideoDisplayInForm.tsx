@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import CloseIcon from '@heroicons/react/solid/XCircleIcon';
+import {CloseIcon} from '@heroicons/react/solid/XCircleIcon';
 import { VideoType } from '../../../store/Posts/postByIdSlice';
 import { Input } from '../../UI/Input/Input';
 import VideoModal from '../../ImagesModal/VideoModal';

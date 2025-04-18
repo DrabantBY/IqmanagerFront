@@ -1,4 +1,4 @@
-import { XIcon } from '@heroicons/react/outline';
+import {XIcon} from "@heroicons/react/outline";
 import { TrendingDownIcon, TrendingUpIcon } from '@heroicons/react/solid';
 import React from 'react';
 import { useSelector } from 'react-redux';

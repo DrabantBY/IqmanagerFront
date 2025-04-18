@@ -1,8 +1,8 @@
 import { CheckIcon, XIcon } from '@heroicons/react/solid';
 import { FieldProps } from 'formik';
 import { getMapValueByString } from '../../../../utils/getMapValueByString';
-import 'tailwindcss/tailwind.css';
 import clsx from 'clsx';
+import 'tailwindcss/tailwind.css';
 
 const CustomFormikInputField:
   | string

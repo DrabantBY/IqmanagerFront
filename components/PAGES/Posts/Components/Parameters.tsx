@@ -11,7 +11,7 @@ import { Fragment } from 'react';
 import { Listbox, Transition } from '@headlessui/react';
 
 // import clsx from 'clsx';
-import {ChevronDownIcon } from '@heroicons/react/outline';
+import {ChevronDownIcon} from "@heroicons/react/outline";
 
 interface Props {
   setShowMobileMenu: React.Dispatch<React.SetStateAction<boolean>>;

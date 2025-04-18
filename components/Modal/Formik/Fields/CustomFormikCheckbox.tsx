@@ -1,4 +1,4 @@
-// import { CheckIcon } from '@heroicons/react/outline';
+// import CheckIcon from "@heroicons/react/24/outline/CheckIcon";
 import { FieldProps } from 'formik';
 import Link from 'next/link';
 import { getMapValueByString } from '../../../../utils/getMapValueByString';
@@ -41,10 +41,8 @@ const CustomFormikCheckbox:
             {label}
             {href && (
               <>
-                <Link href={'/privacy-policy'} target="_blank">
-                  <a className="text-indigo-500 font-bold">
+                <Link href={'/privacy-policy'} target="_blank" className="text-indigo-500 font-bold">
                     Политикой конфиденциальности 
-                  </a>
                 </Link>{' '}
                  и даю согласие на обработку моих персональных данных
               </>

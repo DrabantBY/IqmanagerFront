@@ -1,6 +1,7 @@
 import { Dialog, Transition } from '@headlessui/react';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/outline';
 import { XCircleIcon } from '@heroicons/react/solid';
+
 import clsx from 'clsx';
 import Image from 'next/image';
 import React, {
@@ -90,7 +91,8 @@ export const ImagesModal = ({
           className="fixed inset-0 z-50 overflow-y-auto"
           onClose={closeModal}
         >
-          <Dialog.Overlay className="fixed inset-0 bg-slate-50" />
+          <div className="fixed inset-0 bg-slate-50" aria-hidden="true" />
+
           <div className="min-h-screen text-center">
             <Transition.Child
               as={Fragment}
@@ -101,7 +103,7 @@ export const ImagesModal = ({
               leaveFrom="opacity-100"
               leaveTo="opacity-0"
             >
-              <Dialog.Overlay className="fixed inset-0" />
+              <div className="fixed inset-0" aria-hidden="true" />
             </Transition.Child>
 
             {/* This element is to trick the browser into centering the modal contents. */}

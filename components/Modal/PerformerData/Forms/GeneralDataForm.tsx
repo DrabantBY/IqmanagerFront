@@ -56,10 +56,8 @@ const GeneralDataForm = ({ debug = false }: Props) => {
         <h3 className="text-sm text-justify">
           Ставя галочку &ldquo;Согласен&ldquo; я подверждаю, что я ознакомился
           с&nbsp;
-          <Link href={'/privacy-policy'}>
-            <a className="text-iqBlue font-bold">
+          <Link href={'/privacy-policy'}  className="text-iqBlue font-bold">
               Политикой конфиденциальности
-            </a>
           </Link>
           &nbsp;и даю согласие на обработку моих персональных данных и получение
           информации по каналам связи (смс рассылка и рассылка по адресам

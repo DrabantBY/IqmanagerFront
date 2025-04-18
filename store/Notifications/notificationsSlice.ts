@@ -58,14 +58,16 @@ export const notificationsSlice = createSlice({
     },
   },
 
-  extraReducers: {
-    [HYDRATE]: (state, action) => {
-      // console.log("HYDRATE", state, action.payload);
+  extraReducers: (builder) => {
+    builder.addCase(HYDRATE, (state, action) => {
+      const payload = (action as { payload?: { notifications?: NotificationsState } }).payload;
+      if (!payload?.notifications) return;
+
       return {
         ...state,
-        ...action.payload.notifications,
+        ...payload.notifications,
       };
-    },
+    });
   },
 });
 

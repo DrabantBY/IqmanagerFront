@@ -14,7 +14,6 @@ import Drawer, { Anchor } from '../../UI/Drawer/Drawer';
 import { Dropdown } from '../../UI/Dropdown/Dropdown';
 import { UserIcon } from '../../UI/Icons';
 import { AvatarItem } from '../../UI/types/avatarItem';
-import st from './AvatarDropdown.module.scss';
 import {
   getAdminDropdownItems,
   getClientDropdownItems,
@@ -149,23 +148,34 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
 
   if (isMobile) {
     return (
-      <Drawer
-        isOpen={isOpen}
-        isCloseOnBoxClick={
-          headerDataName && !drawerChildrenContent ? true : false
-        }
-        items={avatarItems}
-        directions={directions}
-        classNameBox={clsx(
-          drawerChildrenContent ? st.boxWithChildrenDrawer : st.boxDrawer,
-        )}
-        classNameItem={clsx(drawerChildrenContent ? '' : st.itemDrawer)}
-        classNameTrigger={st.triggerDrawer}
-        trigger={<UserIcon width={20} height={20} />}
-        toggleGlobalDrawer={handleGlobalDrawer}
-      >
-        {drawerChildrenContent && getDrawerChildren(drawerChildrenContent)}
-      </Drawer>
+        <Drawer
+          isOpen={isOpen}
+          isCloseOnBoxClick={headerDataName && !drawerChildrenContent ? true : false}
+          items={avatarItems}
+          directions={directions}
+          classNameBox={clsx(
+            drawerChildrenContent
+              ? 'bg-white rounded-t-iqM py-6 px-5 flex justify-center items-center relative'
+              : 'bg-iqPurple rounded-t-iqM flex justify-center items-center'
+          )}
+          classNameItem={clsx(
+            drawerChildrenContent
+              ? ''
+              : 'py-[10px] px-[10px] w-full text-white cursor-pointer text-center focus-within:text-transparent bg-iqGradient bg-clip-text'
+          )}
+          classNameTrigger={clsx(
+            'flex shrink-0 relative rounded-full bg-iqBg stroke-[#cccccc] stroke-2',
+            'hover:bg-iqPurple hover:stroke-[#6a11cb]',
+            'items-center justify-center cursor-pointer',
+            '2xl:h-10 2xl:w-10 h-9 w-9 transition-colors duration-200',
+            'focus-visible:outline-iqPurple outline-1'
+          )}
+          trigger={<UserIcon width={20} height={20} />}
+          toggleGlobalDrawer={handleGlobalDrawer}
+        >
+          {drawerChildrenContent && getDrawerChildren(drawerChildrenContent)}
+        </Drawer>
+
     );
   }
   return (

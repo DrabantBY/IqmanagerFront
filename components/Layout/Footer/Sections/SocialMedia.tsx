@@ -54,8 +54,12 @@ const SocialMedia = (props: Props) => {
     // </span> */}
     <nav className={clsx(`flex sm:gap-2 2xl:gap-2 md:gap-3, ${ props.className }`)}>
       {links.map((l) => (
-        <Link key={`link-${l.title}`} href={l.link} target="_blank">
-          <a target='_blank' className="relative bg-iqBg cursor-pointer hover:bg-iqPurple p-1 rounded-[100%] xl:h-10 xl:w-10 sm:h-[36px] sm:w-[36px] flex items-center justify-center transition-all">
+        <Link 
+          key={`link-${l.title}`} 
+          href={l.link} 
+          target="_blank" 
+          className="relative bg-iqBg cursor-pointer hover:bg-iqPurple p-1 rounded-[100%] xl:h-10 xl:w-10 sm:h-[36px] sm:w-[36px] flex items-center justify-center transition-all"
+        >
             {l.component}
             {/* <span className="flex items-center justify-center xl:h-10 xl:w-10 sm:h-[36px] sm:w-[36px] relative bg-iqBg hover:bg-iqPurple rounded-[100%]">
               <Image
@@ -67,7 +71,6 @@ const SocialMedia = (props: Props) => {
                 className="hover:bg-iqPurple rounded-[100%]"
               />
             </span> */}
-          </a>
         </Link>
       ))}
     </nav>

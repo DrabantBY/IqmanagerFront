@@ -1,4 +1,4 @@
-// import { ChevronRightIcon } from '@heroicons/react/outline';
+// import ChevronRightIcon from "@heroicons/react/24/outline/ChevronRightIcon";
 import { useState } from 'react';
 import Link from 'next/link';
 import clsx from 'clsx';
@@ -57,8 +57,8 @@ const Collapsible = ({ title, links }: Props) => {
             key={`footer-section-aboutUs-mobile-child-${child_index}`}
             href={child.path}
             passHref
+            className="cursor-pointer"
           >
-            <a className="cursor-pointer">
               <div
                 className={clsx(
                   { 'opacity-100': showSection, 'opacity-0': !showSection },
@@ -67,7 +67,6 @@ const Collapsible = ({ title, links }: Props) => {
               >
                 {child.title}
               </div>
-            </a>
           </Link>
         ))}
       </div>

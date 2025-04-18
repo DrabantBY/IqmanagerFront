@@ -1,4 +1,4 @@
-import { HandIcon } from '@heroicons/react/outline';
+import {HandIcon} from "@heroicons/react/outline";
 import { useFormikContext } from 'formik';
 import { useTranslation } from 'next-i18next';
 import Image from 'next/image';

@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, UnknownAction } from '@reduxjs/toolkit';
 import { HYDRATE } from 'next-redux-wrapper';
 import { getLSBasketIds } from '../../hooks/lsBasket/LSBasket';
 import { getLsFavoritesIds } from '../../hooks/lsFavorites/LSFavorites';
@@ -136,14 +136,16 @@ export const headerSlice = createSlice({
     clearHeader: () => initialState,
   },
 
-  extraReducers: {
-    [HYDRATE]: (state) => {
-      // console.log("HYDRATE", state, action.payload);
-      return {
-        ...state,
-        // ...action.payload.header,
-      };
-    },
+  extraReducers: (builder) => {
+    builder.addCase(HYDRATE, (state, action: UnknownAction) => {
+      const payload = (action as  { payload?: { header?: HeaderDataState } }).payload;
+      if (payload?.header) {
+        return {
+          ...state,
+          ...payload.header,
+        };
+      }
+    });
   },
 });
 

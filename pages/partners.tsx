@@ -23,11 +23,12 @@ const Partners = () => {
           <div className="partners__container">
             <div className="grid grid-cols-1 md:grid-cols-3 items-center p-8 bg-white rounded-lg shadow">
               {data.map((item) => (
-                <Link key={`partner-logo-${item.altText}`} href={item.link}>
-                  <a
-                    target="_blank"
-                    className="relative h-64 w-48 place-self-center"
-                  >
+                <Link 
+                key={`partner-logo-${item.altText}`} 
+                href={item.link}
+                target="_blank"
+                className="relative h-64 w-48 place-self-center"
+                >
                     <Image
                       blurDataURL={fallbackBase64Img}
                       placeholder="blur"
@@ -36,7 +37,6 @@ const Partners = () => {
                       objectFit="contain"
                       src={`${item.img}`}
                     />
-                  </a>
                 </Link>
               ))}
             </div>

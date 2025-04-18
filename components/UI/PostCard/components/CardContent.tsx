@@ -17,7 +17,7 @@ import { PaymentType } from '../../../NewPostForm/model/types/post';
 import { mapPaymentType } from '../../../NewPostForm/api/newPostFormApi';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 import HoverIcon from '../../HoverIcon/HoverIcon';
-import { ThumbUpIcon } from '@heroicons/react/outline';
+import {ThumbUpIcon} from "@heroicons/react/outline";
 import { StarIcon } from '@heroicons/react/solid';
 import PercentIcon from '@mui/icons-material/Percent';
 import { useTranslation } from 'next-i18next';
@@ -73,8 +73,7 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
   return (
     <div className="relative animate-fadein w-full bg-white md:rounded-iqL sm:rounded-iqM flex md:flex-row md:items-stretch sm:flex-col sm:items-center md:gap-x-4 xl:gap-x-6 sm:gap-y-3 py-2 px-2">
       <>
-        <Link href={linkURL}>
-          <a className="w-[304px] shrink-0 h-full sm:rounded-iqM md:rounded-iqL overflow-hidden">
+        <Link href={linkURL} className="w-[304px] shrink-0 h-full sm:rounded-iqM md:rounded-iqL overflow-hidden">
             <Image
               placeholder="blur"
               blurDataURL={fallbackBase64Img}
@@ -86,19 +85,16 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
               objectPosition="top"
               className="animate-fadein aspect-[304/281] sm:rounded-iqM md:rounded-iqL h-full w-full"
             />
-          </a>
         </Link>
         {/* BODY */}
         <div className="w-full flex flex-col gap-y-2 xl:pb-[6px] md:py-[10px] sm:py-0 sm:px-0 md:pr-[10px] lg:py-4 lg:pr-4">
           <div className="flex w-full flex-col gap-y-2 mb-2">
             {/* NAME AND NUMBER */}
             <div className="flex w-full justify-between gap-x-2">
-              <Link href={linkURL}>
-                <a className="w-fit boldText text-transparent bg-iqGradient bg-clip-text">
+              <Link href={linkURL} className="w-fit boldText text-transparent bg-iqGradient bg-clip-text">
                   <h3 className="cursor-pointer w-fit">
                     {truncateString(data.name, 120)}
                   </h3>
-                </a>
               </Link>
               <div className="flex items-center justify-center rounded-iqM bg-iqBg backdrop-blur-[1px] py-1 px-2">
                 <span className="text-sm text-iqDarkGray">{data.id}</span>

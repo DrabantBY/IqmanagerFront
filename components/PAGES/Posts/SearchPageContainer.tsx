@@ -6,7 +6,7 @@ import Parameters from './Components/Parameters';
 import PostsMenu from './Components/PostsMenu/PostsMenu';
 import Pagination from './Components/Pagination';
 import ErrorContainer from '../../UI/Errors/ErrorContainer';
-import { SearchIcon } from '@heroicons/react/outline';
+import {SearchIcon} from "@heroicons/react/outline";
 import { useTranslation } from 'next-i18next';
 import PageHeader from '../../UI/PageHeader';
 import { SortingOptions } from '../../../pages/posts/[pid]/[page]';

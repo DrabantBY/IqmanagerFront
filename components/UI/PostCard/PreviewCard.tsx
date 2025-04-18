@@ -10,7 +10,7 @@ import {
 } from '../../../store/SelectedEvent/selectedEventSlice';
 import { toggleModalOn } from '../../../store/Modal/modalSlice';
 // import { useTranslation } from 'next-i18next';
-// import { HeartIcon } from '@heroicons/react/outline';
+// import HeartIcon from "@heroicons/react/24/outline/HeartIcon";
 // import clsx from 'clsx';
 import { useLikeButton } from '../../../hooks/userActions/useLikeButton';
 // import { useEffect } from 'react';

@@ -89,19 +89,19 @@ const Pagination = ({
                   (decrementPageBy ? page - decrementPageBy : page).toString(),
                 );
                 return (
-                  <Link key={`pagination-option-${page}`} href={link}>
-                    <a
-                      className={clsx(
-                        {
-                          'text-transparent bg-iqGradient bg-clip-text pointer-events-none':
-                            page === currentPage + 1,
-                          'text-iqGray': page !== currentPage + 1,
-                        },
-                        'boldText select-none hover:text-transparent bg-iqGradient bg-clip-text transition-all duration-200',
-                      )}
-                    >
+                  <Link 
+                  key={`pagination-option-${page}`} 
+                  href={link}
+                  className={clsx(
+                    {
+                      'text-transparent bg-iqGradient bg-clip-text pointer-events-none':
+                        page === currentPage + 1,
+                      'text-iqGray': page !== currentPage + 1,
+                    },
+                    'boldText select-none hover:text-transparent bg-iqGradient bg-clip-text transition-all duration-200',
+                  )}
+                  >
                       {page}
-                    </a>
                   </Link>
                 );
               })}

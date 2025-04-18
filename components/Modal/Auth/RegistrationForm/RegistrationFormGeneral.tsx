@@ -1,4 +1,4 @@
-// import { LoginIcon } from '@heroicons/react/outline';
+// import LoginIcon from "@heroicons/react/24/outline/LoginIcon";
 import clsx from 'clsx';
 import { useFormikContext, Field, Formik, Form, FormikValues } from 'formik';
 import { useTranslation } from 'next-i18next';

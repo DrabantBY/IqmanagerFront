@@ -1,5 +1,4 @@
 import { Category } from '../../../store/Categories/categoriesSlice';
-import st from './Category.module.scss';
 import clsx from 'clsx';
 import Image from 'next/image';
 import AspectImage from '../../UI/Images/AspectImage';
@@ -14,9 +13,12 @@ interface Props {
 
 export const MainCategoryCard = ({ data, href }: Props) => {
   return (
-    <Link href={href}>
-      <a className="flex group cursor-pointer items-center justify-center transition-all">
-        <div className={clsx(st.categoryBg, 'relative w-[156px] h-[136px]')}>
+    <Link href={href} className="flex group cursor-pointer items-center justify-center transition-all">
+        <div   
+           className={clsx(
+            'relative w-[156px] h-[136px]',
+            "bg-[url('/assets/redesigned/categories/Vector.svg')] bg-center bg-contain bg-no-repeat"
+          )}>
           <Image
             src="/assets/redesigned/categories/envelopBody.svg"
             alt="category envelop"
@@ -44,7 +46,6 @@ export const MainCategoryCard = ({ data, href }: Props) => {
             {data.categoryNames}
           </div>
         </div>
-      </a>
     </Link>
   );
 };

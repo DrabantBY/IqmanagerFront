@@ -93,14 +93,17 @@ export const postsSlice = createSlice({
       return { ...state, coords: { ...action.payload } };
     },
   },
-  extraReducers: {
-    [HYDRATE]: (state, action) => {
+  extraReducers: (builder) => {
+    builder.addCase(HYDRATE, (state, action) => {
+      const payload = (action as { payload?: { posts?: PostsState } }).payload;
+
+      if (!payload?.posts) return;
+
       return {
         ...state,
-        ...action.payload.posts,
-        // ...action.payload.posts.coords
+        ...payload.posts,
       };
-    },
+    });
   },
 });
 

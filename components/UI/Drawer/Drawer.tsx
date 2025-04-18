@@ -73,8 +73,8 @@ function Drawer({
       {items?.map((item, index) => {
         if (item.href) {
           return (
-            <Link href={item.href} key={`${item.href}-${index}`}>
-              <a className={classNameItem}>{item.content}</a>
+            <Link href={item.href} key={`${item.href}-${index}`} className={classNameItem}>
+              {item.content}
             </Link>
           );
         }

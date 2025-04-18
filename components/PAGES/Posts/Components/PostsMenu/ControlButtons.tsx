@@ -1,4 +1,4 @@
-// import { BadgeCheckIcon } from '@heroicons/react/outline';
+// import BadgeCheckIcon from "@heroicons/react/24/outline/BadgeCheckIcon";
 // import { useTranslation } from 'next-i18next';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -81,13 +81,13 @@ const ControlButtons = ({
 
   return (
     <div className="flex gap-x-4 items-center justify-start pl-2">
-      <Link href={getLink} passHref>
-        <a
-          onClick={handleApplyBtnClick}
-          className="text-iqPurple text-sm cursor-pointer"
-        >
+      <Link 
+      href={getLink} 
+      passHref
+      onClick={handleApplyBtnClick}
+      className="text-iqPurple text-sm cursor-pointer"
+      >
           Применить
-        </a>
         {/* <Button
           style="GHOST"
           title={t('apply-btn')}

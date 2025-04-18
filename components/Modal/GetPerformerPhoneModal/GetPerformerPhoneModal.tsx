@@ -1,4 +1,4 @@
-import { DeviceMobileIcon } from '@heroicons/react/outline';
+import {DeviceMobileIcon} from "@heroicons/react/outline";
 import clsx from 'clsx';
 import { useTranslation } from 'next-i18next';
 import React, { useState } from 'react';

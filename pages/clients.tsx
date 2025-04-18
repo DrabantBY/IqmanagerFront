@@ -24,11 +24,12 @@ const Clients = () => {
           <div className="clients__container">
             <div className="grid grid-cols-[repeat(auto-fit,minmax(98px,1fr))] gap-3 md:gap-6 items-center">
               {data.map((item) => (
-                <Link key={`logo-${item.altText}`} href={item.link}>
-                  <a
-                    target="_blank"
-                    className="relative flex justify-center items-center min-w-[98px] min-h-[58px] aspect-[98/58] bg-white rounded-iqXS md:rounded-iqL"
-                  >
+                <Link 
+                key={`logo-${item.altText}`} 
+                href={item.link}
+                target="_blank"
+                className="relative flex justify-center items-center min-w-[98px] min-h-[58px] aspect-[98/58] bg-white rounded-iqXS md:rounded-iqL"
+                >
                     <Image
                       blurDataURL={fallbackBase64Img}
                       alt={item.altText}
@@ -38,7 +39,6 @@ const Clients = () => {
                       src={`${item.img}`}
                       // src={`${CLIENT_SERVER_BASE}/api/getResources?key=${item.img}`}
                     />
-                  </a>
                 </Link>
               ))}
             </div>

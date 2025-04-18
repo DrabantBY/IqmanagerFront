@@ -1,4 +1,4 @@
-import { CheckIcon } from '@heroicons/react/outline';
+import {CheckIcon} from "@heroicons/react/outline";
 import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 import { useDispatch } from 'react-redux';

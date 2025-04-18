@@ -1,9 +1,8 @@
+/** @type {import('next-i18next').UserConfig} */
 module.exports = {
   i18n: {
-    //язык по умолчанию
     defaultLocale: 'ru',
-    //список языков
-    locales: ['en', 'ru'],
+    locales: ['ru', 'en'],
     localeDetection: false,
   },
 };

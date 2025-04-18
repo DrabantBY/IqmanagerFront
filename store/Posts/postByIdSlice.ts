@@ -24,14 +24,17 @@ export const postByIdSlice = createSlice({
     },
   },
 
-  extraReducers: {
-    [HYDRATE]: (state, action) => {
-      // console.log("HYDRATE", state, action.payload);
+  extraReducers: (builder) => {
+    builder.addCase(HYDRATE, (state, action) => {
+      const payload = (action as { payload?: { postById?: PostByIdState } }).payload;
+
+      if (!payload?.postById) return;
+
       return {
         ...state,
-        ...action.payload.postById,
+        ...payload.postById,
       };
-    },
+    });
   },
 });
 

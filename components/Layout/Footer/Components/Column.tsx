@@ -19,11 +19,12 @@ const Column = ({ title, links }: Props) => {
       </div>
       <div className="flex flex-col gap-6">
         {links.map((lk) => (
-          <Link key={`desktop-footer-link-${lk.title}`} href={lk.path}>
-            <a className="cursor-pointer text-iqDarkGray hover:text-transparent hover:bg-iqGradient bg-clip-text xl:text-sm md:text-xs sm:text-[10px] transition-colors duration-200">
-              {/* <div className="mb-2 min-w-max"></div> */}
+          <Link 
+            key={`desktop-footer-link-${lk.title}`} 
+            href={lk.path} 
+            className="cursor-pointer text-iqDarkGray hover:text-transparent hover:bg-iqGradient bg-clip-text xl:text-sm md:text-xs sm:text-[10px] transition-colors duration-200"
+          >
               {lk.title}
-            </a>
           </Link>
         ))}
       </div>

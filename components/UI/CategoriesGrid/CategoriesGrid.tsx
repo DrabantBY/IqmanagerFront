@@ -100,22 +100,21 @@ const CategoriesGrid = ({
                         className="w-full bg-gray-100 shadow shadow-neutral-100/80 rounded-lg py-2 px-3 mx-auto text-left"
                         key={`cat-grid-parent-${item.parent.id}`}
                       >
-                        <Link href={parentLink}>
-                          <a
-                            className={clsx(
-                              {
-                                'mb-2': item.children.length > 0,
-                              },
-                              'font-medium group hover:text-orange-600 flex items-baseline  text-left p-3 rounded-md transition-colors  cursor-pointer',
-                            )}
-                          >
+                        <Link 
+                        href={parentLink}
+                        className={clsx(
+                          {
+                            'mb-2': item.children.length > 0,
+                          },
+                          'font-medium group hover:text-orange-600 flex items-baseline  text-left p-3 rounded-md transition-colors  cursor-pointer',
+                        )}
+                        >
                             <span>{item.parent.categoryNames}</span>
                             {item.children.length > 0 && (
                               <span className="ml-4 group-hover:text-orange-600 transition-colors text-xs text-slate-500/80 min-w-fit">
                                 {t('categories')}: {item.children.length}
                               </span>
                             )}
-                          </a>
                         </Link>
                         <div className="hidden md:flex flex-col">
                           {item.children
@@ -128,18 +127,15 @@ const CategoriesGrid = ({
                                 <Link
                                   key={`cat-grid-${item.parent.id}-child-${child.id}`}
                                   href={link}
+                                  className="p-3 mb-2 rounded-md transition-colors hover:text-orange-600 cursor-pointer"
                                 >
-                                  <a className="p-3 mb-2 rounded-md transition-colors hover:text-orange-600 cursor-pointer">
                                     {child.categoryNames}
-                                  </a>
                                 </Link>
                               );
                             })}
                           {item.children.length > maxChildrenNum && (
-                            <Link href={`/categories/${item.parent.id}`}>
-                              <a className="p-3 mb-2 text-slate-500 rounded-md transition-colors hover:bg-slate-100/80 cursor-pointer">
+                            <Link href={`/categories/${item.parent.id}`} className="p-3 mb-2 text-slate-500 rounded-md transition-colors hover:bg-slate-100/80 cursor-pointer">
                                 {t('other')}
-                              </a>
                             </Link>
                           )}
                         </div>

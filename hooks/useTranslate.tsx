@@ -1,4 +1,4 @@
-import { TranslateIcon } from '@heroicons/react/outline';
+import {TranslateIcon} from "@heroicons/react/outline";
 import { useTranslation } from 'next-i18next';
 import { useEffect, useState } from 'react';
 import LoaderAbsolute from '../components/UI/Loaders/LoaderAbsolute';

@@ -1,4 +1,4 @@
-import { TrashIcon } from '@heroicons/react/outline';
+import {TrashIcon} from "@heroicons/react/outline";
 import clsx from 'clsx';
 import { useTranslation } from 'next-i18next';
 import React, { useEffect, useState } from 'react';

@@ -1,13 +1,13 @@
 import clsx from 'clsx';
-import st from './VideoSection.module.scss';
 
 export const VideoSection = () => {
   return (
     <section
-      className={clsx(
-        st.bg,
-        'lg:pt-[160px] md:pt-[130px] sm:pt-[48px] xl:pb-[100px] lg:pb-[80px] md:pb-[38px] sm:pb-[24px]',
-      )}
+    className={clsx(
+      "bg-[url('/assets/redesigned/video_bg.png')] bg-[50%_0] bg-cover bg-no-repeat",
+      'lg:pt-[160px] md:pt-[130px] sm:pt-[48px] xl:pb-[100px] lg:pb-[80px] md:pb-[38px] sm:pb-[24px]'
+    )}
+    
     >
       <div className="video__container">
         <div className="flex flex-col items-center justify-center">

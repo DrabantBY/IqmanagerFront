@@ -7,12 +7,12 @@ export interface City {
   countryName: string;
 }
 
-export type GetAllCitiesResponce = {
+export interface GetAllCitiesResponce {
   cities: City[];
   size: number;
 }
 
-export type GetAllCitiesParams = {
+export interface GetAllCitiesParams {
   page: number;
   size: number;
 }

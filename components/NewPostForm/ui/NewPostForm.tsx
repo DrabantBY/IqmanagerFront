@@ -44,7 +44,11 @@ import ErrorMessages from './ErrorMessage';
 import { useCalendarsWithPostSelectQuery } from '../../PAGES/Backoffice/Sections/CalendarSection/model/api/calendarEventApi';
 import SubcategoriesComponent from './SubcategoriesComponent/SubcategoriesComponent';
 import AddVideoInput from '../../VideoPlayer/ui/AddVideoInput';
-import { useUploadVideoMutation, useDeleteVideoMutation, useUploadVideoPreviewMutation } from '../../VideoPlayer/api/VideoApiPerformer';
+import {
+  useUploadVideoMutation,
+  useDeleteVideoMutation,
+  useUploadVideoPreviewMutation,
+} from '../../VideoPlayer/api/VideoApiPerformer';
 import VideosDisplayInForm from '../../VideoPlayer/ui/VideoDisplayInForm';
 import InputImages from '../../UI/InputImages/InputImages';
 import ImagePreview from '../../UI/ImagePreview/ImagePreview';
@@ -64,7 +68,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
 
   const formFields = useNewPostFields();
   const newPostActions = useNewPostActions();
-  const extraPostActions = useExtraPostActions(); 
+  const extraPostActions = useExtraPostActions();
 
   const {
     data: performerPost,
@@ -81,11 +85,17 @@ export const NewPostForm = (props: NewPostFormProps) => {
   const [isLoadingPost, setIsLoadingPost] = useState<boolean>(false);
   const [images, setImages] = useState<File[]>([]);
   const [pdfs, setPdfs] = useState<File[]>([]);
-  const [pdfsToBeDeleted, setPdfsToBeDeleted] = useState<number[]>([])
-  const [imagesToBeDeleted, setImagesToBeDeleted] = useState<{imageId: number, keyImage: string}[]>([])
-  const [videosUploaded, setVideosUploaded] = useState<{ video: File; preview?: File }[]>([]);
+  const [pdfsToBeDeleted, setPdfsToBeDeleted] = useState<number[]>([]);
+  const [imagesToBeDeleted, setImagesToBeDeleted] = useState<
+    { imageId: number; keyImage: string }[]
+  >([]);
+  const [videosUploaded, setVideosUploaded] = useState<
+    { video: File; preview?: File }[]
+  >([]);
   const [mainImage, setMainImage] = useState<File | null>(null);
-  const [hasPostCalendar, setHasPostCalendar] = useState(formFields.calendarType === 'POST_SINGLE')
+  const [hasPostCalendar, setHasPostCalendar] = useState(
+    formFields.calendarType === 'POST_SINGLE',
+  );
   const [isPostCreated, setIsPostCreated] = useState(false);
   const [resultPostType, setResultPostType] = useState<PostType | null>(null);
   const [resultDeliveryType, setResultDeliveryType] =
@@ -95,7 +105,9 @@ export const NewPostForm = (props: NewPostFormProps) => {
   const [resultPostId, setResultPostId] = useState<number | null>(null);
   const [resultPrice, setResultPrice] = useState<number | null>(null);
   const [videoKeys, setVideoKeys] = useState<string[]>([]);
-  const [videoPreviewUploaded, setVideoPreviewUploaded] = useState<{ videoId: number; preview: File }[]>([]);
+  const [videoPreviewUploaded, setVideoPreviewUploaded] = useState<
+    { videoId: number; preview: File }[]
+  >([]);
 
   const { data: paymentType, isLoading: isPaymentTypeLoading } =
     useGetPaymentTypeQuery();
@@ -103,11 +115,14 @@ export const NewPostForm = (props: NewPostFormProps) => {
   const {
     data: templates,
     isLoading: isLoadingTemplates,
-    isSuccess: isSuccessGetTemplates
+    isSuccess: isSuccessGetTemplates,
   } = useGetTemplatesQuery();
 
   const { data: subcategories, isSuccess: isSuccessGetSubcategories } =
-    useGetSubcategoriesQuery({ id: formFields.template }, {skip: !formFields.template});
+    useGetSubcategoriesQuery(
+      { id: formFields.template },
+      { skip: !formFields.template },
+    );
 
   const { data: postTypes, isLoading: isLoadingPostTypes } =
     useGetPostTypesQuery();
@@ -119,7 +134,8 @@ export const NewPostForm = (props: NewPostFormProps) => {
   const [uploadMainImage] = useUploadMainImageMutation();
   const [deleteImageFromPost] = useDeleteImageFromPostMutation();
   const [deletePdfFromPost] = useDeletePdfFromPostMutation();
-  const { refetch: calendarSelectOptRefetch } = useCalendarsWithPostSelectQuery();
+  const { refetch: calendarSelectOptRefetch } =
+    useCalendarsWithPostSelectQuery();
 
   const [editPost, { isLoading: isEditLoading }] = useEditPostMutation();
   const [deleteMainImage] = useDeleteMainImageMutation();
@@ -130,10 +146,13 @@ export const NewPostForm = (props: NewPostFormProps) => {
   const [deleteVideo] = useDeleteVideoMutation();
   const [uploadVideoPreview] = useUploadVideoPreviewMutation();
 
-  const calendarOptions = useMemo(() => [
-    { label: CalendarType.GENERAL, value: 'GENERAL' },
-    { label: CalendarType.POST_SINGLE, value: 'POST_SINGLE' }
-  ], []);
+  const calendarOptions = useMemo(
+    () => [
+      { label: CalendarType.GENERAL, value: 'GENERAL' },
+      { label: CalendarType.POST_SINGLE, value: 'POST_SINGLE' },
+    ],
+    [],
+  );
 
   useEffect(() => {
     if (isPostCreated) {
@@ -221,7 +240,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
     postType: PostType,
     deliveryType: DeliveryType,
     paymentType: PaymentType,
-    price: number
+    price: number,
   ) => {
     try {
       const handleFinalActions = (success: boolean, message: string) => {
@@ -231,12 +250,11 @@ export const NewPostForm = (props: NewPostFormProps) => {
           onErrorFinalActions(message);
         }
       };
-  
+
       const uploadRequests: UploadRequest[] = [];
 
-      if(!mainImage && !formFields.image){
-        const request = deleteMainImage({ postId: id })
-        .catch((err) => {
+      if (!mainImage && !formFields.image) {
+        const request = deleteMainImage({ postId: id }).catch((err) => {
           console.log(err);
         });
         uploadRequests.push(request);
@@ -244,21 +262,27 @@ export const NewPostForm = (props: NewPostFormProps) => {
 
       if (imagesToBeDeleted.length > 0) {
         const imagesDelete = imagesToBeDeleted.map((image) =>
-          deleteImageFromPost({ postId: id, imageId: image.imageId, keyImage: image.keyImage })
-            .catch((err) => {
-              console.log(err);
-            })
+          deleteImageFromPost({
+            postId: id,
+            imageId: image.imageId,
+            keyImage: image.keyImage,
+          }).catch((err) => {
+            console.log(err);
+          }),
         );
         uploadRequests.push(...imagesDelete);
       }
 
       if (videosUploaded.length > 0) {
         const videoUploads = videosUploaded.map((video) =>
-          uploadVideo({ postId: id, file: video.video, preview: video?.preview })
-          .catch((error) => {
+          uploadVideo({
+            postId: id,
+            file: video.video,
+            preview: video?.preview,
+          }).catch((error) => {
             console.error(`Ошибка загрузки файла ${video.video.name}:`, error);
             return { error, file: video };
-          })
+          }),
         );
         uploadRequests.push(...videoUploads);
       }
@@ -268,7 +292,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
           deleteVideo({ postId: id, key: videoKey }).catch((error) => {
             console.error(`Ошибка удаления файла ${videoKey}:`, error);
             return { error };
-          })
+          }),
         );
         uploadRequests.push(...videoDeletes);
       }
@@ -278,11 +302,11 @@ export const NewPostForm = (props: NewPostFormProps) => {
           uploadVideoPreview(preview).catch((error) => {
             console.error(`Ошибка загрузки обложки видео:`, error);
             return { error };
-          })
+          }),
         );
         uploadRequests.push(...previews);
       }
-  
+
       if (images.length > 0) {
         const formData = new FormData();
         images.forEach((item) => formData.append('images', item));
@@ -295,7 +319,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
               if (err.data !== 'Successfully') {
                 throw new Error('Не удалось добавить фото для поста');
               }
-            })
+            }),
         );
       }
 
@@ -303,11 +327,11 @@ export const NewPostForm = (props: NewPostFormProps) => {
         const pdfsDeletes = pdfsToBeDeleted.map((pdfId) =>
           deletePdfFromPost({ postId: id, pdfId }).catch((err) => {
             console.log(err);
-          })
+          }),
         );
         uploadRequests.push(...pdfsDeletes);
       }
-  
+
       if (pdfs.length > 0) {
         const formData = new FormData();
         pdfs.forEach((item) => formData.append('pdf', item));
@@ -320,10 +344,10 @@ export const NewPostForm = (props: NewPostFormProps) => {
               if (err.data !== 'Successfully') {
                 throw new Error('Не удалось добавить pdf для поста');
               }
-            })
+            }),
         );
       }
-  
+
       if (mainImage) {
         const mainImageFormData = new FormData();
         mainImageFormData.append('mainImage', mainImage);
@@ -340,24 +364,31 @@ export const NewPostForm = (props: NewPostFormProps) => {
                 throw new Error('Не удалось добавить главное изображение');
               }
               setMainImage(null);
-            })
+            }),
         );
       }
-  
+
       const results = await Promise.allSettled(uploadRequests);
-  
+
       const errors = results.filter((res) => res.status === 'rejected');
       if (errors.length > 0) {
         console.error('Ошибки загрузки:', errors);
       }
-  
-      handleFinalActions(errors.length === 0, 'Не удалось загрузить некоторые файлы');
+
+      handleFinalActions(
+        errors.length === 0,
+        'Не удалось загрузить некоторые файлы',
+      );
     } catch (error) {
       console.error('Ошибка в процессе создания поста:', error);
       if (action === 'edit') {
-        onErrorFinalActions('Не удалось отредактировать объявление, попробуйте еще раз');
+        onErrorFinalActions(
+          'Не удалось отредактировать объявление, попробуйте еще раз',
+        );
       } else {
-        onErrorFinalActions('Не удалось добавить объявление, попробуйте еще раз');
+        onErrorFinalActions(
+          'Не удалось добавить объявление, попробуйте еще раз',
+        );
       }
     } finally {
       setIsLoadingPost(false);
@@ -424,7 +455,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
     const tempId = Number(new Date());
     newPostActions.setField({
       key: 'videos',
-      value: [...formFields.videos as VideoType[], { id: tempId , path: ''}],
+      value: [...(formFields.videos as VideoType[]), { id: tempId, path: '' }],
     });
   };
 
@@ -436,7 +467,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
   };
 
   const onDeleteVideo = (key: string, id: number) => {
-    setVideoKeys((prev) => [...prev, key]); 
+    setVideoKeys((prev) => [...prev, key]);
     const filteredVideo = (formFields.videos as VideoType[]).filter(
       (video) => video.id !== id,
     );
@@ -445,7 +476,9 @@ export const NewPostForm = (props: NewPostFormProps) => {
 
   const handlePreviewChange = (data: { videoId: number; preview: File }) => {
     setVideoPreviewUploaded((prev) => {
-      const existingIndex = prev.findIndex((item) => item.videoId === data.videoId);
+      const existingIndex = prev.findIndex(
+        (item) => item.videoId === data.videoId,
+      );
       if (existingIndex !== -1) {
         const updatedPreviews = [...prev];
         updatedPreviews[existingIndex] = data;
@@ -456,12 +489,19 @@ export const NewPostForm = (props: NewPostFormProps) => {
   };
 
   const handlePreviewRemove = (videoId: number) => {
-    setVideoPreviewUploaded((prev) => prev.filter((item) => item.videoId !== videoId));
+    setVideoPreviewUploaded((prev) =>
+      prev.filter((item) => item.videoId !== videoId),
+    );
   };
 
-  const onChangeVideoLink = (e: ChangeEvent<HTMLInputElement>, index: number) => {
+  const onChangeVideoLink = (
+    e: ChangeEvent<HTMLInputElement>,
+    index: number,
+  ) => {
     const value = e.target.value;
-    const updatedVideoLinks =formFields.videos.map((video, i) => i === index ? {...video, path: value} : video);
+    const updatedVideoLinks = formFields.videos.map((video, i) =>
+      i === index ? { ...video, path: value } : video,
+    );
     newPostActions.setField({
       key: 'videos',
       value: updatedVideoLinks,
@@ -476,21 +516,23 @@ export const NewPostForm = (props: NewPostFormProps) => {
     newPostActions.setField({ key: 'deliveryType', value });
   };
 
-const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
-  newPostActions.setField({ key: 'calendarType', value });
-  if(value === 'POST_SINGLE'){
-    setHasPostCalendar(true);
-  } else {
-    setHasPostCalendar(false);
-  }
-}
+  const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
+    newPostActions.setField({ key: 'calendarType', value });
+    if (value === 'POST_SINGLE') {
+      setHasPostCalendar(true);
+    } else {
+      setHasPostCalendar(false);
+    }
+  };
 
   const onRemoveImage = (imageId: number, keyImage: string) => {
-    const image = {imageId, keyImage}
-    setImagesToBeDeleted((prev) => [...prev, image]); 
-    const filteredImages = formFields.imagesSet.filter((image) => image.id !== imageId);
+    const image = { imageId, keyImage };
+    setImagesToBeDeleted((prev) => [...prev, image]);
+    const filteredImages = formFields.imagesSet.filter(
+      (image) => image.id !== imageId,
+    );
     newPostActions.setField({ key: 'imagesSet', value: filteredImages });
-  }
+  };
 
   // const onRemoveImage = (postId: number, imageId: number, keyImage: string) => {
   //   deleteImageFromPost({ postId, imageId, keyImage })
@@ -506,7 +548,7 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
   // };
 
   const onRemoveMainImage = () => {
-    setMainImage(null)
+    setMainImage(null);
     newPostActions.setField({
       key: 'image',
       value: null,
@@ -514,48 +556,48 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
   };
 
   const onRemovePDF = (pdfId: number) => {
-    setPdfsToBeDeleted((prev) => [...prev, pdfId]); 
+    setPdfsToBeDeleted((prev) => [...prev, pdfId]);
     const filteredPDF = formFields.pdfSet.filter((pdf) => pdf.id !== pdfId);
     newPostActions.setField({ key: 'pdfSet', value: filteredPDF });
   };
 
   const handleDownloadFile = async (file) => {
-      try {
-        const response = await fetch(
-          `${PERFORMER_SERVER_BASE}/api/downloadPdf?key=${file.path}`,
-          {
-            method: 'GET',
-            headers: {
-              'Content-Type': 'application/pdf',
-            },
-            credentials: 'include',
+    try {
+      const response = await fetch(
+        `${PERFORMER_SERVER_BASE}/api/downloadPdf?key=${file.path}`,
+        {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/pdf',
           },
-        );
-        const res = await response.blob();
-        if (res) {
-          const url = window.URL.createObjectURL(res);
-          const link = document.createElement('a');
-          link.href = url;
-          link.setAttribute('download', `file_${file.id}.pdf`);
-          document.body.appendChild(link);
-          link.click();
-          link.parentNode?.removeChild(link);
+          credentials: 'include',
+        },
+      );
+      const res = await response.blob();
+      if (res) {
+        const url = window.URL.createObjectURL(res);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', `file_${file.id}.pdf`);
+        document.body.appendChild(link);
+        link.click();
+        link.parentNode?.removeChild(link);
 
-          setTimeout(() => {
-            window.URL.revokeObjectURL(url);
-          }, 100);
-        } else {
-          throw new Error('Invalid response data');
-        }
-      } catch (e) {
-        dispatch(
-          addNotification({
-            message: 'Ошибка загрузки файла',
-            styles: 'ERROR',
-          }),
-        );
+        setTimeout(() => {
+          window.URL.revokeObjectURL(url);
+        }, 100);
+      } else {
+        throw new Error('Invalid response data');
       }
+    } catch (e) {
+      dispatch(
+        addNotification({
+          message: 'Ошибка загрузки файла',
+          styles: 'ERROR',
+        }),
+      );
     }
+  };
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -577,28 +619,30 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
       region: formFields.region,
       subcategory: formFields.subcategory,
       title: formFields.title,
-      videos: formFields.videos.map((video) => video.path).filter((path) => path.trim() !== ''),
+      videos: formFields.videos
+        .map((video) => video.path)
+        .filter((path) => path.trim() !== ''),
       calendarType: formFields.calendarType ?? 'GENERAL',
     };
 
     const isValid = validateForm();
-    if(!isValid){
+    if (!isValid) {
       setIsLoadingPost(false);
     }
 
     if (action === 'edit' && typeof postId === 'number' && isValid) {
       return editPost({ id: postId, ...dataToSend })
         .unwrap()
-        .then((res) =>{
-          calendarSelectOptRefetch()
+        .then((res) => {
+          calendarSelectOptRefetch();
           onPostCreated(
             res.id,
             res.postType,
             res.deliveryType,
             res.paymentType,
             res.price,
-          )}
-        )
+          );
+        })
         .catch((err) => {
           console.log(err);
           newPostActions.clearForm();
@@ -611,20 +655,20 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
         });
     }
 
-    if(isValid){
+    if (isValid) {
       createPost(dataToSend)
-      .unwrap()
-      .then((res) => {
-        calendarSelectOptRefetch();
-        onPostCreated(
-          res.id,
-          res.postType,
-          res.deliveryType,
-          res.paymentType,
-          res.price,
-        );
-      })
-      .catch((err) => console.log(err));
+        .unwrap()
+        .then((res) => {
+          calendarSelectOptRefetch();
+          onPostCreated(
+            res.id,
+            res.postType,
+            res.deliveryType,
+            res.paymentType,
+            res.price,
+          );
+        })
+        .catch((err) => console.log(err));
     }
   };
 
@@ -700,9 +744,10 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
       newErrors.title = 'Поле Описание обязательно для заполнения';
     }
     if (!mainImage && !formFields.image) {
-      newErrors.mainImage = 'Поле Главное фото поста обязательно для заполнения';
+      newErrors.mainImage =
+        'Поле Главное фото поста обязательно для заполнения';
     }
-    if(!formFields.price){
+    if (!formFields.price) {
       newErrors.price = 'Поле Цена в RUB обязательно для заполнения';
     }
 
@@ -741,11 +786,11 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
             <h3 className="boldText my-6">Варианты подкатегорий</h3>
             <div className="flex gap-x-2 flex-wrap mb-4">
               {isSuccessGetSubcategories && subcategories?.length > 0 && (
-              <SubcategoriesComponent 
-                subcategories={subcategories} 
-                onChangeSubCategory={onChangeSubCategory } 
-                selectedSubcategories={formFields.subcategory}
-              />
+                <SubcategoriesComponent
+                  subcategories={subcategories}
+                  onChangeSubCategory={onChangeSubCategory}
+                  selectedSubcategories={formFields.subcategory}
+                />
               )}
             </div>
             <Select
@@ -783,9 +828,9 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
               value={formFields.title}
             />
             <h3 className="boldText my-6">Фото</h3>
-            <div className='flex flex-col gap-3'>
+            <div className="flex flex-col gap-3">
               {formFields.image && (
-                <ImagePreview 
+                <ImagePreview
                   src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${formFields.image}`}
                   alt="main post image"
                   onRemove={onRemoveMainImage}
@@ -793,7 +838,7 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
                   height={100}
                 />
               )}
-              <InputImages 
+              <InputImages
                 name="photo"
                 onFilesChange={onChangeMainImage}
                 multiple={false}
@@ -802,8 +847,8 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
               />
               <div className="flex gap-x-2 flex-wrap w-full">
                 {formFields.imagesSet?.map((image) => (
-                  <ImagePreview 
-                    key={image.id} 
+                  <ImagePreview
+                    key={image.id}
                     src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${image.path}`}
                     alt="current post image"
                     onRemove={() => onRemoveImage(+image.id, image.path)}
@@ -812,52 +857,51 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
                   />
                 ))}
               </div>
-              <InputImages 
+              <InputImages
                 name="photo"
                 onFilesChange={onChangeImages}
                 multiple={true}
                 maxFileSizeMb={20}
                 label={'Фото (не более 20Mb):'}
               />
-
             </div>
-           
+
             <h3 className="boldText my-6">Загрузка видео файлов</h3>
-            <AddVideoInput 
+            <AddVideoInput
               name="videosUploaded"
               onFilesChange={setVideosUploaded}
               multiple={true}
               maxFileSizeMb={20}
             />
 
-            <VideosDisplayInForm 
+            <VideosDisplayInForm
               videos={formFields.videos.map((video, index) =>
-                typeof video === 'string' ? { id: index, path: video } : video
-              )} 
+                typeof video === 'string' ? { id: index, path: video } : video,
+              )}
               onDeleteVideo={onDeleteVideo}
-              onDeleteVideoLink={onDeleteVideoLink} 
-              onChangeVideoLink={onChangeVideoLink} 
+              onDeleteVideoLink={onDeleteVideoLink}
+              onChangeVideoLink={onChangeVideoLink}
               onAddVideoLink={addVideoLink}
               onPreviewChange={handlePreviewChange}
               onPreviewRemove={handlePreviewRemove}
               action={action}
             />
-            
+
             <h3 className="boldText my-6">Файлы</h3>
-            <InputPDF 
-              name={'pdf'} 
+            <InputPDF
+              name={'pdf'}
               multiple={true}
               onFilesChange={onChangePDF}
             />
-            <div className='flex flex-col gap-2'>
+            <div className="flex flex-col gap-2">
               {formFields.pdfSet?.map((pdf) => (
-                  <PDFPreview
-                    key={pdf.id}
-                    fileName={pdf.name}
-                    onRemove={() => onRemovePDF(Number(pdf.id))}
-                    onDownload={() => handleDownloadFile(pdf)}
-                  />
-                ))}
+                <PDFPreview
+                  key={pdf.id}
+                  fileName={pdf.name}
+                  onRemove={() => onRemovePDF(Number(pdf.id))}
+                  onDownload={() => handleDownloadFile(pdf)}
+                />
+              ))}
             </div>
             <>
               <h3 className="boldText my-6">Ценовые характеристики</h3>
@@ -887,8 +931,9 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
                 onChange={handleChangeNumber}
               /> */}
               <p className="smallText mb-2 text-iqGray">
-                *Цена, указанная в поле ниже, не будет учитываться в случае последующего создания специальных Тарифов. 
-                В качестве базовой цены будет взят тариф который выбрал пользователь.
+                *Цена, указанная в поле ниже, не будет учитываться в случае
+                последующего создания специальных Тарифов. В качестве базовой
+                цены будет взят тариф который выбрал пользователь.
               </p>
               <Input
                 placeholder="Цена в RUB"
@@ -944,7 +989,12 @@ const onChangeCalendarType = (value: 'GENERAL' | 'POST_SINGLE') => {
                 options={calendarOptions}
               />
             </>
-            {Object.keys(errors).length > 0 && <ErrorMessages errors={errors} isEdit={action === 'edit' && typeof postId === 'number'}/>}
+            {Object.keys(errors).length > 0 && (
+              <ErrorMessages
+                errors={errors}
+                isEdit={action === 'edit' && typeof postId === 'number'}
+              />
+            )}
             <Button
               isLoading={isLoadingPost}
               type="submit"

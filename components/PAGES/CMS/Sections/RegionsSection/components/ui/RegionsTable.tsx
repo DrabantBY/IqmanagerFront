@@ -6,7 +6,6 @@ import { headers } from '../model/headers';
 import { City } from '../model/types';
 import RegionRow from './RegionRow/RegionRow';
 
-
 const RegionsTable = () => {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
@@ -16,27 +15,32 @@ const RegionsTable = () => {
     size: rowsPerPage,
   });
 
-  const handleChangePage = (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number) => {
+  const handleChangePage = (
+    event: React.MouseEvent<HTMLButtonElement> | null,
+    newPage: number,
+  ) => {
     setPage(newPage);
   };
 
-  const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChangeRowsPerPage = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
   };
 
   return (
     <>
-    {isLoading ? (
-      <LoaderSmall />
-    ) : (
-      <UniversalTable
+      {isLoading ? (
+        <LoaderSmall />
+      ) : (
+        <UniversalTable
           headers={headers}
-          titleTable='Регионы'
-          ariaLable='Cities table'
+          titleTable="Регионы"
+          ariaLable="Cities table"
           labelRowsPerPage="Городов на странице"
           rows={Response.cities}
-          renderRow={(city) => <RegionRow city={city as City}/>}
+          renderRow={(city) => <RegionRow city={city as City} />}
           emptyRows={0}
           rowsPerPage={rowsPerPage}
           page={page}
@@ -45,7 +49,7 @@ const RegionsTable = () => {
           onPageChange={handleChangePage}
           onRowsPerPageChange={handleChangeRowsPerPage}
         />
-    )}
+      )}
     </>
   );
 };

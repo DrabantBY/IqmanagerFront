@@ -71,7 +71,7 @@ const FormikAreaSelectionField = (props: {
 
   const { setFieldValue } = useFormikContext();
   // DATA VERIFICATION ========================================
-  const validateCity = async (value:string) => {
+  const validateCity = async (value: string) => {
     if (citiesData && citiesData.data && citiesData.data.length > 0) {
       const cities = citiesData.data.map((i) => i.city.toLowerCase());
       if (cities.includes(value?.toLowerCase())) {
@@ -85,7 +85,7 @@ const FormikAreaSelectionField = (props: {
     return errorMessage;
   };
 
-  const validateRegion = async (value:string) => {
+  const validateRegion = async (value: string) => {
     if (regionsData && regionsData.data && regionsData.data.length > 0) {
       const regions = regionsData.data.map((i) => i.region.toLowerCase());
       if (regions.includes(value?.toLowerCase())) {
@@ -117,10 +117,10 @@ const FormikAreaSelectionField = (props: {
     if (name === 'country') {
       validateCountry(value);
     }
-    if(name === 'region') {
+    if (name === 'region') {
       validateRegion(value);
     }
-    if(name === 'city') {
+    if (name === 'city') {
       validateCity(value);
     }
   };
@@ -188,30 +188,28 @@ const FormikAreaSelectionField = (props: {
             )}
         </div>
       )}
-      {!regionMeta.error &&
-        country.value &&
-        region.value && (
-          <div className="w-full relative flex flex-col items-start mb-3">
-            <Field
-              component={CustomFormikInputField}
-              name={props.cityFieldName}
-              label={t('city')}
-              onChange={handleChange}
-              showIndicator={true}
-              tabIndex={1}
-            />
-            {city?.value?.length > 0 &&
-              !cityVerified &&
-              citiesData.data &&
-              citiesData.data.length > 0 && (
-                <AreaDropdown
-                  tabIndex={2}
-                  entries={citiesData.data}
-                  handleClickDropdownEntry={handleClickDropdownCity}
-                />
-              )}
-          </div>
-        )}
+      {!regionMeta.error && country.value && region.value && (
+        <div className="w-full relative flex flex-col items-start mb-3">
+          <Field
+            component={CustomFormikInputField}
+            name={props.cityFieldName}
+            label={t('city')}
+            onChange={handleChange}
+            showIndicator={true}
+            tabIndex={1}
+          />
+          {city?.value?.length > 0 &&
+            !cityVerified &&
+            citiesData.data &&
+            citiesData.data.length > 0 && (
+              <AreaDropdown
+                tabIndex={2}
+                entries={citiesData.data}
+                handleClickDropdownEntry={handleClickDropdownCity}
+              />
+            )}
+        </div>
+      )}
     </>
   );
 };

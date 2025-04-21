@@ -28,7 +28,12 @@ export interface Post {
   paymentType: PaymentType;
 }
 
-export type PostStatus = 'ON_MODERATION' | 'PUBLISHED' | 'DELETED' | 'HIDDEN' | 'DENIED';
+export type PostStatus =
+  | 'ON_MODERATION'
+  | 'PUBLISHED'
+  | 'DELETED'
+  | 'HIDDEN'
+  | 'DENIED';
 
 interface Coords {
   lat: number;
@@ -149,7 +154,7 @@ export const clearPosts =
       }),
     );
   };
-  export const fetchPosts =
+export const fetchPosts =
   (
     id: number,
     country: string,
@@ -211,7 +216,7 @@ export const clearPosts =
         URL += `&date=${encodeURIComponent(date)}`;
       }
       URL += `&order=${encodeURIComponent(sorting ? sorting : 'price,asc')}`;
-      
+
       const dataRes = await fetch(`${CLIENT_SERVER_BASE}${URL}`, {
         method: 'GET',
         credentials: 'include',

@@ -1,5 +1,5 @@
 export interface PaymentPerformerI {
-  orderId: number; 
+  orderId: number;
   orderName: string;
   dateOrder: Date;
   fullNamePerformer: string;

@@ -10,7 +10,7 @@ type ButtonStylesTypes =
   | 'GHOST'
   | 'ERROR';
 
-type ButtonSizeTypes = 'S' | 'M' | 'L' | 'XL' | "XXL";
+type ButtonSizeTypes = 'S' | 'M' | 'L' | 'XL' | 'XXL';
 
 interface Props {
   onClick?: (unknown) => void;
@@ -37,7 +37,6 @@ const Button = ({
   size,
   fullwidth = false,
   className,
-
 }: Props) => {
   return (
     <button

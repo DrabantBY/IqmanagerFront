@@ -7,9 +7,7 @@ import { DEFAULT_ADDRESS } from '../../../../../consts/ymaps';
 import { useGetPostByIdQuery } from '../../../../../store/api/iqmApi';
 import { setRouteDistance } from '../../../../../store/Geolocation/geolocationSlice';
 // import { addNotification } from '../../../../../store/Notifications/notificationsSlice';
-import {
-  DeliveryTypes,
-} from '../../../../../store/Posts/postByIdSlice';
+import { DeliveryTypes } from '../../../../../store/Posts/postByIdSlice';
 import { AppState } from '../../../../../store/store';
 // import { getGeoCoordsByAdress } from '../../../../../utils/getGeoCoordsByAdress/getGeoCoordsByAdress';
 // import GoogleMap from '../../../../GoogleMap/GoogleMap';
@@ -24,7 +22,9 @@ const AddressForm = () => {
   const { t } = useTranslation('modals');
   const dispatch = useDispatch();
 
-  const selectedEventID = useSelector((state: AppState) => state.selectedEvent.id);
+  const selectedEventID = useSelector(
+    (state: AppState) => state.selectedEvent.id,
+  );
 
   const { data: postData } = useGetPostByIdQuery(
     {
@@ -43,7 +43,6 @@ const AddressForm = () => {
   const [addresses, setAddresses] = useState<string[]>(() => {
     return values['address'];
   });
-
 
   // const [defaultCoords, setDefaultCoords] = useState<{ lat: number; lng: number }>(null);
   const { coordinates: defaultCoords } = useUserCoords();
@@ -68,7 +67,6 @@ const AddressForm = () => {
       setFieldValue('address', addresses);
     }
   }, [addresses, setFieldValue, values]);
-
 
   return (
     <>

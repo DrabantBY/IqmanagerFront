@@ -28,9 +28,7 @@ const ConfirmationForm = () => {
   );
 
   const locale = useRouter().locale;
-  const {
-    data: postData,
-  } = useGetPostByIdQuery({
+  const { data: postData } = useGetPostByIdQuery({
     id: formValues.postId,
     language: locale as LocalesEnum,
   });
@@ -256,20 +254,20 @@ const calculatePrice = (
     sum += postData.priceForDeliveryFix;
   }
 
-  if(postData.deliveryType === DeliveryTypes.FIXED_AND_PER_KILOMETER) {
+  if (postData.deliveryType === DeliveryTypes.FIXED_AND_PER_KILOMETER) {
     sum += postData.priceForDeliveryFix;
     sum += postData.priceForDeliveryKm * distance;
   }
 
   if (postData.deliveryType === DeliveryTypes.FIXED_PLUS_FIXED) {
-    if(distance <= postData.conditions.radius) {
+    if (distance <= postData.conditions.radius) {
       sum += postData.priceForDeliveryFix;
     } else {
       sum += postData.priceForDeliveryFix + postData.priceForDeliveryFix;
     }
   }
   if (postData.deliveryType === DeliveryTypes.FREE_LIMITED_FIXED) {
-    if(distance > postData.conditions.radius) {
+    if (distance > postData.conditions.radius) {
       sum += postData.priceForDeliveryFix;
     }
   }
@@ -286,7 +284,7 @@ const calculatePrice = (
   return Math.round(sum);
 };
 
-export type OrderFormValuesType = {
+export interface OrderFormValuesType {
   postId?: number;
   date?: {
     year: number;
@@ -310,4 +308,4 @@ export type OrderFormValuesType = {
   };
   address?: string[];
   distance?: string;
-};
+}

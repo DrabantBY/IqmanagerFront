@@ -14,17 +14,16 @@ import { useRouter } from 'next/router';
 const Footer = () => {
   const { t } = useTranslation<'footer'>('footer');
 
-
   const router = useRouter();
 
   return (
     <footer className="w-full">
       <div className="footer__container grid md:grid-cols-4 sm:grid-cols-[3_minmax(110px,_1fr)] md:justify-items-stretch sm:justify-items-stretch gap-x-1 xl:gap-y-12 md:gap-y-[38px] sm:gap-y-6 lg:p-[48px] md:p-[38px] sm:p-3 bg-white md:rounded-iqXL sm:rounded-iqM">
-
         {/* ✅ Логотип */}
         <Link
           href="/"
-          className="sm:row-start-3 sm:col-start-1 md:row-start-1 md:col-span-1 flex shrink-0 items-center cursor-pointer p-0 relative xl:w-[264px] xl:h-[66px] lg:w-[222px] lg:h-[55.5px] md:w-[153px] md:h-[38px] sm:w-[112px] sm:h-[28px]">
+          className="sm:row-start-3 sm:col-start-1 md:row-start-1 md:col-span-1 flex shrink-0 items-center cursor-pointer p-0 relative xl:w-[264px] xl:h-[66px] lg:w-[222px] lg:h-[55.5px] md:w-[153px] md:h-[38px] sm:w-[112px] sm:h-[28px]"
+        >
           <Image
             priority
             alt="iqmanager logo"

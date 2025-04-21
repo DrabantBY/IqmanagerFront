@@ -112,4 +112,3 @@ const FormicInputImage = forwardRef<HTMLInputElement, FormicInputImageProps>(
 );
 
 export default FormicInputImage;
-

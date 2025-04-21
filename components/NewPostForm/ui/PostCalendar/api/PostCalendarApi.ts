@@ -1,16 +1,18 @@
-import { performerApi } from "../../../../../store/api/performerApi";
-import { CalendarEventResponse } from "../../../../PAGES/Backoffice/Sections/CalendarSection/model/types/calendarEventTypes";
-import { NewEventDataPost } from "../model/types";
-
+import { performerApi } from '../../../../../store/api/performerApi';
+import { CalendarEventResponse } from '../../../../PAGES/Backoffice/Sections/CalendarSection/model/types/calendarEventTypes';
+import { NewEventDataPost } from '../model/types';
 
 const PostCalendarApi = performerApi.injectEndpoints({
   endpoints: (build) => ({
-    addNewPostCalendarEvent: build.mutation<string, {events: NewEventDataPost[], postId: number}>({
-      query({events, postId}) {
+    addNewPostCalendarEvent: build.mutation<
+      string,
+      { events: NewEventDataPost[]; postId: number }
+    >({
+      query({ events, postId }) {
         return {
           url: '/api/newCalendarEvent',
           method: 'POST',
-          params: {postId},
+          params: { postId },
           body: events,
           responseHandler: (res) => res.text(),
         };
@@ -26,11 +28,11 @@ const PostCalendarApi = performerApi.injectEndpoints({
       },
     }),
     getPostCalendar: build.query<CalendarEventResponse, { postId: number }>({
-      query({ postId, }) {
+      query({ postId }) {
         return {
           url: '/api/calendar',
           method: 'GET',
-          params: { postId }
+          params: { postId },
         };
       },
     }),
@@ -38,8 +40,8 @@ const PostCalendarApi = performerApi.injectEndpoints({
   overrideExisting: true,
 });
 
-export const { 
-  useAddNewPostCalendarEventMutation, 
-  useGetPostCalendarQuery, 
-  useDeletePostCalendarEventMutation 
+export const {
+  useAddNewPostCalendarEventMutation,
+  useGetPostCalendarQuery,
+  useDeletePostCalendarEventMutation,
 } = PostCalendarApi;

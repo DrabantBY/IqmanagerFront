@@ -22,9 +22,9 @@ const SearchPage = () => {
     postsPerPage,
     searchValue,
     sorting,
-    date
+    date,
   } = useSearchPageOptions();
-  
+
   const pageOptions = {
     sorting,
     currentPage,
@@ -33,7 +33,7 @@ const SearchPage = () => {
     minPrice,
     maxPrice,
     minStars,
-    date
+    date,
   };
   const { data, isLoading, error } = useSearchPostsQuery(
     {
@@ -44,7 +44,7 @@ const SearchPage = () => {
       minStars: minStars,
       quantity: postsPerPage,
       sortingType: sorting,
-      date
+      date,
     },
     {
       skip: !searchValue,
@@ -94,21 +94,19 @@ const useSearchPageOptions = () => {
       ? parseInt(parseURLQuery(router.query.perPage))
       : 10;
   });
-  const [sorting, setSorting] = useState<SortingOptions>(
-    () => {
-      const sortingOptions = [
-        'price,asc',
-        'price,desc',
-        'stars,asc',
-        'stars,desc',
-        'views,asc',
-        'views,desc',
-      ];
-      const value = parseURLQuery(router.query.order);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return sortingOptions.includes(value) ? (value as any) : 'price,asc';
-    },
-  );
+  const [sorting, setSorting] = useState<SortingOptions>(() => {
+    const sortingOptions = [
+      'price,asc',
+      'price,desc',
+      'stars,asc',
+      'stars,desc',
+      'views,asc',
+      'views,desc',
+    ];
+    const value = parseURLQuery(router.query.order);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return sortingOptions.includes(value) ? (value as any) : 'price,asc';
+  });
   const [minPrice, setMinPrice] = useState<number>(() => {
     const value = parseURLQuery(router.query.minPrice);
     return parseInt(value);
@@ -164,7 +162,7 @@ const useSearchPageOptions = () => {
     minPrice,
     minStars,
     maxPrice,
-    date
+    date,
   };
 };
 

@@ -24,7 +24,7 @@ export const ClientLayout = ({ children }: ILayoutProps) => {
       <MainWrapper>{children}</MainWrapper>
       <NotificationContainer />
       {/* <MobileBottomMenu /> */}
-      {!isCMSPage && (<DynamicFooter />)}
+      {!isCMSPage && <DynamicFooter />}
     </>
   );
 };

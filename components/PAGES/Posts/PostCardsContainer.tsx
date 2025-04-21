@@ -20,9 +20,12 @@ const PostCardsContainer = ({ posts, categoryId }: Props) => {
   const { isOpen, children: drawerChildrenContent } = useOrderDrawerState();
   const { setIsOrderDrawerOpen } = useOrderDrawerActions();
 
-  const toggleGlobalDrawer = useCallback((isOpen: boolean) => {
-    dispatch(setIsOrderDrawerOpen(isOpen));
-  }, [dispatch, setIsOrderDrawerOpen]);
+  const toggleGlobalDrawer = useCallback(
+    (isOpen: boolean) => {
+      dispatch(setIsOrderDrawerOpen(isOpen));
+    },
+    [dispatch, setIsOrderDrawerOpen],
+  );
 
   return (
     <div

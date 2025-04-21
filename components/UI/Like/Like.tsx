@@ -1,5 +1,5 @@
-import { HeartIcon } from "@heroicons/react/outline";
-import clsx from "clsx";
+import { HeartIcon } from '@heroicons/react/outline';
+import clsx from 'clsx';
 
 interface LikeProps {
   postInFavorites?: boolean;
@@ -7,7 +7,11 @@ interface LikeProps {
   id?: number;
 }
 
-export const Like: React.FC<LikeProps> = ({id, postInFavorites, handleLikeClick}) => {
+export const Like: React.FC<LikeProps> = ({
+  id,
+  postInFavorites,
+  handleLikeClick,
+}) => {
   return (
     <button
       className={clsx(
@@ -32,4 +36,4 @@ export const Like: React.FC<LikeProps> = ({id, postInFavorites, handleLikeClick}
       />
     </button>
   );
-}
+};

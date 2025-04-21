@@ -1,5 +1,13 @@
-import { cmsApi } from "../../../../../../../store/api/cmsApi";
-import { getAllSEOParamsI, SEOFilterParams, seoPostCreateDTO, seoPostUpdateDTO, ServerSEOFilteredResponse, ServerSEOResponse, SEOPost } from "../model/types";
+import { cmsApi } from '../../../../../../../store/api/cmsApi';
+import {
+  getAllSEOParamsI,
+  SEOFilterParams,
+  seoPostCreateDTO,
+  seoPostUpdateDTO,
+  ServerSEOFilteredResponse,
+  ServerSEOResponse,
+  SEOPost,
+} from '../model/types';
 
 const SEOTableApi = cmsApi.injectEndpoints({
   endpoints: (build) => ({
@@ -29,7 +37,10 @@ const SEOTableApi = cmsApi.injectEndpoints({
     filterSeoPost: build.mutation<ServerSEOFilteredResponse, SEOFilterParams>({
       query: (params) => {
         const filteredParams = Object.fromEntries(
-          Object.entries(params).filter(([_, value]) => value !== '' && value !== null && value !== undefined)
+          Object.entries(params).filter(
+            ([_, value]) =>
+              value !== '' && value !== null && value !== undefined,
+          ),
         );
 
         return {
@@ -47,7 +58,10 @@ const SEOTableApi = cmsApi.injectEndpoints({
       }),
     }),
 
-    updateSeoPost: build.mutation<void, { id: number; seoPostUpdateDTO: seoPostUpdateDTO }>({
+    updateSeoPost: build.mutation<
+      void,
+      { id: number; seoPostUpdateDTO: seoPostUpdateDTO }
+    >({
       query: ({ id, seoPostUpdateDTO }) => ({
         url: `/api/updateSeoPost/${id}`,
         method: 'PUT',
@@ -57,7 +71,7 @@ const SEOTableApi = cmsApi.injectEndpoints({
   }),
 });
 
-export const { 
+export const {
   useGetAllSEOPostsQuery,
   useCreateSeoPostMutation,
   useDeleteSeoPostByIdMutation,

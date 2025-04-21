@@ -1,7 +1,7 @@
-import { TemplateEnum } from "../../../../../Shared/types";
+import { TemplateEnum } from '../../../../../Shared/types';
 
 export interface AnnexI {
-  fullNamePerformer: string; 
+  fullNamePerformer: string;
   performerPhone: string;
   contractNumber: string;
   type: TemplateEnum;

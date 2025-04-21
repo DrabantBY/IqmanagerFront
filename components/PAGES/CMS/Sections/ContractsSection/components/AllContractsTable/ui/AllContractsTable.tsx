@@ -16,43 +16,51 @@ const AllContractsTable: React.FC = () => {
   const filteredContracts = cmsState.filteredContracts;
   const isContractFiltersApplied = cmsState.isContractFiltersApplied;
 
-  const { data: serverContractsResponse, isFetching } = useGetAllContractsQuery({
-    page,
-    size: rowsPerPage,
-  },
-  {
-    skip: isContractFiltersApplied,
-    refetchOnMountOrArgChange: true,
-  });
+  const { data: serverContractsResponse, isFetching } = useGetAllContractsQuery(
+    {
+      page,
+      size: rowsPerPage,
+    },
+    {
+      skip: isContractFiltersApplied,
+      refetchOnMountOrArgChange: true,
+    },
+  );
 
   const allContracts = serverContractsResponse?.contracts || [];
-  const totalContractsSize = isContractFiltersApplied ? (filteredContracts.size) : (serverContractsResponse?.size || 0);
+  const totalContractsSize = isContractFiltersApplied
+    ? filteredContracts.size
+    : serverContractsResponse?.size || 0;
 
-  const contracts = isContractFiltersApplied ? filteredContracts.contracts : allContracts;
+  const contracts = isContractFiltersApplied
+    ? filteredContracts.contracts
+    : allContracts;
 
-  const handleChangePage = (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number) => {
+  const handleChangePage = (
+    event: React.MouseEvent<HTMLButtonElement> | null,
+    newPage: number,
+  ) => {
     setPage(newPage);
   };
 
-  const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChangeRowsPerPage = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
   };
 
   return (
     <>
-      <ContractsFilterForm
-        rowsPerPage={rowsPerPage}
-        page={page}
-      />
+      <ContractsFilterForm rowsPerPage={rowsPerPage} page={page} />
       {isFetching ? (
         <LoaderSmall />
       ) : (
         <>
           <UniversalTable
             headers={headers}
-            titleTable='Договоры'
-            ariaLable='contracts table'
+            titleTable="Договоры"
+            ariaLable="contracts table"
             labelRowsPerPage="Договоров на странице"
             rows={contracts}
             renderRow={(contract) => <ContractRow contract={contract} />}
@@ -64,10 +72,7 @@ const AllContractsTable: React.FC = () => {
             onPageChange={handleChangePage}
             onRowsPerPageChange={handleChangeRowsPerPage}
           />
-          <OpenContractModal
-            page={page}
-            size={rowsPerPage}
-            />
+          <OpenContractModal page={page} size={rowsPerPage} />
         </>
       )}
     </>

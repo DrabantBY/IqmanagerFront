@@ -1,6 +1,9 @@
 import FormikSingleImageUploadField from '../../Formik/Fields/FormikSingleImageUploadField';
 import * as Yup from 'yup';
-import { FormStepType, PerformerDataFormsEnum } from '../model/types/performerDataTypes';
+import {
+  FormStepType,
+  PerformerDataFormsEnum,
+} from '../model/types/performerDataTypes';
 
 interface Props {
   debug?: boolean;

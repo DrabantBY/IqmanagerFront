@@ -29,7 +29,7 @@ const UserRow: React.FC<UserRowProps> = ({ user, refetch }) => {
             addNotification({
               message: 'Статус Заказчика изменен',
               styles: 'SUCCESS',
-            })
+            }),
           );
         })
         .catch((err) => {
@@ -39,25 +39,25 @@ const UserRow: React.FC<UserRowProps> = ({ user, refetch }) => {
               addNotification({
                 message: 'Статус Заказчика изменен',
                 styles: 'SUCCESS',
-              })
+              }),
             );
           } else {
             dispatch(
               addNotification({
                 message: 'Произошла ошибка с изменением статуса Заказчика',
                 styles: 'ERROR',
-              })
+              }),
             );
           }
-        })
-      } catch(e){
-        dispatch(
-          addNotification({
-            message: 'Произошла ошибка с изменением статуса Заказчика',
-            styles: 'ERROR',
-          })
-        );
-      }
+        });
+    } catch (e) {
+      dispatch(
+        addNotification({
+          message: 'Произошла ошибка с изменением статуса Заказчика',
+          styles: 'ERROR',
+        }),
+      );
+    }
   };
 
   return (
@@ -66,15 +66,28 @@ const UserRow: React.FC<UserRowProps> = ({ user, refetch }) => {
       <TableCell>{user.phone ?? ''}</TableCell>
       <TableCell>{user.email ?? ''}</TableCell>
       <TableCell>
-        {(user.country ?? '') + ' ' + (user.region ?? '') + ' ' + (user.city ?? '')}
+        {(user.country ?? '') +
+          ' ' +
+          (user.region ?? '') +
+          ' ' +
+          (user.city ?? '')}
       </TableCell>
       <TableCell align="center">
         <Checkbox checked={Boolean(user.agent)} disabled />
       </TableCell>
       <TableCell>{user.web ?? ''}</TableCell>
       <TableCell align="center">
-        <Tooltip title={user.blocked ? 'Разблокировать заказчика' : 'Заблокировать заказчика'}>
-          <IconButton onClick={handleBlockClick} color={user.blocked ? 'secondary' : 'primary'}>
+        <Tooltip
+          title={
+            user.blocked
+              ? 'Разблокировать заказчика'
+              : 'Заблокировать заказчика'
+          }
+        >
+          <IconButton
+            onClick={handleBlockClick}
+            color={user.blocked ? 'secondary' : 'primary'}
+          >
             {user.blocked ? <LockIcon /> : <LockOpenIcon />}
           </IconButton>
         </Tooltip>
@@ -84,4 +97,3 @@ const UserRow: React.FC<UserRowProps> = ({ user, refetch }) => {
 };
 
 export default UserRow;
-

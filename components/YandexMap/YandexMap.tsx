@@ -1,4 +1,4 @@
-import { Map, Placemark  } from '@pbe/react-yandex-maps';
+import { Map, Placemark } from '@pbe/react-yandex-maps';
 import { useTranslation } from 'next-i18next';
 import { useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -29,17 +29,16 @@ export const YandexMap = ({
   const map = useRef(null);
 
   const dispatch = useDispatch();
-  const selectedRoute = useSelector((state: AppState) => state.selectedEvent.address);
-
-  const [originCoords] = useFetchPointCoords(
-    origin,
-    mode,
+  const selectedRoute = useSelector(
+    (state: AppState) => state.selectedEvent.address,
   );
 
-    const mapState = {
-      center: [defaultCoords?.latitude, defaultCoords?.longitude],
-      zoom: mode === 'POINT' ? 10 : 8,
-    };
+  const [originCoords] = useFetchPointCoords(origin, mode);
+
+  const mapState = {
+    center: [defaultCoords?.latitude, defaultCoords?.longitude],
+    zoom: mode === 'POINT' ? 10 : 8,
+  };
 
   const addRoute = (ymaps, addresses: string[]) => {
     if (ymaps) {
@@ -62,10 +61,12 @@ export const YandexMap = ({
         map.current.geoObjects.removeAll();
         map.current.geoObjects.add(multiRoute);
         multiRoute.model.events.add('requestsuccess', () => {
-          const distance = multiRoute.getActiveRoute().properties.get('distance');
+          const distance = multiRoute
+            .getActiveRoute()
+            .properties.get('distance');
           const distance_km = distance.value / 1000;
           dispatch(setRouteDistance(distance_km));
-        })
+        });
       } catch (e) {
         dispatch(
           addNotification({
@@ -112,7 +113,14 @@ export const YandexMap = ({
             mapStateAutoApply
           />
         )}
-        {mode === 'ROUTE' && <Routes ymaps={ymaps} mode={mode} addresses={addresses} addRoute={addRoute} />}
+        {mode === 'ROUTE' && (
+          <Routes
+            ymaps={ymaps}
+            mode={mode}
+            addresses={addresses}
+            addRoute={addRoute}
+          />
+        )}
       </Map>
     </>
   );

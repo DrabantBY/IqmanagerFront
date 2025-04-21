@@ -42,7 +42,9 @@ const PageHeader = ({
           </h2>
         </div>
       )}
-      <div className='breadcrumb__container w-full'>{breadcrumb && breadcrumb}</div>
+      <div className="breadcrumb__container w-full">
+        {breadcrumb && breadcrumb}
+      </div>
       <div className="pageHeader__container w-full xl:my-[100px] md:my-20 sm:my-[48px]">
         <h2
           className={clsx('title text-center mx-auto', { 'mt-3': breadcrumb })}

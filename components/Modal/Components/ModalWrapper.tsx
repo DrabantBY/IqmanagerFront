@@ -13,11 +13,13 @@ interface Props {
 
 const ModalWrapper = (props: Props) => {
   return (
-    <div data-id="MODALWRAPPER"
+    <div
+      data-id="MODALWRAPPER"
       className={clsx(
         {
           'max-w-full sm:px-4 md:px-12': props.shouldBeFullWidth,
-          'md:px-[30px] xl:px-[66px] 2xl:px-[110px] sm:w-full sm:rounded-iqXS': !props.shouldBeWide && !props.max,
+          'md:px-[30px] xl:px-[66px] 2xl:px-[110px] sm:w-full sm:rounded-iqXS':
+            !props.shouldBeWide && !props.max,
           'xl:w-4/6 md:w-full': props.shouldBeWide && !props.max,
           'py-16': props.extraYPadding,
           'flex-auto': props.isCanGrow,

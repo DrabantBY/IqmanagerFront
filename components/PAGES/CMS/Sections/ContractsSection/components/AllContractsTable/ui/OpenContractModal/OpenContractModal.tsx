@@ -8,15 +8,16 @@ import ContractData from './ContractData';
 import { useCheckDataContractMutation } from '../../api/AllContractsTableApi';
 import { LoaderMain } from '../../../../../../../../UI/Loaders/LoaderMain';
 
-type Props = {
+interface Props {
   page: number;
   size: number;
 }
-const OpenContractModal: React.FC<Props> = ({page, size}) => {
+const OpenContractModal: React.FC<Props> = ({ page, size }) => {
   const dispatch = useDispatch();
   const cmsState = useSelector((state: AppState) => state.CMS);
   const openContractId = cmsState.openContractId;
-  const [checkDataContract, { data, isLoading, error }] = useCheckDataContractMutation();
+  const [checkDataContract, { data, isLoading, error }] =
+    useCheckDataContractMutation();
   const [isDialogOpen, setDialogOpen] = useState(false);
 
   const handleDialogClose = () => {
@@ -60,7 +61,7 @@ const OpenContractModal: React.FC<Props> = ({page, size}) => {
           {isLoading && <LoaderMain />}
           {error && <p>Ошибка: {(error as Error).message}</p>}
           {data && (
-            <ContractData 
+            <ContractData
               page={page}
               size={size}
               contract={data}

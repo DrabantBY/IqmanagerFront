@@ -60,7 +60,9 @@ export const notificationsSlice = createSlice({
 
   extraReducers: (builder) => {
     builder.addCase(HYDRATE, (state, action) => {
-      const payload = (action as { payload?: { notifications?: NotificationsState } }).payload;
+      const payload = (
+        action as { payload?: { notifications?: NotificationsState } }
+      ).payload;
       if (!payload?.notifications) return;
 
       return {

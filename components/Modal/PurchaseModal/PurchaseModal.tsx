@@ -27,7 +27,7 @@ interface PurchaseModalProps {
   basketItemData?: IBasketItem;
 }
 
-const PurchaseModal = ({ basketItemData }:PurchaseModalProps) => {
+const PurchaseModal = ({ basketItemData }: PurchaseModalProps) => {
   // const basketItemData = useSelector(
   //   (state: AppState) => state.modal.data.orderData,
   // );
@@ -144,7 +144,7 @@ const formatData = (basketItem: IBasketItem, locale: LocalesEnum) => {
     data.push({
       title: 'Начало',
       values: [
-        new Date(basketItem.dateEvent * 1000).toLocaleString()
+        new Date(basketItem.dateEvent * 1000).toLocaleString(),
         // basketItem.dateEvent.toLocaleString()
         // formatEventDate({ dateEvent: basketItem.dateEvent, locale: locale }),
       ],
@@ -155,7 +155,7 @@ const formatData = (basketItem: IBasketItem, locale: LocalesEnum) => {
     data.push({
       title: 'Конец',
       values: [
-        new Date(dateTime * 1000).toLocaleString()
+        new Date(dateTime * 1000).toLocaleString(),
 
         // formatEventDate({
         //   dateEvent: basketItem.dateEvent + basketItem.duration * 60 * 60,
@@ -255,7 +255,7 @@ const getServices = (extra: ExtraType[]) => {
   return services;
 };
 
-type TariffType = {
+interface TariffType {
   name: string;
   price: number;
-};
+}

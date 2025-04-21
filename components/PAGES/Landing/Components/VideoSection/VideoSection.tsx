@@ -3,11 +3,10 @@ import clsx from 'clsx';
 export const VideoSection = () => {
   return (
     <section
-    className={clsx(
-      "bg-[url('/assets/redesigned/video_bg.png')] bg-[50%_0] bg-cover bg-no-repeat",
-      'lg:pt-[160px] md:pt-[130px] sm:pt-[48px] xl:pb-[100px] lg:pb-[80px] md:pb-[38px] sm:pb-[24px]'
-    )}
-    
+      className={clsx(
+        "bg-[url('/assets/redesigned/video_bg.png')] bg-[50%_0] bg-cover bg-no-repeat",
+        'lg:pt-[160px] md:pt-[130px] sm:pt-[48px] xl:pb-[100px] lg:pb-[80px] md:pb-[38px] sm:pb-[24px]',
+      )}
     >
       <div className="video__container">
         <div className="flex flex-col items-center justify-center">
@@ -20,17 +19,17 @@ export const VideoSection = () => {
             кейтеринга, ресторанов, банкетных залов, логистических и
             автотранспортных компаний, оформителей, фотографов, видеографов,
             владельцев специализированного оборудования и всех работников
-            индустрии развлечений напрямую <br/> с заказчиком
+            индустрии развлечений напрямую <br /> с заказчиком
           </h2>
           <video
-              controls
-              preload="auto"
-              poster="/assets/video/poster.jpg"
-              controlsList="nodownload"
-              className="sm:rounded-iqM md:rounded-iqL lg:rounded-iqXL sm:w-[320px] sm:h-[208px] md:w-[472px] md:h-[306px] lg:w-[632px] lg:h-[410px] xl:w-[872px] xl:h-[521px]"
-            >
-              <source src="/assets/video/IQmanager_video.mp4" type="video/mp4" />
-              Ваш браузер не поддерживает тег видео.
+            controls
+            preload="auto"
+            poster="/assets/video/poster.jpg"
+            controlsList="nodownload"
+            className="sm:rounded-iqM md:rounded-iqL lg:rounded-iqXL sm:w-[320px] sm:h-[208px] md:w-[472px] md:h-[306px] lg:w-[632px] lg:h-[410px] xl:w-[872px] xl:h-[521px]"
+          >
+            <source src="/assets/video/IQmanager_video.mp4" type="video/mp4" />
+            Ваш браузер не поддерживает тег видео.
           </video>
           {/* <iframe
             width="320"

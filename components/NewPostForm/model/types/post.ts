@@ -1,4 +1,11 @@
-import { ConditionsType, ExtraType, ImageType, PDFType, RatesAndServicesType, VideoType } from "../../../../store/Posts/postByIdSlice";
+import {
+  ConditionsType,
+  ExtraType,
+  ImageType,
+  PDFType,
+  RatesAndServicesType,
+  VideoType,
+} from '../../../../store/Posts/postByIdSlice';
 
 export interface Category {
   id: number;
@@ -23,10 +30,9 @@ export type DeliveryType =
   | 'FIXED_PLUS_FIXED';
 
 export enum CalendarType {
-    GENERAL = 'Общий календарь Исполнителя',
-    POST_SINGLE = 'Специальный календарь для объявления'
-  }
-
+  GENERAL = 'Общий календарь Исполнителя',
+  POST_SINGLE = 'Специальный календарь для объявления',
+}
 
 export interface PostSchema {
   name: string;
@@ -67,15 +73,16 @@ export interface PostSchemaResponse extends PostSchema {
 
 export interface ExtraNewPostSchema
   extends PerformerExtraType,
-  PerformerConditionsType {
-  ratesAndServices?: {
-    [id: string]: {
+    PerformerConditionsType {
+  ratesAndServices?: Record<
+    string,
+    {
       name: string;
       price: number;
       id?: number;
       image?: string;
-    };
-  }
+    }
+  >;
 }
 
 export interface Errors {
@@ -96,7 +103,10 @@ export interface Errors {
   city?: string;
 }
 
-export type PerformerRatesAndServicesType = Omit<RatesAndServicesType, 'id' | 'image'>
+export type PerformerRatesAndServicesType = Omit<
+  RatesAndServicesType,
+  'id' | 'image'
+>;
 export type PerformerExtraType = Omit<ExtraType, 'id' | 'ratesAndServices'>;
 export type PerformerConditionsType = Omit<ConditionsType, 'id'>;
 
@@ -130,7 +140,6 @@ interface ErrorResponse {
 }
 
 type VoidResponse = void | { data: void };
-
 
 export type UploadRequest =
   | Promise<UploadVideoResponse | ErrorResponse | VoidResponse>

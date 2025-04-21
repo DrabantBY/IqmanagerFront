@@ -1,11 +1,15 @@
-import {HandIcon} from "@heroicons/react/outline";
+import { HandIcon } from '@heroicons/react/outline';
 import { useFormikContext } from 'formik';
 import { useTranslation } from 'next-i18next';
 import Image from 'next/image';
 import React, { ChangeEvent, ReactNode, useRef, useState } from 'react';
 import LoaderAbsolute from '../../../UI/Loaders/LoaderAbsolute';
 
-export const isImage = (file: File, name: string, callback: ({ name, message } : { name: string; message: string })=>void) => {
+export const isImage = (
+  file: File,
+  name: string,
+  callback: ({ name, message }: { name: string; message: string }) => void,
+) => {
   if (file.size === 0) {
     callback({ name, message: 'Это не изображение!' });
     throw new Error('Not an image');
@@ -150,7 +154,7 @@ const FormikSingleImageUploadField = ({
   return (
     <>
       <div className="boldText mb-6">{label}</div>
-      <p className='smallText mb-3'>{description}</p>
+      <p className="smallText mb-3">{description}</p>
       {children}
       <canvas className="h-0 w-0" ref={resizerCanvasRef} />
       {(image.length < 1 || imageLoading) && (

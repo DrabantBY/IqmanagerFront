@@ -79,8 +79,8 @@ export const getServerSideProps = wrapper.getServerSideProps(
         : 0;
       const page = Number(parseURLQuery(query.page, '0'))
         ? Number(parseURLQuery(query.page, '0'))
-        : 0;      
-      
+        : 0;
+
       // AREA =============================================================
       const country = parseURLQuery(query.country, 'Россия');
       const region = parseURLQuery(query.region, 'Москва и Московская обл.');
@@ -136,7 +136,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
         number,
         number,
         LocalesEnum,
-        string?
+        string?,
       ] = [
         id,
         country,
@@ -202,7 +202,7 @@ export type SortingOptions =
   | SORT_BY_VIEWS_UP
   | SORT_BY_VIEWS_DOWN;
 
-export type PostsPageOptionsType = {
+export interface PostsPageOptionsType {
   id?: number;
   currentPage: number;
   sorting?: SortingOptions;
@@ -215,4 +215,4 @@ export type PostsPageOptionsType = {
   minStars: number;
   quantity: number;
   date?: string;
-};
+}

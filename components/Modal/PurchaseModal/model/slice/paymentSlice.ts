@@ -11,7 +11,6 @@ interface Payload<T extends keyof PaymentNotification> {
   value: PaymentNotification[T];
 }
 
-
 const payment = buildSlice({
   name: 'payment',
   initialState,

@@ -38,15 +38,16 @@ const CategoriesPageContainer = ({ categoriesList }: Props) => {
       {categoriesList && categoriesList.length > 0 && (
         <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
           <div className="categories__container">
-            <div 
+            <div
               className={clsx(
                 'w-full',
                 'grid grid-cols-2 gap-x-[15px] gap-y-[24px]',
                 'md:grid-cols-3 md:gap-x-[60px] md:gap-y-[40px]',
                 'lg:grid-cols-4 lg:gap-x-[53px] lg:gap-y-[40px]',
                 'xl:grid-cols-5 xl:gap-x-[24px] xl:gap-y-[48px]',
-                'justify-items-center items-center'
-              )}>
+                'justify-items-center items-center',
+              )}
+            >
               {categoriesList.map((category) => (
                 <CategoryCard
                   key={`category-${category.id}-card`}

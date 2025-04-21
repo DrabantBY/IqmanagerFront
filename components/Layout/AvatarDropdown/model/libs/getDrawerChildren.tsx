@@ -1,11 +1,11 @@
-import { ReactNode } from "react";
-import LoginFormGeneral from "../../../../Modal/Auth/LoginForm/LoginFormGeneral";
-import ProceedPerformerRegistrationForm from "../../../../Modal/Auth/ProceedRegistrationForm/ProceedPerformerRegistrationForm";
-import ProceedRegistrationForm from "../../../../Modal/Auth/ProceedRegistrationForm/ProceedRegistrationForm";
-import RegistrationFormGeneral from "../../../../Modal/Auth/RegistrationForm/RegistrationFormGeneral";
-import PerformerResetPassword from "../../../../Modal/Auth/ResetPassword/PerformerResetPassword/PerformerResetPassword";
-import ResetPassword from "../../../../Modal/Auth/ResetPassword/ResetPassword";
-import Request from "../../../../Modal/RequestModal/RequestModal";
+import { ReactNode } from 'react';
+import LoginFormGeneral from '../../../../Modal/Auth/LoginForm/LoginFormGeneral';
+import ProceedPerformerRegistrationForm from '../../../../Modal/Auth/ProceedRegistrationForm/ProceedPerformerRegistrationForm';
+import ProceedRegistrationForm from '../../../../Modal/Auth/ProceedRegistrationForm/ProceedRegistrationForm';
+import RegistrationFormGeneral from '../../../../Modal/Auth/RegistrationForm/RegistrationFormGeneral';
+import PerformerResetPassword from '../../../../Modal/Auth/ResetPassword/PerformerResetPassword/PerformerResetPassword';
+import ResetPassword from '../../../../Modal/Auth/ResetPassword/ResetPassword';
+import Request from '../../../../Modal/RequestModal/RequestModal';
 
 type getDrawerChildren = (children: AvatarDrawerChildrenType) => ReactNode;
 
@@ -37,4 +37,4 @@ export const getDrawerChildren: getDrawerChildren = (children) => {
     default:
       return null;
   }
-}
+};

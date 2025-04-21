@@ -19,7 +19,6 @@ const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
   const [createPayment, { isLoading }] = useCreatePaymentMutation();
 
   const handlePayment = async () => {
-
     const key = nanoid();
     try {
       const result = await createPayment({
@@ -32,11 +31,17 @@ const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
         idempotenceKey: key,
         orderId: basketItem.id,
       }).unwrap();
-    if(result.confirmation.type === 'redirect' && result.status === 'pending') {
-      await paymentActions.setField({ key: 'transactionId', value: result.id });
-      localStorage.setItem('transactionId', result.id);
-      push(result.confirmation.confirmation_url);
-    }
+      if (
+        result.confirmation.type === 'redirect' &&
+        result.status === 'pending'
+      ) {
+        await paymentActions.setField({
+          key: 'transactionId',
+          value: result.id,
+        });
+        localStorage.setItem('transactionId', result.id);
+        push(result.confirmation.confirmation_url);
+      }
     } catch (error) {
       console.error('Ошибка при создании платежа:', error);
     }

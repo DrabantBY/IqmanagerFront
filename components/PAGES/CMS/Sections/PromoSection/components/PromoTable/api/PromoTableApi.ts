@@ -1,16 +1,15 @@
-import { cmsApi } from "../../../../../../../../store/api/cmsApi";
-import { promoDTOI, PromoI, PromoStatusI } from "../model/types";
-
+import { cmsApi } from '../../../../../../../../store/api/cmsApi';
+import { promoDTOI, PromoI, PromoStatusI } from '../model/types';
 
 const PromoTableApi = cmsApi.injectEndpoints({
   overrideExisting: true,
   endpoints: (build) => ({
     getAllPromo: build.query<PromoI[], void>({
-      query: () =>{ 
+      query: () => {
         return {
           url: 'api/getAllPromo',
           method: 'GET',
-        }; 
+        };
       },
     }),
     getPromoById: build.query<PromoI, number>({
@@ -25,7 +24,10 @@ const PromoTableApi = cmsApi.injectEndpoints({
         method: 'GET',
       }),
     }),
-    updatePromoById: build.mutation<PromoI, { id: number; promoDTO: promoDTOI }>({
+    updatePromoById: build.mutation<
+      PromoI,
+      { id: number; promoDTO: promoDTOI }
+    >({
       query: ({ id, promoDTO }) => ({
         url: `api/updatePromo/${id}`,
         method: 'PUT',
@@ -35,7 +37,7 @@ const PromoTableApi = cmsApi.injectEndpoints({
     addImageToPromo: build.mutation<void, { id: number; images: File[] }>({
       query: ({ id, images }) => {
         const formData = new FormData();
-        images.forEach(image => formData.append('images', image));
+        images.forEach((image) => formData.append('images', image));
 
         return {
           url: `api/addImageToPromo/${id}`,
@@ -44,7 +46,7 @@ const PromoTableApi = cmsApi.injectEndpoints({
         };
       },
     }),
-    addPromo: build.mutation<PromoI, {promoDTO: promoDTOI}>({
+    addPromo: build.mutation<PromoI, { promoDTO: promoDTOI }>({
       query: ({ promoDTO }) => ({
         url: 'api/addPromo',
         method: 'POST',
@@ -52,7 +54,7 @@ const PromoTableApi = cmsApi.injectEndpoints({
       }),
     }),
     addRulesToPromo: build.mutation<void, { id: number; rules }>({
-      query: ({ id, rules }) => {    
+      query: ({ id, rules }) => {
         return {
           url: `api/addRulesToPromo/${id}`,
           method: 'POST',

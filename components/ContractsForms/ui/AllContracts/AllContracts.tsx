@@ -1,9 +1,9 @@
-import { EmojiSadIcon } from "@heroicons/react/outline";
-import ErrorContainer from "../../../UI/Errors/ErrorContainer";
-import { useGetAllContractsQuery } from "../../../Modal/PerformerData/model/api/contractFormApi";
-import { LoaderSmall } from "../../../UI/Loaders/LoaderSmall";
-import PerformerContractCard from "../../../UI/PerformerContractCard/PerformerContractCard";
-import { useEffect } from "react";
+import { EmojiSadIcon } from '@heroicons/react/outline';
+import ErrorContainer from '../../../UI/Errors/ErrorContainer';
+import { useGetAllContractsQuery } from '../../../Modal/PerformerData/model/api/contractFormApi';
+import { LoaderSmall } from '../../../UI/Loaders/LoaderSmall';
+import PerformerContractCard from '../../../UI/PerformerContractCard/PerformerContractCard';
+import { useEffect } from 'react';
 
 interface AllContractsProps {
   getStatusMainContract: (arg: boolean) => void;
@@ -12,8 +12,17 @@ interface AllContractsProps {
 }
 
 const AllContracts = (props: AllContractsProps) => {
-  const { getStatusMainContract, shouldRefetch, setIsContractConfirmedByAdmin } = props;
-  const { data: allContracts, isLoading, error, refetch } = useGetAllContractsQuery(null, {
+  const {
+    getStatusMainContract,
+    shouldRefetch,
+    setIsContractConfirmedByAdmin,
+  } = props;
+  const {
+    data: allContracts,
+    isLoading,
+    error,
+    refetch,
+  } = useGetAllContractsQuery(null, {
     refetchOnMountOrArgChange: true,
   });
 
@@ -30,7 +39,11 @@ const AllContracts = (props: AllContractsProps) => {
   }, [shouldRefetch, refetch]);
 
   useEffect(() => {
-    if (setIsContractConfirmedByAdmin && allContracts?.length > 0 && allContracts?.some((contract) => contract.type === "Оформлен")) {
+    if (
+      setIsContractConfirmedByAdmin &&
+      allContracts?.length > 0 &&
+      allContracts?.some((contract) => contract.type === 'Оформлен')
+    ) {
       setIsContractConfirmedByAdmin(true);
     }
   }, [allContracts, setIsContractConfirmedByAdmin]);

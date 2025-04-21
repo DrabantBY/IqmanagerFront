@@ -1,23 +1,22 @@
-import { cmsApi } from "../../../../../../../../store/api/cmsApi";
-import { AdminI, AdminRoleI, ChangeAdminParams } from "../model/types";
-
+import { cmsApi } from '../../../../../../../../store/api/cmsApi';
+import { AdminI, AdminRoleI, ChangeAdminParams } from '../model/types';
 
 const AdminTableApi = cmsApi.injectEndpoints({
   endpoints: (build) => ({
     getAllAdmins: build.query<AdminI[], void>({
-      query: () =>{ 
+      query: () => {
         return {
           url: '/api/allAdmin',
           method: 'GET',
-        }; 
+        };
       },
     }),
     getAllRoles: build.query<AdminRoleI[], void>({
-      query: () =>{ 
+      query: () => {
         return {
           url: '/api/getAllRoles',
           method: 'GET',
-        }; 
+        };
       },
     }),
     getAdminRoles: build.query<AdminRoleI[], number>({
@@ -28,7 +27,7 @@ const AdminTableApi = cmsApi.injectEndpoints({
       }),
     }),
     changeAdminRole: build.mutation<string, ChangeAdminParams>({
-      query: (params) =>{ 
+      query: (params) => {
         return {
           url: '/api/changeAdminRole',
           method: 'POST',
@@ -36,24 +35,24 @@ const AdminTableApi = cmsApi.injectEndpoints({
           headers: {
             'Content-Type': 'application/json',
           },
-        }; 
+        };
       },
     }),
     deleteAdmin: build.mutation<string, number>({
       query: (adminId) => ({
         url: `/api/deleteAdmin/`,
         method: 'DELETE',
-        params: {adminId},
+        params: { adminId },
         responseHandler: (response) => response.text(),
       }),
     }),
   }),
 });
 
-export const { 
-   useGetAllAdminsQuery,
-   useGetAdminRolesQuery,
-   useGetAllRolesQuery,
-   useChangeAdminRoleMutation,
-   useDeleteAdminMutation,
+export const {
+  useGetAllAdminsQuery,
+  useGetAdminRolesQuery,
+  useGetAllRolesQuery,
+  useChangeAdminRoleMutation,
+  useDeleteAdminMutation,
 } = AdminTableApi;

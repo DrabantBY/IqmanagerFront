@@ -2,7 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
 import { LoaderMain } from '../../../../../../../UI/Loaders/LoaderMain';
-import { useChangeAdminRoleMutation, useGetAdminRolesQuery, useGetAllAdminsQuery, useGetAllRolesQuery } from '../../AdminsTable/api/AdminsTable';
+import {
+  useChangeAdminRoleMutation,
+  useGetAdminRolesQuery,
+  useGetAllAdminsQuery,
+  useGetAllRolesQuery,
+} from '../../AdminsTable/api/AdminsTable';
 import Checkbox from '@mui/material/Checkbox';
 import Button from '@mui/material/Button';
 import FormControlLabel from '@mui/material/FormControlLabel';
@@ -10,19 +15,24 @@ import { AdminI, AdminRoleEnum } from '../../AdminsTable/model/types';
 import { TextField } from '@mui/material';
 import { ADMIN_SERVER_BASE } from '../../../../../../../../consts/url';
 
-type UpdateAdminProps = {
+interface UpdateAdminProps {
   admin: AdminI;
   adminId: number;
   handleDialogClose: () => void;
-};
+}
 
 function UpdateAdmin({ admin, adminId, handleDialogClose }: UpdateAdminProps) {
   const dispatch = useDispatch();
 
-  const { data: rolesAdmin, isLoading: isLoadingAdminRoles, refetch: refetchAdminRolesById } = useGetAdminRolesQuery(adminId);
-  const { data: allRoles, isLoading: isLoadingAllRoles } = useGetAllRolesQuery();
+  const {
+    data: rolesAdmin,
+    isLoading: isLoadingAdminRoles,
+    refetch: refetchAdminRolesById,
+  } = useGetAdminRolesQuery(adminId);
+  const { data: allRoles, isLoading: isLoadingAllRoles } =
+    useGetAllRolesQuery();
   const [triggerChange, { isLoading: isSaving }] = useChangeAdminRoleMutation();
-  const {refetch} = useGetAllAdminsQuery();
+  const { refetch } = useGetAllAdminsQuery();
 
   const [selectedRoles, setSelectedRoles] = useState<number[]>([]);
   const [name, setName] = useState(admin.name ?? '');
@@ -51,10 +61,10 @@ function UpdateAdmin({ admin, adminId, handleDialogClose }: UpdateAdminProps) {
           const dataAdmin = {
             name,
             lastName,
-            phone
-          }
+            phone,
+          };
 
-         fetch(`${ADMIN_SERVER_BASE}/api/addAdminData?id=${adminId}`, {
+          fetch(`${ADMIN_SERVER_BASE}/api/addAdminData?id=${adminId}`, {
             method: 'POST',
             credentials: 'include',
             headers: {
@@ -63,18 +73,17 @@ function UpdateAdmin({ admin, adminId, handleDialogClose }: UpdateAdminProps) {
             },
             body: JSON.stringify(dataAdmin),
           });
-
         })
         .then(() => {
-            refetch();
-            refetchAdminRolesById();
-            dispatch(
-              addNotification({
-                message: 'Администратор успешно изменен',
-                styles: 'SUCCESS',
-              })
-            );
-            handleDialogClose();
+          refetch();
+          refetchAdminRolesById();
+          dispatch(
+            addNotification({
+              message: 'Администратор успешно изменен',
+              styles: 'SUCCESS',
+            }),
+          );
+          handleDialogClose();
         })
         .catch((err) => {
           if (err.data === 'Successfully changed role') {
@@ -82,9 +91,9 @@ function UpdateAdmin({ admin, adminId, handleDialogClose }: UpdateAdminProps) {
             refetchAdminRolesById();
             dispatch(
               addNotification({
-                message:  'Администратор успешно изменен',
+                message: 'Администратор успешно изменен',
                 styles: 'SUCCESS',
-              })
+              }),
             );
             handleDialogClose();
           } else {
@@ -92,7 +101,7 @@ function UpdateAdmin({ admin, adminId, handleDialogClose }: UpdateAdminProps) {
               addNotification({
                 message: 'Ошибка изменения администратора',
                 styles: 'ERROR',
-              })
+              }),
             );
           }
         });
@@ -101,7 +110,7 @@ function UpdateAdmin({ admin, adminId, handleDialogClose }: UpdateAdminProps) {
         addNotification({
           message: 'Ошибка изменения администратора',
           styles: 'ERROR',
-        })
+        }),
       );
     }
   };
@@ -154,7 +163,11 @@ function UpdateAdmin({ admin, adminId, handleDialogClose }: UpdateAdminProps) {
             ))}
           </div>
 
-          <Button variant='outlined' onClick={handleSubmitForm} disabled={isSaving}>
+          <Button
+            variant="outlined"
+            onClick={handleSubmitForm}
+            disabled={isSaving}
+          >
             Сохранить изменния
           </Button>
         </>

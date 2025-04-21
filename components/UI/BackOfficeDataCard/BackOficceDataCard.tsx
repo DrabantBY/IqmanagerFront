@@ -1,11 +1,10 @@
-import { CloseIcon } from "../Icons";
+import { CloseIcon } from '../Icons';
 
 export interface BackOficceDataItemProps {
   title: string;
   value?: string | number;
   children?: React.ReactNode;
 }
-
 
 export interface BackOficceDataCardContainerProps {
   data: BackOficceDataItemProps[];
@@ -14,11 +13,19 @@ export interface BackOficceDataCardContainerProps {
   disableDelete?: boolean;
 }
 
-export const BackOficceDataCard = ({ data, deleteEvent, id, disableDelete = false }: BackOficceDataCardContainerProps) => {
+export const BackOficceDataCard = ({
+  data,
+  deleteEvent,
+  id,
+  disableDelete = false,
+}: BackOficceDataCardContainerProps) => {
   return (
     <div className="relative w-full flex justify-evenly gap-x-4 gap-y-4 bg-white rounded-iqL p-6 pr-8 md:flex-row sm:flex-col sm:items-start">
       {data.map((item) => (
-        <div className="flex md:flex-col gap-y-3 items-center sm:flex-row gap-x-2" key={`${item.title}-${id}`}>
+        <div
+          className="flex md:flex-col gap-y-3 items-center sm:flex-row gap-x-2"
+          key={`${item.title}-${id}`}
+        >
           <h3 className="text flex justify-center items-center text-center rounded-iqM bg-iqGray text-iqDarkGray px-6 py-2">
             {item.title}
           </h3>
@@ -33,9 +40,7 @@ export const BackOficceDataCard = ({ data, deleteEvent, id, disableDelete = fals
         />
       )}
       {disableDelete && (
-        <CloseIcon
-          className="absolute top-3 right-6 cursor-not-allowed text-iqGray"
-        />
+        <CloseIcon className="absolute top-3 right-6 cursor-not-allowed text-iqGray" />
       )}
     </div>
   );

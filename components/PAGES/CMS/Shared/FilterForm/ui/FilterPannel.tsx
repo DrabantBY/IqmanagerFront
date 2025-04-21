@@ -8,9 +8,7 @@ export default function FilterPanel({ children, open, onToggle }) {
       <IconButton onClick={onToggle}>
         <FilterListIcon />
       </IconButton>
-      <Collapse in={open}>
-        {children}
-      </Collapse>
+      <Collapse in={open}>{children}</Collapse>
     </>
   );
 }

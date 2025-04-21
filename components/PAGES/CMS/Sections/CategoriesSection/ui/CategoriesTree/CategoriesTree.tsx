@@ -4,7 +4,6 @@ import { LoaderSmall } from '../../../../../../UI/Loaders/LoaderSmall';
 import { useGetAllCmsCategoriesQuery } from '../../api/cmsCategoriesApi';
 import { Category } from '../../model/types/Category';
 
-
 interface CategoriesTreeProps {
   parentId?: number;
   onSelectCategory: (category: Category) => void;
@@ -47,7 +46,7 @@ const CategoriesTree: React.FC<CategoriesTreeProps> = ({
   };
 
   if (isLoading) {
-    return <LoaderSmall/>;
+    return <LoaderSmall />;
   }
 
   return (
@@ -59,8 +58,8 @@ const CategoriesTree: React.FC<CategoriesTreeProps> = ({
         >
           <div
             className={clsx(
-              {'bg-iqBlue': selectedCategoryId === category.id },
-              {'bg-[#f8f8f8]': selectedCategoryId !== category.id },
+              { 'bg-iqBlue': selectedCategoryId === category.id },
+              { 'bg-[#f8f8f8]': selectedCategoryId !== category.id },
               'flex items-center  p-2 border-[1px] border-solid border-[#ddd] rounded-[4px] hover:bg-iqGray transition-colors',
             )}
             onClick={() => handleCategoryClick(category)}
@@ -79,9 +78,7 @@ const CategoriesTree: React.FC<CategoriesTreeProps> = ({
             )}
           </div>
           <div
-            className={clsx(
-              'overflow-hidden transition-all bg-[#f0f4f8] pl-4'
-            )}
+            className={clsx('overflow-hidden transition-all bg-[#f0f4f8] pl-4')}
           >
             {expandedCategories.includes(category.id) && !category.itsEnd && (
               <CategoriesTree

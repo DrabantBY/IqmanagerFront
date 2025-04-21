@@ -1,5 +1,5 @@
-import { OrderStatusEnum } from "../../../../../Basket/BasketPageContainer";
-import { TakeOrderStatus } from "../types/performerOrders";
+import { OrderStatusEnum } from '../../../../../Basket/BasketPageContainer';
+import { TakeOrderStatus } from '../types/performerOrders';
 
 export const mapOrderStatus = (status: OrderStatusEnum) => {
   switch (status) {

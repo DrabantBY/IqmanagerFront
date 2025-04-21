@@ -53,7 +53,14 @@ const CustomFormikPasswordField:
             data-id="password-input"
             disabled={disabled}
             className="inputField"
-            style={{ width: '100%', paddingRight: '8px', paddingLeft: '8px', outline: 'none', borderRadius: '10px', backgroundColor: '#F5F2F2'}}
+            style={{
+              width: '100%',
+              paddingRight: '8px',
+              paddingLeft: '8px',
+              outline: 'none',
+              borderRadius: '10px',
+              backgroundColor: '#F5F2F2',
+            }}
             type={showPassword && !disabled ? 'text' : 'password'}
             {...field}
             {...props}

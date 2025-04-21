@@ -1,34 +1,41 @@
-import { FormikValues } from "formik";
-import { useState } from "react";
-import { useDispatch } from "react-redux";
-import { addNotification } from "../../../store/Notifications/notificationsSlice";
-import { useGetPersonalPerformerDataQuery } from "../../PAGES/Backoffice/Sections/PersonalSection/PersonalPerformerForm/model/api/personalPerformerFormApi";
-import Button from "../../UI/Buttons/Button";
-import ErrorContainer from "../../UI/Errors/ErrorContainer";
-import { LoaderMain } from "../../UI/Loaders/LoaderMain";
-import { LoaderSmall } from "../../UI/Loaders/LoaderSmall";
-import FormikStepComponent from "../Formik/FormikStepComponent";
-import { FormikStepper } from "../Formik/FormikStepper";
-import GeneralDataForm from "./Forms/GeneralDataForm";
-import IndividualEntrepreneurForm from "./Forms/IndividualEntrepreneurForm";
-import LegalEntityForm from "./Forms/LegalEntityForm";
-import LegalStatusForm from "./Forms/LegalStatusForm";
-import OrganizationDirectorPassportDataForm from "./Forms/OrganizationDirectorPassportDataForm";
-import PassportDataForm from "./Forms/PassportDataForm";
-import PassportPhotosForm from "./Forms/PassportPhotoForm";
-import RegistrationINNForm from "./Forms/RegistrationINNForm";
-import SignatureForm from "./Forms/SignatureForm";
-import { useSendContractFormMutation } from "./model/api/contractFormApi";
-import { IPForms, LegalEntityForms, NaturalPersonForms, SelfemployedForms } from "./model/const/formsSteps";
-import { FilesKeys } from "./model/const/keys";
-import { FormStepType, LegalStatusEnum } from "./model/types/performerDataTypes";
-import { mapFormDataToLegalStatusKey } from "./model/utils/mapDataToLegalStatusKey";
-import { transformFormikValues } from "./model/utils/transformFormikValues";
+import { FormikValues } from 'formik';
+import { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { addNotification } from '../../../store/Notifications/notificationsSlice';
+import { useGetPersonalPerformerDataQuery } from '../../PAGES/Backoffice/Sections/PersonalSection/PersonalPerformerForm/model/api/personalPerformerFormApi';
+import Button from '../../UI/Buttons/Button';
+import ErrorContainer from '../../UI/Errors/ErrorContainer';
+import { LoaderMain } from '../../UI/Loaders/LoaderMain';
+import { LoaderSmall } from '../../UI/Loaders/LoaderSmall';
+import FormikStepComponent from '../Formik/FormikStepComponent';
+import { FormikStepper } from '../Formik/FormikStepper';
+import GeneralDataForm from './Forms/GeneralDataForm';
+import IndividualEntrepreneurForm from './Forms/IndividualEntrepreneurForm';
+import LegalEntityForm from './Forms/LegalEntityForm';
+import LegalStatusForm from './Forms/LegalStatusForm';
+import OrganizationDirectorPassportDataForm from './Forms/OrganizationDirectorPassportDataForm';
+import PassportDataForm from './Forms/PassportDataForm';
+import PassportPhotosForm from './Forms/PassportPhotoForm';
+import RegistrationINNForm from './Forms/RegistrationINNForm';
+import SignatureForm from './Forms/SignatureForm';
+import { useSendContractFormMutation } from './model/api/contractFormApi';
+import {
+  IPForms,
+  LegalEntityForms,
+  NaturalPersonForms,
+  SelfemployedForms,
+} from './model/const/formsSteps';
+import { FilesKeys } from './model/const/keys';
+import {
+  FormStepType,
+  LegalStatusEnum,
+} from './model/types/performerDataTypes';
+import { mapFormDataToLegalStatusKey } from './model/utils/mapDataToLegalStatusKey';
+import { transformFormikValues } from './model/utils/transformFormikValues';
 
-
-type PerformerDataModalProps = {
+interface PerformerDataModalProps {
   setIsVisibleContractForm?: React.Dispatch<React.SetStateAction<boolean>>;
-};
+}
 
 const PerformerContractForm = ({
   setIsVisibleContractForm,
@@ -40,7 +47,8 @@ const PerformerContractForm = ({
 
   const dispatch = useDispatch();
 
-  const [sendFormData, {isLoading: isSendContractLoading}] = useSendContractFormMutation();
+  const [sendFormData, { isLoading: isSendContractLoading }] =
+    useSendContractFormMutation();
 
   const {
     data: performerData,
@@ -93,9 +101,8 @@ const PerformerContractForm = ({
     IPName: '',
     address: performerData?.address || '',
     policy: '',
-    city: ''
+    city: '',
   };
-
 
   const steps: FormStepType[] = [
     GeneralDataForm({ debug }),
@@ -151,73 +158,73 @@ const PerformerContractForm = ({
   };
 
   if (isSendContractLoading) {
-    return <LoaderSmall />
+    return <LoaderSmall />;
   }
 
-    return (
-      <div className="p-6 flex flex-col items-center lg:w-1/2 md:w-3/4 sm:w-full bg-white rounded-iqXS">
-        <h3 className="subtitle font-bold mb-6 text-iqPurple">
-          Оформление договора онлайн
-        </h3>
+  return (
+    <div className="p-6 flex flex-col items-center lg:w-1/2 md:w-3/4 sm:w-full bg-white rounded-iqXS">
+      <h3 className="subtitle font-bold mb-6 text-iqPurple">
+        Оформление договора онлайн
+      </h3>
 
-        <FormikStepper
-          initialValues={{
-            ...initialValues,
-          }}
-          enableReinitialize={true}
-          onSubmit={(values) => handleSubmit(values)}
-        >
-          {steps
-            .filter((step) => {
-              switch (legalStatus) {
-                case LegalStatusEnum.INDIVIDUAL_ENTREPRENEUR:
-                  if (IPForms.includes(step.step)) {
-                    return true;
-                  } else {
-                    return false;
-                  }
-                case LegalStatusEnum.LEGAL_PERSON:
-                  if (LegalEntityForms.includes(step.step)) {
-                    return true;
-                  } else {
-                    return false;
-                  }
-                case LegalStatusEnum.NATURAL_PERSON:
-                  if (NaturalPersonForms.includes(step.step)) {
-                    return true;
-                  } else {
-                    return false;
-                  }
-                case LegalStatusEnum.SELF_EMPLOYED:
-                  if (SelfemployedForms.includes(step.step)) {
-                    return true;
-                  } else {
-                    return false;
-                  }
-                  break;
+      <FormikStepper
+        initialValues={{
+          ...initialValues,
+        }}
+        enableReinitialize={true}
+        onSubmit={(values) => handleSubmit(values)}
+      >
+        {steps
+          .filter((step) => {
+            switch (legalStatus) {
+              case LegalStatusEnum.INDIVIDUAL_ENTREPRENEUR:
+                if (IPForms.includes(step.step)) {
+                  return true;
+                } else {
+                  return false;
+                }
+              case LegalStatusEnum.LEGAL_PERSON:
+                if (LegalEntityForms.includes(step.step)) {
+                  return true;
+                } else {
+                  return false;
+                }
+              case LegalStatusEnum.NATURAL_PERSON:
+                if (NaturalPersonForms.includes(step.step)) {
+                  return true;
+                } else {
+                  return false;
+                }
+              case LegalStatusEnum.SELF_EMPLOYED:
+                if (SelfemployedForms.includes(step.step)) {
+                  return true;
+                } else {
+                  return false;
+                }
+                break;
 
-                default:
-                  break;
-              }
-            })
-            .map((step) => (
-              <FormikStepComponent
-                component={step.component}
-                stepHeader={step.header}
-                validationSchema={step.validationSchema}
-                key={`performer-modal-${step.header}`}
-              />
-            ))}
-        </FormikStepper>
-        <Button
-          type="button"
-          title="Отмена"
-          style="FANCY"
-          onClick={() => setIsVisibleContractForm(false)}
-          className="mt-8 ml-auto"
-        />
-      </div>
-    );
+              default:
+                break;
+            }
+          })
+          .map((step) => (
+            <FormikStepComponent
+              component={step.component}
+              stepHeader={step.header}
+              validationSchema={step.validationSchema}
+              key={`performer-modal-${step.header}`}
+            />
+          ))}
+      </FormikStepper>
+      <Button
+        type="button"
+        title="Отмена"
+        style="FANCY"
+        onClick={() => setIsVisibleContractForm(false)}
+        className="mt-8 ml-auto"
+      />
+    </div>
+  );
 };
 
 export default PerformerContractForm;

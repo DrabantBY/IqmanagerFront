@@ -91,7 +91,6 @@ const BasketPageContainer = () => {
     }
   }, [paymentNotificationStatus, handlePaymentNotification]);
 
-
   const panels: Panel[] = [
     {
       title: 'Все заказы',

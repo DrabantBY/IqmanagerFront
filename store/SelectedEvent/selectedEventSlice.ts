@@ -1,8 +1,7 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { Action, createSlice } from '@reduxjs/toolkit';
 import { HYDRATE } from 'next-redux-wrapper';
 import { ExtraType } from '../Posts/postByIdSlice';
-import { AppThunk } from '../store';
-import type { UnknownAction } from '@reduxjs/toolkit';
+import { AppState, AppThunk } from '../store';
 
 export interface SelectedEvent {
   id: number | null;
@@ -69,16 +68,17 @@ export const selectedEventSlice = createSlice({
 
   extraReducers: (builder) => {
     builder.addCase(HYDRATE, (state, action) => {
-      const payload = (action as { payload?: { selectedEvent?: SelectedEvent } }).payload;
-    
+      const payload = (
+        action as { payload?: { selectedEvent?: SelectedEvent } }
+      ).payload;
+
       if (!payload?.selectedEvent) return;
-    
+
       return {
         ...state,
         ...payload.selectedEvent,
       };
     });
-    
   },
 });
 

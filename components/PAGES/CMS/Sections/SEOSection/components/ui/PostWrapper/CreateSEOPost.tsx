@@ -36,18 +36,18 @@ function CreateSEOPost({ handleDialogClose }) {
         addNotification({
           message: 'SEO-пост успешно добавлен',
           styles: 'SUCCESS',
-        })
+        }),
       );
       resetForm();
     } catch (err) {
-      if(err.data === 'Successfully'){
+      if (err.data === 'Successfully') {
         dispatch(setSEOFormStatus(null));
         handleDialogClose();
         dispatch(
           addNotification({
             message: 'SEO-пост успешно добавлен',
             styles: 'SUCCESS',
-          })
+          }),
         );
         resetForm();
       } else {
@@ -55,7 +55,7 @@ function CreateSEOPost({ handleDialogClose }) {
           addNotification({
             message: 'Ошибка добавления SEO-поста',
             styles: 'ERROR',
-          })
+          }),
         );
       }
     }
@@ -71,15 +71,19 @@ function CreateSEOPost({ handleDialogClose }) {
         <Form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <Grid container spacing={2}>
             <Grid item xs={12}>
-              <FormicTextField name='postId' label='ID поста' />
+              <FormicTextField name="postId" label="ID поста" />
             </Grid>
 
             <Grid item xs={12}>
-              <FormicTextField name='description' label='Описание' />
+              <FormicTextField name="description" label="Описание" />
             </Grid>
 
             <Grid item xs={12}>
-              <Button type="submit" variant="contained" className="bg-slate-600">
+              <Button
+                type="submit"
+                variant="contained"
+                className="bg-slate-600"
+              >
                 Сохранить
               </Button>
             </Grid>
@@ -91,4 +95,3 @@ function CreateSEOPost({ handleDialogClose }) {
 }
 
 export default CreateSEOPost;
-

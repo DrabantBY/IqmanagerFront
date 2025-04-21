@@ -1,4 +1,8 @@
-import {  INNData, PassportData, PersonalData } from "../../../../../../../Modal/PerformerData/model/types/ContractFormSchema";
+import {
+  INNData,
+  PassportData,
+  PersonalData,
+} from '../../../../../../../Modal/PerformerData/model/types/ContractFormSchema';
 
 export interface BankData {
   bankAddress: string;

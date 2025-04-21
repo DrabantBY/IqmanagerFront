@@ -10,11 +10,14 @@ import {
   Typography,
   Grid,
   Divider,
-  Tooltip
+  Tooltip,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { AppState } from '../../../../../../store/store';
-import { useGetAdminsToControlRequestQuery, useLazyGetRequestByIdQuery } from '../api/requestsApi';
+import {
+  useGetAdminsToControlRequestQuery,
+  useLazyGetRequestByIdQuery,
+} from '../api/requestsApi';
 import { setOpenRequestId } from '../../../../../../store/CMS/cmsSlice';
 import { LoaderMain } from '../../../../../UI/Loaders/LoaderMain';
 import Download from '@mui/icons-material/Download';
@@ -25,7 +28,8 @@ const ShowRequest = () => {
   const dispatch = useDispatch();
   const cmsState = useSelector((state: AppState) => state.CMS);
   const openRequestId = cmsState.openRequestId;
-  const [getRequestById, { data, isLoading, error }] = useLazyGetRequestByIdQuery();
+  const [getRequestById, { data, isLoading, error }] =
+    useLazyGetRequestByIdQuery();
   const { data: admins } = useGetAdminsToControlRequestQuery();
   const [isDialogOpen, setDialogOpen] = useState(false);
   const [isImageDialogOpen, setImageDialogOpen] = useState(false);
@@ -48,13 +52,16 @@ const ShowRequest = () => {
 
   const handleDownloadFile = useCallback(async () => {
     try {
-      const response = await fetch(`${ADMIN_SERVER_BASE}/api/downloadPdf?key=${data.file}`, {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/pdf',
+      const response = await fetch(
+        `${ADMIN_SERVER_BASE}/api/downloadPdf?key=${data.file}`,
+        {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/pdf',
+          },
+          credentials: 'include',
         },
-        credentials: 'include',
-      });
+      );
 
       const res = await response.blob();
       if (res) {
@@ -77,7 +84,7 @@ const ShowRequest = () => {
         addNotification({
           message: 'Ошибка загрузки файла',
           styles: 'ERROR',
-        })
+        }),
       );
     }
   }, [data, dispatch]);
@@ -125,13 +132,25 @@ const ShowRequest = () => {
                 </Typography>
                 <Grid container spacing={3}>
                   <Grid item xs={12} sm={4}>
-                    {data.id && <Typography variant="body1"><strong>ID:</strong> {data.id}</Typography>}
+                    {data.id && (
+                      <Typography variant="body1">
+                        <strong>ID:</strong> {data.id}
+                      </Typography>
+                    )}
                   </Grid>
                   <Grid item xs={12} sm={4}>
-                    {data.name && <Typography variant="body1"><strong>Имя:</strong> {data.name}</Typography>}
+                    {data.name && (
+                      <Typography variant="body1">
+                        <strong>Имя:</strong> {data.name}
+                      </Typography>
+                    )}
                   </Grid>
                   <Grid item xs={12} sm={4}>
-                    {data.phone && <Typography variant="body1"><strong>Телефон:</strong> {data.phone}</Typography>}
+                    {data.phone && (
+                      <Typography variant="body1">
+                        <strong>Телефон:</strong> {data.phone}
+                      </Typography>
+                    )}
                   </Grid>
                 </Grid>
 
@@ -139,17 +158,27 @@ const ShowRequest = () => {
 
                 <Grid container spacing={3}>
                   <Grid item xs={12} sm={4}>
-                    {data.control && <Typography variant="body1"><strong>В работе у:</strong> {
-                                (() => {
-                                  const selectedAdmin = admins?.find((admin) => admin.id === data.control);
-                                  return selectedAdmin
-                                    ? `№ ${selectedAdmin.id} ${selectedAdmin.name ?? ''} ${selectedAdmin.lastName ?? ''}`
-                                    : 'Администратор не найден';
-                                })()
-                    }</Typography>}
+                    {data.control && (
+                      <Typography variant="body1">
+                        <strong>В работе у:</strong>{' '}
+                        {(() => {
+                          const selectedAdmin = admins?.find(
+                            (admin) => admin.id === data.control,
+                          );
+                          return selectedAdmin
+                            ? `№ ${selectedAdmin.id} ${selectedAdmin.name ?? ''} ${selectedAdmin.lastName ?? ''}`
+                            : 'Администратор не найден';
+                        })()}
+                      </Typography>
+                    )}
                   </Grid>
                   <Grid item xs={12} sm={4}>
-                    {data.dateOrder && <Typography variant="body1"><strong>Дата обращения:</strong> {new Date(data.dateOrder).toLocaleString() ?? ''}</Typography>}
+                    {data.dateOrder && (
+                      <Typography variant="body1">
+                        <strong>Дата обращения:</strong>{' '}
+                        {new Date(data.dateOrder).toLocaleString() ?? ''}
+                      </Typography>
+                    )}
                   </Grid>
                 </Grid>
 
@@ -157,31 +186,46 @@ const ShowRequest = () => {
 
                 <Grid container spacing={1}>
                   <Grid item xs={12} sm={12}>
-                    {data.comment && <Typography variant="body1"><strong>Текст обращения:</strong> {data.comment}</Typography>}
+                    {data.comment && (
+                      <Typography variant="body1">
+                        <strong>Текст обращения:</strong> {data.comment}
+                      </Typography>
+                    )}
                   </Grid>
 
-                    {data.image && (
-                        <Grid item xs={12} sm={12}>
-                          <Typography variant="body1"><strong>Изображение:</strong></Typography>
-                          <img 
-                            src={`${ADMIN_SERVER_BASE}/api/downloadImage?key=${data.image}`} 
-                            alt="Image" 
-                            className="rounded-md w-[300px] mt-5"
-                            onClick={() => handleImageClick(`${ADMIN_SERVER_BASE}/api/downloadImage?key=${data.image}`)} 
-                          />
-                        </Grid>
-                    )}
-                    {data.file && (
-                      <Grid item xs={12} sm={12}>
-                        <Typography variant="body1"><strong>Файл:</strong></Typography>
-                        <Tooltip title="Скачать файл">
-                          <IconButton aria-label="download" onClick={handleDownloadFile} size="small">
-                            <Download />
-                          </IconButton>
-                        </Tooltip>
-                      </Grid>
-                    )}
-
+                  {data.image && (
+                    <Grid item xs={12} sm={12}>
+                      <Typography variant="body1">
+                        <strong>Изображение:</strong>
+                      </Typography>
+                      <img
+                        src={`${ADMIN_SERVER_BASE}/api/downloadImage?key=${data.image}`}
+                        alt="Image"
+                        className="rounded-md w-[300px] mt-5"
+                        onClick={() =>
+                          handleImageClick(
+                            `${ADMIN_SERVER_BASE}/api/downloadImage?key=${data.image}`,
+                          )
+                        }
+                      />
+                    </Grid>
+                  )}
+                  {data.file && (
+                    <Grid item xs={12} sm={12}>
+                      <Typography variant="body1">
+                        <strong>Файл:</strong>
+                      </Typography>
+                      <Tooltip title="Скачать файл">
+                        <IconButton
+                          aria-label="download"
+                          onClick={handleDownloadFile}
+                          size="small"
+                        >
+                          <Download />
+                        </IconButton>
+                      </Tooltip>
+                    </Grid>
+                  )}
                 </Grid>
               </CardContent>
             </Card>
@@ -211,11 +255,11 @@ const ShowRequest = () => {
         </DialogTitle>
         <DialogContent>
           {selectedImage && (
-            <img 
-              src={selectedImage} 
-              alt={"Увеличенное изображение"}
+            <img
+              src={selectedImage}
+              alt={'Увеличенное изображение'}
               className="rounded-md w-[700px]"
-              />
+            />
           )}
         </DialogContent>
       </Dialog>

@@ -4,7 +4,11 @@ import { useRouter } from 'next/router';
 import { useCallback, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { adminRoles } from '../../../consts/adminRoles';
-import { ADMIN_SERVER_BASE, CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from '../../../consts/url';
+import {
+  ADMIN_SERVER_BASE,
+  CLIENT_SERVER_BASE,
+  PERFORMER_SERVER_BASE,
+} from '../../../consts/url';
 import { useDeviceDetect } from '../../../hooks/useDeviceDetect';
 import { headerSlice } from '../../../store/HeaderData/headerSlice';
 import { toggleModalOn } from '../../../store/Modal/modalSlice';
@@ -35,7 +39,7 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
   const { t } = useTranslation('common');
   const dispatch = useDispatch();
   const isMobile = useDeviceDetect();
-  const {push} = useRouter();
+  const { push } = useRouter();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
   const { isOpen, children: drawerChildrenContent } = useAvatarDrawerState();
@@ -48,7 +52,9 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
 
   const isUserPerformer = userRole === 'ROLE_PERFORMER';
   const isUserClient = userRole === 'ROLE_USER';
-  const isAdmin = Array.isArray(userRole) && userRole.some((role) => adminRoles.includes(role));
+  const isAdmin =
+    Array.isArray(userRole) &&
+    userRole.some((role) => adminRoles.includes(role));
 
   const userName = headerDataName || '';
   const userRoleString = isUserPerformer
@@ -61,12 +67,12 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
 
   const userDropdownTitle = `${userName} (${userRoleString})`;
 
-    const handleGlobalDrawer = useCallback(
-      (isOpen: boolean) => {
-        dispatch(setIsDrawerOpen(isOpen));
-      },
-      [dispatch, setIsDrawerOpen],
-    );
+  const handleGlobalDrawer = useCallback(
+    (isOpen: boolean) => {
+      dispatch(setIsDrawerOpen(isOpen));
+    },
+    [dispatch, setIsDrawerOpen],
+  );
 
   const handleLoginBtn = useCallback(() => {
     if (isMobile) {
@@ -87,7 +93,11 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
   }, [dispatch, isMobile, setIsDrawerOpen, setDrawerChildren]);
 
   const handleLogout = useCallback(async () => {
-    const baseURL = isUserPerformer ? `${PERFORMER_SERVER_BASE}` : isUserClient ? `${CLIENT_SERVER_BASE}` : `${ADMIN_SERVER_BASE}`;
+    const baseURL = isUserPerformer
+      ? `${PERFORMER_SERVER_BASE}`
+      : isUserClient
+        ? `${CLIENT_SERVER_BASE}`
+        : `${ADMIN_SERVER_BASE}`;
     try {
       const res = await fetch(`${baseURL}/api/logout`, {
         method: 'POST',
@@ -98,7 +108,7 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
         sessionStorage.removeItem('sessionLoggedIn');
         dispatch(headerSlice.actions.clearHeader());
         push('/');
-        document.cookie="userRole=; path=/; max-age=0";
+        document.cookie = 'userRole=; path=/; max-age=0';
       }
     } catch (error) {
       dispatch(addNotification({ message: t('error'), styles: 'ERROR' }));
@@ -148,34 +158,35 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
 
   if (isMobile) {
     return (
-        <Drawer
-          isOpen={isOpen}
-          isCloseOnBoxClick={headerDataName && !drawerChildrenContent ? true : false}
-          items={avatarItems}
-          directions={directions}
-          classNameBox={clsx(
-            drawerChildrenContent
-              ? 'bg-white rounded-t-iqM py-6 px-5 flex justify-center items-center relative'
-              : 'bg-iqPurple rounded-t-iqM flex justify-center items-center'
-          )}
-          classNameItem={clsx(
-            drawerChildrenContent
-              ? ''
-              : 'py-[10px] px-[10px] w-full text-white cursor-pointer text-center focus-within:text-transparent bg-iqGradient bg-clip-text'
-          )}
-          classNameTrigger={clsx(
-            'flex shrink-0 relative rounded-full bg-iqBg stroke-[#cccccc] stroke-2',
-            'hover:bg-iqPurple hover:stroke-[#6a11cb]',
-            'items-center justify-center cursor-pointer',
-            '2xl:h-10 2xl:w-10 h-9 w-9 transition-colors duration-200',
-            'focus-visible:outline-iqPurple outline-1'
-          )}
-          trigger={<UserIcon width={20} height={20} />}
-          toggleGlobalDrawer={handleGlobalDrawer}
-        >
-          {drawerChildrenContent && getDrawerChildren(drawerChildrenContent)}
-        </Drawer>
-
+      <Drawer
+        isOpen={isOpen}
+        isCloseOnBoxClick={
+          headerDataName && !drawerChildrenContent ? true : false
+        }
+        items={avatarItems}
+        directions={directions}
+        classNameBox={clsx(
+          drawerChildrenContent
+            ? 'bg-white rounded-t-iqM py-6 px-5 flex justify-center items-center relative'
+            : 'bg-iqPurple rounded-t-iqM flex justify-center items-center',
+        )}
+        classNameItem={clsx(
+          drawerChildrenContent
+            ? ''
+            : 'py-[10px] px-[10px] w-full text-white cursor-pointer text-center focus-within:text-transparent bg-iqGradient bg-clip-text',
+        )}
+        classNameTrigger={clsx(
+          'flex shrink-0 relative rounded-full bg-iqBg stroke-[#cccccc] stroke-2',
+          'hover:bg-iqPurple hover:stroke-[#6a11cb]',
+          'items-center justify-center cursor-pointer',
+          '2xl:h-10 2xl:w-10 h-9 w-9 transition-colors duration-200',
+          'focus-visible:outline-iqPurple outline-1',
+        )}
+        trigger={<UserIcon width={20} height={20} />}
+        toggleGlobalDrawer={handleGlobalDrawer}
+      >
+        {drawerChildrenContent && getDrawerChildren(drawerChildrenContent)}
+      </Drawer>
     );
   }
   return (

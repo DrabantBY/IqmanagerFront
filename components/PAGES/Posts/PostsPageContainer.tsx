@@ -27,7 +27,9 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
   const linkRegion = useCallback(
     () =>
       `${pageOptions.country ? `&country=${encodeURIComponent(pageOptions.country)}` : ''}${
-        pageOptions.region ? `&region=${encodeURIComponent(pageOptions.region)}` : ''
+        pageOptions.region
+          ? `&region=${encodeURIComponent(pageOptions.region)}`
+          : ''
       }${pageOptions.city ? `&city=${encodeURIComponent(pageOptions.city)}` : ''}`,
     [pageOptions.city, pageOptions.country, pageOptions.region],
   )();
@@ -58,13 +60,23 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
   const linkForPagination = useCallback(() => {
     const url = `/posts/${pageOptions.id}/page?perPage=${pageOptions.postsPerPage}&order=${encodeURIComponent(pageOptions.sorting)}${linkPriceRating}${linkRegion}`;
     return url;
-  }, [linkPriceRating, linkRegion, pageOptions.id, pageOptions.postsPerPage, pageOptions.sorting])();
+  }, [
+    linkPriceRating,
+    linkRegion,
+    pageOptions.id,
+    pageOptions.postsPerPage,
+    pageOptions.sorting,
+  ])();
 
   const linkForReset = useCallback(() => {
-    const url = `/posts/${pageOptions.id}/0?order=${encodeURIComponent('price,asc')}${userLocation &&
-      userLocation.country ? `&country=${encodeURIComponent(userLocation.country)}` : ''
+    const url = `/posts/${pageOptions.id}/0?order=${encodeURIComponent('price,asc')}${
+      userLocation && userLocation.country
+        ? `&country=${encodeURIComponent(userLocation.country)}`
+        : ''
     }${userLocation && userLocation.region ? `&region=${encodeURIComponent(userLocation.region)}` : ''}${
-      userLocation && userLocation.city ? `&city=${encodeURIComponent(userLocation.city)}` : ''
+      userLocation && userLocation.city
+        ? `&city=${encodeURIComponent(userLocation.city)}`
+        : ''
     }`;
     return url;
   }, [pageOptions.id, userLocation]);
@@ -72,7 +84,6 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
   useEffect(() => {
     const url = linkForReset();
     setResetLink(url);
-
   }, [linkForReset]);
 
   // ===============================================================
@@ -146,7 +157,10 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
               <PostCardsContainer categoryId={id} posts={posts} />
             )}
             {posts.postsList && posts.postsList.length === 0 && (
-              <ErrorContainer title={t('no-results-found')} icon={<SearchIcon />}>
+              <ErrorContainer
+                title={t('no-results-found')}
+                icon={<SearchIcon />}
+              >
                 <h2 className="title">Попробуйте изменить параметры поиска</h2>
               </ErrorContainer>
             )}
@@ -167,4 +181,3 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
 };
 
 export default PostsPageContainer;
-

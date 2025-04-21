@@ -1,4 +1,4 @@
-import {PencilAltIcon} from "@heroicons/react/outline";
+import { PencilAltIcon } from '@heroicons/react/outline';
 // import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -74,9 +74,13 @@ const LocationSelectionBar = ({
       setCurrentPageLocation(userLocation);
       router.push(
         `${linkForSorting}&order=${encodeURIComponent(pageOptions.sorting)}${
-          userLocation.country ? `&country=${encodeURIComponent(userLocation.country)}` : ''
+          userLocation.country
+            ? `&country=${encodeURIComponent(userLocation.country)}`
+            : ''
         }${userLocation.region ? `&region=${encodeURIComponent(userLocation.region)}` : ''}${
-          userLocation.city ? `&city=${encodeURIComponent(userLocation.city)}` : ''
+          userLocation.city
+            ? `&city=${encodeURIComponent(userLocation.city)}`
+            : ''
         }`,
       );
     }
@@ -90,10 +94,10 @@ const LocationSelectionBar = ({
 
   const location = useMemo(() => {
     return formatLocation(
-    userLocation.country,
-    userLocation.region,
-    userLocation.city,
-    )
+      userLocation.country,
+      userLocation.region,
+      userLocation.city,
+    );
   }, [userLocation]);
 
   return (

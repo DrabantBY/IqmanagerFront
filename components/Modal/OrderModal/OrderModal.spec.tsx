@@ -20,8 +20,6 @@ jest.mock('next/router', () => ({
   },
 }));
 
-
-
 //   // it("renders the modal", () => {
 //   //   render(<NewOrderModal />, { wrapper });
 //   //   expect(screen.getByRole(/form/)).toBeInTheDocument();

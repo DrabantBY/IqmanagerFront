@@ -9,7 +9,7 @@ export interface Filter {
   type?: string;
   placeholder?: string;
   component?: React.ElementType;
-  options?: Array<{ label: string | number; value: string | boolean | number }>;
+  options?: { label: string | number; value: string | boolean | number }[];
 }
 
 export interface FilterFormProps {

@@ -7,12 +7,11 @@ interface RegionRowProps {
 }
 
 const RegionRow: React.FC<RegionRowProps> = ({ city }) => {
-
   return (
     <>
-      <TableCell>{(city.cityName ?? '')}</TableCell>
-      <TableCell>{(city.regionName ?? '')}</TableCell>
-      <TableCell>{(city.countryName ?? '')}</TableCell>
+      <TableCell>{city.cityName ?? ''}</TableCell>
+      <TableCell>{city.regionName ?? ''}</TableCell>
+      <TableCell>{city.countryName ?? ''}</TableCell>
     </>
   );
 };

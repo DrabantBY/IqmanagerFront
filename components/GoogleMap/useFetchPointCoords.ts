@@ -73,16 +73,18 @@ export const useFetchPointCoords = (
       try {
         setLoading(true);
         const res = await fetch(getGeocodeURL(placeName));
-        const data = (await res.json());
+        const data = await res.json();
 
         if (res.ok) {
           setError(false);
-          const coords = data.response.GeoObjectCollection.featureMember.map((res) => {
-            return {
-              lat: res.GeoObject.Point.pos.split(' ')[1],
-              lng: res.GeoObject.Point.pos.split(' ')[0],
-            };
-          })[0];
+          const coords = data.response.GeoObjectCollection.featureMember.map(
+            (res) => {
+              return {
+                lat: res.GeoObject.Point.pos.split(' ')[1],
+                lng: res.GeoObject.Point.pos.split(' ')[0],
+              };
+            },
+          )[0];
           setOriginCoords(coords);
         } else {
           setError(true);

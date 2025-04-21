@@ -5,16 +5,22 @@ import * as Yup from 'yup';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
-import { useGetSeoPostByIdQuery, useUpdateSeoPostMutation } from '../../api/SEOTableApi';
+import {
+  useGetSeoPostByIdQuery,
+  useUpdateSeoPostMutation,
+} from '../../api/SEOTableApi';
 import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
-import { setSelectedSEOPost, setSEOFormStatus } from '../../../../../../../../store/CMS/cmsSlice';
+import {
+  setSelectedSEOPost,
+  setSEOFormStatus,
+} from '../../../../../../../../store/CMS/cmsSlice';
 import FormicTextField from '../../../../../Shared/Formic/FormicTextField';
 import { LoaderSmall } from '../../../../../../../UI/Loaders/LoaderSmall';
 
-type UpdateSEOPostProps = {
+interface UpdateSEOPostProps {
   id: number;
   handleDialogClose: () => void;
-};
+}
 
 const validationSchema = Yup.object({
   link: Yup.string(),
@@ -26,19 +32,32 @@ const validationSchema = Yup.object({
 
 function UpdateSEOPost({ id, handleDialogClose }: UpdateSEOPostProps) {
   const dispatch = useDispatch();
-  const { data: seoPost, isLoading, refetch: refetchSeoPost } = useGetSeoPostByIdQuery(id);
+  const {
+    data: seoPost,
+    isLoading,
+    refetch: refetchSeoPost,
+  } = useGetSeoPostByIdQuery(id);
   const [updateSeoPost] = useUpdateSeoPostMutation();
 
   const handleSubmitForm = async (values, { resetForm }) => {
     try {
       const { link, description, turbo, uploadMode, uploadStatus } = values;
 
-      await updateSeoPost({ id, seoPostUpdateDTO: { link, description, turbo, uploadMode, uploadStatus } }).unwrap();
+      await updateSeoPost({
+        id,
+        seoPostUpdateDTO: {
+          link,
+          description,
+          turbo,
+          uploadMode,
+          uploadStatus,
+        },
+      }).unwrap();
       dispatch(
         addNotification({
           message: 'SEO-пост успешно изменен',
           styles: 'SUCCESS',
-        })
+        }),
       );
 
       refetchSeoPost();
@@ -47,12 +66,12 @@ function UpdateSEOPost({ id, handleDialogClose }: UpdateSEOPostProps) {
       handleDialogClose();
       resetForm();
     } catch (err) {
-      if(err.data === 'Successfully'){
+      if (err.data === 'Successfully') {
         dispatch(
           addNotification({
             message: 'SEO-пост успешно изменен',
             styles: 'SUCCESS',
-          })
+          }),
         );
         refetchSeoPost();
         dispatch(setSEOFormStatus(null));
@@ -64,7 +83,7 @@ function UpdateSEOPost({ id, handleDialogClose }: UpdateSEOPostProps) {
           addNotification({
             message: 'Ошибка изменения SEO-поста',
             styles: 'ERROR',
-          })
+          }),
         );
       }
     }
@@ -80,56 +99,62 @@ function UpdateSEOPost({ id, handleDialogClose }: UpdateSEOPostProps) {
 
   return (
     <>
-    {isLoading ? (
-      <LoaderSmall />
-    ) : (
-      <article className="bg-white rounded-sm p-5">
-            <Formik
-              enableReinitialize
-              initialValues={initialValues}
-              validationSchema={validationSchema}
-              onSubmit={handleSubmitForm}
-            >
-              {({ handleSubmit}) => (
-                <Form onSubmit={handleSubmit} className="flex flex-col gap-3">
-                  <Grid container spacing={2}>
-                    <Grid item xs={12}>
-                      <Typography>Информация о SEO-посте</Typography>
-                    </Grid>
-
-                    <Grid item xs={12}>
-                      <FormicTextField name='link' label='Ссылка' />
-                    </Grid>
-
-                    <Grid item xs={12}>
-                      <FormicTextField name='description' label='Описание' />
-                    </Grid>
-
-                    <Grid item xs={12}>
-                      <FormicTextField name='turbo' label='Турбо' />
-                    </Grid>
-
-                    <Grid item xs={12}>
-                      <FormicTextField name='uploadMode' label='Режим загрузки' />
-                    </Grid>
-
-                    <Grid item xs={12}>
-                      <FormicTextField name='uploadStatus' label='Статус загрузки' />
-                    </Grid>
-
-                    <Grid item xs={12}>
-                      <Button type="submit" variant="contained" className="bg-slate-600">
-                        Сохранить
-                      </Button>
-                    </Grid>
+      {isLoading ? (
+        <LoaderSmall />
+      ) : (
+        <article className="bg-white rounded-sm p-5">
+          <Formik
+            enableReinitialize
+            initialValues={initialValues}
+            validationSchema={validationSchema}
+            onSubmit={handleSubmitForm}
+          >
+            {({ handleSubmit }) => (
+              <Form onSubmit={handleSubmit} className="flex flex-col gap-3">
+                <Grid container spacing={2}>
+                  <Grid item xs={12}>
+                    <Typography>Информация о SEO-посте</Typography>
                   </Grid>
-                </Form>
-              )}
-            </Formik>
-          </article>
-    )}
-    </>
 
+                  <Grid item xs={12}>
+                    <FormicTextField name="link" label="Ссылка" />
+                  </Grid>
+
+                  <Grid item xs={12}>
+                    <FormicTextField name="description" label="Описание" />
+                  </Grid>
+
+                  <Grid item xs={12}>
+                    <FormicTextField name="turbo" label="Турбо" />
+                  </Grid>
+
+                  <Grid item xs={12}>
+                    <FormicTextField name="uploadMode" label="Режим загрузки" />
+                  </Grid>
+
+                  <Grid item xs={12}>
+                    <FormicTextField
+                      name="uploadStatus"
+                      label="Статус загрузки"
+                    />
+                  </Grid>
+
+                  <Grid item xs={12}>
+                    <Button
+                      type="submit"
+                      variant="contained"
+                      className="bg-slate-600"
+                    >
+                      Сохранить
+                    </Button>
+                  </Grid>
+                </Grid>
+              </Form>
+            )}
+          </Formik>
+        </article>
+      )}
+    </>
   );
 }
 

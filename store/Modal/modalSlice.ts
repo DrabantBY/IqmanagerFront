@@ -1,7 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import {
-  IBasketItem,
-} from '../../components/PAGES/Basket/BasketPageContainer';
+import { IBasketItem } from '../../components/PAGES/Basket/BasketPageContainer';
 import { ImageType, VideoType } from '../Posts/postByIdSlice';
 
 export type modalContentType =

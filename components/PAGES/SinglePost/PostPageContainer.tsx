@@ -22,18 +22,24 @@ interface Props {
 }
 
 const PostPageContainer = ({ post }: Props) => {
-  const Panels: Panel[] = useMemo(() => [
-    {
-      title: 'Характеристики',
-      component: <DetailsSection post={post}/>,
-      query: 'details',
-    },
-    {
-      title: 'Отзывы',
-      component: post.comments?.length > 0 ? <PostReviews comments={post.comments} /> : null,
-      query: 'reviews'
-    },
-  ], [post]);
+  const Panels: Panel[] = useMemo(
+    () => [
+      {
+        title: 'Характеристики',
+        component: <DetailsSection post={post} />,
+        query: 'details',
+      },
+      {
+        title: 'Отзывы',
+        component:
+          post.comments?.length > 0 ? (
+            <PostReviews comments={post.comments} />
+          ) : null,
+        query: 'reviews',
+      },
+    ],
+    [post],
+  );
 
   const dispatch = useDispatch();
   useEffect(() => {
@@ -79,18 +85,19 @@ const PostPageContainer = ({ post }: Props) => {
                 {post.extra.map((extra, index) => {
                   const isExtra = extra.ratesAndServices.length > 0;
                   if (!isExtra) return null;
-                  return (<ExtrasContainer
-                    postCurrency={post.currency}
-                    mode="NORMAL"
-                    extra={extra}
-                    key={`post-extra-section-${extra.title}-${index}`}
-                  />)
+                  return (
+                    <ExtrasContainer
+                      postCurrency={post.currency}
+                      mode="NORMAL"
+                      extra={extra}
+                      key={`post-extra-section-${extra.title}-${index}`}
+                    />
+                  );
                 })}
               </div>
 
               {/* TABS */}
               <TabsContainer panels={Panels} />
-
             </div>
             <aside
               id="bascket_container"

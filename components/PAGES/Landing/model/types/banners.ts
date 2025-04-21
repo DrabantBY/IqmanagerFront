@@ -6,5 +6,3 @@ export interface Banner {
   serialNumber: number;
   title: string;
 }
-
-

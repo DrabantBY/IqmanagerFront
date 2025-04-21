@@ -25,7 +25,7 @@ const NewAddresInputs = ({
   const handleAddAddress = async () => {
     setAddresses([...addresses, newAddress]);
     setNewAddress('');
-    
+
     // try {
     //   const formatNewAdress = newAddress.replaceAll(' ', '+');
     //   const res = await fetch(

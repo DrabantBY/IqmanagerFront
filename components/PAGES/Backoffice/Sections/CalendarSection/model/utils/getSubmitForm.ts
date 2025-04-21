@@ -1,15 +1,16 @@
-import { FormikValues } from "formik";
-import { CalendarStatusEnum } from "../../../../../../Modal/OrderModal/Forms/TimeSelectionForm/TimeSelectionForm";
-import { NewEventData } from "../types/calendarEventTypes";
-import { setHours } from "./setHoursToDate";
+import { FormikValues } from 'formik';
+import { CalendarStatusEnum } from '../../../../../../Modal/OrderModal/Forms/TimeSelectionForm/TimeSelectionForm';
+import { NewEventData } from '../types/calendarEventTypes';
+import { setHours } from './setHoursToDate';
 
 export const getSubmitData = async (values: FormikValues) => {
-  const { timeStart, timeEnd, selectedDates, priceUp, priceDown, button } = values;
+  const { timeStart, timeEnd, selectedDates, priceUp, priceDown, button } =
+    values;
 
   const newEventData: NewEventData[] = [];
 
   let status: CalendarStatusEnum;
-  let changePrice: number = 0;
+  let changePrice = 0;
   let beginDates: string[];
   let endDates: string[];
 

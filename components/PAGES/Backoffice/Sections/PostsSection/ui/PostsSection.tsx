@@ -21,13 +21,20 @@ const PostsSection = () => {
   const [action, setAction] = useState<ActionsVariant>('create');
 
   const [isOpenNewPostModal, setIsOpenNewPostModal] = useState(false);
-  const [deletePost, {isLoading: deleteLoading}] = useDeletePostMutation();
-  const [togglePublishPost, {isLoading: switchingLoading}] = useSwitchToHiddenPostMutation();
+  const [deletePost, { isLoading: deleteLoading }] = useDeletePostMutation();
+  const [togglePublishPost, { isLoading: switchingLoading }] =
+    useSwitchToHiddenPostMutation();
 
   const dispatch = useDispatch();
   const [currentPage, setCurrentPage] = useState(0);
   const [postsPerPage, _] = useState(10);
-  const { posts, totalPosts, refetch:refetchPosts,  isLoading, error } = useGetMyPostsQuery(
+  const {
+    posts,
+    totalPosts,
+    refetch: refetchPosts,
+    isLoading,
+    error,
+  } = useGetMyPostsQuery(
     {
       page: currentPage,
       size: postsPerPage,
@@ -61,7 +68,9 @@ const PostsSection = () => {
     deletePost(currentPostId)
       .unwrap()
       .then(() => {
-        dispatch(addNotification({ message: 'Объявление удалено', styles: 'SUCCESS' }));
+        dispatch(
+          addNotification({ message: 'Объявление удалено', styles: 'SUCCESS' }),
+        );
         onSuccess();
       });
 
@@ -128,11 +137,13 @@ const PostsSection = () => {
             />
           )}
         </>
-      ) :  !isOpenNewPostModal && (
+      ) : (
+        !isOpenNewPostModal && (
           <p className="animate-fadein boldText text-center mx-auto mt-10">
             Пока еще нет объявлений
           </p>
-        )}
+        )
+      )}
 
       {isOpenNewPostModal && action === 'delete' && (
         <DeletePostForm onAccept={onAcceptDelete} onCancel={onCancelAction} />

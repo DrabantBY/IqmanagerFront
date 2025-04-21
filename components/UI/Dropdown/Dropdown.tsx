@@ -23,7 +23,10 @@ export const Dropdown = memo(function Dropdown(props: DropdownProps) {
   const { items, direction = 'bottomR', trigger } = props;
 
   return (
-    <Menu as="div" className="relative z-[10000] transition-all duration-200 ease-out">
+    <Menu
+      as="div"
+      className="relative z-[10000] transition-all duration-200 ease-out"
+    >
       <Menu.Button
         className={clsx(
           'flex shrink-0 relative rounded-full bg-iqBg stroke-[#cccccc] stroke-2',
@@ -47,7 +50,7 @@ export const Dropdown = memo(function Dropdown(props: DropdownProps) {
         <Menu.Items
           className={clsx(
             'absolute z-50 flex flex-col w-max bg-iqPurple rounded-iqL text-lg pb-3 overflow-hidden',
-            directionClasses[direction]
+            directionClasses[direction],
           )}
         >
           {items?.map((item) => {
@@ -55,7 +58,7 @@ export const Dropdown = memo(function Dropdown(props: DropdownProps) {
               'py-[10px] px-[10px] w-full text-white cursor-pointer text-center',
               item.className,
               item.disabled && 'opacity-70',
-              'hover:bg-iqShadow transition-colors'
+              'hover:bg-iqShadow transition-colors',
             );
 
             if (item.href) {

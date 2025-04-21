@@ -14,4 +14,3 @@ export const paymentApi = createApi({
   },
   endpoints: () => ({}),
 });
-

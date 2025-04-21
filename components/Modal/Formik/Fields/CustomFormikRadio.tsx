@@ -1,4 +1,4 @@
-import {CheckIcon} from "@heroicons/react/outline";
+import { CheckIcon } from '@heroicons/react/outline';
 import clsx from 'clsx';
 import { Field, useField } from 'formik';
 import { useEffect } from 'react';
@@ -6,9 +6,7 @@ import { useEffect } from 'react';
 const CustomFormikRadio = (props: {
   name: string;
   label: string;
-  options: {
-    [key: string]: string;
-  };
+  options: Record<string, string>;
   default?: string;
   onSelect?: (any?: unknown) => unknown;
 }) => {

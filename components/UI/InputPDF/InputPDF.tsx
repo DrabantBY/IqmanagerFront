@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Input } from '../../UI/Input/Input';
 import PDFPreview from '../PDFPreview/PDFPreview';
 
-
 interface InputPDFProps {
   name: string;
   maxFileSizeMb?: number;
@@ -23,7 +22,7 @@ export default function InputPDF({
     const newFiles = Array.from(e.target.files || []);
 
     const invalidFiles = newFiles.filter(
-      (file) => file.size > maxFileSizeMb * 1024 * 1024
+      (file) => file.size > maxFileSizeMb * 1024 * 1024,
     );
     if (invalidFiles.length > 0) {
       setError(`Каждый файл не должен превышать ${maxFileSizeMb}MB.`);

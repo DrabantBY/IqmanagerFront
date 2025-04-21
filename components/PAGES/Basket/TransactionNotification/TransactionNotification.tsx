@@ -1,6 +1,6 @@
 import { FC, useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import {useGetOrderByTransactionIdQuery} from '../../../../store/api/iqmApi';
+import { useGetOrderByTransactionIdQuery } from '../../../../store/api/iqmApi';
 import { addNotification } from '../../../../store/Notifications/notificationsSlice';
 import { LoaderMain } from '../../../UI/Loaders/LoaderMain';
 
@@ -24,7 +24,6 @@ const TransactionNotification: FC<Props> = ({
   } = useGetOrderByTransactionIdQuery(transactionId, {
     skip: !transactionId || !hasPaymentAdded,
   });
-
 
   useEffect(() => {
     if (transactionError) {

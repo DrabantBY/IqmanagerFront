@@ -8,7 +8,12 @@ interface Props {
   lowPrice?: boolean;
   star?: boolean;
 }
-const RatingContainer = ({ like = false, stars, lowPrice = false, star = false}: Props) => {
+const RatingContainer = ({
+  like = false,
+  stars,
+  lowPrice = false,
+  star = false,
+}: Props) => {
   const starsArray = Array(5).fill(0);
   return (
     <div className="flex gap-x-2 items-center">

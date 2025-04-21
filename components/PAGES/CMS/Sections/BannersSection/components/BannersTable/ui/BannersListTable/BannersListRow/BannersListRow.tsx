@@ -5,7 +5,10 @@ import IconButton from '@mui/material/IconButton';
 import React from 'react';
 import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../../../../../../store/Notifications/notificationsSlice';
-import { useDeleteBannerMutation, useGetAllBannersQuery } from '../../../api/BannersTableApi';
+import {
+  useDeleteBannerMutation,
+  useGetAllBannersQuery,
+} from '../../../api/BannersTableApi';
 import { BannerI } from '../../../model/types';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -26,10 +29,10 @@ function BannersListRow({ banner, onClick }: BannersListRowPropsI) {
       const res = await deleteBanner(banner.id).unwrap();
       refetch();
       dispatch(
-          addNotification({
-            message: 'Баннер успешно удален',
-            styles: 'SUCCESS',
-          })
+        addNotification({
+          message: 'Баннер успешно удален',
+          styles: 'SUCCESS',
+        }),
       );
       return res;
     } catch (e) {
@@ -37,7 +40,7 @@ function BannersListRow({ banner, onClick }: BannersListRowPropsI) {
         addNotification({
           message: 'Ошибка удаления баннера',
           styles: 'ERROR',
-        })
+        }),
       );
     }
   };
@@ -51,19 +54,13 @@ function BannersListRow({ banner, onClick }: BannersListRowPropsI) {
       <TableCell>{banner.id ?? ''}</TableCell>
       <TableCell>{banner.title ?? ''}</TableCell>
       <TableCell>
-        <Checkbox
-          checked={banner.linkPresence ?? false}
-          disabled
-        />
+        <Checkbox checked={banner.linkPresence ?? false} disabled />
       </TableCell>
       <TableCell>{banner.linkAddress ?? ''}</TableCell>
       <TableCell>{banner.linkInscription ?? ''}</TableCell>
       <TableCell>{banner.serialNumber ?? ''}</TableCell>
       <TableCell>
-        <Checkbox
-          checked={banner.bannerVisible ?? false}
-          disabled
-        />
+        <Checkbox checked={banner.bannerVisible ?? false} disabled />
       </TableCell>
       <TableCell>
         {banner.bannerBackgroundImage ? (

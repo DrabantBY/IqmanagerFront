@@ -1,4 +1,4 @@
-import { ChangeEvent, useState} from 'react';
+import { ChangeEvent, useState } from 'react';
 import useDebounce from '../../../../hooks/useDebounce';
 import {
   useGetCitiesQuery,
@@ -101,8 +101,8 @@ const AreaSelectionInput = () => {
     newPostActions.setField({ key: name as keyof PostSchema, value });
     if (name === 'country') {
       if (value === '') {
-        newPostActions.setField({ key: 'region',  value: '' });
-        newPostActions.setField({ key: 'city',  value: '' });
+        newPostActions.setField({ key: 'region', value: '' });
+        newPostActions.setField({ key: 'city', value: '' });
       }
       validateCountry(value);
     }
@@ -113,9 +113,8 @@ const AreaSelectionInput = () => {
       }
       validateRegion(value);
     }
-    if(name === 'city') validateCity(value);
+    if (name === 'city') validateCity(value);
   };
-
 
   const handleClickDropdownCountry = (value: string) => {
     const countries = countriesData.data.map((i) => i.country);

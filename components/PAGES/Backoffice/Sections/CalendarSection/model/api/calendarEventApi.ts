@@ -1,15 +1,21 @@
-import { performerApi } from "../../../../../../../store/api/performerApi";
-import { CalendarEventResponse, NewEventData } from "../types/calendarEventTypes";
+import { performerApi } from '../../../../../../../store/api/performerApi';
+import {
+  CalendarEventResponse,
+  NewEventData,
+} from '../types/calendarEventTypes';
 
 const performerCalendarApi = performerApi.injectEndpoints({
   endpoints: (build) => ({
-    addNewCalendarEvent: build.mutation<string, {events: NewEventData[], postId?: number}>({
-      query({events, postId}) {
-        if(postId){
+    addNewCalendarEvent: build.mutation<
+      string,
+      { events: NewEventData[]; postId?: number }
+    >({
+      query({ events, postId }) {
+        if (postId) {
           return {
             url: '/api/newCalendarEvent',
             method: 'POST',
-            params: {postId},
+            params: { postId },
             body: events,
             responseHandler: (res) => res.text(),
           };
@@ -33,13 +39,13 @@ const performerCalendarApi = performerApi.injectEndpoints({
       },
     }),
 
-    getCalendar: build.query<CalendarEventResponse, {postId?: number}>({
-      query({postId}) {
-        if(postId){
+    getCalendar: build.query<CalendarEventResponse, { postId?: number }>({
+      query({ postId }) {
+        if (postId) {
           return {
             url: '/api/calendar',
             method: 'GET',
-            params: {postId}
+            params: { postId },
           };
         } else {
           return {
@@ -58,15 +64,13 @@ const performerCalendarApi = performerApi.injectEndpoints({
         };
       },
     }),
-
   }),
   overrideExisting: true,
 });
 
-export const { 
-  useAddNewCalendarEventMutation, 
-  useGetCalendarQuery, 
+export const {
+  useAddNewCalendarEventMutation,
+  useGetCalendarQuery,
   useDeleteCalendarEventMutation,
   useCalendarsWithPostSelectQuery,
-} =
-  performerCalendarApi;
+} = performerCalendarApi;

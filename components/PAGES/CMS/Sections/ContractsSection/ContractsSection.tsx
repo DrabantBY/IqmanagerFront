@@ -1,6 +1,6 @@
-import React from 'react'
-import AllAnnexTable from './components/AllAnnexTable/ui/AllAnnexTable'
-import AllContractsTable from './components/AllContractsTable/ui/AllContractsTable'
+import React from 'react';
+import AllAnnexTable from './components/AllAnnexTable/ui/AllAnnexTable';
+import AllContractsTable from './components/AllContractsTable/ui/AllContractsTable';
 
 function ContractsSection() {
   return (
@@ -8,7 +8,7 @@ function ContractsSection() {
       <AllContractsTable />
       <AllAnnexTable />
     </section>
-  )
+  );
 }
 
-export default ContractsSection
+export default ContractsSection;

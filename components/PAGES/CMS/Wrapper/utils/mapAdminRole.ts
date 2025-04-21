@@ -1,4 +1,4 @@
-import { CmsSectionsEnum } from "../../../../../store/CMS/cmsSectionsEnum";
+import { CmsSectionsEnum } from '../../../../../store/CMS/cmsSectionsEnum';
 
 const roleToSectionMap = {
   SUPER_ADMIN: [
@@ -25,16 +25,23 @@ const roleToSectionMap = {
   ],
   CONTRACT: [CmsSectionsEnum.CONTRACTS],
   MODERATOR: [CmsSectionsEnum.MODERATION],
-  ORDERS: [CmsSectionsEnum.ORDERS, CmsSectionsEnum.CLIENT_PAYMENTS, CmsSectionsEnum.PAYMENTS_TO_PERFORMERS],
-  ACCOUNTANT: [CmsSectionsEnum.CLIENT_PAYMENTS, CmsSectionsEnum.PAYMENTS_TO_PERFORMERS],
+  ORDERS: [
+    CmsSectionsEnum.ORDERS,
+    CmsSectionsEnum.CLIENT_PAYMENTS,
+    CmsSectionsEnum.PAYMENTS_TO_PERFORMERS,
+  ],
+  ACCOUNTANT: [
+    CmsSectionsEnum.CLIENT_PAYMENTS,
+    CmsSectionsEnum.PAYMENTS_TO_PERFORMERS,
+  ],
   APPLICATION: [CmsSectionsEnum.REQUESTS],
   SEO: [CmsSectionsEnum.POSTS_SEO],
   CLIENT: [CmsSectionsEnum.USERS_LIST],
 };
 
 export const mapRoleToAdminSections = (roles: string[]) => {
-  if(!roles || roles.length === 0){
-    return []
+  if (!roles || roles.length === 0) {
+    return [];
   }
 
   const sections = new Set<CmsSectionsEnum>();
@@ -51,4 +58,4 @@ export const mapRoleToAdminSections = (roles: string[]) => {
   }
 
   return Array.from(sections);
-}
+};

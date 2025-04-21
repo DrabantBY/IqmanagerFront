@@ -81,12 +81,10 @@ const ExtrasContainer = ({ extra, postCurrency }: Props) => {
   } = useTranslate(extra.title, null, router.locale);
 
   return (
-    <div className='flex flex-col gap-y-6'>
+    <div className="flex flex-col gap-y-6">
       <div className="relative flex flex-col items-center gap-y-2">
         <div className="flex gap-x-2 items-center">
-          <h2 className="boldText textGradient text-center">
-            {titleValue}
-          </h2>
+          <h2 className="boldText textGradient text-center">{titleValue}</h2>
           <DefaultButton
             loading={isLoading}
             onClick={() => toggleTranslate((val) => !val)}
@@ -100,9 +98,7 @@ const ExtrasContainer = ({ extra, postCurrency }: Props) => {
         </span>
       </div>
 
-      <div
-        className='w-full flex flex-col gap-y-2'
-        >
+      <div className="w-full flex flex-col gap-y-2">
         {extrasSortedPriceAscending.map((item, index) => {
           return (
             <ExtraCard

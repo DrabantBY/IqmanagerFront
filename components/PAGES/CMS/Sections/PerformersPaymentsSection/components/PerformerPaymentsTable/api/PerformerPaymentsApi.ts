@@ -1,9 +1,16 @@
-import { cmsApi } from "../../../../../../../../store/api/cmsApi";
-import { ServerPerformerPaymentsResponse, getAllPerformerPaymentsParamsI, ClientData } from "../model/types";
+import { cmsApi } from '../../../../../../../../store/api/cmsApi';
+import {
+  ServerPerformerPaymentsResponse,
+  getAllPerformerPaymentsParamsI,
+  ClientData,
+} from '../model/types';
 
 const PerformerPaymentsApi = cmsApi.injectEndpoints({
   endpoints: (build) => ({
-    getAllPerformersPayments: build.query<ServerPerformerPaymentsResponse, getAllPerformerPaymentsParamsI>({
+    getAllPerformersPayments: build.query<
+      ServerPerformerPaymentsResponse,
+      getAllPerformerPaymentsParamsI
+    >({
       query: (params) => {
         return {
           url: '/api/getAllPerformersPayments',
@@ -12,7 +19,10 @@ const PerformerPaymentsApi = cmsApi.injectEndpoints({
         };
       },
     }),
-    getBankPassportIndividualDetailsByPaymentId: build.query<ClientData, { paymentId: string }>({
+    getBankPassportIndividualDetailsByPaymentId: build.query<
+      ClientData,
+      { paymentId: string }
+    >({
       query: (params) => {
         return {
           url: '/api/getBankPassportIndividualDetailsByPaymentId',
@@ -21,7 +31,7 @@ const PerformerPaymentsApi = cmsApi.injectEndpoints({
         };
       },
     }),
-    addPayToPerfPDF: build.mutation<string,  FormData >({
+    addPayToPerfPDF: build.mutation<string, FormData>({
       query: (data) => {
         return {
           url: '/api/addPayToPerfPDF',

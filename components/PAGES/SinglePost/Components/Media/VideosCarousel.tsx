@@ -5,7 +5,10 @@ import clsx from 'clsx';
 import Image from 'next/image';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from '../../../../../consts/url';
+import {
+  CLIENT_SERVER_BASE,
+  PERFORMER_SERVER_BASE,
+} from '../../../../../consts/url';
 import { VideoType } from '../../../../../store/Posts/postByIdSlice';
 import { AppState } from '../../../../../store/store';
 import fallbackBase64Img from '../../../../../utils/fallbackBase64Img';
@@ -30,7 +33,8 @@ const VideosCarousel = ({
 }: Props) => {
   const [increment, setIncrement] = useState(0);
   const userRole = useSelector((state: AppState) => state.header.data.role);
-  const baseUrl = userRole === 'ROLE_PERFORMER' ? PERFORMER_SERVER_BASE : CLIENT_SERVER_BASE;
+  const baseUrl =
+    userRole === 'ROLE_PERFORMER' ? PERFORMER_SERVER_BASE : CLIENT_SERVER_BASE;
 
   const decrementCurrentIndex = () => {
     setIncrement(increment === 0 ? 0 : increment - 1);
@@ -44,25 +48,30 @@ const VideosCarousel = ({
 
   // get video id to get a preview from https://img.youtube.com/vi/### ID ###/0.jpg
 
-  const getVideoId = (path: string | null): { id: string | null; service: string | null } => {
+  const getVideoId = (
+    path: string | null,
+  ): { id: string | null; service: string | null } => {
     if (!path) return { id: null, service: null };
-  
+
     // Check for YouTube video
-    if (path.includes("youtube.com") || path.includes("youtu.be") || path.includes("/embed/")) {
+    if (
+      path.includes('youtube.com') ||
+      path.includes('youtu.be') ||
+      path.includes('/embed/')
+    ) {
       const idMatch = path.match(/(?:embed\/|v=|youtu\.be\/)([^?&/]+)/);
-      return { id: idMatch ? idMatch[1] : null, service: "youtube" };
+      return { id: idMatch ? idMatch[1] : null, service: 'youtube' };
     }
-  
+
     // Check for Rutube video
-    if (path.includes("rutube.ru")) {
+    if (path.includes('rutube.ru')) {
       const idMatch = path.match(/video\/([a-f0-9]{32})/);
-      return { id: idMatch ? idMatch[1] : null, service: "rutube" };
+      return { id: idMatch ? idMatch[1] : null, service: 'rutube' };
     }
-  
+
     return { id: null, service: null };
   };
-  
-  
+
   return (
     <div className="shrink-0 w-full justify-center h-auto mt-5 flex items-center">
       <div
@@ -106,16 +115,16 @@ const VideosCarousel = ({
             transition: `0.3s ease`,
           }}
         >
-            {videos.map((video, index) => {
+          {videos.map((video, index) => {
             const { id, service } = getVideoId(video.path);
             const thumbnailUrl =
-              service === "youtube"
+              service === 'youtube'
                 ? `https://img.youtube.com/vi/${id}/0.jpg`
-                : service === "rutube"
-                ? `https://rutube.ru/api/video/${id}/thumbnail/?redirect=1`
-                : !service && video?.preview && video.preview.previewKey
-                ? `${CLIENT_SERVER_BASE}/api/downloadImage?key=${video.preview.previewKey}`
-                : fallbackBase64Img;
+                : service === 'rutube'
+                  ? `https://rutube.ru/api/video/${id}/thumbnail/?redirect=1`
+                  : !service && video?.preview && video.preview.previewKey
+                    ? `${CLIENT_SERVER_BASE}/api/downloadImage?key=${video.preview.previewKey}`
+                    : fallbackBase64Img;
             return (
               <div
                 onClick={() => {
@@ -160,10 +169,10 @@ const VideosCarousel = ({
                     }}
                     className="absolute -top-3 -right-3 bg-white rounded-full p-1 shadow-lg hover:bg-gray-200 z-50"
                   >
-                    <CloseIcon 
-                     width={13}
-                     height={13}
-                     className=" text-iqGray hover:fill-iqDarkGray h-[13px] w-[13px]" 
+                    <CloseIcon
+                      width={13}
+                      height={13}
+                      className=" text-iqGray hover:fill-iqDarkGray h-[13px] w-[13px]"
                     />
                   </div>
                 )}

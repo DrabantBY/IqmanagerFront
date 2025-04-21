@@ -1,13 +1,16 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import * as Yup from 'yup';
-import { setFilteredUsers, setIsUserFiltersApplied } from '../../../../../../../../store/CMS/cmsSlice';
+import {
+  setFilteredUsers,
+  setIsUserFiltersApplied,
+} from '../../../../../../../../store/CMS/cmsSlice';
 import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
 import { AppState } from '../../../../../../../../store/store';
 import FilterForm from '../../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterUserssMutation } from '../api/UsersFilterApi';
 
-type Props = {
+interface Props {
   page: number;
   rowsPerPage: number;
 }
@@ -20,10 +23,15 @@ function UsersFilter({ page, rowsPerPage }: Props) {
   const isUserFiltersApplied = cmsState.isUserFiltersApplied;
 
   const filters = [
-    { id: 1, name: 'agent', label: 'Агент', type: 'select', options: [
+    {
+      id: 1,
+      name: 'agent',
+      label: 'Агент',
+      type: 'select',
+      options: [
         { value: true, label: 'Да' },
         { value: false, label: 'Нет' },
-      ]
+      ],
     },
     { id: 2, name: 'city', label: 'Город', type: 'text' },
     { id: 5, name: 'region', label: 'Регион', type: 'text' },
@@ -47,7 +55,8 @@ function UsersFilter({ page, rowsPerPage }: Props) {
     region: Yup.string(),
   };
 
-  const loadFilteredUsers = useCallback(async (filters) => {
+  const loadFilteredUsers = useCallback(
+    async (filters) => {
       try {
         const filterParams = {
           ...filters,

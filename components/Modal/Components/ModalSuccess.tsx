@@ -1,11 +1,11 @@
-import CheckIcon from "@heroicons/react/outline";
+import { CheckIcon } from '@heroicons/react/outline';
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { toggleModalOff } from '../../../store/Modal/modalSlice';
 
 const ModalSuccess = () => {
   const dispatch = useDispatch();
-  
+
   useEffect(() => {
     const timer = setTimeout(() => {
       dispatch(toggleModalOff());

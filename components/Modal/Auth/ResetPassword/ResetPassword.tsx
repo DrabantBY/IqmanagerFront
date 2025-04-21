@@ -44,7 +44,7 @@ const ResetPassword = ({
     passwordHidden: false,
   };
 
-  const handleSubmit = async (values: FormikValues, {resetForm}) => {
+  const handleSubmit = async (values: FormikValues, { resetForm }) => {
     try {
       const res = await fetch(`${CLIENT_SERVER_BASE}/api/passwordReset`, {
         method: 'POST',
@@ -70,7 +70,7 @@ const ResetPassword = ({
         }
         dispatch(
           addNotification({
-            message: "Пароль успешно изменен",
+            message: 'Пароль успешно изменен',
             styles: 'SUCCESS',
           }),
         );
@@ -91,17 +91,16 @@ const ResetPassword = ({
   };
   return (
     <ModalWrapper>
-      {showCloseIcon && isMobile && (<CloseIcon
-        onClick={handleCancel}
-        className="absolute top-[20px] right-[20px] cursor-pointer"
-        width={18}
-        height={18}
-        color="#CCCCCC"
-      />
+      {showCloseIcon && isMobile && (
+        <CloseIcon
+          onClick={handleCancel}
+          className="absolute top-[20px] right-[20px] cursor-pointer"
+          width={18}
+          height={18}
+          color="#CCCCCC"
+        />
       )}
-      {showHeader && (
-        <ModalHeader title={t('RESET-PASSWORD')}/>
-      )}
+      {showHeader && <ModalHeader title={t('RESET-PASSWORD')} />}
       <div className="w-full">
         <Formik
           initialValues={initialValues}
@@ -134,7 +133,9 @@ const ResetPassword = ({
                     label={t('phone')}
                     disabled={values.codeSent}
                   />
-                  {values.phone && <FormikPhoneVerificationField isPasswordReset={true} />}
+                  {values.phone && (
+                    <FormikPhoneVerificationField isPasswordReset={true} />
+                  )}
                   {values.codeSent && (
                     <>
                       <Field

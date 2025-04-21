@@ -10,7 +10,7 @@ export function FormikStepper({
   children,
   resetToFirstStep,
   ...props
-}: FormikConfig<FormikValues> & {resetToFirstStep?: boolean}) {
+}: FormikConfig<FormikValues> & { resetToFirstStep?: boolean }) {
   const childrenArray = React.Children.toArray(
     children,
   ) as React.ReactElement[];

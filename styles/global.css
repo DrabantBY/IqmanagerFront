@@ -61,23 +61,28 @@
     @apply w-full border-2 rounded border-iqGradientColor focus-within:border-iqDarkGradientColor focus-within:border-2 focus-visible:border-iqDarkGradientColor focus-visible:border-2;
   }
 
-  button, button[type='button'].btn-white {
+  button,
+  button[type='button'].btn-white {
     @apply py-[8px] px-[24px] rounded-iqM bg-white hover:bg-iqPurple disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-colors;
   }
 
-  button, button[type='submit'].btn-white {
+  button,
+  button[type='submit'].btn-white {
     @apply py-[8px] px-[24px] rounded-iqM bg-white hover:bg-iqPurple  disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-colors;
   }
 
-  button, button[type='submit'].btn-white {
+  button,
+  button[type='submit'].btn-white {
     @apply py-[8px] px-[24px] rounded-iqM bg-white hover:bg-iqPurple  disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-colors;
   }
 
-  button, button[type='submit'].btn-error {
+  button,
+  button[type='submit'].btn-error {
     @apply py-[8px] px-[24px] rounded-iqM bg-transparent group-hover:bg-transparent group-hover:outline-iqRed  disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none text-center transition-colors;
   }
 
-  button, button[type='button'].btn-error {
+  button,
+  button[type='button'].btn-error {
     @apply py-[8px] px-[24px] rounded-iqM bg-transparent group-hover:bg-transparent group-hover:outline-iqRed  disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none text-center transition-colors;
   }
 
@@ -104,12 +109,12 @@
   .inputLabel {
     @apply flex max-w-[30%] gap-[2px] items-start justify-start text-left text-sm font-medium text-iqPurple  before:basis-1 before:w-1;
   }
-  
+
   .inputLabel:before {
     content: '*';
     margin-left: 4px;
   }
-  
+
   .inputLabel.noStar:before {
     content: '';
   }
@@ -316,12 +321,12 @@ body {
 }
 
 select[multiple] option:checked {
-  background-color: #1B0B3B;
+  background-color: #1b0b3b;
   color: white;
 }
 
 select[multiple] option:hover {
-  background-color: #1B0B3B;
+  background-color: #1b0b3b;
   color: white;
 }
 

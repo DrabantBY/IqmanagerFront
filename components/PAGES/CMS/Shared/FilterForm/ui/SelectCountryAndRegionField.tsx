@@ -1,7 +1,10 @@
 import { useField, useFormikContext } from 'formik';
 import { useEffect, useState } from 'react';
 import useDebounce from '../../../../../../hooks/useDebounce';
-import { useGetCountriesQuery, useGetRegionsQuery } from '../../../../../../store/api/iqmApi';
+import {
+  useGetCountriesQuery,
+  useGetRegionsQuery,
+} from '../../../../../../store/api/iqmApi';
 import { AreaDropdown } from '../../../../../Modal/LanguageAndLocation/AreaDropdown';
 import FormicTextField from '../../Formic/FormicTextField';
 
@@ -20,28 +23,30 @@ const SelectCountryAndRegionField = ({ countryFieldName, regionFieldName }) => {
     debouncedUserCountry?.toLowerCase(),
     {
       skip: !debouncedUserCountry,
-    },);
+    },
+  );
   const regionsData = useGetRegionsQuery(
-      {
-        parentId:
-          countriesData.data &&
-          countriesData.data[0] &&
-          countriesData.data[0].id.toString()
-            ? countriesData.data[0].id
-            : null,
-        region: debouncedUserRegion?.toLowerCase(),
-      },
-      {
-        skip: !debouncedUserRegion,
-      },
-    );
+    {
+      parentId:
+        countriesData.data &&
+        countriesData.data[0] &&
+        countriesData.data[0].id.toString()
+          ? countriesData.data[0].id
+          : null,
+      region: debouncedUserRegion?.toLowerCase(),
+    },
+    {
+      skip: !debouncedUserRegion,
+    },
+  );
 
   const { setFieldValue } = useFormikContext();
 
-
   useEffect(() => {
     if (countriesData.data) {
-      const foundCountry = countriesData.data.find(c => c.country.toLowerCase() === country.value.toLowerCase());
+      const foundCountry = countriesData.data.find(
+        (c) => c.country.toLowerCase() === country.value.toLowerCase(),
+      );
       if (foundCountry) {
         setCountryVerified(true);
         setFieldValue(countryFieldName, foundCountry.country);
@@ -53,7 +58,9 @@ const SelectCountryAndRegionField = ({ countryFieldName, regionFieldName }) => {
 
   useEffect(() => {
     if (regionsData.data) {
-      const foundRegion = regionsData.data.find(r => r.region.toLowerCase() === region.value.toLowerCase());
+      const foundRegion = regionsData.data.find(
+        (r) => r.region.toLowerCase() === region.value.toLowerCase(),
+      );
       if (foundRegion) {
         setRegionVerified(true);
         setFieldValue(regionFieldName, foundRegion.region);
@@ -76,38 +83,28 @@ const SelectCountryAndRegionField = ({ countryFieldName, regionFieldName }) => {
     <>
       <div className="border flex gap-3 justify-between items-center p-2 relative">
         <label htmlFor={countryFieldName}>Страна</label>
-        <FormicTextField
-          size="small"
-          name={countryFieldName}
-          label="Страна"
-        />
-        {country.value && 
-        countriesData.data &&
-        !countryVerified && (
-            <AreaDropdown
-              tabIndex={2}
-              entries={countriesData.data}
-              handleClickDropdownEntry={handleClickDropdownCountry}
-            />
+        <FormicTextField size="small" name={countryFieldName} label="Страна" />
+        {country.value && countriesData.data && !countryVerified && (
+          <AreaDropdown
+            tabIndex={2}
+            entries={countriesData.data}
+            handleClickDropdownEntry={handleClickDropdownCountry}
+          />
         )}
       </div>
-      {countryVerified && (<div className="border flex gap-3 justify-between items-center p-2 relative">
+      {countryVerified && (
+        <div className="border flex gap-3 justify-between items-center p-2 relative">
           <label htmlFor={regionFieldName}>Регион</label>
-          <FormicTextField
-            size="small"
-            name={regionFieldName}
-            label="Регион"
-          />
-          {region.value && 
-          regionsData.data &&
-          !regionVerified && (
+          <FormicTextField size="small" name={regionFieldName} label="Регион" />
+          {region.value && regionsData.data && !regionVerified && (
             <AreaDropdown
               tabIndex={2}
               entries={regionsData.data}
               handleClickDropdownEntry={handleClickDropdownRegion}
             />
           )}
-      </div>)}
+        </div>
+      )}
     </>
   );
 };

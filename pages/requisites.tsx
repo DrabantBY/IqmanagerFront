@@ -52,8 +52,7 @@ const Requisites = (props: { markdown: string }) => {
                 overrides: {
                   table: {
                     props: {
-                      className:
-                        'mx-auto',
+                      className: 'mx-auto',
                     },
                   },
                   td: {

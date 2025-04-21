@@ -6,7 +6,10 @@ import { useTranslation } from 'next-i18next';
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import * as Yup from 'yup';
-import { CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from '../../../../consts/url';
+import {
+  CLIENT_SERVER_BASE,
+  PERFORMER_SERVER_BASE,
+} from '../../../../consts/url';
 import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
 import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
 import { UserRole } from '../../../../store/HeaderData/headerSlice';
@@ -29,8 +32,8 @@ interface RegistrationFormProps {
 }
 
 export const FormikPhoneVerificationField = ({
-  isPerformer, 
-  isPasswordReset = false
+  isPerformer,
+  isPasswordReset = false,
 }: RegistrationFormProps) => {
   const { values, setFieldValue } = useFormikContext();
   const { t } = useTranslation('modals');
@@ -41,10 +44,10 @@ export const FormikPhoneVerificationField = ({
   const BASE_URL = isPerformer ? PERFORMER_SERVER_BASE : CLIENT_SERVER_BASE;
   const requestCode = async () => {
     try {
-      const url = isPasswordReset ? 
-      `${BASE_URL}/api/pswdResetCode?p=${encodeURIComponent(phone)}`: 
-      `${BASE_URL}/api/getCode?p=${encodeURIComponent(phone)}`;
-      
+      const url = isPasswordReset
+        ? `${BASE_URL}/api/pswdResetCode?p=${encodeURIComponent(phone)}`
+        : `${BASE_URL}/api/getCode?p=${encodeURIComponent(phone)}`;
+
       const res = await fetch(url);
       if (res.ok) {
         setFieldValue('codeSent', true);
@@ -54,7 +57,7 @@ export const FormikPhoneVerificationField = ({
             addNotification({
               styles: 'ERROR',
               message: 'Аккаунт с таким номером уже существует.',
-            })
+            }),
           );
         } else {
           dispatch(
@@ -124,16 +127,20 @@ const RegistrationFormGeneral = () => {
   const [registerError, setRegisterError] = useState('');
 
   const handleSubmit = async (values: FormikValues) => {
-    const BASE_URL = selectedRole === 'ROLE_USER' ? CLIENT_SERVER_BASE : PERFORMER_SERVER_BASE;
-    const reqBody = selectedRole === 'ROLE_USER' ? ({
-      username: values.phone,
-      password: values.password.trim(),
-      code: values.verificationCode
-    }) : ({
-      phone: values.phone,
-      password: values.password.trim(),
-      code: values.verificationCode,
-    })
+    const BASE_URL =
+      selectedRole === 'ROLE_USER' ? CLIENT_SERVER_BASE : PERFORMER_SERVER_BASE;
+    const reqBody =
+      selectedRole === 'ROLE_USER'
+        ? {
+            username: values.phone,
+            password: values.password.trim(),
+            code: values.verificationCode,
+          }
+        : {
+            phone: values.phone,
+            password: values.password.trim(),
+            code: values.verificationCode,
+          };
     try {
       const res = await fetch(`${BASE_URL}/api/register/`, {
         method: 'POST',
@@ -146,9 +153,9 @@ const RegistrationFormGeneral = () => {
       if (res.ok && !isMobile) {
         dispatch(toggleModalOn('SUCCESS'));
         setTimeout(() => dispatch(toggleModalOn('LOGIN')), 1000);
-      }else if(res.ok && isMobile){
+      } else if (res.ok && isMobile) {
         setIsDrawerOpen(true);
-        setDrawerChildren('LOGIN')
+        setDrawerChildren('LOGIN');
       } else {
         if (isMobile) {
           setIsDrawerOpen(false);
@@ -156,13 +163,13 @@ const RegistrationFormGeneral = () => {
         setRegisterError(t('registration-fail'));
         dispatch(
           addNotification({
-              styles: 'ERROR',
-              message: t('registration-fail'),
-          })
+            styles: 'ERROR',
+            message: t('registration-fail'),
+          }),
         );
       }
     } catch (error) {
-      if(isMobile){
+      if (isMobile) {
         setIsDrawerOpen(false);
       }
       dispatch(
@@ -221,8 +228,12 @@ const RegistrationFormGeneral = () => {
                 </div>
               )}
               <Form className="w-full animate-fadein">
-              <div role="group" aria-labelledby="role-selection" className="mb-4 flex justify-center gap-10 text-sm font-medium">
-                  <label className='flex gap-3 items-center cursor-pointer text text-sm'>
+                <div
+                  role="group"
+                  aria-labelledby="role-selection"
+                  className="mb-4 flex justify-center gap-10 text-sm font-medium"
+                >
+                  <label className="flex gap-3 items-center cursor-pointer text text-sm">
                     <input
                       type="radio"
                       name="role"
@@ -232,7 +243,7 @@ const RegistrationFormGeneral = () => {
                     />
                     Заказчик
                   </label>
-                  <label className='flex gap-3 items-center cursor-pointer text text-sm'>
+                  <label className="flex gap-3 items-center cursor-pointer text text-sm">
                     <input
                       type="radio"
                       name="role"
@@ -270,7 +281,9 @@ const RegistrationFormGeneral = () => {
                   values.repeatPassword &&
                   values.phone &&
                   values.password === values.repeatPassword && (
-                    <FormikPhoneVerificationField isPerformer={selectedRole === 'ROLE_PERFORMER'}/>
+                    <FormikPhoneVerificationField
+                      isPerformer={selectedRole === 'ROLE_PERFORMER'}
+                    />
                   )}
                 <Field
                   component={CustomFormikCheckbox}
@@ -278,7 +291,11 @@ const RegistrationFormGeneral = () => {
                   name={'policy'}
                   href="/privacy-policy"
                 />
-                {selectedRole === 'ROLE_USER' ? <RegistrationModalFooter /> : <PerformerRegistrationModalFooter />}
+                {selectedRole === 'ROLE_USER' ? (
+                  <RegistrationModalFooter />
+                ) : (
+                  <PerformerRegistrationModalFooter />
+                )}
               </Form>
             </>
           );

@@ -20,7 +20,6 @@ import {
 import { getSubmitData } from './model/utils/getSubmitForm';
 import { validateNewEventTime } from './model/utils/validateNewEventTime';
 
-
 const CalendarSection = () => {
   const now = new Date();
   const [eventsPerPage, setEventsPerPage] = useState(10);
@@ -30,16 +29,21 @@ const CalendarSection = () => {
   const dispatch = useDispatch();
   const [sendNewEventData] = useAddNewCalendarEventMutation();
 
-  const { data: postCalendars, isLoading: isPostCalendarsLoading } = useCalendarsWithPostSelectQuery()
+  const { data: postCalendars, isLoading: isPostCalendarsLoading } =
+    useCalendarsWithPostSelectQuery();
 
-  const { events, totalEvents, isLoading, error, refetch } = useGetCalendarQuery({postId: selectedCalendar}, {
-    selectFromResult: ({ data, isLoading, error }) => ({
-      events: data?.calendar ?? [],
-      totalEvents: data?.size ?? 0,
-      isLoading,
-      error,
-    }),
-  });
+  const { events, totalEvents, isLoading, error, refetch } =
+    useGetCalendarQuery(
+      { postId: selectedCalendar },
+      {
+        selectFromResult: ({ data, isLoading, error }) => ({
+          events: data?.calendar ?? [],
+          totalEvents: data?.size ?? 0,
+          isLoading,
+          error,
+        }),
+      },
+    );
 
   const currentPageEvents = useMemo(() => {
     const startIndex = (currentPage - 1) * eventsPerPage;
@@ -54,33 +58,39 @@ const CalendarSection = () => {
   ) => {
     const newEventData = await getSubmitData(values);
     try {
-      
-      const { isValid, conflictMessage } = validateNewEventTime(newEventData, events);
+      const { isValid, conflictMessage } = validateNewEventTime(
+        newEventData,
+        events,
+      );
 
       if (!isValid) {
         console.error(conflictMessage);
         dispatch(
           addNotification({
             message: conflictMessage,
-            styles: "ERROR",
-          })
+            styles: 'ERROR',
+          }),
         );
         return;
       }
 
-      const newEventDataWithPostId = newEventData.map(event => ({
+      const newEventDataWithPostId = newEventData.map((event) => ({
         ...event,
         postId: selectedCalendar,
       }));
 
-      const res = await sendNewEventData({events: selectedCalendar ? newEventDataWithPostId : newEventData, postId: selectedCalendar}).unwrap();
+      const res = await sendNewEventData({
+        events: selectedCalendar ? newEventDataWithPostId : newEventData,
+        postId: selectedCalendar,
+      }).unwrap();
       if (res !== 'Successfully add new calendar event') {
         throw new Error('Не удалось добавить событие в календарь');
       } else {
-        dispatch(addNotification({
-          message: 'Событие успешно добавлено в календарь',
-          styles: 'SUCCESS',
-        }),
+        dispatch(
+          addNotification({
+            message: 'Событие успешно добавлено в календарь',
+            styles: 'SUCCESS',
+          }),
         );
       }
       actions.resetForm();
@@ -97,12 +107,17 @@ const CalendarSection = () => {
 
   const calendarOptions = [
     { label: 'Календарь общий на все объявления', value: 'GENERAL' },
-    ...(postCalendars ? postCalendars.map((post) => ({ label: `Календарь поста № ${post}`, value: post })) : [])
+    ...(postCalendars
+      ? postCalendars.map((post) => ({
+          label: `Календарь поста № ${post}`,
+          value: post,
+        }))
+      : []),
   ];
 
   const onChangeCalendar = (value: number | string) => {
     setSelectedCalendar(value === 'GENERAL' ? null : Number(value));
-    setCurrentPage(1)
+    setCurrentPage(1);
   };
 
   return (
@@ -114,9 +129,13 @@ const CalendarSection = () => {
       ) : (
         <>
           {selectedCalendar ? (
-            <h2 className="boldText mb-4 ml-2">Календарь поста №{selectedCalendar}</h2>
+            <h2 className="boldText mb-4 ml-2">
+              Календарь поста №{selectedCalendar}
+            </h2>
           ) : (
-            <h2 className="boldText mb-4 ml-2">Календарь общий на все объявления</h2>
+            <h2 className="boldText mb-4 ml-2">
+              Календарь общий на все объявления
+            </h2>
           )}
           <Select
             label={'Выбрать календарь:'}
@@ -153,11 +172,13 @@ const CalendarSection = () => {
                 />
                 <div className="flex flex-col justify-between">
                   <div>
-                    <h2 className="boldText mb-3">Изменения по времени и ценам:</h2>
+                    <h2 className="boldText mb-3">
+                      Изменения по времени и ценам:
+                    </h2>
                     <p className="smallText">
                       Для Вашего удобства Вы можете ограничить выходное время на
-                      выбранную дату(ы). Также Вы можете внести изменения по цене
-                      для Вашего Рабочего времени, на случай если Вы хотите
+                      выбранную дату(ы). Также Вы можете внести изменения по
+                      цене для Вашего Рабочего времени, на случай если Вы хотите
                       установить наценку или скидку на выбранную дату(ы).
                     </p>
                   </div>
@@ -169,8 +190,9 @@ const CalendarSection = () => {
                       title="Добавить в выходные"
                       style="FANCY"
                       disabled={
-                        values.selectedDates.length === 0 || 
-                        (values.priceUp > 0 || values.priceDown > 0)
+                        values.selectedDates.length === 0 ||
+                        values.priceUp > 0 ||
+                        values.priceDown > 0
                       }
                       onClick={() => {
                         setFieldValue('button', 'weekend');
@@ -181,8 +203,9 @@ const CalendarSection = () => {
                       title="Добавить в изменения цен"
                       style="FANCY"
                       disabled={
-                        values.selectedDates.length === 0 || 
-                        (Number(values.priceUp) === 0 && Number(values.priceDown) === 0)
+                        values.selectedDates.length === 0 ||
+                        (Number(values.priceUp) === 0 &&
+                          Number(values.priceDown) === 0)
                       }
                       onClick={() => {
                         setFieldValue('button', 'price');
@@ -196,7 +219,12 @@ const CalendarSection = () => {
           <h2 className="boldText mb-4">
             Список заявленных выходных дней, либо дней с изменениями по цене:
           </h2>
-          {events && <CalendarEventsGrid events={currentPageEvents} refetchEvents={refetch} />}
+          {events && (
+            <CalendarEventsGrid
+              events={currentPageEvents}
+              refetchEvents={refetch}
+            />
+          )}
           {totalEvents > eventsPerPage && (
             <ClientPagination
               events={events}
@@ -209,7 +237,7 @@ const CalendarSection = () => {
         </>
       )}
     </div>
-  )
-}
+  );
+};
 
 export default CalendarSection;

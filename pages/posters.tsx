@@ -110,4 +110,8 @@ export const getStaticProps = async ({ locale }) => ({
   },
 });
 
-export type PosterType = { name: string; path: string; id: number };
+export interface PosterType {
+  name: string;
+  path: string;
+  id: number;
+}

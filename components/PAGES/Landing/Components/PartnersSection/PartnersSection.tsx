@@ -1,7 +1,6 @@
 import clsx from 'clsx';
 import Image from 'next/image';
 
-
 export const ParnersSection = () => {
   return (
     <section className={clsx('xl:py-[100px] md:py-[80px] sm:py-[48px]')}>

@@ -35,9 +35,9 @@ const CmsDrawer = ({ drawerWidth, theme }: Props) => {
   const adminRoles = useSelector((state: AppState) => state.header.data.role);
   const availableSections = useMemo(
     () => mapRoleToAdminSections(adminRoles as AdminRoles[]),
-    [adminRoles]
+    [adminRoles],
   );
-  
+
   const handleDrawerClose = () => {
     dispatch(closeDrawer());
   };
@@ -71,19 +71,17 @@ const CmsDrawer = ({ drawerWidth, theme }: Props) => {
       </DrawerHeader>
       <Divider />
       <List>
-        {availableSections.map(
-          (section: CmsSectionsEnum) => (
-            <ListItemButton
-              selected={cmsState.currentSection === section}
-              key={section}
-              onClick={() => {
-                dispatch(setCurrentCMSSection({ section: section }));
-              }}
-            >
-              <ListItemText primary={section} />
-            </ListItemButton>
-          ),
-        )}
+        {availableSections.map((section: CmsSectionsEnum) => (
+          <ListItemButton
+            selected={cmsState.currentSection === section}
+            key={section}
+            onClick={() => {
+              dispatch(setCurrentCMSSection({ section: section }));
+            }}
+          >
+            <ListItemText primary={section} />
+          </ListItemButton>
+        ))}
       </List>
       <Divider />
       <List>

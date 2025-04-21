@@ -1,4 +1,4 @@
-import {SearchIcon} from "@heroicons/react/outline";
+import { SearchIcon } from '@heroicons/react/outline';
 import { useTranslation } from 'next-i18next';
 import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
@@ -11,7 +11,6 @@ import Pagination from '../../../UI/Pagination/Pagination';
 import BasketCard from '../BasketCard/BasketCard';
 import { OrderStatusEnum } from '../BasketPageContainer';
 import OrdersGrid from '../OrdersGrid';
-
 
 const AllOrders = () => {
   const [currentPage, setCurrentPage] = useState(0);

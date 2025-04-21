@@ -1,12 +1,12 @@
-import { Field, Form, Formik } from "formik";
+import { Field, Form, Formik } from 'formik';
 import * as Yup from 'yup';
-import { useDispatch } from "react-redux";
-import { addNotification } from "../../../store/Notifications/notificationsSlice";
-import { useSendTransportAnnexMutation } from "./model/api/contractFormApi";
-import { PerformerTranportAnnexFormData } from "./model/types/ContractFormSchema";
-import CustomFormikInputField from "../Formik/Fields/CustomFormikInputField";
-import Button from "../../UI/Buttons/Button";
-import { LoaderSmall } from "../../UI/Loaders/LoaderSmall";
+import { useDispatch } from 'react-redux';
+import { addNotification } from '../../../store/Notifications/notificationsSlice';
+import { useSendTransportAnnexMutation } from './model/api/contractFormApi';
+import { PerformerTranportAnnexFormData } from './model/types/ContractFormSchema';
+import CustomFormikInputField from '../Formik/Fields/CustomFormikInputField';
+import Button from '../../UI/Buttons/Button';
+import { LoaderSmall } from '../../UI/Loaders/LoaderSmall';
 
 interface PerformerTransportAnnexFormProps {
   setIsTransportAnnexFormVisible: (arg: boolean) => void;
@@ -17,7 +17,8 @@ const PerformerTransportAnnexForm = (
 ) => {
   const { setIsTransportAnnexFormVisible } = props;
   const dispatch = useDispatch();
-  const [sendTransportData, {isLoading: isSendAnnexLoading}] = useSendTransportAnnexMutation();
+  const [sendTransportData, { isLoading: isSendAnnexLoading }] =
+    useSendTransportAnnexMutation();
 
   const initialValues: PerformerTranportAnnexFormData = {
     transportType: '',
@@ -55,7 +56,7 @@ const PerformerTransportAnnexForm = (
   };
 
   if (isSendAnnexLoading) {
-    return <LoaderSmall/>
+    return <LoaderSmall />;
   }
 
   return (
@@ -74,7 +75,7 @@ const PerformerTransportAnnexForm = (
         issuedBy: Yup.string().required('Поле обязательно для заполнения'),
       })}
     >
-      {({isSubmitting}) => {
+      {({ isSubmitting }) => {
         return (
           <div className="p-6 lg:w-1/2 md:w-3/4 sm:w-full bg-white rounded-iqXS">
             <h3 className="boldText mb-6 text-center">

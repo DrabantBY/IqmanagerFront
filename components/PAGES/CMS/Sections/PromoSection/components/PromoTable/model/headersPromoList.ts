@@ -1,14 +1,14 @@
 export const headersPromoList = [
   {
     id: 0,
-    name: 'id'
+    name: 'id',
   },
   {
     id: 1,
-    name: 'Название'
+    name: 'Название',
   },
   {
     id: 2,
-    name: ''
+    name: '',
   },
-]
+];

@@ -2,7 +2,6 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { HYDRATE } from 'next-redux-wrapper';
 import { ADMIN_SERVER_BASE } from '../../consts/url';
 
-
 // Define a service using a base URL and expected endpoints
 export const cmsApi = createApi({
   reducerPath: 'cmsApi',
@@ -21,5 +20,3 @@ export const cmsApi = createApi({
 
 // Export hooks for usage in functional components, which are
 // auto-generated based on the defined endpoint
-
-

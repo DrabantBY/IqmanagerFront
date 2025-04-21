@@ -20,7 +20,7 @@ const ProceedPerformerRegistrationForm = () => {
   const initialValues = {
     firstName: '',
     secondName: '',
-    mail: "",
+    mail: '',
     socialLink: '',
     // country: "",
     // region: "",
@@ -45,8 +45,8 @@ const ProceedPerformerRegistrationForm = () => {
           'Поле Фамилия обязательно для заполнения',
         ),
         mail: Yup.string()
-        .email('Некорректный адрес электронной почты')
-        .required('Почта обязательна для заполнения'),
+          .email('Некорректный адрес электронной почты')
+          .required('Почта обязательна для заполнения'),
         socialLink: Yup.string(),
         // country: Yup.string().required(t("field-required")),
         // region: Yup.string().required(t("field-required")),

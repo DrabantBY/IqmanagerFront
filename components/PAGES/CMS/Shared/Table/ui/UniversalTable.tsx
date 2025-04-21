@@ -8,8 +8,8 @@ import TableFooterCustomComponent from './TableFooter/TableFooter';
 
 interface UniversalTableProps<T> {
   headers: {
-    id: number,
-    name: string
+    id: number;
+    name: string;
   }[];
   titleTable: string;
   ariaLable: string;
@@ -21,8 +21,13 @@ interface UniversalTableProps<T> {
   page: number;
   totalRows: number;
   count: number;
-  onPageChange: (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number) => void;
-  onRowsPerPageChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  onPageChange: (
+    event: React.MouseEvent<HTMLButtonElement> | null,
+    newPage: number,
+  ) => void;
+  onRowsPerPageChange: (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => void;
 }
 
 const UniversalTable = <T,>({
@@ -38,12 +43,15 @@ const UniversalTable = <T,>({
   totalRows,
   count,
   onPageChange,
-  onRowsPerPageChange
+  onRowsPerPageChange,
 }: UniversalTableProps<T>) => {
   return (
     <TableContainer component={Paper}>
-      <h2 className='text-bold py-5 px-3'>{titleTable}</h2>
-      <Table aria-label={ariaLable} sx={{ minWidth: '600px', width: '100%', tableLayout: 'auto' }}>
+      <h2 className="text-bold py-5 px-3">{titleTable}</h2>
+      <Table
+        aria-label={ariaLable}
+        sx={{ minWidth: '600px', width: '100%', tableLayout: 'auto' }}
+      >
         <TableHeaderCustomComponent headers={headers} />
         <TableBodyCustomComponent
           emptyRows={emptyRows}

@@ -60,9 +60,12 @@ const Navigation = () => {
               'hover:bg-slate-50 transition-all px-4 py-[10px] mb-2 rounded-lg',
             )}
           >
-            <Link href={link.url} className="flex text-base items-center space-x-3">
-                {link.icon}
-                <span>{link.title}</span>
+            <Link
+              href={link.url}
+              className="flex text-base items-center space-x-3"
+            >
+              {link.icon}
+              <span>{link.title}</span>
             </Link>
           </li>
         ))}

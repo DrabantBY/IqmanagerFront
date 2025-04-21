@@ -113,7 +113,7 @@ const DeliveryContainer = ({ post }: Props) => {
       });
     }
     data.push({
-      title: "Тип доставки",
+      title: 'Тип доставки',
       values: [mapDeliveryType[post.deliveryType]],
     });
 

@@ -1,19 +1,22 @@
-import { performerApi } from "../../../../../../../store/api/performerApi";
-import { Order } from "../types/performerOrders";
+import { performerApi } from '../../../../../../../store/api/performerApi';
+import { Order } from '../types/performerOrders';
 
-type args = {
+interface args {
   orderId: number;
   status: number;
 }
 
-type OrdersResponce = {
+interface OrdersResponce {
   orders: Order[];
   size: number;
 }
 
 const backofficePerformerOrders = performerApi.injectEndpoints({
   endpoints: (build) => ({
-    getPerformerOrders: build.query<OrdersResponce, { page?: number; size?: number }>({
+    getPerformerOrders: build.query<
+      OrdersResponce,
+      { page?: number; size?: number }
+    >({
       query: ({ page = 0, size = 10 }) => ({
         url: '/api/myOrders',
         method: 'GET',
@@ -33,4 +36,5 @@ const backofficePerformerOrders = performerApi.injectEndpoints({
   overrideExisting: true,
 });
 
-export const { useGetPerformerOrdersQuery, useTakeOrderMutation } = backofficePerformerOrders;
+export const { useGetPerformerOrdersQuery, useTakeOrderMutation } =
+  backofficePerformerOrders;

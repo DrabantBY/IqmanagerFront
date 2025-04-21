@@ -16,7 +16,7 @@ const SelectField = ({ id, name, options, ...props }) => {
             {props.label}
           </InputLabel>
           <Select
-            className='w-full'
+            className="w-full"
             labelId={`${id}-label`}
             id={id}
             displayEmpty
@@ -27,7 +27,7 @@ const SelectField = ({ id, name, options, ...props }) => {
             <MenuItem value="">
               <em>Выберите опцию</em>
             </MenuItem>
-            {options.map(option => (
+            {options.map((option) => (
               <MenuItem key={option.value} value={option.value}>
                 {option.label}
               </MenuItem>
@@ -40,4 +40,3 @@ const SelectField = ({ id, name, options, ...props }) => {
 };
 
 export default SelectField;
-

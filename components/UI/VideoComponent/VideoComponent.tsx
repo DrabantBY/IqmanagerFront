@@ -1,4 +1,4 @@
-import clsx from "clsx";
+import clsx from 'clsx';
 
 interface VideoComponentProps {
   header?: string;
@@ -8,7 +8,6 @@ interface VideoComponentProps {
   width: string;
   height: string;
 }
-
 
 export const VideoComponent = ({
   title,
@@ -20,7 +19,9 @@ export const VideoComponent = ({
 }: VideoComponentProps) => {
   return (
     <div className="flex flex-col items-center justify-center">
-      <h2 className="boldText md:mb-6 sm:mb-3 text-center max-w-[320px] flex-grow">{header}</h2>
+      <h2 className="boldText md:mb-6 sm:mb-3 text-center max-w-[320px] flex-grow">
+        {header}
+      </h2>
       <iframe
         width={width}
         height={height}

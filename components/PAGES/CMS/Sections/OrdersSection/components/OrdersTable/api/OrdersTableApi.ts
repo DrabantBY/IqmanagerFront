@@ -1,20 +1,18 @@
-import { cmsApi } from "../../../../../../../../store/api/cmsApi";
-import { getAllOrdersParamsI, ServerOrdersResponse } from "../model/types";
+import { cmsApi } from '../../../../../../../../store/api/cmsApi';
+import { getAllOrdersParamsI, ServerOrdersResponse } from '../model/types';
 
 const OrdersTableApi = cmsApi.injectEndpoints({
   endpoints: (build) => ({
     getAllOrders: build.query<ServerOrdersResponse, getAllOrdersParamsI>({
-      query: (params) =>{ 
+      query: (params) => {
         return {
           url: '/api/getAllOrderOnModeration',
           method: 'GET',
-          params
-        }; 
+          params,
+        };
       },
     }),
   }),
 });
 
-export const { 
-  useGetAllOrdersQuery 
-} = OrdersTableApi;
+export const { useGetAllOrdersQuery } = OrdersTableApi;

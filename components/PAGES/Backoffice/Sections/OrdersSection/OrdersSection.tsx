@@ -5,27 +5,31 @@ import ErrorContainer from '../../../../UI/Errors/ErrorContainer';
 import { LoaderMain } from '../../../../UI/Loaders/LoaderMain';
 import Pagination from '../../../../UI/Pagination/Pagination';
 import { OrdersList } from './components/OrderList/OrdersList';
-import { useGetPerformerOrdersQuery, useTakeOrderMutation } from './model/api/backOfficePerformerOrders';
+import {
+  useGetPerformerOrdersQuery,
+  useTakeOrderMutation,
+} from './model/api/backOfficePerformerOrders';
 
 const OrdersSection = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [ordersPerPage, _] = useState(10);
-  const { orders, totalOrders, isLoading, error, refetch } = useGetPerformerOrdersQuery(
-    {
-      page: currentPage,
-      size: ordersPerPage,
-    },
-    {
-      selectFromResult: ({ data, isLoading, error }) => ({
-        orders: data?.orders ?? [],
-        totalOrders: data?.size ?? 0,
-        isLoading,
-        error,
-        refetch,
-      }),
-    }
-  );
-  const [takeOrder, {isLoading: isTakeOrderLoading}] = useTakeOrderMutation();
+  const { orders, totalOrders, isLoading, error, refetch } =
+    useGetPerformerOrdersQuery(
+      {
+        page: currentPage,
+        size: ordersPerPage,
+      },
+      {
+        selectFromResult: ({ data, isLoading, error }) => ({
+          orders: data?.orders ?? [],
+          totalOrders: data?.size ?? 0,
+          isLoading,
+          error,
+          refetch,
+        }),
+      },
+    );
+  const [takeOrder, { isLoading: isTakeOrderLoading }] = useTakeOrderMutation();
   const dispatch = useDispatch();
 
   if (isLoading) {
@@ -33,36 +37,42 @@ const OrdersSection = () => {
   }
 
   if (error) {
-    return <ErrorContainer title='Произошла ошибка при загрузке заказов' />;
+    return <ErrorContainer title="Произошла ошибка при загрузке заказов" />;
   }
 
-  const handleOrder = async (id: number, status: number, options?: { error: string; errorMessage: string }) => {
+  const handleOrder = async (
+    id: number,
+    status: number,
+    options?: { error: string; errorMessage: string },
+  ) => {
     try {
       const res = await takeOrder({ orderId: id, status }).unwrap();
       if (res !== 'Successfully took order' && res !== 'order done') {
-        if(options.error && options.errorMessage && res === options.error){
+        if (options.error && options.errorMessage && res === options.error) {
           throw new Error(options.errorMessage);
         } else {
           throw new Error('Не удалось обработать заказ');
         }
       } else {
-        dispatch(addNotification({
-          message: 'Заказ успешно обработан',
-          styles: 'SUCCESS',
-        }));
+        dispatch(
+          addNotification({
+            message: 'Заказ успешно обработан',
+            styles: 'SUCCESS',
+          }),
+        );
         refetch();
       }
     } catch (e) {
       const errorMessage =
-      options && e.message === options.error
-        ? options.errorMessage
-        : e.message ?? 'Ошибка';
+        options && e.message === options.error
+          ? options.errorMessage
+          : (e.message ?? 'Ошибка');
 
       dispatch(
         addNotification({
           message: errorMessage,
           styles: 'ERROR',
-        })
+        }),
       );
     }
   };

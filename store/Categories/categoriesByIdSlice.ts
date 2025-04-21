@@ -6,10 +6,7 @@ import { AppThunk, AppState } from '../store';
 import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
 import { Category } from './categoriesSlice';
-import type { UnknownAction } from 'redux'; 
-
-
-
+import type { UnknownAction } from 'redux';
 
 /* ------------------------------------------------------------------ */
 /* Типы                                                                */
@@ -17,24 +14,24 @@ import type { UnknownAction } from 'redux';
 export type BreadcrumbEntry = [string, number];
 
 interface CategoriesState {
-  categoriesList   : Category[] | null;
+  categoriesList: Category[] | null;
   currentCategoryId: number | null;
-  categoryName     : string | null;
-  loading          : boolean;
-  error            : string | null;
-  breadcrumbData   : BreadcrumbEntry[] | null;
+  categoryName: string | null;
+  loading: boolean;
+  error: string | null;
+  breadcrumbData: BreadcrumbEntry[] | null;
 }
 
 /* ------------------------------------------------------------------ */
 /* Начальное состояние                                                 */
 /* ------------------------------------------------------------------ */
 const initialState: CategoriesState = {
-  categoriesList   : null,
+  categoriesList: null,
   currentCategoryId: null,
-  categoryName     : null,
-  loading          : false,
-  error            : null,
-  breadcrumbData   : null,
+  categoryName: null,
+  loading: false,
+  error: null,
+  breadcrumbData: null,
 };
 
 /* ------------------------------------------------------------------ */
@@ -46,20 +43,22 @@ export const categoriesByIdSlice = createSlice({
 
   reducers: {
     setCategoriesById: (state, { payload }: { payload: CategoriesState }) => {
-      Object.assign(state, payload);       // «Иммутабельное» обновление через Immer
+      Object.assign(state, payload); // «Иммутабельное» обновление через Immer
     },
   },
   extraReducers: (builder) => {
     builder.addCase(HYDRATE, (state, action) => {
-      const payload = (action as { payload?: { categoriesById?: CategoriesState } }).payload;
-  
+      const payload = (
+        action as { payload?: { categoriesById?: CategoriesState } }
+      ).payload;
+
       if (payload?.categoriesById) {
         return {
           ...state,
           ...payload.categoriesById,
         };
       }
-  
+
       return state;
     });
   },
@@ -78,7 +77,7 @@ export const fetchCategoriesById =
       dispatch(
         set({
           ...initialState,
-          loading          : true,
+          loading: true,
           currentCategoryId: id,
         }),
       );
@@ -100,7 +99,7 @@ export const fetchCategoriesById =
 
       const [categoriesList, breadcrumbData] = await Promise.all([
         catRes.json() as Promise<Category[]>,
-        bcRes.json()  as Promise<BreadcrumbEntry[]>,
+        bcRes.json() as Promise<BreadcrumbEntry[]>,
       ]);
 
       /* --- успех -------------------------------------------------- */
@@ -111,7 +110,7 @@ export const fetchCategoriesById =
           breadcrumbData,
           categoryName,
           currentCategoryId: id,
-          loading          : false,
+          loading: false,
         }),
       );
     } catch {
@@ -119,7 +118,7 @@ export const fetchCategoriesById =
       dispatch(
         set({
           ...initialState,
-          error            : `Failed to fetch categories by id ${id}`,
+          error: `Failed to fetch categories by id ${id}`,
           currentCategoryId: id,
         }),
       );

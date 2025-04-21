@@ -17,7 +17,8 @@ export const useAddOrder = () => {
   const header = useSelector((state: AppState) => state.header);
   const dispatch = useDispatch();
 
-  const { setIsOrderDrawerOpen, setOrderDrawerChildren } = useOrderDrawerActions();
+  const { setIsOrderDrawerOpen, setOrderDrawerChildren } =
+    useOrderDrawerActions();
   const isMobile = useDeviceDetect();
 
   const addLoggedInOrderElement = async (
@@ -120,7 +121,10 @@ export const useAddOrder = () => {
   };
 
   // adding to basket results in either "Successfully" response if user is logged in; of "${id}" response if user is not logged in
-  const addOrderElement = async (order: OrderElement, distance?: number | null) => {
+  const addOrderElement = async (
+    order: OrderElement,
+    distance?: number | null,
+  ) => {
     if (isLoading) {
       return;
     }
@@ -134,7 +138,7 @@ export const useAddOrder = () => {
   return { addOrderElement, isLoading };
 };
 
-export type OrderElement = {
+export interface OrderElement {
   address: string;
   comment: string;
   dateEvent: number | string;
@@ -144,4 +148,4 @@ export type OrderElement = {
   idPost: number;
   people: number;
   quantity: number;
-};
+}

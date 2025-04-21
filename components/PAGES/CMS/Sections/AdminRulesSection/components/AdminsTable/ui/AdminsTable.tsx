@@ -9,8 +9,10 @@ import Button from '@mui/material/Button';
 import AddIcon from '@mui/icons-material/Add';
 import { AdminI } from '../model/types';
 import { AppState } from '../../../../../../../../store/store';
-import { setAdminRulesStatus, setSelectedAdmin } from '../../../../../../../../store/CMS/cmsSlice';
-
+import {
+  setAdminRulesStatus,
+  setSelectedAdmin,
+} from '../../../../../../../../store/CMS/cmsSlice';
 
 const AdminsTable: React.FC = () => {
   const [page, setPage] = useState(0);
@@ -21,42 +23,54 @@ const AdminsTable: React.FC = () => {
 
   const { data: admins = [], isFetching } = useGetAllAdminsQuery();
 
-  const handleChangePage = (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number) => {
+  const handleChangePage = (
+    event: React.MouseEvent<HTMLButtonElement> | null,
+    newPage: number,
+  ) => {
     setPage(newPage);
   };
 
-  const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChangeRowsPerPage = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
   };
 
   const handleAdminAdd = () => {
-    dispatch(setAdminRulesStatus('create'))
-  }
+    dispatch(setAdminRulesStatus('create'));
+  };
 
   const handleEditAdminClick = (admin: AdminI) => {
-    if(adminStatus !== 'update'){
-      dispatch(setAdminRulesStatus('update'))
-      dispatch(setSelectedAdmin(admin))
+    if (adminStatus !== 'update') {
+      dispatch(setAdminRulesStatus('update'));
+      dispatch(setSelectedAdmin(admin));
     } else {
-      dispatch(setSelectedAdmin(admin))
+      dispatch(setSelectedAdmin(admin));
     }
-
-  }
+  };
 
   return (
     <>
       {isFetching ? (
         <LoaderSmall />
       ) : (
-        <article className='flex justify-between gap-3'>
+        <article className="flex justify-between gap-3">
           <UniversalTable
             headers={headers}
-            titleTable='Администраторы'
-            ariaLable='admins table'
+            titleTable="Администраторы"
+            ariaLable="admins table"
             labelRowsPerPage="Администраторов на странице"
-            rows={admins.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)}
-            renderRow={(admin) => <AdminRow admin={admin as AdminI} onEditRoles={() => handleEditAdminClick(admin)} />}
+            rows={admins.slice(
+              page * rowsPerPage,
+              page * rowsPerPage + rowsPerPage,
+            )}
+            renderRow={(admin) => (
+              <AdminRow
+                admin={admin as AdminI}
+                onEditRoles={() => handleEditAdminClick(admin)}
+              />
+            )}
             emptyRows={0}
             rowsPerPage={rowsPerPage}
             page={page}
@@ -69,7 +83,7 @@ const AdminsTable: React.FC = () => {
             <Button
               variant="contained"
               startIcon={<AddIcon />}
-              className='bg-slate-600'
+              className="bg-slate-600"
               onClick={handleAdminAdd}
             >
               Добавить администратора
@@ -82,4 +96,3 @@ const AdminsTable: React.FC = () => {
 };
 
 export default AdminsTable;
-

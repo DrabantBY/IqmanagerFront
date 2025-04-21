@@ -7,7 +7,14 @@ import { ChangeEvent, FC } from 'react';
 interface FormikCheckboxFieldProps {
   name: string;
   label?: string;
-  color?: 'default' | 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning';
+  color?:
+    | 'default'
+    | 'primary'
+    | 'secondary'
+    | 'error'
+    | 'info'
+    | 'success'
+    | 'warning';
   disabled?: boolean;
   value: string | number;
 }

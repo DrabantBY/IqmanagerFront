@@ -33,8 +33,6 @@ const Request = () => {
     image: '',
   };
 
-
-
   const steps: FormStepsType = [
     {
       component: <RequestModalForm />,

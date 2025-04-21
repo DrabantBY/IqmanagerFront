@@ -13,8 +13,12 @@ import ShowRequest from './ShowRequest';
 const RequestsContainer = () => {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
-  const filteredRequests = useSelector((state: AppState) => state.CMS.filteredRequests);
-  const isRequestsFiltersApplied = useSelector((state: AppState) => state.CMS.isRequestsFiltersApplied);
+  const filteredRequests = useSelector(
+    (state: AppState) => state.CMS.filteredRequests,
+  );
+  const isRequestsFiltersApplied = useSelector(
+    (state: AppState) => state.CMS.isRequestsFiltersApplied,
+  );
 
   const {
     data: serverRequestsResponse,
@@ -36,26 +40,39 @@ const RequestsContainer = () => {
     <ErorrComponent>Произошла ошибка при загрузке заявок</ErorrComponent>;
   }
 
-console.log(serverRequestsResponse);
+  console.log(serverRequestsResponse);
 
   const allRequests = serverRequestsResponse?.requests || [];
-  const totalRequestsSize = isRequestsFiltersApplied ? (filteredRequests.size) : (serverRequestsResponse?.size || 0);
-  const phоnes = serverRequestsResponse?.requests.map((request) => request.phone) || [];
-  const requests = isRequestsFiltersApplied ? filteredRequests.requests : allRequests;
+  const totalRequestsSize = isRequestsFiltersApplied
+    ? filteredRequests.size
+    : serverRequestsResponse?.size || 0;
+  const phоnes =
+    serverRequestsResponse?.requests.map((request) => request.phone) || [];
+  const requests = isRequestsFiltersApplied
+    ? filteredRequests.requests
+    : allRequests;
 
-  const handleChangePage = (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number) => {
+  const handleChangePage = (
+    event: React.MouseEvent<HTMLButtonElement> | null,
+    newPage: number,
+  ) => {
     setPage(newPage);
   };
 
-  const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChangeRowsPerPage = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
   };
 
-
   return (
     <>
-      <RequestsFilterForm rowsPerPage={rowsPerPage} page={page} phones={phоnes} />
+      <RequestsFilterForm
+        rowsPerPage={rowsPerPage}
+        page={page}
+        phones={phоnes}
+      />
       {isFetching ? (
         <LoaderSmall />
       ) : (
@@ -66,7 +83,9 @@ console.log(serverRequestsResponse);
             ariaLable="requests table"
             labelRowsPerPage="Заявки на странице"
             rows={requests}
-            renderRow={(request) => <RequestRow request={request} refetch={refetch} />}
+            renderRow={(request) => (
+              <RequestRow request={request} refetch={refetch} />
+            )}
             emptyRows={0}
             rowsPerPage={rowsPerPage}
             page={page}

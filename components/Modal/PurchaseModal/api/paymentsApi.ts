@@ -1,5 +1,11 @@
 import { paymentApi } from '../../../../store/api/paymentApi';
-import { OrderData, PaymentCallbackNotification, PaymentResultData, RefundData, RefundResultData } from '../model/types/payments';
+import {
+  OrderData,
+  PaymentCallbackNotification,
+  PaymentResultData,
+  RefundData,
+  RefundResultData,
+} from '../model/types/payments';
 
 const paymentsApi = paymentApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -51,4 +57,8 @@ const paymentsApi = paymentApi.injectEndpoints({
   }),
 });
 
-export const { useCreatePaymentMutation,  useCreatePaymentNotificationMutation, useCreateRefundMutation} = paymentsApi;
+export const {
+  useCreatePaymentMutation,
+  useCreatePaymentNotificationMutation,
+  useCreateRefundMutation,
+} = paymentsApi;

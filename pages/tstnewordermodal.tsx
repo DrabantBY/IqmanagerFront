@@ -3,8 +3,6 @@
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import React from 'react';
 
-
-
 export const getStaticProps = async ({ locale }: { locale: string }) => {
   return {
     props: {
@@ -21,13 +19,12 @@ export const getStaticProps = async ({ locale }: { locale: string }) => {
 };
 
 const TstNewOrderModal = () => {
-
   return (
     <div>
       <button
-        // onClick={() => {
-        //   dispatch(toggleModalOn('PERFORMER_DATA'));
-        // }}
+      // onClick={() => {
+      //   dispatch(toggleModalOn('PERFORMER_DATA'));
+      // }}
       >
         open
       </button>

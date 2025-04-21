@@ -18,7 +18,7 @@ const App = ({ Component, ...rest }: AppProps) => {
   const { asPath } = useRouter();
   const isCMSPage = asPath.includes('/cmspage');
 
-   // useEffect(() => {
+  // useEffect(() => {
   //   setReady(true);
   // }, []);
   // `ready` check is necessary for empty query cases where
@@ -39,11 +39,23 @@ const App = ({ Component, ...rest }: AppProps) => {
     <>
       <Provider store={store}>
         <Head>
-              <title>IQManager</title>
-              <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
-              <link rel="apple-touch-icon" sizes="152x152" href="/favicon-152.png" />
-              <link rel="apple-touch-icon" sizes="120x120" href="/favicon-120.png" />
-              <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76.png" />
+          <title>IQManager</title>
+          <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="/favicon-180.png"
+          />
+          <link
+            rel="apple-touch-icon"
+            sizes="152x152"
+            href="/favicon-152.png"
+          />
+          <link
+            rel="apple-touch-icon"
+            sizes="120x120"
+            href="/favicon-120.png"
+          />
+          <link rel="apple-touch-icon" sizes="76x76" href="/favicon-76.png" />
           <link
             rel="preload"
             href="/fonts/Inter.var.woff2"
@@ -58,17 +70,47 @@ const App = ({ Component, ...rest }: AppProps) => {
           {/* FAVICON */}
           <link rel="shortcut icon" href="/favicon.ico" />
           <link rel="icon" sizes="16x16 32x32 64x64" href="/favicon.ico" />
-          <link rel="icon" type="image/png" sizes="196x196" href="/favicon-192.png" />
-          <link rel="icon" type="image/png" sizes="160x160" href="/favicon-160.png" />
-          <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
-          <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
-          <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-          <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+          <link
+            rel="icon"
+            type="image/png"
+            sizes="196x196"
+            href="/favicon-192.png"
+          />
+          <link
+            rel="icon"
+            type="image/png"
+            sizes="160x160"
+            href="/favicon-160.png"
+          />
+          <link
+            rel="icon"
+            type="image/png"
+            sizes="96x96"
+            href="/favicon-96.png"
+          />
+          <link
+            rel="icon"
+            type="image/png"
+            sizes="64x64"
+            href="/favicon-64.png"
+          />
+          <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="/favicon-32.png"
+          />
+          <link
+            rel="icon"
+            type="image/png"
+            sizes="16x16"
+            href="/favicon-16.png"
+          />
           <meta name="msapplication-TileColor" content="#FFFFFF" />
           <meta name="msapplication-TileImage" content="/favicon-144.png" />
           <meta name="msapplication-config" content="/browserconfig.xml" />
         </Head>
-        
+
         <YMaps
           query={{
             load: 'package.full',
@@ -120,18 +162,18 @@ class ErrorBoundary extends React.Component<
 > {
   constructor(props) {
     super(props);
-   // Define a state variable to track whether is an error or not
+    // Define a state variable to track whether is an error or not
     this.state = { hasError: false };
   }
 
   static getDerivedStateFromError(error) {
-  // Update state so the next render will show the fallback UI
+    // Update state so the next render will show the fallback UI
     console.log(error);
     return { hasError: true };
   }
 
   componentDidCatch(error, errorInfo) {
-        // You can use your own error logging service here
+    // You can use your own error logging service here
     console.log({ error, errorInfo });
   }
 

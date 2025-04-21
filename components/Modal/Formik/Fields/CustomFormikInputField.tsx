@@ -7,7 +7,14 @@ import 'tailwindcss/tailwind.css';
 const CustomFormikInputField:
   | string
   | React.ComponentType<
-      FieldProps & { label: string; showIndicator?: boolean; maxLen?: number, type?: string, inputWidth?:string, labelWidth?: string }
+      FieldProps & {
+        label: string;
+        showIndicator?: boolean;
+        maxLen?: number;
+        type?: string;
+        inputWidth?: string;
+        labelWidth?: string;
+      }
     > = ({
   field, // { name, value, onChange, onBlur }
   form: { touched, errors }, // also values, setXXXX, handleXXXX, dirty, isValid, status, etc.
@@ -24,7 +31,9 @@ const CustomFormikInputField:
   return (
     <div className="formField">
       <div className="inputWrapper">
-        <label className="inputLabel" style={{ maxWidth: labelWidth || null }}>{label}</label>
+        <label className="inputLabel" style={{ maxWidth: labelWidth || null }}>
+          {label}
+        </label>
         <div
           className={clsx(
             'inputModal',

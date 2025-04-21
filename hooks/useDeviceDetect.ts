@@ -23,8 +23,8 @@ export const useDeviceDetect = () => {
     mediaQuery.addEventListener('change', getIsMobile);
 
     if (mediaQuery.matches) {
-        setIsMobile(true);
-      }
+      setIsMobile(true);
+    }
 
     return () => {
       mediaQuery.removeEventListener('change', getIsMobile);

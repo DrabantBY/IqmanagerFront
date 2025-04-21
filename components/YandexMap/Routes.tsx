@@ -5,12 +5,11 @@ interface Route {
   ymaps: any;
   mode: string;
   addresses: string[];
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   addRoute: (ymaps: any, addresses: string[]) => void;
 }
 
-export const Routes = ({ymaps, mode, addresses, addRoute}: Route) => {
-
+export const Routes = ({ ymaps, mode, addresses, addRoute }: Route) => {
   useEffect(() => {
     if (ymaps && mode === 'ROUTE' && addresses.length > 1) {
       addRoute(ymaps, addresses);

@@ -1,7 +1,16 @@
 import React from 'react';
 import * as Yup from 'yup';
 import { Field, Form, Formik, FormikValues } from 'formik';
-import { Box, Button, Grid, Typography, Tooltip, IconButton, FormControlLabel, Checkbox } from '@mui/material';
+import {
+  Box,
+  Button,
+  Grid,
+  Typography,
+  Tooltip,
+  IconButton,
+  FormControlLabel,
+  Checkbox,
+} from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import RestoreIcon from '@mui/icons-material/Restore';
 import { useSelector } from 'react-redux';
@@ -19,14 +28,19 @@ const BannerSchema = Yup.object().shape({
   title: Yup.string(),
 });
 
-type BannerFormProps = {
+interface BannerFormProps {
   initialValues: FormikValues;
   onSubmit: (values: FormikValues) => void;
   setDeletedImage?: (id: number) => void;
   deletedImage?: number | null;
-};
+}
 
-const BannerCustomForm: React.FC<BannerFormProps> = ({ initialValues, onSubmit, deletedImage, setDeletedImage }) => {
+const BannerCustomForm: React.FC<BannerFormProps> = ({
+  initialValues,
+  onSubmit,
+  deletedImage,
+  setDeletedImage,
+}) => {
   const cmsState = useSelector((state: AppState) => state.CMS);
   const bannerFormStatus = cmsState.bannerFormStatus;
 
@@ -45,7 +59,7 @@ const BannerCustomForm: React.FC<BannerFormProps> = ({ initialValues, onSubmit, 
             </Grid>
 
             <Grid item xs={12}>
-              <FormicTextField name="title" label="Текст" multiline/>
+              <FormicTextField name="title" label="Текст" multiline />
             </Grid>
 
             <Grid item xs={12}>
@@ -115,46 +129,61 @@ const BannerCustomForm: React.FC<BannerFormProps> = ({ initialValues, onSubmit, 
                         className="rounded-lg w-[300px]"
                       />
                       {!deletedImage ? (
-                          <Tooltip title="Удалить изображение">
-                            <IconButton
-                              size="small"
-                              onClick={() => setDeletedImage(initialValues.id)}
-                              style={{
-                                position: 'absolute',
-                                top: 0,
-                                right: 0,
-                                backgroundColor: 'rgba(255, 255, 255, 0.8)',
-                              }}
-                            >
-                              <CloseIcon fontSize="small" />
-                            </IconButton>
-                          </Tooltip>
-                        ) : (
-                          <Tooltip title="Восстановить изображение">
-                            <IconButton
-                              size="small"
-                              onClick={() => setDeletedImage(null)}
-                              style={{
-                                position: 'absolute',
-                                top: 0,
-                                right: 0,
-                                backgroundColor: 'rgba(255, 255, 255, 0.8)',
-                              }}
-                            >
-                              <RestoreIcon fontSize="small" />
-                            </IconButton>
-                          </Tooltip>
-                        )}
+                        <Tooltip title="Удалить изображение">
+                          <IconButton
+                            size="small"
+                            onClick={() => setDeletedImage(initialValues.id)}
+                            style={{
+                              position: 'absolute',
+                              top: 0,
+                              right: 0,
+                              backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                            }}
+                          >
+                            <CloseIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                      ) : (
+                        <Tooltip title="Восстановить изображение">
+                          <IconButton
+                            size="small"
+                            onClick={() => setDeletedImage(null)}
+                            style={{
+                              position: 'absolute',
+                              top: 0,
+                              right: 0,
+                              backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                            }}
+                          >
+                            <RestoreIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                      )}
                     </Box>
                   </Box>
                 </Grid>
               )}
 
-            <Grid container justifyContent="center" alignItems="center" sx={{ mt: 2 }}>
-              <FormicInputImage name="bannerBackgroundImage" label='Выбрать изображение' description='Выберите одно изображение (не более 10Mb)' multiple={false} />
+            <Grid
+              container
+              justifyContent="center"
+              alignItems="center"
+              sx={{ mt: 2 }}
+            >
+              <FormicInputImage
+                name="bannerBackgroundImage"
+                label="Выбрать изображение"
+                description="Выберите одно изображение (не более 10Mb)"
+                multiple={false}
+              />
             </Grid>
 
-            <Grid container justifyContent="center" alignItems="center" marginTop={5}>
+            <Grid
+              container
+              justifyContent="center"
+              alignItems="center"
+              marginTop={5}
+            >
               <Button
                 type="submit"
                 variant="contained"

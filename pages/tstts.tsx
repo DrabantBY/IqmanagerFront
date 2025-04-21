@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
-
 import React, { useState } from 'react';
 import { random } from '../utils/random';
 // import { IndividualPost } from '../store/Posts/postByIdSlice';

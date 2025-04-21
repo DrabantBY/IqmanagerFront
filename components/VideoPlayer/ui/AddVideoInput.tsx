@@ -25,14 +25,19 @@ export default function AddVideoInput({
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newFiles = Array.from(e.target.files || []);
 
-    const invalidFiles = newFiles.filter((file) => file.size > maxFileSizeMb * 1024 * 1024);
+    const invalidFiles = newFiles.filter(
+      (file) => file.size > maxFileSizeMb * 1024 * 1024,
+    );
     if (invalidFiles.length > 0) {
       setError(`Файл не должен превышать ${maxFileSizeMb}MB.`);
       return;
     }
 
     setError(null);
-    const updatedVideos = [...videos, ...newFiles.map((file) => ({ video: file }))];
+    const updatedVideos = [
+      ...videos,
+      ...newFiles.map((file) => ({ video: file })),
+    ];
     setVideos(updatedVideos);
 
     onFilesChange && onFilesChange(updatedVideos);
@@ -48,13 +53,16 @@ export default function AddVideoInput({
 
   const handlePreviewUpload = (index: number, previewFile: File) => {
     const updatedVideos = videos.map((item, i) =>
-      i === index ? { ...item, preview: previewFile } : item
+      i === index ? { ...item, preview: previewFile } : item,
     );
     setVideos(updatedVideos);
     onFilesChange && onFilesChange(updatedVideos);
   };
 
-  const handlePreviewFileChange = (e: React.ChangeEvent<HTMLInputElement>, index: number) => {
+  const handlePreviewFileChange = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    index: number,
+  ) => {
     const file = e.target.files?.[0];
     if (file) {
       handlePreviewUpload(index, file);
@@ -63,7 +71,7 @@ export default function AddVideoInput({
 
   const handlePreviewRemove = (index: number) => {
     const updatedVideos = videos.map((item, i) =>
-      i === index ? { ...item, preview: undefined } : item
+      i === index ? { ...item, preview: undefined } : item,
     );
     setVideos(updatedVideos);
     onFilesChange && onFilesChange(updatedVideos);
@@ -79,7 +87,11 @@ export default function AddVideoInput({
           accept="video/*"
           multiple={multiple}
           name={name}
-          label={videos.length === 0 ? 'Видео (не более 20Mb):' : 'Добавить еще видео:'}
+          label={
+            videos.length === 0
+              ? 'Видео (не более 20Mb):'
+              : 'Добавить еще видео:'
+          }
           onChange={handleFileChange}
           required={false}
         />
@@ -110,14 +122,20 @@ export default function AddVideoInput({
                     <CheckCircleIcon className="text-green-500" />
                   </Tooltip>
                   <Tooltip title="Удалить обложку">
-                    <IconButton size="small" onClick={() => handlePreviewRemove(index)}>
+                    <IconButton
+                      size="small"
+                      onClick={() => handlePreviewRemove(index)}
+                    >
                       <UndoIcon />
                     </IconButton>
                   </Tooltip>
                 </>
               )}
               <Tooltip title="Удалить видео">
-                <IconButton size="small" onClick={() => handleRemoveVideo(index)}>
+                <IconButton
+                  size="small"
+                  onClick={() => handleRemoveVideo(index)}
+                >
                   <CloseIcon />
                 </IconButton>
               </Tooltip>

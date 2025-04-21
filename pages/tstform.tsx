@@ -15,7 +15,6 @@ export const getStaticProps = async ({ locale }) => ({
   },
 });
 const Form = () => {
-
   return (
     <div>
       <button

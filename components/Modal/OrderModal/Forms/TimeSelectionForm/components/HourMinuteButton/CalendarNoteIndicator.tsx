@@ -1,4 +1,4 @@
-import {XIcon} from "@heroicons/react/outline";
+import { XIcon } from '@heroicons/react/outline';
 import { TrendingDownIcon, TrendingUpIcon } from '@heroicons/react/solid';
 import React from 'react';
 import { useSelector } from 'react-redux';
@@ -18,7 +18,7 @@ const CalendarNoteIndicator = ({ status }: { status: ButtonStatusType[] }) => {
     // if (allStatuses.includes(CalendarStatusEnum.BUSY)) {
     //   return CalendarStatusEnum.BUSY;
     // }
-    if (busyStatuses.some((status)=> allStatuses.includes(status))) {
+    if (busyStatuses.some((status) => allStatuses.includes(status))) {
       return CalendarStatusEnum.BUSY;
     }
     if (

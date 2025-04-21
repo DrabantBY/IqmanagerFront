@@ -13,47 +13,59 @@ export const SocialsSection = () => {
         </h3>
         <div className="flex items-end 2xl:pl-6 2xl:pr-[131px] sm:px-6 xl:gap-x-[204px] lg:gap-x-[257px] md:gap-x-[62px] sm:gap-x-[52px]">
           <div className="flex items-center justify-between w-1/2 relative">
-            <Link href="https://www.tiktok.com/@iqmanager" target={'_blank'} className="hover:scale-105 transition-transform">
-                <Image
-                  src="/assets/redesigned/socialsSection/tiktok.svg"
-                  alt="tiktok logo"
-                  width={200}
-                  height={200}
-                  className="xl:w-[200px] xl:h-[200px] md:w-[150px] md:h-[150px] sm:w-[60px] sm:h-[60px] shrink-0"
-                />
+            <Link
+              href="https://www.tiktok.com/@iqmanager"
+              target={'_blank'}
+              className="hover:scale-105 transition-transform"
+            >
+              <Image
+                src="/assets/redesigned/socialsSection/tiktok.svg"
+                alt="tiktok logo"
+                width={200}
+                height={200}
+                className="xl:w-[200px] xl:h-[200px] md:w-[150px] md:h-[150px] sm:w-[60px] sm:h-[60px] shrink-0"
+              />
             </Link>
             <Link
               href="https://www.youtube.com/channel/UCd1xferOKdSYP4o0CNYwA-A"
               target={'_blank'}
               className="hover:scale-105 transition-transform"
             >
-                <Image
-                  src="/assets/redesigned/socialsSection/youtube.svg"
-                  alt="youtube logo"
-                  width={200}
-                  height={200}
-                  className="xl:w-[200px] xl:h-[200px] md:w-[150px] md:h-[150px] sm:w-[60px] sm:h-[60px] shrink-0"
-                />
+              <Image
+                src="/assets/redesigned/socialsSection/youtube.svg"
+                alt="youtube logo"
+                width={200}
+                height={200}
+                className="xl:w-[200px] xl:h-[200px] md:w-[150px] md:h-[150px] sm:w-[60px] sm:h-[60px] shrink-0"
+              />
             </Link>
           </div>
           <div className="flex items-center justify-center w-1/2 relative">
-            <Link href="https://vk.com/public170148837" target={'_blank'} className="hover:scale-105 transition-transform">
-                <Image
-                  src="/assets/redesigned/socialsSection/vk.svg"
-                  alt="vk logo"
-                  width={200}
-                  height={200}
-                  className="xl:w-[200px] xl:h-[200px] md:w-[150px] md:h-[150px] sm:w-[60px] sm:h-[60px] shrink-0"
-                />
+            <Link
+              href="https://vk.com/public170148837"
+              target={'_blank'}
+              className="hover:scale-105 transition-transform"
+            >
+              <Image
+                src="/assets/redesigned/socialsSection/vk.svg"
+                alt="vk logo"
+                width={200}
+                height={200}
+                className="xl:w-[200px] xl:h-[200px] md:w-[150px] md:h-[150px] sm:w-[60px] sm:h-[60px] shrink-0"
+              />
             </Link>
-            <Link href="https://ok.ru/profile/592150564882" target={'_blank'} className="hover:scale-105 transition-transform">
-                <Image
-                  src="/assets/redesigned/socialsSection/ok.svg"
-                  alt="ok logo"
-                  width={200}
-                  height={200}
-                  className="xl:w-[200px] xl:h-[200px] md:w-[150px] md:h-[150px] sm:w-[60px] sm:h-[60px] shrink-0"
-                />
+            <Link
+              href="https://ok.ru/profile/592150564882"
+              target={'_blank'}
+              className="hover:scale-105 transition-transform"
+            >
+              <Image
+                src="/assets/redesigned/socialsSection/ok.svg"
+                alt="ok logo"
+                width={200}
+                height={200}
+                className="xl:w-[200px] xl:h-[200px] md:w-[150px] md:h-[150px] sm:w-[60px] sm:h-[60px] shrink-0"
+              />
             </Link>
           </div>
         </div>

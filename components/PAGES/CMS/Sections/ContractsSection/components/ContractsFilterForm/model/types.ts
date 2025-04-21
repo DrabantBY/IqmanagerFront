@@ -1,4 +1,4 @@
-import { PerformerI } from "../../../../UsersSection/components/PerformersTable/model/types";
+import { PerformerI } from '../../../../UsersSection/components/PerformersTable/model/types';
 
 export interface FilterContractParams {
   contractKind?: string;

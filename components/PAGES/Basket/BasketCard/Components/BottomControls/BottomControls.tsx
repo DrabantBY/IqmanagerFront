@@ -14,12 +14,10 @@ import { basketAction } from '../../../../../../store/Basket/BasketSlice';
 const BottomControls = ({
   setShowDeleteConfirmation,
   basketItem,
-  
 }: {
   setShowDeleteConfirmation: Dispatch<SetStateAction<boolean>>;
   basketItem: IBasketItem;
 }) => {
-
   const dispatch = useDispatch();
   // const { data, isLoading } = useRequestRefundQuery(basketItem.id);
 

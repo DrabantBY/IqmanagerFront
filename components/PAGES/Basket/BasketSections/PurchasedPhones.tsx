@@ -1,12 +1,10 @@
-import {SearchIcon} from "@heroicons/react/outline";
+import { SearchIcon } from '@heroicons/react/outline';
 import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 import React, { FC, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useWait } from '../../../../hooks/useWait';
-import {
-  useGetBasketQuery
-} from '../../../../store/api/iqmApi';
+import { useGetBasketQuery } from '../../../../store/api/iqmApi';
 import { AppState } from '../../../../store/store';
 
 import ErrorContainer from '../../../UI/Errors/ErrorContainer';
@@ -59,7 +57,7 @@ const PurchasedPhones: FC<Props> = ({ hasPaymentAdded }) => {
 
   const onCompletePayment = () => {
     refetch();
-  }
+  };
 
   const handlePageChange = (newPage: number) => {
     setCurrentPage(newPage);

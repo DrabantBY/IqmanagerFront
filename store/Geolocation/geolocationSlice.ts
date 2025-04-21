@@ -52,12 +52,16 @@ export const geolocationSlice = createSlice({
     setUserRegion: (state, action: ISetUserLocation) => {
       state.userLocation = action.payload.location;
     },
-    setRouteDistance: (state, { payload: routeDistance }: { payload: number }) => {
+    setRouteDistance: (
+      state,
+      { payload: routeDistance }: { payload: number },
+    ) => {
       state.routeDistance = routeDistance;
-    }
+    },
   },
 });
 
-export const { askLocation, setUserRegion, setRouteDistance } = geolocationSlice.actions;
+export const { askLocation, setUserRegion, setRouteDistance } =
+  geolocationSlice.actions;
 
 export default geolocationSlice.reducer;

@@ -1,6 +1,5 @@
-import { BackOficceDataCard } from "../../../../../../UI/BackOfficeDataCard/BackOficceDataCard";
-import { TransformedCalendarEvent } from "../../model/types/calendarEventTypes";
-
+import { BackOficceDataCard } from '../../../../../../UI/BackOfficeDataCard/BackOficceDataCard';
+import { TransformedCalendarEvent } from '../../model/types/calendarEventTypes';
 
 interface Props {
   event: TransformedCalendarEvent;
@@ -9,9 +8,9 @@ interface Props {
 
 const PerformerEventCard = ({ event, deleteEvent }: Props) => {
   const disableDelete = [
-    "Занят мероприятием не полностью",
-    "На рассмотрении заказа",
-    "Занят мероприятием",
+    'Занят мероприятием не полностью',
+    'На рассмотрении заказа',
+    'Занят мероприятием',
   ].includes(event.status);
 
   const eventData = [
@@ -42,7 +41,12 @@ const PerformerEventCard = ({ event, deleteEvent }: Props) => {
   ];
 
   return (
-    <BackOficceDataCard data={eventData} deleteEvent={deleteEvent} id={event.id} disableDelete={disableDelete} />
+    <BackOficceDataCard
+      data={eventData}
+      deleteEvent={deleteEvent}
+      id={event.id}
+      disableDelete={disableDelete}
+    />
   );
 };
 

@@ -1,4 +1,4 @@
-import {ZoomInIcon} from "@heroicons/react/outline";
+import { ZoomInIcon } from '@heroicons/react/outline';
 import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
@@ -18,7 +18,9 @@ interface Props {
 }
 const PhotosContainer = ({ photos, videos }: Props) => {
   const [currentPhoto, setCurrentPhoto] = useState(0);
-  const [selectedVideo, setSelectedVideo] = useState<VideoType>(() => videos[0] || { id: 0, path: '' });
+  const [selectedVideo, setSelectedVideo] = useState<VideoType>(
+    () => videos[0] || { id: 0, path: '' },
+  );
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false });
   const [showImagesModal, setShowImagesModal] = useState(false);
   const [showVideoModal, setShowVideoModal] = useState(false);
@@ -36,11 +38,14 @@ const PhotosContainer = ({ photos, videos }: Props) => {
       emblaApi?.scrollTo(index);
       setCurrentPhoto(index);
     },
-    [emblaApi]
+    [emblaApi],
   );
 
   return (
-    <div id="PHOTOS_CONTAINER" className="shrink-0 flex flex-col w-full max-w-[410px] md:w-[410px]">
+    <div
+      id="PHOTOS_CONTAINER"
+      className="shrink-0 flex flex-col w-full max-w-[410px] md:w-[410px]"
+    >
       <ImagesModal
         images={photosMaxQuantity}
         showImagesModal={showImagesModal}
@@ -109,7 +114,7 @@ const PhotosContainer = ({ photos, videos }: Props) => {
                   onClick={() => scrollTo(index)}
                   className={clsx(
                     'h-2 w-2 mx-1 rounded-full transition-colors duration-300',
-                    index === currentPhoto ? 'bg-indigo-800' : 'bg-slate-300'
+                    index === currentPhoto ? 'bg-indigo-800' : 'bg-slate-300',
                   )}
                 />
               ))}

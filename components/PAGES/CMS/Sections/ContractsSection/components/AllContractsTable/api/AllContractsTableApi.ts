@@ -1,14 +1,23 @@
-import { cmsApi } from "../../../../../../../../store/api/cmsApi";
-import { getAllContractsParamsI, IContract, RejectContractRequest, ServerContractsResponse, UploadPDFRequest } from "../model/types";
+import { cmsApi } from '../../../../../../../../store/api/cmsApi';
+import {
+  getAllContractsParamsI,
+  IContract,
+  RejectContractRequest,
+  ServerContractsResponse,
+  UploadPDFRequest,
+} from '../model/types';
 
 const AllContractsTableApi = cmsApi.injectEndpoints({
   endpoints: (build) => ({
-    getAllContracts: build.query<ServerContractsResponse, getAllContractsParamsI>({
-      query: (params) =>{
+    getAllContracts: build.query<
+      ServerContractsResponse,
+      getAllContractsParamsI
+    >({
+      query: (params) => {
         return {
           url: '/api/getAllContracts',
           method: 'GET',
-          params
+          params,
         };
       },
     }),

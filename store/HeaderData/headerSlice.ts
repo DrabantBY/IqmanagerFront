@@ -5,8 +5,11 @@ import { getLsFavoritesIds } from '../../hooks/lsFavorites/LSFavorites';
 import { isServer } from '../../utils/isServer';
 import { AppState, AppThunk } from '../store';
 import { USER_ROLE } from '../../consts/localStorage';
-import { ADMIN_SERVER_BASE, CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from '../../consts/url';
-
+import {
+  ADMIN_SERVER_BASE,
+  CLIENT_SERVER_BASE,
+  PERFORMER_SERVER_BASE,
+} from '../../consts/url';
 
 const initialState = {
   data: {
@@ -138,7 +141,8 @@ export const headerSlice = createSlice({
 
   extraReducers: (builder) => {
     builder.addCase(HYDRATE, (state, action: UnknownAction) => {
-      const payload = (action as  { payload?: { header?: HeaderDataState } }).payload;
+      const payload = (action as { payload?: { header?: HeaderDataState } })
+        .payload;
       if (payload?.header) {
         return {
           ...state,
@@ -186,7 +190,6 @@ export const updateHeaderBasketAndFavs = (): AppThunk => async (dispatch) => {
         data: null,
       }),
     );
-
 
     const res = await fetch(`${CLIENT_SERVER_BASE}/api/header`, {
       method: 'GET',
@@ -274,7 +277,10 @@ export const fetchHeaderData =
 
       const baseUrl =
         role === 'ROLE_USER'
-          ? `${CLIENT_SERVER_BASE}` : (role === "ROLE_PERFORMER") ? `${PERFORMER_SERVER_BASE}` : `${ADMIN_SERVER_BASE}`;
+          ? `${CLIENT_SERVER_BASE}`
+          : role === 'ROLE_PERFORMER'
+            ? `${PERFORMER_SERVER_BASE}`
+            : `${ADMIN_SERVER_BASE}`;
 
       const res = await fetch(`${baseUrl}/api/header`, {
         method: 'GET',
@@ -297,7 +303,6 @@ export const fetchHeaderData =
 
       // localStorage.setItem(USER_ROLE, userRole);
       // document.cookie = `userRole=${encodeURIComponent(userRole)}; path=/`;
-
 
       dispatch(
         headerSlice.actions.setHeader({
@@ -346,9 +351,18 @@ export const getHeaderData = () => (state: AppState) =>
 export const clearHeader = () => () => headerSlice.actions.clearHeader();
 
 export type UserRole = 'ROLE_PERFORMER' | 'ROLE_USER';
-export type AdminRoles = 'SUPER_ADMIN' | 'SEO'  |'MODERATOR' |'ACCOUNTANT' | 'CATALOG' | 'CONTRACT' | 'ORDERS' | 'PATTERN' | 'CLIENT' | 'APPLICATION';
+export type AdminRoles =
+  | 'SUPER_ADMIN'
+  | 'SEO'
+  | 'MODERATOR'
+  | 'ACCOUNTANT'
+  | 'CATALOG'
+  | 'CONTRACT'
+  | 'ORDERS'
+  | 'PATTERN'
+  | 'CLIENT'
+  | 'APPLICATION';
 export type Role = UserRole | AdminRoles[];
-
 
 export type UserData = {
   name: string | null;

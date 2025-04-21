@@ -1,7 +1,10 @@
-import { CLIENT_SERVER_BASE } from "../consts/url";
-import { DEFAULT_USER_ADDRESS } from "../consts/ymaps";
+import { CLIENT_SERVER_BASE } from '../consts/url';
+import { DEFAULT_USER_ADDRESS } from '../consts/ymaps';
 
-export async function fetchAddressByCoords(latitude: number, longitude: number) {
+export async function fetchAddressByCoords(
+  latitude: number,
+  longitude: number,
+) {
   const coordsStr = `${longitude},${latitude}`;
   const url = `${process.env.NEXT_PUBLIC_YANDEX_MAP_GEOCODE_BASE_URL}?apikey=${process.env.NEXT_PUBLIC_YANDEX_MAP_API_KEY}&format=json&geocode=${coordsStr}`;
 
@@ -15,19 +18,23 @@ export async function fetchAddressByCoords(latitude: number, longitude: number) 
     }
 
     const data = await res.json();
-    const featureMember = data?.response?.GeoObjectCollection?.featureMember?.[0];
+    const featureMember =
+      data?.response?.GeoObjectCollection?.featureMember?.[0];
     if (!featureMember) {
       console.warn('No featureMember found in Yandex API response');
       return null;
     }
 
     const addressDetails =
-      featureMember.GeoObject?.metaDataProperty?.GeocoderMetaData?.AddressDetails;
+      featureMember.GeoObject?.metaDataProperty?.GeocoderMetaData
+        ?.AddressDetails;
 
     const country = addressDetails?.Country?.CountryName ?? '';
-    const region = addressDetails?.Country?.AdministrativeArea?.AdministrativeAreaName ?? '';
+    const region =
+      addressDetails?.Country?.AdministrativeArea?.AdministrativeAreaName ?? '';
     const city =
-      addressDetails?.Country?.AdministrativeArea?.SubAdministrativeArea?.Locality?.LocalityName ??
+      addressDetails?.Country?.AdministrativeArea?.SubAdministrativeArea
+        ?.Locality?.LocalityName ??
       addressDetails?.Country?.AdministrativeArea?.Locality?.LocalityName ??
       '';
 
@@ -37,7 +44,12 @@ export async function fetchAddressByCoords(latitude: number, longitude: number) 
     }
 
     const location = await fetchFromDatabase(normalizeCityName(city));
-    if (!location || !location?.country || !location?.region || !location?.city) {
+    if (
+      !location ||
+      !location?.country ||
+      !location?.region ||
+      !location?.city
+    ) {
       console.warn('Location not found in database for city:', city);
       return null;
     }
@@ -49,7 +61,10 @@ export async function fetchAddressByCoords(latitude: number, longitude: number) 
   }
 }
 
-async function fetchWithTimeout(url: string, timeout = 5000): Promise<Response> {
+async function fetchWithTimeout(
+  url: string,
+  timeout = 5000,
+): Promise<Response> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
 
@@ -60,7 +75,9 @@ async function fetchWithTimeout(url: string, timeout = 5000): Promise<Response> 
   } catch (error) {
     clearTimeout(timer);
     if (error.name === 'AbortError') {
-      throw new Error('Request timeout: Unable to fetch geodata within the specified time');
+      throw new Error(
+        'Request timeout: Unable to fetch geodata within the specified time',
+      );
     }
     throw error;
   }
@@ -68,12 +85,15 @@ async function fetchWithTimeout(url: string, timeout = 5000): Promise<Response> 
 
 async function fetchFromDatabase(city: string) {
   try {
-    const res = await fetch(`${CLIENT_SERVER_BASE}/api/geolocation?c=${encodeURIComponent(city)}`, {
-      credentials: 'include',
-    });
+    const res = await fetch(
+      `${CLIENT_SERVER_BASE}/api/geolocation?c=${encodeURIComponent(city)}`,
+      {
+        credentials: 'include',
+      },
+    );
     if (res.ok) {
       const result = await res.json();
-      return result
+      return result;
     } else {
       console.error(`Error fetching location from database: ${res.status}`);
       return null;

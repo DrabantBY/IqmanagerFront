@@ -1,4 +1,4 @@
-export interface getAllBannersParamsI { 
+export interface getAllBannersParamsI {
   page: number;
   size: number;
 }

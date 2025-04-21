@@ -1,8 +1,13 @@
-import { YOOKASSA_API_KEY, YOOKASSA_PAYMENT_RETURN_URL, YOOKASSA_PAYMENT_URL, YOOKASSA_SHOP_ID } from "../../consts/payment";
+import {
+  YOOKASSA_API_KEY,
+  YOOKASSA_PAYMENT_RETURN_URL,
+  YOOKASSA_PAYMENT_URL,
+  YOOKASSA_SHOP_ID,
+} from '../../consts/payment';
 
 export default async function handler(req, res) {
   if (req.method === 'POST') {
-    const {amount, description, metaData} = req.body;
+    const { amount, description, metaData } = req.body;
     const shopId = YOOKASSA_SHOP_ID;
     const secretKey = YOOKASSA_API_KEY;
     const idempotenceKey =
@@ -30,7 +35,8 @@ export default async function handler(req, res) {
     });
 
     const headers = {
-      'Authorization': 'Basic ' + Buffer.from(`${shopId}:${secretKey}`).toString('base64'),
+      Authorization:
+        'Basic ' + Buffer.from(`${shopId}:${secretKey}`).toString('base64'),
       'Idempotence-Key': idempotenceKey,
       'Content-Type': 'application/json',
     };

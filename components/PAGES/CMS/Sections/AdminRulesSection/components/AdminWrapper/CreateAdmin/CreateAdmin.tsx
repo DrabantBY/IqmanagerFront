@@ -2,7 +2,10 @@ import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
 import { LoaderMain } from '../../../../../../../UI/Loaders/LoaderMain';
-import { useGetAllAdminsQuery, useGetAllRolesQuery } from '../../AdminsTable/api/AdminsTable';
+import {
+  useGetAllAdminsQuery,
+  useGetAllRolesQuery,
+} from '../../AdminsTable/api/AdminsTable';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import Checkbox from '@mui/material/Checkbox';
@@ -11,14 +14,14 @@ import Box from '@mui/material/Box';
 import { ADMIN_SERVER_BASE } from '../../../../../../../../consts/url';
 import { AdminRoleEnum } from '../../AdminsTable/model/types';
 
-type Props = {
+interface Props {
   handleDialogClose: () => void;
 }
 
-function CreateAdmin({handleDialogClose}: Props) {
+function CreateAdmin({ handleDialogClose }: Props) {
   const dispatch = useDispatch();
   const { data: allRoles } = useGetAllRolesQuery();
-  const {refetch} = useGetAllAdminsQuery();
+  const { refetch } = useGetAllAdminsQuery();
 
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -41,9 +44,10 @@ function CreateAdmin({handleDialogClose}: Props) {
     if (!username || !password || selectedRoles.length === 0) {
       dispatch(
         addNotification({
-          message: 'Пожалуйста, заполните все поля и выберите хотя бы одну роль.',
+          message:
+            'Пожалуйста, заполните все поля и выберите хотя бы одну роль.',
           styles: 'ERROR',
-        })
+        }),
       );
       return;
     }
@@ -71,18 +75,21 @@ function CreateAdmin({handleDialogClose}: Props) {
       const dataAdmin = {
         name,
         lastName,
-        phone
-      }
+        phone,
+      };
 
-      const resAddData = await fetch(`${ADMIN_SERVER_BASE}/api/addAdminData?id=${id}`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
+      const resAddData = await fetch(
+        `${ADMIN_SERVER_BASE}/api/addAdminData?id=${id}`,
+        {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(dataAdmin),
         },
-        body: JSON.stringify(dataAdmin),
-      });
+      );
 
       if (res.ok && resAddData.ok) {
         refetch();
@@ -91,7 +98,7 @@ function CreateAdmin({handleDialogClose}: Props) {
           addNotification({
             message: 'Администратор успешно создан',
             styles: 'SUCCESS',
-          })
+          }),
         );
         setUsername('');
         setPassword('');
@@ -106,7 +113,7 @@ function CreateAdmin({handleDialogClose}: Props) {
         addNotification({
           message: 'Ошибка создания администратора',
           styles: 'ERROR',
-        })
+        }),
       );
     } finally {
       setIsLoading(false);
@@ -178,7 +185,11 @@ function CreateAdmin({handleDialogClose}: Props) {
               />
             ))}
           </Box>
-          <Button variant="outlined" onClick={handleSubmit} disabled={isLoading}>
+          <Button
+            variant="outlined"
+            onClick={handleSubmit}
+            disabled={isLoading}
+          >
             Создать администратора
           </Button>
         </>

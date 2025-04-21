@@ -1,11 +1,15 @@
 'use client';
-import {ChevronDownIcon} from "@heroicons/react/outline";
+import { ChevronDownIcon } from '@heroicons/react/outline';
 import clsx from 'clsx';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import useEmblaCarousel from 'embla-carousel-react';
 
-export type Panel = { title: string; component: JSX.Element; query: string };
+export interface Panel {
+  title: string;
+  component: JSX.Element;
+  query: string;
+}
 
 interface TabsContainerProps {
   panels: Panel[];
@@ -15,14 +19,14 @@ interface TabsContainerProps {
 const TabsContainer = ({ panels, isSelect = false }: TabsContainerProps) => {
   const { query: queryParams, push } = useRouter();
   const [selectedPanel, setSelectedPanel] = useState<Panel>(
-    panels.find(({ query }) => queryParams.section === query) || panels[0]
+    panels.find(({ query }) => queryParams.section === query) || panels[0],
   );
 
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false });
 
   useEffect(() => {
     setSelectedPanel(
-      panels.find(({ query }) => queryParams.section === query) || panels[0]
+      panels.find(({ query }) => queryParams.section === query) || panels[0],
     );
   }, [queryParams.section, panels]);
 
@@ -33,7 +37,8 @@ const TabsContainer = ({ panels, isSelect = false }: TabsContainerProps) => {
 
   const onTabClick = (panel: Panel) => {
     setSelectedPanel(panel);
-    const slug = queryParams.slug ? [...queryParams?.slug] : null;
+    const slug = Array.isArray(queryParams.slug) ? [...queryParams.slug] : null;
+
     if (!slug) {
       push(`?section=${panel.query}`, undefined, { scroll: false });
     }
@@ -55,14 +60,14 @@ const TabsContainer = ({ panels, isSelect = false }: TabsContainerProps) => {
                 selected
                   ? 'bg-iqGradientColor'
                   : 'bg-white group cursor-pointer hover:bg-iqGradientColor transition-colors duration-200',
-                'flex justify-center items-center rounded-iqL h-10 p-2 boldText transition-colors duration-200'
+                'flex justify-center items-center rounded-iqL h-10 p-2 boldText transition-colors duration-200',
               )}
             >
               <span
                 className={clsx(
                   selected
                     ? 'text-white'
-                    : 'textGradient group-hover:text-white transition-colors duration-200'
+                    : 'textGradient group-hover:text-white transition-colors duration-200',
                 )}
               >
                 {panel.title}
@@ -79,7 +84,8 @@ const TabsContainer = ({ panels, isSelect = false }: TabsContainerProps) => {
             className="flex w-full text-sm btn-secondary sm:h-full px-2 appearance-none"
             onChange={(e) =>
               onTabClick(
-                panels.find(({ title }) => title === e.target.value) || panels[0]
+                panels.find(({ title }) => title === e.target.value) ||
+                  panels[0],
               )
             }
           >

@@ -22,7 +22,14 @@ const Custom404 = () => {
         title={t('notFound')}
         icon={<CogIcon />}
         button={
-          <Button onClick={() => {push('/');}} type="button" style="FANCY" title={t('toMainPage')}></Button>
+          <Button
+            onClick={() => {
+              push('/');
+            }}
+            type="button"
+            style="FANCY"
+            title={t('toMainPage')}
+          ></Button>
         }
       ></ErrorContainer>
     </>

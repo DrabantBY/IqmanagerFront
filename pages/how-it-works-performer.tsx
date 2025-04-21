@@ -11,23 +11,23 @@ import { VideoComponent } from '../components/UI/VideoComponent/VideoComponent';
 
 const documents = [
   {
-    name: "Бытовой райдер для Ведущего",
+    name: 'Бытовой райдер для Ведущего',
     link: '/assets/documentsWebsite/Райдер_ведущего.docx',
   },
   {
-    name: "Технический райдер для Ведущего",
+    name: 'Технический райдер для Ведущего',
     link: '/assets/documentsWebsite/технический_райдер_ведущего.docx',
   },
   {
-    name: "Бытовой райдер для Звезды",
+    name: 'Бытовой райдер для Звезды',
     link: '/assets/documentsWebsite/райдер_звезды.docx',
   },
   {
-    name: "Технический райдер для Звезды",
+    name: 'Технический райдер для Звезды',
     link: '/assets/documentsWebsite/технический_райдер_звезды.docx',
   },
   {
-    name: "Райдер для номера",
+    name: 'Райдер для номера',
     link: '/assets/documentsWebsite/райдер_номера.docx',
   },
 ];
@@ -45,7 +45,6 @@ const presents = [
     link: '/assets/documentsWebsite/artist.pdf',
   },
 ];
-
 
 const HowItWorksPerformer = () => {
   const { t } = useTranslation('how-it-works-performer');

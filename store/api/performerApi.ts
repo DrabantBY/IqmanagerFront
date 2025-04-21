@@ -16,5 +16,3 @@ export const performerApi = createApi({
   },
   endpoints: () => ({}),
 });
-
-

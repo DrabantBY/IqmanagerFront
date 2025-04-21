@@ -14,7 +14,7 @@ import { CLIENT_SERVER_BASE } from '../../../../../consts/url';
 const OrderHead = ({ basketItem }: { basketItem: IBasketItem }) => {
   const { handleLikeClick } = useLikeButton();
   const favoritesIds = useSelector(
-    (state: AppState) => state.header.data.favoritesIds
+    (state: AppState) => state.header.data.favoritesIds,
   );
   const { t } = useTranslation('basket');
   const postInFavorites = favoritesIds.includes(basketItem.id_post);
@@ -24,7 +24,8 @@ const OrderHead = ({ basketItem }: { basketItem: IBasketItem }) => {
       {/* IMAGE */}
       <Link
         href={`/post/${basketItem.id_post}`}
-        className="relative shrink-0 cursor-pointer rounded-iqS overflow-hidden md:h-[77px] md:w-[100px] sm:w-[73px] sm:h-[55px]">
+        className="relative shrink-0 cursor-pointer rounded-iqS overflow-hidden md:h-[77px] md:w-[100px] sm:w-[73px] sm:h-[55px]"
+      >
         <AspectImage style="rounded-iqS">
           <Image
             blurDataURL={fallbackBase64Img}
@@ -40,7 +41,8 @@ const OrderHead = ({ basketItem }: { basketItem: IBasketItem }) => {
       <div className="w-full flex flex-col gap-y-2">
         <Link
           href={`/post/${basketItem.id_post}`}
-          className="boldText textGradient text-left cursor-pointer w-fit">
+          className="boldText textGradient text-left cursor-pointer w-fit"
+        >
           {basketItem.name}
         </Link>
 

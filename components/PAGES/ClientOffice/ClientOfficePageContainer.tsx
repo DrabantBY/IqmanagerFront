@@ -14,7 +14,7 @@ import UserDataPanel from './UserDataPanel/UserDataPanel';
 const ClientOfficePageContainer = () => {
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
   const isloading = useSelector((state: AppState) => state.header.loading);
-  const {push} = useRouter();
+  const { push } = useRouter();
 
   const { t } = useTranslation('clientoffice');
   const panels: Panel[] = [
@@ -37,7 +37,11 @@ const ClientOfficePageContainer = () => {
       component: (
         <div className="animate-fadein flex flex-col items-center bg-white md:w-1/2 sm:w-full mx-auto py-4 md:px-0 sm:px-2 rounded-iqXS relative">
           <h3 className="mb-6 mt-6 boldText">{t('pass-change')}</h3>
-          <ResetPassword showHeader={false} showFooter={false} showCloseIcon={false}/>
+          <ResetPassword
+            showHeader={false}
+            showFooter={false}
+            showCloseIcon={false}
+          />
         </div>
       ),
       query: 'settings',

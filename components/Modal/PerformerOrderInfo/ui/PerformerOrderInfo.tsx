@@ -10,14 +10,16 @@ import { mapOrderStatus } from '../../../PAGES/Backoffice/Sections/OrdersSection
 import { CloseIcon } from '../../../UI/Icons';
 import ModalHeader from '../../Components/ModalHeader';
 import ModalWrapper from '../../Components/ModalWrapper';
-import Image from 'next/image'
+import Image from 'next/image';
 import fallbackBase64Img from '../../../../utils/fallbackBase64Img';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 
 function PerformerOrderInfo() {
   const isMobile = useDeviceDetect();
   const { handleCancel } = useCancelFormAction();
-  const SelectedOrder = useSelector((state: AppState) => state.orders.selectedOrder);
+  const SelectedOrder = useSelector(
+    (state: AppState) => state.orders.selectedOrder,
+  );
   const dispatch = useDispatch();
 
   const handleCancelModal = () => {
@@ -49,7 +51,9 @@ function PerformerOrderInfo() {
           </div>
           <div className="flex  gap-5 text-sm">
             <strong>Дата события:</strong>
-            <span>{new Date(SelectedOrder.dateEvent).toLocaleDateString()}</span>
+            <span>
+              {new Date(SelectedOrder.dateEvent).toLocaleDateString()}
+            </span>
           </div>
           <div className="flex  gap-5 text-sm">
             <strong>Длительность:</strong>
@@ -65,7 +69,7 @@ function PerformerOrderInfo() {
           </div>
           <div className="flex  gap-5 text-sm">
             <strong>Адрес:</strong>
-            <span>{SelectedOrder.address ?? "Не указан"}</span>
+            <span>{SelectedOrder.address ?? 'Не указан'}</span>
           </div>
           <div className="flex  gap-5 text-sm">
             <strong>Тип доставки:</strong>
@@ -77,11 +81,14 @@ function PerformerOrderInfo() {
           </div>
           <div className="flex  gap-5 text-sm">
             <strong>Оплата:</strong>
-            <span>Осталось к оплате: {SelectedOrder.leftToPay} {SelectedOrder.currency}</span>
+            <span>
+              Осталось к оплате: {SelectedOrder.leftToPay}{' '}
+              {SelectedOrder.currency}
+            </span>
           </div>
           <div className="flex  gap-5 text-sm">
             <strong>Комментарий:</strong>
-            <span>{SelectedOrder.comment ?? "Отсутствует"}</span>
+            <span>{SelectedOrder.comment ?? 'Отсутствует'}</span>
           </div>
           <div className="flex  gap-5 text-sm">
             <strong>Количество:</strong>
@@ -99,7 +106,12 @@ function PerformerOrderInfo() {
                   <li key={index}>
                     <div>
                       <h3 className="text-sm flex gap-2">
-                        {index + 1}. {extraItem.type === 'SELECT_SINGLE' ? <strong>Тариф</strong> : <strong>Услуга</strong>}
+                        {index + 1}.{' '}
+                        {extraItem.type === 'SELECT_SINGLE' ? (
+                          <strong>Тариф</strong>
+                        ) : (
+                          <strong>Услуга</strong>
+                        )}
                       </h3>
                       {extraItem.ratesAndServices?.map((rate, rateIndex) => (
                         <div key={rateIndex} className="flex gap-3">
@@ -143,4 +155,3 @@ function PerformerOrderInfo() {
 }
 
 export default PerformerOrderInfo;
-

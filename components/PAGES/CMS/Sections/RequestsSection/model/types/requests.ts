@@ -1,4 +1,4 @@
-export type Request = {
+export interface Request {
   id: number;
   name: string;
   phone: string;
@@ -6,8 +6,8 @@ export type Request = {
   image: string;
   dateOrder: string;
   file?: File;
-  control: number,
-};
+  control: number;
+}
 
 export interface ServerRequestsResponse {
   requests: Request[];
@@ -21,4 +21,3 @@ export interface FilterRequestsParams {
   page: number;
   size: number;
 }
-

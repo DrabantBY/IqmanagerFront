@@ -27,19 +27,26 @@ interface Props {
 const PreviewCard = ({ parentData, categoryId }: Props) => {
   const dispatch = useDispatch();
 
-  const { setIsOrderDrawerOpen, setOrderDrawerChildren } = useOrderDrawerActions();
+  const { setIsOrderDrawerOpen, setOrderDrawerChildren } =
+    useOrderDrawerActions();
 
   const selectedEvent = useSelector((state: AppState) => state.selectedEvent);
 
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
 
   const userRole = useSelector((state: AppState) => state.header.data.role);
-  const favoritesIds = useSelector((state: AppState) => state.header.data.favoritesIds);
-  const basketIds = useSelector((state: AppState) => state.header.data.basketIds);
+  const favoritesIds = useSelector(
+    (state: AppState) => state.header.data.favoritesIds,
+  );
+  const basketIds = useSelector(
+    (state: AppState) => state.header.data.basketIds,
+  );
 
   const isUserClient = userRole === 'ROLE_USER';
 
-  const postInFavorites = isUserClient ? favoritesIds.includes(parentData.id) : false;
+  const postInFavorites = isUserClient
+    ? favoritesIds.includes(parentData.id)
+    : false;
   const postInBasket = isUserClient ? basketIds.includes(parentData.id) : false;
 
   const isMobile = useDeviceDetect();
@@ -51,11 +58,11 @@ const PreviewCard = ({ parentData, categoryId }: Props) => {
     }
     dispatch(setSelectedEventId(parentData.id));
 
-    if(!isMobile && isUserClient && isLoggedIn) {
+    if (!isMobile && isUserClient && isLoggedIn) {
       dispatch(toggleModalOn('ORDER'));
     }
 
-    if(isMobile && isUserClient && isLoggedIn) {
+    if (isMobile && isUserClient && isLoggedIn) {
       setIsOrderDrawerOpen(true);
       setOrderDrawerChildren('ORDER_CONTENT');
     }

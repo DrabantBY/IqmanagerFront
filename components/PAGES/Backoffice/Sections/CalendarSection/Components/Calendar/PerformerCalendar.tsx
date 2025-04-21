@@ -16,7 +16,10 @@ import {
 } from '../../../../../../Modal/OrderModal/OrderContent';
 import Button from '../../../../../../UI/Buttons/Button';
 import { CalendarEvent } from '../../model/types/calendarEventTypes';
-import { mapDatesToStatusClassName, transformEventStatus } from '../../model/utils/transformEvent';
+import {
+  mapDatesToStatusClassName,
+  transformEventStatus,
+} from '../../model/utils/transformEvent';
 
 const PerformerCalendar = ({
   currentCalendar,

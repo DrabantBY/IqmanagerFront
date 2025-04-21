@@ -38,7 +38,6 @@ const AddToBasketContainer = ({ post }: Props) => {
       dispatch(selectedEventSlice.actions.reset());
     }
     dispatch(setSelectedEventId(post.id));
-
   }, [selectedEvent, dispatch, post.id]);
 
   // const handleToggleOrderModal = () => {
@@ -55,8 +54,9 @@ const AddToBasketContainer = ({ post }: Props) => {
   };
 
   const services = useMemo(() => {
-    return selectedEvent.extras
-      .filter((item) => item.type === ExtraTypesEnum.SELECT_MULTIPLE)
+    return selectedEvent.extras.filter(
+      (item) => item.type === ExtraTypesEnum.SELECT_MULTIPLE,
+    );
   }, [selectedEvent.extras]);
 
   const returnBasePriceString = () => {
@@ -88,7 +88,8 @@ const AddToBasketContainer = ({ post }: Props) => {
         basePrice,
         // post.price,
         post.currency,
-        locale as LocalesEnum)}`;
+        locale as LocalesEnum,
+      )}`;
     }
     if (post.paymentType === PaymentTypes.HOURS_AND_FIX) {
       return `${formatPrice(
@@ -185,15 +186,18 @@ const AddToBasketContainer = ({ post }: Props) => {
       <div className="flex flex-col shrink-0 gap-y-1">
         <div className="text-lg font-medium text-iqPurple">{t('price')}</div>
         <div className="text-lg font-medium bg-clip-text text-transparent bg-iqGradient">
-          <span>Базовая стоимость:</span> <span className='text'>{returnBasePriceString()}</span>
+          <span>Базовая стоимость:</span>{' '}
+          <span className="text">{returnBasePriceString()}</span>
         </div>
         <div className="text-lg font-medium bg-clip-text text-transparent bg-iqGradient">
-          <span>Тип оплаты:</span> <span className='text'>{mapPaymentType[post.paymentType]}</span>
+          <span>Тип оплаты:</span>{' '}
+          <span className="text">{mapPaymentType[post.paymentType]}</span>
         </div>
 
         {services.length > 0 && (
           <div className="text-lg font-medium bg-clip-text text-transparent bg-iqGradient">
-            <span>Стоимость услуг:</span> <span className='text'>{extrasPrices()}</span>
+            <span>Стоимость услуг:</span>{' '}
+            <span className="text">{extrasPrices()}</span>
           </div>
         )}
       </div>

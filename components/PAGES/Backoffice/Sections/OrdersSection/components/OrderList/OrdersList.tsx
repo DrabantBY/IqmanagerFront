@@ -1,16 +1,20 @@
-import { FC } from "react";
-import { useDispatch } from "react-redux";
-import { toggleModalOn } from "../../../../../../../store/Modal/modalSlice";
-import { selectOrder } from "../../../../../../../store/Orders/ordersSlice";
-import Button from "../../../../../../UI/Buttons/Button";
-import { Order } from "../../model/types/performerOrders";
-import { mapOrderToTakeOrderStatusNumber } from "../../model/utils/mapOrderStatus";
-import PerformerOrderCard from "../PerformerOrderCard/PerformerOrderCard";
+import { FC } from 'react';
+import { useDispatch } from 'react-redux';
+import { toggleModalOn } from '../../../../../../../store/Modal/modalSlice';
+import { selectOrder } from '../../../../../../../store/Orders/ordersSlice';
+import Button from '../../../../../../UI/Buttons/Button';
+import { Order } from '../../model/types/performerOrders';
+import { mapOrderToTakeOrderStatusNumber } from '../../model/utils/mapOrderStatus';
+import PerformerOrderCard from '../PerformerOrderCard/PerformerOrderCard';
 
 interface OrdersListProps {
   orders: Order[];
   isTakeOrderLoading?: boolean;
-  handleOrder: (id: number, status: number, options?: { error: string; errorMessage: string }) => Promise<void>;
+  handleOrder: (
+    id: number,
+    status: number,
+    options?: { error: string; errorMessage: string },
+  ) => Promise<void>;
 }
 
 export const OrdersList: FC<OrdersListProps> = ({
@@ -21,9 +25,9 @@ export const OrdersList: FC<OrdersListProps> = ({
   const dispatch = useDispatch();
 
   const handleOrderClick = (order: Order) => {
-    dispatch(selectOrder(order))
-    dispatch(toggleModalOn("PERFORMER_ORDER_INFO"));
-  }
+    dispatch(selectOrder(order));
+    dispatch(toggleModalOn('PERFORMER_ORDER_INFO'));
+  };
 
   return (
     <div className="animate-fadein w-full py-4 flex flex-col gap-y-5">
@@ -34,7 +38,7 @@ export const OrdersList: FC<OrdersListProps> = ({
           order.status === 'REFUND_REQUESTED' ||
           order.status === 'CANCELLED_BY_PERFORMER' ||
           order.status === 'CANCELLED_NOT_PAID';
-  
+
         return (
           <div
             className="flex md:flex-col sm:flex-row gap-y-2 bg-white rounded-iqXS pb-6 px-2"
@@ -46,7 +50,7 @@ export const OrdersList: FC<OrdersListProps> = ({
             >
               <PerformerOrderCard order={order} key={order.id} />
             </div>
-  
+
             {order.status === 'WAITING_PERFORMER' && (
               <div className="flex flex-wrap gap-y-2 gap-x-2 justify-between items-center">
                 <Button
@@ -57,7 +61,7 @@ export const OrdersList: FC<OrdersListProps> = ({
                   onClick={() =>
                     handleOrder(
                       order.id,
-                      mapOrderToTakeOrderStatusNumber('BUSY')
+                      mapOrderToTakeOrderStatusNumber('BUSY'),
                     )
                   }
                 />
@@ -69,7 +73,7 @@ export const OrdersList: FC<OrdersListProps> = ({
                   onClick={() =>
                     handleOrder(
                       order.id,
-                      mapOrderToTakeOrderStatusNumber('NOT_FULLY_OCCUPIED')
+                      mapOrderToTakeOrderStatusNumber('NOT_FULLY_OCCUPIED'),
                     )
                   }
                 />
@@ -81,14 +85,15 @@ export const OrdersList: FC<OrdersListProps> = ({
                   onClick={() =>
                     handleOrder(
                       order.id,
-                      mapOrderToTakeOrderStatusNumber('CANCELLED_BY_PERFORMER')
+                      mapOrderToTakeOrderStatusNumber('CANCELLED_BY_PERFORMER'),
                     )
                   }
                 />
               </div>
             )}
-  
-            {(order.status === 'EXECUTED' || order.status === 'WAITING_EXECUTION') && (
+
+            {(order.status === 'EXECUTED' ||
+              order.status === 'WAITING_EXECUTION') && (
               <div className="flex flex-wrap gap-y-2 gap-x-2 justify-end items-center">
                 <Button
                   type="button"
@@ -99,7 +104,10 @@ export const OrdersList: FC<OrdersListProps> = ({
                     handleOrder(
                       order.id,
                       mapOrderToTakeOrderStatusNumber('EXECUTED'),
-                      {error: "Time has't come yet", errorMessage: "Время исполнения заказа еще не истекло"}
+                      {
+                        error: "Time has't come yet",
+                        errorMessage: 'Время исполнения заказа еще не истекло',
+                      },
                     )
                   }
                 />
@@ -109,5 +117,5 @@ export const OrdersList: FC<OrdersListProps> = ({
         );
       })}
     </div>
-  )
-}
+  );
+};

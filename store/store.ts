@@ -31,11 +31,10 @@ import { orderDrawerSlice } from '../components/PAGES/Posts/model/slice/orderDra
 import { extraPostSlice } from '../components/NewPostForm/model/slice/newPostExtraSlice';
 import { paymentApi } from './api/paymentApi';
 import { paymentSlice } from '../components/Modal/PurchaseModal/model/slice/paymentSlice';
-import { ordersSlice } from './Orders/ordersSlice'
-
+import { ordersSlice } from './Orders/ordersSlice';
+import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
 
 // import { contractFormSlice } from '../components/ContractsForms/model/slice/ConrtactFormSlice';
-
 
 // const makeStore = () => configureStore(confStoreContent);
 const makeStore = () =>
@@ -86,6 +85,7 @@ const makeStore = () =>
 
 export type AppStore = ReturnType<typeof makeStore>;
 export type AppState = ReturnType<AppStore['getState']>;
+export type AppDispatch = AppStore['dispatch'];
 export type AppThunk<ReturnType = void> = ThunkAction<
   ReturnType,
   AppState,
@@ -93,7 +93,8 @@ export type AppThunk<ReturnType = void> = ThunkAction<
   Action
 >;
 
-// see `setupListeners` docs - takes an optional callback as the 2nd arg for customization
-// setupListeners(store.dispatch)
+export const useAppDispatch: () => AppDispatch = useDispatch;
+export const useAppSelector: TypedUseSelectorHook<AppState> = useSelector;
 
+/* ---------- next-redux-wrapper ---------- */
 export const wrapper = createWrapper<AppStore>(makeStore);

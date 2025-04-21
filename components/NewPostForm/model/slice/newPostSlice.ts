@@ -1,5 +1,5 @@
 import { PayloadAction } from '@reduxjs/toolkit';
-import {  PostSchema } from '../types/post';
+import { PostSchema } from '../types/post';
 import { buildSlice } from '../../../../store/lib/buildSlice/buildSlice';
 import { PerformerPostByIdResponce } from '../../api/newPostFormApi';
 
@@ -22,9 +22,9 @@ const initialState: PostSchema = {
   imagesSet: [],
   pdfSet: [],
   videoSet: [],
-  videos: [{id: 0, path: ''}],
+  videos: [{ id: 0, path: '' }],
   image: '',
-  template: null, 
+  template: null,
   calendarType: 'GENERAL',
 };
 
@@ -50,11 +50,12 @@ const newPost = buildSlice({
       let key: keyof PerformerPostByIdResponce;
       for (key in payload) {
         if (key === 'videoSet') {
-          state.videos = payload[key]?.length > 0 ? payload[key] : [{ id: 0, path: '' }];
+          state.videos =
+            payload[key]?.length > 0 ? payload[key] : [{ id: 0, path: '' }];
         }
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
-          state[key] = payload[key];
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // @ts-ignore
+        state[key] = payload[key];
       }
     },
     clearForm: (state: PostSchema) => {

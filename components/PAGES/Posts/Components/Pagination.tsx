@@ -64,15 +64,20 @@ const Pagination = ({
               router.push(
                 linkForPagination.replace(
                   'page',
-                  (decrementPageBy ? currentPage - decrementPageBy : currentPage).toString()
-                )
+                  (decrementPageBy
+                    ? currentPage - decrementPageBy
+                    : currentPage
+                  ).toString(),
+                ),
               );
             }
           }}
           className={clsx(
             {
-              'stroke-iqGray pointer-events-none cursor-default': currentPage === 0,
-              'opacity-100 stroke-iqGradientColor cursor-pointer': currentPage > 0,
+              'stroke-iqGray pointer-events-none cursor-default':
+                currentPage === 0,
+              'opacity-100 stroke-iqGradientColor cursor-pointer':
+                currentPage > 0,
             },
             'shrink-0',
           )}
@@ -89,19 +94,19 @@ const Pagination = ({
                   (decrementPageBy ? page - decrementPageBy : page).toString(),
                 );
                 return (
-                  <Link 
-                  key={`pagination-option-${page}`} 
-                  href={link}
-                  className={clsx(
-                    {
-                      'text-transparent bg-iqGradient bg-clip-text pointer-events-none':
-                        page === currentPage + 1,
-                      'text-iqGray': page !== currentPage + 1,
-                    },
-                    'boldText select-none hover:text-transparent bg-iqGradient bg-clip-text transition-all duration-200',
-                  )}
+                  <Link
+                    key={`pagination-option-${page}`}
+                    href={link}
+                    className={clsx(
+                      {
+                        'text-transparent bg-iqGradient bg-clip-text pointer-events-none':
+                          page === currentPage + 1,
+                        'text-iqGray': page !== currentPage + 1,
+                      },
+                      'boldText select-none hover:text-transparent bg-iqGradient bg-clip-text transition-all duration-200',
+                    )}
                   >
-                      {page}
+                    {page}
                   </Link>
                 );
               })}
@@ -120,17 +125,16 @@ const Pagination = ({
             if (currentPage < totalPages - 1) {
               const newPage = currentPage + 1;
               router.push(
-                linkForPagination.replace(
-                  'page',
-                  (newPage).toString()
-                )
+                linkForPagination.replace('page', newPage.toString()),
               );
             }
           }}
           className={clsx(
             {
-              'stroke-iqGray pointer-events-none cursor-default': currentPage >= Math.ceil(numPosts / postsPerPage) - 1,
-              'opacity-100 stroke-iqGradientColor cursor-pointer': currentPage < Math.ceil(numPosts / postsPerPage) - 1,
+              'stroke-iqGray pointer-events-none cursor-default':
+                currentPage >= Math.ceil(numPosts / postsPerPage) - 1,
+              'opacity-100 stroke-iqGradientColor cursor-pointer':
+                currentPage < Math.ceil(numPosts / postsPerPage) - 1,
             },
             'shrink-0',
           )}

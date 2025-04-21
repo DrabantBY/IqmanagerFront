@@ -20,7 +20,7 @@ export enum AdminRoleEnum {
   ORDERS = 'Ответственный по заказам',
   PATTERN = 'Ответственный по шаблонам',
   CLIENT = 'Ответственный по клиентам',
-  APPLICATION = 'Ответственный по заявкам'
+  APPLICATION = 'Ответственный по заявкам',
 }
 
 export interface ChangeAdminParams {

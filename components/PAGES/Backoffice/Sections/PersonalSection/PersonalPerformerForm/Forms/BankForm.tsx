@@ -1,8 +1,7 @@
-import { Field } from "formik";
-import CustomFormikInputField from "../../../../../../Modal/Formik/Fields/CustomFormikInputField";
+import { Field } from 'formik';
+import CustomFormikInputField from '../../../../../../Modal/Formik/Fields/CustomFormikInputField';
 import * as Yup from 'yup';
-import { FormStepType } from "../../../../../../Modal/PerformerData/model/types/performerDataTypes";
-
+import { FormStepType } from '../../../../../../Modal/PerformerData/model/types/performerDataTypes';
 
 interface Props {
   debug?: boolean;
@@ -46,11 +45,7 @@ const BankForm = ({ debug }: Props) => {
         name={'correspondentAccount'}
         label={'Корреспондентский счет'}
       />
-      <Field
-        component={CustomFormikInputField}
-        name={'bik'}
-        label={'БИК'}
-      />
+      <Field component={CustomFormikInputField} name={'bik'} label={'БИК'} />
     </>
   );
 

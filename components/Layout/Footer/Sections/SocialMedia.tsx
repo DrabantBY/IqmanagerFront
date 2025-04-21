@@ -52,16 +52,18 @@ const SocialMedia = (props: Props) => {
     // {/* <span className="text-lg mb-4 md:mb-5 font-normal md:font-medium">
     //   {props.title}
     // </span> */}
-    <nav className={clsx(`flex sm:gap-2 2xl:gap-2 md:gap-3, ${ props.className }`)}>
+    <nav
+      className={clsx(`flex sm:gap-2 2xl:gap-2 md:gap-3, ${props.className}`)}
+    >
       {links.map((l) => (
-        <Link 
-          key={`link-${l.title}`} 
-          href={l.link} 
-          target="_blank" 
+        <Link
+          key={`link-${l.title}`}
+          href={l.link}
+          target="_blank"
           className="relative bg-iqBg cursor-pointer hover:bg-iqPurple p-1 rounded-[100%] xl:h-10 xl:w-10 sm:h-[36px] sm:w-[36px] flex items-center justify-center transition-all"
         >
-            {l.component}
-            {/* <span className="flex items-center justify-center xl:h-10 xl:w-10 sm:h-[36px] sm:w-[36px] relative bg-iqBg hover:bg-iqPurple rounded-[100%]">
+          {l.component}
+          {/* <span className="flex items-center justify-center xl:h-10 xl:w-10 sm:h-[36px] sm:w-[36px] relative bg-iqBg hover:bg-iqPurple rounded-[100%]">
               <Image
                 blurDataURL={fallbackBase64Img}
                 width={'100%'}

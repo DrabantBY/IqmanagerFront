@@ -12,13 +12,13 @@ const CustomFormikPhoneField:
   | string
   | React.ComponentType<FieldProps & { label: string; disabled?: boolean }> = ({
   field, // { name, value, onChange, onBlur }
-  form: { touched, errors, getFieldHelpers}, // also values, setXXXX, handleXXXX, dirty, isValid, status, etc.
+  form: { touched, errors, getFieldHelpers }, // also values, setXXXX, handleXXXX, dirty, isValid, status, etc.
   label,
   disabled = false,
 }) => {
   const touchedCheck = getMapValueByString(touched, field.name);
   const errorCheck = getMapValueByString(errors, field.name);
-    const helpers = getFieldHelpers(field.name);
+  const helpers = getFieldHelpers(field.name);
   const handleChange = (e: E164Number) => {
     if (!e) {
       return;

@@ -24,7 +24,7 @@ const PerformerResetPassword = ({
   showCloseIcon = true,
 }: {
   showFooter?: boolean;
-    showHeader?: boolean;
+  showHeader?: boolean;
   showCloseIcon?: boolean;
 }) => {
   const dispatch = useDispatch();
@@ -42,7 +42,7 @@ const PerformerResetPassword = ({
     verificationCode: '',
     passwordHidden: false,
   };
-  const handleSubmit = async (values: FormikValues, {resetForm}) => {
+  const handleSubmit = async (values: FormikValues, { resetForm }) => {
     try {
       const res = await fetch(`${PERFORMER_SERVER_BASE}/api/passwordReset`, {
         method: 'POST',
@@ -98,10 +98,7 @@ const PerformerResetPassword = ({
           color="#CCCCCC"
         />
       )}
-      {showHeader && (
-        <ModalHeader title={t('RESET-PASSWORD')}>
-        </ModalHeader>
-      )}
+      {showHeader && <ModalHeader title={t('RESET-PASSWORD')}></ModalHeader>}
       <div className="w-full">
         <Formik
           initialValues={initialValues}
@@ -135,7 +132,10 @@ const PerformerResetPassword = ({
                     disabled={values.codeSent}
                   />
                   {values.phone && (
-                    <FormikPhoneVerificationField isPerformer={true} isPasswordReset={true} />
+                    <FormikPhoneVerificationField
+                      isPerformer={true}
+                      isPasswordReset={true}
+                    />
                   )}
                   {values.codeSent && (
                     <>

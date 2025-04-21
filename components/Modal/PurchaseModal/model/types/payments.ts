@@ -11,8 +11,6 @@ export interface RefundData {
   paymentStatus: PaymentCallBackStatus;
 }
 
-
-
 export interface PaymentResultData {
   id: string;
   status: PaymentCallBackStatus;
@@ -34,22 +32,22 @@ export interface RefundResultData {
   payment_id: string;
   cancellation_details?: {
     party: string;
-    reason: string
+    reason: string;
   };
 }
 
 export interface PaymentNotification {
-  currency?: string,
-  description?: string,
-  orderElementId?: string,
-  paidInterest?: number,
-  payDate?: string,
-  paymentMethod?: string,
-  paymentStatus?: PaymentCallBackStatus,
-  price?: number
-  isTest?: boolean,
-  transactionId?: string,
-  refundedAmount?: number,
+  currency?: string;
+  description?: string;
+  orderElementId?: string;
+  paidInterest?: number;
+  payDate?: string;
+  paymentMethod?: string;
+  paymentStatus?: PaymentCallBackStatus;
+  price?: number;
+  isTest?: boolean;
+  transactionId?: string;
+  refundedAmount?: number;
 }
 export interface PaymentNotificationResponse extends PaymentNotification {
   id?: number;
@@ -75,9 +73,13 @@ export interface Metadata {
   order_id: number;
 }
 
-export type PaymentCallBackStatus = 'pending' | 'succeeded' | 'canceled' | 'waiting_for_capture';
+export type PaymentCallBackStatus =
+  | 'pending'
+  | 'succeeded'
+  | 'canceled'
+  | 'waiting_for_capture';
 
-export type PaymentCallbackData = {
+export interface PaymentCallbackData {
   type: string;
   event: string;
   object: {
@@ -107,7 +109,7 @@ export type PaymentCallbackData = {
   };
 }
 
-export type PaymentCallbackNotification = {
+export interface PaymentCallbackNotification {
   id: string;
   status: PaymentCallBackStatus;
   amount: { value: string; currency: string };
@@ -145,4 +147,4 @@ export type PaymentCallbackNotification = {
     rrn: string;
     auth_code: string;
   };
-};
+}

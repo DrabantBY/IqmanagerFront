@@ -40,11 +40,11 @@ export const HeaderMain = () => {
   return (
     <>
       {/* xl:mb-[48px] md:mb-[38px] sm:mb-6*/}
-        <div className="header__container flex md:items-center md:flex-row md:justify-between sm:flex-col sm:justify-between md:py-[15px] sm:pt-6 sm:pb-5 2xl:gap-[147px] xl:gap-[90px] lg:gap-[68px] md:gap-[14px] sm:gap-[25px] w-full bg-white md:rounded-iqXXL sm:rounded-b-iqM">
-          <LeftLinks />
-          <DynamicHeaderContents />
-          {/* <DynamicHeaderContents searchInput={searchInput} /> */}
-        </div>
+      <div className="header__container flex md:items-center md:flex-row md:justify-between sm:flex-col sm:justify-between md:py-[15px] sm:pt-6 sm:pb-5 2xl:gap-[147px] xl:gap-[90px] lg:gap-[68px] md:gap-[14px] sm:gap-[25px] w-full bg-white md:rounded-iqXXL sm:rounded-b-iqM">
+        <LeftLinks />
+        <DynamicHeaderContents />
+        {/* <DynamicHeaderContents searchInput={searchInput} /> */}
+      </div>
     </>
   );
 };

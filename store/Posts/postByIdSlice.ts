@@ -26,7 +26,8 @@ export const postByIdSlice = createSlice({
 
   extraReducers: (builder) => {
     builder.addCase(HYDRATE, (state, action) => {
-      const payload = (action as { payload?: { postById?: PostByIdState } }).payload;
+      const payload = (action as { payload?: { postById?: PostByIdState } })
+        .payload;
 
       if (!payload?.postById) return;
 

@@ -1,13 +1,16 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react';
 import * as Yup from 'yup';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppState } from '../../../../../../../store/store';
 import FilterForm from '../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterSeoPostMutation } from '../api/SEOTableApi';
 import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
-import { setFilteredSEOPosts, setIsSEOFiltersApplied } from '../../../../../../../store/CMS/cmsSlice';
+import {
+  setFilteredSEOPosts,
+  setIsSEOFiltersApplied,
+} from '../../../../../../../store/CMS/cmsSlice';
 
-type Props = {
+interface Props {
   page: number;
   rowsPerPage: number;
 }
@@ -43,7 +46,8 @@ function SEOFilter({ page, rowsPerPage }: Props) {
     region: Yup.string(),
   };
 
-  const loadFilteredSEO = useCallback(async (filters) => {
+  const loadFilteredSEO = useCallback(
+    async (filters) => {
       try {
         const filterParams = {
           ...filters,
@@ -70,7 +74,6 @@ function SEOFilter({ page, rowsPerPage }: Props) {
       loadFilteredSEO(filterValues);
     }
   }, [page, rowsPerPage, isSEOFiltersApplied, loadFilteredSEO, filterValues]);
-
 
   const handleSubmit = (values) => {
     setFilterValues(values);
@@ -101,4 +104,4 @@ function SEOFilter({ page, rowsPerPage }: Props) {
   );
 }
 
-export default SEOFilter
+export default SEOFilter;

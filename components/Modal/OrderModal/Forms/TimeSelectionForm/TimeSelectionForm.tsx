@@ -33,11 +33,9 @@ const TimeSelectionForm = () => {
     (state: AppState) => state.header.refetchBasketToggle,
   );
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const [selectedDate, setSelectedDate] = useState(new Date(
-    date.value.year,
-    date.value.month,
-    date.value.date,
-  ))
+  const [selectedDate, setSelectedDate] = useState(
+    new Date(date.value.year, date.value.month, date.value.date),
+  );
 
   const { data: basketData, isLoading: basketLoading } = useGetBasketQuery(
     {
@@ -66,9 +64,10 @@ const TimeSelectionForm = () => {
 
   const userRole = useSelector((state: AppState) => state.header.data.role);
   const isUserClient = userRole === 'ROLE_USER';
-  const postInBasket = isUserClient && !basketLoading
-        ? basketData?.basket?.some(el => el.id_post === selectedEventId)
-        : false;
+  const postInBasket =
+    isUserClient && !basketLoading
+      ? basketData?.basket?.some((el) => el.id_post === selectedEventId)
+      : false;
 
   const {
     data: calendarData,
@@ -96,22 +95,24 @@ const TimeSelectionForm = () => {
   }, [timeMeta.touched, validateForm]);
 
   useEffect(() => {
-    if(date.value){
-      handleResetTime()
-      setSelectedDate(new Date(date.value.year, date.value.month, date.value.date));
+    if (date.value) {
+      handleResetTime();
+      setSelectedDate(
+        new Date(date.value.year, date.value.month, date.value.date),
+      );
     }
   }, [date.value.year, date.value.month, date.value.date]);
 
   useEffect(() => {
-     cache.clear();
-   }, [calendarData]);
+    cache.clear();
+  }, [calendarData]);
 
   const today = useMemo(() => {
     const todayTimestamp = new Date();
     return new Date(
       todayTimestamp.getFullYear(),
       todayTimestamp.getMonth(),
-      todayTimestamp.getDate()
+      todayTimestamp.getDate(),
     );
   }, []);
 
@@ -157,17 +158,17 @@ const TimeSelectionForm = () => {
       startStamp: 0,
     };
     timeHelpers.setValue(defaultTime);
-  }
+  };
 
   const handleReset = () => {
     const todayInfo = getDayInfo(today);
-    
+
     const defaultDate = {
       date: todayInfo.date,
       month: todayInfo.month,
       year: todayInfo.year,
     };
-    
+
     const defaultTime = {
       endStamp: 0,
       startStamp: 0,
@@ -228,72 +229,74 @@ const TimeSelectionForm = () => {
     });
   }, [calendarData, selectedDate, isAgent]);
 
-  const basketTimeRanges = useMemo(() => 
-  basketData?.basket?.map((order) => ({
-    start: new Date(order.dateEvent * 1000),
-    end: new Date(order.dateEvent * 1000 + order.duration * 3600 * 1000),
-  })) || [], 
-  [basketData]
-);
+  const basketTimeRanges = useMemo(
+    () =>
+      basketData?.basket?.map((order) => ({
+        start: new Date(order.dateEvent * 1000),
+        end: new Date(order.dateEvent * 1000 + order.duration * 3600 * 1000),
+      })) || [],
+    [basketData],
+  );
 
-const intervals = useMemo(() => {
-  const rawIntervals = getTimeIntervals(
+  const intervals = useMemo(() => {
+    const rawIntervals = getTimeIntervals(
+      date.value.year,
+      date.value.month,
+      date.value.date,
+      stepMinutes,
+      calendarData,
+    ).filter((interval) => {
+      if (interval.start < time.value.startStamp) return false;
+      if (+interval.start < +new Date()) return false;
+      if (
+        +interval.start > +time.value.endStamp &&
+        time.value.startStamp &&
+        time.value.endStamp
+      ) {
+        return false;
+      }
+      return true;
+    });
+
+    if (postInBasket) {
+      return rawIntervals.map((interval) => {
+        const hasConsideration = interval.status.some(
+          (s) => s.status === CalendarStatusEnum.CONSIDERATION_OF_ORDER,
+        );
+
+        const hasOverlapWithOrders = basketTimeRanges.some(
+          ({ start, end }) =>
+            (interval.start >= start && interval.start <= end) ||
+            (interval.end > start && interval.end <= end) ||
+            (interval.start < end && interval.end > start),
+        );
+
+        const isDisabled = hasConsideration && hasOverlapWithOrders;
+        return {
+          ...interval,
+          isDisabled,
+        };
+      });
+    } else {
+      return rawIntervals.map((interval) => ({
+        ...interval,
+        isDisabled: false,
+      }));
+    }
+  }, [
     date.value.year,
     date.value.month,
     date.value.date,
     stepMinutes,
-    calendarData
-  ).filter((interval) => {
-    if (interval.start < time.value.startStamp) return false;
-    if (+interval.start < +new Date()) return false;
-    if (
-      +interval.start > +time.value.endStamp &&
-      time.value.startStamp &&
-      time.value.endStamp
-    ) {
-      return false;
-    }
-    return true;
-  });
-
-  if (postInBasket) {
-    return rawIntervals.map((interval) => {
-      const hasConsideration = interval.status.some(
-        (s) => s.status === CalendarStatusEnum.CONSIDERATION_OF_ORDER
-      );
-
-      const hasOverlapWithOrders = basketTimeRanges.some(({ start, end }) =>
-        (interval.start >= start && interval.start <= end) ||
-        (interval.end > start && interval.end <= end) ||
-        (interval.start < end && interval.end > start)
-      );
-
-      const isDisabled = hasConsideration && hasOverlapWithOrders;
-      return {
-        ...interval,
-        isDisabled,
-      };
-    });
-  } else {
-    return rawIntervals.map((interval) => ({
-      ...interval,
-      isDisabled: false,
-    }));
-  }
-}, [
-  date.value.year,
-  date.value.month,
-  date.value.date,
-  stepMinutes,
-  calendarData,
-  time.value.startStamp,
-  time.value.endStamp,
-  postInBasket,
-  basketTimeRanges,
-]);
+    calendarData,
+    time.value.startStamp,
+    time.value.endStamp,
+    postInBasket,
+    basketTimeRanges,
+  ]);
 
   if (calendarLoading || postLoading) {
-    return <LoaderSmall/>
+    return <LoaderSmall />;
   }
 
   if (calendarError || postError) {
@@ -391,7 +394,7 @@ const intervals = useMemo(() => {
                 calendarData={calendarData}
                 conditions={postData.conditions}
                 index={index}
-                isDisabled={interval.isDisabled} 
+                isDisabled={interval.isDisabled}
               />
             ))}
           </div>
@@ -451,7 +454,7 @@ export const getTimeIntervals = (
     for (let m = 0; m < 60; m += step) {
       const startStamp = new Date(year, month, day, i, m);
       const endStamp = new Date(Number(startStamp) + 1000 * 60 * step);
-      const newStatus = getIntervalCalendarStatus(startStamp, calendarData)
+      const newStatus = getIntervalCalendarStatus(startStamp, calendarData);
 
       hour.push({
         start: startStamp,
@@ -474,13 +477,13 @@ export const getHourMinuteString = (stamp: Date) => {
   }`;
 };
 
-export type CalendarDataType = {
+export interface CalendarDataType {
   id: number;
   beginDate: number;
   endDate: number;
   changePrice: number;
   status: CalendarStatusEnum;
-};
+}
 
 const cache = new Map<string, Map<string, ButtonStatusType[]>>();
 
@@ -521,7 +524,6 @@ export const getIntervalCalendarStatus = (
   return statuses;
 };
 
-
 export enum CalendarStatusEnum {
   NORMAL = 'NORMAL',
   PRICE_UP = 'PRICE_UP',
@@ -534,10 +536,10 @@ export enum CalendarStatusEnum {
   CONSIDERATION_OF_ORDER = 'CONSIDERATION_OF_ORDER',
 }
 
-export type ButtonStatusType = {
+export interface ButtonStatusType {
   status: CalendarStatusEnum;
   changePrice?: number;
-};
+}
 
 export const returnDayMonth = (
   year: number,
@@ -552,9 +554,9 @@ export const returnDayMonth = (
   );
 };
 
-export type TimeIntervalType = {
+export interface TimeIntervalType {
   start: Date;
   end: Date;
   selected: boolean;
   status: ButtonStatusType[];
-};
+}

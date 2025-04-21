@@ -1,9 +1,17 @@
-import React, {useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Form, Formik } from 'formik';
 import * as Yup from 'yup';
 import { Button } from '@mui/material';
-import { useCreateCategoryMutation, useGetAllCmsCategoriesQuery, useGetNotFinalsCategoryQuery, useGetTemplatesQuery, useSetCategoryRelationShipMutation, useSetCategoryTemplateMutation, useUpdateCategoryImageMutation } from '../../api/cmsCategoriesApi';
+import {
+  useCreateCategoryMutation,
+  useGetAllCmsCategoriesQuery,
+  useGetNotFinalsCategoryQuery,
+  useGetTemplatesQuery,
+  useSetCategoryRelationShipMutation,
+  useSetCategoryTemplateMutation,
+  useUpdateCategoryImageMutation,
+} from '../../api/cmsCategoriesApi';
 import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
 import FormicTextField from '../../../../Shared/Formic/FormicTextField';
 import FormicInputImage from '../../../../Shared/Formic/FormicInputImage';
@@ -12,11 +20,11 @@ import FormikSelectField from '../../../../Shared/Formic/FormikSelectField';
 import { LoaderSmall } from '../../../../../../UI/Loaders/LoaderSmall';
 import { Category } from '../../model/types/Category';
 
-type Props = {
+interface Props {
   setSelectedCategory: (arg: null | Category) => void;
-};
+}
 
-type initialValuesType = {
+interface initialValuesType {
   categoryNames: string;
   hidden: boolean;
   itsEnd: boolean;
@@ -49,7 +57,8 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
   const [updateCategoryImage] = useUpdateCategoryImageMutation();
   const [setCategoryTemplate] = useSetCategoryTemplateMutation();
   const [setCategoryRelationShip] = useSetCategoryRelationShipMutation();
-  const { data: templates, isLoading: isLoadingTemplates } = useGetTemplatesQuery();
+  const { data: templates, isLoading: isLoadingTemplates } =
+    useGetTemplatesQuery();
   const { data: notFinalCategories, refetch } = useGetNotFinalsCategoryQuery();
 
   const [isPreview, setIsPreview] = useState(false);
@@ -59,21 +68,26 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
     if (!notFinalCategories) return [];
 
     const uniqueCategories = new Map();
-    notFinalCategories.flatMap((categoryGroup) => categoryGroup).forEach((category) => {
-      if (!uniqueCategories.has(category.id)) {
-        uniqueCategories.set(category.id, {
-          value: category.id,
-          label: category.categoryNames,
-        });
-      }
-    });
+    notFinalCategories
+      .flatMap((categoryGroup) => categoryGroup)
+      .forEach((category) => {
+        if (!uniqueCategories.has(category.id)) {
+          uniqueCategories.set(category.id, {
+            value: category.id,
+            label: category.categoryNames,
+          });
+        }
+      });
 
     return Array.from(uniqueCategories.values()).filter(
-      (category) => category.label !== "root"
+      (category) => category.label !== 'root',
     );
   }, [notFinalCategories]);
 
-  const onSubmit = async (values: initialValuesType, { resetForm }: { resetForm: () => void }) => {
+  const onSubmit = async (
+    values: initialValuesType,
+    { resetForm }: { resetForm: () => void },
+  ) => {
     const categoryValues = {
       categoryNames: values.categoryNames,
       hidden: values.hidden,
@@ -82,13 +96,15 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
       blurImage: null,
       id: 0,
       image: null,
-      template: null
+      template: null,
     };
 
     try {
       const res = await createCategory(categoryValues).unwrap();
       if (res) {
-        dispatch(addNotification({ message: 'Категория создана', styles: 'SUCCESS' }));
+        dispatch(
+          addNotification({ message: 'Категория создана', styles: 'SUCCESS' }),
+        );
       }
 
       if (values.itsEnd && Boolean(values.template)) {
@@ -112,10 +128,17 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
         try {
           const resImage = await updateCategoryImage(formData).unwrap();
           if (resImage !== 'Successfully') {
-            throw new Error('Произошла ошибка при обновлении изображения категории');
+            throw new Error(
+              'Произошла ошибка при обновлении изображения категории',
+            );
           }
         } catch (error) {
-          dispatch(addNotification({ message: 'Ошибка при обновлении изображения', styles: 'ERROR' }));
+          dispatch(
+            addNotification({
+              message: 'Ошибка при обновлении изображения',
+              styles: 'ERROR',
+            }),
+          );
         }
       }
 
@@ -125,7 +148,12 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
       setResetPreview(true);
       setSelectedCategory(null);
     } catch (error) {
-      dispatch(addNotification({ message: 'Ошибка при создании категории', styles: 'ERROR' }));
+      dispatch(
+        addNotification({
+          message: 'Ошибка при создании категории',
+          styles: 'ERROR',
+        }),
+      );
     }
   };
 
@@ -149,7 +177,10 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
           <Form className="flex flex-col gap-3">
             <div className="flex gap-x-2 justify-start">
               <h5 className="w-2/5 shrink-0">Название категории</h5>
-              <FormicTextField name="categoryNames" label="Название категории" />
+              <FormicTextField
+                name="categoryNames"
+                label="Название категории"
+              />
             </div>
             <div className="flex gap-x-2 justify-start">
               <h5 className="w-2/5 shrink-0">Фото</h5>
@@ -178,13 +209,16 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
                 <FormikSelectField
                   label="Выберите шаблон категории"
                   name="template"
-                  options={[{ value: 0, label: 'Выберите шаблон', disabled: true }, ...templates]}
+                  options={[
+                    { value: 0, label: 'Выберите шаблон', disabled: true },
+                    ...templates,
+                  ]}
                 />
               </div>
             )}
             <div className="flex gap-x-2 justify-start">
               <h5 className="w-2/5 shrink-0">Подкатегория</h5>
-              <FormikCheckBoxField name="isChild"  />
+              <FormikCheckBoxField name="isChild" />
             </div>
             {values.isChild && notFinalCategories && (
               <div className="flex gap-x-2 justify-start animate-fadeIn">
@@ -192,12 +226,23 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
                 <FormikSelectField
                   label="Выберите родительскую категорию"
                   name="idParent"
-                  options={[{ value: 0, label: 'Выберите родительскую категорию', disabled: true }, ...parentCategoryOptions]}
+                  options={[
+                    {
+                      value: 0,
+                      label: 'Выберите родительскую категорию',
+                      disabled: true,
+                    },
+                    ...parentCategoryOptions,
+                  ]}
                 />
               </div>
             )}
 
-            <Button type="submit" variant="contained" className="bg-slate-600 self-center">
+            <Button
+              type="submit"
+              variant="contained"
+              className="bg-slate-600 self-center"
+            >
               Сохранить
             </Button>
           </Form>

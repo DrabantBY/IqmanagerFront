@@ -11,8 +11,8 @@ jobs:
     env:
       TAG: ${{ github.ref_name }}
     strategy:
-      matrix: 
-        node-version: [ 22.x ]
+      matrix:
+        node-version: [22.x]
 
     steps:
       - name: Checkout code

@@ -59,7 +59,10 @@ export const HourMinuteButton = ({
 
   const timeIntervalOk = (start: Date, end: Date) => {
     const busyIntervals = calendarData.filter(
-      (item) => item.status === CalendarStatusEnum.BUSY || item.status === CalendarStatusEnum.DAY_OFF || item.status === CalendarStatusEnum.NOT_FULLY_OCCUPIED,
+      (item) =>
+        item.status === CalendarStatusEnum.BUSY ||
+        item.status === CalendarStatusEnum.DAY_OFF ||
+        item.status === CalendarStatusEnum.NOT_FULLY_OCCUPIED,
     );
     // const offsetMilliseconds = new Date().getTimezoneOffset() * 60;
 
@@ -175,7 +178,7 @@ export const HourMinuteButton = ({
     let res = '';
     if (isDisabled) {
       res += 'В корзину уже добавлен заказ на указанное время\n\n';
-      return res
+      return res;
     }
     interval.status.forEach((status) => {
       if (
@@ -221,7 +224,7 @@ export const HourMinuteButton = ({
     if (isDisabled) {
       return 'bg-slate-500 cursor-default';
     }
-  
+
     switch (status) {
       case TimeButtonStatusEnum.rangeStart:
       case TimeButtonStatusEnum.rangeEnd:

@@ -44,4 +44,4 @@
 
 // export default useVideoLoader;
 
-export {}
+export {};

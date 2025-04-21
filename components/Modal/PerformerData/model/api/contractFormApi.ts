@@ -1,6 +1,8 @@
 import { performerApi } from '../../../../../store/api/performerApi';
-import { PerformerTranportAnnexFormData, SignedContract } from '../types/ContractFormSchema';
-
+import {
+  PerformerTranportAnnexFormData,
+  SignedContract,
+} from '../types/ContractFormSchema';
 
 const contractFormApi = performerApi.injectEndpoints({
   endpoints: (build) => ({
@@ -37,5 +39,8 @@ const contractFormApi = performerApi.injectEndpoints({
   overrideExisting: true,
 });
 
-export const { useSendContractFormMutation, useSendTransportAnnexMutation, useGetAllContractsQuery } =
-  contractFormApi;
+export const {
+  useSendContractFormMutation,
+  useSendTransportAnnexMutation,
+  useGetAllContractsQuery,
+} = contractFormApi;

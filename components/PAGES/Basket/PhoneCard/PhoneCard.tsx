@@ -14,7 +14,7 @@ import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 const PhoneCard = ({ item }: { item: PurchasedPhoneType }) => {
   const { t } = useTranslation('basket');
   const favoritesIds = useSelector(
-    (state: AppState) => state.header.data.favoritesIds
+    (state: AppState) => state.header.data.favoritesIds,
   );
   const { handleLikeClick } = useLikeButton();
   const postInFavorites = favoritesIds.includes(item.postId);
@@ -25,7 +25,8 @@ const PhoneCard = ({ item }: { item: PurchasedPhoneType }) => {
         {/* IMAGE */}
         <Link
           href={`/post/${item.postId}`}
-          className="relative shrink-0 cursor-pointer rounded-iqS overflow-hidden md:h-[77px] md:w-[100px] sm:w-[73px] sm:h-[55px]">
+          className="relative shrink-0 cursor-pointer rounded-iqS overflow-hidden md:h-[77px] md:w-[100px] sm:w-[73px] sm:h-[55px]"
+        >
           <AspectImage style="rounded-iqS">
             <Image
               blurDataURL={fallbackBase64Img}
@@ -41,7 +42,8 @@ const PhoneCard = ({ item }: { item: PurchasedPhoneType }) => {
         <div className="w-full flex flex-col gap-y-2">
           <Link
             href={`/post/${item.postId}`}
-            className="boldText textGradient text-left cursor-pointer w-fit">
+            className="boldText textGradient text-left cursor-pointer w-fit"
+          >
             {item.postName}
           </Link>
 

@@ -1,7 +1,8 @@
 export class TimerManager {
   private static instance: TimerManager;
-  private timers: Map<number, TimerInstance> = new Map();
+  private timers = new Map<number, TimerInstance>();
 
+  // eslint-disable-next-line @typescript-eslint/no-empty-function
   private constructor() {}
 
   static getInstance(): TimerManager {
@@ -29,7 +30,7 @@ export class TimerManager {
 
 class TimerInstance {
   private intervalId: NodeJS.Timeout | null = null;
-  private timeLeft: number = 0;
+  private timeLeft = 0;
   private subscribers: ((timeLeft: number) => void)[] = [];
 
   constructor(private id: number) {}
@@ -74,4 +75,3 @@ class TimerInstance {
     this.subscribers.forEach((callback) => callback(this.timeLeft));
   }
 }
-

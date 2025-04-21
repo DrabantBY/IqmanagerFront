@@ -25,7 +25,7 @@ const HowItWorks = () => {
                 width="320"
                 height="208"
                 header="Заказ мероприятия"
-                link='https://www.youtube.com/embed/zdvSRoR1Ng0?si=y8vzRSWwQAvWP4Ym'
+                link="https://www.youtube.com/embed/zdvSRoR1Ng0?si=y8vzRSWwQAvWP4Ym"
               />
               <VideoComponent
                 width="320"

@@ -1,0 +1,76 @@
+.link {
+  &:hover {
+    background-color: #1b0b3b;
+    .parent {
+      path {
+        &:nth-child(2) {
+          opacity: 1;
+        }
+      }
+    }
+    svg.parentCart {
+      stroke: #6a11cb;
+    }
+    svg.parentSearch {
+      stroke: #6a11cb;
+    }
+
+    // .parentUser {
+    //   path {
+    //     &:nth-child(3) {
+    //       opacity: 1;
+    //     }
+    //     &:nth-child(4) {
+    //       opacity: 1;
+    //     }
+    //   }
+    // }
+  }
+}
+
+svg.parent {
+  transition: opacity 0.2s ease;
+  path {
+    &:nth-child(2) {
+      opacity: 0;
+    }
+  }
+}
+
+svg.parentCart {
+  transition: all 0.2s ease;
+  &:hover {
+    stroke: #6a11cb;
+  }
+}
+
+svg.parentSearch {
+  transition: all 0.2s ease;
+  &:hover {
+    stroke: #6a11cb;
+  }
+}
+
+// svg.parentUser path:nth-child(3) {
+//   transition: opacity 0.2s ease;
+//   opacity: 0;
+// }
+// svg.parentUser path:nth-child(4) {
+//   transition: opacity 0.2s ease;
+//   opacity: 0;
+// }
+
+// svg.parentUser:hover path:nth-child(3) {
+//   opacity: 1;
+// }
+
+// svg.parentUser:hover path:nth-child(4) {
+//   opacity: 1;
+// }
+.link:hover .right {
+  stop-color: #2575fc;
+}
+
+.link:hover .left {
+  stop-color: #6a11cb;
+}

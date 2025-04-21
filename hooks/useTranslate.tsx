@@ -1,11 +1,11 @@
-import {TranslateIcon} from "@heroicons/react/outline";
+import { TranslateIcon } from '@heroicons/react/outline';
 import { useTranslation } from 'next-i18next';
 import { useEffect, useState } from 'react';
 import LoaderAbsolute from '../components/UI/Loaders/LoaderAbsolute';
 import sleep from '../utils/sleep';
 
 const apiKey = process.env.NEXT_PUBLIC_GOOGLE_TRANSLATE_API_KEY ?? '';
-const DISABLE_TRANSLATION = true; 
+const DISABLE_TRANSLATION = true;
 
 export const useTranslate = (
   value: string,

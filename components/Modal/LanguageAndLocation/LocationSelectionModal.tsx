@@ -30,8 +30,7 @@ const LocationSelectionModal = () => {
   const dispatch = useDispatch();
   return (
     <ModalWrapper max>
-      <ModalHeader title={t('location')}>
-      </ModalHeader>
+      <ModalHeader title={t('location')}></ModalHeader>
       <FormikStepper
         initialValues={initialValues}
         enableReinitialize={true}

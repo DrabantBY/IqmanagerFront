@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from "react";
-import { Checkbox } from "@mui/material";
-import { useField } from "formik";
-import { useGetSubcategoriesQuery } from "../../../api/ModerationPostsTableApi";
+import React, { useEffect, useState } from 'react';
+import { Checkbox } from '@mui/material';
+import { useField } from 'formik';
+import { useGetSubcategoriesQuery } from '../../../api/ModerationPostsTableApi';
 
-type Props = {
+interface Props {
   disable?: boolean;
   name: string;
   initialTemplateId?: number;
   initialSubcategories?: number[];
-};
+}
 
 const SubcategoryComponentAdmin = ({
   disable,
@@ -17,7 +17,7 @@ const SubcategoryComponentAdmin = ({
   initialSubcategories = [],
 }: Props) => {
   const [field, , helpers] = useField<number[]>(name);
-  const [fieldTemplate] = useField("template");
+  const [fieldTemplate] = useField('template');
   const templateId = fieldTemplate.value;
 
   const [savedInitialSubcategories, setSavedInitialSubcategories] =
@@ -25,20 +25,25 @@ const SubcategoryComponentAdmin = ({
 
   const { data: subcategories } = useGetSubcategoriesQuery(
     { id: templateId },
-    { skip: !templateId }
+    { skip: !templateId },
   );
 
   useEffect(() => {
     if (templateId === initialTemplateId) {
       const initialSubcategories = Array.from(
-        new Set([...savedInitialSubcategories])
+        new Set([...savedInitialSubcategories]),
       );
       helpers.setValue(initialSubcategories);
     } else {
       helpers.setValue([]);
     }
-  }, [templateId, initialTemplateId, subcategories, savedInitialSubcategories, helpers]);
-  
+  }, [
+    templateId,
+    initialTemplateId,
+    subcategories,
+    savedInitialSubcategories,
+    helpers,
+  ]);
 
   const handleCheckboxChange = (subcategoryId: number) => {
     const updatedValue = field.value.includes(subcategoryId)

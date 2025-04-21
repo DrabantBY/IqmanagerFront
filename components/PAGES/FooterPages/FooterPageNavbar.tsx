@@ -1,4 +1,4 @@
-import {ChevronDownIcon} from "@heroicons/react/outline";
+import { ChevronDownIcon } from '@heroicons/react/outline';
 import clsx from 'clsx';
 import { useTranslation } from 'next-i18next';
 import Link from 'next/link';
@@ -26,18 +26,18 @@ const FooterPageNavbar = () => {
         {aboutUsPages.map((page) => {
           const selected = url === page.url;
           return (
-            <Link 
-             href={page.url}
-             key={`tab-${page.name}`}
-             className={clsx(
-              {
-                'text-orange-600 border-b-orange-400': selected,
-                'border-transparent text-slate-500/80 ': !selected,
-              },
-              'h-full min-w-max text-sm py-2 cursor-pointer hover:text-orange-700 border-b-[3px] transition-all',
-            )}
-             >
-                {page.name}
+            <Link
+              href={page.url}
+              key={`tab-${page.name}`}
+              className={clsx(
+                {
+                  'text-orange-600 border-b-orange-400': selected,
+                  'border-transparent text-slate-500/80 ': !selected,
+                },
+                'h-full min-w-max text-sm py-2 cursor-pointer hover:text-orange-700 border-b-[3px] transition-all',
+              )}
+            >
+              {page.name}
             </Link>
           );
         })}

@@ -23,11 +23,14 @@ const PromoPage: React.FC<PromoPageProps> = ({ promo }) => {
 
   const handleDownloadClick = useCallback(async () => {
     try {
-      const response = await fetch(`${CLIENT_SERVER_BASE}/api/downloadPdf?key=${promo.rules}`, {
-        method: 'GET',
-        headers: { 'Content-Type': 'application/pdf' },
-        credentials: 'include',
-      });
+      const response = await fetch(
+        `${CLIENT_SERVER_BASE}/api/downloadPdf?key=${promo.rules}`,
+        {
+          method: 'GET',
+          headers: { 'Content-Type': 'application/pdf' },
+          credentials: 'include',
+        },
+      );
 
       if (!response.ok) throw new Error('Failed to download');
 
@@ -41,7 +44,12 @@ const PromoPage: React.FC<PromoPageProps> = ({ promo }) => {
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
     } catch (e) {
-      dispatch(addNotification({ message: 'Ошибка загрузки правил акции', styles: 'ERROR' }));
+      dispatch(
+        addNotification({
+          message: 'Ошибка загрузки правил акции',
+          styles: 'ERROR',
+        }),
+      );
     }
   }, [promo, dispatch]);
 
@@ -58,48 +66,52 @@ const PromoPage: React.FC<PromoPageProps> = ({ promo }) => {
         <PageHeader title={promo.name}></PageHeader>
         <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
           <div className="mx-10">
-            <div className='flex justify-between items-center'>
-              <p className="boldText">Срок акции:
+            <div className="flex justify-between items-center">
+              <p className="boldText">
+                Срок акции:
                 <span className="text">
-                  {' '} до {promo.date ?
-                    (new Date(formatDate(promo.date)).toLocaleDateString())
-                  : ''}
+                  {' '}
+                  до{' '}
+                  {promo.date
+                    ? new Date(formatDate(promo.date)).toLocaleDateString()
+                    : ''}
                 </span>
-            </p>
-            <p className="boldText">
-              Статус: <span className={`text`}>
-                {PromoStatusEnum[promo.status] ?? ''}
-              </span>
-            </p>
+              </p>
+              <p className="boldText">
+                Статус:{' '}
+                <span className={`text`}>
+                  {PromoStatusEnum[promo.status] ?? ''}
+                </span>
+              </p>
             </div>
 
-            { promo.imagesSet && promo.imagesSet.length > 0 && (
-              <div className='flex flex-col gap-5 my-10 justify-center items-center'>
+            {promo.imagesSet && promo.imagesSet.length > 0 && (
+              <div className="flex flex-col gap-5 my-10 justify-center items-center">
                 {promo.imagesSet.map((image, index) => (
                   <img
-                  className='w-full rounded-md'
-                  key={index}
-                  src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${image.path}`}
-                  alt={`Promo Image ${image.path}`}
+                    className="w-full rounded-md"
+                    key={index}
+                    src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${image.path}`}
+                    alt={`Promo Image ${image.path}`}
                   />
                 ))}
               </div>
             )}
 
-            { promo.rules && (
-              <div className='flex gap-3 items-center justify-center'>
-                <h3  className="text">Правила акции:</h3>
-                <Box
-                display="flex"
-                alignItems="center"
-                >
-                  <IconButton aria-label="download" onClick={handleDownloadClick} size="small">
+            {promo.rules && (
+              <div className="flex gap-3 items-center justify-center">
+                <h3 className="text">Правила акции:</h3>
+                <Box display="flex" alignItems="center">
+                  <IconButton
+                    aria-label="download"
+                    onClick={handleDownloadClick}
+                    size="small"
+                  >
                     <Download />
                   </IconButton>
                 </Box>
               </div>
             )}
-
           </div>
         </section>
       </div>
@@ -108,8 +120,6 @@ const PromoPage: React.FC<PromoPageProps> = ({ promo }) => {
 };
 
 export default PromoPage;
-
-
 
 export interface PromoI {
   date: string;
@@ -136,8 +146,10 @@ interface PromoPageProps {
   promo: PromoI | null;
 }
 
-
-export const getServerSideProps: GetServerSideProps = async ({ params, locale }) => {
+export const getServerSideProps: GetServerSideProps = async ({
+  params,
+  locale,
+}) => {
   const { id } = params || {};
 
   try {
@@ -178,7 +190,6 @@ export const getServerSideProps: GetServerSideProps = async ({ params, locale })
     };
   }
 };
-
 
 export async function getPromoById(id: number): Promise<PromoI | null> {
   const res = await fetch(`${CLIENT_SERVER_BASE}/api/getPromoById/${id}`);

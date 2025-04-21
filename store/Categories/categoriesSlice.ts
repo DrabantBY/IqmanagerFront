@@ -48,7 +48,8 @@ export const categoriesSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addCase(HYDRATE, (state, action: UnknownAction) => {
-      const payload = (action as { payload?: { categories?: CategoriesState }}).payload;
+      const payload = (action as { payload?: { categories?: CategoriesState } })
+        .payload;
       if (payload?.categories) {
         return {
           ...state,

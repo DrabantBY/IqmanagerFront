@@ -1,18 +1,23 @@
-import { AvatarItem } from "../../../../UI/types/avatarItem";
+import { AvatarItem } from '../../../../UI/types/avatarItem';
 
-type getPerformerDropdownItemsType = (userDropdownTitle: string, handleLogout: () => Promise<void>) => AvatarItem[];
+type getPerformerDropdownItemsType = (
+  userDropdownTitle: string,
+  handleLogout: () => Promise<void>,
+) => AvatarItem[];
 type getInitialDropdownItems = (
   handleLoginBtn: () => void,
   handleSignInBtn: () => void,
 ) => AvatarItem[];
 
-type getClientDropdownItems = (userDropdownTitle: string, handleLogout: () => Promise<void>) => AvatarItem[];
+type getClientDropdownItems = (
+  userDropdownTitle: string,
+  handleLogout: () => Promise<void>,
+) => AvatarItem[];
 
 type getAdminDropdownItems = (
   userDropdownTitle: string,
   handleLogout: () => Promise<void>,
 ) => AvatarItem[];
-
 
 export const getInitialDropdownItems: getInitialDropdownItems = (
   handleLoginBtn,
@@ -69,33 +74,39 @@ export const getPerformerDropdownItems: getPerformerDropdownItemsType = (
   },
 ];
 
-export const getClientDropdownItems: getClientDropdownItems = (userDropdownTitle, handleLogout) => ([
-    {
-      content: userDropdownTitle,
-    },
-    {
-      content: 'Личные данные',
-      href: '/office?section=personal',
-    },
-    {
-      content: 'Избранное',
-      href: '/office?section=favorites',
-    },
-    {
-      content: 'Заказы',
-      href: '/basket',
-    },
-    {
-      content: 'Настройки доступа',
-      href: '/office?section=settings',
-    },
-    {
-      content: 'Выйти',
-      onClick: handleLogout,
-    },
-  ]);
+export const getClientDropdownItems: getClientDropdownItems = (
+  userDropdownTitle,
+  handleLogout,
+) => [
+  {
+    content: userDropdownTitle,
+  },
+  {
+    content: 'Личные данные',
+    href: '/office?section=personal',
+  },
+  {
+    content: 'Избранное',
+    href: '/office?section=favorites',
+  },
+  {
+    content: 'Заказы',
+    href: '/basket',
+  },
+  {
+    content: 'Настройки доступа',
+    href: '/office?section=settings',
+  },
+  {
+    content: 'Выйти',
+    onClick: handleLogout,
+  },
+];
 
-export const getAdminDropdownItems: getAdminDropdownItems = (userDropdownTitle, handleLogout) => ([
+export const getAdminDropdownItems: getAdminDropdownItems = (
+  userDropdownTitle,
+  handleLogout,
+) => [
   {
     content: userDropdownTitle,
   },
@@ -107,5 +118,4 @@ export const getAdminDropdownItems: getAdminDropdownItems = (userDropdownTitle, 
     content: 'Выйти',
     onClick: handleLogout,
   },
-]);
-
+];

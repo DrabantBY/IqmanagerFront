@@ -3,7 +3,7 @@ export interface PromoImageI {
   path: string;
 }
 
-export type PromoStatusI = "ACTIVE" | "INACTIVE";
+export type PromoStatusI = 'ACTIVE' | 'INACTIVE';
 
 export interface PromoI {
   date: string;

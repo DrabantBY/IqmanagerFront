@@ -24,7 +24,7 @@ export default function InputImages({
     const newFiles = Array.from(e.target.files || []);
 
     const invalidFiles = newFiles.filter(
-      (file) => file.size > maxFileSizeMb * 1024 * 1024
+      (file) => file.size > maxFileSizeMb * 1024 * 1024,
     );
     if (invalidFiles.length > 0) {
       setError(`Каждое фото не должно превышать ${maxFileSizeMb}MB.`);
@@ -61,11 +61,7 @@ export default function InputImages({
           accept="image/*,.jpg,.jpeg,.png,.webp"
           multiple={multiple}
           name={name}
-          label={
-            photos.length === 0
-              ? label
-              : 'Добавить еще фото:'
-          }
+          label={photos.length === 0 ? label : 'Добавить еще фото:'}
           onChange={handleFileChange}
           required={false}
         />

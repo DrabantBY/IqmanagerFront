@@ -1,7 +1,6 @@
-import TabsContainer, { Panel } from "../../UI/TabsContainer/TabsContainer";
-import AgentContract from "./AgentContract/AgentContract";
-import RentContract from "./RentContract/RentContract";
-
+import TabsContainer, { Panel } from '../../UI/TabsContainer/TabsContainer';
+import AgentContract from './AgentContract/AgentContract';
+import RentContract from './RentContract/RentContract';
 
 const ClientContractsContainer = (props: {
   markdownAgent: string;
@@ -21,7 +20,6 @@ const ClientContractsContainer = (props: {
   ];
 
   return panels.length > 0 ? <TabsContainer panels={panels} /> : null;
-
 };
 
 export default ClientContractsContainer;

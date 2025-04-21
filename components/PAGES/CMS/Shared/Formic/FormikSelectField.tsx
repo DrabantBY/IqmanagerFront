@@ -9,10 +9,14 @@ import FormHelperText from '@mui/material/FormHelperText';
 interface FormikSelectFieldProps {
   name: string;
   label: string;
-  options: { value: string | number; label: string, disabled?: boolean }[];
+  options: { value: string | number; label: string; disabled?: boolean }[];
 }
 
-const FormikSelectField: React.FC<FormikSelectFieldProps> = ({ name, label, options }) => {
+const FormikSelectField: React.FC<FormikSelectFieldProps> = ({
+  name,
+  label,
+  options,
+}) => {
   const [field, meta, helpers] = useField(name);
 
   const handleChange = (event: SelectChangeEvent<string>) => {
@@ -20,7 +24,11 @@ const FormikSelectField: React.FC<FormikSelectFieldProps> = ({ name, label, opti
   };
 
   return (
-    <FormControl fullWidth variant="outlined" error={meta.touched && !!meta.error}>
+    <FormControl
+      fullWidth
+      variant="outlined"
+      error={meta.touched && !!meta.error}
+    >
       <InputLabel>{label}</InputLabel>
       <Select
         {...field}
@@ -29,7 +37,11 @@ const FormikSelectField: React.FC<FormikSelectFieldProps> = ({ name, label, opti
         value={field.value || options[0].value}
       >
         {options.map((option) => (
-          <MenuItem key={option.value} value={option.value} disabled={option?.disabled ?? false}>
+          <MenuItem
+            key={option.value}
+            value={option.value}
+            disabled={option?.disabled ?? false}
+          >
             {option.label}
           </MenuItem>
         ))}

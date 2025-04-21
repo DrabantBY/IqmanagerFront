@@ -20,7 +20,7 @@ const PerformerPersonalDataForm = () => {
       <Field
         component={CustomFormikInputField}
         name="mail"
-        label={t("email")}
+        label={t('email')}
       />
       <Field
         component={CustomFormikInputField}

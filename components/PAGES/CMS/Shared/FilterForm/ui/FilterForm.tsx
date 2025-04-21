@@ -9,7 +9,14 @@ import SelectCountryAndRegionField from './SelectCountryAndRegionField';
 import FormicTextField from '../../Formic/FormicTextField';
 import FormicDatePicker from '../../Formic/FormicDatePicker';
 
-const FilterForm = ({ filters, initialValues, validationSchema, onSubmit, onReset, openFlag }: FilterFormProps) => {
+const FilterForm = ({
+  filters,
+  initialValues,
+  validationSchema,
+  onSubmit,
+  onReset,
+  openFlag,
+}: FilterFormProps) => {
   const [open, setOpen] = useState(false);
 
   const handleToggle = () => {
@@ -17,11 +24,11 @@ const FilterForm = ({ filters, initialValues, validationSchema, onSubmit, onRese
   };
 
   const hasNonEmptyField = (values) => {
-    return Object.values(values).some(value => value !== '');
+    return Object.values(values).some((value) => value !== '');
   };
 
-  const hasCountryFilter = filters.some(filter => filter.name === 'country');
-  const hasRegionFilter = filters.some(filter => filter.name === 'region');
+  const hasCountryFilter = filters.some((filter) => filter.name === 'country');
+  const hasRegionFilter = filters.some((filter) => filter.name === 'region');
 
   return (
     <FilterPanel open={open} onToggle={handleToggle}>
@@ -34,26 +41,30 @@ const FilterForm = ({ filters, initialValues, validationSchema, onSubmit, onRese
         }}
       >
         {({ values, handleChange, handleReset, isSubmitting, dirty }) => (
-          <Form className='bg-white rounded-md flex flex-wrap gap-5 px-10 py-5 justify-center items-center text-sm'>
+          <Form className="bg-white rounded-md flex flex-wrap gap-5 px-10 py-5 justify-center items-center text-sm">
             {filters.map((filter) => {
-              if ((filter.name === 'country' && hasRegionFilter) ||
-                  (filter.name === 'region' && hasCountryFilter)
+              if (
+                (filter.name === 'country' && hasRegionFilter) ||
+                (filter.name === 'region' && hasCountryFilter)
               ) {
                 return null;
               }
 
               return (
-                <div key={filter.id} className='border flex gap-3 justify-between items-center p-2'>
+                <div
+                  key={filter.id}
+                  className="border flex gap-3 justify-between items-center p-2"
+                >
                   <label htmlFor={filter.name}>{filter.label}</label>
                   {filter.type === 'select' ? (
-                    <SelectField 
+                    <SelectField
                       size="small"
                       id={filter.name}
                       name={filter.name}
                       options={filter.options}
                       label={filter.label}
                     />
-                  ) : (filter.type === 'text' || filter.type === 'number') ? (
+                  ) : filter.type === 'text' || filter.type === 'number' ? (
                     <FormicTextField
                       size="small"
                       id={filter.name}
@@ -84,9 +95,9 @@ const FilterForm = ({ filters, initialValues, validationSchema, onSubmit, onRese
                 regionFieldName="region"
               />
             )}
-            <div className='flex justify-between gap-5'>
+            <div className="flex justify-between gap-5">
               <Button
-                className='bg-slate-600'
+                className="bg-slate-600"
                 type="submit"
                 variant="contained"
                 disabled={!hasNonEmptyField(values) || !dirty || isSubmitting}

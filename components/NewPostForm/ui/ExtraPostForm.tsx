@@ -80,9 +80,9 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
 
   const [initialRatesAndServices, _] = useState(formFields.ratesAndServices);
   const [isVisibleExtra, setIsVisibleExtra] = useState<boolean>(false);
-  const [extraImages, setExtraImages] = useState<{
-    [key: string]: File;
-  } | null>(null);
+  const [extraImages, setExtraImages] = useState<Record<string, File> | null>(
+    null,
+  );
 
   const [addConditions, { isLoading: isAddConditionsLoading }] =
     useAddConditionsToPostMutation();
@@ -134,7 +134,6 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
     });
     setIsVisibleExtra(true);
   };
-
 
   const onRateAndServiceChange = (
     id: string,
@@ -223,7 +222,6 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
       setExtraImages({ ...Object.fromEntries(filteredImages) });
     }
   };
-
 
   const prepareRatesAndServices = () => {
     const updatedRates = Object.entries(formFields.ratesAndServices).map(
@@ -450,14 +448,12 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
       title: formFields.title,
     };
 
-
     const updateExtraArg = {
       extra: {
         ...extra,
       },
       id: extraId,
     };
-
 
     addConditions({ conditions, id: postId })
       .unwrap()
@@ -554,194 +550,200 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
     return false;
   };
 
-  if (isAddConditionsLoading || isAddExtraLoading || isAddRatesLoading || isUpdateExtraLoading || isUpdateRatesLoading) {
-    return <LoaderSmall/>
+  if (
+    isAddConditionsLoading ||
+    isAddExtraLoading ||
+    isAddRatesLoading ||
+    isUpdateExtraLoading ||
+    isUpdateRatesLoading
+  ) {
+    return <LoaderSmall />;
   }
 
-    return (
-      <div className="animate-fadein p-6 flex flex-col items-center w-full bg-white rounded-iqXS">
-        <h3 className="subtitle font-bold mb-6 text-iqPurple">
-          Добавление дополнительных условий
-        </h3>
-        <form
-          action=""
-          onSubmit={onSubmit}
-          className="flex flex-col items-start w-full"
-        >
-          <h3 className="boldText my-6">Дополнительные сведения</h3>
-          {postType !== 'PRODUCT' && (
-            <>
-              <Input
-                label="Минимальное время (в часах):"
-                placeholder="1"
-                name="minTime"
-                min={0}
-                step={0.5}
-                max={100}
-                value={formFields.minTime}
-                onChange={handleChangeNumber}
-              />
-              <Input
-                label="Максимальное время (в часах):"
-                placeholder="1"
-                name="maxTime"
-                min={0}
-                step={0.5}
-                max={100}
-                value={formFields.maxTime}
-                onChange={handleChangeNumber}
-              />
-            </>
-          )}
-          {paymentType === 'PEOPLE' && (
-            <>
-              <Input
-                label="Минимальное количество человек:"
-                placeholder="1"
-                name="minPerson"
-                min={0}
-                step={1}
-                max={100}
-                value={formFields.minPerson}
-                onChange={handleChangeNumber}
-              />
-              <Input
-                label="Максимальное количество человек:"
-                placeholder="1"
-                name="maxPerson"
-                min={0}
-                step={1}
-                max={100}
-                value={formFields.maxPerson}
-                onChange={handleChangeNumber}
-              />
-            </>
-          )}
-          {needRadius() && (
+  return (
+    <div className="animate-fadein p-6 flex flex-col items-center w-full bg-white rounded-iqXS">
+      <h3 className="subtitle font-bold mb-6 text-iqPurple">
+        Добавление дополнительных условий
+      </h3>
+      <form
+        action=""
+        onSubmit={onSubmit}
+        className="flex flex-col items-start w-full"
+      >
+        <h3 className="boldText my-6">Дополнительные сведения</h3>
+        {postType !== 'PRODUCT' && (
+          <>
             <Input
-              placeholder="радиус доставки (км)"
-              name="radius"
-              label="Радиус доставки (км):"
-              value={formFields.radius}
+              label="Минимальное время (в часах):"
+              placeholder="1"
+              name="minTime"
+              min={0}
+              step={0.5}
+              max={100}
+              value={formFields.minTime}
               onChange={handleChangeNumber}
             />
-          )}
+            <Input
+              label="Максимальное время (в часах):"
+              placeholder="1"
+              name="maxTime"
+              min={0}
+              step={0.5}
+              max={100}
+              value={formFields.maxTime}
+              onChange={handleChangeNumber}
+            />
+          </>
+        )}
+        {paymentType === 'PEOPLE' && (
+          <>
+            <Input
+              label="Минимальное количество человек:"
+              placeholder="1"
+              name="minPerson"
+              min={0}
+              step={1}
+              max={100}
+              value={formFields.minPerson}
+              onChange={handleChangeNumber}
+            />
+            <Input
+              label="Максимальное количество человек:"
+              placeholder="1"
+              name="maxPerson"
+              min={0}
+              step={1}
+              max={100}
+              value={formFields.maxPerson}
+              onChange={handleChangeNumber}
+            />
+          </>
+        )}
+        {needRadius() && (
+          <Input
+            placeholder="радиус доставки (км)"
+            name="radius"
+            label="Радиус доставки (км):"
+            value={formFields.radius}
+            onChange={handleChangeNumber}
+          />
+        )}
 
-          {paymentType === 'HOURS_AND_FIX' && (
-            <Input
-              label="Дополнительная цена за час:"
-              placeholder="цена за час в рублях"
-              name="additionalPrice"
-              value={formFields.additionalPrice}
-              onChange={handleChangeNumber}
+        {paymentType === 'HOURS_AND_FIX' && (
+          <Input
+            label="Дополнительная цена за час:"
+            placeholder="цена за час в рублях"
+            name="additionalPrice"
+            value={formFields.additionalPrice}
+            onChange={handleChangeNumber}
+          />
+        )}
+        {(Object.values(initialRatesAndServices).length > 0 ||
+          isVisibleExtra) && (
+          <>
+            <h3 className="boldText my-6">Тарифы и услуги*</h3>
+            <p className="smallText mb-2 text-iqGray">
+              *Если выбираете &quot;Возможно выбрать один из вариантов&quot;,
+              добавляются тарифы
+            </p>
+            <p className="smallText mb-4 text-iqGray">
+              *Если выбираете &quot;Возможно выбрать несколько вариантов&quot;,
+              добавляются услуги
+            </p>
+            <Select
+              placeholder="Выберите вариант тарифа или услуг:"
+              name="type"
+              label="Вариант тарифа или услуги"
+              value={formFields.type}
+              options={extraTypeOptions}
+              onChange={onChangeExtraType}
             />
-          )}
-          {(Object.values(initialRatesAndServices).length > 0 ||
-            isVisibleExtra) && (
-            <>
-              <h3 className="boldText my-6">Тарифы и услуги*</h3>
-              <p className="smallText mb-2 text-iqGray">
-                *Если выбираете &quot;Возможно выбрать один из вариантов&quot;,
-                добавляются тарифы
-              </p>
-              <p className="smallText mb-4 text-iqGray">
-                *Если выбираете &quot;Возможно выбрать несколько
-                вариантов&quot;, добавляются услуги
-              </p>
-              <Select
-                placeholder="Выберите вариант тарифа или услуг:"
-                name="type"
-                label="Вариант тарифа или услуги"
-                value={formFields.type}
-                options={extraTypeOptions}
-                onChange={onChangeExtraType}
-              />
-            </>
-          )}
-          {Object.keys(formFields.ratesAndServices).map((key) => (
-            <div key={key} className="flex flex-col gap-y-2 animate-fadein">
-              {formFields.ratesAndServices[key].image && (
-                <div
-                  key={`image-${formFields.ratesAndServices[key].id}`}
-                  className="relative w-[130px] flex gap-x-1 animate-fadein"
-                >
-                  <Image
-                    alt="current post image"
-                    width={100}
-                    height={100}
-                    src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${formFields.ratesAndServices[key].image}`}
-                    className="pointer-events-none"
-                    placeholder="blur"
-                    blurDataURL={fallbackBase64Img}
-                  />
-                  <CloseIcon
-                    width={18}
-                    height={18}
-                    className="absolute text-iqGray cursor-pointer hover:fill-iqDarkGray h-[18px] w-[18px] top-[2px] right-[8px] z-50"
-                    onClick={() => onRemoveExtraImage(key)}
-                  />
-                </div>
-              )}
-              <div className="relative animate-fadein flex gap-x-2 items-center w-full">
-                <Input
-                  key={`name${key}`}
-                  label="Название тарифа (услуги):"
-                  placeholder="Название тарифа (услуги)"
-                  name={`name${key}`}
-                  value={formFields.ratesAndServices[key].name}
-                  onChange={(e) =>
-                    onRateAndServiceChange(key, 'name', e.target.value)
-                  }
-                />
-                <Input
-                  key={`price${key}`}
-                  label="*Цена:"
-                  placeholder="цена (цифрами)"
-                  name={`price${key}`}
-                  min={0}
-                  type="number"
-                  value={formFields.ratesAndServices[key].price}
-                  onChange={(e) =>
-                    onRateAndServiceChange(key, 'price', e.target.value)
-                  }
+          </>
+        )}
+        {Object.keys(formFields.ratesAndServices).map((key) => (
+          <div key={key} className="flex flex-col gap-y-2 animate-fadein">
+            {formFields.ratesAndServices[key].image && (
+              <div
+                key={`image-${formFields.ratesAndServices[key].id}`}
+                className="relative w-[130px] flex gap-x-1 animate-fadein"
+              >
+                <Image
+                  alt="current post image"
+                  width={100}
+                  height={100}
+                  src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${formFields.ratesAndServices[key].image}`}
+                  className="pointer-events-none"
+                  placeholder="blur"
+                  blurDataURL={fallbackBase64Img}
                 />
                 <CloseIcon
-                  onClick={() => onRateAndServiceDelete(key)}
                   width={18}
                   height={18}
-                  className="absolute text-iqGray cursor-pointer hover:fill-iqDarkGray h-[18px] w-[18px] top-2 -right-6 z-50"
+                  className="absolute text-iqGray cursor-pointer hover:fill-iqDarkGray h-[18px] w-[18px] top-[2px] right-[8px] z-50"
+                  onClick={() => onRemoveExtraImage(key)}
                 />
               </div>
-              <span className="smallText text-iqGray">
-                **Цена базового тарифа должна совпадать с изначальной ценой
-                объявления ({postPrice})
-              </span>
+            )}
+            <div className="relative animate-fadein flex gap-x-2 items-center w-full">
               <Input
-                key={key}
-                placeholder="название"
-                type="file"
-                id={key}
-                accept="image/*,.jpg,.jpeg,.png,.web"
-                name="title"
-                label="Фото для тарифа (не более 10Mb):"
-                onChange={(e) => onChangeExtraImages(e, key)}
+                key={`name${key}`}
+                label="Название тарифа (услуги):"
+                placeholder="Название тарифа (услуги)"
+                name={`name${key}`}
+                value={formFields.ratesAndServices[key].name}
+                onChange={(e) =>
+                  onRateAndServiceChange(key, 'name', e.target.value)
+                }
+              />
+              <Input
+                key={`price${key}`}
+                label="*Цена:"
+                placeholder="цена (цифрами)"
+                name={`price${key}`}
+                min={0}
+                type="number"
+                value={formFields.ratesAndServices[key].price}
+                onChange={(e) =>
+                  onRateAndServiceChange(key, 'price', e.target.value)
+                }
+              />
+              <CloseIcon
+                onClick={() => onRateAndServiceDelete(key)}
+                width={18}
+                height={18}
+                className="absolute text-iqGray cursor-pointer hover:fill-iqDarkGray h-[18px] w-[18px] top-2 -right-6 z-50"
               />
             </div>
-          ))}
-          <Button
-            type="button"
-            style="FANCY"
-            onClick={addRatesAndServices}
-            title="Добавить тариф (услугу)"
-            className="self-end mb-4"
-          />
-          <Button
-            type="submit"
-            style="FANCY"
-            title="Сохранить дополнительные условия"
-            className="self-center"
-          />
-        </form>
-      </div>
-    );
+            <span className="smallText text-iqGray">
+              **Цена базового тарифа должна совпадать с изначальной ценой
+              объявления ({postPrice})
+            </span>
+            <Input
+              key={key}
+              placeholder="название"
+              type="file"
+              id={key}
+              accept="image/*,.jpg,.jpeg,.png,.web"
+              name="title"
+              label="Фото для тарифа (не более 10Mb):"
+              onChange={(e) => onChangeExtraImages(e, key)}
+            />
+          </div>
+        ))}
+        <Button
+          type="button"
+          style="FANCY"
+          onClick={addRatesAndServices}
+          title="Добавить тариф (услугу)"
+          className="self-end mb-4"
+        />
+        <Button
+          type="submit"
+          style="FANCY"
+          title="Сохранить дополнительные условия"
+          className="self-center"
+        />
+      </form>
+    </div>
+  );
 };

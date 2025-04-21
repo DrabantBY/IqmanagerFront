@@ -33,8 +33,7 @@ const FormProgressBar = ({ currentStep, numSteps }: Props) => {
                   index < currentStep,
                 'bg-iqDarkGradientColor ring-[12px] ring-iqGradientColor/40':
                   index === currentStep,
-                'bg-iqGray ring-[12px] ring-transparent':
-                  index > currentStep,
+                'bg-iqGray ring-[12px] ring-transparent': index > currentStep,
               },
               'h-6 w-6 sm:h-7 sm:w-7 shrink-0 z-10 rounded-full overflow-hidden',
             )}

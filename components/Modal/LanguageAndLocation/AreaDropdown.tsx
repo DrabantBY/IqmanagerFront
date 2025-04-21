@@ -14,7 +14,6 @@ export const AreaDropdown = ({
   entries,
   tabIndex,
 }: Props) => {
-
   const newEntries = entries.map((entry) => {
     return {
       ...entry,

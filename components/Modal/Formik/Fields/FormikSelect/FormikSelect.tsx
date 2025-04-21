@@ -6,10 +6,14 @@ interface FormikProps<T extends string | number> {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   [x: string]: any;
   name: string;
-  options?: Option<T>[]
+  options?: Option<T>[];
 }
 
-export const FormikSelect = <T extends string | number>({ label, options, ...props }: FormikProps<T>) => {
+export const FormikSelect = <T extends string | number>({
+  label,
+  options,
+  ...props
+}: FormikProps<T>) => {
   const [field, meta, helpers] = useField(props);
 
   return (

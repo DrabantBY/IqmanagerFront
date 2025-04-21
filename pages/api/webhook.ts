@@ -26,30 +26,28 @@ export default async function handler(req, res) {
 
       console.log(dataToSend);
 
-    //   const resToken = await fetch(`${CLIENT_SERVER_BASE}/api/token`, {
-    //     method: 'GET',
-    //     credentials: 'include',
-    //     headers: {
-    //       // Accept: '*/*',
-    //       // 'Accept-Encoding': 'gzip, deflate, br',
-    //       'Content-Type': 'application/json',
-    //     },
-    //   });
+      //   const resToken = await fetch(`${CLIENT_SERVER_BASE}/api/token`, {
+      //     method: 'GET',
+      //     credentials: 'include',
+      //     headers: {
+      //       // Accept: '*/*',
+      //       // 'Accept-Encoding': 'gzip, deflate, br',
+      //       'Content-Type': 'application/json',
+      //     },
+      //   });
 
-    //   console.log(resToken);
+      //   console.log(resToken);
 
-    // if (resToken.ok) {
-    //   const tokenData = await resToken.json();
-    //   console.log(tokenData);
-    //   // Извлечение данных из ответа
-    //   // localStorage.setItem('token', tokenData.token);
-    //   // return tokenData; // Возвращаем данные для дальнейшего использования
-    // } else {
-    //   console.error('Ошибка при получении токена');
-    //   // return null; // Возвращаем null в случае ошибки
-    // }
-
-
+      // if (resToken.ok) {
+      //   const tokenData = await resToken.json();
+      //   console.log(tokenData);
+      //   // Извлечение данных из ответа
+      //   // localStorage.setItem('token', tokenData.token);
+      //   // return tokenData; // Возвращаем данные для дальнейшего использования
+      // } else {
+      //   console.error('Ошибка при получении токена');
+      //   // return null; // Возвращаем null в случае ошибки
+      // }
 
       //   const response = await fetch(`${CLIENT_SERVER_BASE}/api/addPayment`, {
       //     method: 'POST',

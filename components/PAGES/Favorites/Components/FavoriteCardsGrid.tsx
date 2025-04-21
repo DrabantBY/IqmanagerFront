@@ -1,4 +1,4 @@
-import {SearchIcon} from "@heroicons/react/outline";
+import { SearchIcon } from '@heroicons/react/outline';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useWait } from '../../../../hooks/useWait';
@@ -17,7 +17,9 @@ const FavoriteCardsGrid = () => {
   const dispatch = useDispatch();
 
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const favorites = useSelector((state: AppState) => state.header.data.favoritesIds);
+  const favorites = useSelector(
+    (state: AppState) => state.header.data.favoritesIds,
+  );
   const { wait } = useWait(400);
   const { isOpen, children: drawerChildrenContent } = useOrderDrawerState();
   const { setIsOrderDrawerOpen } = useOrderDrawerActions();
@@ -40,7 +42,9 @@ const FavoriteCardsGrid = () => {
   );
 
   // a buffer to keep unliked offline cards if user wants to like them again
-  const [bufferOfflineIds, setBufferOfflineIds] = useState<CardContentDataInterface[]>([]);
+  const [bufferOfflineIds, setBufferOfflineIds] = useState<
+    CardContentDataInterface[]
+  >([]);
 
   useEffect(() => {
     if (data && bufferOfflineIds.length === 0) {

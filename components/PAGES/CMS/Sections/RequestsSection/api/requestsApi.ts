@@ -1,6 +1,10 @@
-import { cmsApi } from "../../../../../../store/api/cmsApi";
-import { AdminI } from "../../AdminRulesSection/components/AdminsTable/model/types";
-import { FilterRequestsParams, ServerRequestsResponse, Request } from "../model/types/requests";
+import { cmsApi } from '../../../../../../store/api/cmsApi';
+import { AdminI } from '../../AdminRulesSection/components/AdminsTable/model/types';
+import {
+  FilterRequestsParams,
+  ServerRequestsResponse,
+  Request,
+} from '../model/types/requests';
 
 const requestsApi = cmsApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -11,8 +15,8 @@ const requestsApi = cmsApi.injectEndpoints({
       query: () => `/api/getAllRequests`,
     }),
     getRequestById: builder.query<Request, number>({
-    query: (id) => `/api/getRequestById/${id}`,
-  }),
+      query: (id) => `/api/getRequestById/${id}`,
+    }),
     filterRequests: builder.mutation<
       ServerRequestsResponse,
       FilterRequestsParams
@@ -37,7 +41,10 @@ const requestsApi = cmsApi.injectEndpoints({
     getAdminsToControlRequest: builder.query<AdminI[], void>({
       query: () => `/api/getAdminsToControlRequest`,
     }),
-    addAdminToRequest: builder.mutation<void, { requestId: number; adminId: number }>({
+    addAdminToRequest: builder.mutation<
+      void,
+      { requestId: number; adminId: number }
+    >({
       query: ({ requestId, adminId }) => ({
         url: `/api/addAdminToRequest/${requestId}/${adminId}`,
         method: 'POST',
@@ -51,5 +58,5 @@ export const {
   useLazyGetRequestByIdQuery,
   useFilterRequestsMutation,
   useGetAdminsToControlRequestQuery,
-  useAddAdminToRequestMutation
+  useAddAdminToRequestMutation,
 } = requestsApi;

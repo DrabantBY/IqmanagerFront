@@ -15,8 +15,9 @@ import LoaderAbsolute from '../../UI/Loaders/LoaderAbsolute';
 import { LocalesEnum } from '../LanguageAndLocation/LanguageSelection';
 import { SearchHistory } from './SearchHistory';
 import { useSearchHistory } from './hooks/useSearchHistory';
-import { CLIENT_SERVER_BASE } from '../../../consts/url';
 import clsx from 'clsx';
+import st from './Search.module.scss';
+import { CLIENT_SERVER_BASE } from '../../../consts/url';
 
 interface SearchFormProps {
   onClose?: () => void;
@@ -34,11 +35,11 @@ const SearchForm = (props: SearchFormProps) => {
 
   const showPostersLink = (() => {
     const keywords = ['Единственный поставщик', 'Авторские постановки'];
-    for (let i = 0; i < keywords.length; i++) {
-      const fmtKeyword = keywords[i].split(' ').join('').toLowerCase();
-      const fmtInput = input.split(' ').join('').toLowerCase();
+    const fmtInput = input.split(' ').join('').toLowerCase();
+    for (const keyword of keywords) {
+      const fmtKeyword = keyword.split(' ').join('').toLowerCase();
       if (fmtKeyword.includes(fmtInput) && input.length > 4) {
-        return keywords[i];
+        return keyword;
       }
     }
     return null;
@@ -122,17 +123,18 @@ const SearchForm = (props: SearchFormProps) => {
       <h3 className="w-full text-left boldText">{t('site-search')}</h3>
       <div
         className={clsx(
-          'relative rounded-[34px] transition-colors duration-200',
-          'before:content-[""] before:absolute before:inset-[-4px] before:rounded-[34px]',
-          'before:z-[-1] before:transition-colors before:duration-200',
-          'focus-within:before:bg-gradient-to-b focus-within:before:from-[#A18BFF] focus-within:before:to-[#7A58FB]'
+          'w-full h-10 p-[10px] bg-iqBg border-2 border-transparent my-6 rounded-iqM flex items-center',
+          st.inputParent,
         )}
       >
         <SearchIcon
           onClick={handleIconPress}
           width={24}
           height={24}
-          className="group stroke-[#CCCCCC] stroke-[2px] transition-all duration-300 shrink-0 mr-[10px]"
+          className={clsx(
+            'stroke-[#CCCCCC] stroke-[2px] transition-colors duration-300 shrink-0 mr-[10px]',
+            st.parentSearch,
+          )}
         />
         {/* <SearchIcon className="h-10 w-10 p-2 shrink-0 text-slate-500/70" /> */}
         <input

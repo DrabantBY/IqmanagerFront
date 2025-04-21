@@ -22,7 +22,6 @@ const SuccessContainer = (props: Props) => {
     return () => {
       clearTimeout(id);
     };
-
   }, [onClose]);
 
   return (

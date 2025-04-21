@@ -90,7 +90,7 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
   );
 
   const steps = useGetOrderFormSteps(postData, calendarData, {
-    address:  "Данные об адресе",
+    address: 'Данные об адресе',
     comments: t('order-comment'),
     confirmation: t('order-confirmation'),
     date: t('date'),
@@ -120,13 +120,13 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
 
     // const eventAdress = values.address.filter((item) => item !== '').join('|');
 
-      if (values.time.endStamp === 0 && values.time.startStamp === 0) {
-        date = new Date().toISOString();
-      } else {
-        date = new Date(values.time.startStamp).toISOString();
+    if (values.time.endStamp === 0 && values.time.startStamp === 0) {
+      date = new Date().toISOString();
+    } else {
+      date = new Date(values.time.startStamp).toISOString();
       //   date = (values.time.startStamp + (values.time.startStamp ? timeOffsetMs : 0)) /
       //     1000;
-      }
+    }
 
     const orderElement: OrderElement = {
       // address: eventAdress.length > 0 ? eventAdress : postData?.address,
@@ -147,7 +147,7 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
       people: values.people.numPeople,
       quantity: values.items.numItems,
     };
-    if(distance) {
+    if (distance) {
       await addOrderElement(orderElement, distance);
     } else {
       await addOrderElement(orderElement);
@@ -165,10 +165,13 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
         </div>
       )}
       {calendarData && postData && !wait && (
-        <div className={clsx({ 'w-full': fullWidth }, 'flex flex-col gap-y-2 items-center')}>
-          <div className="boldText mb-6">
-            {postData.name}
-          </div>
+        <div
+          className={clsx(
+            { 'w-full': fullWidth },
+            'flex flex-col gap-y-2 items-center',
+          )}
+        >
+          <div className="boldText mb-6">{postData.name}</div>
           <FormikStepper
             initialValues={initialValues}
             enableReinitialize={true}
@@ -189,7 +192,6 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
       )}
     </>
   );
-
 };
 
 export default NewOrderContent;
@@ -199,13 +201,13 @@ export enum DayTypeEnum {
   NOT_AVAILABLE,
 }
 
-export type DateType = {
+export interface DateType {
   date: number;
   month: number;
   year: number;
   weekday: number;
   type: DayTypeEnum;
-};
+}
 export const getDayInfo = (stamp: Date) => {
   const date = stamp.getDate();
   const month = stamp.getMonth();

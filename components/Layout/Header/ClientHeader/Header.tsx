@@ -25,11 +25,11 @@ import {
 } from '../../../../consts/url';
 import { addNotification } from '../../../../store/Notifications/notificationsSlice';
 
-export type LocationType = {
+export interface LocationType {
   country: string;
   region: string;
   city: string;
-};
+}
 
 const Header = () => {
   checkLocalStorage();
@@ -52,23 +52,26 @@ const Header = () => {
 
   // Initial load: fetches data. If fails, set header data to the data in localStorage inside fetchHeaderData
 
-  const handleLogout = useCallback(async (baseURL) => {
-    try {
-      const res = await fetch(`${baseURL}/api/logout`, {
-        method: 'POST',
-        credentials: 'include',
-      });
-      if (res.ok) {
-        sessionStorage.setItem('justLoggedOut', 'true');
-        sessionStorage.removeItem('sessionLoggedIn');
-        dispatch(headerSlice.actions.clearHeader());
-        router.push('/');
-        document.cookie = 'userRole=; path=/; max-age=0';
+  const handleLogout = useCallback(
+    async (baseURL) => {
+      try {
+        const res = await fetch(`${baseURL}/api/logout`, {
+          method: 'POST',
+          credentials: 'include',
+        });
+        if (res.ok) {
+          sessionStorage.setItem('justLoggedOut', 'true');
+          sessionStorage.removeItem('sessionLoggedIn');
+          dispatch(headerSlice.actions.clearHeader());
+          router.push('/');
+          document.cookie = 'userRole=; path=/; max-age=0';
+        }
+      } catch (error) {
+        dispatch(addNotification({ message: 'Ошибка', styles: 'ERROR' }));
       }
-    } catch (error) {
-      dispatch(addNotification({ message: 'Ошибка', styles: 'ERROR' }));
-    }
-  }, [dispatch, router]);
+    },
+    [dispatch, router],
+  );
 
   useEffect(() => {
     const baseUrl =

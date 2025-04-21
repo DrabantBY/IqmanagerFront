@@ -15,12 +15,14 @@ import { useRouter } from 'next/router';
 const DateSelectionForm = ({
   name,
 }: FormikStepProps & {
-    name: string;
-  }) => {
+  name: string;
+}) => {
+  const selectedEventId = useSelector(
+    (state: AppState) => state.selectedEvent.id,
+  );
 
-  const selectedEventId = useSelector((state: AppState) => state.selectedEvent.id);
-
-  const { data: calendarDataByPostId } = useGetCalendarDataByIdQuery(selectedEventId);
+  const { data: calendarDataByPostId } =
+    useGetCalendarDataByIdQuery(selectedEventId);
 
   // const isPerformerBusy = (date: DateType) => {
   //   const selectedDate = new Date(
@@ -101,7 +103,10 @@ const DateSelectionForm = ({
 
   return (
     <Fragment key={'Date Selection Form'}>
-      <div id="CALENDAR" className="w-full bg-iqPurple rounded-iqXS py-4 px-6 mb-6">
+      <div
+        id="CALENDAR"
+        className="w-full bg-iqPurple rounded-iqXS py-4 px-6 mb-6"
+      >
         <div className="flex w-full justify-between items-center mb-5">
           <ArrowLeftIcon
             strokeWidth={4}
@@ -166,12 +171,16 @@ const DateSelectionForm = ({
                   >
                     <button
                       type="button"
-                      disabled={date.type === DayTypeEnum.NOT_AVAILABLE || isPerformerBusy(date)}
+                      disabled={
+                        date.type === DayTypeEnum.NOT_AVAILABLE ||
+                        isPerformerBusy(date)
+                      }
                       onClick={() => handleSelectDay(date)}
                       className={clsx(
                         {
                           'pointer-events-none opacity-50 select-none bg-iqDarkGray':
-                            date.type === DayTypeEnum.NOT_AVAILABLE || isPerformerBusy(date),
+                            date.type === DayTypeEnum.NOT_AVAILABLE ||
+                            isPerformerBusy(date),
                           'opacity-0 hidden select-none': !date.date,
                           'cursor-pointer': date.date,
                           'bg-iqGradient text-white font-medium hover:bg-iqDarkGradientColor transition-colors duration-200':

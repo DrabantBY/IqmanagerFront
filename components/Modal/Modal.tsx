@@ -23,7 +23,6 @@ import LoginFormGeneral from './Auth/LoginForm/LoginFormGeneral';
 import RegistrationFormGeneral from './Auth/RegistrationForm/RegistrationFormGeneral';
 import PerformerOrderInfo from './PerformerOrderInfo/ui/PerformerOrderInfo';
 
-
 const Modal = () => {
   const dispatch = useDispatch();
   const modal = useSelector((state: AppState) => state.modal);
@@ -69,9 +68,9 @@ const Modal = () => {
       case 'REGISTER_PERSONAL_DATA':
         return <ProceedRegistrationForm />;
       case 'LOGIN':
-        return <LoginFormGeneral />
+        return <LoginFormGeneral />;
       case 'REGISTER':
-        return <RegistrationFormGeneral />
+        return <RegistrationFormGeneral />;
       case 'PERFORMER_REGISTER_PERSONAL_DATA':
         return <ProceedPerformerRegistrationForm />;
       case 'RESET_PASSWORD':
@@ -121,8 +120,9 @@ const Modal = () => {
           className="fixed inset-0 z-50 overflow-y-auto"
           onClose={closeOnGrayshade}
         >
-          <Dialog.Overlay
+          <div
             className="fixed inset-0 bg-black opacity-40"
+            aria-hidden="true"
           />
           <div className="min-h-screen sm:px-4 text-center">
             <Transition.Child
@@ -134,9 +134,7 @@ const Modal = () => {
               leaveFrom="opacity-100"
               leaveTo="opacity-0"
             >
-              <Dialog.Overlay
-                className="fixed inset-0"
-              />
+              <div className="fixed inset-0" aria-hidden="true" />
             </Transition.Child>
 
             {/* This element is to trick the browser into centering the modal contents. */}

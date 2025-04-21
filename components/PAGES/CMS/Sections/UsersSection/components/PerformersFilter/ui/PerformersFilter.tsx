@@ -1,13 +1,16 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import * as Yup from 'yup';
-import { setFilteredPerformers, setIsPerformerFiltersApplied } from '../../../../../../../../store/CMS/cmsSlice';
+import {
+  setFilteredPerformers,
+  setIsPerformerFiltersApplied,
+} from '../../../../../../../../store/CMS/cmsSlice';
 import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
 import { AppState } from '../../../../../../../../store/store';
 import FilterForm from '../../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterPerformersMutation } from '../api/PerformerFilterApi';
 
-type Props = {
+interface Props {
   page: number;
   rowsPerPage: number;
 }
@@ -37,7 +40,8 @@ function PerformerFilter({ page, rowsPerPage }: Props) {
     phone: Yup.string(),
   };
 
-  const loadFilteredPerformers = useCallback(async (filters) => {
+  const loadFilteredPerformers = useCallback(
+    async (filters) => {
       try {
         const filterParams = {
           ...filters,

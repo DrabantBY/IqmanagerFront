@@ -83,11 +83,15 @@ describe('test if local storage favorites work ok', () => {
     // we include it in our beforeEach function so that it runs before each test
 
     cy.clearLocalStorage();
-    cy.visit("/", {
+    cy.visit('/', {
       onBeforeLoad(win) {
         win.localStorage.setItem('lsLanguage', `"ru"`);
-        win.localStorage.setItem('lsLocation', `{"country":"Россия","region":"Москва и Московская обл.","city":"Москва"}`);
-      }});
+        win.localStorage.setItem(
+          'lsLocation',
+          `{"country":"Россия","region":"Москва и Московская обл.","city":"Москва"}`,
+        );
+      },
+    });
     // cy.setLocalStorage('lsLanguage', `"ru"`);
     // cy.setLocalStorage(
     //   'lsLocation',

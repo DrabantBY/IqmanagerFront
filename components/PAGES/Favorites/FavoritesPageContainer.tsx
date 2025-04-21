@@ -12,8 +12,8 @@ const FavoritesPageContainer = () => {
   return (
     <>
       <div className="animate-fadein w-full relative h-auto min-h-screen box-border flex flex-col items-center lg:mx-auto mb-32 max-w-8xl ">
-        <PageHeader title={t('favorites-header')}/>
-          {/* {header.data.favoritesCount > 0 && (
+        <PageHeader title={t('favorites-header')} />
+        {/* {header.data.favoritesCount > 0 && (
             <span className="md:ml-4 text-sm text-slate-500/80">
               {t('quantity')}: {header.data.favoritesCount}
             </span>

@@ -11,18 +11,29 @@ import { transformFormikValues } from '../../../../../Modal/PerformerData/model/
 import ErrorContainer from '../../../../../UI/Errors/ErrorContainer';
 import { LoaderMain } from '../../../../../UI/Loaders/LoaderMain';
 import BankForm from './Forms/BankForm';
-import { useGetPersonalPerformerDataQuery, useSendPersonalPerformerFormMutation } from './model/api/personalPerformerFormApi';
+import {
+  useGetPersonalPerformerDataQuery,
+  useSendPersonalPerformerFormMutation,
+} from './model/api/personalPerformerFormApi';
 
 const PersonalPerformerForm = () => {
   const debug = false;
   const dispatch = useDispatch();
 
-  const [sendPersonalPerformerData, {isLoading: isSendLoading}] = useSendPersonalPerformerFormMutation();
+  const [sendPersonalPerformerData, { isLoading: isSendLoading }] =
+    useSendPersonalPerformerFormMutation();
 
-  const { data: performerData, isLoading, error, refetch } = useGetPersonalPerformerDataQuery();
+  const {
+    data: performerData,
+    isLoading,
+    error,
+    refetch,
+  } = useGetPersonalPerformerDataQuery();
 
-  if(error) {
-    return <ErrorContainer title={'Не удалось получить данные о исполнителе'}/>
+  if (error) {
+    return (
+      <ErrorContainer title={'Не удалось получить данные о исполнителе'} />
+    );
   }
 
   if (isLoading || isSendLoading) {
@@ -30,32 +41,32 @@ const PersonalPerformerForm = () => {
   }
 
   const initialValues = {
-      country: performerData?.country || '',
-      fullName: performerData?.fullName || '',
-      inn: performerData?.inn || '',
-      lastName:  performerData?.lastName || '',
-      mail: performerData?.mail || '',
-      name: performerData?.name || '',
-      patronymic: performerData?.patronymic || '',
-      phone: performerData?.phone || '',
-      region: performerData?.region || '',
-      city: '',
-      registrationAddress: performerData?.registrationAddress || '',
-      series: performerData?.series || '',
-      number: performerData?.number || '',
-      unitCode: performerData?.unitCode || '',
-      whenIssued: performerData?.whenIssued || '',
-      whoIssued: performerData?.whoIssued || '',
-      bankName: performerData?.bankName || '',
-      bik: performerData?.bik || '',
-      correspondentAccount:  performerData?.correspondentAccount || '',
-      settlementAccount: performerData?.settlementAccount || '',
-      fullNameOfCardOwner: performerData?.fullNameOfCardOwner || '',
-      bankAddress: performerData?.bankAddress || '',
-      // cardNumber: performerData?.cardNumber || '',
-      address: performerData?.address || '',
-      policy: '',
-  }
+    country: performerData?.country || '',
+    fullName: performerData?.fullName || '',
+    inn: performerData?.inn || '',
+    lastName: performerData?.lastName || '',
+    mail: performerData?.mail || '',
+    name: performerData?.name || '',
+    patronymic: performerData?.patronymic || '',
+    phone: performerData?.phone || '',
+    region: performerData?.region || '',
+    city: '',
+    registrationAddress: performerData?.registrationAddress || '',
+    series: performerData?.series || '',
+    number: performerData?.number || '',
+    unitCode: performerData?.unitCode || '',
+    whenIssued: performerData?.whenIssued || '',
+    whoIssued: performerData?.whoIssued || '',
+    bankName: performerData?.bankName || '',
+    bik: performerData?.bik || '',
+    correspondentAccount: performerData?.correspondentAccount || '',
+    settlementAccount: performerData?.settlementAccount || '',
+    fullNameOfCardOwner: performerData?.fullNameOfCardOwner || '',
+    bankAddress: performerData?.bankAddress || '',
+    // cardNumber: performerData?.cardNumber || '',
+    address: performerData?.address || '',
+    policy: '',
+  };
 
   const steps: FormStepType[] = [
     GeneralDataForm({ debug }),

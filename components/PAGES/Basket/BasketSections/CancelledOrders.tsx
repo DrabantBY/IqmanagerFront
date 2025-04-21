@@ -1,4 +1,4 @@
-import {SearchIcon} from "@heroicons/react/outline";
+import { SearchIcon } from '@heroicons/react/outline';
 import { useTranslation } from 'next-i18next';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
@@ -16,8 +16,12 @@ const CancelledOrders = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [ordersPerPage, _] = useState(10);
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const basketIds = useSelector((state: AppState) => state.header.data.basketIds);
-  const refetchBasketToggle = useSelector((state: AppState) => state.header.refetchBasketToggle);
+  const basketIds = useSelector(
+    (state: AppState) => state.header.data.basketIds,
+  );
+  const refetchBasketToggle = useSelector(
+    (state: AppState) => state.header.refetchBasketToggle,
+  );
 
   const { t } = useTranslation('basket');
 

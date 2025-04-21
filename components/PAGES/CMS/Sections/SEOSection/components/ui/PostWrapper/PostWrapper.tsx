@@ -5,9 +5,12 @@ import CloseIcon from '@mui/icons-material/Close';
 import { AppState } from '../../../../../../../../store/store';
 import UpdateSEOPost from './UpdateSEOPost';
 import CreateSEOPost from './CreateSEOPost';
-import { setSelectedSEOPost, setSEOFormStatus } from '../../../../../../../../store/CMS/cmsSlice';
+import {
+  setSelectedSEOPost,
+  setSEOFormStatus,
+} from '../../../../../../../../store/CMS/cmsSlice';
 
-type Props = {
+interface Props {
   refetch: () => void;
 }
 
@@ -18,9 +21,8 @@ const PostWrapper = ({ refetch }: Props) => {
   const selectedSEOPost = cmsState.selectedSEOPost;
   const [isDialogOpen, setDialogOpen] = useState(!!SEOFormStatus);
 
-  
   const handleDialogClose = () => {
-    refetch()
+    refetch();
     setDialogOpen(false);
     dispatch(setSEOFormStatus(null));
     dispatch(setSelectedSEOPost(null));
@@ -40,7 +42,9 @@ const PostWrapper = ({ refetch }: Props) => {
       maxWidth="sm"
     >
       <DialogTitle>
-        {SEOFormStatus === 'create' ? 'Создать SEO Объявление' : 'Редактировать SEO Объявление'}
+        {SEOFormStatus === 'create'
+          ? 'Создать SEO Объявление'
+          : 'Редактировать SEO Объявление'}
         <IconButton
           aria-label="close"
           onClick={handleDialogClose}
@@ -56,8 +60,15 @@ const PostWrapper = ({ refetch }: Props) => {
       </DialogTitle>
       <DialogContent>
         <div className="seo-form-wrapper">
-          {SEOFormStatus === 'create' && <CreateSEOPost handleDialogClose={handleDialogClose}/>}
-          {SEOFormStatus === 'update' && selectedSEOPost && <UpdateSEOPost id={selectedSEOPost.id} handleDialogClose={handleDialogClose}/>}
+          {SEOFormStatus === 'create' && (
+            <CreateSEOPost handleDialogClose={handleDialogClose} />
+          )}
+          {SEOFormStatus === 'update' && selectedSEOPost && (
+            <UpdateSEOPost
+              id={selectedSEOPost.id}
+              handleDialogClose={handleDialogClose}
+            />
+          )}
         </div>
       </DialogContent>
     </Dialog>

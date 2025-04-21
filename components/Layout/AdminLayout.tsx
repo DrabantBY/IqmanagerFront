@@ -1,9 +1,9 @@
-import NotificationContainer from "../UI/Notifications/NotificationContainer";
+import NotificationContainer from '../UI/Notifications/NotificationContainer';
 import dynamic from 'next/dynamic';
-import { useEffect } from "react";
-import { useDispatch } from "react-redux";
-import { USER_ROLE } from "../../consts/localStorage";
-import { fetchHeaderData, Role } from "../../store/HeaderData/headerSlice";
+import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { USER_ROLE } from '../../consts/localStorage';
+import { fetchHeaderData, Role } from '../../store/HeaderData/headerSlice';
 
 const DynamicModal = dynamic(() => import('../Modal/Modal'));
 

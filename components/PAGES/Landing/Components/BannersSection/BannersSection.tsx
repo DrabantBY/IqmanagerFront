@@ -10,13 +10,13 @@ import { ArrowRight } from '../../../../UI/Icons';
 import { LoaderMain } from '../../../../UI/Loaders/LoaderMain';
 import { CLIENT_SERVER_BASE } from '../../../../../consts/url';
 import { toggleModalOn } from '../../../../../store/Modal/modalSlice';
-import { useDispatch } from 'react-redux';
 import { useDeviceDetect } from '../../../../../hooks/useDeviceDetect';
 import { useAvatarDrawerActions } from '../../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
+import { useAppDispatch } from '../../../../../store/store';
 
 export const BannersSection = () => {
-  const { data: banners, isLoading, error } = useGetBannersQuery();
-  const dispatch = useDispatch();
+  const { data: banners = [], isLoading, error } = useGetBannersQuery();
+  const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const [currentBanner, setCurrentBanner] = useState(0);
@@ -55,16 +55,16 @@ export const BannersSection = () => {
     <section>
       <div className="banners__container animate-fadein">
         {banners?.length > 0 ? (
-          <div className="relative flex flex-col items-center">
+          <div className="relative flex flex-col items-center font-interTight">
             <div
-              className="overflow-hidden w-full h-full md:rounded-iqL sm:rounded-iqM"
+              className="overflow-hidden w-full h-full md:rounded-iqL sm:rounded-iqM aspect-[1343/371]"
               ref={emblaRef}
             >
               <div className="flex">
                 {banners.map((banner, index) => (
                   <div
                     key={`carousel-photo-${index}`}
-                    className="min-w-0 flex-[0_0_100%] relative select-none sm:w-full lg:h-[50vh] md:h-[50vh] sm:h-[35vh] min-h-[229px] flex items-center justify-center md:rounded-iqL sm:rounded-iqM overflow-hidden"
+                    className="min-w-0 flex-[0_0_100%] relative select-none w-full aspect-[1343/371] flex items-center justify-center md:rounded-iqL sm:rounded-iqM overflow-hidden"
                     style={{
                       backgroundImage: `url(${CLIENT_SERVER_BASE}/api/downloadImage?key=${banner.bannerBackgroundImage})`,
                       backgroundPosition: 'center',
@@ -72,14 +72,14 @@ export const BannersSection = () => {
                       backgroundSize: 'cover',
                     }}
                   >
-                    <h2 className="bigTitle absolute sm:left-5 md:left-10 sm:top-5 md:top-5 whitespace-pre-wrap leading-none">
+                    <h2 className="text-[65px] text-iqBlueColor font-semibold absolute sm:left-5 md:left-10 sm:top-5 md:top-5 whitespace-pre-wrap leading-none">
                       {banner.title}
                     </h2>
                     {banner.linkPresence && banner.linkAddress && (
-                      <div className="absolute md:bottom-5 sm:bottom-9 sm:left-5 md:left-10 bg-opacity-70 bg-black text-white p-4 rounded">
+                      <div className="h-[40px] px-[19px] py-9px flex justify-center items-center absolute bottom-[25px] left-[65px] bg-iqBlueColor rounded-iqM text-[20px] font-medium">
                         <a
                           href={banner.linkAddress}
-                          className="subtitle text-iqBg font-bold"
+                          className="subtitle text-white font-bold"
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) =>
@@ -95,21 +95,61 @@ export const BannersSection = () => {
               </div>
             </div>
 
-            {/* Dots */}
-            <div className="flex absolute sm:bottom-0 w-full h-10 items-center justify-center gap-x-2 max-w-[260px] sm:max-w-xs overflow-hidden">
-              {banners.map((_, index) => (
-                <button
-                  key={`dot-${index}`}
-                  onClick={() => emblaApi?.scrollTo(index)}
-                  className={clsx(
-                    'flex p-1 my-2 md:my-4 h-3 w-3 mx-3 rounded-full cursor-pointer transition-colors duration-300',
-                    index === currentBanner
-                      ? 'bg-iqDarkGradientColor'
-                      : 'bg-slate-300',
-                  )}
+              {/* Dots */}
+              <div className="flex absolute bottom-[25px] w-full items-center justify-center gap-x-[6px] max-w-[350px] overflow-hidden">
+                {banners.map((_, index) => (
+                  <button
+                    key={`dot-${index}`}
+                    onClick={() => emblaApi?.scrollTo(index)}
+                    className={clsx(
+                      'w-[12px] h-[12px] rounded-full cursor-pointer transition-colors duration-300',
+                      index === currentBanner ? 'bg-iqBlueColor' : 'bg-white'
+                    )}
+                  />
+                ))}
+              </div>
+
+          
+            <button
+              className="absolute left-[15px] top-1/2 -translate-y-1/2 z-10 text-white"
+              onClick={() => emblaApi?.scrollPrev()}
+            >
+              <svg
+                width="32"
+                height="32"
+                fill="none"
+                stroke="white"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M15 18l-6-6 6-6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
-              ))}
-            </div>
+              </svg>
+            </button>
+
+            {/* Правая стрелка */}
+            <button
+              className="absolute right-[15px] top-1/2 -translate-y-1/2 z-10 text-white"
+              onClick={() => emblaApi?.scrollNext()}
+            >
+              <svg
+                width="32"
+                height="32"
+                fill="none"
+                stroke="white"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9 18l6-6-6-6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
           </div>
         ) : (
           <div className="flex md:gap-6 sm:gap-4 mt-20 animate-fadein">

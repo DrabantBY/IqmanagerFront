@@ -7,9 +7,8 @@ import {
   setFavoritesIds,
   updateHeaderBasketAndFavs,
 } from '../../../../store/HeaderData/headerSlice';
-import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
-import { AppState } from '../../../../store/store';
+import { AppState, useAppDispatch, useAppSelector } from '../../../../store/store';
 import { toggleModalOn } from '../../../../store/Modal/modalSlice';
 import { checkLocalStorage } from '../../../../hooks/useCheckLocalStorage';
 import { getLSBasketIds } from '../../../../hooks/lsBasket/LSBasket';
@@ -35,18 +34,18 @@ const Header = () => {
   checkLocalStorage();
   const router = useRouter();
   const currentURL = router.asPath;
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
-  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const headerName = useSelector((state: AppState) => state.header.data.name);
-  const role = useSelector((state: AppState) => state.header.data.role);
-  const isBlocked = useSelector(
+  const isLoggedIn = useAppSelector((state: AppState) => state.header.isLoggedIn);
+  const headerName = useAppSelector((state: AppState) => state.header.data.name);
+  const role = useAppSelector((state: AppState) => state.header.data.role);
+  const isBlocked = useAppSelector(
     (state: AppState) => state.header.data.blockStatus,
   );
-  const refetchBasketToggle = useSelector(
+  const refetchBasketToggle = useAppSelector(
     (state: AppState) => state.header.refetchBasketToggle,
   );
 
@@ -111,7 +110,7 @@ const Header = () => {
   useEffect(() => {
     if (!isLoggedIn) {
       dispatch(setFavoritesIds(getLsFavoritesIds()));
-      dispatch(setBasketIds(getLSBasketIds()));
+      dispatch(setBasketIds(getLSBasketIds()));      
     }
   }, [dispatch, isLoggedIn]);
 

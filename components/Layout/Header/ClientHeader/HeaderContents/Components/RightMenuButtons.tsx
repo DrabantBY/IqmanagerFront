@@ -12,13 +12,13 @@ const RightMenuButtons = () => {
   const headerData = useSelector((state: AppState) => state.header);
   const role = headerData.data.role;
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex gap-2">
       <Searching />
       {role === 'ROLE_USER' && (
         <Link
           href="/office?section=favorites"
           className={clsx(
-            'flex shrink-0 relative rounded-full bg-iqBg transition-colors duration-200 items-center justify-center cursor-pointer 2xl:h-10 2xl:w-10 h-9 w-9',
+            'flex shrink-0 relative rounded-full bg-iqBlueColor transition-colors duration-200 items-center justify-center cursor-pointer 2xl:h-10 2xl:w-10 h-9 w-9',
             st.link,
           )}
         >

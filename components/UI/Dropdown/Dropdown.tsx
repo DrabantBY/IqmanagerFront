@@ -1,4 +1,4 @@
-import { ReactNode, memo } from 'react';
+import { Fragment, ReactNode, memo } from 'react';
 import { Menu, Transition } from '@headlessui/react';
 import { PopupsDirection } from './types/DropdownType';
 import clsx from 'clsx';
@@ -13,11 +13,12 @@ interface DropdownProps {
 }
 
 const directionClasses: Record<PopupsDirection, string> = {
-  bottomL: 'top-[130%] right-0',
-  bottomR: 'top-[130%] left-0',
-  topR: 'bottom-full left-0',
-  topL: 'bottom-full right-0',
+  bottomL: 'top-full mt-2 right-0',
+  bottomR: 'top-full mt-2 left-0',
+  topR: 'bottom-full mb-2 left-0',
+  topL: 'bottom-full mb-2 right-0',
 };
+
 
 export const Dropdown = memo(function Dropdown(props: DropdownProps) {
   const { items, direction = 'bottomR', trigger } = props;
@@ -25,21 +26,23 @@ export const Dropdown = memo(function Dropdown(props: DropdownProps) {
   return (
     <Menu
       as="div"
-      className="relative z-[10000] transition-all duration-200 ease-out"
+      className="z-[10000] relative transition-all duration-200 ease-out h-[40px]"
     >
       <Menu.Button
         className={clsx(
-          'flex shrink-0 relative rounded-full bg-iqBg stroke-[#cccccc] stroke-2',
-          'hover:bg-iqPurple hover:stroke-[#6a11cb]',
+          'flex shrink-0 rounded-full bg-iqBg',
+          'hover:bg-white',
           'items-center justify-center cursor-pointer',
           '2xl:h-10 2xl:w-10 h-9 w-9',
           'transition-colors duration-200',
+          'outline-none focus:outline-none focus-visible:outline-none',
         )}
       >
         {trigger}
       </Menu.Button>
 
       <Transition
+        as={Fragment}
         enter="duration-200 ease-out transition"
         enterFrom="opacity-0"
         enterTo="opacity-100"
@@ -49,7 +52,7 @@ export const Dropdown = memo(function Dropdown(props: DropdownProps) {
       >
         <Menu.Items
           className={clsx(
-            'absolute z-50 flex flex-col w-max bg-iqPurple rounded-iqL text-lg pb-3 overflow-hidden',
+            'absolute z-50 flex flex-col w-max bg-iqBlueColor rounded-iqL text-lg pb-3 overflow-hidden outline-none focus:outline-none focus-visible:outline-none',
             directionClasses[direction],
           )}
         >

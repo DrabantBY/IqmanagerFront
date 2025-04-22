@@ -4,9 +4,9 @@ function OrganizationPhone() {
   return (
     <Link
       href="tel:8-495-783-48-50"
-      className="bg-iqGradient inline-block text-transparent bg-clip-text xl:text-lg md:text-base sm:text-sm font-bold hover:scale-105 transition-transform duration-200"
+      className="text-[20px] leading-[24px] bg-iqBlueColor whitespace-nowrap inline-block text-transparent bg-clip-text xl:text-lg md:text-base sm:text-sm font-semibold font-interTight hover:scale-105 transition-transform duration-200"
     >
-      8-495-783-48-50
+      8 495 783 48 50
     </Link>
   );
 }

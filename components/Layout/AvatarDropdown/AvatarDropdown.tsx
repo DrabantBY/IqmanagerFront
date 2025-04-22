@@ -13,7 +13,7 @@ import { useDeviceDetect } from '../../../hooks/useDeviceDetect';
 import { headerSlice } from '../../../store/HeaderData/headerSlice';
 import { toggleModalOn } from '../../../store/Modal/modalSlice';
 import { addNotification } from '../../../store/Notifications/notificationsSlice';
-import { AppState } from '../../../store/store';
+import { AppState, useAppDispatch } from '../../../store/store';
 import Drawer, { Anchor } from '../../UI/Drawer/Drawer';
 import { Dropdown } from '../../UI/Dropdown/Dropdown';
 import { UserIcon } from '../../UI/Icons';
@@ -37,7 +37,7 @@ interface AvatarDropdownProps {
 export const AvatarDropdown = (props: AvatarDropdownProps) => {
   const { className } = props;
   const { t } = useTranslation('common');
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const { push } = useRouter();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
@@ -145,6 +145,7 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
       );
       return adminDropdownItems;
     }
+    return [];
   }, [
     isLoggedIn,
     isUserPerformer,
@@ -167,22 +168,26 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
         directions={directions}
         classNameBox={clsx(
           drawerChildrenContent
-            ? 'bg-white rounded-t-iqM py-6 px-5 flex justify-center items-center relative'
-            : 'bg-iqPurple rounded-t-iqM flex justify-center items-center',
+            ? 'bg-white rounded-t-iqM py-6 px-5 flex justify-center items-center'
+            : 'bg-iqBlueColor rounded-t-iqM flex justify-center items-center',
         )}
         classNameItem={clsx(
           drawerChildrenContent
             ? ''
-            : 'py-[10px] px-[10px] w-full text-white cursor-pointer text-center focus-within:text-transparent bg-iqGradient bg-clip-text',
+            : 'py-[10px] px-[10px] w-full text-white cursor-pointer text-center focus-within:text-transparent bg-iqBlueColor',
         )}
         classNameTrigger={clsx(
-          'flex shrink-0 relative rounded-full bg-iqBg stroke-[#cccccc] stroke-2',
-          'hover:bg-iqPurple hover:stroke-[#6a11cb]',
+          'flex shrink-0 rounded-full bg-white',
           'items-center justify-center cursor-pointer',
           '2xl:h-10 2xl:w-10 h-9 w-9 transition-colors duration-200',
-          'focus-visible:outline-iqPurple outline-1',
+          'hover:bg-iqBlueColor',
+          className
         )}
-        trigger={<UserIcon width={20} height={20} />}
+        trigger={<UserIcon 
+          width={20} 
+          height={20} 
+          className="stroke-iqBlueColor stroke-[2px] transition-colors duration-200"
+          />}
         toggleGlobalDrawer={handleGlobalDrawer}
       >
         {drawerChildrenContent && getDrawerChildren(drawerChildrenContent)}
@@ -194,7 +199,7 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
       items={avatarItems}
       direction="bottomL"
       trigger={
-        <UserIcon width={20} height={20} className={clsx([className])} />
+        <UserIcon width={20} height={20} className="stroke-iqBlueColor stroke-[2px] transition-colors duration-200" />
       }
     />
   );

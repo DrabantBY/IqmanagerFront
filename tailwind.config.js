@@ -64,8 +64,6 @@ module.exports = {
         'light-peach': '#ffecd9',
         peach: '#ee786e',
         sand: '#fceeb5',
-        // Redesigned colors
-
         iqPurple: '#1B0B3B',
         iqShadow: '#2E1D50',
         iqDarkGray: '#404040',
@@ -79,6 +77,10 @@ module.exports = {
         iqGradientColor: '#A18BFF',
         iqDarkGradientColor: '#7A58FB',
         gradient: 'linear-gradient(180deg, #A18BFF 0%, #7A58FB 100%)',
+
+        // Redesigned colors
+        iqBlueColor: '#0F18A7',
+        iqGreenColor: '#B6E01E',
       },
       keyframes: {
         popup: {
@@ -119,6 +121,7 @@ module.exports = {
       inter: ['Inter', 'sans'],
       montserrat: ['Montserrat', 'sans'],
       qanelas: ['Qanelas', 'sans-serif'],
+      interTight: ['Inter Tight', 'sans-serif'],
     },
   },
   variants: {

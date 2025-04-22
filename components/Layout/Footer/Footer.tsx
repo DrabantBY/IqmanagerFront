@@ -9,12 +9,9 @@ import { useTranslation } from 'next-i18next';
 import Link from 'next/link';
 import Image from 'next/image';
 import Button from '../../UI/Buttons/Button';
-import { useRouter } from 'next/router';
 
 const Footer = () => {
   const { t } = useTranslation<'footer'>('footer');
-
-  const router = useRouter();
 
   return (
     <footer className="w-full">
@@ -57,16 +54,14 @@ const Footer = () => {
           partnerInstruction={t('partner-instruction')}
         />
 
-        {/* Кнопка */}
-        <Button
-          style="FANCY"
-          title="В каталог"
-          type="button"
-          onClick={() => {
-            router.push('/categories');
-          }}
-          className="sm:row-start-1 md:row-start-2 xl:text-lg sm:text-sm"
-        />
+        <Link href="/categories">
+          <Button
+            style="FANCY"
+            title="В каталог"
+            type="button"
+            className="sm:row-start-1 md:row-start-2 xl:text-lg sm:text-sm"
+          />
+        </Link>
 
         {/* Соцсети */}
         <SocialMedia

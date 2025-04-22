@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply font-qanelas font-medium text-sm bg-iqBg;
+    @apply font-qanelas font-medium text-sm bg-white;
   }
 
   .bigTitle {
@@ -369,6 +369,21 @@ select[multiple] option:hover {
 }
 
 @font-face {
+  font-family: 'InterTight';
+  src: url('/fonts/InterTight-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'InterTight';
+  src: url('/fonts/InterTight-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+
+@font-face {
   font-family: 'Qanelas';
   src:
     url('/fonts/Qanelas-Medium.woff2') format('woff2'),
@@ -396,29 +411,4 @@ select[multiple] option:hover {
   font-weight: 800;
   font-style: normal;
   font-display: swap;
-}
-
-.icon-hover path:nth-child(2),
-.icon-hover path:nth-child(3),
-.icon-hover path:nth-child(4) {
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.group:hover .icon-hover path:nth-child(2),
-.group:hover .icon-hover path:nth-child(3),
-.group:hover .icon-hover path:nth-child(4) {
-  opacity: 1;
-}
-
-.group:hover .parentCart,
-.group:hover .parentSearch {
-  stroke: #6a11cb;
-}
-
-.group:hover .right {
-  stop-color: #2575fc;
-}
-.group:hover .left {
-  stop-color: #6a11cb;
 }

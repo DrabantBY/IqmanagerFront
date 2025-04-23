@@ -7,7 +7,6 @@ export type modalContentType =
   | 'SUCCESS'
   | 'REGISTER'
   | 'ORDER'
-  | 'PURCHASE'
   | 'ORDER_SUCCESS'
   | ''
   | 'REQUEST'
@@ -25,7 +24,8 @@ export type modalContentType =
   | 'ADMIN_LOGIN'
   | 'PERFORMER_REGISTER_PERSONAL_DATA'
   | 'FEEDBACK_FORM'
-  | 'PERFORMER_ORDER_INFO';
+  | 'PERFORMER_ORDER_INFO'
+  | null;
 
 export interface ModalState {
   open: boolean;
@@ -33,7 +33,7 @@ export interface ModalState {
   data: {
     images?: ImageType[];
     videos?: VideoType[];
-    orderData?: IBasketItem;
+    orderData?: IBasketItem | null;
   };
 }
 
@@ -62,7 +62,7 @@ export interface ISetModalImages {
 }
 export interface ISetOrderData {
   payload: {
-    data: IBasketItem;
+    data: IBasketItem | null;
   };
 }
 

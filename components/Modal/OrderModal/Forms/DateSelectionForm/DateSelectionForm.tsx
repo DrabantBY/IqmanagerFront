@@ -22,7 +22,9 @@ const DateSelectionForm = ({
   );
 
   const { data: calendarDataByPostId } =
-    useGetCalendarDataByIdQuery(selectedEventId);
+    useGetCalendarDataByIdQuery(selectedEventId ?? 0, {
+      skip: !selectedEventId,
+    });
 
   // const isPerformerBusy = (date: DateType) => {
   //   const selectedDate = new Date(
@@ -44,6 +46,7 @@ const DateSelectionForm = ({
   // };
 
   const isPerformerBusy = (date: DateType) => {
+    if (date.date === null || date.month === null || date.year === null) return false;
     const selectedDate = new Date(date.year, date.month, date.date);
     const selectedDateString = selectedDate.toISOString().split('T')[0];
 
@@ -159,7 +162,10 @@ const DateSelectionForm = ({
           {month.map((week, index) => (
             <div key={`week-${index}`} className="grid grid-cols-7">
               {week.map((date, index) => {
-                const isSelected =
+                  const isSelected =
+                  date.year !== null &&
+                  date.month !== null &&
+                  date.date !== null &&
                   date.year === value.value.year &&
                   date.month === value.value.month &&
                   date.date === value.value.date;
@@ -172,6 +178,7 @@ const DateSelectionForm = ({
                     <button
                       type="button"
                       disabled={
+                        date.date === null ||
                         date.type === DayTypeEnum.NOT_AVAILABLE ||
                         isPerformerBusy(date)
                       }
@@ -179,14 +186,15 @@ const DateSelectionForm = ({
                       className={clsx(
                         {
                           'pointer-events-none opacity-50 select-none bg-iqDarkGray':
+                            date.date === null ||
                             date.type === DayTypeEnum.NOT_AVAILABLE ||
                             isPerformerBusy(date),
-                          'opacity-0 hidden select-none': !date.date,
-                          'cursor-pointer': date.date,
+                          'opacity-0 hidden select-none': date.date === null,
+                          'cursor-pointer': date.date !== null,
                           'bg-iqGradient text-white font-medium hover:bg-iqDarkGradientColor transition-colors duration-200':
-                            date.date && isSelected,
+                            date.date !== null && isSelected,
                           'bg-transparent hover:bg-iqGradient transition-colors duration-200 text-white':
-                            date.date && !isSelected,
+                            date.date !== null && !isSelected,
                         },
                         'shrink-0 h-9 w-9 transition-colors select-none mb-2 rounded-full p-2 md:p-3 flex items-center justify-center aspect-w-1 aspect-h-1',
                       )}
@@ -225,14 +233,22 @@ export const getWeekdaysByLocale = (
   thirdWeek: DateType[],
   loc: LocalesEnum,
 ) => {
-  // TESTED
-  const sampleWeek = thirdWeek;
   const res: string[] = [];
-  sampleWeek.forEach((day) => {
-    const date = new Date(day.year, day.month, day.date);
-    const str = date.toLocaleString(loc, { weekday: 'short' });
-    res.push(toTitleCase(str));
+
+  thirdWeek.forEach((day) => {
+    if (
+      day.year !== null &&
+      day.month !== null &&
+      day.date !== null
+    ) {
+      const date = new Date(day.year, day.month, day.date);
+      const str = date.toLocaleString(loc, { weekday: 'short' });
+      res.push(toTitleCase(str));
+    } else {
+      res.push('');
+    }
   });
+
   return res;
 };
 
@@ -270,14 +286,15 @@ export const generateMonth = (year: number, month: number): DateType[][] => {
 
   // divide the days into weeks by 7
   const perWeek = 7;
-  const weeks: DateType[][] = days.reduce((resultArray, item, index) => {
+  const weeks: DateType[][] = days.reduce<DateType[][]>((resultArray, item, index) => {
     const chunkIndex = Math.floor(index / perWeek);
     if (!resultArray[chunkIndex]) {
-      resultArray[chunkIndex] = []; // start a new chunk
+      resultArray[chunkIndex] = [];
     }
     resultArray[chunkIndex].push(item);
     return resultArray;
   }, []);
+  
 
   return weeks;
 };

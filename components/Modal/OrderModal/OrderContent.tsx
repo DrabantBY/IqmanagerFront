@@ -71,6 +71,8 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
     };
   }, []);
 
+  if (!selectedEventId) return null;
+
   const { data: calendarData, isLoading } = useGetCalendarDataByIdQuery(
     selectedEventId,
     {
@@ -88,6 +90,9 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
       skip: !selectedEventId,
     },
   );
+
+  if (!calendarData || !postData) return <LoaderSmall />;
+
 
   const steps = useGetOrderFormSteps(postData, calendarData, {
     address: 'Данные об адресе',
@@ -109,54 +114,48 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
   };
 
   const handleSubmit = async (values: OrderFormValuesType) => {
-    const filteredTitle = values.comments.eventName
-      .replaceAll(emailRE, '***')
-      .replaceAll(phoneRE, '***');
-    const filteredComment = values.comments.comment
-      .replaceAll(emailRE, '***')
-      .replaceAll(phoneRE, '***');
-    // const timeOffsetMs = new Date().getTimezoneOffset() * 60 * 1000;
-    let date;
-
-    // const eventAdress = values.address.filter((item) => item !== '').join('|');
-
-    if (values.time.endStamp === 0 && values.time.startStamp === 0) {
-      date = new Date().toISOString();
-    } else {
-      date = new Date(values.time.startStamp).toISOString();
-      //   date = (values.time.startStamp + (values.time.startStamp ? timeOffsetMs : 0)) /
-      //     1000;
-    }
-
+    const filteredTitle = values.comments?.eventName
+      ?.replaceAll(emailRE, '***')
+      ?.replaceAll(phoneRE, '***') ?? '';
+  
+    const filteredComment = values.comments?.comment
+      ?.replaceAll(emailRE, '***')
+      ?.replaceAll(phoneRE, '***') ?? '';
+  
+    const date =
+      values.time?.endStamp === 0 && values.time?.startStamp === 0
+        ? new Date().toISOString()
+        : new Date(values.time?.startStamp ?? Date.now()).toISOString();
+  
     const orderElement: OrderElement = {
-      // address: eventAdress.length > 0 ? eventAdress : postData?.address,
-      address: values.address.join('|'),
+      address: values.address?.join('|') ?? '',
       comment: filteredComment,
       dateEvent: date,
       duration:
-        (values.time.endStamp - values.time.startStamp) / 1000 / 60 / 60,
+        values.time && values.time.endStamp && values.time.startStamp
+          ? (values.time.endStamp - values.time.startStamp) / 1000 / 60 / 60
+          : 0,
       eventTitle: filteredTitle,
-      extra: values.extras.map((item) => {
-        return {
+      extra:
+        values.extras?.map((item) => ({
           title: item.title,
           type: item.type,
-          idRatesAndService: item.ratesAndServices.map((k) => k.id),
-        };
-      }),
-      idPost: values.postId,
-      people: values.people.numPeople,
-      quantity: values.items.numItems,
+          idRatesAndService: item.ratesAndServices
+            .map((k) => k.id)
+            .filter((id): id is number => typeof id === 'number'),
+        })) ?? [],
+      idPost: values.postId ?? 0,
+      people: values.people?.numPeople ?? 1,
+      quantity: values.items?.numItems ?? 1,
     };
+  
     if (distance) {
       await addOrderElement(orderElement, distance);
     } else {
       await addOrderElement(orderElement);
     }
-    // if (modalContent === 'ORDER') {
-    // await addOrderElement(orderElement, distance);
-    // }
   };
-
+  
   return (
     <>
       {(isLoading || postDataLoading || wait) && (
@@ -202,9 +201,9 @@ export enum DayTypeEnum {
 }
 
 export interface DateType {
-  date: number;
-  month: number;
-  year: number;
+  date: number | null;
+  month: number | null;
+  year: number | null;
   weekday: number;
   type: DayTypeEnum;
 }

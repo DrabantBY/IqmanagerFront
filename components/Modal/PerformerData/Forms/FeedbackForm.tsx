@@ -2,7 +2,7 @@ import React, { useState, FormEventHandler, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import ModalWrapper from '../../Components/ModalWrapper';
 import 'tailwindcss/tailwind.css';
-import { AppState } from '../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../store/store';
 import { basketAction } from '../../../../store/Basket/BasketSlice';
 import { modalSlice } from '../../../../store/Modal/modalSlice';
 import { useGiveFeedbackMutation } from '../services/giveFeedback';
@@ -13,7 +13,7 @@ const FeedbackForm = () => {
   const [text, setText] = useState('');
   const [hoveredStar, setHoveredStar] = useState(0);
   const orderId = useSelector((state: AppState) => state.basket.id);
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [giveFeedback, { isLoading, error, status }] =
     useGiveFeedbackMutation();
 
@@ -24,6 +24,10 @@ const FeedbackForm = () => {
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = async (e) => {
     e.preventDefault();
+    if (orderId === null) {
+      console.error('orderId is null, cannot send feedback');
+      return;
+    }
     try {
       giveFeedback({ stars, text, orderId });
     } catch (error) {
@@ -47,6 +51,16 @@ const FeedbackForm = () => {
       }
     }
   }, [dispatch, error, isLoading, status, text]);
+
+  if (orderId === null) {
+    return (
+      <ModalWrapper max>
+        <div className="text-center py-8 text-red-600 font-bold">
+          Ошибка: отсутствует ID заказа
+        </div>
+      </ModalWrapper>
+    );
+  }  
 
   return (
     <ModalWrapper max>

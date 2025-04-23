@@ -12,7 +12,7 @@ import {
   ExtraTypesEnum,
   PostTypes,
 } from '../../../store/Posts/postByIdSlice';
-import { AppState } from '../../../store/store';
+import { AppState, useAppDispatch } from '../../../store/store';
 import { formatPrice } from '../../../utils/strings/formatPrice';
 import {
   IBasketItem,
@@ -24,16 +24,12 @@ import { LocalesEnum } from '../LanguageAndLocation/LanguageSelection';
 import PaymentContainer from './Components/PaymentContainer';
 
 interface PurchaseModalProps {
-  basketItemData?: IBasketItem;
+  basketItemData: IBasketItem;
 }
 
 const PurchaseModal = ({ basketItemData }: PurchaseModalProps) => {
-  // const basketItemData = useSelector(
-  //   (state: AppState) => state.modal.data.orderData,
-  // );
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const dispatch = useDispatch();
-  // const isLoggedIn = headerData.isLoggedIn;
+  const dispatch = useAppDispatch();
   const locale = useRouter().locale;
   const tableData = formatData(basketItemData, locale as LocalesEnum);
   const priceTableData: ITableEntry[] = [
@@ -50,7 +46,7 @@ const PurchaseModal = ({ basketItemData }: PurchaseModalProps) => {
   ];
 
   const handleLoginBtn = () => {
-    dispatch(modalSlice.actions.setOrderData({ data: null }));
+    dispatch(modalSlice.actions.setOrderData({ data: null  }));
     dispatch(toggleModalOn('LOGIN'));
   };
 
@@ -224,16 +220,21 @@ const formatData = (basketItem: IBasketItem, locale: LocalesEnum) => {
   return data;
 };
 
-const getTariff = (extra: ExtraType[]): undefined | TariffType => {
-  const tariff: TariffType = { name: '', price: null };
+const getTariff = (extra: ExtraType[]): TariffType => {
+  const tariff: TariffType = { name: '', price: 0 };
   extra.forEach((item) => {
-    if (item && item.type === ExtraTypesEnum.SELECT_SINGLE) {
+    if (
+      item &&
+      item.type === ExtraTypesEnum.SELECT_SINGLE &&
+      item.ratesAndServices.length > 0
+    ) {
       tariff.name = item.ratesAndServices[0].name;
-      tariff.price = item.ratesAndServices[0].price;
+      tariff.price = item.ratesAndServices[0].price ?? 0;
     }
   });
   return tariff;
 };
+
 
 const getServices = (extra: ExtraType[]) => {
   const services: {
@@ -247,7 +248,7 @@ const getServices = (extra: ExtraType[]) => {
         services.push({
           name: extra.name,
           price: extra.price,
-          id: extra.id,
+          id: extra.id ?? 0,
         });
       });
     }

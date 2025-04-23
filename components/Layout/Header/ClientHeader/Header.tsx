@@ -109,10 +109,11 @@ const Header = () => {
 
   useEffect(() => {
     if (!isLoggedIn) {
-      dispatch(setFavoritesIds(getLsFavoritesIds()));
-      dispatch(setBasketIds(getLSBasketIds()));      
+      dispatch(setFavoritesIds(getLsFavoritesIds() ?? []));
+      dispatch(setBasketIds(getLSBasketIds() ?? []));
     }
   }, [dispatch, isLoggedIn]);
+  
 
   useEffect(() => {
     if (isLoggedIn && !headerName && !isMobile) {

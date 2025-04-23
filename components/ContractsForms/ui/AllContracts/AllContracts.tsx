@@ -18,11 +18,11 @@ const AllContracts = (props: AllContractsProps) => {
     setIsContractConfirmedByAdmin,
   } = props;
   const {
-    data: allContracts,
+    data: allContracts = [],
     isLoading,
     error,
     refetch,
-  } = useGetAllContractsQuery(null, {
+  } = useGetAllContractsQuery(undefined, {
     refetchOnMountOrArgChange: true,
   });
 

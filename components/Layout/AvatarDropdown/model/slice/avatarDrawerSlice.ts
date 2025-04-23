@@ -4,7 +4,7 @@ import { AvatarDrawerChildrenType } from '../libs/getDrawerChildren';
 
 export interface AvatarDrawerState {
   isOpen: boolean;
-  children?: AvatarDrawerChildrenType;
+  children: AvatarDrawerChildrenType | null;
 }
 
 const initialState: AvatarDrawerState = {

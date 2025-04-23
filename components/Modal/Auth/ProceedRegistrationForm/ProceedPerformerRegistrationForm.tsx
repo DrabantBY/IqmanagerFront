@@ -15,6 +15,7 @@ import { FormStepsType } from '../../OrderModal/OrderContent';
 import { PERFORMER_SERVER_BASE } from '../../../../consts/url';
 import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
 import { CloseIcon } from '../../../UI/Icons';
+import { useAppDispatch } from '../../../../store/store';
 
 const ProceedPerformerRegistrationForm = () => {
   const initialValues = {
@@ -37,7 +38,7 @@ const ProceedPerformerRegistrationForm = () => {
   const steps: FormStepsType = [
     {
       component: <PerformerPersonalDataForm />,
-      header: null,
+      header: '',
       step: StepsEnum.personal_data,
       validationSchema: Yup.object().shape({
         firstName: Yup.string().required('Поле Имя обязательно для заполнения'),
@@ -55,7 +56,7 @@ const ProceedPerformerRegistrationForm = () => {
     },
   ];
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 

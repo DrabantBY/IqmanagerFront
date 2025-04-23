@@ -24,7 +24,7 @@ import {
   Role,
 } from '../../../../store/HeaderData/headerSlice';
 import { toggleModalOn } from '../../../../store/Modal/modalSlice';
-import { AppState } from '../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../store/store';
 import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 import { CloseIcon } from '../../../UI/Icons';
 import ModalHeader from '../../Components/ModalHeader';
@@ -36,7 +36,7 @@ import LoginModalFooter from './LoginModalFooter';
 import PerformerLoginModalFooter from './PerformerLoginModalFooter';
 
 const LoginFormGeneral = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
@@ -136,9 +136,10 @@ const LoginFormGeneral = () => {
           ? `${PERFORMER_SERVER_BASE}`
           : `${ADMIN_SERVER_BASE}`;
     const username =
-      selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER'
-        ? values.phone
-        : values?.login.trim();
+          selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER'
+            ? values.phone
+            : values.login?.trim() ?? '';
+        
     try {
       if ((values.phone || values.login) && values.password) {
         const res = await fetch(`${base}/api/authenticate`, {
@@ -310,7 +311,7 @@ export default LoginFormGeneral;
 
 const handleAddLocalOrders = async (base) => {
   const ids = getLSBasketIds();
-  if (ids.length === 0) {
+  if (!Array.isArray(ids) || ids.length === 0) {
     return;
   }
   try {
@@ -334,7 +335,7 @@ const handleAddLocalOrders = async (base) => {
 
 const handleAddLocalFavorites = async (base) => {
   const ids = getLsFavoritesIds();
-  if (ids.length === 0) {
+  if (!Array.isArray(ids) || ids.length === 0) {
     return;
   }
   try {

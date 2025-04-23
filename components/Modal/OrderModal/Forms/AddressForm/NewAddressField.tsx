@@ -16,8 +16,9 @@ const NewAddressField = ({ added, index }: Props) => {
   const [userInput, setUserInput] = useState('');
   const dispatch = useAppDispatch();
   const selectedEventAddress = useSelector(
-    (state: AppState) => state.selectedEvent.address,
+    (state: AppState) => state.selectedEvent.address ?? [],
   );
+  
   const [inputError, setInputError] = useState(false);
 
   const handleSubmit = () => {
@@ -84,7 +85,7 @@ const NewAddressField = ({ added, index }: Props) => {
             {index > 0 && (
               <Button
                 type="button"
-                title={null}
+                title={''}
                 style="GHOST"
                 overwriteBtnStyle="w-auto h-full p-0 px-2 py-2"
               >

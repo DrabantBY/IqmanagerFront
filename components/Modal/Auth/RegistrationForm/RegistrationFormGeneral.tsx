@@ -25,19 +25,31 @@ import CustomFormikPasswordField from '../../Formik/Fields/CustomFormikPasswordF
 import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
 import PerformerRegistrationModalFooter from './PerformerRegistrationModalFooter';
 import RegistrationModalFooter from './RegistrationModalFooter';
+import { useAppDispatch } from '../../../../store/store';
 
 interface RegistrationFormProps {
   isPerformer?: boolean;
   isPasswordReset?: boolean;
 }
 
+interface RegistrationFormValues {
+  phone: string;
+  password: string;
+  repeatPassword: string;
+  passwordHidden: boolean;
+  verificationCode: string;
+  codeSent: boolean;
+  policy?: boolean;
+}
+
+
 export const FormikPhoneVerificationField = ({
   isPerformer,
   isPasswordReset = false,
 }: RegistrationFormProps) => {
-  const { values, setFieldValue } = useFormikContext();
+  const { values, setFieldValue } = useFormikContext<RegistrationFormValues>();
   const { t } = useTranslation('modals');
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const codeSent = values['codeSent'];
   const phone = values['phone'];
 
@@ -106,7 +118,7 @@ export const FormikPhoneVerificationField = ({
 };
 
 const RegistrationFormGeneral = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [selectedRole, setSelectedRole] = useState<UserRole>('ROLE_USER');
 
   const isMobile = useDeviceDetect();
@@ -194,7 +206,7 @@ const RegistrationFormGeneral = () => {
         />
       )}
       <ModalHeader title={'Регистрация'}></ModalHeader>
-      <Formik
+      <Formik<RegistrationFormValues>
         initialValues={initialValues}
         onSubmit={handleSubmit}
         validationSchema={Yup.object().shape({
@@ -209,7 +221,7 @@ const RegistrationFormGeneral = () => {
             .min(8, '')
             // .matches(/[a-zA-Z]/)
             .required(t('field-required'))
-            .oneOf([Yup.ref('password'), '', null], t('passwords-not-same')),
+            .oneOf([Yup.ref('password'), ''], t('passwords-not-same')),
           verificationCode: Yup.string().required(t('field-required')),
           codeSent: Yup.bool().required(t('field-required')).isTrue(),
           passwordHidden: Yup.bool(),
@@ -258,7 +270,7 @@ const RegistrationFormGeneral = () => {
                   component={CustomFormikPhoneField}
                   name={'phone'}
                   label={'Телефон'}
-                  disabled={values.codeReceived}
+                  disabled={values.codeSent}
                 />
                 <Field
                   component={CustomFormikPasswordField}
@@ -266,7 +278,7 @@ const RegistrationFormGeneral = () => {
                   showIndicator={false}
                   name={'password'}
                   label={t('password')}
-                  disabled={values.codeReceived}
+                  disabled={values.codeSent}
                 />
                 <Field
                   component={CustomFormikPasswordField}
@@ -275,7 +287,7 @@ const RegistrationFormGeneral = () => {
                   showIndicator={false}
                   name={'repeatPassword'}
                   label={t('repeat-password')}
-                  disabled={values.codeReceived}
+                  disabled={values.codeSent}
                 />
                 {values.password &&
                   values.repeatPassword &&

@@ -6,13 +6,13 @@ import { headerSlice } from '../../../../store/HeaderData/headerSlice';
 import { toggleModalOn } from '../../../../store/Modal/modalSlice';
 import { addNotification } from '../../../../store/Notifications/notificationsSlice';
 import { toggleSidebarOff } from '../../../../store/SidebarStore/sidebarSlice';
-import { AppState } from '../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../store/store';
 import Button from '../../../UI/Buttons/Button';
 import Link from 'next/link';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 
 const BottomControls = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const headerData = useSelector((state: AppState) => state.header);
   const userRole = useSelector((state: AppState) => state.header.data.role);
   const router = useRouter();

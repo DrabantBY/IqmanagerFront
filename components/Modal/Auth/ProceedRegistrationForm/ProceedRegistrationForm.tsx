@@ -16,7 +16,7 @@ import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
 import { CloseIcon } from '../../../UI/Icons';
 import { useGetUserDataQuery } from '../../../../store/api/iqmApi';
-import { AppState } from '../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../store/store';
 import { useEffect, useState } from 'react';
 
 const ProceedRegistrationForm = () => {
@@ -52,7 +52,7 @@ const ProceedRegistrationForm = () => {
   const steps: FormStepsType = [
     {
       component: <PersonalDataForm />,
-      header: null,
+      header: '',
       step: StepsEnum.personal_data,
       validationSchema: Yup.object().shape({
         firstName: Yup.string().required('Поле Имя обязательно для заполнения'),
@@ -74,7 +74,7 @@ const ProceedRegistrationForm = () => {
     },
   ];
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 

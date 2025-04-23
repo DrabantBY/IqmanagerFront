@@ -6,11 +6,17 @@ import Button from '../../UI/Buttons/Button';
 import ModalFooter from '../Components/ModalFooter';
 import FormProgressBar from './FormProgressBar';
 
+type FormikStepperProps = FormikConfig<FormikValues> & {
+  resetToFirstStep?: boolean;
+  children: React.ReactElement | React.ReactElement[];
+};
+
+
 export function FormikStepper({
   children,
   resetToFirstStep,
   ...props
-}: FormikConfig<FormikValues> & { resetToFirstStep?: boolean }) {
+}: FormikStepperProps) {
   const childrenArray = React.Children.toArray(
     children,
   ) as React.ReactElement[];

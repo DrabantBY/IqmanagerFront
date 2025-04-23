@@ -91,7 +91,7 @@ const LocationSelectionForm = () => {
   );
   const data: FormStepType = {
     component,
-    header: null,
+    header: '',
     step: StepsEnum.location,
     validationSchema: Yup.object().shape({
       country: Yup.string().required(t('field-required')),

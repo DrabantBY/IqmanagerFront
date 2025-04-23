@@ -39,7 +39,7 @@ const TimeSelectionForm = () => {
 
   const { data: basketData, isLoading: basketLoading } = useGetBasketQuery(
     {
-      ids: isLoggedIn ? null : basketIds,
+      ids: isLoggedIn ? undefined : basketIds,
       refetchToggle: refetchBasketToggle,
       orderStatuses: [
         OrderStatusEnum.WAITING_EXECUTION,
@@ -73,7 +73,8 @@ const TimeSelectionForm = () => {
     data: calendarData,
     isLoading: calendarLoading,
     error: calendarError,
-  } = useGetCalendarDataByIdQuery(selectedEventId, {
+  } = useGetCalendarDataByIdQuery(selectedEventId ?? 0, {
+    skip: !selectedEventId,
     refetchOnMountOrArgChange: true,
   });
 
@@ -82,8 +83,10 @@ const TimeSelectionForm = () => {
     isLoading: postLoading,
     error: postError,
   } = useGetPostByIdQuery({
-    id: selectedEventId,
+    id: selectedEventId ?? 0,
     language: locale as LocalesEnum,
+  }, {
+    skip: !selectedEventId,
   });
 
   const { validateForm } = useFormikContext();
@@ -212,6 +215,7 @@ const TimeSelectionForm = () => {
   // const offsetMilliseconds = new Date().getTimezoneOffset() * 60;
 
   const todayCalendarData = useMemo(() => {
+    if (!calendarData) return [];
     return calendarData.filter((item) => {
       if (
         item.beginDate * 1000 >= Number(selectedDate) &&
@@ -244,7 +248,7 @@ const TimeSelectionForm = () => {
       date.value.month,
       date.value.date,
       stepMinutes,
-      calendarData,
+      calendarData ?? [],
     ).filter((interval) => {
       if (interval.start < time.value.startStamp) return false;
       if (+interval.start < +new Date()) return false;
@@ -303,6 +307,8 @@ const TimeSelectionForm = () => {
     return <ErrorContainer title="Произошла ошибка" />;
   }
 
+  const conditions = postData?.conditions;
+
   return (
     <>
       <div className="mb-6">
@@ -328,7 +334,7 @@ const TimeSelectionForm = () => {
                     case CalendarStatusEnum.PRICE_DOWN_FOR_AGENT:
                       return t('price-down-agent') + ` (${item.changePrice}%)`;
                     default:
-                      break;
+                        return ''; 
                   }
                 })(),
                 values: [
@@ -385,14 +391,14 @@ const TimeSelectionForm = () => {
             />
           </div>
         </div>
-        {calendarData && postData && intervals && intervals.length > 0 && (
+        {calendarData && postData && conditions && intervals && intervals.length > 0 && (
           <div className="w-full grid grid-cols-4 gap-x-2 gap-y-4 py-4 px-6 rounded-iqS bg-iqPurple">
             {intervals.map((interval, index) => (
               <HourMinuteButton
                 key={`time-button-${interval.start}-${interval.end}`}
                 interval={interval}
                 calendarData={calendarData}
-                conditions={postData.conditions}
+                conditions={conditions}
                 index={index}
                 isDisabled={interval.isDisabled}
               />

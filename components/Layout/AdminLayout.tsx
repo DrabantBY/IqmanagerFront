@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { USER_ROLE } from '../../consts/localStorage';
 import { fetchHeaderData, Role } from '../../store/HeaderData/headerSlice';
+import { useAppDispatch } from '../../store/store';
 
 const DynamicModal = dynamic(() => import('../Modal/Modal'));
 
@@ -12,7 +13,7 @@ interface ILayoutProps {
 }
 
 export const AdminLayout = ({ children }: ILayoutProps) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   useEffect(() => {
     // const userRole = localStorage.getItem(USER_ROLE) as Role;
     // dispatch(fetchHeaderData(userRole));

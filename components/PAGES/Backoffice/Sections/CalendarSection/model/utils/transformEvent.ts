@@ -26,6 +26,8 @@ export const transformEventStatus = (
   if (event.status === CalendarStatusEnum.CONSIDERATION_OF_ORDER) {
     return 'На рассмотрении заказа';
   }
+
+  return 'Готов к работе';
 };
 
 export const getTimeOff = (event: CalendarEvent) => {
@@ -62,17 +64,24 @@ export const mapDatesToStatusClassName = (
     status: CalendarDayStatus;
   }[],
 ) => {
+  if (date.year === null || date.month === null || date.date === null) {
+    return '';
+  }
+  
+  const dateStr = new Date(date.year, date.month, date.date).toLocaleDateString();
+  
   const isDateWithStatus = dates
     ?.map((item: { date: string; status: CalendarDayStatus }) => item.date)
     .includes(new Date(date.year, date.month, date.date).toLocaleDateString());
-
-  const status = isDateWithStatus
+    
+    const status = isDateWithStatus
     ? dates.find(
-        (item: { date: string; status: CalendarDayStatus }) =>
+        (item) =>
           item.date ===
-          new Date(date.year, date.month, date.date).toLocaleDateString(),
-      ).status
+          new Date(date.year!, date.month!, date.date!).toLocaleDateString(),
+      )?.status ?? ''
     : '';
+  
 
   switch (status) {
     case 'Выходной':

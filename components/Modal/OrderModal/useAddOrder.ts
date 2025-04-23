@@ -8,14 +8,14 @@ import { addBasketId } from '../../../store/HeaderData/headerSlice';
 import { toggleModalOn } from '../../../store/Modal/modalSlice';
 import { addNotification } from '../../../store/Notifications/notificationsSlice';
 import { ExtraTypesEnum } from '../../../store/Posts/postByIdSlice';
-import { AppState } from '../../../store/store';
+import { AppState, useAppDispatch } from '../../../store/store';
 import { useOrderDrawerActions } from '../../PAGES/Posts/model/slice/orderDrawerSlice';
 
 export const useAddOrder = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { t } = useTranslation('modals');
   const header = useSelector((state: AppState) => state.header);
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const { setIsOrderDrawerOpen, setOrderDrawerChildren } =
     useOrderDrawerActions();
@@ -129,9 +129,9 @@ export const useAddOrder = () => {
       return;
     }
     if (header.isLoggedIn) {
-      await addLoggedInOrderElement(order, distance);
+      await addLoggedInOrderElement(order, distance ?? undefined);
     } else {
-      await addOfflineOrderElement(order, distance);
+      await addOfflineOrderElement(order, distance ?? undefined);
     }
   };
 

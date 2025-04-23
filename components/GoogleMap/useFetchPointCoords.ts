@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { addNotification } from '../../store/Notifications/notificationsSlice';
 import { getGeocodeURL } from '../../utils/getGeocodeURL';
+import { useAppDispatch } from '../../store/store';
 
 // GEOCODER TYPES
 export interface AddressComponent {
@@ -60,14 +61,11 @@ export const useFetchPointCoords = (
   placeName: string,
   mode: 'POINT' | 'ROUTE',
 ) => {
-  const [originCoords, setOriginCoords] = useState<{
-    lat: number;
-    lng: number;
-  }>(null);
+  const [originCoords, setOriginCoords] = useState<{ lat: number; lng: number } | null>(null);
   const { t } = useTranslation('common');
   const [isLoading, setLoading] = useState(false);
   const [error, setError] = useState(false);
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   useEffect(() => {
     const fetchGeodata = async () => {
       try {

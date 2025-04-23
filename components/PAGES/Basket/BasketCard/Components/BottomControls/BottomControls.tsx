@@ -8,6 +8,7 @@ import Button from '../../../../../UI/Buttons/Button';
 import { IBasketItem, OrderStatusEnum } from '../../../BasketPageContainer';
 import OrderNote from './OrderNote';
 import { basketAction } from '../../../../../../store/Basket/BasketSlice';
+import { useAppDispatch } from '../../../../../../store/store';
 // import { useRequestRefundQuery } from '../../../../../../store/api/iqmApi';
 // import FeedbackForm from "../../../../../Modal/PerformerData/Forms/FeedbackForm";
 
@@ -18,7 +19,7 @@ const BottomControls = ({
   setShowDeleteConfirmation: Dispatch<SetStateAction<boolean>>;
   basketItem: IBasketItem;
 }) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   // const { data, isLoading } = useRequestRefundQuery(basketItem.id);
 
   const openFeedbackForm = () => {
@@ -27,10 +28,6 @@ const BottomControls = ({
     dispatch(toggleModalOn('FEEDBACK_FORM'));
   };
 
-  // const handleOrder = () => {
-  //   dispatch(modalSlice.actions.setOrderData({ data: basketItem }));
-  //   dispatch(toggleModalOn('PURCHASE'));
-  // };
   return (
     <div className="flex justify-between gap-x-4">
       <OrderNote basketItem={basketItem} />

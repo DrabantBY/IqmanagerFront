@@ -10,6 +10,7 @@ import { HeroSection } from './Components/HeroSection/HeroSection';
 import { VideoSection } from './Components/VideoSection/VideoSection';
 import { ParnersSection } from './Components/PartnersSection/PartnersSection';
 import { SocialsSection } from './Components/SocialsSection/SocialsSection';
+import { HowItWorksSection } from './Components/HowItWorksSection/HowItWorksSection';
 
 const TabletPlusContents = () => {
   // const router = useRouter();
@@ -25,8 +26,9 @@ const TabletPlusContents = () => {
       <BannersSection />
       <HeroSection />
       <VideoSection />
+      <HowItWorksSection />
       <ParnersSection />
-      <SocialsSection />
+      {/* <SocialsSection /> */}
       {/* TABLET SIZE + */}
 
       {/* <div className="hidden md:flex w-full h-full justify-between items-start mt-12 space-x-12">

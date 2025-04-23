@@ -88,11 +88,11 @@ const SearchForm = (props: SearchFormProps) => {
     };
     const refCopy = inputFieldRef;
     if (refCopy.current) {
-      inputFieldRef.current.addEventListener('keyup', handleEnterPress);
+      inputFieldRef.current?.addEventListener('keyup', handleEnterPress);
     }
     return () => {
       if (refCopy.current) {
-        refCopy.current.removeEventListener('keyup', handleEnterPress);
+        refCopy.current?.removeEventListener('keyup', handleEnterPress);
       }
     };
   }, [dispatch, input, onClose, router]);

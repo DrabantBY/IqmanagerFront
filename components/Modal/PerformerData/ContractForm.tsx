@@ -32,6 +32,7 @@ import {
 } from './model/types/performerDataTypes';
 import { mapFormDataToLegalStatusKey } from './model/utils/mapDataToLegalStatusKey';
 import { transformFormikValues } from './model/utils/transformFormikValues';
+import { useAppDispatch } from '../../../store/store';
 
 interface PerformerDataModalProps {
   setIsVisibleContractForm?: React.Dispatch<React.SetStateAction<boolean>>;
@@ -45,7 +46,7 @@ const PerformerContractForm = ({
     LegalStatusEnum.SELF_EMPLOYED,
   );
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const [sendFormData, { isLoading: isSendContractLoading }] =
     useSendContractFormMutation();
@@ -146,7 +147,9 @@ const PerformerContractForm = ({
           styles: 'SUCCESS',
         }),
       );
-      setIsVisibleContractForm(false);
+      if (setIsVisibleContractForm) {
+        setIsVisibleContractForm(false);
+      }
     } catch (e) {
       dispatch(
         addNotification({
@@ -220,7 +223,11 @@ const PerformerContractForm = ({
         type="button"
         title="Отмена"
         style="FANCY"
-        onClick={() => setIsVisibleContractForm(false)}
+        onClick={() => {
+          if (setIsVisibleContractForm) {
+            setIsVisibleContractForm(false);
+          }
+        }}
         className="mt-8 ml-auto"
       />
     </div>

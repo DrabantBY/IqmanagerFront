@@ -7,6 +7,7 @@ import { PerformerTranportAnnexFormData } from './model/types/ContractFormSchema
 import CustomFormikInputField from '../Formik/Fields/CustomFormikInputField';
 import Button from '../../UI/Buttons/Button';
 import { LoaderSmall } from '../../UI/Loaders/LoaderSmall';
+import { useAppDispatch } from '../../../store/store';
 
 interface PerformerTransportAnnexFormProps {
   setIsTransportAnnexFormVisible: (arg: boolean) => void;
@@ -16,7 +17,7 @@ const PerformerTransportAnnexForm = (
   props: PerformerTransportAnnexFormProps,
 ) => {
   const { setIsTransportAnnexFormVisible } = props;
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [sendTransportData, { isLoading: isSendAnnexLoading }] =
     useSendTransportAnnexMutation();
 

@@ -9,7 +9,7 @@ import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
 
 import ResetPasswordModalFooter from './ResetPasswordModalFooter';
 import * as Yup from 'yup';
-import { AppState } from '../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../store/store';
 import { useTranslation } from 'next-i18next';
 import { phoneRegExp } from '../../../../consts/regex';
 import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
@@ -28,7 +28,7 @@ const ResetPassword = ({
   showHeader?: boolean;
   showCloseIcon?: boolean;
 }) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const { t } = useTranslation('modals');
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
@@ -115,7 +115,7 @@ const ResetPassword = ({
             repeatPassword: Yup.string()
               .min(8, '')
               .required('Поле Пароль обязательно для заполнения')
-              .oneOf([Yup.ref('password'), '', null], t('passwords-not-same')),
+              .oneOf([Yup.ref('password'), ''], t('passwords-not-same')),
             verificationCode: Yup.string().required(
               'Поле Код обязательно для заполнения',
             ),

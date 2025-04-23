@@ -3,7 +3,7 @@ import { buildSlice } from '../../../../../store/lib/buildSlice/buildSlice';
 import { PaymentNotification } from '../types/payments';
 
 const initialState: PaymentNotification = {
-  transactionId: null,
+  transactionId: '',
 };
 
 interface Payload<T extends keyof PaymentNotification> {

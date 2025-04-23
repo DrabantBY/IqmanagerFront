@@ -4,7 +4,7 @@ import React, { useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
 import { ConditionsType } from '../../../../../../../store/Posts/postByIdSlice';
-import { AppState } from '../../../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../../../store/store';
 import {
   CalendarDataType,
   CalendarStatusEnum,
@@ -31,7 +31,7 @@ export const HourMinuteButton = ({
   const { t } = useTranslation('modals');
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [time, _, helpers] = useField('time');
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const allStatuses = interval.status.map((item) => item.status);
   // console.log('interval', interval)
   // console.log('calendarData', calendarData)

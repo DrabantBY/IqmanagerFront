@@ -78,7 +78,7 @@ const NavPannel = () => {
                 'border-opacity-100': router.asPath === '#',
                 'border-opacity-0': router.asPath !== '#',
               },
-              'w-full h-full cursor-pointer transition-all duration-200 bg-iqGreenColor w-[206px] h-[35px] flex justify-center items-center rounded-iqXL',
+              'w-[206px] h-[35px] cursor-pointer transition-all duration-200 bg-iqGreenColor w-[206px] h-[35px] flex justify-center items-center rounded-iqXL',
             )}
           >
             {"решите за меня :)"}

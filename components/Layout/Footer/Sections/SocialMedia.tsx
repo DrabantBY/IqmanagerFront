@@ -1,81 +1,54 @@
 import clsx from 'clsx';
-// import Image from 'next/image';
 import Link from 'next/link';
-// import fallbackBase64Img from '../../../../utils/fallbackBase64Img';
 import { OKIcon, TiktokIcon, VKIcon, YoutubeIcon } from '../../../UI/Icons';
 
 interface Props {
   title: string;
   className?: string;
 }
-const SocialMedia = (props: Props) => {
-  const classname =
-    'hover:fill-iqPurple fill-iqBg stroke-iqDarkGray border-none border-0 hover:stroke-[#7A58FB] rounded-[100%] h-[110%] w-[110%] overflow-hidden transition-all';
-  const links = [
-    {
-      title: 'vk',
-      link: 'https://vk.com/public170148837',
-      img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGlkPSJDYXBhXzEiIHg9IjBweCIgeT0iMHB4IiB2aWV3Qm94PSIwIDAgNTExLjk2MiA1MTEuOTYyIiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCA1MTEuOTYyIDUxMS45NjI7IiB4bWw6c3BhY2U9InByZXNlcnZlIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgY2xhc3M9IiI+PGc+PGc+Cgk8Zz4KCQk8cGF0aCBkPSJNNTA3LjM5OSwzNzAuNDcxYy0xLjM3Ni0yLjMwNC05Ljg4OC0yMC44LTUwLjg0OC01OC44MTZjLTQyLjg4LTM5LjgwOC0zNy4xMi0zMy4zNDQsMTQuNTI4LTEwMi4xNzYgICAgYzMxLjQ1Ni00MS45Miw0NC4wMzItNjcuNTIsNDAuMDk2LTc4LjQ2NGMtMy43NDQtMTAuNDMyLTI2Ljg4LTcuNjgtMjYuODgtNy42OGwtNzYuOTI4LDAuNDQ4YzAsMC01LjY5Ni0wLjc2OC05Ljk1MiwxLjc2ICAgIGMtNC4xMjgsMi40OTYtNi43ODQsOC4yNTYtNi43ODQsOC4yNTZzLTEyLjE5MiwzMi40NDgtMjguNDQ4LDYwLjAzMmMtMzQuMjcyLDU4LjIwOC00OCw2MS4yOC01My42LDU3LjY2NCAgICBjLTEzLjAyNC04LjQxNi05Ljc2LTMzLjg1Ni05Ljc2LTUxLjkwNGMwLTU2LjQxNiw4LjU0NC03OS45MzYtMTYuNjcyLTg2LjAxNmMtOC4zODQtMi4wMTYtMTQuNTI4LTMuMzYtMzUuOTM2LTMuNTg0ICAgIGMtMjcuNDU2LTAuMjg4LTUwLjcyLDAuMDk2LTYzLjg3Miw2LjUyOGMtOC43NjgsNC4yODgtMTUuNTIsMTMuODU2LTExLjM5MiwxNC40YzUuMDg4LDAuNjcyLDE2LjYwOCwzLjEwNCwyMi43MiwxMS40MjQgICAgYzcuOTA0LDEwLjcyLDcuNjE2LDM0Ljg0OCw3LjYxNiwzNC44NDhzNC41NDQsNjYuNC0xMC41OTIsNzQuNjU2Yy0xMC40LDUuNjY0LTI0LjY0LTUuODg4LTU1LjItNTguNzIgICAgYy0xNS42NDgtMjcuMDQtMjcuNDg4LTU2Ljk2LTI3LjQ4OC01Ni45NnMtMi4yNzItNS41NjgtNi4zMzYtOC41NDRjLTQuOTI4LTMuNjE2LTExLjg0LTQuNzY4LTExLjg0LTQuNzY4bC03My4xNTIsMC40NDggICAgYzAsMC0xMC45NzYsMC4zMi0xNS4wMDgsNS4wODhjLTMuNTg0LDQuMjU2LTAuMjg4LDEzLjAyNC0wLjI4OCwxMy4wMjRzNTcuMjgsMTMzLjk4NCwxMjIuMTEyLDIwMS41MzYgICAgYzU5LjQ4OCw2MS45MiwxMjcuMDA4LDU3Ljg1NiwxMjcuMDA4LDU3Ljg1NmgzMC41OTJjMCwwLDkuMjQ4LTEuMDI0LDEzLjk1Mi02LjExMmM0LjM1Mi00LjY3Miw0LjE5Mi0xMy40NCw0LjE5Mi0xMy40NCAgICBzLTAuNjA4LTQxLjA1NiwxOC40NjQtNDcuMTA0YzE4Ljc4NC01Ljk1Miw0Mi45MTIsMzkuNjgsNjguNDgsNTcuMjQ4YzE5LjMyOCwxMy4yOCwzNC4wMTYsMTAuMzY4LDM0LjAxNiwxMC4zNjhsNjguMzg0LTAuOTYgICAgQzQ4OC41ODMsNDAwLjgwNyw1MjQuMzU5LDM5OC41OTksNTA3LjM5OSwzNzAuNDcxeiIgZGF0YS1vcmlnaW5hbD0iIzAwMDAwMCIgY2xhc3M9ImFjdGl2ZS1wYXRoIiBzdHlsZT0iZmlsbDojRkZGRkZGIiBkYXRhLW9sZF9jb2xvcj0iIzAwMDAwMCI+PC9wYXRoPgoJPC9nPgo8L2c+PC9nPiA8L3N2Zz4=',
-      component: <VKIcon className={classname} />,
-    },
 
-    // {
-    //   title: "facebook",
-    //   link: "https://www.facebook.com/iqmanager/",
-    //   img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJCb2xkIiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCAyNCAyNCIgaGVpZ2h0PSI1MTIiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjUxMiI+PGc+PHBhdGggZD0ibTE1Ljk5NyAzLjk4NWgyLjE5MXYtMy44MTZjLS4zNzgtLjA1Mi0xLjY3OC0uMTY5LTMuMTkyLS4xNjktMy4xNTkgMC01LjMyMyAxLjk4Ny01LjMyMyA1LjYzOXYzLjM2MWgtMy40ODZ2NC4yNjZoMy40ODZ2MTAuNzM0aDQuMjc0di0xMC43MzNoMy4zNDVsLjUzMS00LjI2NmgtMy44Nzd2LTIuOTM5Yy4wMDEtMS4yMzMuMzMzLTIuMDc3IDIuMDUxLTIuMDc3eiIgZGF0YS1vcmlnaW5hbD0iIzAwMDAwMCIgY2xhc3M9ImFjdGl2ZS1wYXRoIiBzdHlsZT0iZmlsbDojRkZGRkZGIiBkYXRhLW9sZF9jb2xvcj0iIzAwMDAwMCI+PC9wYXRoPjwvZz4gPC9zdmc+",
-    // },
-    // {
-    //   title: "instagram",
-    //   link: "https://www.instagram.com/iqmanager/",
-    //   img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJCb2xkIiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCAyNCAyNCIgaGVpZ2h0PSI1MTIiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjUxMiI+PGc+PHBhdGggZD0ibTEyLjAwNCA1LjgzOGMtMy40MDMgMC02LjE1OCAyLjc1OC02LjE1OCA2LjE1OCAwIDMuNDAzIDIuNzU4IDYuMTU4IDYuMTU4IDYuMTU4IDMuNDAzIDAgNi4xNTgtMi43NTggNi4xNTgtNi4xNTggMC0zLjQwMy0yLjc1OC02LjE1OC02LjE1OC02LjE1OHptMCAxMC4xNTVjLTIuMjA5IDAtMy45OTctMS43ODktMy45OTctMy45OTdzMS43ODktMy45OTcgMy45OTctMy45OTcgMy45OTcgMS43ODkgMy45OTcgMy45OTdjLjAwMSAyLjIwOC0xLjc4OCAzLjk5Ny0zLjk5NyAzLjk5N3oiIGRhdGEtb3JpZ2luYWw9IiMwMDAwMDAiIGNsYXNzPSJhY3RpdmUtcGF0aCIgc3R5bGU9ImZpbGw6I0ZGRkZGRiIgZGF0YS1vbGRfY29sb3I9IiMwMDAwMDAiPjwvcGF0aD48cGF0aCBkPSJtMTYuOTQ4LjA3NmMtMi4yMDgtLjEwMy03LjY3Ny0uMDk4LTkuODg3IDAtMS45NDIuMDkxLTMuNjU1LjU2LTUuMDM2IDEuOTQxLTIuMzA4IDIuMzA4LTIuMDEzIDUuNDE4LTIuMDEzIDkuOTc5IDAgNC42NjgtLjI2IDcuNzA2IDIuMDEzIDkuOTc5IDIuMzE3IDIuMzE2IDUuNDcyIDIuMDEzIDkuOTc5IDIuMDEzIDQuNjI0IDAgNi4yMi4wMDMgNy44NTUtLjYzIDIuMjIzLS44NjMgMy45MDEtMi44NSA0LjA2NS02LjQxOS4xMDQtMi4yMDkuMDk4LTcuNjc3IDAtOS44ODctLjE5OC00LjIxMy0yLjQ1OS02Ljc2OC02Ljk3Ni02Ljk3NnptMy40OTUgMjAuMzcyYy0xLjUxMyAxLjUxMy0zLjYxMiAxLjM3OC04LjQ2OCAxLjM3OC01IDAtNy4wMDUuMDc0LTguNDY4LTEuMzkzLTEuNjg1LTEuNjc3LTEuMzgtNC4zNy0xLjM4LTguNDUzIDAtNS41MjUtLjU2Ny05LjUwNCA0Ljk3OC05Ljc4OCAxLjI3NC0uMDQ1IDEuNjQ5LS4wNiA0Ljg1Ni0uMDZsLjA0NS4wM2M1LjMyOSAwIDkuNTEtLjU1OCA5Ljc2MSA0Ljk4Ni4wNTcgMS4yNjUuMDcgMS42NDUuMDcgNC44NDctLjAwMSA0Ljk0Mi4wOTMgNi45NTktMS4zOTQgOC40NTN6IiBkYXRhLW9yaWdpbmFsPSIjMDAwMDAwIiBjbGFzcz0iYWN0aXZlLXBhdGgiIHN0eWxlPSJmaWxsOiNGRkZGRkYiIGRhdGEtb2xkX2NvbG9yPSIjMDAwMDAwIj48L3BhdGg+PGNpcmNsZSBjeD0iMTguNDA2IiBjeT0iNS41OTUiIHI9IjEuNDM5IiBkYXRhLW9yaWdpbmFsPSIjMDAwMDAwIiBjbGFzcz0iYWN0aXZlLXBhdGgiIHN0eWxlPSJmaWxsOiNGRkZGRkYiIGRhdGEtb2xkX2NvbG9yPSIjMDAwMDAwIj48L2NpcmNsZT48L2c+IDwvc3ZnPg==",
-    // },
+const SocialMedia = (props: Props) => {
+  const links = [
     {
       title: 'youtube',
       link: 'https://www.youtube.com/channel/UCd1xferOKdSYP4o0CNYwA-A',
-      img: 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDI0IDI0IiBoZWlnaHQ9IjUxMnB4IiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSI1MTJweCIgY2xhc3M9IiI+PGc+PHBhdGggZD0ibS41MjIgMTcuODc0Yy40OSAxLjczOCAxLjk4OSAyLjA1NiAyLjA4OSAyLjExNyAyLjQ2Ny42NzIgMTYuMjk1LjY3NCAxOC43OTkgMCAxLjcxNS0uNDk2IDIuMDMtMi4wMTcgMi4wODktMi4xMTcuNjUzLTMuNDc0LjY5Ni04LjAwMy0uMDMtMTEuOTQ1bC4wMy4xOTZjLS40OS0xLjczOC0xLjk4OS0yLjA1Ni0yLjA4OS0yLjExNy0yLjQzNC0uNjYxLTE2LjI5OC0uNjg2LTE4Ljc5OSAwLTEuNzE1LjQ5Ny0yLjAzIDIuMDE3LTIuMDg5IDIuMTE3LS42OTkgMy42NTEtLjczNCA3Ljg0IDAgMTEuNzQ5em05LjA4Ni0yLjIyM3YtNy4yOTNsNi4yNjYgMy42NTJ6IiBmaWxsPSIjRkZGRkZGIiBkYXRhLW9yaWdpbmFsPSIjRTUzOTM1IiBjbGFzcz0iYWN0aXZlLXBhdGgiIGRhdGEtb2xkX2NvbG9yPSIjZTUzOTM1Ii8+PC9nPiA8L3N2Zz4=',
-      component: <YoutubeIcon className={classname} />,
+      component: <YoutubeIcon className="w-[144px] h-auto" />,
     },
     {
-      title: 'tiktok',
-      link: 'https://www.tiktok.com/@iqmanager',
-      img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iNTEyIiB2aWV3Qm94PSItMzIgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIj48Zz48cGF0aCBkPSJtNDMyLjczNDM3NSAxMTIuNDY0ODQ0Yy01My43NDIxODcgMC05Ny40NjQ4NDQtNDMuNzIyNjU2LTk3LjQ2NDg0NC05Ny40NjQ4NDQgMC04LjI4NTE1Ni02LjcxNDg0My0xNS0xNS0xNWgtODAuMzM1OTM3Yy04LjI4MTI1IDAtMTUgNi43MTQ4NDQtMTUgMTV2MzI5LjM2NzE4OGMwIDMxLjU5Mzc1LTI1LjcwNzAzMiA1Ny4yOTY4NzQtNTcuMzAwNzgyIDU3LjI5Njg3NHMtNTcuMjk2ODc0LTI1LjcwMzEyNC01Ny4yOTY4NzQtNTcuMjk2ODc0YzAtMzEuNTk3NjU3IDI1LjcwMzEyNC01Ny4zMDA3ODIgNTcuMjk2ODc0LTU3LjMwMDc4MiA4LjI4NTE1NyAwIDE1LTYuNzE0ODQ0IDE1LTE1di04MC4zMzU5MzdjMC04LjI4MTI1LTYuNzE0ODQzLTE1LTE1LTE1LTkyLjQzMzU5MyAwLTE2Ny42MzI4MTIgNzUuMjAzMTI1LTE2Ny42MzI4MTIgMTY3LjYzNjcxOSAwIDkyLjQzMzU5MyA3NS4xOTkyMTkgMTY3LjYzMjgxMiAxNjcuNjMyODEyIDE2Ny42MzI4MTIgOTIuNDMzNTk0IDAgMTY3LjYzNjcxOS03NS4xOTkyMTkgMTY3LjYzNjcxOS0xNjcuNjMyODEydi0xNDUuNzkyOTY5YzI5Ljg1MTU2MyAxNS45MTc5NjkgNjMuMDc0MjE5IDI0LjIyNjU2MiA5Ny40NjQ4NDQgMjQuMjI2NTYyIDguMjg1MTU2IDAgMTUtNi43MTQ4NDMgMTUtMTV2LTgwLjMzNTkzN2MwLTguMjgxMjUtNi43MTQ4NDQtMTUtMTUtMTV6bTAgMCIgZGF0YS1vcmlnaW5hbD0iIzAwMDAwMCIgY2xhc3M9ImFjdGl2ZS1wYXRoIiBzdHlsZT0iZmlsbDojRkZGRkZGIiBkYXRhLW9sZF9jb2xvcj0iIzAwMDAwMCI+PC9wYXRoPjwvZz4gPC9zdmc+',
-      component: <TiktokIcon className={classname} />,
+      title: 'vk',
+      link: 'https://vk.com/public170148837',
+      component: <VKIcon className="w-[112px] h-auto" />,
     },
     {
       title: 'ok',
       link: 'https://ok.ru/profile/592150564882',
-      img: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTQwIDIwQzQwIDMxLjA0NTcgMzEuMDQ1NyA0MCAyMCA0MEM4Ljk1NDMgNDAgMCAzMS4wNDU3IDAgMjBDMCA4Ljk1NDMgOC45NTQzIDAgMjAgMEMzMS4wNDU3IDAgNDAgOC45NTQzIDQwIDIwWiIgZmlsbD0iI0Y1RjJGMiIvPgo8cGF0aCBkPSJNMTkuMzk5OSAyMy4zNDY1QzE4LjA0MSAyMy4yMDQ4IDE2LjgxNTggMjIuODcwMiAxNS43NjY4IDIyLjA0OTdDMTUuNjM2NyAyMS45NDc3IDE1LjUwMjMgMjEuODQ5MyAxNS4zODM1IDIxLjczNTNDMTQuOTI0NCAyMS4yOTQzIDE0Ljg3ODEgMjAuNzg5MyAxNS4yNDE0IDIwLjI2ODhDMTUuNTUyMiAxOS44MjM1IDE2LjA3NCAxOS43MDQzIDE2LjYxNjIgMTkuOTZDMTYuNzIxMyAyMC4wMDk2IDE2LjgyMTMgMjAuMDcxNSAxNi45MTcxIDIwLjEzNzlDMTguODcyMSAyMS40ODEyIDIxLjU1NzcgMjEuNTE4MyAyMy41MiAyMC4xOTgzQzIzLjcxNDQgMjAuMDQ5MyAyMy45MjIyIDE5LjkyNzcgMjQuMTYzMSAxOS44NjU3QzI0LjYzMTQgMTkuNzQ1NCAyNS4wNjgxIDE5LjkxNzQgMjUuMzE5NCAyMC4zMjcyQzI1LjYwNjYgMjAuNzk1MSAyNS42MDI5IDIxLjI1MTkgMjUuMjQ5MSAyMS42MTUyQzI0LjcwNjUgMjIuMTcyMiAyNC4wNTM4IDIyLjU3NTEgMjMuMzI4NyAyMi44NTY0QzIyLjY0MyAyMy4xMjIyIDIxLjg5MiAyMy4yNTYgMjEuMTQ4NyAyMy4zNDQ5QzIxLjI2MDggMjMuNDY3IDIxLjMxMzcgMjMuNTI3IDIxLjM4MzggMjMuNTk3NUMyMi4zOTMyIDI0LjYxMTYgMjMuNDA2OSAyNS42MjE1IDI0LjQxMjkgMjYuNjM4N0MyNC43NTU3IDI2Ljk4NTMgMjQuODI3MyAyNy40MTUxIDI0LjYzODUgMjcuODE4MkMyNC40MzIyIDI4LjI1ODggMjMuOTcwMyAyOC41NDg3IDIzLjUxNzQgMjguNTE3NkMyMy4yMzA1IDI4LjQ5NzggMjMuMDA2NyAyOC4zNTUgMjIuODA3OSAyOC4xNTQ3QzIyLjA0NjIgMjcuMzg4MyAyMS4yNzAyIDI2LjYzNTkgMjAuNTIzOSAyNS44NTVDMjAuMzA2OCAyNS42Mjc5IDIwLjIwMjMgMjUuNjcwOSAyMC4wMTA3IDI1Ljg2OEMxOS4yNDQ0IDI2LjY1NjkgMTguNDY1NiAyNy40MzM2IDE3LjY4MjMgMjguMjA1OUMxNy4zMzA2IDI4LjU1MjcgMTYuOTEyIDI4LjYxNTEgMTYuNTA0MSAyOC40MTdDMTYuMDcwNSAyOC4yMDY4IDE1Ljc5NDUgMjcuNzY0MiAxNS44MTU4IDI3LjMxOTRDMTUuODMwNSAyNy4wMTg1IDE1Ljk3ODUgMjYuNzg4NyAxNi4xODUgMjYuNTgyNUMxNy4xODM5IDI1LjU4NTEgMTguMTggMjQuNTg1MiAxOS4xNzY1IDIzLjU4NjFDMTkuMjQyNCAyMy41MTk3IDE5LjMwMzkgMjMuNDQ5MiAxOS4zOTk5IDIzLjM0NjVaIiBmaWxsPSIjQ0NDQ0NDIi8+CjxwYXRoIGQ9Ik0yMC4yMjc2IDE5Ljg3MjNDMTcuODAzNSAxOS44NjQgMTUuODE1NyAxNy44NTQ0IDE1LjgyOTggMTUuNDI2M0MxNS44NDM3IDEyLjk3MTUgMTcuODMyOCAxMC45OTMyIDIwLjI4MDkgMTFDMjIuNzMzOSAxMS4wMDY2IDI0LjcwMjggMTMuMDEzMyAyNC42OTA1IDE1LjQ5MzdDMjQuNjc4IDE3LjkxNjggMjIuNjc2NCAxOS44ODA3IDIwLjIyNzYgMTkuODcyM1pNMjIuNDMwOCAxNS40MzIyQzIyLjQyNjYgMTQuMjI2NiAyMS40NjY0IDEzLjI2NjkgMjAuMjYzMyAxMy4yNjU4QzE5LjA1IDEzLjI2NDUgMTguMDgxMiAxNC4yNDE3IDE4LjA5MDYgMTUuNDU4M0MxOC4wOTk2IDE2LjY1OTMgMTkuMDY4IDE3LjYxMjIgMjAuMjc0NSAxNy42MDc4QzIxLjQ3NzMgMTcuNjAzNiAyMi40MzQ4IDE2LjYzNzYgMjIuNDMwOCAxNS40MzIyWiIgZmlsbD0iI0NDQ0NDQyIvPgo8L3N2Zz4K',
-      component: <OKIcon className={classname} />,
+      component: <OKIcon className="w-[116px] h-auto" />,
+    },
+    {
+      title: 'tiktok',
+      link: 'https://www.tiktok.com/@iqmanager',
+      component: <TiktokIcon className="w-[116px] h-auto" />,
     },
   ];
+
   return (
-    // {/* <span className="text-lg mb-4 md:mb-5 font-normal md:font-medium">
-    //   {props.title}
-    // </span> */}
-    <nav
-      className={clsx(`flex sm:gap-2 2xl:gap-2 md:gap-3, ${props.className}`)}
-    >
-      {links.map((l) => (
-        <Link
-          key={`link-${l.title}`}
-          href={l.link}
-          target="_blank"
-          className="relative bg-iqBg cursor-pointer hover:bg-iqPurple p-1 rounded-[100%] xl:h-10 xl:w-10 sm:h-[36px] sm:w-[36px] flex items-center justify-center transition-all"
-        >
-          {l.component}
-          {/* <span className="flex items-center justify-center xl:h-10 xl:w-10 sm:h-[36px] sm:w-[36px] relative bg-iqBg hover:bg-iqPurple rounded-[100%]">
-              <Image
-                blurDataURL={fallbackBase64Img}
-                width={'100%'}
-                height={'100%'}
-                src={l.img}
-                alt={`${l.title} social media icon`}
-                className="hover:bg-iqPurple rounded-[100%]"
-              />
-            </span> */}
-        </Link>
-      ))}
-    </nav>
+    <section className="flex flex-col justify-center items-center gap-[75px]">
+      <h3 className="mb-4 md:mb-5 text-[36px] text-white mt-[97px]">
+        Оставайтесь в курсе новостей
+      </h3>
+      <nav className={clsx('flex flex-wrap gap-[66px] text-iqBlueColor', props.className)}>
+        {links.map((l) => (
+          <Link
+            key={`link-${l.title}`}
+            href={l.link}
+            target="_blank"
+            className="w-[230px] h-[230px] bg-white rounded-full flex items-center justify-center shadow-md hover:shadow-xl transition-all"
+          >
+            {l.component}
+          </Link>
+        ))}
+      </nav>
+    </section>
   );
 };
 

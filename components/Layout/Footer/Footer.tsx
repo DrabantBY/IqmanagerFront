@@ -9,28 +9,33 @@ import { useTranslation } from 'next-i18next';
 import Link from 'next/link';
 import Image from 'next/image';
 import Button from '../../UI/Buttons/Button';
+import FirstColumn from './Sections/FirstColumn';
+import Logo from '../../../public/assets/redesigned/logo/logo.svg';
+import SecondColumn from './Sections/SecondColumn';
 
 const Footer = () => {
   const { t } = useTranslation<'footer'>('footer');
 
   return (
-    <footer className="w-full">
-      <div className="footer__container grid md:grid-cols-4 sm:grid-cols-[3_minmax(110px,_1fr)] md:justify-items-stretch sm:justify-items-stretch gap-x-1 xl:gap-y-12 md:gap-y-[38px] sm:gap-y-6 lg:p-[48px] md:p-[38px] sm:p-3 bg-white md:rounded-iqXL sm:rounded-iqM">
-        {/* ✅ Логотип */}
+    <footer className="w-full bg-iqBlueColor font-interTight font-semibold text-[20px] rounded-tl-iqL rounded-tr-iqL">
+        {/* Соцсети */}
+        <SocialMedia
+          title={t('social-media')}
+        />
+      <div className="footer__container flex justify-center items-center gap-[240px] pb-[115px]">
+        {/* Логотип */}
         <Link
           href="/"
-          className="sm:row-start-3 sm:col-start-1 md:row-start-1 md:col-span-1 flex shrink-0 items-center cursor-pointer p-0 relative xl:w-[264px] xl:h-[66px] lg:w-[222px] lg:h-[55.5px] md:w-[153px] md:h-[38px] sm:w-[112px] sm:h-[28px]"
+          className="sm:row-start-3 sm:col-start-1 md:row-start-1 md:col-span-1 flex shrink-0 items-center cursor-pointer p-0 relative w-[300px] h-auto "
         >
-          <Image
-            priority
-            alt="iqmanager logo"
-            fill
-            src="/assets/redesigned/logo/logo.png"
-          />
+            <Logo className="w-full h-auto text-white" />
         </Link>
+        <div className='flex gap-[100px]'>
+          <FirstColumn />
+          <SecondColumn />
+        </div>
 
-        {/* Основные секции */}
-        <AboutUs
+        {/* <AboutUs
           title={t('about-us')}
           aboutUs={t('about-project')}
           bankDetails={t('bank-details')}
@@ -61,15 +66,8 @@ const Footer = () => {
             type="button"
             className="sm:row-start-1 md:row-start-2 xl:text-lg sm:text-sm"
           />
-        </Link>
-
-        {/* Соцсети */}
-        <SocialMedia
-          title={t('social-media')}
-          className="md:col-start-4 md:col-span-1 md:row-start-2 md:justify-self-stretch sm:row-start-1 sm:col-start-2 sm:col-span-2 sm:justify-self-end"
-        />
-
-        {/* Текстовые подписи */}
+        </Link> */}
+{/* 
         <div className="text-iqGray xl:text-sm md:text-xs sm:text-[10px] col-start-1 justify-self-start">
           &copy;IQManager 2018-2025
         </div>
@@ -78,14 +76,13 @@ const Footer = () => {
           ООО «Ай Кью Менеджер»
         </div>
 
-        {/* ✅ Политика */}
         <Link
           href="/privacy-policy"
           className="sm:col-start-2 sm:col-span-2 sm:justify-self-end md:col-start-4 md-col-span-1 text-iqGray xl:text-sm md:text-xs sm:text-[10px] hover:text-iqPurple hover:underline hover:underline-offset-4 transition-colors"
         >
           Политика конфиденциальности
-        </Link>
-      </div>
+        </Link> */}
+        </div>
     </footer>
   );
 };

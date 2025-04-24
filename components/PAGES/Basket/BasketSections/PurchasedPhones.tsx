@@ -40,7 +40,7 @@ const PurchasedPhones: FC<Props> = ({ hasPaymentAdded }) => {
 
   const { data, isLoading, error, refetch } = useGetBasketQuery(
     {
-      ids: isLoggedIn ? null : basketIds,
+      ids: isLoggedIn ? undefined : basketIds,
       refetchToggle: refetchBasketToggle,
       orderStatuses: [
         OrderStatusEnum.WAITING_EXECUTION,

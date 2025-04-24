@@ -14,16 +14,14 @@ import CommentsForm from './Forms/CommentsForm/CommentsForm';
 import ConfirmationForm from './Forms/ConfirmationForm/ConfirmationForm';
 
 export const useGetOrderFormSteps = (
-  postData: IndividualPost,
-  calendarData: CalendarDataType[],
-  stepNames: {
+  postData?: IndividualPost,
+  calendarData?: CalendarDataType[],
+  stepNames?: {
     [key in OrderStepsEnum]: string;
   },
+  t?: TFunction
 ) => {
-  const { t } = useTranslation('modals');
-  if (!postData || !calendarData) {
-    return [];
-  }
+  if (!postData || !calendarData || !stepNames || !t) return [];
 
   const neededSteps: OrderStepsEnum[] = (() => {
     const steps: OrderStepsEnum[] = [];

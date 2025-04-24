@@ -14,7 +14,7 @@ interface VideosDisplayInFormProps {
     index: number,
   ) => void;
   onAddVideoLink: () => void;
-  onDeleteVideo?: (key: string, id: number) => void;
+  onDeleteVideo: (key: string, id: number) => void;
   onPreviewChange: (data: { videoId: number; preview: File }) => void;
   onPreviewRemove: (videoId: number) => void;
   action: 'create' | 'edit';

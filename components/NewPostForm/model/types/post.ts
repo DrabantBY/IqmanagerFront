@@ -39,7 +39,7 @@ export interface PostSchema {
   image?: string;
   zipImageKey?: string;
   blurImage?: string;
-  template: number;
+  template: number| null;
   subcategory: number[];
   price: number;
   currency: Currency;
@@ -65,10 +65,10 @@ export interface PostSchema {
 }
 
 export interface PostSchemaResponse extends PostSchema {
-  id?: number;
-  like?: boolean;
-  stars?: number;
-  status?: boolean;
+  id: number;
+  like: boolean;
+  stars: number;
+  status: boolean;
 }
 
 export interface ExtraNewPostSchema

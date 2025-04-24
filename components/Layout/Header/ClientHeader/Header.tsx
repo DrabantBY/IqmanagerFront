@@ -103,9 +103,10 @@ const Header = () => {
         console.log('Error parsing userRole');
       }
     }
-
+  
     dispatch(fetchHeaderData(userRole as Role));
   }, [dispatch]);
+  
 
   useEffect(() => {
     if (!isLoggedIn) {

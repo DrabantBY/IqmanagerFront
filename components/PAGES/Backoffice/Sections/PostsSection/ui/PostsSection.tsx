@@ -15,6 +15,7 @@ import { LoaderSmall } from '../../../../../UI/Loaders/LoaderSmall';
 import { PostsList } from './PostsList/PostsList';
 import { ActionsVariant } from '../model/types/post';
 import ErrorContainer from '../../../../../UI/Errors/ErrorContainer';
+import { useAppDispatch } from '../../../../../../store/store';
 
 const PostsSection = () => {
   const [currentPostId, setCurrentPostId] = useState<number | null>(null);
@@ -25,29 +26,18 @@ const PostsSection = () => {
   const [togglePublishPost, { isLoading: switchingLoading }] =
     useSwitchToHiddenPostMutation();
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [currentPage, setCurrentPage] = useState(0);
   const [postsPerPage, _] = useState(10);
   const {
-    posts,
-    totalPosts,
-    refetch: refetchPosts,
+    data,
     isLoading,
     error,
-  } = useGetMyPostsQuery(
-    {
-      page: currentPage,
-      size: postsPerPage,
-    },
-    {
-      selectFromResult: ({ data }) => ({
-        posts: data?.posts ?? [],
-        totalPosts: data?.size ?? 0,
-        isLoading,
-        error,
-      }),
-    },
-  );
+    refetch: refetchPosts,
+  } = useGetMyPostsQuery({ page: currentPage, size: postsPerPage });
+
+  const posts = data?.posts ?? [];
+  const totalPosts = data?.size  ?? 0;
 
   const handlePageChange = (newPage: number) => {
     setCurrentPage(newPage);
@@ -65,6 +55,7 @@ const PostsSection = () => {
   };
 
   const onAcceptDelete = () => {
+    if (currentPostId == null) return; 
     deletePost(currentPostId)
       .unwrap()
       .then(() => {
@@ -77,6 +68,7 @@ const PostsSection = () => {
     setIsOpenNewPostModal(false);
   };
   const onAcceptToggle = () => {
+    if (currentPostId == null) return; 
     togglePublishPost(currentPostId)
       .unwrap()
       .then(() => {
@@ -164,7 +156,7 @@ const PostsSection = () => {
           <NewPostForm
             onSuccess={onSuccess}
             action={action}
-            postId={currentPostId}
+            postId={currentPostId ?? undefined}
           />
         )}
     </div>

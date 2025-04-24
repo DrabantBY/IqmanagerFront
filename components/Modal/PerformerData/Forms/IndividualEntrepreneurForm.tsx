@@ -66,7 +66,7 @@ const IndividualEntrepreneurForm = ({ debug = false }: Props) => {
       .test(
         'len',
         'Должен содержать 15 цифр',
-        (val) => val && val.toString().length === 15,
+        (val) => !!val && val.toString().length === 15,
       )
       .required('Обязательное поле'),
     inn: Yup.string()
@@ -78,21 +78,21 @@ const IndividualEntrepreneurForm = ({ debug = false }: Props) => {
       .test(
         'len',
         'Должен содержать 20 цифр',
-        (val) => val && val.toString().length === 20,
+        (val) => !!val && val.toString().length === 20,
       )
       .required('Обязательное поле'),
     correspondentAccount: Yup.number()
       .test(
         'len',
         'Должен содержать 20 цифр',
-        (val) => val && val.toString().length === 20,
+        (val) => !!val && val.toString().length === 20,
       )
       .required('Обязательное поле'),
     bik: Yup.number()
       .test(
         'len',
         'Должен содержать 9 цифр',
-        (val) => val && val.toString().length === 9,
+        (val) => !!val && val.toString().length === 9,
       )
       .required('Обязательное поле'),
   });

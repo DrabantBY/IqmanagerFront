@@ -45,7 +45,7 @@ const RecentOrders = () => {
 
   const { data, isLoading, isFetching, error } = useGetBasketQuery(
     {
-      ids: isLoggedIn ? null : basketIds,
+      ids: isLoggedIn ? undefined : basketIds,
       refetchToggle: refetchBasketToggle,
       orderStatuses: [
         OrderStatusEnum.WAITING_PAYMENT,
@@ -112,7 +112,7 @@ const RecentOrders = () => {
       {data && data.basket.length > 0 && (
         <div className="flex w-fit h-10 items-center mb-6 space-x-6">
           <div className="smallText  text-iqGray">
-            {t('quantity')}: {filteredOrders.length}
+            {t('quantity')}: {filteredOrders?.length ?? 0}
           </div>
           <div>
             {/* это кнопка обновить */}

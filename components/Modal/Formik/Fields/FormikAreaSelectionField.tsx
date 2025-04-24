@@ -41,31 +41,22 @@ const FormikAreaSelectionField = (props: {
 
   const regionsData = useGetRegionsQuery(
     {
-      parentId:
-        countriesData.data &&
-        countriesData.data[0] &&
-        countriesData.data[0].id.toString() // check for zero-id
-          ? countriesData.data[0].id
-          : null,
+      parentId: countriesData.data?.[0]?.id ?? 0,
       region: debouncedUserRegion?.toLowerCase(),
     },
     {
-      skip: !debouncedUserRegion,
+      skip: !debouncedUserRegion || countriesData.data?.[0]?.id == null,
     },
   );
+  
 
   const citiesData = useGetCitiesQuery(
     {
-      parentId:
-        regionsData.currentData &&
-        regionsData.data[0] &&
-        regionsData.data[0].id.toString()
-          ? regionsData.data[0].id
-          : null,
+      parentId: regionsData.data?.[0]?.id ?? 0,
       city: debouncedUserCity?.toLowerCase(),
     },
     {
-      skip: !debouncedUserCity,
+      skip: !debouncedUserCity || regionsData.data?.[0]?.id == null,
     },
   );
 

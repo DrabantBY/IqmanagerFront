@@ -1,7 +1,6 @@
 import { nanoid } from '@reduxjs/toolkit';
 import Image from 'next/image';
 import { ChangeEvent, useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../store/Notifications/notificationsSlice';
 import { ExtraTypesEnum } from '../../../store/Posts/postByIdSlice';
 import fallbackBase64Img from '../../../utils/fallbackBase64Img';
@@ -32,6 +31,7 @@ import {
   PostType,
 } from '../model/types/post';
 import { CLIENT_SERVER_BASE } from '../../../consts/url';
+import { useAppDispatch } from '../../../store/store';
 
 const mapExtraType: Record<ExtraTypesEnum, string> = {
   SELECT_SINGLE: 'Возможно выбрать один из вариантов',
@@ -72,7 +72,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
     postPrice,
   } = props;
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const formFields = useExtraPostFields();
   const extraPostActions = useExtraPostActions();
@@ -140,6 +140,8 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
     fieldName: string,
     value: string | number,
   ) => {
+    if (!formFields.ratesAndServices) return;
+  
     extraPostActions.setField({
       key: 'ratesAndServices',
       value: {
@@ -148,7 +150,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
       },
     });
   };
-
+  
   const onChangeExtraImages = (
     e: React.ChangeEvent<HTMLInputElement>,
     id: string,
@@ -163,6 +165,8 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
   };
 
   const onRemoveExtraImage = (key: string) => {
+    if (!formFields.ratesAndServices) return;
+  
     extraPostActions.setField({
       key: 'ratesAndServices',
       value: {
@@ -173,85 +177,91 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
         },
       },
     });
-
-    setExtraImages((prev) => ({
-      ...prev,
-      [key]: null,
-    }));
+  
+    setExtraImages((prev) => {
+      if (!prev) return null;
+      const updated = { ...prev };
+      delete updated[key];
+      return updated;
+    });
+    
   };
+  
 
   const onRateAndServiceDelete = async (id: string) => {
-    if (formFields.ratesAndServices) {
-      const realRateId = formFields.ratesAndServices[id]?.id;
-      const keyImage = formFields.ratesAndServices[id]?.image;
-
-      if (realRateId) {
-        try {
-          const responce = await deleteRates({
-            keyImage: keyImage,
-            postId: postId,
-            ratesId: realRateId,
-          }).unwrap();
-          console.log('Тариф успешно удален с сервера', responce);
-        } catch (error) {
-          console.error('Ошибка при удалении тарифа с сервера:', error);
-          dispatch(
-            addNotification({
-              message: 'Не удалось удалить тариф',
-              styles: 'ERROR',
-            }),
-          );
-          return;
-        }
+    const rate = formFields.ratesAndServices?.[id];
+    if (!rate) return;
+  
+    const realRateId = rate.id;
+    const keyImage = rate.image;
+  
+    if (realRateId && keyImage && postId !== undefined) {
+      try {
+        const response = await deleteRates({
+          keyImage,
+          postId,
+          ratesId: realRateId,
+        }).unwrap();
+        console.log('Тариф успешно удален с сервера', response);
+      } catch (error) {
+        console.error('Ошибка при удалении тарифа с сервера:', error);
+        dispatch(
+          addNotification({
+            message: 'Не удалось удалить тариф',
+            styles: 'ERROR',
+          }),
+        );
+        return;
       }
     }
-    const filteredFormFields = Object.entries(
-      formFields.ratesAndServices,
-    ).filter(([key, _]) => key !== id);
-
+  
+    // Убедимся, что ratesAndServices определён перед Object.entries
+    if (!formFields.ratesAndServices) return;
+  
+    const filteredFormFields = Object.entries(formFields.ratesAndServices)
+      .filter(([key]) => key !== id);
+  
     extraPostActions.setField({
       key: 'ratesAndServices',
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-ignore
-      value: { ...Object.fromEntries(filteredFormFields) },
+      value: Object.fromEntries(filteredFormFields),
     });
+  
     if (extraImages) {
       const filteredImages = Object.entries(extraImages).filter(
-        ([key, _]) => key !== id,
+        ([key]) => key !== id,
       );
-      setExtraImages({ ...Object.fromEntries(filteredImages) });
+      setExtraImages(Object.fromEntries(filteredImages));
     }
   };
+  
 
   const prepareRatesAndServices = () => {
+    if (!formFields.ratesAndServices) {
+      return { updatedRates: [], tempIdMap: {} };
+    }
+  
     const updatedRates = Object.entries(formFields.ratesAndServices).map(
       ([tempId, rate]) => {
-        if (initialRatesAndServices[tempId]?.image && !extraImages?.[tempId]) {
-          return {
-            ...rate,
-            tempId,
-            image: initialRatesAndServices[tempId].image,
-          };
-        } else {
-          return {
-            ...rate,
-            tempId,
-            image: null,
-          };
-        }
+        const previousImage = initialRatesAndServices?.[tempId]?.image;
+  
+        return {
+          ...rate,
+          tempId,
+          image: previousImage && !extraImages?.[tempId] ? previousImage : null,
+        };
       },
     );
-
+  
+    const tempIdMap = Object.fromEntries(
+      Object.entries(formFields.ratesAndServices)
+    );
+  
     return {
       updatedRates,
-      tempIdMap: Object.fromEntries(
-        Object.entries(formFields.ratesAndServices).map(([tempId, rate]) => [
-          tempId,
-          rate,
-        ]),
-      ),
+      tempIdMap,
     };
   };
+  
 
   const filterRatesAndServices = (rates) => {
     const ratesWithId = rates.filter((rate) => rate.id);
@@ -260,6 +270,16 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
   };
 
   const onExtraCreated = async () => {
+    if (postId === undefined) {
+      console.error("postId is undefined");
+      dispatch(
+        addNotification({
+          message: 'Ошибка',
+          styles: 'ERROR',
+        }),
+      );
+      return;
+    }
     const { updatedRates } = prepareRatesAndServices();
 
     const { ratesWithId, ratesWithoutId } =
@@ -428,6 +448,10 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (typeof postId !== 'number') {
+      dispatch(addNotification({ message: 'Ошибка', styles: 'ERROR' }));
+      return;
+    }
     const conditions: PerformerConditionsType = {
       additionalPrice: formFields.additionalPrice,
       askForTheAddress:
@@ -446,13 +470,6 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
     const extra: PerformerExtraType = {
       type: formFields.type,
       title: formFields.title,
-    };
-
-    const updateExtraArg = {
-      extra: {
-        ...extra,
-      },
-      id: extraId,
     };
 
     addConditions({ conditions, id: postId })
@@ -492,6 +509,18 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
       return;
     } else {
       if (actionVariant === 'edit' && extraId) {
+        if (typeof extraId !== 'number') {
+          dispatch(addNotification({ message: 'Ошибка: не указан ID доп. условий', styles: 'ERROR' }));
+          return;
+        }
+      
+        const updateExtraArg = {
+          extra: {
+            type: formFields.type,
+            title: formFields.title,
+          },
+          id: extraId,
+        };
         updateExtra({ ...updateExtraArg, postId: postId })
           .unwrap()
           .then((res) => {
@@ -624,7 +653,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
             placeholder="радиус доставки (км)"
             name="radius"
             label="Радиус доставки (км):"
-            value={formFields.radius}
+            value={formFields.radius ?? ''}
             onChange={handleChangeNumber}
           />
         )}
@@ -638,7 +667,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
             onChange={handleChangeNumber}
           />
         )}
-        {(Object.values(initialRatesAndServices).length > 0 ||
+        {(Object.values(initialRatesAndServices ?? {}).length > 0 ||
           isVisibleExtra) && (
           <>
             <h3 className="boldText my-6">Тарифы и услуги*</h3>
@@ -651,7 +680,6 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
               добавляются услуги
             </p>
             <Select
-              placeholder="Выберите вариант тарифа или услуг:"
               name="type"
               label="Вариант тарифа или услуги"
               value={formFields.type}
@@ -660,9 +688,9 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
             />
           </>
         )}
-        {Object.keys(formFields.ratesAndServices).map((key) => (
+        {Object.keys(formFields.ratesAndServices ?? {}).map((key) => (
           <div key={key} className="flex flex-col gap-y-2 animate-fadein">
-            {formFields.ratesAndServices[key].image && (
+            {formFields.ratesAndServices?.[key]?.image && (
               <div
                 key={`image-${formFields.ratesAndServices[key].id}`}
                 className="relative w-[130px] flex gap-x-1 animate-fadein"
@@ -690,7 +718,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
                 label="Название тарифа (услуги):"
                 placeholder="Название тарифа (услуги)"
                 name={`name${key}`}
-                value={formFields.ratesAndServices[key].name}
+                value={formFields.ratesAndServices?.[key]?.name ?? ''}
                 onChange={(e) =>
                   onRateAndServiceChange(key, 'name', e.target.value)
                 }
@@ -702,7 +730,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
                 name={`price${key}`}
                 min={0}
                 type="number"
-                value={formFields.ratesAndServices[key].price}
+                value={formFields.ratesAndServices?.[key]?.price ?? ''}
                 onChange={(e) =>
                   onRateAndServiceChange(key, 'price', e.target.value)
                 }

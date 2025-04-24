@@ -30,7 +30,7 @@ const CustomFormikRadio = (props: {
               'border-2 text-sm transition-colors cursor-pointer py-4 px-6 mb-3 last:mb-0 flex justify-between items-center rounded-lg',
             )}
             key={`radio option ${option}`}
-            onClick={() => props.onSelect(option)}
+            onClick={() => props.onSelect?.(option)}
           >
             <Field
               className="opacity-0 scale-0"

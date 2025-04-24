@@ -24,7 +24,12 @@ interface SearchFormProps {
 }
 
 const SearchForm = (props: SearchFormProps) => {
-  const { onClose } = props;
+  const { onClose } = props;  
+  const {
+    searchHistory,
+    handleAddToHistory,
+    handleClearHistory,
+  } = useSearchHistory();
 
   const { t } = useTranslation('modals');
   const inputFieldRef = useRef<HTMLInputElement>(null);
@@ -82,6 +87,7 @@ const SearchForm = (props: SearchFormProps) => {
 
     const handleEnterPress = (e: KeyboardEvent) => {
       if (e.key === 'Enter') {
+        handleAddToHistory(input);
         router.push(`/search?value=${input}`);
         onClose?.();
       }
@@ -97,7 +103,6 @@ const SearchForm = (props: SearchFormProps) => {
     };
   }, [dispatch, input, onClose, router]);
 
-  const { handleAddToHistory } = useSearchHistory();
   const handleSelectPost = (post: Post) => {
     handleAddToHistory(post.name);
     onClose?.();
@@ -213,7 +218,11 @@ const SearchForm = (props: SearchFormProps) => {
           <div className="text-sm">{t('error')}</div>
         </div>
       )}
-      <SearchHistory onClose={onClose} />
+      <SearchHistory
+        items={searchHistory}
+        clear={handleClearHistory}
+        onClose={onClose}
+      />
     </div>
   );
 };

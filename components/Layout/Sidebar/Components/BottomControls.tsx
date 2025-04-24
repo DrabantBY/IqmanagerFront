@@ -112,7 +112,7 @@ const BottomControls = () => {
           onClick={handleLogout}
         />
       )}
-      {userRole.includes('SUPER_ADMIN') && (
+      {userRole && Array.isArray(userRole) && userRole.includes('SUPER_ADMIN') && (
         <div className="pt-3 border-t">
           <button
             onClick={handleCMS}

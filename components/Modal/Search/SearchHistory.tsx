@@ -1,45 +1,41 @@
 import { useTranslation } from 'next-i18next';
 import Link from 'next/link';
-import React from 'react';
-import { useSearchHistory } from './hooks/useSearchHistory';
+
 interface SearchHistoryProps {
+  items: string[];
+  clear: () => void;
   onClose?: () => void;
 }
 
-export const SearchHistory = (props: SearchHistoryProps) => {
-  const { onClose } = props;
+export const SearchHistory = ({ items, clear, onClose }: SearchHistoryProps) => {
   const { t } = useTranslation('modals');
-  const { handleClearHistory, searchHistory } = useSearchHistory();
-  const toggleModalOff = () => onClose?.();
+
+  if (items.length === 0) return null;
+
+  const handleLinkClick = () => onClose?.();
+
   return (
     <>
-      {searchHistory.length > 0 && (
-        <>
-          <div className="text-sm text-slate-500/80 py-4 mt-2 border-t flex justify-between">
-            <span>{t('history')}:</span>
-            <button
-              onClick={handleClearHistory}
-              className=" border-b transition-colors border-transparent hover:border-slate-300"
-            >
-              {t('clear-history')}
-            </button>
+      <div className="text-sm text-slate-500/80 py-4 mt-2 border-t flex justify-between">
+        <span>{t('history')}:</span>
+        <button
+          onClick={clear}
+          className="border-b transition-colors border-transparent hover:border-slate-300"
+        >
+          {t('clear-history')}
+        </button>
+      </div>
+
+      {items.map((item, idx) => (
+        <Link key={idx} href={`/search?value=${item}`} passHref>
+          <div
+            onClick={handleLinkClick}
+            className="py-[6px] px-2 text-sm w-full text-left hover:bg-slate-100 rounded cursor-pointer"
+          >
+            {item}
           </div>
-          {searchHistory.map((item, idx) => (
-            <Link
-              key={`search-history-item-${idx}`}
-              passHref
-              href={`/search?value=${item}`}
-            >
-              <div
-                onClick={toggleModalOff}
-                className="py-[6px] transition-colors px-2 text-sm w-full text-left hover:bg-slate-100  rounded cursor-pointer"
-              >
-                {item}
-              </div>
-            </Link>
-          ))}
-        </>
-      )}
+        </Link>
+      ))}
     </>
   );
 };

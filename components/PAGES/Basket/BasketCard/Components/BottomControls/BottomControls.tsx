@@ -1,5 +1,4 @@
 import React, { Dispatch, SetStateAction } from 'react';
-import { useDispatch } from 'react-redux';
 import {
   modalSlice,
   toggleModalOn,
@@ -24,7 +23,6 @@ const BottomControls = ({
 
   const openFeedbackForm = () => {
     dispatch(basketAction.setId(basketItem.id));
-    dispatch(modalSlice.actions.toggleModalOn());
     dispatch(toggleModalOn('FEEDBACK_FORM'));
   };
 

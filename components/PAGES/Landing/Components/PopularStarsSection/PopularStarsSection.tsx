@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CardItem } from "../../../../UI/CardItem/CardItem";
 
 const stars = [
@@ -37,12 +38,12 @@ export const PopularStarsSection = () => {
             />
             ))}
       </div>
-      <button
-        onClick={() => {}}
+      <Link
+        href={'#'}
         className='ml-2 bg-iqBlueColor text-white w-[171px] h-[40px] flex justify-center items-center rounded-iqM text-[20px] font-medium'
-      >
+          >
         смотреть все
-      </button>
+      </Link>
     </section>
   );
 };

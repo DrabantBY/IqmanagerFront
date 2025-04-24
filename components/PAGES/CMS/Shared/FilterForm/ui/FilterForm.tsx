@@ -110,7 +110,7 @@ const FilterForm = ({
                 disabled={!openFlag}
                 onClick={() => {
                   handleReset();
-                  onReset();
+                  onReset?.();
                 }}
               >
                 Очистить

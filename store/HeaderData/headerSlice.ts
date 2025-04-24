@@ -1,4 +1,4 @@
-import { createSlice, UnknownAction } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 import { HYDRATE } from 'next-redux-wrapper';
 import { getLSBasketIds } from '../../hooks/lsBasket/LSBasket';
 import { getLsFavoritesIds } from '../../hooks/lsFavorites/LSFavorites';
@@ -10,6 +10,8 @@ import {
   CLIENT_SERVER_BASE,
   PERFORMER_SERVER_BASE,
 } from '../../consts/url';
+
+const serializeRole = (role: Role | null): string => JSON.stringify(role);
 
 const initialState = {
   data: {
@@ -140,17 +142,15 @@ export const headerSlice = createSlice({
   },
 
   extraReducers: (builder) => {
-    builder.addCase(HYDRATE, (state, action: UnknownAction) => {
-      const payload = (action as { payload?: { header?: HeaderDataState } })
-        .payload;
-      if (payload?.header) {
-        return {
-          ...state,
-          ...payload.header,
-        };
-      }
+    builder.addCase(HYDRATE, (state, action) => {
+      const incoming = (action as any).payload?.header as HeaderDataState | undefined;
+      if (!incoming) return;
+      if (state.isLoggedIn) return;
+      if (!incoming.isLoggedIn) return;
+      return { ...state, ...incoming };
     });
-  },
+  }
+  
 });
 
 interface HeaderApiData {
@@ -187,7 +187,7 @@ export const updateHeaderBasketAndFavs = (): AppThunk => async (dispatch) => {
     );
     dispatch(
       headerSlice.actions.setError({
-        data: null,
+        data: '',
       }),
     );
 
@@ -292,8 +292,9 @@ export const fetchHeaderData =
         localStorage.setItem(USER_ROLE, JSON.stringify(userRole));
         document.cookie = `userRole=${encodeURIComponent(JSON.stringify(userRole))}; path=/`;
       } else {
-        localStorage.setItem(USER_ROLE, userRole);
-        document.cookie = `userRole=${encodeURIComponent(userRole)}; path=/`;
+        const serialized = serializeRole(userRole);
+        localStorage.setItem(USER_ROLE, serialized);
+        document.cookie = `userRole=${encodeURIComponent(serialized)}; path=/`;
       }
       // if(Array.isArray(data.role)) {
       //   userRole = data.role[0];
@@ -362,7 +363,8 @@ export type AdminRoles =
   | 'PATTERN'
   | 'CLIENT'
   | 'APPLICATION';
-export type Role = UserRole | AdminRoles[];
+
+export type Role = UserRole | AdminRoles[] | null;
 
 export type UserData = {
   name: string | null;
@@ -373,9 +375,9 @@ export type UserData = {
   agent: boolean;
   role: Role;
   blockStatus: boolean;
-  country?: string;
-  region?: string;
-  city?: string;
+  country?: string | null;
+  region?: string | null;
+  city?: string | null;
 };
 
 export interface HeaderDataState {
@@ -385,6 +387,7 @@ export interface HeaderDataState {
   loading: boolean;
   error: string | null;
 }
+
 
 export interface ISetHeader {
   payload: HeaderDataState;

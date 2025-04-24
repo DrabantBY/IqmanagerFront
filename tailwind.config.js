@@ -68,7 +68,7 @@ module.exports = {
         iqShadow: '#2E1D50',
         iqDarkGray: '#404040',
         iqGray: '#CCCCCC',
-        iqBg: '#F5F2F2',
+        iqBg: 'white',
         iqBlue: '#49C4F1',
         iqGreen: ' #27D6AB',
         iqLightGreen: '#92FBE1',

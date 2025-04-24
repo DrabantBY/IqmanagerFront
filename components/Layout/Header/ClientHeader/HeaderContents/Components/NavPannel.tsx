@@ -15,7 +15,9 @@ import dynamic from 'next/dynamic';
 
 const DynamicRightMenuButtons = dynamic(
   () => import('./RightMenuButtons'),
+  { ssr: false }
 );
+
 
 const NavPannel = () => {
   const router = useRouter();
@@ -69,7 +71,7 @@ const NavPannel = () => {
         >
           о нас
         </Link>
-        {!isAdmin && (
+        {/* {!isAdmin && ( */}
           <Link
             href="#"
             onClick={handleRequest}
@@ -83,7 +85,7 @@ const NavPannel = () => {
           >
             {"решите за меня :)"}
           </Link>
-        )}
+        {/* )} */}
         <Link
           href="/"
           className="flex w-[150px] h-[130px] shrink-0 items-center md:self-start sm:self-center cursor-pointer p-0 relative hover:scale-105 transition-transform duration-200"

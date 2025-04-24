@@ -6,32 +6,32 @@ const buttons = [
   {
     id: 1,
     title: 'звезды',
-    href: '/#',
+    href: '#',
   },
   {
     id: 2,
     title: 'ди-джеи',
-    href: '/#',
+    href: '#',
   },
   {
     id: 3,
     title: 'музыканты',
-    href: '/#',
+    href: '#',
   },
   {
     id: 4,
     title: 'шоумены',
-    href: '/#',
+    href: '#',
   },
   {
     id: 5,
     title: 'ведущие',
-    href: '/#',
+    href: '#',
   },
   {
     id: 6,
     title: 'кейтеринг',
-    href: '/#',
+    href: '#',
   },
 ];
 

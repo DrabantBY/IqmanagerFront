@@ -29,7 +29,7 @@ const CancelledOrders = () => {
 
   const { data, isLoading, error } = useGetBasketQuery(
     {
-      ids: isLoggedIn ? null : basketIds,
+      ids: isLoggedIn ? undefined : basketIds,
       refetchToggle: refetchBasketToggle,
       orderStatuses: [
         OrderStatusEnum.CANCELLED_BY_PERFORMER,

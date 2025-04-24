@@ -1,5 +1,4 @@
 import { ChangeEvent, useEffect, useState, useMemo } from 'react';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../store/Notifications/notificationsSlice';
 import Button from '../../UI/Buttons/Button';
 import { Input } from '../../UI/Input/Input';
@@ -54,6 +53,7 @@ import InputImages from '../../UI/InputImages/InputImages';
 import ImagePreview from '../../UI/ImagePreview/ImagePreview';
 import InputPDF from '../../UI/InputPDF/InputPDF';
 import PDFPreview from '../../UI/PDFPreview/PDFPreview';
+import { useAppDispatch } from '../../../store/store';
 
 interface NewPostFormProps {
   onSuccess: () => void;
@@ -64,7 +64,7 @@ interface NewPostFormProps {
 export const NewPostForm = (props: NewPostFormProps) => {
   const { onSuccess, action = 'create', postId } = props;
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const formFields = useNewPostFields();
   const newPostActions = useNewPostActions();
@@ -75,9 +75,9 @@ export const NewPostForm = (props: NewPostFormProps) => {
     isLoading,
     refetch: refetchPost,
   } = useGetPerformerPostByIdQuery(
-    { id: postId },
+    { id: postId ?? 0 },
     {
-      skip: action === 'create',
+      skip: action === 'create' || !postId,
       refetchOnMountOrArgChange: true,
     },
   );
@@ -120,9 +120,10 @@ export const NewPostForm = (props: NewPostFormProps) => {
 
   const { data: subcategories, isSuccess: isSuccessGetSubcategories } =
     useGetSubcategoriesQuery(
-      { id: formFields.template },
-      { skip: !formFields.template },
+      { id: formFields.template as number },
+      { skip: !formFields.template }
     );
+  
 
   const { data: postTypes, isLoading: isLoadingPostTypes } =
     useGetPostTypesQuery();
@@ -528,9 +529,9 @@ export const NewPostForm = (props: NewPostFormProps) => {
   const onRemoveImage = (imageId: number, keyImage: string) => {
     const image = { imageId, keyImage };
     setImagesToBeDeleted((prev) => [...prev, image]);
-    const filteredImages = formFields.imagesSet.filter(
+    const filteredImages = formFields.imagesSet?.filter(
       (image) => image.id !== imageId,
-    );
+    ) ?? [];    
     newPostActions.setField({ key: 'imagesSet', value: filteredImages });
   };
 
@@ -557,7 +558,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
 
   const onRemovePDF = (pdfId: number) => {
     setPdfsToBeDeleted((prev) => [...prev, pdfId]);
-    const filteredPDF = formFields.pdfSet.filter((pdf) => pdf.id !== pdfId);
+    const filteredPDF = formFields.pdfSet?.filter((pdf) => pdf.id !== pdfId) ?? [];
     newPostActions.setField({ key: 'pdfSet', value: filteredPDF });
   };
 
@@ -636,7 +637,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
         .then((res) => {
           calendarSelectOptRefetch();
           onPostCreated(
-            res.id,
+            res?.id,
             res.postType,
             res.deliveryType,
             res.paymentType,
@@ -775,11 +776,10 @@ export const NewPostForm = (props: NewPostFormProps) => {
           >
             <h3 className="boldText mb-6">Размещение в каталоге</h3>
             <Select
-              placeholder="Шаблон услуги"
               name="template"
               disabled={isLoading}
               label={isLoadingTemplates ? 'Загрузка...' : 'Шаблон услуги:'}
-              value={formFields.template}
+              value={formFields.template ?? undefined}
               options={templates}
               onChange={onChangeCategory}
             />
@@ -794,7 +794,6 @@ export const NewPostForm = (props: NewPostFormProps) => {
               )}
             </div>
             <Select
-              placeholder="Тип объявления"
               name="postType"
               label={isLoadingPostTypes ? 'Загрузка...' : 'Тип объявления:'}
               value={formFields.postType}
@@ -948,7 +947,6 @@ export const NewPostForm = (props: NewPostFormProps) => {
                 <>
                   <h3 className="boldText my-6">Доставка</h3>
                   <Select
-                    placeholder="вид доставки"
                     name="deliveryType"
                     value={formFields.deliveryType}
                     label={
@@ -1010,16 +1008,17 @@ export const NewPostForm = (props: NewPostFormProps) => {
         <div className="animate-fadein p-6 flex flex-col items-center lg:w-1/2 md:w-3/4 sm:w-full bg-white rounded-iqXS">
           <ExtraPostForm
             onSuccess={onSuccess}
-            deliveryType={resultDeliveryType}
-            paymentType={resultPaymentType}
-            postType={resultPostType}
-            postId={resultPostId}
-            extraId={performerPost ? performerPost.extra[0]?.id : null}
+            deliveryType={resultDeliveryType ?? undefined}
+            paymentType={resultPaymentType ?? undefined}
+            postType={resultPostType ?? undefined}
+            postId={resultPostId ?? undefined}
+            extraId={performerPost?.extra?.[0]?.id ?? undefined}
             actionVariant={action}
-            postPrice={resultPrice}
+            postPrice={resultPrice ?? undefined}
           />
         </div>
       )}
+
     </>
   );
 };

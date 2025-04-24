@@ -71,18 +71,16 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
     };
   }, []);
 
-  if (!selectedEventId) return null;
-
   const { data: calendarData, isLoading } = useGetCalendarDataByIdQuery(
-    selectedEventId,
+    selectedEventId ?? 0,
     {
       refetchOnMountOrArgChange: false,
       skip: !selectedEventId,
-    },
+    }
   );
   const { data: postData, isLoading: postDataLoading } = useGetPostByIdQuery(
     {
-      id: selectedEventId,
+      id: selectedEventId ?? 0,
       language: locale as LocalesEnum,
     },
     {
@@ -91,20 +89,26 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
     },
   );
 
-  if (!calendarData || !postData) return <LoaderSmall />;
+  const steps = useGetOrderFormSteps(
+    postData,
+    calendarData,
+    {
+      address: 'Данные об адресе',
+      comments: t('order-comment'),
+      confirmation: t('order-confirmation'),
+      date: t('date'),
+      extras: 'Выберите услуги и тариф',
+      items: t('number'),
+      people: t('number-people'),
+      postId: '',
+      time: t('time'),
+    },
+    t,
+  );
 
-
-  const steps = useGetOrderFormSteps(postData, calendarData, {
-    address: 'Данные об адресе',
-    comments: t('order-comment'),
-    confirmation: t('order-confirmation'),
-    date: t('date'),
-    extras: 'Выберите услуги и тариф',
-    items: t('number'),
-    people: t('number-people'),
-    postId: '',
-    time: t('time'),
-  });
+  if (!selectedEventId || !calendarData || !postData || isLoading || postDataLoading || wait) {
+    return <LoaderSmall />;
+  }
 
   // const modalContent = useSelector((state: AppState) => state.modal.content);
 

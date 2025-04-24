@@ -16,6 +16,7 @@ import {
   useAddNewPostCalendarEventMutation,
   useGetPostCalendarQuery,
 } from '../api/PostCalendarApi';
+import { useAppDispatch } from '../../../../../store/store';
 
 interface Props {
   postId: number;
@@ -27,7 +28,7 @@ const PostCalendar = ({ postId, setIsCalendarCreated }: Props) => {
   const [eventsPerPage, _] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [sendNewEventData] = useAddNewPostCalendarEventMutation();
   const { events, totalEvents, refetch, isLoading, error } =
     useGetPostCalendarQuery(
@@ -68,6 +69,16 @@ const PostCalendar = ({ postId, setIsCalendarCreated }: Props) => {
     actions: FormikBag<any, any>,
   ) => {
     const newEventData = await getSubmitData(values);
+    if (!newEventData || !Array.isArray(newEventData)) {
+      dispatch(
+        addNotification({
+          message: 'Не удалось получить данные события',
+          styles: 'ERROR',
+        }),
+      );
+      return;
+    }
+
     try {
       const { isValid, conflictMessage } = validateNewEventTime(
         newEventData,
@@ -78,10 +89,10 @@ const PostCalendar = ({ postId, setIsCalendarCreated }: Props) => {
         console.error(conflictMessage);
         dispatch(
           addNotification({
-            message: conflictMessage,
+            message: conflictMessage ?? 'Ошибка',
             styles: 'ERROR',
           }),
-        );
+        );        
         return;
       }
 

@@ -50,9 +50,11 @@ const newPost = buildSlice({
       let key: keyof PerformerPostByIdResponce;
       for (key in payload) {
         if (key === 'videoSet') {
-          state.videos =
-            payload[key]?.length > 0 ? payload[key] : [{ id: 0, path: '' }];
+          const videos = payload[key];
+          state.videos = Array.isArray(videos) && videos.length > 0 ? videos : [{ id: 0, path: '' }];
+          continue; // чтобы не переопределить ниже
         }
+        
         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
         // @ts-ignore
         state[key] = payload[key];

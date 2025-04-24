@@ -10,21 +10,22 @@ import { AvatarDropdown } from '../../../../AvatarDropdown/AvatarDropdown';
 
 const RightMenuButtons = () => {
   const headerData = useSelector((state: AppState) => state.header);
+  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
   const role = headerData.data.role;
   return (
     <div className="flex gap-2">
       <Searching />
-      {role === 'ROLE_USER' && (
+      {isLoggedIn && role === 'ROLE_USER' && (
         <Link
           href="/office?section=favorites"
           className={clsx(
-            'flex shrink-0 relative rounded-full bg-iqBlueColor transition-colors duration-200 items-center justify-center cursor-pointer 2xl:h-10 2xl:w-10 h-9 w-9',
+            'flex shrink-0 relative rounded-full bg-white transition-colors duration-200 items-center justify-center cursor-pointer 2xl:h-10 2xl:w-10 h-9 w-9',
             st.link,
           )}
         >
           <HeartIcon
             className={clsx(
-              'stroke-[#CCCCCC] stroke-[2px] transition-colors duration-200 shrink-0',
+              'stroke-[#0F18A7] stroke-[2px] transition-colors duration-200 shrink-0',
               st.parent,
             )}
             width={20}
@@ -47,17 +48,17 @@ const RightMenuButtons = () => {
           )}
         </Link>
       )}
-      {role === 'ROLE_USER' && (
+      {isLoggedIn && role === 'ROLE_USER' && (
         <Link
           href="/basket"
           className={clsx(
-            'flex shrink-0 relative rounded-full bg-iqBg transition-colors duration-200 items-center justify-center cursor-pointer 2xl:h-10 2xl:w-10 h-9 w-9',
+            'flex shrink-0 relative rounded-full bg-white transition-colors duration-200 items-center justify-center cursor-pointer 2xl:h-10 2xl:w-10 h-9 w-9',
             st.link,
           )}
         >
           <ShoppingCart
             className={clsx(
-              'stroke-[#CCCCCC] stroke-[2px] transition-colors duration-200 shrink-0',
+              'stroke-[#0F18A7] stroke-[2px] transition-colors duration-200 shrink-0',
               st.parentCart,
             )}
             width={20}

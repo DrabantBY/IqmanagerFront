@@ -31,17 +31,21 @@ const CustomFormikInputField:
   return (
     <div className="formField">
       <div className="inputWrapper">
-        <label className="inputLabel" style={{ maxWidth: labelWidth || null }}>
+      <label
+          className="inputLabel"
+          style={{ maxWidth: labelWidth ?? undefined }}
+        >
           {label}
         </label>
+
         <div
           className={clsx(
             'inputModal',
             { 'border-iqRed border-2': touchedCheck && errorCheck },
             'inputContainer',
-            'flex justify-between relative',
+            'flex justify-between relative'
           )}
-          style={{ width: inputWidth || null }}
+          style={{ width: inputWidth ?? undefined }}
         >
           <input
             className="inputField"

@@ -34,31 +34,21 @@ const AreaSelectionInput = () => {
 
   const regionsData = useGetRegionsQuery(
     {
-      parentId:
-        countriesData.data &&
-        countriesData.data[0] &&
-        countriesData.data[0].id.toString() // check for zero-id
-          ? countriesData.data[0].id
-          : null,
+      parentId: countriesData.data?.[0]?.id ?? 0,
       region: debouncedUserRegion?.toLowerCase(),
     },
     {
-      skip: !debouncedUserRegion,
+      skip: !debouncedUserRegion || countriesData.data?.[0]?.id == null,
     },
   );
 
   const citiesData = useGetCitiesQuery(
     {
-      parentId:
-        regionsData.currentData &&
-        regionsData.data[0] &&
-        regionsData.data[0].id.toString()
-          ? regionsData.data[0].id
-          : null,
+      parentId: regionsData.data?.[0]?.id ?? 0,
       city: debouncedUserCity?.toLowerCase(),
     },
     {
-      skip: !debouncedUserCity,
+      skip: !debouncedUserCity || regionsData.data?.[0]?.id == null,
     },
   );
 
@@ -117,8 +107,8 @@ const AreaSelectionInput = () => {
   };
 
   const handleClickDropdownCountry = (value: string) => {
-    const countries = countriesData.data.map((i) => i.country);
-    const checkCountry = countries.find(
+    const countries = countriesData?.data?.map((i) => i.country);
+    const checkCountry = countries?.find(
       (i) => i.toLowerCase() === value.toLowerCase(),
     );
     if (checkCountry) {
@@ -128,8 +118,8 @@ const AreaSelectionInput = () => {
   };
 
   const handleClickDropdownRegion = (value: string) => {
-    const regions = regionsData.data.map((i) => i.region);
-    const checkRegion = regions.find(
+    const regions = regionsData?.data?.map((i) => i.region);
+    const checkRegion = regions?.find(
       (i) => i.toLowerCase() === value.toLowerCase(),
     );
     if (checkRegion) {
@@ -139,8 +129,8 @@ const AreaSelectionInput = () => {
   };
 
   const handleClickDropdownCity = (value: string) => {
-    const cities = citiesData.data.map((i) => i.city);
-    const checkCity = cities.find(
+    const cities = citiesData?.data?.map((i) => i.city);
+    const checkCity = cities?.find(
       (i) => i.toLowerCase() === value?.toLowerCase(),
     );
     if (checkCity) {

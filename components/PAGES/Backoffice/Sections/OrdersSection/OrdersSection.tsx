@@ -9,28 +9,23 @@ import {
   useGetPerformerOrdersQuery,
   useTakeOrderMutation,
 } from './model/api/backOfficePerformerOrders';
+import { useAppDispatch } from '../../../../../store/store';
 
 const OrdersSection = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [ordersPerPage, _] = useState(10);
-  const { orders, totalOrders, isLoading, error, refetch } =
-    useGetPerformerOrdersQuery(
+  const { data, isLoading, error, refetch } = useGetPerformerOrdersQuery(
       {
         page: currentPage,
         size: ordersPerPage,
       },
-      {
-        selectFromResult: ({ data, isLoading, error }) => ({
-          orders: data?.orders ?? [],
-          totalOrders: data?.size ?? 0,
-          isLoading,
-          error,
-          refetch,
-        }),
-      },
-    );
+  );
+  
+  const orders = data?.orders ?? [];
+  const totalOrders = data?.size  ?? 0;
+
   const [takeOrder, { isLoading: isTakeOrderLoading }] = useTakeOrderMutation();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   if (isLoading) {
     return <LoaderMain />;
@@ -48,7 +43,7 @@ const OrdersSection = () => {
     try {
       const res = await takeOrder({ orderId: id, status }).unwrap();
       if (res !== 'Successfully took order' && res !== 'order done') {
-        if (options.error && options.errorMessage && res === options.error) {
+        if (options?.error && options?.errorMessage && res === options?.error) {
           throw new Error(options.errorMessage);
         } else {
           throw new Error('Не удалось обработать заказ');

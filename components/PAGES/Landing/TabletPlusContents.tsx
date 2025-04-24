@@ -11,6 +11,9 @@ import { VideoSection } from './Components/VideoSection/VideoSection';
 import { ParnersSection } from './Components/PartnersSection/PartnersSection';
 import { SocialsSection } from './Components/SocialsSection/SocialsSection';
 import { HowItWorksSection } from './Components/HowItWorksSection/HowItWorksSection';
+import { TemplatesSection } from './Components/TemplatesSection/TemplatesSection';
+import { PopularCategoriesSection } from './Components/PopularCategoriesSection/PopularCategoriesSection ';
+import { PopularStarsSection } from './Components/PopularStarsSection/PopularStarsSection';
 
 const TabletPlusContents = () => {
   // const router = useRouter();
@@ -24,8 +27,11 @@ const TabletPlusContents = () => {
   return (
     <>
       <BannersSection />
-      <HeroSection />
-      <VideoSection />
+      <TemplatesSection />
+      <PopularCategoriesSection />
+      <PopularStarsSection />
+      {/* <HeroSection />
+      <VideoSection /> */}
       <HowItWorksSection />
       <ParnersSection />
       {/* <SocialsSection /> */}

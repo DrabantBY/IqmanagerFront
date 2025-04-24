@@ -57,7 +57,7 @@ export const BannersSection = () => {
         {banners?.length > 0 ? (
           <div className="relative flex flex-col items-center font-interTight">
             <div
-              className="overflow-hidden w-full h-full md:rounded-iqL sm:rounded-iqM aspect-[1343/371]"
+              className="overflow-hidden w-full h-full rounded-iqL aspect-[1343/371]"
               ref={emblaRef}
             >
               <div className="flex">

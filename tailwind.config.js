@@ -83,6 +83,7 @@ module.exports = {
         iqLightBlueColor: '#92A2FF',
         iqGreenColor: '#B6E01E',
         iqSectionBgColor: '#EBEFFF',
+        iqAccentColor: '#B6E01E',
       },
       keyframes: {
         popup: {

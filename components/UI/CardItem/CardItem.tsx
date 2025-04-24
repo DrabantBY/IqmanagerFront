@@ -1,0 +1,87 @@
+import Image from 'next/image';
+import { FC } from 'react';
+import clsx from 'clsx';
+import ArrowRightAltIcon from '@mui/icons-material/ArrowRightAlt';
+
+interface CardItemProps {
+  imageUrl: string;
+  title: string;
+  badge?: string;
+  onClick?: () => void;
+  className?: string;
+  imageClassName?: string;
+  layoutClassName?: string; // 👈 новый проп
+}
+
+export const CardItem: FC<CardItemProps> = ({
+  imageUrl,
+  title,
+  badge,
+  onClick,
+  className,
+  imageClassName,
+  layoutClassName = 'card-layout-right',
+}) => {
+  return (
+    <div
+      className={clsx(
+        'relative bg-iqSectionBgColor cursor-pointer hover:scale-105 transition-transform',
+        className,
+        layoutClassName
+      )}
+      onClick={onClick}
+    >
+      <div className={clsx('relative', imageClassName)}>
+        <Image
+          src={imageUrl}
+          alt={title}
+          fill
+          style={{
+            objectFit: 'contain',
+            objectPosition: layoutClassName === 'card-layout-center' ? 'center' : 'right',
+          }}
+        />
+        {badge && (
+          <span
+            className="absolute top-[-75px] right-[-30px] z-10 px-4 py-1 bg-no-repeat bg-contain bg-center text-iqBlueColor text-[9px] text-center font-black"
+            style={{
+              backgroundImage: `url('/assets/redesigned/popularStars/badge.svg')`,
+              backgroundSize: 'contain',
+              backgroundRepeat: 'no-repeat',
+              backgroundPosition: 'center',
+              width: '95px',
+              height: '95px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            {badge}
+          </span>
+        )}
+
+              </div>
+
+      <div className={clsx('w-full px-[25px] pt-[10px] flex justify-between items-end h-[80px] gap-[50px]')}>
+        <h4
+          className={clsx(
+            'text-iqBlueColor text-[33px] leading-tight break-words line-clamp-2',
+            layoutClassName === 'card-layout-center' ? 'max-w-full' : 'max-w-[calc(100%-70px)]'
+          )}
+          style={{ wordBreak: 'break-word' }}
+        >
+          {title}
+        </h4>
+        <button
+          className={clsx(
+            'mt-2',
+            'w-[50px] h-[25px] flex items-center justify-center text-iqLightBlueColor bg-[#D9E0FF] rounded-iqXL'
+          )}
+          onClick={onClick}
+        >
+          <ArrowRightAltIcon sx={{ width: 30, height: 30 }} />
+        </button>
+      </div>
+    </div>
+  );
+};

@@ -5,9 +5,9 @@ import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import { AnnexI } from '../../model/types';
 import { TemplateEnum } from '../../../../../../Shared/types';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
 import { ADMIN_SERVER_BASE } from '../../../../../../../../../consts/url';
+import { useAppDispatch } from '../../../../../../../../../store/store';
 
 interface UserRowProps {
   annex: AnnexI;
@@ -17,7 +17,7 @@ interface UserRowProps {
 // whether there is alwais the 'executed' status and ability to download file
 
 const AnnexRow: React.FC<UserRowProps> = ({ annex }) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const handleDownloadClick = useCallback(async () => {
     try {

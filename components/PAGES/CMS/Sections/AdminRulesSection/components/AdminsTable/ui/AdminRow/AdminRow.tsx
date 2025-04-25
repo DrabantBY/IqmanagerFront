@@ -11,7 +11,8 @@ import { AdminI, AdminRoleEnum } from '../../model/types';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
-import { useDispatch } from 'react-redux';
+import { useAppDispatch } from '../../../../../../../../../store/store';
+
 
 interface Props {
   admin: AdminI;
@@ -22,7 +23,7 @@ function AdminRow({ admin, onEditRoles }: Props) {
   const { data: roles } = useGetAdminRolesQuery(admin.id);
   const [deleteAdmin] = useDeleteAdminMutation();
   const { refetch } = useGetAllAdminsQuery();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const handleDelete = async () => {
     try {

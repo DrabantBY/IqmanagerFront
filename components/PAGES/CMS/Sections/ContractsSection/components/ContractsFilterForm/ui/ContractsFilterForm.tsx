@@ -6,7 +6,7 @@ import {
   setIsContractFiltersApplied,
 } from '../../../../../../../../store/CMS/cmsSlice';
 import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
-import { AppState } from '../../../../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../../../../store/store';
 import FilterForm from '../../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterContractMutation } from '../api/ContractFilterFormApi';
 
@@ -16,7 +16,7 @@ interface Props {
 }
 
 function ContractsFilterForm({ page, rowsPerPage }: Props) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [triggerFilter] = useFilterContractMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);

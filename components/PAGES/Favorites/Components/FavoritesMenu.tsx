@@ -1,15 +1,15 @@
 import { useTranslation } from 'next-i18next';
 import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 import { setFavoritesIds } from '../../../../store/HeaderData/headerSlice';
 import { addNotification } from '../../../../store/Notifications/notificationsSlice';
-import { AppState } from '../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../store/store';
 import Button from '../../../UI/Buttons/Button';
 
 const FavoritesMenu = () => {
   const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
   const basketCount = useSelector(

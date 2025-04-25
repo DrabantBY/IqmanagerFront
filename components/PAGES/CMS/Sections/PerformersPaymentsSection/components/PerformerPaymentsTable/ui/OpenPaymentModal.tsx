@@ -20,9 +20,9 @@ const OpenPaymentModal: React.FC<Props> = ({ page, size }) => {
 
   const { data, isLoading, error } =
     useGetBankPassportIndividualDetailsByPaymentIdQuery(
-      { paymentId: openTransactionId },
+      { paymentId: openTransactionId ?? '' },
       {
-        skip: openTransactionId === null,
+        skip: openTransactionId == null,
       },
     );
 

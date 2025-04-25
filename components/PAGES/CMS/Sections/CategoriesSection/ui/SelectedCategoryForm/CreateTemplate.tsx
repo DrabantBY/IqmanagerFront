@@ -7,8 +7,8 @@ import {
   useCreateTemplateMutation,
   useGetTemplatesQuery,
 } from '../../api/cmsCategoriesApi';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
+import { useAppDispatch } from '../../../../../../../store/store';
 
 const TemplateValidationSchema = Yup.object().shape({
   categoryNames: Yup.string().required('Обязательное поле'),
@@ -22,7 +22,7 @@ interface Props {
 }
 
 const CreateTemplate = ({ setCreateTemplateMode }: Props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [createTemplate] = useCreateTemplateMutation();
   const { refetch } = useGetTemplatesQuery();
 

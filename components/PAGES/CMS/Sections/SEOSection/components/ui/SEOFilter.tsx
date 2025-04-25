@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import * as Yup from 'yup';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppState } from '../../../../../../../store/store';
+import { useSelector } from 'react-redux';
+import { AppState, useAppDispatch } from '../../../../../../../store/store';
 import FilterForm from '../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterSeoPostMutation } from '../api/SEOTableApi';
 import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
@@ -16,7 +16,7 @@ interface Props {
 }
 
 function SEOFilter({ page, rowsPerPage }: Props) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [triggerFilter] = useFilterSeoPostMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);

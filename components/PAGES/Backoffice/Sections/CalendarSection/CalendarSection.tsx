@@ -1,6 +1,5 @@
 import { Form, Formik, FormikBag, FormikValues } from 'formik';
 import { useMemo, useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../store/Notifications/notificationsSlice';
 import Button from '../../../../UI/Buttons/Button';
 import ErrorContainer from '../../../../UI/Errors/ErrorContainer';
@@ -19,6 +18,7 @@ import {
 } from './model/api/calendarEventApi';
 import { getSubmitData } from './model/utils/getSubmitForm';
 import { validateNewEventTime } from './model/utils/validateNewEventTime';
+import { useAppDispatch } from '../../../../../store/store';
 
 const CalendarSection = () => {
   const now = new Date();
@@ -26,24 +26,26 @@ const CalendarSection = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedCalendar, setSelectedCalendar] = useState<number | null>(null);
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [sendNewEventData] = useAddNewCalendarEventMutation();
 
   const { data: postCalendars, isLoading: isPostCalendarsLoading } =
     useCalendarsWithPostSelectQuery();
 
-  const { events, totalEvents, isLoading, error, refetch } =
-    useGetCalendarQuery(
-      { postId: selectedCalendar },
-      {
+    const calendarQuery = useGetCalendarQuery(
+      { postId: selectedCalendar ?? undefined },
+      { 
         selectFromResult: ({ data, isLoading, error }) => ({
-          events: data?.calendar ?? [],
-          totalEvents: data?.size ?? 0,
+          events:        data?.calendar ?? [],
+          totalEvents:   data?.size ?? 0,
           isLoading,
           error,
         }),
       },
     );
+    
+  const { refetch } = calendarQuery;
+  const { events, totalEvents, isLoading, error } = calendarQuery;
 
   const currentPageEvents = useMemo(() => {
     const startIndex = (currentPage - 1) * eventsPerPage;
@@ -53,10 +55,11 @@ const CalendarSection = () => {
 
   const onSubmit = async (
     values: FormikValues,
-    //  eslint-disable-next-line @typescript-eslint/no-explicit-any
     actions: FormikBag<any, any>,
   ) => {
     const newEventData = await getSubmitData(values);
+    if (!newEventData) return;
+
     try {
       const { isValid, conflictMessage } = validateNewEventTime(
         newEventData,
@@ -64,10 +67,9 @@ const CalendarSection = () => {
       );
 
       if (!isValid) {
-        console.error(conflictMessage);
         dispatch(
           addNotification({
-            message: conflictMessage,
+            message: conflictMessage ?? 'Конфликт расписания',
             styles: 'ERROR',
           }),
         );
@@ -76,13 +78,14 @@ const CalendarSection = () => {
 
       const newEventDataWithPostId = newEventData.map((event) => ({
         ...event,
-        postId: selectedCalendar,
+        postId: selectedCalendar ?? undefined,
       }));
 
       const res = await sendNewEventData({
         events: selectedCalendar ? newEventDataWithPostId : newEventData,
-        postId: selectedCalendar,
+        postId: selectedCalendar ?? undefined,
       }).unwrap();
+
       if (res !== 'Successfully add new calendar event') {
         throw new Error('Не удалось добавить событие в календарь');
       } else {
@@ -93,12 +96,13 @@ const CalendarSection = () => {
           }),
         );
       }
+
       actions.resetForm();
       refetch();
-    } catch (error) {
+    } catch (error: any) {
       dispatch(
         addNotification({
-          message: error.message,
+          message: error?.message ?? 'Неизвестная ошибка',
           styles: 'ERROR',
         }),
       );

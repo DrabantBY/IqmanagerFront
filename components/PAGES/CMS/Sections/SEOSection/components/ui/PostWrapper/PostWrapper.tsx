@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { Dialog, DialogContent, DialogTitle, IconButton } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { AppState } from '../../../../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../../../../store/store';
 import UpdateSEOPost from './UpdateSEOPost';
 import CreateSEOPost from './CreateSEOPost';
 import {
@@ -15,7 +15,7 @@ interface Props {
 }
 
 const PostWrapper = ({ refetch }: Props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const cmsState = useSelector((state: AppState) => state.CMS);
   const SEOFormStatus = cmsState.SEOFormStatus;
   const selectedSEOPost = cmsState.selectedSEOPost;

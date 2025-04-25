@@ -41,12 +41,14 @@ const ModerationPostsTable: React.FC = () => {
   const allPosts = serverModerationPostsResponse?.post || [];
   const allPostsSize = serverModerationPostsResponse?.size || 0;
 
-  const posts = isPostsOnModerationFiltersApplied
-    ? filteredPostsOnModeration.post || []
-    : allPosts;
-  const totalPostsSize = isPostsOnModerationFiltersApplied
+  const posts = isPostsOnModerationFiltersApplied && filteredPostsOnModeration
+  ? filteredPostsOnModeration.post || []
+  : allPosts;
+
+  const totalPostsSize = isPostsOnModerationFiltersApplied && filteredPostsOnModeration
     ? filteredPostsOnModeration.size || 0
     : allPostsSize;
+
 
   const handleChangePage = (
     event: React.MouseEvent<HTMLButtonElement> | null,

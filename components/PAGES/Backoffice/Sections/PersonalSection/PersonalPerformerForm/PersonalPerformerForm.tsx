@@ -1,5 +1,4 @@
 import { FormikValues } from 'formik';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../../store/Notifications/notificationsSlice';
 import FormikStepComponent from '../../../../../Modal/Formik/FormikStepComponent';
 import { FormikStepper } from '../../../../../Modal/Formik/FormikStepper';
@@ -15,10 +14,11 @@ import {
   useGetPersonalPerformerDataQuery,
   useSendPersonalPerformerFormMutation,
 } from './model/api/personalPerformerFormApi';
+import { useAppDispatch } from '../../../../../../store/store';
 
 const PersonalPerformerForm = () => {
   const debug = false;
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const [sendPersonalPerformerData, { isLoading: isSendLoading }] =
     useSendPersonalPerformerFormMutation();

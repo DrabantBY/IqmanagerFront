@@ -1,7 +1,7 @@
 import { SearchIcon } from '@heroicons/react/outline';
 import { useTranslation } from 'next-i18next';
 import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useWait } from '../../../../hooks/useWait';
 import { useGetBasketQuery } from '../../../../store/api/iqmApi';
 import { incrementBasketToggle } from '../../../../store/HeaderData/headerSlice';

@@ -41,7 +41,7 @@ interface PromoFormProps {
 const PromoForm: React.FC<PromoFormProps> = ({
   initialValues,
   onSubmit,
-  deletedImages,
+  deletedImages = [],
   deletedRules,
   onDeleteImage,
   onDeleteRules,
@@ -104,15 +104,15 @@ const PromoForm: React.FC<PromoFormProps> = ({
       {({ handleSubmit }) => (
         <Form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <Grid container spacing={2}>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Typography>Информация об акции</Typography>
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={12}>
               <FormicTextField name="name" label="Название акции" />
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={12}>
               <FormikSelectField
                 name="status"
                 label="Статус"
@@ -120,21 +120,21 @@ const PromoForm: React.FC<PromoFormProps> = ({
               />
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={12}>
               <FormicDatePicker name="date" label="Дата проведения" />
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Typography>Изображения</Typography>
             </Grid>
 
             {promoFormStatus === 'update' &&
               initialValues &&
               initialValues.imagesSet.length > 0 && (
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <Grid container spacing={2}>
                     {initialValues.imagesSet.map((image) => (
-                      <Grid item xs={12} sm={6} key={image.id}>
+                      <Grid size={{xs: 12, sm: 6}} key={image.id}>
                         <Box
                           key={image.id}
                           position="relative"
@@ -153,7 +153,7 @@ const PromoForm: React.FC<PromoFormProps> = ({
                             <Tooltip title="Удалить изображение">
                               <IconButton
                                 size="small"
-                                onClick={() => onDeleteImage(image.id)}
+                                onClick={() => onDeleteImage?.(image.id)}
                                 style={{
                                   position: 'absolute',
                                   top: 0,
@@ -168,7 +168,7 @@ const PromoForm: React.FC<PromoFormProps> = ({
                             <Tooltip title="Восстановить изображение">
                               <IconButton
                                 size="small"
-                                onClick={() => onRestoreImage(image.id)}
+                                onClick={() => onRestoreImage?.(image.id)}
                                 style={{
                                   position: 'absolute',
                                   top: 0,
@@ -187,18 +187,18 @@ const PromoForm: React.FC<PromoFormProps> = ({
                 </Grid>
               )}
 
-            <Grid item alignItems={'center'} justifyContent="center">
+            <Grid size={12} alignItems={'center'} justifyContent="center">
               <FormicInputImage name="imagesSet" />
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Typography>Правила</Typography>
             </Grid>
 
             {promoFormStatus === 'update' &&
               initialValues &&
               initialValues.rules && (
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <Box
                     display="flex"
                     alignItems="center"
@@ -217,7 +217,7 @@ const PromoForm: React.FC<PromoFormProps> = ({
                       <Tooltip title="Удалить правила">
                         <IconButton
                           size="small"
-                          onClick={() => onDeleteRules(initialValues.id)}
+                          onClick={() => onDeleteRules?.(initialValues.id)}
                         >
                           <CloseIcon fontSize="small" />
                         </IconButton>
@@ -239,7 +239,7 @@ const PromoForm: React.FC<PromoFormProps> = ({
                 </Grid>
               )}
 
-            <Grid item alignItems={'center'} justifyContent="center">
+            <Grid size={12} alignItems={'center'} justifyContent="center">
               <FormicInputTextFile name="rules" />
             </Grid>
           </Grid>

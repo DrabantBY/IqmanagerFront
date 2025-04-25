@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import * as Yup from 'yup';
 import {
   setFilteredPerformerPayments,
   setIsPerformerPaymentsFiltersApplied,
 } from '../../../../../../../../store/CMS/cmsSlice';
 import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
-import { AppState } from '../../../../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../../../../store/store';
 import FilterForm from '../../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterPerformerPaymentsMutation } from '../api/PerformerPaymentsFiltersApi';
 
@@ -16,7 +16,7 @@ interface Props {
 }
 
 function PerformerPaymentsFilter({ page, rowsPerPage }: Props) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [triggerFilter] = useFilterPerformerPaymentsMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);

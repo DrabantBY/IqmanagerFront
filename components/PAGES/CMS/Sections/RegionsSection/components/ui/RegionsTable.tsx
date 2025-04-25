@@ -39,12 +39,12 @@ const RegionsTable = () => {
           titleTable="Регионы"
           ariaLable="Cities table"
           labelRowsPerPage="Городов на странице"
-          rows={Response.cities}
+          rows={Response?.cities ?? []}
           renderRow={(city) => <RegionRow city={city as City} />}
           emptyRows={0}
           rowsPerPage={rowsPerPage}
           page={page}
-          totalRows={Response.size}
+          totalRows={Response?.size ?? 0}
           count={headers.length}
           onPageChange={handleChangePage}
           onRowsPerPageChange={handleChangeRowsPerPage}

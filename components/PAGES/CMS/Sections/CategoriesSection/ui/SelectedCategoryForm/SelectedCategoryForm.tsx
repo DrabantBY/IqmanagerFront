@@ -16,11 +16,11 @@ import {
   useUpdateTemplateInCategoryMutation,
 } from '../../api/cmsCategoriesApi';
 import FormikSelectField from '../../../../Shared/Formic/FormikSelectField';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
 import { LoaderSmall } from '../../../../../../UI/Loaders/LoaderSmall';
 import { ADMIN_SERVER_BASE } from '../../../../../../../consts/url';
 import { Category } from '../../model/types/Category';
+import { useAppDispatch } from '../../../../../../../store/store';
 
 interface SelectedCategoryFormProps {
   category: Category;
@@ -53,7 +53,7 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
   const [updateTemplateInCategory] = useUpdateTemplateInCategoryMutation();
   const [deleteCategory] = useDeleteCategoryMutation();
   const [setCategoryRelationShip] = useSetCategoryRelationShipMutation();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const parentCategoryOptions = useMemo(() => {
     if (!notFinalCategories) return [];

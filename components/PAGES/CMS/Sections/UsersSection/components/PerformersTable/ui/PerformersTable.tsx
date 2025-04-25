@@ -34,10 +34,10 @@ const PerformersTable: React.FC = () => {
   const allPerformers = serverPerformersResponse?.performer || [];
   const allPerformersSize = serverPerformersResponse?.size || 0;
 
-  const performers = isPerformerFiltersApplied
+  const performers = isPerformerFiltersApplied && filteredPerformers
     ? filteredPerformers.performer || []
     : allPerformers;
-  const totalPerformersSize = isPerformerFiltersApplied
+  const totalPerformersSize = isPerformerFiltersApplied && filteredPerformers
     ? filteredPerformers.size || 0
     : allPerformersSize;
 

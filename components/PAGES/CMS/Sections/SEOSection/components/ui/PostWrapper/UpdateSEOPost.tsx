@@ -1,5 +1,4 @@
 import React from 'react';
-import { useDispatch } from 'react-redux';
 import { Formik, Form } from 'formik';
 import * as Yup from 'yup';
 import Button from '@mui/material/Button';
@@ -16,6 +15,7 @@ import {
 } from '../../../../../../../../store/CMS/cmsSlice';
 import FormicTextField from '../../../../../Shared/Formic/FormicTextField';
 import { LoaderSmall } from '../../../../../../../UI/Loaders/LoaderSmall';
+import { useAppDispatch } from '../../../../../../../../store/store';
 
 interface UpdateSEOPostProps {
   id: number;
@@ -31,7 +31,7 @@ const validationSchema = Yup.object({
 });
 
 function UpdateSEOPost({ id, handleDialogClose }: UpdateSEOPostProps) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const {
     data: seoPost,
     isLoading,
@@ -112,34 +112,31 @@ function UpdateSEOPost({ id, handleDialogClose }: UpdateSEOPostProps) {
             {({ handleSubmit }) => (
               <Form onSubmit={handleSubmit} className="flex flex-col gap-3">
                 <Grid container spacing={2}>
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <Typography>Информация о SEO-посте</Typography>
                   </Grid>
 
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <FormicTextField name="link" label="Ссылка" />
                   </Grid>
 
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <FormicTextField name="description" label="Описание" />
                   </Grid>
 
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <FormicTextField name="turbo" label="Турбо" />
                   </Grid>
 
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <FormicTextField name="uploadMode" label="Режим загрузки" />
                   </Grid>
 
-                  <Grid item xs={12}>
-                    <FormicTextField
-                      name="uploadStatus"
-                      label="Статус загрузки"
-                    />
+                  <Grid size={12}>
+                    <FormicTextField name="uploadStatus" label="Статус загрузки" />
                   </Grid>
 
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <Button
                       type="submit"
                       variant="contained"

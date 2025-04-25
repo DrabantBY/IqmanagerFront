@@ -1,5 +1,5 @@
-import { useDispatch, useSelector } from 'react-redux';
-import { AppState } from '../../../../../../store/store';
+import { useSelector } from 'react-redux';
+import { AppState, useAppDispatch } from '../../../../../../store/store';
 import FilterForm from '../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterRequestsMutation } from '../api/requestsApi';
 import {
@@ -17,14 +17,14 @@ interface Props {
 }
 
 function RequestsFilterForm({ page, rowsPerPage, phones }: Props) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [triggerFilter] = useFilterRequestsMutation();
 
   const isRequestsFiltersApplied = useSelector(
     (state: AppState) => state.CMS.isRequestsFiltersApplied,
   );
 
-  const options = phones.map((phone) => ({ value: phone, label: phone }));
+  const options = phones?.map((phone) => ({ value: phone, label: phone }));
 
   const filters = [
     { id: 1, name: 'name', label: 'Имя пользователя', type: 'text' },

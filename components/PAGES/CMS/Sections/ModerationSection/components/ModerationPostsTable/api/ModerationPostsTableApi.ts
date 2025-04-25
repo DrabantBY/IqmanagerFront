@@ -254,7 +254,7 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
       query: ({ id, mainImage }) => {
         const mainImageFormData = new FormData();
         mainImageFormData.append('id', id.toString());
-        mainImageFormData.append('mainImage', null);
+        mainImageFormData.append('mainImage', '');
         return {
           url: `/api/updateMainImage`,
           method: 'POST',

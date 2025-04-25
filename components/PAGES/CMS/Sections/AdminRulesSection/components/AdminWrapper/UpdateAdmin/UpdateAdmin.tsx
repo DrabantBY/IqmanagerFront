@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
 import { LoaderMain } from '../../../../../../../UI/Loaders/LoaderMain';
 import {
@@ -14,6 +13,7 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import { AdminI, AdminRoleEnum } from '../../AdminsTable/model/types';
 import { TextField } from '@mui/material';
 import { ADMIN_SERVER_BASE } from '../../../../../../../../consts/url';
+import { useAppDispatch } from '../../../../../../../../store/store';
 
 interface UpdateAdminProps {
   admin: AdminI;
@@ -22,7 +22,7 @@ interface UpdateAdminProps {
 }
 
 function UpdateAdmin({ admin, adminId, handleDialogClose }: UpdateAdminProps) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const {
     data: rolesAdmin,

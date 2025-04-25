@@ -9,19 +9,19 @@ import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 
 import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
-import { useDispatch } from 'react-redux';
 import { IContractAll } from '../../model/types';
 import { useUploadPDFFileMutation } from '../../api/AllContractsTableApi';
 import InputFile from '../InputFile/InputFile';
 import { ADMIN_SERVER_BASE } from '../../../../../../../../../consts/url';
 import { setOpenContractId } from '../../../../../../../../../store/CMS/cmsSlice';
+import { useAppDispatch } from '../../../../../../../../../store/store';
 
 interface ContractRowProps {
   contract: IContractAll;
 }
 
 const ContractRow: React.FC<ContractRowProps> = ({ contract }) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [uploadPDFFile] = useUploadPDFFileMutation();
   const [isContractExisted, setIsContractExisted] = useState<boolean>(

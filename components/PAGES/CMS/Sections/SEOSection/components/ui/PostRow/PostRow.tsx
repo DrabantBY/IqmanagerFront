@@ -6,7 +6,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import React from 'react';
 import { SEOPost } from '../../model/types';
 import { useDispatch, useSelector } from 'react-redux';
-import { AppState } from '../../../../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../../../../store/store';
 import {
   setSelectedSEOPost,
   setSEOFormStatus,
@@ -20,7 +20,7 @@ interface Props {
 }
 
 function PostRow({ post, refetch }: Props) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const cmsState = useSelector((state: AppState) => state.CMS);
   const SEOFormStatus = cmsState.SEOFormStatus;
   const [deleteSEO] = useDeleteSeoPostByIdMutation();

@@ -26,7 +26,7 @@ export const PostsList: FC<PostsListProps> = ({
               <CardContent
                 key={post.id}
                 categoryId={1}
-                data={{ ...post, zipImage: post.image }}
+                data={{ ...post, zipImage: post.image ?? '', address: post.address ?? '' }}
                 controlBtn={
                   <>
                     <Button

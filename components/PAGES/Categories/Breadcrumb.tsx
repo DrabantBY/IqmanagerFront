@@ -9,7 +9,7 @@ import { BreadcrumbEntry } from '../../../store/Categories/categoriesByIdSlice';
 
 interface Props {
   data: BreadcrumbEntry[];
-  currentId?: number;
+  currentId?: number | null;
   origin: 'POST_PAGE' | 'CATEGORIES_PAGE';
 }
 

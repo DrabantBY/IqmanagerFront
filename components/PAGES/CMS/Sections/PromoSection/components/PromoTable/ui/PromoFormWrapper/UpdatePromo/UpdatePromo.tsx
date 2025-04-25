@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
 import {
   setPromoFormStatus,
   setSelectedPromo,
@@ -18,6 +17,7 @@ import {
 import { addNotification } from '../../../../../../../../../../store/Notifications/notificationsSlice';
 import { LoaderMain } from '../../../../../../../../../UI/Loaders/LoaderMain';
 import { FormikValues } from 'formik';
+import { useAppDispatch } from '../../../../../../../../../../store/store';
 
 interface UpdatePromoProps {
   promoId: number;
@@ -25,7 +25,7 @@ interface UpdatePromoProps {
 }
 
 function UpdatePromo({ promoId, handleDialogClose }: UpdatePromoProps) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const [deletedImages, setDeletedImages] = useState<number[]>([]);
   const [deletedRulesId, setDeletedRulesId] = useState<number | null>(null);
@@ -83,6 +83,7 @@ function UpdatePromo({ promoId, handleDialogClose }: UpdatePromoProps) {
   };
 
   const handleSubmitForm = async (values: FormikValues) => {
+    if (!promo) return;
     try {
       const formattedDate = new Date(values.date).toISOString();
       const newImages = values.imagesSet.filter(
@@ -101,7 +102,7 @@ function UpdatePromo({ promoId, handleDialogClose }: UpdatePromoProps) {
         await Promise.all([...deletionRequests]);
       }
 
-      if (isRulesDeleted) {
+      if (isRulesDeleted && deletedRulesId != null) {
         await deleteRulesFromPromo(deletedRulesId);
       }
 
@@ -113,10 +114,10 @@ function UpdatePromo({ promoId, handleDialogClose }: UpdatePromoProps) {
       };
 
       if (!(values.rules[0] instanceof File)) {
-        if (!isRulesDeleted) {
+        if (!deletedRulesId) {
           promoDTO.rules = values.rules;
         } else {
-          promoDTO.rules = null;
+          promoDTO.rules = undefined;
         }
       }
 
@@ -154,7 +155,7 @@ function UpdatePromo({ promoId, handleDialogClose }: UpdatePromoProps) {
 
   return (
     <article className="bg-white rounded-sm p-5">
-      {isLoading ? (
+     {isLoading || !promo ? (
         <LoaderMain />
       ) : (
         <PromoForm

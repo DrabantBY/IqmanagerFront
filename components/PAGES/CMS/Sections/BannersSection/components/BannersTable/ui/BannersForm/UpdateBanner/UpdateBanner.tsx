@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
 import {
   setBannerFormStatus,
   setSelectedBanner,
@@ -14,6 +13,7 @@ import {
   useUpdateBannerMutation,
 } from '../../../api/BannersTableApi';
 import BannerCustomForm from '../Form/BannerCustomForm';
+import { useAppDispatch } from '../../../../../../../../../../store/store';
 
 interface UpdateBannerProps {
   bannerId: number;
@@ -21,7 +21,7 @@ interface UpdateBannerProps {
 }
 
 function UpdateBanner({ bannerId, handleDialogClose }: UpdateBannerProps) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const {
     data: banner,
     isLoading,
@@ -34,21 +34,22 @@ function UpdateBanner({ bannerId, handleDialogClose }: UpdateBannerProps) {
   const [deletedImage, setDeletedImage] = useState<null | number>(null);
   const { refetch } = useGetAllBannersQuery();
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleSubmitForm = async (values: any) => {
     try {
       const { ...formData } = values;
       const initialValues = banner;
 
+      if (!initialValues) return;
+
       const changedFields = Object.keys(formData).reduce((acc, key) => {
         if (
           key !== 'bannerBackgroundImage' &&
-          formData[key] !== initialValues[key]
+          formData[key] !== initialValues[key as keyof typeof initialValues]
         ) {
           acc[key] = formData[key];
         }
         return acc;
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  
       }, {} as any);
 
       const bannerBackgroundImage = formData.bannerBackgroundImage?.[0];
@@ -73,6 +74,7 @@ function UpdateBanner({ bannerId, handleDialogClose }: UpdateBannerProps) {
           image: bannerBackgroundImage,
         }).unwrap();
       }
+
       dispatch(
         addNotification({
           message: 'Баннер успешно изменен',
@@ -87,6 +89,7 @@ function UpdateBanner({ bannerId, handleDialogClose }: UpdateBannerProps) {
         }),
       );
     }
+
     refetchBannerById();
     refetch();
     dispatch(setBannerFormStatus(null));
@@ -96,11 +99,14 @@ function UpdateBanner({ bannerId, handleDialogClose }: UpdateBannerProps) {
 
   return (
     <article className="bg-white rounded-sm p-5">
-      {isLoading ? (
+      {isLoading || !banner ? (
         <LoaderMain />
       ) : (
         <BannerCustomForm
-          initialValues={banner}
+          initialValues={{
+            ...banner,
+            bannerBackgroundImage: banner.bannerBackgroundImage ?? '',
+          }}
           onSubmit={handleSubmitForm}
           deletedImage={deletedImage}
           setDeletedImage={setDeletedImage}

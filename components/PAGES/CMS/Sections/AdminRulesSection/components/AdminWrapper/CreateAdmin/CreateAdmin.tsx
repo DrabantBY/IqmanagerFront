@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
 import { LoaderMain } from '../../../../../../../UI/Loaders/LoaderMain';
 import {
@@ -13,13 +12,14 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import Box from '@mui/material/Box';
 import { ADMIN_SERVER_BASE } from '../../../../../../../../consts/url';
 import { AdminRoleEnum } from '../../AdminsTable/model/types';
+import { useAppDispatch } from '../../../../../../../../store/store';
 
 interface Props {
   handleDialogClose: () => void;
 }
 
 function CreateAdmin({ handleDialogClose }: Props) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const { data: allRoles } = useGetAllRolesQuery();
   const { refetch } = useGetAllAdminsQuery();
 

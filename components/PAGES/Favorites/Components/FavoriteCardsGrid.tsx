@@ -33,7 +33,7 @@ const FavoriteCardsGrid = () => {
 
   const { data, isLoading, error } = useGetFavoritesQuery(
     {
-      favoritesArray: !isLoggedIn ? null : favorites,
+      favoritesArray: !isLoggedIn ? undefined : favorites,
     },
     {
       refetchOnMountOrArgChange: true,

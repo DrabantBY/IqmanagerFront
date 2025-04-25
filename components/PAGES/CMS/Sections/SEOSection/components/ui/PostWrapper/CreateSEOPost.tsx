@@ -1,5 +1,4 @@
 import React from 'react';
-import { useDispatch } from 'react-redux';
 import { Formik, Form } from 'formik';
 import * as Yup from 'yup';
 import Button from '@mui/material/Button';
@@ -8,6 +7,7 @@ import { useCreateSeoPostMutation } from '../../api/SEOTableApi';
 import { setSEOFormStatus } from '../../../../../../../../store/CMS/cmsSlice';
 import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
 import FormicTextField from '../../../../../Shared/Formic/FormicTextField';
+import { useAppDispatch } from '../../../../../../../../store/store';
 
 const initialValues = {
   postId: '',
@@ -23,7 +23,7 @@ const validationSchema = Yup.object({
 });
 
 function CreateSEOPost({ handleDialogClose }) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [addSeoPost] = useCreateSeoPostMutation();
 
   const handleSubmitForm = async (values, { resetForm }) => {
@@ -70,15 +70,15 @@ function CreateSEOPost({ handleDialogClose }) {
       {({ handleSubmit }) => (
         <Form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <Grid container spacing={2}>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <FormicTextField name="postId" label="ID поста" />
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={12}>
               <FormicTextField name="description" label="Описание" />
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Button
                 type="submit"
                 variant="contained"

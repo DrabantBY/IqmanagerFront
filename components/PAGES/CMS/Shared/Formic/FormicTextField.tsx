@@ -3,7 +3,7 @@ import TextField, { TextFieldProps } from '@mui/material/TextField';
 import { useField } from 'formik';
 
 const FormicTextField: React.FC<TextFieldProps> = ({ name, ...otherProps }) => {
-  const [field, meta] = useField(name);
+  const [field, meta] = useField(name as string);
 
   const configTextField: TextFieldProps = {
     ...field,

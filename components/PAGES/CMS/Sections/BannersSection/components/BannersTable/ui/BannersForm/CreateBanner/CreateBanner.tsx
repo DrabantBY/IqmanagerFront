@@ -1,6 +1,5 @@
 import { FormikValues } from 'formik';
 import React from 'react';
-import { useDispatch } from 'react-redux';
 import { setBannerFormStatus } from '../../../../../../../../../../store/CMS/cmsSlice';
 import { addNotification } from '../../../../../../../../../../store/Notifications/notificationsSlice';
 import {
@@ -9,9 +8,10 @@ import {
   useGetAllBannersQuery,
 } from '../../../api/BannersTableApi';
 import BannerCustomForm from '../Form/BannerCustomForm';
+import { useAppDispatch } from '../../../../../../../../../../store/store';
 
 const initialFormState = {
-  bannerBackgroundImage: null,
+  bannerBackgroundImage: '',
   bannerVisible: '',
   linkAddress: '',
   linkInscription: '',
@@ -21,7 +21,7 @@ const initialFormState = {
 };
 
 function CreateBanner({ handleDialogClose }) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [addBanner] = useAddBannerMutation();
   const [addImageToBanner] = useAddImageToBannerMutation();
   const { refetch } = useGetAllBannersQuery();

@@ -7,8 +7,8 @@ import LockIcon from '@mui/icons-material/Lock';
 import LockOpenIcon from '@mui/icons-material/LockOpen';
 import { UserI } from '../../model/types';
 import { useLazySwitchUserBlockStatusQuery } from '../../api/UsersTableApi';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
+import { useAppDispatch } from '../../../../../../../../../store/store';
 
 interface UserRowProps {
   user: UserI;
@@ -17,7 +17,7 @@ interface UserRowProps {
 
 const UserRow: React.FC<UserRowProps> = ({ user, refetch }) => {
   const [switchUserBlockStatus] = useLazySwitchUserBlockStatusQuery();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const handleBlockClick = async () => {
     try {

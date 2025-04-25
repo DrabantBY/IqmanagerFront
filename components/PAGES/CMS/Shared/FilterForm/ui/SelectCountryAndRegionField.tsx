@@ -27,18 +27,14 @@ const SelectCountryAndRegionField = ({ countryFieldName, regionFieldName }) => {
   );
   const regionsData = useGetRegionsQuery(
     {
-      parentId:
-        countriesData.data &&
-        countriesData.data[0] &&
-        countriesData.data[0].id.toString()
-          ? countriesData.data[0].id
-          : null,
-      region: debouncedUserRegion?.toLowerCase(),
+      parentId: countriesData.data?.[0]?.id as number,
+      region: debouncedUserRegion?.toLowerCase() ?? '',
     },
     {
-      skip: !debouncedUserRegion,
+      skip: !debouncedUserRegion || !countriesData.data?.[0]?.id,
     },
   );
+  
 
   const { setFieldValue } = useFormikContext();
 

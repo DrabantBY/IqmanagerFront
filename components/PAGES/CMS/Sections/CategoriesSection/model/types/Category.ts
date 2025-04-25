@@ -21,10 +21,12 @@ export interface TemplatesResponse {
 }
 
 export interface NewCategoryI {
-  blurImage?: string;
+  blurImage?: string | null;
   categoryNames: string;
   hidden: boolean;
   idParent?: number;
-  image?: string;
+  image?: string | null;
   itsEnd: boolean;
+  template?: null;
+  id: number;
 }

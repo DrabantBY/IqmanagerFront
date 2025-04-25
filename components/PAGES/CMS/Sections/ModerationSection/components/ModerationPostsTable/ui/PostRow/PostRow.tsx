@@ -6,12 +6,12 @@ import Tooltip from '@mui/material/Tooltip';
 import LockIcon from '@mui/icons-material/Lock';
 import LockOpenIcon from '@mui/icons-material/LockOpen';
 import EditIcon from '@mui/icons-material/Edit';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
 import { PostI, StatusEnum } from '../../model/types';
 import { useLazySwitchPostBlockStatusQuery } from '../../api/ModerationPostsTableApi';
 import { setIsPostStatusUpdatedWithFiltersApplied } from '../../../../../../../../../store/CMS/cmsSlice';
-import { AppState } from '../../../../../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../../../../../store/store';
 
 interface PostRowProps {
   post: PostI;
@@ -21,7 +21,7 @@ interface PostRowProps {
 
 const PostRow: React.FC<PostRowProps> = ({ post, refetch, onClick }) => {
   const [switchPostBlockStatus] = useLazySwitchPostBlockStatusQuery();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const cmsState = useSelector((state: AppState) => state.CMS);
   const isPostsOnModerationFiltersApplied =
     cmsState.isPostsOnModerationFiltersApplied;

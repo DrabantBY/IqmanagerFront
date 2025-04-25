@@ -1,13 +1,13 @@
 import { useTranslation } from 'next-i18next';
 import React, { Dispatch, SetStateAction } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { CLIENT_SERVER_BASE } from '../../../../../consts/url';
 import {
   incrementBasketToggle,
   setBasketIds,
 } from '../../../../../store/HeaderData/headerSlice';
 import { addNotification } from '../../../../../store/Notifications/notificationsSlice';
-import { AppState } from '../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../store/store';
 import Button from '../../../../UI/Buttons/Button';
 import { IBasketItem } from '../../BasketPageContainer';
 
@@ -23,7 +23,7 @@ const DeleteConfirmation = ({
     (state: AppState) => state.header.data.basketIds,
   );
   const { t } = useTranslation('basket');
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const handleDeleteOrder = async () => {
     const deleteLoggedInOrderElement = async () => {
       try {

@@ -4,7 +4,7 @@ export interface getAllBannersParamsI {
 }
 
 export interface BannerDTO {
-  bannerBackgroundImage: string;
+  bannerBackgroundImage: string | null;
   bannerVisible: boolean;
   linkAddress: string;
   linkInscription: string;

@@ -31,12 +31,14 @@ const ClientPaymentsTable: React.FC = () => {
   const allPayments = serverClientsPaymentsResponse?.payments || [];
   const totalPaymentsSize = serverClientsPaymentsResponse?.size || 0;
 
-  const payments = isPaymentsFromClientFilteresApplied
-    ? filteredPaymentsFromClient.payments || []
-    : allPayments;
-  const totalPerformerPaymentsSize = isPaymentsFromClientFilteresApplied
+  const payments = isPaymentsFromClientFilteresApplied && filteredPaymentsFromClient
+  ? filteredPaymentsFromClient.payments || []
+  : allPayments;
+
+  const totalPerformerPaymentsSize = isPaymentsFromClientFilteresApplied && filteredPaymentsFromClient
     ? filteredPaymentsFromClient.size || 0
     : totalPaymentsSize;
+
 
   const handleChangePage = (
     event: React.MouseEvent<HTMLButtonElement> | null,

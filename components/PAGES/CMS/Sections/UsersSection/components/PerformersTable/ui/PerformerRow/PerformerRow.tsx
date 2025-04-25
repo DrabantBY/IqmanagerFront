@@ -6,9 +6,9 @@ import Tooltip from '@mui/material/Tooltip';
 import LockIcon from '@mui/icons-material/Lock';
 import LockOpenIcon from '@mui/icons-material/LockOpen';
 import { PerformerI } from '../../model/types';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
 import { useLazySwitchPerformerBlockStatusQuery } from '../../api/AppPerformersTableApi';
+import { useAppDispatch } from '../../../../../../../../../store/store';
 
 interface PerformerRowProps {
   performer: PerformerI;
@@ -17,7 +17,7 @@ interface PerformerRowProps {
 
 const PerformerRow: React.FC<PerformerRowProps> = ({ performer, refetch }) => {
   const [switchPerformerBlockStatus] = useLazySwitchPerformerBlockStatusQuery();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const handleBlockClick = async () => {
     try {

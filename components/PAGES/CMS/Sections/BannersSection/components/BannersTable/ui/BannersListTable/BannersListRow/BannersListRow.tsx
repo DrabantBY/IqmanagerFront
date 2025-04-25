@@ -3,7 +3,6 @@ import Checkbox from '@mui/material/Checkbox';
 import Tooltip from '@mui/material/Tooltip';
 import IconButton from '@mui/material/IconButton';
 import React from 'react';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../../../../../../store/Notifications/notificationsSlice';
 import {
   useDeleteBannerMutation,
@@ -13,6 +12,7 @@ import { BannerI } from '../../../model/types';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { ADMIN_SERVER_BASE } from '../../../../../../../../../../consts/url';
+import { useAppDispatch } from '../../../../../../../../../../store/store';
 
 interface BannersListRowPropsI {
   banner: BannerI;
@@ -20,7 +20,7 @@ interface BannersListRowPropsI {
 }
 
 function BannersListRow({ banner, onClick }: BannersListRowPropsI) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [deleteBanner] = useDeleteBannerMutation();
   const { refetch } = useGetAllBannersQuery();
 

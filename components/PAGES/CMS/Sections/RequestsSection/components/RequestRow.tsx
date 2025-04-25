@@ -12,10 +12,10 @@ import IconButton from '@mui/material/IconButton';
 import SaveIcon from '@mui/icons-material/Save';
 import CircularProgress from '@mui/material/CircularProgress';
 import Tooltip from '@mui/material/Tooltip';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../../store/Notifications/notificationsSlice';
 import Visibility from '@mui/icons-material/Visibility';
 import { setOpenRequestId } from '../../../../../../store/CMS/cmsSlice';
+import { useAppDispatch } from '../../../../../../store/store';
 
 interface RequestRowProps {
   request: Request;
@@ -28,7 +28,7 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
   const [addAdminToRequest] = useAddAdminToRequestMutation();
   const { data: admins, isLoading: adminsLoading } =
     useGetAdminsToControlRequestQuery();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const handleSave = async () => {
     if (adminId && request.id) {

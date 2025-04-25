@@ -90,7 +90,7 @@ const FormicInputImage = forwardRef<HTMLInputElement, FormicInputImageProps>(
         {previewImages.length > 0 && (
           <Grid container spacing={2}>
             {previewImages.map((src, index) => (
-              <Grid item xs={12} sm={6} key={index}>
+              <Grid size={{xs: 12, sm: 6 }} key={index}>
                 <img
                   src={src}
                   alt={`preview-${index}`}

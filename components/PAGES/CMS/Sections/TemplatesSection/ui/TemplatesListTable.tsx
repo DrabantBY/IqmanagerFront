@@ -53,7 +53,7 @@ const TemplatesListTable = () => {
           titleTable="Шаблоны"
           ariaLable="templates table"
           labelRowsPerPage="Шаблонов на странице"
-          rows={templates}
+          rows={templates ?? []}
           renderRow={(template) => <TemplateRow template={template} />}
           emptyRows={0}
           rowsPerPage={rowsPerPage}

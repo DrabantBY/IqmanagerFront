@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import {  useSelector } from 'react-redux';
 import * as Yup from 'yup';
 import {
   setFilteredOrders,
   setIsOrdersFiltersApplied,
 } from '../../../../../../../../store/CMS/cmsSlice';
 import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
-import { AppState } from '../../../../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../../../../store/store';
 import FilterForm from '../../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterOrdersMutation } from '../api/OrdersFilterApi';
 
@@ -16,7 +16,7 @@ interface Props {
 }
 
 function OrdersFilter({ page, rowsPerPage }: Props) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [triggerFilter] = useFilterOrdersMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);

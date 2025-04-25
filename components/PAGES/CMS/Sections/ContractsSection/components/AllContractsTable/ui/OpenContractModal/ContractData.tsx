@@ -80,7 +80,7 @@ const ContractData: React.FC<ContractDataProps> = ({
           Данные об исполнителе
         </Typography>
         <Grid container spacing={2}>
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             {contract.fullName && (
               <Typography variant="body1">
                 <strong>Полное имя:</strong> {contract.fullName}
@@ -112,7 +112,7 @@ const ContractData: React.FC<ContractDataProps> = ({
               </Typography>
             )}
           </Grid>
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             {contract.country && (
               <Typography variant="body1">
                 <strong>Страна:</strong> {contract.country}
@@ -137,7 +137,7 @@ const ContractData: React.FC<ContractDataProps> = ({
           Данные о контракте
         </Typography>
         <Grid container spacing={2}>
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             {contract.numberContract && (
               <Typography variant="body1">
                 <strong>Номер контракта:</strong> {contract.numberContract}
@@ -154,7 +154,7 @@ const ContractData: React.FC<ContractDataProps> = ({
               </Typography>
             )}
           </Grid>
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             {contract.dateConclusion && (
               <Typography variant="body1">
                 <strong>Дата заключения:</strong>{' '}
@@ -175,7 +175,7 @@ const ContractData: React.FC<ContractDataProps> = ({
           Паспортные данные
         </Typography>
         <Grid container spacing={2}>
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             {contract.address && (
               <Typography variant="body1">
                 <strong>Адрес проживания:</strong> {contract.address}
@@ -192,7 +192,7 @@ const ContractData: React.FC<ContractDataProps> = ({
               </Typography>
             )}
           </Grid>
-          <Grid item xs={12} sm={6}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             {contract.whenIssued && (
               <Typography variant="body1">
                 <strong>Когда выдан:</strong> {contract.whenIssued}
@@ -224,7 +224,7 @@ const ContractData: React.FC<ContractDataProps> = ({
               Банковские реквизиты
             </Typography>
             <Grid container spacing={2}>
-              <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
                 {contract.bank && (
                   <Typography variant="body1">
                     <strong>Банк:</strong> {contract.bank}
@@ -263,7 +263,7 @@ const ContractData: React.FC<ContractDataProps> = ({
         <Box mt={2}>
           <Grid container spacing={2}>
             {contract.passportMain && (
-              <Grid item xs={12} sm={4}>
+              <Grid size={{ xs: 12, sm: 4 }}>
                 <Typography variant="body2">
                   Фото главной страницы паспорта:
                 </Typography>
@@ -280,7 +280,7 @@ const ContractData: React.FC<ContractDataProps> = ({
               </Grid>
             )}
             {contract.passportRegistration && (
-              <Grid item xs={12} sm={4}>
+              <Grid size={{ xs: 12, sm: 4 }}>
                 <Typography variant="body2">
                   Фото страницы с регистрацией:
                 </Typography>
@@ -297,7 +297,7 @@ const ContractData: React.FC<ContractDataProps> = ({
               </Grid>
             )}
             {contract.passportWithPerson && (
-              <Grid item xs={12} sm={4}>
+              <Grid size={{ xs: 12, sm: 4 }}>
                 <Typography variant="body2">Фото с паспортом</Typography>
                 <img
                   src={`${ADMIN_SERVER_BASE}/api/downloadImage?key=${contract.passportWithPerson}`}
@@ -312,7 +312,7 @@ const ContractData: React.FC<ContractDataProps> = ({
               </Grid>
             )}
             {contract.signature && (
-              <Grid item xs={12} sm={4}>
+              <Grid size={{ xs: 12, sm: 4 }}>
                 <Typography variant="body2">Подпись:</Typography>
                 <img
                   src={`${ADMIN_SERVER_BASE}/api/downloadImage?key=${contract.signature}`}

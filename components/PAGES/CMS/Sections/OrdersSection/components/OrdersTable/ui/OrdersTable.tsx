@@ -30,12 +30,14 @@ const OrdersTable: React.FC = () => {
   const allOrders = serverOrdersResponse?.orderElements || [];
   const allOrdersSize = serverOrdersResponse?.size || 0;
 
-  const orders = isOrdersFiltersApplied
-    ? filteredOrders.orderElements
-    : allOrders;
-  const totalOrdersSize = isOrdersFiltersApplied
+  const orders = isOrdersFiltersApplied && filteredOrders
+  ? filteredOrders.orderElements
+  : allOrders;
+
+  const totalOrdersSize = isOrdersFiltersApplied && filteredOrders
     ? filteredOrders.size
     : allOrdersSize;
+
 
   const handleChangePage = (
     event: React.MouseEvent<HTMLButtonElement> | null,

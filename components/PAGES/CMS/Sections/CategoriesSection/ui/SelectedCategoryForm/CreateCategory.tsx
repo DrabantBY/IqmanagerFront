@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { Form, Formik } from 'formik';
 import * as Yup from 'yup';
 import { Button } from '@mui/material';
@@ -18,7 +17,8 @@ import FormicInputImage from '../../../../Shared/Formic/FormicInputImage';
 import FormikCheckBoxField from '../../../../Shared/Formic/FormikCheckboxField';
 import FormikSelectField from '../../../../Shared/Formic/FormikSelectField';
 import { LoaderSmall } from '../../../../../../UI/Loaders/LoaderSmall';
-import { Category } from '../../model/types/Category';
+import { Category, NewCategoryI } from '../../model/types/Category';
+import { useAppDispatch } from '../../../../../../../store/store';
 
 interface Props {
   setSelectedCategory: (arg: null | Category) => void;
@@ -52,7 +52,7 @@ const CategoryValidationSchema = Yup.object().shape({
 });
 
 const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [createCategory] = useCreateCategoryMutation();
   const [updateCategoryImage] = useUpdateCategoryImageMutation();
   const [setCategoryTemplate] = useSetCategoryTemplateMutation();
@@ -88,7 +88,7 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
     values: initialValuesType,
     { resetForm }: { resetForm: () => void },
   ) => {
-    const categoryValues = {
+    const categoryValues: NewCategoryI = {
       categoryNames: values.categoryNames,
       hidden: values.hidden,
       itsEnd: values.itsEnd,
@@ -107,12 +107,13 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
         );
       }
 
-      if (values.itsEnd && Boolean(values.template)) {
+      if (values.itsEnd && typeof values.template === 'number') {
         await setCategoryTemplate({
           categoryId: res,
           templateId: values.template,
         }).unwrap();
       }
+      
 
       if (values.isChild && values.idParent > 0) {
         await setCategoryRelationShip({

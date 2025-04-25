@@ -1,5 +1,4 @@
 import React from 'react';
-import { useDispatch } from 'react-redux';
 import { setPromoFormStatus } from '../../../../../../../../../../store/CMS/cmsSlice';
 import {
   useAddImageToPromoMutation,
@@ -10,6 +9,7 @@ import {
 import PromoForm from '../../PromoForm/PromoForm';
 import { addNotification } from '../../../../../../../../../../store/Notifications/notificationsSlice';
 import { FormikValues } from 'formik';
+import { useAppDispatch } from '../../../../../../../../../../store/store';
 
 const initialFormState = {
   name: '',
@@ -20,7 +20,7 @@ const initialFormState = {
 };
 
 function CreatePromo({ handleDialogClose }) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [addPromo] = useAddPromoMutation();
   const [addImageToPromo] = useAddImageToPromoMutation();
   const [addRulesToPromo] = useAddRulesToPromoMutation();

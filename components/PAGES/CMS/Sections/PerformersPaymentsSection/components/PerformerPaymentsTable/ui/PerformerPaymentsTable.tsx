@@ -35,10 +35,10 @@ const PerformerPaymentsTable: React.FC = () => {
   const allPayments = serverPerformerPaymentsResponse?.payments || [];
   const totalPaymentsSize = serverPerformerPaymentsResponse?.size || 0;
 
-  const payments = isPerformerPaymentsFiltersApplied
+  const payments = isPerformerPaymentsFiltersApplied && filteredPerformerPayments
     ? filteredPerformerPayments.payments || []
     : allPayments;
-  const totalPerformerPaymentsSize = isPerformerPaymentsFiltersApplied
+  const totalPerformerPaymentsSize = isPerformerPaymentsFiltersApplied && filteredPerformerPayments
     ? filteredPerformerPayments.size || 0
     : totalPaymentsSize;
 

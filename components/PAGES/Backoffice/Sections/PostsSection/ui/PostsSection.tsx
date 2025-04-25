@@ -8,7 +8,6 @@ import Button from '../../../../../UI/Buttons/Button';
 import { useState } from 'react';
 import { DeletePostForm } from '../../../../../NewPostForm/ui/DeletePostForm';
 import { addNotification } from '../../../../../../store/Notifications/notificationsSlice';
-import { useDispatch } from 'react-redux';
 import { TogglePublishStatusPostForm } from '../../../../../NewPostForm/ui/TogglePublishPostForm';
 import Pagination from '../../../../../UI/Pagination/Pagination';
 import { LoaderSmall } from '../../../../../UI/Loaders/LoaderSmall';

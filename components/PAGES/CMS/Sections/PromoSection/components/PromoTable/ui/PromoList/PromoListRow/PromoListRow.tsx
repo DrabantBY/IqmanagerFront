@@ -9,8 +9,8 @@ import {
   useDeletePromoMutation,
   useGetAllPromoQuery,
 } from '../../../api/PromoTableApi';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../../../../../../store/Notifications/notificationsSlice';
+import { useAppDispatch } from '../../../../../../../../../../store/store';
 
 interface PromoListRowProps {
   promo: PromoI;
@@ -18,7 +18,7 @@ interface PromoListRowProps {
 }
 
 const PromoListRow: React.FC<PromoListRowProps> = ({ promo, onClick }) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [deletePromo] = useDeletePromoMutation();
   const { refetch } = useGetAllPromoQuery();
 

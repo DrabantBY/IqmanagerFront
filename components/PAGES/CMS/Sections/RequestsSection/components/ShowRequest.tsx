@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 import {
   Dialog,
   DialogContent,
@@ -13,7 +13,7 @@ import {
   Tooltip,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { AppState } from '../../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../../store/store';
 import {
   useGetAdminsToControlRequestQuery,
   useLazyGetRequestByIdQuery,
@@ -25,7 +25,7 @@ import { ADMIN_SERVER_BASE } from '../../../../../../consts/url';
 import { addNotification } from '../../../../../../store/Notifications/notificationsSlice';
 
 const ShowRequest = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const cmsState = useSelector((state: AppState) => state.CMS);
   const openRequestId = cmsState.openRequestId;
   const [getRequestById, { data, isLoading, error }] =
@@ -51,6 +51,7 @@ const ShowRequest = () => {
   };
 
   const handleDownloadFile = useCallback(async () => {
+    if (!data) return;
     try {
       const response = await fetch(
         `${ADMIN_SERVER_BASE}/api/downloadPdf?key=${data.file}`,
@@ -131,21 +132,21 @@ const ShowRequest = () => {
                   Данные заявки
                 </Typography>
                 <Grid container spacing={3}>
-                  <Grid item xs={12} sm={4}>
+                  <Grid size={{xs: 12, sm: 4}}>
                     {data.id && (
                       <Typography variant="body1">
                         <strong>ID:</strong> {data.id}
                       </Typography>
                     )}
                   </Grid>
-                  <Grid item xs={12} sm={4}>
+                  <Grid size={{xs: 12, sm: 4}}>
                     {data.name && (
                       <Typography variant="body1">
                         <strong>Имя:</strong> {data.name}
                       </Typography>
                     )}
                   </Grid>
-                  <Grid item xs={12} sm={4}>
+                  <Grid size={{xs: 12, sm: 4}}>
                     {data.phone && (
                       <Typography variant="body1">
                         <strong>Телефон:</strong> {data.phone}
@@ -157,7 +158,7 @@ const ShowRequest = () => {
                 <Divider sx={{ my: 3 }} />
 
                 <Grid container spacing={3}>
-                  <Grid item xs={12} sm={4}>
+                  <Grid size={{xs: 12, sm: 4}}>
                     {data.control && (
                       <Typography variant="body1">
                         <strong>В работе у:</strong>{' '}
@@ -172,7 +173,7 @@ const ShowRequest = () => {
                       </Typography>
                     )}
                   </Grid>
-                  <Grid item xs={12} sm={4}>
+                  <Grid size={{xs: 12, sm: 4}}>
                     {data.dateOrder && (
                       <Typography variant="body1">
                         <strong>Дата обращения:</strong>{' '}
@@ -185,7 +186,7 @@ const ShowRequest = () => {
                 <Divider sx={{ my: 3 }} />
 
                 <Grid container spacing={1}>
-                  <Grid item xs={12} sm={12}>
+                  <Grid size={12}>
                     {data.comment && (
                       <Typography variant="body1">
                         <strong>Текст обращения:</strong> {data.comment}
@@ -194,7 +195,7 @@ const ShowRequest = () => {
                   </Grid>
 
                   {data.image && (
-                    <Grid item xs={12} sm={12}>
+                    <Grid size={12}>
                       <Typography variant="body1">
                         <strong>Изображение:</strong>
                       </Typography>
@@ -211,7 +212,7 @@ const ShowRequest = () => {
                     </Grid>
                   )}
                   {data.file && (
-                    <Grid item xs={12} sm={12}>
+                    <Grid size={12}>
                       <Typography variant="body1">
                         <strong>Файл:</strong>
                       </Typography>

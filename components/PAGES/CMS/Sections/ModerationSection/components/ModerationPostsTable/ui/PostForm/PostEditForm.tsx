@@ -14,7 +14,7 @@ import {
 } from '@mui/material';
 import RestoreIcon from '@mui/icons-material/Restore';
 import CloseIcon from '@mui/icons-material/Close';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
 import FormicInputImage from '../../../../../../Shared/Formic/FormicInputImage';
 import FormicTextField from '../../../../../../Shared/Formic/FormicTextField';
@@ -52,7 +52,7 @@ import {
   RateUpdate,
   StatusEnum,
 } from '../../model/types';
-import { AppState } from '../../../../../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../../../../../store/store';
 import { setIsPostStatusUpdatedWithFiltersApplied } from '../../../../../../../../../store/CMS/cmsSlice';
 import FormikSelectField from '../../../../../../Shared/Formic/FormikSelectField';
 import { ADMIN_SERVER_BASE } from '../../../../../../../../../consts/url';
@@ -94,7 +94,7 @@ const PostEditForm = ({
   refetch,
   handleDialogClose,
 }: PostFormProps) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const cmsState = useSelector((state: AppState) => state.CMS);
   const isPostsOnModerationFiltersApplied =
     cmsState.isPostsOnModerationFiltersApplied;
@@ -122,7 +122,7 @@ const PostEditForm = ({
     useGetPaymentTypeQuery();
   const { data: subcategories, isSuccess: isSuccessGetSubcategories } =
     useGetSubcategoriesQuery(
-      { id: post?.template },
+      { id: post?.template ?? 0 },
       { skip: isLoading || !post?.template },
     );
 
@@ -657,25 +657,25 @@ const PostEditForm = ({
         return (
           <Form onSubmit={handleSubmit} className="flex flex-col gap-3">
             <Grid container spacing={2}>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Typography variant="subtitle1" fontWeight="bold">
                   Информация о посте
                 </Typography>
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <FormicTextField name="id" label="ID" disabled />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <FormicTextField name="name" label="Название" />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <FormicTextField name="title" label="Описание" multiline />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <FormikSelectField
                   name="calendarType"
                   label="Тип календаря"
@@ -690,13 +690,13 @@ const PostEditForm = ({
                 />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Typography variant="subtitle1" fontWeight="bold">
                   Размещение в каталоге
                 </Typography>
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <FormikSelectField
                   name="template"
                   label={isLoadingTemplates ? 'Загрузка...' : 'Шаблон услуги:'}
@@ -711,13 +711,13 @@ const PostEditForm = ({
                 />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Typography variant="subtitle1" fontWeight="bold">
                   Подкатегории
                 </Typography>
               </Grid>
 
-              <Grid item container xs={12}>
+              <Grid size={12}>
                 {isSuccessGetSubcategories && subcategories?.length > 0 && (
                   <SubcategoryComponentAdmin
                     name="subcategory"
@@ -727,7 +727,7 @@ const PostEditForm = ({
                 )}
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <FormikSelectField
                   name="postType"
                   label={isLoadingPostTypes ? 'Загрузка...' : 'Тип объявления:'}
@@ -737,41 +737,41 @@ const PostEditForm = ({
                       label: 'Выберите тип объявления',
                       disabled: true,
                     },
-                    ...postTypes,
+                    ...(postTypes ?? []),
                   ]}
                 />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Typography variant="subtitle1" fontWeight="bold">
                   Регион предоставления услуги
                 </Typography>
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <FormicTextField name="country" label="Страна" />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <FormicTextField name="region" label="Регион" />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <FormicTextField name="city" label="Город" />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <FormicTextField name="address" label="Адрес" />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Typography variant="subtitle1" fontWeight="bold">
                   Статусы IQM
                 </Typography>
               </Grid>
 
-              <Grid container item xs={12} spacing={2} alignItems="center">
-                <Grid item>
+              <Grid container size={12} spacing={2} alignItems="center">
+                <Grid size={12}>
                   <FormControlLabel
                     control={
                       <Field
@@ -785,7 +785,7 @@ const PostEditForm = ({
                     label="Рекомендовано IQM"
                   />
                 </Grid>
-                <Grid item>
+                <Grid size={12}>
                   <FormControlLabel
                     control={
                       <Field
@@ -799,7 +799,7 @@ const PostEditForm = ({
                     label="Низкая цена"
                   />
                 </Grid>
-                <Grid item>
+                <Grid size={12}>
                   <FormControlLabel
                     control={
                       <Field
@@ -815,14 +815,15 @@ const PostEditForm = ({
                 </Grid>
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Typography variant="subtitle1" fontWeight="bold">
                   Главное фото поста
                 </Typography>
               </Grid>
 
+
               {initialValues.image && (
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <Box mt={2} display="flex" gap={2}>
                     <Box
                       key={initialValues.image}
@@ -874,7 +875,7 @@ const PostEditForm = ({
                 </Grid>
               )}
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <FormicInputImage
                   name="imageFile"
                   label="Изменить главное фото поста"
@@ -883,7 +884,7 @@ const PostEditForm = ({
                 />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Typography variant="subtitle1" fontWeight="bold">
                   Фото
                 </Typography>
@@ -891,10 +892,10 @@ const PostEditForm = ({
 
               {initialValues.imagesSet &&
                 initialValues.imagesSet.length > 0 && (
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <Grid container spacing={2}>
                       {initialValues.imagesSet.map((image) => (
-                        <Grid item xs={12} sm={6} key={image.id}>
+                        <Grid key={image.id} size={{ xs: 12, sm: 6 }}>
                           <Box
                             position="relative"
                             style={{
@@ -946,7 +947,7 @@ const PostEditForm = ({
                   </Grid>
                 )}
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12}}>
                 <FormicInputImage
                   name="images"
                   label="Добавить изображения"
@@ -955,38 +956,38 @@ const PostEditForm = ({
                 />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12}}>
                 <Typography variant="subtitle1" fontWeight="bold">
                   Ценовые характеристики
                 </Typography>
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12}}>
                 <FormikSelectField
                   name="paymentType"
                   label={isPaymentTypeLoading ? 'Загрузка...' : 'Тип оплаты:'}
                   options={[
                     { value: '', label: 'Выберите тип оплаты', disabled: true },
-                    ...paymentTypes,
+                    ...(paymentTypes ?? []),
                   ]}
                 />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12}}>
                 <FormicTextField name="currency" label="Валюта" disabled />
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12}}>
                 <FormicTextField name="price" label="Цена" />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12}}>
                 <Typography variant="subtitle1" fontWeight="bold">
                   Доставка
                 </Typography>
               </Grid>
 
               {initialValues.postType !== 'RENT' && (
-                <Grid item xs={12}>
+                 <Grid size={{ xs: 12}}>
                   <FormikSelectField
                     name="deliveryType"
                     label={
@@ -998,13 +999,13 @@ const PostEditForm = ({
                         label: 'Выберите тип доставки',
                         disabled: true,
                       },
-                      ...deliveryTypes,
+                      ...(deliveryTypes ?? []),
                     ]}
                   />
                 </Grid>
               )}
               {needToFixDeliveryPrice(values.deliveryType, values.postType) && (
-                <Grid item xs={12}>
+                 <Grid size={{ xs: 12}}>
                   <FormicTextField
                     name="priceForDeliveryFix"
                     label="Фиксированная цена за доставку"
@@ -1016,7 +1017,7 @@ const PostEditForm = ({
                 values.deliveryType,
                 values.postType,
               ) && (
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12}}>
                   <FormicTextField
                     name="priceForDeliveryKm"
                     label="Цена доставки за километр"
@@ -1024,17 +1025,17 @@ const PostEditForm = ({
                 </Grid>
               )}
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12}}>
                 <Typography variant="subtitle1" fontWeight="bold">
                   Видео
                 </Typography>
               </Grid>
 
               {initialValues.videoSet && initialValues.videoSet.length > 0 && (
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <Grid container spacing={2}>
                     {initialValues.videoSet.map((video, index) => (
-                      <Grid item xs={12} key={video.id}>
+                      <Grid size={12} key={video.id}>
                         <Box
                           border={1}
                           borderColor="grey.300"
@@ -1098,14 +1099,14 @@ const PostEditForm = ({
                 </Grid>
               )}
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <FormicTextField
                   name="video"
                   label="Добавить URL нового видео"
                 />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Typography variant="subtitle1" fontWeight="bold">
                   Файлы
                 </Typography>
@@ -1114,10 +1115,10 @@ const PostEditForm = ({
               {initialValues &&
                 initialValues.pdfSet &&
                 initialValues.pdfSet.length > 0 && (
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <Grid container spacing={2}>
                       {initialValues.pdfSet.map((pdf, index) => (
-                        <Grid item xs={12} key={pdf.id}>
+                        <Grid size={12} key={pdf.id}>
                           <Box
                             border={1}
                             borderColor="grey.300"
@@ -1192,18 +1193,18 @@ const PostEditForm = ({
                     </Grid>
                   </Grid>
                 )}
-              <Grid item alignItems="center" justifyContent="center">
+              <Grid size={12} alignItems="center" justifyContent="center">
                 <FormicInputTextFile name="pdfFiles" multiple={true} />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Typography variant="subtitle1" fontWeight="bold">
                   Статус поста
                 </Typography>
               </Grid>
 
               {!hasContract && (
-                <Grid item xs={12} display="flex" alignItems="center">
+                <Grid size={12} display="flex" alignItems="center">
                   <WarningIcon color="warning" />
                   <Typography
                     color="warning.main"
@@ -1216,7 +1217,7 @@ const PostEditForm = ({
                 </Grid>
               )}
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <FormikSelectField
                   name="status"
                   label="Выберите статус поста"
@@ -1231,7 +1232,7 @@ const PostEditForm = ({
                 />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Typography variant="subtitle1" fontWeight="bold">
                   Дополнительные сведения
                 </Typography>
@@ -1239,7 +1240,7 @@ const PostEditForm = ({
 
               {values.postType !== 'PRODUCT' && (
                 <>
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <FormicNumberField
                       name="conditions.minTime"
                       label="Минимальное время (в часах):"
@@ -1249,7 +1250,7 @@ const PostEditForm = ({
                     />
                   </Grid>
 
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <FormicNumberField
                       name="conditions.maxTime"
                       label="Максимальное время (в часах):"
@@ -1263,7 +1264,7 @@ const PostEditForm = ({
 
               {values.paymentType === 'PEOPLE' && (
                 <>
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <FormicNumberField
                       name="conditions.minPerson"
                       label="Минимальное количество человек:"
@@ -1273,7 +1274,7 @@ const PostEditForm = ({
                     />
                   </Grid>
 
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <FormicNumberField
                       name="conditions.maxPerson"
                       label="Максимальное количество человек:"
@@ -1286,7 +1287,7 @@ const PostEditForm = ({
               )}
 
               {needRadius(values.deliveryType) && (
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <FormicNumberField
                     name="conditions.radius"
                     label="Радиус доставки (км)"
@@ -1295,7 +1296,7 @@ const PostEditForm = ({
               )}
 
               {values.paymentType === 'HOURS_AND_FIX' && (
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <FormicNumberField
                     name="conditions.additionalPrice"
                     label="Дополнительная цена за час:"
@@ -1305,7 +1306,7 @@ const PostEditForm = ({
 
               {values.extra && values.extra.length > 0 && (
                 <>
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <Typography variant="subtitle1" fontWeight="bold">
                       Тарифы и услуги
                     </Typography>
@@ -1313,7 +1314,7 @@ const PostEditForm = ({
 
                   {values.extra.map((opt, index) => (
                     <React.Fragment key={opt.id}>
-                      <Grid item xs={12}>
+                     <Grid size={12}>
                         {values.extra[index].type ===
                         ExtraTypesEnum.SELECT_SINGLE ? (
                           <Typography fontWeight="bold">Тарифы</Typography>
@@ -1322,7 +1323,7 @@ const PostEditForm = ({
                         )}
                       </Grid>
 
-                      <Grid item xs={12}>
+                      <Grid size={12}>
                         <FormikSelectField
                           name={`extra.${index}.type`}
                           label="Вариант тарифа или услуги"
@@ -1338,19 +1339,18 @@ const PostEditForm = ({
                       </Grid>
 
                       {opt.ratesAndServices.map((rate, rateIndex) => (
-                        <Grid item xs={12} container key={rate.id}>
+                        <Grid container key={rate.id}>
                           <Grid
-                            item
-                            xs={12}
+                            size={12}
                             className="border p-3 rounded-lg shadow-sm hover:shadow-md transition-shadow"
-                            style={{
+                            sx={{
                               backgroundColor: deletedRates.includes(rate.id)
                                 ? 'gray'
                                 : 'transparent',
                             }}
                           >
                             {rate.image && (
-                              <Grid item xs={12} paddingBottom={5}>
+                              <Grid size={{ xs: 12 }} sx={{ pb: 5 }}>
                                 <Box mt={2} display="flex" gap={2}>
                                   <Box
                                     key={rate.image}
@@ -1411,24 +1411,23 @@ const PostEditForm = ({
                             )}
 
                             <Grid
-                              item
-                              xs={12}
                               container
                               spacing={3}
                               alignItems="center"
-                              style={{
+                              size={12}
+                              sx={{
                                 position: 'relative',
                                 borderRadius: '8px',
-                                paddingBottom: '10px',
+                                pb: '10px',
                               }}
                             >
-                              <Grid item xs={6}>
+                              <Grid size={{ xs: 6 }}>
                                 <FormicTextField
                                   name={`extra.${index}.ratesAndServices.${rateIndex}.name`}
                                   label="Название тарифа (услуги)"
                                 />
                               </Grid>
-                              <Grid item xs={5}>
+                              <Grid size={{ xs: 5 }}>
                                 <FormicNumberField
                                   name={`extra.${index}.ratesAndServices.${rateIndex}.price`}
                                   label="Цена"
@@ -1465,8 +1464,7 @@ const PostEditForm = ({
                                 </IconButton>
                               </Tooltip>
                             </Grid>
-
-                            <Grid item xs={12} marginTop={3}>
+                            <Grid size={{ xs: 12, md: 6 }}>
                               <FormicInputImage
                                 name={`extra.${index}.ratesAndServices.${rateIndex}.imageFile`}
                                 label="Добавить фото"

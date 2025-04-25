@@ -58,10 +58,11 @@ const PostsMenu = ({
   const [date, setDate] = useState<string | null>(null);
 
   useEffect(() => {
-    if (width >= 768) {
+    if (width !== undefined && width >= 768) {
       setShowMobileMenu(false);
     }
   }, [width, setShowMobileMenu]);
+  
 
   return (
     <div className="flex flex-col gap-y-2">

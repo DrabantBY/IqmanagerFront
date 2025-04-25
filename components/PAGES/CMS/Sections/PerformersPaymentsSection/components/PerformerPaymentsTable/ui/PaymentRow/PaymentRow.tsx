@@ -1,5 +1,4 @@
 import TableCell from '@mui/material/TableCell';
-import { useDispatch } from 'react-redux';
 import { setOpenTransactionId } from '../../../../../../../../../store/CMS/cmsSlice';
 import {
   Visibility,
@@ -17,6 +16,7 @@ import {
   useMakePaidToPerfMutation,
 } from '../../api/PerformerPaymentsApi';
 import { LoaderMain } from '../../../../../../../../UI/Loaders/LoaderMain';
+import { useAppDispatch } from '../../../../../../../../../store/store';
 
 interface ClientPaymentRowPropsI {
   payment: PaymentPerformerI;
@@ -30,7 +30,7 @@ enum PaymentStatus {
 }
 
 function PaymentRow({ payment, refetch }: ClientPaymentRowPropsI) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [isLoading, setIsLoading] = useState(false);
   const [makePaidToPerf] = useMakePaidToPerfMutation();
   const [addPayToPerfPDF] = useAddPayToPerfPDFMutation();
@@ -147,7 +147,11 @@ function PaymentRow({ payment, refetch }: ClientPaymentRowPropsI) {
     <>
       <TableCell>{payment.orderId ?? ''}</TableCell>
       <TableCell>{payment.orderName ?? ''}</TableCell>
-      <TableCell>{payment.dateOrder ?? ''}</TableCell>
+      <TableCell>
+        {payment.dateOrder instanceof Date
+          ? payment.dateOrder.toLocaleDateString()
+          : payment.dateOrder ?? ''}
+      </TableCell>
       <TableCell>{payment.fullNamePerformer ?? ''}</TableCell>
       <TableCell>{payment.price ?? ''}</TableCell>
       <TableCell>{payment.isRated ?? ''}</TableCell>

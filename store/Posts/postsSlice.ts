@@ -42,13 +42,15 @@ interface Coords {
 
 type PostsByCategoryIdType = {
   postsList?: Post[];
-  currentCategoryName: string;
-  postsNumber?: number;
+  currentCategoryName: string | null;
+  postsNumber?: number | null;
   loading: boolean;
   error: string | null;
   breadcrumbData: BreadcrumbEntry[];
   currentId: number;
 };
+
+
 
 interface PostsState {
   [id: number]: PostsByCategoryIdType;
@@ -221,8 +223,8 @@ export const fetchPosts =
         method: 'GET',
         credentials: 'include',
       });
-      const nameFromHeader = await Buffer.from(
-        dataRes.headers.get('category'),
+      const nameFromHeader = Buffer.from(
+        dataRes.headers.get('category') ?? '',
         'base64',
       ).toString('utf-8');
       const data = await dataRes.json();

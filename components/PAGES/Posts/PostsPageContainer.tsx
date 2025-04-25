@@ -43,7 +43,7 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
   )();
 
   const linkForSubmit = useCallback(() => {
-    const url = `/posts/${pageOptions.id}/0?order=${encodeURIComponent(pageOptions.sorting)}&perPage=${pageOptions.postsPerPage}${linkRegion}`;
+    const url = `/posts/${pageOptions.id}/0?order=${encodeURIComponent(pageOptions.sorting ?? '')}&perPage=${pageOptions.postsPerPage}${linkRegion}`;
     return url;
   }, [
     linkRegion,
@@ -58,7 +58,7 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
   }, [linkPriceRating, pageOptions.id, pageOptions.postsPerPage])();
 
   const linkForPagination = useCallback(() => {
-    const url = `/posts/${pageOptions.id}/page?perPage=${pageOptions.postsPerPage}&order=${encodeURIComponent(pageOptions.sorting)}${linkPriceRating}${linkRegion}`;
+    const url = `/posts/${pageOptions.id}/page?perPage=${pageOptions.postsPerPage}&order=${encodeURIComponent(pageOptions.sorting ?? '')}${linkPriceRating}${linkRegion}`;
     return url;
   }, [
     linkPriceRating,
@@ -93,9 +93,9 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
   const { width } = useWindowSize();
 
   useEffect(() => {
-    if (width >= 768 && showMobileMenu) {
+    if (width !== undefined && width >= 768 && showMobileMenu) {
       setShowMobileMenu(false);
-    }
+    }    
   }, [width, showMobileMenu]);
 
   if (!posts) {
@@ -119,7 +119,7 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
             origin="CATEGORIES_PAGE"
           />
         }
-        title={posts.currentCategoryName}
+        title={posts.currentCategoryName ?? ''}
         bannerClassName='bg-[url("/assets/redesigned/banners/category_banner.png")] bg-cover bg-center bg-no-repeat md:py-[100px] md:px-[120px] sm:py-[73px] sm:px-[45px] sm:rounded-iqM md:rounded-iqL lg:rounded-iqXl'
       />
 
@@ -130,7 +130,7 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
             <div className="flex gap-x-2 items-start relative md:flex-row sm:flex-col-reverse gap-y-2">
               <PostsMenu
                 pageOptions={pageOptions}
-                linkForReset={resetLink}
+                linkForReset={resetLink ?? ''}
                 linkForSubmit={linkForSubmit}
                 menuMode="DESKTOP"
                 setShowMobileMenu={setShowMobileMenu}
@@ -138,7 +138,7 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
               <Parameters
                 linkForSorting={linkForSorting}
                 setShowMobileMenu={setShowMobileMenu}
-                sorting={pageOptions.sorting}
+                sorting={pageOptions.sorting ?? 'none'}
                 pageOptions={pageOptions}
               />
             </div>
@@ -154,7 +154,14 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
           </div>
           <div className="flex flex-col items-center sm:gap-y-[48px] md:gap-y-[38px] lg:gap-y-[80px] xl:gap-y-[100px]">
             {posts.postsList && posts.postsList.length > 0 && (
-              <PostCardsContainer categoryId={id} posts={posts} />
+              <PostCardsContainer
+              categoryId={id}
+              posts={{
+                ...posts,
+                postsNumber: posts.postsNumber ?? undefined,
+              }}
+            />
+            
             )}
             {posts.postsList && posts.postsList.length === 0 && (
               <ErrorContainer
@@ -169,7 +176,7 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
                 currentPage={pageOptions.currentPage}
                 linkForPagination={linkForPagination}
                 postsPerPage={pageOptions.postsPerPage}
-                numPosts={posts.postsNumber}
+                numPosts={posts.postsNumber ?? 0}
                 decrementPageBy={1}
               />
             )}

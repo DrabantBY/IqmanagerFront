@@ -18,7 +18,7 @@ export const Modal: FC<ModalProps> = (props) => {
       <Dialog
         as="div"
         className="fixed inset-0 z-50 overflow-y-auto "
-        onClose={onClose}
+        onClose={() => onClose?.()}
       >
         <div className="fixed inset-0 bg-black opacity-40" aria-hidden="true" />
         <div className="min-h-screen sm:px-4 text-center">

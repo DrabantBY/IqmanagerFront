@@ -11,7 +11,7 @@ import {
   ExtraTypesEnum,
 } from '../../../../store/Posts/postByIdSlice';
 import { setSelectedEventExtraById } from '../../../../store/SelectedEvent/selectedEventSlice';
-import { AppState } from '../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../store/store';
 import { CurrencyEnum } from '../../../../utils/currency/getCurrencyIcon';
 import ExtraCard from '../Components/ExtraCard';
 
@@ -23,7 +23,7 @@ interface Props {
 
 const ExtrasContainer = ({ extra, postCurrency }: Props) => {
   const selectedEvent = useSelector((state: AppState) => state.selectedEvent);
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const checkTariff = useCallback(() => {
     if (extra.type === ExtraTypesEnum.SELECT_SINGLE) {
@@ -78,7 +78,7 @@ const ExtrasContainer = ({ extra, postCurrency }: Props) => {
     toggleTranslate,
     isLoading,
     shouldTranslate,
-  } = useTranslate(extra.title, null, router.locale);
+  } = useTranslate(extra.title, '', router.locale ?? 'ru');
 
   return (
     <div className="flex flex-col gap-y-6">

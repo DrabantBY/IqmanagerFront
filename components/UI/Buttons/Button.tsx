@@ -44,7 +44,7 @@ const Button = ({
       disabled={disabled}
       onClick={onClick}
       className={clsx(
-        { [overwriteBtnStyle]: overwriteBtnStyle },
+        overwriteBtnStyle,
         {
           'pointer-events-none disabled:bg-white disabled:text-iqGray bg-none':
             disabled && style === 'PRIMARY',
@@ -63,7 +63,7 @@ const Button = ({
         },
         'group',
         className,
-      )}
+      )}      
     >
       {style === 'FANCY' && <div className="btnOverlay"></div>}
       {style === 'PRIMARY' && <div className="btnOverlayPrimary"></div>}

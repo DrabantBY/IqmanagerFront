@@ -32,7 +32,7 @@ const Posts = (props: Props) => {
       <Head>
         <title>IQmanager</title>
       </Head>
-      <PostsPageContainer id={pageData.id} pageOptions={pageData} />
+      <PostsPageContainer id={pageData.id ?? 0} pageOptions={pageData} />
     </>
   );
 };
@@ -59,9 +59,15 @@ interface Props {
 
 export default connect((state: AppState) => state)(Posts);
 
-const parseURLQuery = (query: string | string[], fallback = '') => {
-  return query ? (typeof query === 'string' ? query : query[0]) : fallback;
+const parseURLQuery = (query: string | string[] | undefined, fallback = '') => {
+  return typeof query === 'string'
+    ? query
+    : Array.isArray(query)
+      ? query[0] || fallback
+      : fallback;
 };
+
+
 
 export const getServerSideProps = wrapper.getServerSideProps(
   (store) =>
@@ -162,7 +168,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 
       return {
         props: {
-          ...(await serverSideTranslations(locale, [
+          ...(await serverSideTranslations(locale ?? 'ru', [
             'common',
             'header',
             'footer',

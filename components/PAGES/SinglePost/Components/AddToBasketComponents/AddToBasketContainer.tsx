@@ -2,7 +2,7 @@
 import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { toggleModalOn } from '../../../../../store/Modal/modalSlice';
 import {
   ExtraTypesEnum,
@@ -13,7 +13,7 @@ import {
   selectedEventSlice,
   setSelectedEventId,
 } from '../../../../../store/SelectedEvent/selectedEventSlice';
-import { AppState } from '../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../store/store';
 import { formatPrice } from '../../../../../utils/strings/formatPrice';
 import { LocalesEnum } from '../../../../Modal/LanguageAndLocation/LanguageSelection';
 import NewOrderModal from '../../../../Modal/OrderModal/OrderModal';
@@ -28,7 +28,7 @@ interface Props {
 const AddToBasketContainer = ({ post }: Props) => {
   const { t } = useTranslation('singlepost');
   const locale = useRouter().locale;
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const selectedEvent = useSelector((state: AppState) => state.selectedEvent);
   const role = useSelector((state: AppState) => state.header.data.role);

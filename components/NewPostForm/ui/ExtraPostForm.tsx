@@ -129,7 +129,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
       key: 'ratesAndServices',
       value: {
         ...formFields.ratesAndServices,
-        [tempId]: { name: '', price: 0, image: null },
+        [tempId]: { name: '', price: 0, image: undefined },
       },
     });
     setIsVisibleExtra(true);
@@ -173,7 +173,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
         ...formFields.ratesAndServices,
         [key]: {
           ...formFields.ratesAndServices[key],
-          image: null,
+          image: undefined,
         },
       },
     });

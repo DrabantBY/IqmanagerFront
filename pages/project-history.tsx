@@ -55,7 +55,6 @@ const AboutUs = (props: { markdown: string }) => {
                       'w-full h-full bg-slate-100  overflow-hidden rounded-iqXL',
                     )}
                     src="https://www.youtube.com/embed/cfiZyG8SNEI"
-                    placeholder={`/assets/dummyAssets/post0.jpg`}
                     frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen

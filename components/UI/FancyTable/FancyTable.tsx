@@ -6,7 +6,7 @@ export interface ITableEntry {
   values: string[];
 }
 export const FancyTable = ({
-  tableHeader = null,
+  tableHeader,
   data,
   compact = false,
   noBold = false,

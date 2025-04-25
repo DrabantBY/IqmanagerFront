@@ -1,8 +1,8 @@
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import CardContent, {
   CardContentDataInterface,
 } from './components/CardContent';
-import { AppState } from '../../../store/store';
+import { AppState, useAppDispatch } from '../../../store/store';
 import Button from '../Buttons/Button';
 import {
   selectedEventSlice,
@@ -25,7 +25,7 @@ interface Props {
 }
 
 const PreviewCard = ({ parentData, categoryId }: Props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const { setIsOrderDrawerOpen, setOrderDrawerChildren } =
     useOrderDrawerActions();
@@ -71,7 +71,6 @@ const PreviewCard = ({ parentData, categoryId }: Props) => {
   const { handleLikeClick } = useLikeButton();
 
   const formattedData: CardContentDataInterface = (() => {
-    if (parentData) {
       return {
         currency: parentData.currency,
         id: parentData.id,
@@ -86,8 +85,6 @@ const PreviewCard = ({ parentData, categoryId }: Props) => {
         zipImage: parentData.zipImage,
         paymentType: parentData.paymentType,
       };
-    }
-    return null;
   })();
   return (
     <>

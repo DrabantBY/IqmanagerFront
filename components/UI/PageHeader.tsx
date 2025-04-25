@@ -22,7 +22,8 @@ const PageHeader = ({
 }: Props) => {
   const { t } = useTranslation('common');
 
-  let mainCategory: string;
+  let mainCategory: string | undefined = undefined;
+
   if (categoryTree) {
     mainCategory = formatData(t('categories'), categoryTree)[1][0];
   }
@@ -37,9 +38,11 @@ const PageHeader = ({
             'flex sm:flex-col md:flex-row items-baseline w-full mb-4',
           )}
         >
-          <h2 className="bigTitle text-white xl:max-w-[593px] md:max-w-[478px] sm:max-w-[231px] text-center mx-auto">
-            {mainCategory}
-          </h2>
+          {mainCategory && (
+            <h2 className="bigTitle text-white xl:max-w-[593px] md:max-w-[478px] sm:max-w-[231px] text-center mx-auto">
+              {mainCategory}
+            </h2>
+          )}
         </div>
       )}
       <div className="breadcrumb__container w-full">

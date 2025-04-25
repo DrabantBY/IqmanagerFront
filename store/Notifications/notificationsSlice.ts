@@ -29,31 +29,24 @@ export const notificationsSlice = createSlice({
 
   reducers: {
     addNotification: (state, action: IAddNotification) => {
-      // state.data = action.payload.data
-      //   ? [...state.data, action.payload.data]
-      //   : state.data;
-      if (state.data.length > 0) {
-        if (
-          state.data.filter(
-            (item) => item.message === action.payload.data?.message,
-          )
-        ) {
-          state.data = state.data.slice();
-        } else {
-          state.data = [...state.data, action.payload.data];
+      const newNotification = action.payload.data;
+      if (newNotification) {
+        const alreadyExists = state.data.some(
+          (item) => item.message === newNotification.message,
+        );
+        if (!alreadyExists) {
+          state.data.push(newNotification);
         }
-      } else {
-        state.data = [...state.data, action.payload.data];
       }
       state.error = action.payload.error;
     },
     removeNotification: (state, action: IAddNotification) => {
-      // ...state,
-      state.data = action.payload.data
-        ? state.data.filter(
-            (item) => item.message !== action.payload.data.message,
-          )
-        : state.data;
+      const notificationToRemove = action.payload.data;
+      if (notificationToRemove) {
+        state.data = state.data.filter(
+          (item) => item.message !== notificationToRemove.message,
+        );
+      }
       state.error = action.payload.error;
     },
   },
@@ -72,6 +65,7 @@ export const notificationsSlice = createSlice({
     });
   },
 });
+
 
 export const addNotification =
   (message: NotificationItem): AppThunk =>

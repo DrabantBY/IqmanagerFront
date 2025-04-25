@@ -33,7 +33,7 @@ export const BackOficceDataCard = ({
           {item.children && item.children}
         </div>
       ))}
-      {deleteEvent && !disableDelete && (
+      {deleteEvent && !disableDelete && id && (
         <CloseIcon
           onClick={() => deleteEvent(id)}
           className="absolute top-3 right-6 cursor-pointer text-iqGray hover:text-iqDarkGradientColor transition-colors duration-200"

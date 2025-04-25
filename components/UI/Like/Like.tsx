@@ -19,8 +19,10 @@ export const Like: React.FC<LikeProps> = ({
         'w-10 h-10 bg-iqBg group hover:bg-iqPurple rounded-full flex shrink-0 items-center justify-center cursor-pointer transition-all',
       )}
       onClick={() => {
-        handleLikeClick(id);
-      }}
+        if (handleLikeClick && typeof id === 'number') {
+          handleLikeClick(id);
+        }
+      }}      
     >
       <HeartIcon
         width={20}

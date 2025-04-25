@@ -341,9 +341,13 @@ export const fetchHeaderData =
       );
       // if login failed, it means user is not logged in, so header data get updated from localStorage:
       if (!isServer) {
-        dispatch(setFavoritesIds(getLsFavoritesIds()));
-        dispatch(setBasketIds(getLSBasketIds()));
+        const favorites = getLsFavoritesIds() ?? [];
+        const basket = getLSBasketIds() ?? [];
+        
+        dispatch(setFavoritesIds(favorites));
+        dispatch(setBasketIds(basket));
       }
+      
     }
   };
 

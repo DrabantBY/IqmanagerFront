@@ -24,15 +24,13 @@ const Posters = () => {
   const [showImagesModal, setShowImagesModal] = useState(false);
   const [selectedImage, setSelectedImage] = useState(0);
 
-  let images: ImageType[];
-  if (data) {
-    images = data.map((item) => {
-      return {
-        id: item.id,
-        path: item.path,
-      };
-    });
-  }
+  const images: ImageType[] = data
+  ? data.map((item) => ({
+      id: item.id,
+      path: item.path,
+    }))
+  : [];
+
 
   return (
     <>

@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
 import {
   addFavoriteId,
   removeFavoriteId,
 } from '../../store/HeaderData/headerSlice';
 import { addNotification } from '../../store/Notifications/notificationsSlice';
-import { AppState } from '../../store/store';
+import { AppState, useAppDispatch } from '../../store/store';
 import { useLSFavorites } from '../lsFavorites/LSFavorites';
 import { checkLocalStorage } from '../useCheckLocalStorage';
 
@@ -19,7 +19,7 @@ export const useLikeButton = () => {
     (state: AppState) => state.header.data.favoritesIds,
   );
   const { getLsFavoritesIds, setLsFavoritesIds } = useLSFavorites();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   // ONLINE LOGIC
   const likeLoggedIn = (id: number) => {
@@ -82,15 +82,19 @@ export const useLikeButton = () => {
 
   // OFFLINE LOGIC
   const likeLoggedOut = (id: number) => {
-    setLsFavoritesIds([...getLsFavoritesIds(), id]);
+    const currentFavorites = getLsFavoritesIds() ?? [];
+    setLsFavoritesIds([...currentFavorites, id]);
     dispatch(addFavoriteId(id));
   };
+
   const dislikeLoggedOut = (id: number) => {
-    setLsFavoritesIds(getLsFavoritesIds().filter((i) => i !== id));
+    const currentFavorites = getLsFavoritesIds() ?? [];
+    setLsFavoritesIds(currentFavorites.filter((i) => i !== id));
     dispatch(removeFavoriteId(id));
   };
 
   const handleLikeClick = (id: number) => {
+    const favIds = favoritesIds ?? [];
     if (isLoggedIn) {
       if (favoritesIds.includes(id)) {
         dislikeLoggedIn(id);

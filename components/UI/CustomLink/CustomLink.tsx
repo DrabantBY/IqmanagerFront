@@ -13,7 +13,10 @@ export const CustomLink: FC<CustomLinkProps> = forwardRef<
   HTMLAnchorElement,
   CustomLinkProps
 >(function CustomLink(props, ref) {
-  const { href, children, className, ...rest } = props;
+  const { href, children, className, onClick, ...rest } = props;
+
+  if (!href) return null;
+
   return (
     <Link
       href={href}
@@ -21,7 +24,7 @@ export const CustomLink: FC<CustomLinkProps> = forwardRef<
       ref={ref}
       {...rest}
       className={className}
-      onClick={props.onClick}
+      onClick={onClick}
     >
       {children}
     </Link>

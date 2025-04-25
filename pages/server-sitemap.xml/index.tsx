@@ -1,33 +1,27 @@
-// pages/server-sitemap.xml/index.tsx
-
-import { getServerSideSitemap, ISitemapField } from 'next-sitemap';
-import { GetServerSideProps } from 'next';
+import { getServerSideSitemapLegacy, ISitemapField } from 'next-sitemap';
 import { Category } from '../../store/Categories/categoriesSlice';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
 
-// Default export to prevent next.js errors
-export default function Sitemap() {
-  <></>;
-}
-
-export const getServerSideProps: GetServerSideProps = async (ctx) => {
+export const getServerSideProps = async (ctx) => {
   const allCategories: Category[] = await fetchAllCats();
   const catUrls = await getCategoriesWithCatsWithin(allCategories);
   const postsListUrls = await getPostsLists(allCategories);
   const individualPosts: string[] = await getSinglePostsList();
 
   const allUrls = [...catUrls, ...postsListUrls, ...individualPosts];
-  const fields: ISitemapField[] = allUrls.map((url) => {
-    return {
-      loc: url,
-      lastmod: new Date().toISOString(),
-      changefreq: 'daily',
-      priority: 0.7,
-    };
-  });
+  const fields: ISitemapField[] = allUrls.map((url) => ({
+    loc: url,
+    lastmod: new Date().toISOString(),
+    changefreq: 'daily',
+    priority: 0.7,
+  }));
 
-  return getServerSideSitemap(ctx, fields);
+  return getServerSideSitemapLegacy(ctx, fields);
 };
+
+export default function Sitemap() {
+  return null; 
+}
 
 const getSinglePostsList = async () => {
   const list: string[] = [];

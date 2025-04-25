@@ -10,7 +10,7 @@ export interface GeolocationState {
     accuracy?: number;
   };
   userLocation: LocationType;
-  routeDistance?: number;
+  routeDistance?: number | null;
 }
 
 export interface IGeolocationAction {

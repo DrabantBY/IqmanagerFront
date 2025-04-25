@@ -1,9 +1,8 @@
-// TRANSLATION DONE
 import { DocumentTextIcon, PlusIcon } from '@heroicons/react/outline';
 import clsx from 'clsx';
 import { useRouter } from 'next/router';
 import { memo, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useTranslate } from '../../../../hooks/useTranslate';
 import {
   ExtraType,
@@ -13,11 +12,12 @@ import {
 } from '../../../../store/Posts/postByIdSlice';
 import '../../../../store/SelectedEvent/selectedEventSlice';
 import { setSelectedEventExtraById } from '../../../../store/SelectedEvent/selectedEventSlice';
-import { AppState } from '../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../store/store';
 import { CurrencyEnum } from '../../../../utils/currency/getCurrencyIcon';
 import { formatPrice } from '../../../../utils/strings/formatPrice';
 import { ImagesModal } from '../../../ImagesModal/ImagesModal';
 import { LocalesEnum } from '../../../Modal/LanguageAndLocation/LanguageSelection';
+
 interface Props {
   item: RatesAndServicesType;
   mode: ExtraTypesEnum;
@@ -25,6 +25,7 @@ interface Props {
   postCurrency: CurrencyEnum;
   showTranslation: boolean;
 }
+
 const ExtraCard = ({
   item,
   extra,
@@ -32,38 +33,31 @@ const ExtraCard = ({
   postCurrency,
   showTranslation,
 }: Props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const selectedEvent = useSelector((state: AppState) => state.selectedEvent);
-  const locale = useRouter().locale;
+  const router = useRouter();
+  const locale = router.locale;
+
   const extraSelected = () => {
-    const selectedExtraIds = [];
+    const selectedExtraIds: (number | undefined)[] = [];
     selectedEvent.extras.forEach((largeExtra) => {
       largeExtra.ratesAndServices?.forEach((extra) => {
         selectedExtraIds.push(extra?.id);
       });
     });
-    if (selectedExtraIds.includes(item.id)) {
-      return true;
-    }
-    return false;
+    return selectedExtraIds.includes(item.id);
   };
 
   const [showImagesModal, setShowImagesModal] = useState(false);
-  const [images, setImages] = useState<ImageType[]>([{ id: null, path: null }]);
+  const [images, setImages] = useState<ImageType[]>([]);
   const [selectedImage, setSelectedImage] = useState(0);
 
   const handleSelect = () => {
     if (mode === ExtraTypesEnum.SELECT_MULTIPLE) {
       if (!extraSelected()) {
         const newRatesAndServices = () => {
-          if (
-            selectedEvent.extras.filter((item) => item.id === extra.id)
-              .length === 0
-          ) {
-            return [];
-          }
-          return selectedEvent.extras.find((item) => item.id === extra.id)
-            .ratesAndServices;
+          const extraItem = selectedEvent.extras.find((item) => item.id === extra.id);
+          return extraItem?.ratesAndServices ?? [];
         };
         dispatch(
           setSelectedEventExtraById(
@@ -75,7 +69,7 @@ const ExtraCard = ({
                 ...newRatesAndServices(),
                 {
                   id: item.id,
-                  image: item.image,
+                  image: item.image ?? '',
                   name: item.name,
                   price: item.price,
                 },
@@ -85,15 +79,16 @@ const ExtraCard = ({
           ),
         );
       } else {
+        const extraItem = selectedEvent.extras.find((item) => item.id === extra.id);
         dispatch(
           setSelectedEventExtraById(
             {
               id: extra.id,
               title: extra.title,
               type: extra.type,
-              ratesAndServices: selectedEvent.extras
-                .find((item) => item.id === extra.id)
-                .ratesAndServices.filter((extra) => extra.id !== item.id),
+              ratesAndServices: extraItem?.ratesAndServices?.filter(
+                (extra) => extra.id !== item.id,
+              ) ?? [],
             },
             extra.id,
           ),
@@ -109,7 +104,7 @@ const ExtraCard = ({
             ratesAndServices: [
               {
                 id: item.id,
-                image: item.image,
+                image: item.image ?? '',
                 name: item.name,
                 price: item.price,
               },
@@ -121,14 +116,14 @@ const ExtraCard = ({
     }
   };
 
-  const router = useRouter();
   const { value, toggleTranslate } = useTranslate(
     item.name,
-    null,
-    router.locale,
+    '',
+    router.locale ?? 'ru',
   );
+
   useEffect(() => {
-    toggleTranslate(showTranslation ? true : false);
+    toggleTranslate(showTranslation);
   }, [showTranslation, toggleTranslate]);
 
   return (
@@ -154,13 +149,13 @@ const ExtraCard = ({
               <div
                 onClick={(e) => {
                   e.stopPropagation();
-                  setImages([{ id: 0, path: item.image }]);
+                  setImages([{ id: 0, path: item.image ?? '' }]);
                   setSelectedImage(0);
                   setShowImagesModal(true);
                 }}
-                className="border-indigo-900/20 hover:bg-slate-100 h-8 w-8 border-2 rounded-full  flex shrink-0 items-center justify-center overflow-hidden"
+                className="border-indigo-900/20 hover:bg-slate-100 h-8 w-8 border-2 rounded-full flex shrink-0 items-center justify-center overflow-hidden"
               >
-                <DocumentTextIcon className=" h-5 w-5 outline-white" />
+                <DocumentTextIcon className="h-5 w-5 outline-white" />
               </div>
             )}
             <div

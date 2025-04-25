@@ -2,6 +2,7 @@ import { createApi } from '@reduxjs/toolkit/query/react';
 import { fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { HYDRATE } from 'next-redux-wrapper';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
+import type { AnyAction } from 'redux'; 
 
 export const clientApi = createApi({
   reducerPath: 'clientApi',
@@ -10,9 +11,9 @@ export const clientApi = createApi({
     credentials: 'include',
   }),
   extractRehydrationInfo(action, { reducerPath }) {
-    if (action.type === HYDRATE) {
-      return action.payload[reducerPath];
+    if ((action as AnyAction).type === HYDRATE) {
+      return (action as any).payload?.[reducerPath];
     }
   },
-  endpoints: () => ({}),
+  endpoints: (builder) => ({}),
 });

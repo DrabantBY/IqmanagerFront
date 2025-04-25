@@ -86,7 +86,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 
       return {
         props: {
-          ...(await serverSideTranslations(locale, [
+          ...(await serverSideTranslations(locale ?? 'ru', [
             'common',
             'header',
             'footer',

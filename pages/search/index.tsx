@@ -75,9 +75,12 @@ const SearchPage = () => {
 
 export default SearchPage;
 
-const parseURLQuery = (query: string | string[]) => {
-  return query ? (typeof query === 'string' ? query : query[0]) : '';
+const parseURLQuery = (query: string | string[] | undefined): string => {
+  if (typeof query === 'string') return query;
+  if (Array.isArray(query)) return query[0];
+  return '';
 };
+
 
 const useSearchPageOptions = () => {
   const router = useRouter();

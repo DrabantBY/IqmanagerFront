@@ -26,7 +26,7 @@ import { ImageType, VideoType } from '../Posts/postByIdSlice';
 import { CmsSectionsEnum } from './cmsSectionsEnum';
 
 export interface ModalState {
-  currentSection: CmsSectionsEnum;
+  currentSection: CmsSectionsEnum | null;
   drawerOpen: boolean;
   isContractFiltersApplied: boolean;
   filteredContracts: ServerContractsResponse | null;

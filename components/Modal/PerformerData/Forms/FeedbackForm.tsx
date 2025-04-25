@@ -42,14 +42,14 @@ const FeedbackForm = () => {
       dispatch(modalSlice.actions.toggleModalOn('SUCCESS'));
       console.log('Отзыв успешно отправлен');
     }
-    if (error) {
-      // @ts-expect-error aaa
+    if (error && 'data' in error) {
       if (error.data === 'Successfully') {
         dispatch(basketAction.removeId());
         dispatch(modalSlice.actions.toggleModalOn('SUCCESS'));
         console.log('Отзыв успешно отправлен');
       }
     }
+    
   }, [dispatch, error, isLoading, status, text]);
 
   if (orderId === null) {

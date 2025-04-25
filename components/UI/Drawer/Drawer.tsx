@@ -98,7 +98,7 @@ function Drawer({
     <Box
       sx={{ width: anchor === 'top' || anchor === 'bottom' ? 'auto' : 300 }}
       role="presentation"
-      onClick={isCloseOnBoxClick ? toggleDrawer(anchor, false) : null}
+      onClick={isCloseOnBoxClick ? toggleDrawer(anchor, false) : undefined}
       onKeyDown={toggleDrawer(anchor, false)}
       className={classNameBox}
     >

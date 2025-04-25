@@ -12,17 +12,17 @@ export const useTranslate = (
   originLang: string,
   targetLang: string,
 ) => {
-  const [translation, setTranslation] = useState<string>(null);
+  const [translation, setTranslation] = useState<string>('');
   const [showTranslation, setShowTranslation] = useState(false);
   const [isLoading, setLoading] = useState(false);
   useEffect(() => {
     //Disable translation hook
     if (DISABLE_TRANSLATION) {
-      setTranslation(null);
+      setTranslation('');
       return;
     }
 
-    if (translation === null && showTranslation) {
+    if (translation === '' && showTranslation) {
       const fetchTranslation = async () => {
         setLoading(true);
         const maxDelay = 400;

@@ -19,6 +19,7 @@ import { CurrencyEnum } from '../../utils/currency/getCurrencyIcon';
 import { Category } from '../Categories/categoriesSlice';
 import { IndividualPost } from '../Posts/postByIdSlice';
 import { Post } from '../Posts/postsSlice';
+import type { AnyAction } from 'redux'; 
 
 type UserDataType = {
   id: number;
@@ -42,8 +43,8 @@ export const iqmanagerApi = createApi({
   }),
   // tagTypes: ['BasketOrders'],
   extractRehydrationInfo(action, { reducerPath }) {
-    if (action.type === HYDRATE) {
-      return action.payload[reducerPath];
+    if ((action as AnyAction).type === HYDRATE) {
+      return (action as any).payload?.[reducerPath];
     }
   },
 

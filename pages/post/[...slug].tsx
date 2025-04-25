@@ -54,12 +54,20 @@ export default connect((state: AppState) => state)(Posts);
 export const getServerSideProps = wrapper.getServerSideProps(
   (store) =>
     async ({ query, locale }) => {
-      const id = parseInt(query.slug[0]);
+      const slug = query.slug;
+      if (!slug || !Array.isArray(slug) || !slug[0]) {
+        return {
+          notFound: true,
+        };
+      }
+
+      const id = parseInt(slug[0]);
+
       await store.dispatch(
-        fetchPostById(id || id === 0 ? id : -1, locale as LocalesEnum),
+        fetchPostById(id, (locale ?? 'ru') as LocalesEnum),
       );
 
-      let seoData;
+      let seoData = null;
       try {
         const seoDataRes = await fetch(
           `${CLIENT_SERVER_BASE}/api/seoPost/${id}`,
@@ -71,7 +79,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 
       return {
         props: {
-          ...(await serverSideTranslations(locale, [
+          ...(await serverSideTranslations(locale ?? 'ru', [
             'common',
             'header',
             'footer',
@@ -79,11 +87,12 @@ export const getServerSideProps = wrapper.getServerSideProps(
             'sidebar',
             'singlepost',
           ])),
-          seoData: seoData ? seoData : null,
+          seoData,
         },
       };
     },
 );
+
 
 interface Props {
   seoData: {

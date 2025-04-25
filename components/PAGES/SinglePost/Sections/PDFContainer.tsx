@@ -5,6 +5,7 @@ import { addNotification } from '../../../../store/Notifications/notificationsSl
 import { PDFType } from '../../../../store/Posts/postByIdSlice';
 import DownloadIcon from '@mui/icons-material/Download';
 import IconButton from '@mui/material/IconButton';
+import { useAppDispatch } from '../../../../store/store';
 
 interface Props {
   pdfSet: PDFType[];
@@ -12,7 +13,7 @@ interface Props {
 
 const PDFContainer = ({ pdfSet }: Props) => {
   const { t } = useTranslation('singlepost');
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const handleDownloadClick = async (path: string, name: string) => {
     try {

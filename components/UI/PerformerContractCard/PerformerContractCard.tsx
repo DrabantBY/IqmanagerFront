@@ -1,18 +1,18 @@
 import { useCallback } from 'react';
-import { useDispatch } from 'react-redux';
 import { PERFORMER_SERVER_BASE } from '../../../consts/url';
 import { addNotification } from '../../../store/Notifications/notificationsSlice';
 import { SignedContract } from '../../Modal/PerformerData/model/types/ContractFormSchema';
 import { dateParser } from '../../Modal/PerformerData/model/utils/dateParser';
 import { BackOficceDataCard } from '../BackOfficeDataCard/BackOficceDataCard';
 import Button from '../Buttons/Button';
+import { useAppDispatch } from '../../../store/store';
 
 interface Props {
   contract: SignedContract;
 }
 
 const PerformerContractCard = ({ contract }: Props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const onDownloadPDF = useCallback(async () => {
     try {

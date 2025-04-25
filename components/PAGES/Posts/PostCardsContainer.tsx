@@ -32,17 +32,17 @@ const PostCardsContainer = ({ posts, categoryId }: Props) => {
       id="post-cards-container"
       className="flex flex-col self-stretch lg:gap-y-[24px] md:gap-y-[18px] sm:gap-y-5"
     >
-      {posts.postsList.map((post) => {
+      {posts?.postsList?.map((post) => {
         const data: CardContentDataInterface = {
           currency: post.currency,
           id: post.id,
           like: post.like,
           name: post.name,
           title: post.title,
-          address: post.address,
+          address: post.address ?? '',
           price: post.price,
           stars: post.stars,
-          zipImage: post.image,
+          zipImage: post.image ?? '',
           paymentType: post.paymentType,
           star: post?.star,
           lowPrice: post?.lowPrice,

@@ -13,7 +13,7 @@ import type { UnknownAction } from 'redux';
 /* ------------------------------------------------------------------ */
 export type BreadcrumbEntry = [string, number];
 
-interface CategoriesState {
+export interface CategoriesState {
   categoriesList: Category[] | null;
   currentCategoryId: number | null;
   categoryName: string | null;
@@ -34,6 +34,16 @@ const initialState: CategoriesState = {
   breadcrumbData: null,
 };
 
+interface HydrateAction extends UnknownAction {
+  type: typeof HYDRATE;
+  payload: Record<string, unknown>;
+}
+
+const isHydrateAction = (action: UnknownAction): action is HydrateAction => {
+  return action.type === HYDRATE;
+};
+
+
 /* ------------------------------------------------------------------ */
 /* Slice                                                               */
 /* ------------------------------------------------------------------ */
@@ -48,20 +58,21 @@ export const categoriesByIdSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addCase(HYDRATE, (state, action) => {
-      const payload = (
-        action as { payload?: { categoriesById?: CategoriesState } }
-      ).payload;
-
-      if (payload?.categoriesById) {
-        return {
-          ...state,
-          ...payload.categoriesById,
-        };
+      if (isHydrateAction(action)) {
+        const payload = action.payload as { categoriesById?: CategoriesState };
+  
+        if (payload?.categoriesById) {
+          return {
+            ...state,
+            ...payload.categoriesById,
+          };
+        }
       }
-
+  
       return state;
     });
-  },
+  }
+  
 });
 
 /* ------------------------------------------------------------------ */

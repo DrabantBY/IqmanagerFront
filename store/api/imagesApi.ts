@@ -2,6 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { HYDRATE } from 'next-redux-wrapper';
 import { Banner } from '../../components/PAGES/Landing/model/types/banners';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
+import type { AnyAction } from 'redux'; 
 
 // Define a service using a base URL and expected endpoints
 export const imagesApi = createApi({
@@ -14,8 +15,8 @@ export const imagesApi = createApi({
     // },
   }),
   extractRehydrationInfo(action, { reducerPath }) {
-    if (action.type === HYDRATE) {
-      return action.payload[reducerPath];
+    if ((action as AnyAction).type === HYDRATE) {
+      return (action as any).payload?.[reducerPath];
     }
   },
   endpoints: (builder) => ({

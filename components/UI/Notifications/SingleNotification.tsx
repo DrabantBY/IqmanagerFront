@@ -1,14 +1,14 @@
 import clsx from 'clsx';
 import React, { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
 import { removeNotification } from '../../../store/Notifications/notificationsSlice';
+import { useAppDispatch } from '../../../store/store';
 
 interface Props {
   message: string;
   styles: 'ERROR' | 'SUCCESS' | 'INFO';
 }
 const SingleNotification = ({ message, styles }: Props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   useEffect(() => {
     const timer = setTimeout(() => {
       dispatch(removeNotification({ message: message, styles: styles }));

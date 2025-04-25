@@ -9,7 +9,7 @@ export interface OrderDrawerState {
 
 const initialState: OrderDrawerState = {
   isOpen: false,
-  children: null,
+  children: undefined,
 };
 
 export const orderDrawer = buildSlice({

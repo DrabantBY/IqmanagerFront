@@ -195,7 +195,7 @@ export interface IndividualPost {
 }
 
 interface PostByIdState {
-  postData: IndividualPost;
+  postData: IndividualPost | null;
   loading: boolean;
   error: string | null;
 }
@@ -204,6 +204,7 @@ interface ISetPost {
   payload: {
     error: string | null;
     loading: boolean;
-    data: IndividualPost;
+    data: IndividualPost | null;
   };
 }
+

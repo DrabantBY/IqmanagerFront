@@ -38,7 +38,7 @@ const SearchPageContainer = ({ data, pageOptions }: Props) => {
   // width is needed to automatically disable menu on mobile size
   const { width } = useWindowSize();
   useEffect(() => {
-    if (width >= 768 && showMobileMenu) {
+    if (width !== undefined && width >= 768 && showMobileMenu) {
       setShowMobileMenu(false);
     }
   }, [width, showMobileMenu]);

@@ -26,8 +26,8 @@ const DeliveryContainer = ({ post }: Props) => {
       post.deliveryType === DeliveryTypes.FREE_UNLIMITED
     ) {
       return t('free-within-radius')
-        .replace('###radius###', post.conditions?.radius?.toString())
-        .replace('###address###', post.address);
+        .replace('###radius###', post.conditions?.radius?.toString() ?? '0')
+        .replace('###address###', post.address ?? '');
     }
     if (
       post.deliveryType === DeliveryTypes.FIXED ||
@@ -82,7 +82,7 @@ const DeliveryContainer = ({ post }: Props) => {
           )}`,
         )
         .replace('###radius###', post.conditions?.radius?.toString() ?? '0')
-        .replace('###address###', post.address);
+        .replace('###address###', post.address ?? '');
     }
     return '';
   };
@@ -114,7 +114,7 @@ const DeliveryContainer = ({ post }: Props) => {
     }
     data.push({
       title: 'Тип доставки',
-      values: [mapDeliveryType[post.deliveryType]],
+      values: [mapDeliveryType[post.deliveryType ?? DeliveryTypes.NO_DELIVERY]],
     });
 
     return data;

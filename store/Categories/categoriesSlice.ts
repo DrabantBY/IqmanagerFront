@@ -16,7 +16,7 @@ export interface Category {
 }
 
 interface CategoriesState {
-  categoriesList: Category[];
+  categoriesList: Category[] | null;
   loading: boolean;
   error: string | null;
 }
@@ -37,7 +37,7 @@ export const categoriesSlice = createSlice({
       state,
       action: {
         payload: {
-          error: string;
+          error: string | null;
           loading: boolean;
           categoriesList: Category[];
         };

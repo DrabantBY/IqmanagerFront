@@ -54,6 +54,7 @@ const App = ({ Component, ...rest }: AppProps) => {
           <meta charSet="UTF-8" />
           <meta name="web_author" content="IQmanager" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta name="mailru-domain" content="Kdc8pMBetWn81u0d" />
 
           {/* FAVICON */}
           <link rel="shortcut icon" href="/favicon.ico" />

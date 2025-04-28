@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 export const ParnersSection = () => {
   return (
-    <section className={clsx('xl:py-[100px] md:py-[80px] sm:py-[48px] font-interTight text-white')}>
+    <section className={clsx('font-interTight text-white my-[200px]')}>
       <div className="partners__container flex justify-center items-center">
         <div className="flex flex-col xl:gap-y-[48px] md:gap-y-[38px] sm:gap-y-[24px] bg-iqLightBlueColor w-[70vw] rounded-iqL p-[30px]">
           {/* <h2 className="title mx-auto text-center xl:max-w-[872px] lg:max-w-[680px] md:max-w-[720px] sm:max-w-[320px]">

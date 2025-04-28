@@ -276,11 +276,14 @@ export const fetchHeaderData =
       );
 
       const baseUrl =
-        role === 'ROLE_USER'
-          ? `${CLIENT_SERVER_BASE}`
+      Array.isArray(role)
+        ? ADMIN_SERVER_BASE
+        : role === 'ROLE_USER'
+          ? CLIENT_SERVER_BASE
           : role === 'ROLE_PERFORMER'
-            ? `${PERFORMER_SERVER_BASE}`
-            : `${ADMIN_SERVER_BASE}`;
+            ? PERFORMER_SERVER_BASE
+            : CLIENT_SERVER_BASE;   
+    
 
       const res = await fetch(`${baseUrl}/api/header`, {
         method: 'GET',

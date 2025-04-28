@@ -85,7 +85,7 @@ const PostPageContainer = ({ post }: Props) => {
                 id="extras_container"
                 className="flex self-start w-full h-auto flex-col gap-y-2"
               >
-                {post.extra.map((extra, index) => {
+                {post.extra?.map((extra, index) => {
                   const isExtra = extra.ratesAndServices.length > 0;
                   if (!isExtra) return null;
                   return (

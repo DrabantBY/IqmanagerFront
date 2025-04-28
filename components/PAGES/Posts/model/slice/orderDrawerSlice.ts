@@ -4,12 +4,12 @@ import { OrderChildrenType } from '../libs/getOrderDrawerChildren';
 
 export interface OrderDrawerState {
   isOpen: boolean;
-  children?: OrderChildrenType;
+  children?: OrderChildrenType | null;
 }
 
 const initialState: OrderDrawerState = {
   isOpen: false,
-  children: undefined,
+  children: null,
 };
 
 export const orderDrawer = buildSlice({

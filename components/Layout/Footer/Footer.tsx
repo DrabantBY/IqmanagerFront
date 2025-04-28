@@ -22,7 +22,7 @@ const Footer = () => {
         <SocialMedia
           title={t('social-media')}
         />
-      <div className="footer__container flex justify-center items-center gap-[240px] pb-[115px]">
+      <div className="footer__container flex justify-center items-center gap-[240px] pb-[115px] mt-[130px]">
         {/* Логотип */}
         <Link
           href="/"
@@ -30,7 +30,7 @@ const Footer = () => {
         >
             <Logo className="w-full h-auto text-white" />
         </Link>
-        <div className='flex gap-[100px]'>
+        <div className='flex gap-[100px] '>
           <FirstColumn />
           <SecondColumn />
         </div>

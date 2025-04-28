@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Image from 'next/image';
 import { FC } from 'react';
 import clsx from 'clsx';
@@ -7,16 +8,18 @@ interface CardItemProps {
   imageUrl: string;
   title: string;
   badge?: string;
+  href?: string;
   onClick?: () => void;
   className?: string;
   imageClassName?: string;
-  layoutClassName?: string; // 👈 новый проп
+  layoutClassName?: string;
 }
 
 export const CardItem: FC<CardItemProps> = ({
   imageUrl,
   title,
   badge,
+  href,
   onClick,
   className,
   imageClassName,
@@ -25,7 +28,7 @@ export const CardItem: FC<CardItemProps> = ({
   return (
     <div
       className={clsx(
-        'relative bg-iqSectionBgColor cursor-pointer hover:scale-105 transition-transform',
+        'relative bg-iqSectionBgColor',
         className,
         layoutClassName
       )}
@@ -59,10 +62,9 @@ export const CardItem: FC<CardItemProps> = ({
             {badge}
           </span>
         )}
+      </div>
 
-              </div>
-
-      <div className={clsx('w-full px-[25px] pt-[10px] flex justify-between items-end h-[80px] gap-[50px]')}>
+      <div className="w-full px-[25px] pt-[10px] flex justify-between items-end h-[80px] gap-[50px]">
         <h4
           className={clsx(
             'text-iqBlueColor text-[33px] leading-tight break-words line-clamp-2',
@@ -72,15 +74,22 @@ export const CardItem: FC<CardItemProps> = ({
         >
           {title}
         </h4>
-        <button
-          className={clsx(
-            'mt-2',
-            'w-[50px] h-[25px] flex items-center justify-center text-iqLightBlueColor bg-[#D9E0FF] rounded-iqXL'
-          )}
-          onClick={onClick}
-        >
-          <ArrowRightAltIcon sx={{ width: 30, height: 30 }} />
-        </button>
+
+        {href ? (
+          <Link
+            href={href}
+            className="mt-2 w-[50px] h-[25px] flex items-center justify-center text-iqLightBlueColor bg-[#D9E0FF] rounded-iqXL  cursor-pointer hover:scale-105 transition-transform"
+          >
+            <ArrowRightAltIcon sx={{ width: 30, height: 30 }} />
+          </Link>
+        ) : (
+          <button
+            className="mt-2 w-[50px] h-[25px] flex items-center justify-center text-iqLightBlueColor bg-[#D9E0FF] rounded-iqXL  cursor-pointer hover:scale-105 transition-transform"
+            onClick={onClick}
+          >
+            <ArrowRightAltIcon sx={{ width: 30, height: 30 }} />
+          </button>
+        )}
       </div>
     </div>
   );

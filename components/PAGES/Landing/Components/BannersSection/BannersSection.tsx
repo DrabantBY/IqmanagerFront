@@ -64,7 +64,7 @@ export const BannersSection = () => {
                 {banners.map((banner, index) => (
                   <div
                     key={`carousel-photo-${index}`}
-                    className="min-w-0 flex-[0_0_100%] relative select-none w-full aspect-[1343/371] flex items-center justify-center md:rounded-iqL sm:rounded-iqM overflow-hidden"
+                    className="min-w-0 flex-[0_0_100%] relative select-none w-full aspect-[1343/371] flex items-center md:rounded-iqL sm:rounded-iqM overflow-hidden"
                     style={{
                       backgroundImage: `url(${CLIENT_SERVER_BASE}/api/downloadImage?key=${banner.bannerBackgroundImage})`,
                       backgroundPosition: 'center',
@@ -72,11 +72,11 @@ export const BannersSection = () => {
                       backgroundSize: 'cover',
                     }}
                   >
-                    <h2 className="text-[65px] text-iqBlueColor font-semibold absolute sm:left-5 md:left-10 sm:top-5 md:top-5 whitespace-pre-wrap leading-none">
+                    <h2 className="text-[65px] text-iqBlueColor font-semibold whitespace-pre-wrap leading-none px-[50px]">
                       {banner.title}
                     </h2>
                     {banner.linkPresence && banner.linkAddress && (
-                      <div className="h-[40px] px-[19px] py-9px flex justify-center items-center absolute bottom-[25px] left-[65px] bg-iqBlueColor rounded-iqM text-[20px] font-medium">
+                      <div className="h-[40px] px-[19px] py-9px flex justify-center items-center absolute bottom-[25px] left-[50px] bg-iqBlueColor rounded-iqM text-[20px] font-medium">
                         <a
                           href={banner.linkAddress}
                           className="subtitle text-white font-bold"
@@ -111,7 +111,7 @@ export const BannersSection = () => {
 
           
             <button
-              className="absolute left-[15px] top-1/2 -translate-y-1/2 z-10 text-white"
+              className="absolute left-[12px] top-1/2 -translate-y-1/2 z-10 text-white"
               onClick={() => emblaApi?.scrollPrev()}
             >
               <svg
@@ -132,7 +132,7 @@ export const BannersSection = () => {
 
             {/* Правая стрелка */}
             <button
-              className="absolute right-[15px] top-1/2 -translate-y-1/2 z-10 text-white"
+              className="absolute right-[12px] top-1/2 -translate-y-1/2 z-10 text-white"
               onClick={() => emblaApi?.scrollNext()}
             >
               <svg

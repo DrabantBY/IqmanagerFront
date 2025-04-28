@@ -37,7 +37,7 @@ export const PopularCategoriesSection = () => {
             title={cat.categoryNames}
             href={buildCategoryHref(cat)}
             imageUrl={cat.image ? `${CLIENT_SERVER_BASE}/api/downloadImage?key=${cat.image}` : '/assets/redesigned/popularCategories/weddingMock.png'}
-            className="w-[430px] h-[460px] rounded-iqL"
+            className="w-[400px] h-[460px] rounded-iqL"
             imageClassName="w-[100%] h-[350px] rounded-iqL"
           />
         ))}

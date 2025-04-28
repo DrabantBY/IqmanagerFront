@@ -23,7 +23,7 @@ export const PopularStarsSection = () => {
             imageUrl={artist.image ? `${CLIENT_SERVER_BASE}/api/downloadImage?key=${artist.image}` : '/assets/redesigned/popularStars/popularStarMock.png'}
             href={`/post/${artist.id}`}
             badge={artist.lowPrice ? 'Лучшая цена!' : undefined}
-            className="w-[320px] h-[461px] flex flex-col justify-center items-center gap-[30px] rounded-iqM"
+            className="w-[300px] h-[461px] flex flex-col justify-center items-center gap-[30px] rounded-iqM"
             imageClassName="w-[260px] h-[284px] rounded-iqM"
             layoutClassName="card-layout-center"
           />

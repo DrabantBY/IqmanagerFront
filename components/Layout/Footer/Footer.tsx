@@ -17,12 +17,12 @@ const Footer = () => {
   const { t } = useTranslation<'footer'>('footer');
 
   return (
-    <footer className="w-full bg-iqBlueColor font-interTight font-semibold text-[20px] rounded-tl-iqL rounded-tr-iqL">
+    <footer className="footer__container w-full bg-iqBlueColor font-interTight font-semibold text-[20px] rounded-tl-iqL rounded-tr-iqL">
         {/* Соцсети */}
         <SocialMedia
           title={t('social-media')}
         />
-      <div className="footer__container flex justify-center items-center gap-[240px] pb-[115px] mt-[130px]">
+      <div className="footer__container flex items-center gap-[240px] pb-[115px] mt-[130px]">
         {/* Логотип */}
         <Link
           href="/"

@@ -197,8 +197,8 @@ body {
   display: flex;
   flex-direction: column;
   overflow: clip;
-  background: url('../public/assets/redesigned/brush_bg.png') center bottom /
-    contain no-repeat;
+  /* background: url('../public/assets/redesigned/brush_bg.png') center bottom /
+    contain no-repeat; */
 }
 
 #__next > main {
@@ -208,8 +208,8 @@ body {
 [class*='__container'] {
   max-width: 1400px;
   margin: 0 auto;
-  padding-left: 15px;
-  padding-right: 15px;
+  padding-left: 50px;
+  padding-right: 50px;
 }
 
 @media (min-width: 350px) {

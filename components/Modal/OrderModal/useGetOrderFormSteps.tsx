@@ -1,4 +1,4 @@
-import { TFunction, useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next';
 import { IndividualPost, PostTypes } from '../../../store/Posts/postByIdSlice';
 import * as Yup from 'yup';
 import TimeSelectionForm, {
@@ -19,7 +19,7 @@ export const useGetOrderFormSteps = (
   stepNames?: {
     [key in OrderStepsEnum]: string;
   },
-  t?: TFunction
+  t?: (key: string, opts?: any) => string
 ) => {
   if (!postData || !calendarData || !stepNames || !t) return [];
 
@@ -109,7 +109,8 @@ enum OrderStepsEnum {
   confirmation = 'confirmation',
 }
 
-const getValidationSchemas = (postData: IndividualPost, t: TFunction) => {
+const getValidationSchemas = (postData: IndividualPost, t: (key: string, opts?: any) => string
+) => {
   // const { t } = useTranslation("modals");
   const res: {
     [key in OrderStepsEnum]: Yup.AnySchema;

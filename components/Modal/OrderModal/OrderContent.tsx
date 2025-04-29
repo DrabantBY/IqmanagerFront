@@ -19,6 +19,7 @@ import { useGetOrderFormSteps } from './useGetOrderFormSteps';
 import { OrderElement, useAddOrder } from './useAddOrder';
 import { AppState } from '../../../store/store';
 import clsx from 'clsx';
+import ErrorContainer from 'components/UI/Errors/ErrorContainer';
 
 const emailRE =
   /[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?/g;
@@ -78,7 +79,7 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
       skip: !selectedEventId,
     }
   );
-  const { data: postData, isLoading: postDataLoading } = useGetPostByIdQuery(
+  const { data: postData, isLoading: postDataLoading, error: postError } = useGetPostByIdQuery(
     {
       id: selectedEventId ?? 0,
       language: locale as LocalesEnum,
@@ -106,7 +107,16 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
     t,
   );
 
-  if (!selectedEventId || !calendarData || !postData || isLoading || postDataLoading || wait) {
+  if (postError) {
+    return <ErrorContainer title="Не удалось загрузить информацию о событии" />;
+  }
+  
+  if (
+    !selectedEventId ||
+    !calendarData ||
+    !postData ||
+    wait
+  ) {
     return <LoaderSmall />;
   }
 

@@ -46,12 +46,14 @@ jobs:
           TAG=${{ github.ref_name }}
           echo "Building Docker image with tag: $TAG"
           docker build \
-            --build-arg NEXT_PUBLIC_HCAPTCHA_KEY=${{ secrets.NEXT_PUBLIC_HCAPTCHA_KEY }} \
-            --build-arg NEXT_PUBLIC_GOOGLE_TRANSLATE_API_KEY=${{ secrets.NEXT_PUBLIC_GOOGLE_TRANSLATE_API_KEY }} \
-            --build-arg NEXT_PUBLIC_MODE=prod \
-            --build-arg NEXT_PUBLIC_YANDEX_MAP_API_KEY=${{ secrets.NEXT_PUBLIC_YANDEX_MAP_API_KEY }} \
-            --build-arg NEXT_PUBLIC_YANDEX_MAP_GEOCODE_BASE_URL=${{ secrets.NEXT_PUBLIC_YANDEX_MAP_GEOCODE_BASE_URL }} \
-            -t ghcr.io/iqmanagersite/iqmanager-front:$TAG .
+          --build-arg NEXT_PUBLIC_HCAPTCHA_KEY=${{ secrets.NEXT_PUBLIC_HCAPTCHA_KEY }} \
+          --build-arg NEXT_PUBLIC_GOOGLE_TRANSLATE_API_KEY=${{ secrets.NEXT_PUBLIC_GOOGLE_TRANSLATE_API_KEY }} \
+          --build-arg NEXT_PUBLIC_MODE=prod \
+          --build-arg NEXT_PUBLIC_YANDEX_MAP_API_KEY=${{ secrets.NEXT_PUBLIC_YANDEX_MAP_API_KEY }} \
+          --build-arg NEXT_PUBLIC_YANDEX_MAP_GEOCODE_BASE_URL=${{ secrets.NEXT_PUBLIC_YANDEX_MAP_GEOCODE_BASE_URL }} \
+          --build-arg NEXT_PUBLIC_SITE_URL=${{ secrets.NEXT_PUBLIC_SITE_URL }} \
+          -t ghcr.io/iqmanagersite/iqmanager-front:$TAG .
+
 
       - name: Push Docker Image to GHCR
         run: docker push ghcr.io/iqmanagersite/iqmanager-front:$TAG

@@ -63,7 +63,7 @@ export const TemplatesSection = () => {
             className='ml-2 bg-iqAccentColor text-iqBlueColor w-[83px] h-[40px] inline-flex justify-center items-center rounded-iqXL py-[1px] px-[10px]'
           >
             тут
-          </button>.
+          </button>
         </p>
       </div>
       <div className='flex flex-col gap-[16px] font-medium text-[33px] text-iqBlueColor'>

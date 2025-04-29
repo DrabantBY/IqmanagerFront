@@ -1,0 +1,173 @@
+'use client';
+
+import { FC, useState } from 'react';
+import { Survey } from '../CMS/Sections/ServeysSection/model/types';
+import { useAppDispatch } from '../../../store/store';
+import { CLIENT_SERVER_BASE } from '../../../consts/url';
+import { addNotification } from '../../../store/Notifications/notificationsSlice';
+import { Input } from '../../UI/Input/Input';
+import Button from '../../UI/Buttons/Button';
+import ErrorMessages from './ErrorMessage';
+
+interface SurveyFormProps {
+  survey: Survey;
+}
+
+const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
+  const dispatch = useAppDispatch();
+
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [answers, setAnswers] = useState<Record<number, number[]>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const handleAnswerChange = (questionId: number, answerId: number, isSingle: boolean) => {
+    setAnswers((prev) => {
+      if (isSingle) {
+        return { ...prev, [questionId]: [answerId] }; // один выбранный ответ
+      }
+  
+      const existing = prev[questionId] ?? [];
+      if (existing.includes(answerId)) {
+        return { ...prev, [questionId]: existing.filter((id) => id !== answerId) };
+      } else {
+        return { ...prev, [questionId]: [...existing, answerId] };
+      }
+    });
+  };
+  
+
+  const validateForm = () => {
+    const newErrors: Record<string, string> = {};
+  
+    if (!name.trim()) {
+      newErrors.name = 'Заполните имя';
+    }
+  
+    if (!phone.trim()) {
+      newErrors.phone = 'Заполните телефон';
+    } else if (phone.length < 6) {
+      newErrors.phone = 'Неверный формат телефона, слишком короткий номер';
+    }
+  
+    survey.questions.forEach((question) => {
+      if (question.isRequired && (!answers[question.id] || answers[question.id].length === 0)) {
+        newErrors[`question-${question.id}`] = `Выберите ответ на вопрос: "${question.questionText}"`;
+      }
+    });
+  
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+  
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!validateForm()) return;
+
+    setIsSubmitting(true);
+
+    try {
+      const payload = {
+        name,
+        phone,
+        surveyId: survey.id,
+        answers: Object.entries(answers).map(([questionId, selectedAnswerIds]) => ({
+          questionId: Number(questionId),
+          selectedAnswerIds,
+          customAnswerText: '',
+        })),
+      };
+
+      const res = await fetch(`${CLIENT_SERVER_BASE}/api/survey/pass`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) throw new Error('Ошибка при отправке опроса');
+
+      dispatch(addNotification({ message: 'Опрос успешно отправлен!', styles: 'SUCCESS' }));
+      setName('');
+      setPhone('');
+      setAnswers({});
+      setErrors({});
+    } catch (error) {
+      console.error(error);
+      dispatch(addNotification({ message: 'Не удалось отправить опрос', styles: 'ERROR' }));
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="animate-fadein p-6 flex flex-col w-full max-w-[600px] mx-auto bg-white rounded-iqXS gap-6"
+    >
+      <Input
+        label="Ваше имя"
+        name="name"
+        placeholder="Иван Иванов"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+      <Input
+        label="Телефон"
+        name="phone"
+        placeholder="+7-999-999-99-99"
+        value={phone}
+        onChange={(e) => setPhone(e.target.value)}
+      />
+
+      <div className="flex flex-col gap-8 mt-6">
+        {survey.questions.map((question) => (
+          <div key={question.id}>
+            <h3 className="boldText mb-2">
+              {question.questionText}
+              {question.isRequired && <span className="text-red-500 ml-1">*</span>}
+            </h3>
+            <div className="flex flex-col gap-2">
+              {question.answers.map((answer) => (
+                <label key={answer.id} className="flex items-center gap-2">
+                  <Input
+                    type={question.questionType === 1 ? 'radio' : 'checkbox'}
+                    name={`question-${question.id}`}
+                    value={answer.id}
+                    checked={answers[question.id]?.includes(answer.id) || false}
+                    onChange={() =>
+                      handleAnswerChange(question.id, answer.id, question.questionType === 1)
+                    }
+                    inputClassname="cursor-pointer h-5 w-5"
+                    formFieldClassname="flex items-center"
+                  />
+                  <span className="text">{answer.answerText}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {Object.keys(errors).length > 0 && (
+        <ErrorMessages
+          errors={errors}
+        />
+      )}
+
+      <Button
+        isLoading={isSubmitting}
+        type="submit"
+        style="FANCY"
+        title="Отправить"
+        className="self-center"
+        disabled={isSubmitting}
+      />
+    </form>
+  );
+};
+
+export default SurveyForm;

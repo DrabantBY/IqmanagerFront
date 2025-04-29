@@ -10,30 +10,30 @@ interface Props {
   setShowVideoModal: Dispatch<SetStateAction<boolean>>;
 }
 
-const VideoModal = ({data, showVideoModal, setShowVideoModal }: Props) => {
+const VideoModal = ({ data, showVideoModal, setShowVideoModal }: Props) => {
   const [videoError, setVideoError] = useState(false);
   const [customVideo, setCustomVideo] = useState<VideoType | null>(null);
   const closeModal = () => {
     setShowVideoModal(false);
   };
-  
+
   const getEmbedUrl = (url: string) => {
     try {
       const youtubeMatch = url.match(
-        /(?:youtube\.com\/(?:[^/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+        /(?:youtube\.com\/(?:[^/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/,
       );
       if (youtubeMatch && youtubeMatch[1]) {
         return `https://www.youtube.com/embed/${youtubeMatch[1]}`;
       }
-  
+
       const rutubeMatch = url.match(/rutube\.ru\/video\/([^/]+)/);
       if (rutubeMatch && rutubeMatch[1]) {
         return `https://rutube.ru/play/embed/${rutubeMatch[1]}`;
       }
-  
+
       return null;
     } catch (error) {
-      console.error("Invalid video URL:", url, error);
+      console.error('Invalid video URL:', url, error);
       return null;
     }
   };
@@ -48,7 +48,7 @@ const VideoModal = ({data, showVideoModal, setShowVideoModal }: Props) => {
           className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center"
           onClose={closeModal}
         >
-          <Dialog.Overlay className="fixed inset-0 bg-black/80" />
+          <div className="fixed inset-0 bg-black/80" aria-hidden="true" />
           <Transition.Child
             as={Fragment}
             enter="ease-out duration-150"

@@ -13,7 +13,6 @@ import {
 
 jest.mock('formik'); // formik package is auto mocked
 
-
 it('returns year-month string according to locale', () => {
   expect(returnYearMonthString(2022, 0, LocalesEnum.ru)).toBe('Январь 2022');
   expect(returnYearMonthString(2022, 1, LocalesEnum.ru)).toBe('Февраль 2022');

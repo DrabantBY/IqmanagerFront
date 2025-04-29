@@ -5,9 +5,12 @@ import Tooltip from '@mui/material/Tooltip';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import { PromoI } from '../../../model/types';
-import { useDeletePromoMutation, useGetAllPromoQuery } from '../../../api/PromoTableApi';
-import { useDispatch } from 'react-redux';
+import {
+  useDeletePromoMutation,
+  useGetAllPromoQuery,
+} from '../../../api/PromoTableApi';
 import { addNotification } from '../../../../../../../../../../store/Notifications/notificationsSlice';
+import { useAppDispatch } from '../../../../../../../../../../store/store';
 
 interface PromoListRowProps {
   promo: PromoI;
@@ -15,7 +18,7 @@ interface PromoListRowProps {
 }
 
 const PromoListRow: React.FC<PromoListRowProps> = ({ promo, onClick }) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [deletePromo] = useDeletePromoMutation();
   const { refetch } = useGetAllPromoQuery();
 
@@ -26,43 +29,39 @@ const PromoListRow: React.FC<PromoListRowProps> = ({ promo, onClick }) => {
   const handleDelete = async () => {
     try {
       const res = await deletePromo(promo.id)
-      .unwrap()
-      .then(() => {
-        refetch();
-        dispatch(
-          addNotification({
-            message: 'Промоакция успешно удалена',
-            styles: 'SUCCESS',
-          })
-        );
-      })
-      .catch(()=>{
-        dispatch(
-          addNotification({
-            message: 'Ошибка удаления промо акции',
-            styles: 'ERROR',
-          })
-        );
-      })
+        .unwrap()
+        .then(() => {
+          refetch();
+          dispatch(
+            addNotification({
+              message: 'Промоакция успешно удалена',
+              styles: 'SUCCESS',
+            }),
+          );
+        })
+        .catch(() => {
+          dispatch(
+            addNotification({
+              message: 'Ошибка удаления промо акции',
+              styles: 'ERROR',
+            }),
+          );
+        });
       return res;
     } catch (e) {
       dispatch(
         addNotification({
           message: 'Ошибка удаления промо акции',
           styles: 'ERROR',
-        })
+        }),
       );
     }
   };
 
   return (
     <>
-      <TableCell>
-        {promo.id ?? ''}
-      </TableCell>
-      <TableCell>
-        {promo.name ?? ''}
-      </TableCell>
+      <TableCell>{promo.id ?? ''}</TableCell>
+      <TableCell>{promo.name ?? ''}</TableCell>
       <TableCell align="right">
         <Tooltip title="Редактировать промо акцию">
           <IconButton onClick={handleClick} aria-label="edit">

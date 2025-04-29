@@ -5,8 +5,13 @@ import { getLsFavoritesIds } from '../../hooks/lsFavorites/LSFavorites';
 import { isServer } from '../../utils/isServer';
 import { AppState, AppThunk } from '../store';
 import { USER_ROLE } from '../../consts/localStorage';
-import { ADMIN_SERVER_BASE, CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from '../../consts/url';
+import {
+  ADMIN_SERVER_BASE,
+  CLIENT_SERVER_BASE,
+  PERFORMER_SERVER_BASE,
+} from '../../consts/url';
 
+const serializeRole = (role: Role | null): string => JSON.stringify(role);
 
 const initialState = {
   data: {
@@ -136,15 +141,16 @@ export const headerSlice = createSlice({
     clearHeader: () => initialState,
   },
 
-  extraReducers: {
-    [HYDRATE]: (state) => {
-      // console.log("HYDRATE", state, action.payload);
-      return {
-        ...state,
-        // ...action.payload.header,
-      };
-    },
-  },
+  extraReducers: (builder) => {
+    builder.addCase(HYDRATE, (state, action) => {
+      const incoming = (action as any).payload?.header as HeaderDataState | undefined;
+      if (!incoming) return;
+      if (state.isLoggedIn) return;
+      if (!incoming.isLoggedIn) return;
+      return { ...state, ...incoming };
+    });
+  }
+  
 });
 
 interface HeaderApiData {
@@ -181,10 +187,9 @@ export const updateHeaderBasketAndFavs = (): AppThunk => async (dispatch) => {
     );
     dispatch(
       headerSlice.actions.setError({
-        data: null,
+        data: '',
       }),
     );
-
 
     const res = await fetch(`${CLIENT_SERVER_BASE}/api/header`, {
       method: 'GET',
@@ -271,8 +276,14 @@ export const fetchHeaderData =
       );
 
       const baseUrl =
-        role === 'ROLE_USER'
-          ? `${CLIENT_SERVER_BASE}` : (role === "ROLE_PERFORMER") ? `${PERFORMER_SERVER_BASE}` : `${ADMIN_SERVER_BASE}`;
+      Array.isArray(role)
+        ? ADMIN_SERVER_BASE
+        : role === 'ROLE_USER'
+          ? CLIENT_SERVER_BASE
+          : role === 'ROLE_PERFORMER'
+            ? PERFORMER_SERVER_BASE
+            : CLIENT_SERVER_BASE;   
+    
 
       const res = await fetch(`${baseUrl}/api/header`, {
         method: 'GET',
@@ -284,8 +295,9 @@ export const fetchHeaderData =
         localStorage.setItem(USER_ROLE, JSON.stringify(userRole));
         document.cookie = `userRole=${encodeURIComponent(JSON.stringify(userRole))}; path=/`;
       } else {
-        localStorage.setItem(USER_ROLE, userRole);
-        document.cookie = `userRole=${encodeURIComponent(userRole)}; path=/`;
+        const serialized = serializeRole(userRole);
+        localStorage.setItem(USER_ROLE, serialized);
+        document.cookie = `userRole=${encodeURIComponent(serialized)}; path=/`;
       }
       // if(Array.isArray(data.role)) {
       //   userRole = data.role[0];
@@ -295,7 +307,6 @@ export const fetchHeaderData =
 
       // localStorage.setItem(USER_ROLE, userRole);
       // document.cookie = `userRole=${encodeURIComponent(userRole)}; path=/`;
-
 
       dispatch(
         headerSlice.actions.setHeader({
@@ -333,9 +344,13 @@ export const fetchHeaderData =
       );
       // if login failed, it means user is not logged in, so header data get updated from localStorage:
       if (!isServer) {
-        dispatch(setFavoritesIds(getLsFavoritesIds()));
-        dispatch(setBasketIds(getLSBasketIds()));
+        const favorites = getLsFavoritesIds() ?? [];
+        const basket = getLSBasketIds() ?? [];
+        
+        dispatch(setFavoritesIds(favorites));
+        dispatch(setBasketIds(basket));
       }
+      
     }
   };
 
@@ -344,9 +359,19 @@ export const getHeaderData = () => (state: AppState) =>
 export const clearHeader = () => () => headerSlice.actions.clearHeader();
 
 export type UserRole = 'ROLE_PERFORMER' | 'ROLE_USER';
-export type AdminRoles = 'SUPER_ADMIN' | 'SEO'  |'MODERATOR' |'ACCOUNTANT' | 'CATALOG' | 'CONTRACT' | 'ORDERS' | 'PATTERN' | 'CLIENT' | 'APPLICATION';
-export type Role = UserRole | AdminRoles[];
+export type AdminRoles =
+  | 'SUPER_ADMIN'
+  | 'SEO'
+  | 'MODERATOR'
+  | 'ACCOUNTANT'
+  | 'CATALOG'
+  | 'CONTRACT'
+  | 'ORDERS'
+  | 'PATTERN'
+  | 'CLIENT'
+  | 'APPLICATION';
 
+export type Role = UserRole | AdminRoles[] | null;
 
 export type UserData = {
   name: string | null;
@@ -357,9 +382,9 @@ export type UserData = {
   agent: boolean;
   role: Role;
   blockStatus: boolean;
-  country?: string;
-  region?: string;
-  city?: string;
+  country?: string | null;
+  region?: string | null;
+  city?: string | null;
 };
 
 export interface HeaderDataState {
@@ -369,6 +394,7 @@ export interface HeaderDataState {
   loading: boolean;
   error: string | null;
 }
+
 
 export interface ISetHeader {
   payload: HeaderDataState;

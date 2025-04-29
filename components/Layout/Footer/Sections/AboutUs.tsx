@@ -1,9 +1,9 @@
 import Collapsible from '../Components/Collapsible';
 import Column from '../Components/Column';
-type Link = {
+interface Link {
   title: string;
   path: string;
-};
+}
 interface Props {
   title: string;
   aboutUs: string;

@@ -1,17 +1,18 @@
-import { NewEventData, CalendarEvent } from "../types/calendarEventTypes";
+import { NewEventData, CalendarEvent } from '../types/calendarEventTypes';
 
 export const validateNewEventTime = (
   newEventData: NewEventData[],
-  existingEvents: CalendarEvent[]
+  existingEvents: CalendarEvent[],
 ): { isValid: boolean; conflictMessage?: string } => {
   for (const newEvent of newEventData) {
     const newStartDate = new Date(newEvent.beginDate);
     const newEndDate = new Date(newEvent.endDate);
-    
+
     const newStartTime = newStartDate.getTime();
     const newEndTime = newEndDate.getTime();
 
-    const isAllDayEvent = newStartDate.toISOString() === newEndDate.toISOString();
+    const isAllDayEvent =
+      newStartDate.toISOString() === newEndDate.toISOString();
 
     const isAvailable = !existingEvents.some((event) => {
       const eventStartDate = new Date(event.beginDate);
@@ -24,7 +25,8 @@ export const validateNewEventTime = (
         (newStartTime < eventEndTime && newEndTime > eventStartTime) ||
         (newStartTime === eventStartTime && newEndTime === eventEndTime);
 
-      const isDayConflict = isAllDayEvent &&
+      const isDayConflict =
+        isAllDayEvent &&
         eventStartDate.toDateString() === newStartDate.toDateString() &&
         eventEndDate.toDateString() === newEndDate.toDateString();
 
@@ -39,10 +41,10 @@ export const validateNewEventTime = (
     });
 
     if (!isAvailable) {
-      const conflictDate = newStartDate.toLocaleDateString("ru-RU", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
+      const conflictDate = newStartDate.toLocaleDateString('ru-RU', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
       });
       return {
         isValid: false,
@@ -52,4 +54,3 @@ export const validateNewEventTime = (
   }
   return { isValid: true };
 };
-

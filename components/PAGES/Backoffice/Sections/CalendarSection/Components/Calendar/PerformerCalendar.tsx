@@ -16,7 +16,10 @@ import {
 } from '../../../../../../Modal/OrderModal/OrderContent';
 import Button from '../../../../../../UI/Buttons/Button';
 import { CalendarEvent } from '../../model/types/calendarEventTypes';
-import { mapDatesToStatusClassName, transformEventStatus } from '../../model/utils/transformEvent';
+import {
+  mapDatesToStatusClassName,
+  transformEventStatus,
+} from '../../model/utils/transformEvent';
 
 const PerformerCalendar = ({
   currentCalendar,
@@ -62,6 +65,8 @@ const PerformerCalendar = ({
     });
   };
   const handleClickDay = (date: DateType) => {
+    if (date.year === null || date.month === null || date.date === null) return;
+  
     const ts = Number(new Date(date.year, date.month, date.date));
     if (selected.value.includes(ts)) {
       selectedHelpers.setValue(selected.value.filter((item) => item !== ts));
@@ -69,6 +74,7 @@ const PerformerCalendar = ({
       selectedHelpers.setValue([...selected.value, ts]);
     }
   };
+  
   const goMonthForward = () => {
     const nextMonth = new Date(value.value.year, value.value.month + 1);
     helpers.setValue({
@@ -81,14 +87,24 @@ const PerformerCalendar = ({
 
   const handleClickAll = () => {
     const res: number[] = [];
+  
     month.flat().forEach((item) => {
-      if (item.type === DayTypeEnum.AVAILABLE) {
-        const newItem = Number(new Date(item.year, item.month, item.date));
+      const { year, month: m, date } = item;
+  
+      if (
+        item.type === DayTypeEnum.AVAILABLE &&
+        year !== null &&
+        m !== null &&
+        date !== null
+      ) {
+        const newItem = Number(new Date(year, m, date));
         res.push(newItem);
       }
     });
+  
     selectedHelpers.setValue(res);
   };
+  
   const handleClearAll = () => {
     selectedHelpers.setValue([]);
   };
@@ -153,10 +169,16 @@ const PerformerCalendar = ({
               {month.map((week, index) => (
                 <div key={`week-${index}`} className="grid grid-cols-7">
                   {week.map((date, index) => {
-                    const isSelected = selected.value.includes(
-                      Number(new Date(date.year, date.month, date.date)),
-                    );
-                    const className = mapDatesToStatusClassName(date, dates);
+                      const isValidDate =
+                      date.year !== null && date.month !== null && date.date !== null;
+
+                      const isSelected = isValidDate
+                      ? selected.value.includes(
+                          Number(new Date(date.year as number, date.month as number, date.date as number)),
+                        )
+                      : false;
+
+                      const className = mapDatesToStatusClassName(date, dates);
                     return (
                       <div
                         className="flex items-center justify-center"

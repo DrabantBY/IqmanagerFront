@@ -1,7 +1,12 @@
-import { FormikValues } from "formik";
-import { IP_DATA_FORM_KEY, LEGAL_ENTITY_DATA_FORM_KEY, NATURAL_PERSON_DATA_FORM_KEY, SELF_EMPLOYED_DATA_FORM_KEY } from "../const/keys";
-import { LegalStatusEnum } from "../types/performerDataTypes";
-import { formatValuesByLegalStatus } from "./formatValuesByLegalStatus";
+import { FormikValues } from 'formik';
+import {
+  IP_DATA_FORM_KEY,
+  LEGAL_ENTITY_DATA_FORM_KEY,
+  NATURAL_PERSON_DATA_FORM_KEY,
+  SELF_EMPLOYED_DATA_FORM_KEY,
+} from '../const/keys';
+import { LegalStatusEnum } from '../types/performerDataTypes';
+import { formatValuesByLegalStatus } from './formatValuesByLegalStatus';
 
 export const mapFormDataToLegalStatusKey = (
   legalStatus: LegalStatusEnum,
@@ -52,7 +57,7 @@ export const mapFormDataToLegalStatusKey = (
       const legalJson = {
         ...newValues4,
       };
-      
+
       const blobLegal = new Blob([JSON.stringify(legalJson)], {
         type: 'application/json',
       });

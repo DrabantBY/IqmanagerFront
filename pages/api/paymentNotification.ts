@@ -1,4 +1,8 @@
-import { YOOKASSA_API_KEY, YOOKASSA_PAYMENT_URL, YOOKASSA_SHOP_ID } from '../../consts/payment';
+import {
+  YOOKASSA_API_KEY,
+  YOOKASSA_PAYMENT_URL,
+  YOOKASSA_SHOP_ID,
+} from '../../consts/payment';
 
 // export default async function handler(req, res) {
 //   try {
@@ -30,7 +34,7 @@ export default async function handler(req, res) {
     const url = YOOKASSA_PAYMENT_URL;
     const headers = {
       Authorization:
-      'Basic ' + Buffer.from(`${shopId}:${secretKey}`).toString('base64'),
+        'Basic ' + Buffer.from(`${shopId}:${secretKey}`).toString('base64'),
       'Content-Type': 'application/json',
     };
 

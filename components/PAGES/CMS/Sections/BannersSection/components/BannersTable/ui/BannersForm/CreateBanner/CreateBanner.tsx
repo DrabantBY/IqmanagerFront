@@ -1,13 +1,17 @@
 import { FormikValues } from 'formik';
 import React from 'react';
-import { useDispatch } from 'react-redux';
 import { setBannerFormStatus } from '../../../../../../../../../../store/CMS/cmsSlice';
 import { addNotification } from '../../../../../../../../../../store/Notifications/notificationsSlice';
-import { useAddBannerMutation, useAddImageToBannerMutation, useGetAllBannersQuery } from '../../../api/BannersTableApi';
+import {
+  useAddBannerMutation,
+  useAddImageToBannerMutation,
+  useGetAllBannersQuery,
+} from '../../../api/BannersTableApi';
 import BannerCustomForm from '../Form/BannerCustomForm';
+import { useAppDispatch } from '../../../../../../../../../../store/store';
 
 const initialFormState = {
-  bannerBackgroundImage: null,
+  bannerBackgroundImage: '',
   bannerVisible: '',
   linkAddress: '',
   linkInscription: '',
@@ -16,15 +20,15 @@ const initialFormState = {
   title: '',
 };
 
-function CreateBanner({handleDialogClose}) {
-  const dispatch = useDispatch();
+function CreateBanner({ handleDialogClose }) {
+  const dispatch = useAppDispatch();
   const [addBanner] = useAddBannerMutation();
   const [addImageToBanner] = useAddImageToBannerMutation();
   const { refetch } = useGetAllBannersQuery();
-  
+
   const handleSubmitForm = async (values: FormikValues) => {
     try {
-      const formData = { 
+      const formData = {
         bannerBackgroundImage: null,
         bannerVisible: values.bannerVisible,
         linkAddress: values.linkAddress,
@@ -45,24 +49,26 @@ function CreateBanner({handleDialogClose}) {
       handleDialogClose();
       dispatch(
         addNotification({
-            message: 'Новый баннер успешно добавлен',
-            styles: 'SUCCESS',
-          })
-        );
-
+          message: 'Новый баннер успешно добавлен',
+          styles: 'SUCCESS',
+        }),
+      );
     } catch (err) {
       dispatch(
         addNotification({
           message: 'Ошибка загрузки баннера',
           styles: 'ERROR',
-        })
+        }),
       );
     }
   };
 
   return (
-    <article className='bg-white rounded-sm p-5'>
-      <BannerCustomForm initialValues={initialFormState} onSubmit={handleSubmitForm} />
+    <article className="bg-white rounded-sm p-5">
+      <BannerCustomForm
+        initialValues={initialFormState}
+        onSubmit={handleSubmitForm}
+      />
     </article>
   );
 }

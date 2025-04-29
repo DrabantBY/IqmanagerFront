@@ -1,19 +1,19 @@
-import React, { ChangeEvent } from "react";
-import { Input } from "../../../UI/Input/Input";
-import { Subcategory } from "../../model/types/post";
+import React, { ChangeEvent } from 'react';
+import { Input } from '../../../UI/Input/Input';
+import { Subcategory } from '../../model/types/post';
 
-type Props = {
+interface Props {
   subcategories: Subcategory[][];
   onChangeSubCategory: (e: ChangeEvent<HTMLInputElement>) => void;
   selectedSubcategories: number[];
   disable?: boolean;
-};
+}
 
 const SubcategoriesComponent = ({
   subcategories,
   onChangeSubCategory,
   selectedSubcategories,
-  disable
+  disable,
 }: Props) => {
   return (
     <div className="flex flex-col gap-0">
@@ -27,10 +27,7 @@ const SubcategoriesComponent = ({
             const isLast = index === subcategoryGroup.length - 1;
 
             return (
-              <div
-                key={subcategory.id}
-                className="flex items-center gap-2"
-              >
+              <div key={subcategory.id} className="flex items-center gap-2">
                 <span className="whitespace-nowrap">{subcategory.name}</span>
                 {isLast ? (
                   <Input

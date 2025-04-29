@@ -18,9 +18,9 @@ export const Modal: FC<ModalProps> = (props) => {
       <Dialog
         as="div"
         className="fixed inset-0 z-50 overflow-y-auto "
-        onClose={onClose}
+        onClose={() => onClose?.()}
       >
-        <Dialog.Overlay className="fixed inset-0 bg-black opacity-40" />
+        <div className="fixed inset-0 bg-black opacity-40" aria-hidden="true" />
         <div className="min-h-screen sm:px-4 text-center">
           <Transition.Child
             as={Fragment}
@@ -31,7 +31,7 @@ export const Modal: FC<ModalProps> = (props) => {
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <Dialog.Overlay className="fixed inset-0" />
+            <div className="fixed inset-0" aria-hidden="true" />
           </Transition.Child>
 
           {/* This element is to trick the browser into centering the modal contents. */}

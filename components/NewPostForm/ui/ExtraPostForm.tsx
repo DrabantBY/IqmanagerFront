@@ -1,7 +1,6 @@
 import { nanoid } from '@reduxjs/toolkit';
 import Image from 'next/image';
 import { ChangeEvent, useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../store/Notifications/notificationsSlice';
 import { ExtraTypesEnum } from '../../../store/Posts/postByIdSlice';
 import fallbackBase64Img from '../../../utils/fallbackBase64Img';
@@ -32,6 +31,7 @@ import {
   PostType,
 } from '../model/types/post';
 import { CLIENT_SERVER_BASE } from '../../../consts/url';
+import { useAppDispatch } from '../../../store/store';
 
 const mapExtraType: Record<ExtraTypesEnum, string> = {
   SELECT_SINGLE: 'Возможно выбрать один из вариантов',
@@ -72,7 +72,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
     postPrice,
   } = props;
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const formFields = useExtraPostFields();
   const extraPostActions = useExtraPostActions();
@@ -80,9 +80,9 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
 
   const [initialRatesAndServices, _] = useState(formFields.ratesAndServices);
   const [isVisibleExtra, setIsVisibleExtra] = useState<boolean>(false);
-  const [extraImages, setExtraImages] = useState<{
-    [key: string]: File;
-  } | null>(null);
+  const [extraImages, setExtraImages] = useState<Record<string, File> | null>(
+    null,
+  );
 
   const [addConditions, { isLoading: isAddConditionsLoading }] =
     useAddConditionsToPostMutation();
@@ -129,18 +129,19 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
       key: 'ratesAndServices',
       value: {
         ...formFields.ratesAndServices,
-        [tempId]: { name: '', price: 0, image: null },
+        [tempId]: { name: '', price: 0, image: undefined },
       },
     });
     setIsVisibleExtra(true);
   };
-
 
   const onRateAndServiceChange = (
     id: string,
     fieldName: string,
     value: string | number,
   ) => {
+    if (!formFields.ratesAndServices) return;
+  
     extraPostActions.setField({
       key: 'ratesAndServices',
       value: {
@@ -149,7 +150,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
       },
     });
   };
-
+  
   const onChangeExtraImages = (
     e: React.ChangeEvent<HTMLInputElement>,
     id: string,
@@ -164,96 +165,103 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
   };
 
   const onRemoveExtraImage = (key: string) => {
+    if (!formFields.ratesAndServices) return;
+  
     extraPostActions.setField({
       key: 'ratesAndServices',
       value: {
         ...formFields.ratesAndServices,
         [key]: {
           ...formFields.ratesAndServices[key],
-          image: null,
+          image: undefined,
         },
       },
     });
-
-    setExtraImages((prev) => ({
-      ...prev,
-      [key]: null,
-    }));
+  
+    setExtraImages((prev) => {
+      if (!prev) return null;
+      const updated = { ...prev };
+      delete updated[key];
+      return updated;
+    });
+    
   };
+  
 
   const onRateAndServiceDelete = async (id: string) => {
-    if (formFields.ratesAndServices) {
-      const realRateId = formFields.ratesAndServices[id]?.id;
-      const keyImage = formFields.ratesAndServices[id]?.image;
-
-      if (realRateId) {
-        try {
-          const responce = await deleteRates({
-            keyImage: keyImage,
-            postId: postId,
-            ratesId: realRateId,
-          }).unwrap();
-          console.log('Тариф успешно удален с сервера', responce);
-        } catch (error) {
-          console.error('Ошибка при удалении тарифа с сервера:', error);
-          dispatch(
-            addNotification({
-              message: 'Не удалось удалить тариф',
-              styles: 'ERROR',
-            }),
-          );
-          return;
-        }
+    const rate = formFields.ratesAndServices?.[id];
+    if (!rate) return;
+  
+    const realRateId = rate.id;
+    const keyImage = rate.image;
+  
+    if (realRateId && keyImage && postId !== undefined) {
+      try {
+        const response = await deleteRates({
+          keyImage,
+          postId,
+          ratesId: realRateId,
+        }).unwrap();
+        console.log('Тариф успешно удален с сервера', response);
+      } catch (error) {
+        console.error('Ошибка при удалении тарифа с сервера:', error);
+        dispatch(
+          addNotification({
+            message: 'Не удалось удалить тариф',
+            styles: 'ERROR',
+          }),
+        );
+        return;
       }
     }
-    const filteredFormFields = Object.entries(
-      formFields.ratesAndServices,
-    ).filter(([key, _]) => key !== id);
-
+  
+    // Убедимся, что ratesAndServices определён перед Object.entries
+    if (!formFields.ratesAndServices) return;
+  
+    const filteredFormFields = Object.entries(formFields.ratesAndServices)
+      .filter(([key]) => key !== id);
+  
     extraPostActions.setField({
       key: 'ratesAndServices',
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-ignore
-      value: { ...Object.fromEntries(filteredFormFields) },
+      value: Object.fromEntries(filteredFormFields),
     });
+  
     if (extraImages) {
       const filteredImages = Object.entries(extraImages).filter(
-        ([key, _]) => key !== id,
+        ([key]) => key !== id,
       );
-      setExtraImages({ ...Object.fromEntries(filteredImages) });
+      setExtraImages(Object.fromEntries(filteredImages));
     }
   };
-
+  
 
   const prepareRatesAndServices = () => {
+    if (!formFields.ratesAndServices) {
+      return { updatedRates: [], tempIdMap: {} };
+    }
+  
     const updatedRates = Object.entries(formFields.ratesAndServices).map(
       ([tempId, rate]) => {
-        if (initialRatesAndServices[tempId]?.image && !extraImages?.[tempId]) {
-          return {
-            ...rate,
-            tempId,
-            image: initialRatesAndServices[tempId].image,
-          };
-        } else {
-          return {
-            ...rate,
-            tempId,
-            image: null,
-          };
-        }
+        const previousImage = initialRatesAndServices?.[tempId]?.image;
+  
+        return {
+          ...rate,
+          tempId,
+          image: previousImage && !extraImages?.[tempId] ? previousImage : null,
+        };
       },
     );
-
+  
+    const tempIdMap = Object.fromEntries(
+      Object.entries(formFields.ratesAndServices)
+    );
+  
     return {
       updatedRates,
-      tempIdMap: Object.fromEntries(
-        Object.entries(formFields.ratesAndServices).map(([tempId, rate]) => [
-          tempId,
-          rate,
-        ]),
-      ),
+      tempIdMap,
     };
   };
+  
 
   const filterRatesAndServices = (rates) => {
     const ratesWithId = rates.filter((rate) => rate.id);
@@ -262,6 +270,16 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
   };
 
   const onExtraCreated = async () => {
+    if (postId === undefined) {
+      console.error("postId is undefined");
+      dispatch(
+        addNotification({
+          message: 'Ошибка',
+          styles: 'ERROR',
+        }),
+      );
+      return;
+    }
     const { updatedRates } = prepareRatesAndServices();
 
     const { ratesWithId, ratesWithoutId } =
@@ -430,6 +448,10 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (typeof postId !== 'number') {
+      dispatch(addNotification({ message: 'Ошибка', styles: 'ERROR' }));
+      return;
+    }
     const conditions: PerformerConditionsType = {
       additionalPrice: formFields.additionalPrice,
       askForTheAddress:
@@ -449,15 +471,6 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
       type: formFields.type,
       title: formFields.title,
     };
-
-
-    const updateExtraArg = {
-      extra: {
-        ...extra,
-      },
-      id: extraId,
-    };
-
 
     addConditions({ conditions, id: postId })
       .unwrap()
@@ -496,6 +509,18 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
       return;
     } else {
       if (actionVariant === 'edit' && extraId) {
+        if (typeof extraId !== 'number') {
+          dispatch(addNotification({ message: 'Ошибка: не указан ID доп. условий', styles: 'ERROR' }));
+          return;
+        }
+      
+        const updateExtraArg = {
+          extra: {
+            type: formFields.type,
+            title: formFields.title,
+          },
+          id: extraId,
+        };
         updateExtra({ ...updateExtraArg, postId: postId })
           .unwrap()
           .then((res) => {
@@ -554,194 +579,199 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
     return false;
   };
 
-  if (isAddConditionsLoading || isAddExtraLoading || isAddRatesLoading || isUpdateExtraLoading || isUpdateRatesLoading) {
-    return <LoaderSmall/>
+  if (
+    isAddConditionsLoading ||
+    isAddExtraLoading ||
+    isAddRatesLoading ||
+    isUpdateExtraLoading ||
+    isUpdateRatesLoading
+  ) {
+    return <LoaderSmall />;
   }
 
-    return (
-      <div className="animate-fadein p-6 flex flex-col items-center w-full bg-white rounded-iqXS">
-        <h3 className="subtitle font-bold mb-6 text-iqPurple">
-          Добавление дополнительных условий
-        </h3>
-        <form
-          action=""
-          onSubmit={onSubmit}
-          className="flex flex-col items-start w-full"
-        >
-          <h3 className="boldText my-6">Дополнительные сведения</h3>
-          {postType !== 'PRODUCT' && (
-            <>
-              <Input
-                label="Минимальное время (в часах):"
-                placeholder="1"
-                name="minTime"
-                min={0}
-                step={0.5}
-                max={100}
-                value={formFields.minTime}
-                onChange={handleChangeNumber}
-              />
-              <Input
-                label="Максимальное время (в часах):"
-                placeholder="1"
-                name="maxTime"
-                min={0}
-                step={0.5}
-                max={100}
-                value={formFields.maxTime}
-                onChange={handleChangeNumber}
-              />
-            </>
-          )}
-          {paymentType === 'PEOPLE' && (
-            <>
-              <Input
-                label="Минимальное количество человек:"
-                placeholder="1"
-                name="minPerson"
-                min={0}
-                step={1}
-                max={100}
-                value={formFields.minPerson}
-                onChange={handleChangeNumber}
-              />
-              <Input
-                label="Максимальное количество человек:"
-                placeholder="1"
-                name="maxPerson"
-                min={0}
-                step={1}
-                max={100}
-                value={formFields.maxPerson}
-                onChange={handleChangeNumber}
-              />
-            </>
-          )}
-          {needRadius() && (
+  return (
+    <div className="animate-fadein p-6 flex flex-col items-center w-full bg-white rounded-iqXS">
+      <h3 className="subtitle font-bold mb-6 text-iqPurple">
+        Добавление дополнительных условий
+      </h3>
+      <form
+        action=""
+        onSubmit={onSubmit}
+        className="flex flex-col items-start w-full"
+      >
+        <h3 className="boldText my-6">Дополнительные сведения</h3>
+        {postType !== 'PRODUCT' && (
+          <>
             <Input
-              placeholder="радиус доставки (км)"
-              name="radius"
-              label="Радиус доставки (км):"
-              value={formFields.radius}
+              label="Минимальное время (в часах):"
+              placeholder="1"
+              name="minTime"
+              min={0}
+              step={0.5}
+              max={100}
+              value={formFields.minTime}
               onChange={handleChangeNumber}
             />
-          )}
+            <Input
+              label="Максимальное время (в часах):"
+              placeholder="1"
+              name="maxTime"
+              min={0}
+              step={0.5}
+              max={100}
+              value={formFields.maxTime}
+              onChange={handleChangeNumber}
+            />
+          </>
+        )}
+        {paymentType === 'PEOPLE' && (
+          <>
+            <Input
+              label="Минимальное количество человек:"
+              placeholder="1"
+              name="minPerson"
+              min={0}
+              step={1}
+              max={100}
+              value={formFields.minPerson}
+              onChange={handleChangeNumber}
+            />
+            <Input
+              label="Максимальное количество человек:"
+              placeholder="1"
+              name="maxPerson"
+              min={0}
+              step={1}
+              max={100}
+              value={formFields.maxPerson}
+              onChange={handleChangeNumber}
+            />
+          </>
+        )}
+        {needRadius() && (
+          <Input
+            placeholder="радиус доставки (км)"
+            name="radius"
+            label="Радиус доставки (км):"
+            value={formFields.radius ?? ''}
+            onChange={handleChangeNumber}
+          />
+        )}
 
-          {paymentType === 'HOURS_AND_FIX' && (
-            <Input
-              label="Дополнительная цена за час:"
-              placeholder="цена за час в рублях"
-              name="additionalPrice"
-              value={formFields.additionalPrice}
-              onChange={handleChangeNumber}
+        {paymentType === 'HOURS_AND_FIX' && (
+          <Input
+            label="Дополнительная цена за час:"
+            placeholder="цена за час в рублях"
+            name="additionalPrice"
+            value={formFields.additionalPrice}
+            onChange={handleChangeNumber}
+          />
+        )}
+        {(Object.values(initialRatesAndServices ?? {}).length > 0 ||
+          isVisibleExtra) && (
+          <>
+            <h3 className="boldText my-6">Тарифы и услуги*</h3>
+            <p className="smallText mb-2 text-iqGray">
+              *Если выбираете &quot;Возможно выбрать один из вариантов&quot;,
+              добавляются тарифы
+            </p>
+            <p className="smallText mb-4 text-iqGray">
+              *Если выбираете &quot;Возможно выбрать несколько вариантов&quot;,
+              добавляются услуги
+            </p>
+            <Select
+              name="type"
+              label="Вариант тарифа или услуги"
+              value={formFields.type}
+              options={extraTypeOptions}
+              onChange={onChangeExtraType}
             />
-          )}
-          {(Object.values(initialRatesAndServices).length > 0 ||
-            isVisibleExtra) && (
-            <>
-              <h3 className="boldText my-6">Тарифы и услуги*</h3>
-              <p className="smallText mb-2 text-iqGray">
-                *Если выбираете &quot;Возможно выбрать один из вариантов&quot;,
-                добавляются тарифы
-              </p>
-              <p className="smallText mb-4 text-iqGray">
-                *Если выбираете &quot;Возможно выбрать несколько
-                вариантов&quot;, добавляются услуги
-              </p>
-              <Select
-                placeholder="Выберите вариант тарифа или услуг:"
-                name="type"
-                label="Вариант тарифа или услуги"
-                value={formFields.type}
-                options={extraTypeOptions}
-                onChange={onChangeExtraType}
-              />
-            </>
-          )}
-          {Object.keys(formFields.ratesAndServices).map((key) => (
-            <div key={key} className="flex flex-col gap-y-2 animate-fadein">
-              {formFields.ratesAndServices[key].image && (
-                <div
-                  key={`image-${formFields.ratesAndServices[key].id}`}
-                  className="relative w-[130px] flex gap-x-1 animate-fadein"
-                >
-                  <Image
-                    alt="current post image"
-                    width={100}
-                    height={100}
-                    src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${formFields.ratesAndServices[key].image}`}
-                    className="pointer-events-none"
-                    placeholder="blur"
-                    blurDataURL={fallbackBase64Img}
-                  />
-                  <CloseIcon
-                    width={18}
-                    height={18}
-                    className="absolute text-iqGray cursor-pointer hover:fill-iqDarkGray h-[18px] w-[18px] top-[2px] right-[8px] z-50"
-                    onClick={() => onRemoveExtraImage(key)}
-                  />
-                </div>
-              )}
-              <div className="relative animate-fadein flex gap-x-2 items-center w-full">
-                <Input
-                  key={`name${key}`}
-                  label="Название тарифа (услуги):"
-                  placeholder="Название тарифа (услуги)"
-                  name={`name${key}`}
-                  value={formFields.ratesAndServices[key].name}
-                  onChange={(e) =>
-                    onRateAndServiceChange(key, 'name', e.target.value)
-                  }
-                />
-                <Input
-                  key={`price${key}`}
-                  label="*Цена:"
-                  placeholder="цена (цифрами)"
-                  name={`price${key}`}
-                  min={0}
-                  type="number"
-                  value={formFields.ratesAndServices[key].price}
-                  onChange={(e) =>
-                    onRateAndServiceChange(key, 'price', e.target.value)
-                  }
+          </>
+        )}
+        {Object.keys(formFields.ratesAndServices ?? {}).map((key) => (
+          <div key={key} className="flex flex-col gap-y-2 animate-fadein">
+            {formFields.ratesAndServices?.[key]?.image && (
+              <div
+                key={`image-${formFields.ratesAndServices[key].id}`}
+                className="relative w-[130px] flex gap-x-1 animate-fadein"
+              >
+                <Image
+                  alt="current post image"
+                  width={100}
+                  height={100}
+                  src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${formFields.ratesAndServices[key].image}`}
+                  className="pointer-events-none"
+                  placeholder="blur"
+                  blurDataURL={fallbackBase64Img}
                 />
                 <CloseIcon
-                  onClick={() => onRateAndServiceDelete(key)}
                   width={18}
                   height={18}
-                  className="absolute text-iqGray cursor-pointer hover:fill-iqDarkGray h-[18px] w-[18px] top-2 -right-6 z-50"
+                  className="absolute text-iqGray cursor-pointer hover:fill-iqDarkGray h-[18px] w-[18px] top-[2px] right-[8px] z-50"
+                  onClick={() => onRemoveExtraImage(key)}
                 />
               </div>
-              <span className="smallText text-iqGray">
-                **Цена базового тарифа должна совпадать с изначальной ценой
-                объявления ({postPrice})
-              </span>
+            )}
+            <div className="relative animate-fadein flex gap-x-2 items-center w-full">
               <Input
-                key={key}
-                placeholder="название"
-                type="file"
-                id={key}
-                accept="image/*,.jpg,.jpeg,.png,.web"
-                name="title"
-                label="Фото для тарифа (не более 10Mb):"
-                onChange={(e) => onChangeExtraImages(e, key)}
+                key={`name${key}`}
+                label="Название тарифа (услуги):"
+                placeholder="Название тарифа (услуги)"
+                name={`name${key}`}
+                value={formFields.ratesAndServices?.[key]?.name ?? ''}
+                onChange={(e) =>
+                  onRateAndServiceChange(key, 'name', e.target.value)
+                }
+              />
+              <Input
+                key={`price${key}`}
+                label="*Цена:"
+                placeholder="цена (цифрами)"
+                name={`price${key}`}
+                min={0}
+                type="number"
+                value={formFields.ratesAndServices?.[key]?.price ?? ''}
+                onChange={(e) =>
+                  onRateAndServiceChange(key, 'price', e.target.value)
+                }
+              />
+              <CloseIcon
+                onClick={() => onRateAndServiceDelete(key)}
+                width={18}
+                height={18}
+                className="absolute text-iqGray cursor-pointer hover:fill-iqDarkGray h-[18px] w-[18px] top-2 -right-6 z-50"
               />
             </div>
-          ))}
-          <Button
-            type="button"
-            style="FANCY"
-            onClick={addRatesAndServices}
-            title="Добавить тариф (услугу)"
-            className="self-end mb-4"
-          />
-          <Button
-            type="submit"
-            style="FANCY"
-            title="Сохранить дополнительные условия"
-            className="self-center"
-          />
-        </form>
-      </div>
-    );
+            <span className="smallText text-iqGray">
+              **Цена базового тарифа должна совпадать с изначальной ценой
+              объявления ({postPrice})
+            </span>
+            <Input
+              key={key}
+              placeholder="название"
+              type="file"
+              id={key}
+              accept="image/*,.jpg,.jpeg,.png,.web"
+              name="title"
+              label="Фото для тарифа (не более 10Mb):"
+              onChange={(e) => onChangeExtraImages(e, key)}
+            />
+          </div>
+        ))}
+        <Button
+          type="button"
+          style="FANCY"
+          onClick={addRatesAndServices}
+          title="Добавить тариф (услугу)"
+          className="self-end mb-4"
+        />
+        <Button
+          type="submit"
+          style="FANCY"
+          title="Сохранить дополнительные условия"
+          className="self-center"
+        />
+      </form>
+    </div>
+  );
 };

@@ -2,7 +2,6 @@ import React, { useEffect, useMemo } from 'react';
 import Drawer from '@mui/material/Drawer';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import {
   closeDrawer,
@@ -35,9 +34,9 @@ const CmsDrawer = ({ drawerWidth, theme }: Props) => {
   const adminRoles = useSelector((state: AppState) => state.header.data.role);
   const availableSections = useMemo(
     () => mapRoleToAdminSections(adminRoles as AdminRoles[]),
-    [adminRoles]
+    [adminRoles],
   );
-  
+
   const handleDrawerClose = () => {
     dispatch(closeDrawer());
   };
@@ -71,31 +70,29 @@ const CmsDrawer = ({ drawerWidth, theme }: Props) => {
       </DrawerHeader>
       <Divider />
       <List>
-        {availableSections.map(
-          (section: CmsSectionsEnum) => (
-            <ListItemButton
-              selected={cmsState.currentSection === section}
-              key={section}
-              onClick={() => {
-                dispatch(setCurrentCMSSection({ section: section }));
-              }}
-            >
-              <ListItemText primary={section} />
-            </ListItemButton>
-          ),
-        )}
+        {availableSections.map((section: CmsSectionsEnum) => (
+          <ListItemButton
+            selected={cmsState.currentSection === section}
+            key={section}
+            onClick={() => {
+              dispatch(setCurrentCMSSection({ section: section }));
+            }}
+          >
+            <ListItemText primary={section} />
+          </ListItemButton>
+        ))}
       </List>
       <Divider />
       <List>
-        <ListItem
-          onClick={() => {
-            router.push('/');
-          }}
-          style={{ background: '#0f0f0f', color: '#fff' }}
-          button
-        >
-          <ListItemText primary={'Главная'} />
-        </ListItem>
+      <ListItemButton
+        onClick={() => {
+          router.push('/');
+        }}
+        sx={{ backgroundColor: '#0f0f0f', color: '#fff' }}
+      >
+        <ListItemText primary={'Главная'} />
+      </ListItemButton>
+
       </List>
     </Drawer>
   );

@@ -13,7 +13,7 @@ import { phoneRegExp } from '../../../../../consts/regex';
 import { useDeviceDetect } from '../../../../../hooks/useDeviceDetect';
 import { useAvatarDrawerActions } from '../../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 import { PERFORMER_SERVER_BASE } from '../../../../../consts/url';
-import { AppState } from '../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../store/store';
 import { useCancelFormAction } from '../../../../../hooks/useCancelAvatarDrawer';
 import { CloseIcon } from '../../../../UI/Icons';
 import { FormikPhoneVerificationField } from '../../RegistrationForm/RegistrationFormGeneral';
@@ -24,10 +24,10 @@ const PerformerResetPassword = ({
   showCloseIcon = true,
 }: {
   showFooter?: boolean;
-    showHeader?: boolean;
+  showHeader?: boolean;
   showCloseIcon?: boolean;
 }) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const { t } = useTranslation('modals');
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
@@ -42,7 +42,7 @@ const PerformerResetPassword = ({
     verificationCode: '',
     passwordHidden: false,
   };
-  const handleSubmit = async (values: FormikValues, {resetForm}) => {
+  const handleSubmit = async (values: FormikValues, { resetForm }) => {
     try {
       const res = await fetch(`${PERFORMER_SERVER_BASE}/api/passwordReset`, {
         method: 'POST',
@@ -98,10 +98,7 @@ const PerformerResetPassword = ({
           color="#CCCCCC"
         />
       )}
-      {showHeader && (
-        <ModalHeader title={t('RESET-PASSWORD')}>
-        </ModalHeader>
-      )}
+      {showHeader && <ModalHeader title={t('RESET-PASSWORD')}></ModalHeader>}
       <div className="w-full">
         <Formik
           initialValues={initialValues}
@@ -116,7 +113,7 @@ const PerformerResetPassword = ({
             repeatPassword: Yup.string()
               .min(8, '')
               .required('Поле Пароль обязательно для заполнения')
-              .oneOf([Yup.ref('password'), '', null], t('passwords-not-same')),
+              .oneOf([Yup.ref('password'), ''], t('passwords-not-same')),
             verificationCode: Yup.string().required(
               'Поле Код обязательно для заполнения',
             ),
@@ -135,7 +132,10 @@ const PerformerResetPassword = ({
                     disabled={values.codeSent}
                   />
                   {values.phone && (
-                    <FormikPhoneVerificationField isPerformer={true} isPasswordReset={true} />
+                    <FormikPhoneVerificationField
+                      isPerformer={true}
+                      isPasswordReset={true}
+                    />
                   )}
                   {values.codeSent && (
                     <>

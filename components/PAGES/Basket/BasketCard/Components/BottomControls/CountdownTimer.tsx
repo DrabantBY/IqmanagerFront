@@ -1,14 +1,18 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { useDeleteOrderByBasketItemIdMutation } from '../../../../../../store/api/iqmApi';
 import { incrementBasketToggle } from '../../../../../../store/HeaderData/headerSlice';
 import { IBasketItem, OrderStatusEnum } from '../../../BasketPageContainer';
-import { addMilliseconds, differenceInHours, formatTimeLeft } from '../model/libs/formatTime';
+import {
+  addMilliseconds,
+  differenceInHours,
+  formatTimeLeft,
+} from '../model/libs/formatTime';
 import { getAutoRejectTime, getCancelTime } from '../model/libs/getIntervals';
 import { TimerManager } from './TimerSingleton';
+import { useAppDispatch } from '../../../../../../store/store';
 
 const CountdownTimer = ({ basketItem }: { basketItem: IBasketItem }) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [deleteOrder] = useDeleteOrderByBasketItemIdMutation();
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const timerManager = TimerManager.getInstance();
@@ -77,7 +81,6 @@ const CountdownTimer = ({ basketItem }: { basketItem: IBasketItem }) => {
 
 export default CountdownTimer;
 
-
 // const CountdownTimer = ({ basketItem }: { basketItem: IBasketItem }) => {
 //   const dispatch = useDispatch();
 //   const [deleteOrder] = useDeleteOrderByBasketItemIdMutation();
@@ -96,7 +99,7 @@ export default CountdownTimer;
 //       } catch {
 //         console.log('Ошибка при удалении заказа');
 //       }
-    
+
 //   }, [deleteOrder, dispatch, basketItem.id]);
 
 //   useEffect(() => {

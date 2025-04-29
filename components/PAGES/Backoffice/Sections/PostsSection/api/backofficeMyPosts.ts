@@ -2,8 +2,8 @@ import { Post } from '../../../../../../store/Posts/postsSlice';
 import { performerApi } from '../../../../../../store/api/performerApi';
 
 interface PostResponce {
-  posts: Post[],
-  size: number
+  posts: Post[];
+  size: number;
 }
 
 const backofficeMyPosts = performerApi.injectEndpoints({
@@ -33,4 +33,8 @@ const backofficeMyPosts = performerApi.injectEndpoints({
   overrideExisting: true,
 });
 
-export const { useGetMyPostsQuery, useDeletePostMutation, useSwitchToHiddenPostMutation } = backofficeMyPosts;
+export const {
+  useGetMyPostsQuery,
+  useDeletePostMutation,
+  useSwitchToHiddenPostMutation,
+} = backofficeMyPosts;

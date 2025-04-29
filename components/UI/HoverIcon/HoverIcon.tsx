@@ -13,7 +13,10 @@ const HoverIcon: React.FC<HoverIconProps> = ({ child, text }) => {
   const [isTooltipVisible, setIsTooltipVisible] = useState(false);
   const [mouseCoords, setMouseCoords] = useState({ x: 0, y: 0 });
 
-  const uniqueId = useMemo(() => Math.random().toString(36).substring(2, 9), []);
+  const uniqueId = useMemo(
+    () => Math.random().toString(36).substring(2, 9),
+    [],
+  );
 
   useEffect(() => {
     const handler = (event: Event) => {
@@ -33,7 +36,7 @@ const HoverIcon: React.FC<HoverIconProps> = ({ child, text }) => {
     e.stopPropagation();
     if (!isTooltipVisible) {
       document.dispatchEvent(
-        new CustomEvent('hoverIconOpened', { detail: { id: uniqueId } })
+        new CustomEvent('hoverIconOpened', { detail: { id: uniqueId } }),
       );
     }
     setIsTooltipVisible((prev) => !prev);

@@ -1,5 +1,7 @@
-import { string } from "yup/lib/locale";
-import { ExtraType, ExtraTypesEnum } from "../../../../../../../../store/Posts/postByIdSlice";
+import {
+  ExtraType,
+  ExtraTypesEnum,
+} from '../../../../../../../../store/Posts/postByIdSlice';
 
 export interface getAllModerationPostsParamsI {
   page: number;
@@ -103,7 +105,7 @@ export interface PostI {
   priceForDeliveryFix: number;
   priceForDeliveryKm: number;
   stars: number;
-  views: number; 
+  views: number;
   template: number;
   subcategory: number[];
   calendarType: 'GENERAL' | 'POST_SINGLE';
@@ -121,8 +123,7 @@ export interface RateUpdate {
   price: number;
 }
 
-
-export type pdfType = {
+export interface pdfType {
   id: string;
   path: string;
 }
@@ -144,7 +145,7 @@ export interface PostConditions {
   additionalPrice: number;
   askForTheAddress: boolean;
   askTheNumberOfPeople: boolean;
-  askTheDuration:boolean;
+  askTheDuration: boolean;
 }
 
 export interface ratesAndServiceI {

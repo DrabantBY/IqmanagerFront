@@ -1,5 +1,5 @@
-import { cmsApi } from "../../../../../../../../store/api/cmsApi";
-import { BannerI, BannerDTO } from "../model/types";
+import { cmsApi } from '../../../../../../../../store/api/cmsApi';
+import { BannerI, BannerDTO } from '../model/types';
 
 const BannersTableApi = cmsApi.injectEndpoints({
   endpoints: (build) => ({
@@ -42,19 +42,21 @@ const BannersTableApi = cmsApi.injectEndpoints({
         method: 'DELETE',
       }),
     }),
-    getBannerById: build.query<BannerI, number >({
+    getBannerById: build.query<BannerI, number>({
       query: (id) => ({
         url: `/api/getBannerById/${id}`,
         method: 'GET',
       }),
     }),
-    updateBanner: build.mutation<BannerI, { id: number; bannerDTO: BannerDTO }>({
-      query: ({ id, bannerDTO }) => ({
-        url: `/api/updateBanner/${id}`,
-        method: 'PUT',
-        body: bannerDTO,
-      }),
-    }),
+    updateBanner: build.mutation<BannerI, { id: number; bannerDTO: BannerDTO }>(
+      {
+        query: ({ id, bannerDTO }) => ({
+          url: `/api/updateBanner/${id}`,
+          method: 'PUT',
+          body: bannerDTO,
+        }),
+      },
+    ),
     visibilityBanner: build.mutation<void, number>({
       query: (id) => ({
         url: `/api/visibilityBanner/${id}`,

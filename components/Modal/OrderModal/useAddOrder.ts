@@ -8,16 +8,17 @@ import { addBasketId } from '../../../store/HeaderData/headerSlice';
 import { toggleModalOn } from '../../../store/Modal/modalSlice';
 import { addNotification } from '../../../store/Notifications/notificationsSlice';
 import { ExtraTypesEnum } from '../../../store/Posts/postByIdSlice';
-import { AppState } from '../../../store/store';
+import { AppState, useAppDispatch } from '../../../store/store';
 import { useOrderDrawerActions } from '../../PAGES/Posts/model/slice/orderDrawerSlice';
 
 export const useAddOrder = () => {
   const [isLoading, setIsLoading] = useState(false);
   const { t } = useTranslation('modals');
   const header = useSelector((state: AppState) => state.header);
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
-  const { setIsOrderDrawerOpen, setOrderDrawerChildren } = useOrderDrawerActions();
+  const { setIsOrderDrawerOpen, setOrderDrawerChildren } =
+    useOrderDrawerActions();
   const isMobile = useDeviceDetect();
 
   const addLoggedInOrderElement = async (
@@ -120,21 +121,24 @@ export const useAddOrder = () => {
   };
 
   // adding to basket results in either "Successfully" response if user is logged in; of "${id}" response if user is not logged in
-  const addOrderElement = async (order: OrderElement, distance?: number | null) => {
+  const addOrderElement = async (
+    order: OrderElement,
+    distance?: number | null,
+  ) => {
     if (isLoading) {
       return;
     }
     if (header.isLoggedIn) {
-      await addLoggedInOrderElement(order, distance);
+      await addLoggedInOrderElement(order, distance ?? undefined);
     } else {
-      await addOfflineOrderElement(order, distance);
+      await addOfflineOrderElement(order, distance ?? undefined);
     }
   };
 
   return { addOrderElement, isLoading };
 };
 
-export type OrderElement = {
+export interface OrderElement {
   address: string;
   comment: string;
   dateEvent: number | string;
@@ -144,4 +148,4 @@ export type OrderElement = {
   idPost: number;
   people: number;
   quantity: number;
-};
+}

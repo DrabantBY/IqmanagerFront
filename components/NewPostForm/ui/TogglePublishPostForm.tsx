@@ -13,11 +13,17 @@ export const TogglePublishStatusPostForm = (
 
   return (
     <div className="flex flex-col gap-10">
-      {props.action === 'hide' ? <p className="title">Вы уверены, что хотите снять с публикации пост?</p> : <p className="title">Опубликовать пост?</p>}
+      {props.action === 'hide' ? (
+        <p className="title">Вы уверены, что хотите снять с публикации пост?</p>
+      ) : (
+        <p className="title">Опубликовать пост?</p>
+      )}
       <div className="flex gap-4">
         <Button
           onClick={onAccept}
-          title={props.action === 'hide' ? 'Снять с публикации' : "Опубликовать"}
+          title={
+            props.action === 'hide' ? 'Снять с публикации' : 'Опубликовать'
+          }
           style="TRANSPARENT"
           overwriteBtnStyle="w-fit px-[24px] py-[8px]"
         />

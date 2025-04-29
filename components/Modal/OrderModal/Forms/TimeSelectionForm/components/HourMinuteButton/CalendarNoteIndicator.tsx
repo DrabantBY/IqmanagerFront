@@ -18,7 +18,7 @@ const CalendarNoteIndicator = ({ status }: { status: ButtonStatusType[] }) => {
     // if (allStatuses.includes(CalendarStatusEnum.BUSY)) {
     //   return CalendarStatusEnum.BUSY;
     // }
-    if (busyStatuses.some((status)=> allStatuses.includes(status))) {
+    if (busyStatuses.some((status) => allStatuses.includes(status))) {
       return CalendarStatusEnum.BUSY;
     }
     if (

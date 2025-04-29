@@ -15,6 +15,7 @@ import { useDeviceDetect } from '../../../hooks/useDeviceDetect';
 import { useAvatarDrawerActions } from '../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 import { CloseIcon } from '../../UI/Icons';
 import { useCancelFormAction } from '../../../hooks/useCancelAvatarDrawer';
+import { useAppDispatch } from '../../../store/store';
 
 enum StepsEnum {
   request_form,
@@ -33,12 +34,10 @@ const Request = () => {
     image: '',
   };
 
-
-
   const steps: FormStepsType = [
     {
       component: <RequestModalForm />,
-      header: null,
+      header: '',
       step: StepsEnum.request_form,
       validationSchema: Yup.object().shape({
         name: Yup.string().required(t('field-required')),
@@ -52,7 +51,7 @@ const Request = () => {
     },
   ];
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const { handleCancel } = useCancelFormAction();

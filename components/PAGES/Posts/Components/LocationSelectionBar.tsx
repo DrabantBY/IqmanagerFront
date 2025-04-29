@@ -73,12 +73,13 @@ const LocationSelectionBar = ({
     } else {
       setCurrentPageLocation(userLocation);
       router.push(
-        `${linkForSorting}&order=${encodeURIComponent(pageOptions.sorting)}${
-          userLocation.country ? `&country=${encodeURIComponent(userLocation.country)}` : ''
-        }${userLocation.region ? `&region=${encodeURIComponent(userLocation.region)}` : ''}${
-          userLocation.city ? `&city=${encodeURIComponent(userLocation.city)}` : ''
-        }`,
+        `${linkForSorting}${
+          pageOptions.sorting ? `&order=${encodeURIComponent(pageOptions.sorting)}` : ''
+        }${userLocation.country ? `&country=${encodeURIComponent(userLocation.country)}` : ''}${
+          userLocation.region ? `&region=${encodeURIComponent(userLocation.region)}` : ''
+        }${userLocation.city ? `&city=${encodeURIComponent(userLocation.city)}` : ''}`,
       );
+      
     }
   }, [
     currentPageLocation,
@@ -90,10 +91,10 @@ const LocationSelectionBar = ({
 
   const location = useMemo(() => {
     return formatLocation(
-    userLocation.country,
-    userLocation.region,
-    userLocation.city,
-    )
+      userLocation.country,
+      userLocation.region,
+      userLocation.city,
+    );
   }, [userLocation]);
 
   return (

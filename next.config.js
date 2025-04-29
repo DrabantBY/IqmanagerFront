@@ -1,29 +1,27 @@
 const { i18n } = require('./next-i18next.config');
-
 const withMDX = require('@next/mdx')({
   extension: /\.mdx?$/,
   options: {
     remarkPlugins: [],
     rehypePlugins: [],
-    // If you use `MDXProvider`, uncomment the following line.
     // providerImportSource: "@mdx-js/react",
   },
 });
 
-module.exports = {
+module.exports = withMDX({
   i18n,
-  // output: 'standalone',
+  output: 'standalone',
   images: {
     domains: [
       'img.youtube.com',
       'iqmanager.org',
+      'www.iqmanager.org',
       'localhost',
       '87.242.107.81',
       'rutube.ru',
-      '91.197.98.105'
+      '91.197.98.105',
     ],
   },
-  
   pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
   async headers() {
     return [
@@ -38,9 +36,10 @@ module.exports = {
       },
     ];
   },
-  webpack(config) {
+  webpack(config, { isServer }) {
     config.module.rules.push({
       test: /\.svg$/,
+      issuer: /\.(js|ts)x?$/,
       use: [
         {
           loader: '@svgr/webpack',
@@ -50,9 +49,7 @@ module.exports = {
               plugins: [
                 {
                   name: 'convertColors',
-                  params: {
-                    currentColor: true,
-                  },
+                  params: { currentColor: true },
                 },
               ],
             },
@@ -60,6 +57,7 @@ module.exports = {
         },
       ],
     });
+
     return config;
   },
-};
+});

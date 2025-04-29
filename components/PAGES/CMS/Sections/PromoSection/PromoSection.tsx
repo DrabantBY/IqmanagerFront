@@ -1,6 +1,6 @@
-import React from 'react'
+import React from 'react';
 import PromoFormWrapper from './components/PromoTable/ui/PromoFormWrapper/PromoFormWrapper';
-import PromoList from './components/PromoTable/ui/PromoList/PromoList'
+import PromoList from './components/PromoTable/ui/PromoList/PromoList';
 
 function PromoSection() {
   return (
@@ -8,7 +8,7 @@ function PromoSection() {
       <PromoList />
       <PromoFormWrapper />
     </section>
-  )
+  );
 }
 
-export default PromoSection
+export default PromoSection;

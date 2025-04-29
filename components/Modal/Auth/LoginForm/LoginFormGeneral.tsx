@@ -4,7 +4,11 @@ import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import * as Yup from 'yup';
-import { ADMIN_SERVER_BASE, CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from '../../../../consts/url';
+import {
+  ADMIN_SERVER_BASE,
+  CLIENT_SERVER_BASE,
+  PERFORMER_SERVER_BASE,
+} from '../../../../consts/url';
 import {
   clearLSBasket,
   getLSBasketIds,
@@ -15,9 +19,12 @@ import {
 } from '../../../../hooks/lsFavorites/LSFavorites';
 import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
 import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
-import { fetchHeaderData, Role } from '../../../../store/HeaderData/headerSlice';
+import {
+  fetchHeaderData,
+  Role,
+} from '../../../../store/HeaderData/headerSlice';
 import { toggleModalOn } from '../../../../store/Modal/modalSlice';
-import { AppState } from '../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../store/store';
 import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 import { CloseIcon } from '../../../UI/Icons';
 import ModalHeader from '../../Components/ModalHeader';
@@ -29,7 +36,7 @@ import LoginModalFooter from './LoginModalFooter';
 import PerformerLoginModalFooter from './PerformerLoginModalFooter';
 
 const LoginFormGeneral = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
@@ -40,8 +47,14 @@ const LoginFormGeneral = () => {
 
   const headerData = header.data;
   const initialValues = {
-    phone: selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER' ? '' : undefined,
-    login: selectedRole !== 'ROLE_PERFORMER' && selectedRole !== 'ROLE_USER' ? '' : undefined,
+    phone:
+      selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER'
+        ? ''
+        : undefined,
+    login:
+      selectedRole !== 'ROLE_PERFORMER' && selectedRole !== 'ROLE_USER'
+        ? ''
+        : undefined,
     password: '',
     passwordHidden: true,
   };
@@ -54,7 +67,12 @@ const LoginFormGeneral = () => {
       setIsDrawerOpen(true);
       setDrawerChildren(null);
     }
-    if (header.isLoggedIn && !headerData.name && !isMobile && (selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER')) {
+    if (
+      header.isLoggedIn &&
+      !headerData.name &&
+      !isMobile &&
+      (selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER')
+    ) {
       const timer = setTimeout(() => {
         dispatch(toggleModalOn('REGISTER_PERSONAL_DATA'));
       }, 1000);
@@ -62,7 +80,12 @@ const LoginFormGeneral = () => {
         clearTimeout(timer);
       };
     }
-    if (header.isLoggedIn && !headerData.name && isMobile && (selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER')) {
+    if (
+      header.isLoggedIn &&
+      !headerData.name &&
+      isMobile &&
+      (selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER')
+    ) {
       const timer = setTimeout(() => {
         setIsDrawerOpen(true);
         setDrawerChildren('REGISTER_PERSONAL_DATA');
@@ -73,15 +96,19 @@ const LoginFormGeneral = () => {
       };
     }
 
-      if (isLoggedIn && (selectedRole !== 'ROLE_PERFORMER' && selectedRole !== 'ROLE_USER')) {
-        if (isMobile) {
-          setIsDrawerOpen(false);
-          setDrawerChildren(null);
-          dispatch(toggleModalOn('SUCCESS'));
-        } else {
-          dispatch(toggleModalOn('SUCCESS'));
-        }
+    if (
+      isLoggedIn &&
+      selectedRole !== 'ROLE_PERFORMER' &&
+      selectedRole !== 'ROLE_USER'
+    ) {
+      if (isMobile) {
+        setIsDrawerOpen(false);
+        setDrawerChildren(null);
+        dispatch(toggleModalOn('SUCCESS'));
+      } else {
+        dispatch(toggleModalOn('SUCCESS'));
       }
+    }
   }, [
     headerData,
     dispatch,
@@ -90,21 +117,31 @@ const LoginFormGeneral = () => {
     isMobile,
     setIsDrawerOpen,
     selectedRole,
-    isLoggedIn
+    isLoggedIn,
   ]);
 
   const { t } = useTranslation('modals');
   const [loginError, setLoginError] = useState('');
   const router = useRouter();
 
-  const handleSubmit = async (values: { phone?: string; password: string; login?: string }) => {
-    const base = selectedRole === 'ROLE_USER' ? `${CLIENT_SERVER_BASE}` :
-              selectedRole === 'ROLE_PERFORMER' ? `${PERFORMER_SERVER_BASE}` :
-              `${ADMIN_SERVER_BASE}`;
-    const username = selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER' ? values.phone : values?.login.trim();
+  const handleSubmit = async (values: {
+    phone?: string;
+    password: string;
+    login?: string;
+  }) => {
+    const base =
+      selectedRole === 'ROLE_USER'
+        ? `${CLIENT_SERVER_BASE}`
+        : selectedRole === 'ROLE_PERFORMER'
+          ? `${PERFORMER_SERVER_BASE}`
+          : `${ADMIN_SERVER_BASE}`;
+    const username =
+          selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER'
+            ? values.phone
+            : values.login?.trim() ?? '';
+        
     try {
       if ((values.phone || values.login) && values.password) {
-
         const res = await fetch(`${base}/api/authenticate`, {
           method: 'POST',
           credentials: 'include',
@@ -117,13 +154,16 @@ const LoginFormGeneral = () => {
           }),
         });
         if (res.ok && res.status === 200) {
-          if(selectedRole === 'ROLE_USER' || selectedRole === 'ROLE_PERFORMER'){
+          if (
+            selectedRole === 'ROLE_USER' ||
+            selectedRole === 'ROLE_PERFORMER'
+          ) {
             await handleAddLocalOrders(base);
             await handleAddLocalFavorites(base);
             const redirectPath = sessionStorage?.getItem('redirectAfterLogin');
             if (redirectPath) {
               sessionStorage.removeItem('redirectAfterLogin');
-              router.push(redirectPath); 
+              router.push(redirectPath);
             }
           }
           dispatch(fetchHeaderData(selectedRole));
@@ -133,7 +173,6 @@ const LoginFormGeneral = () => {
           setLoginError(t('connection-error'));
         }
       }
-
     } catch (error) {
       setLoginError(t('connection-error'));
     }
@@ -158,20 +197,28 @@ const LoginFormGeneral = () => {
 
   return (
     <ModalWrapper styles="bg-white">
-      {isMobile && (<CloseIcon
-        onClick={handleCancel}
-        className="absolute top-[20px] right-[20px] cursor-pointer"
-        width={18}
-        height={18}
-        color="#CCCCCC"
-      />)}
+      {isMobile && (
+        <CloseIcon
+          onClick={handleCancel}
+          className="absolute top-[20px] right-[20px] cursor-pointer"
+          width={18}
+          height={18}
+          color="#CCCCCC"
+        />
+      )}
       <ModalHeader title={'Войти в аккаунт'} />
       <Formik
         initialValues={initialValues}
         onSubmit={(values) => handleSubmit(values)}
         validationSchema={Yup.object().shape({
-          phone: selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER' ? Yup.string().required('').min(6, '') : Yup.string(),
-          login: selectedRole !== 'ROLE_PERFORMER' && selectedRole !== 'ROLE_USER' ? Yup.string().required('') : Yup.string(),
+          phone:
+            selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER'
+              ? Yup.string().required('').min(6, '')
+              : Yup.string(),
+          login:
+            selectedRole !== 'ROLE_PERFORMER' && selectedRole !== 'ROLE_USER'
+              ? Yup.string().required('')
+              : Yup.string(),
           password: Yup.string().required(''),
           passwordHidden: Yup.bool(),
         })}
@@ -187,8 +234,12 @@ const LoginFormGeneral = () => {
                 </div>
               )}
               <Form className="w-full animate-fadein">
-                <div role="group" aria-labelledby="role-selection" className="mb-4 flex justify-between text-sm font-medium">
-                  <label className='flex gap-3 items-center cursor-pointer text text-sm'>
+                <div
+                  role="group"
+                  aria-labelledby="role-selection"
+                  className="mb-4 flex justify-between text-sm font-medium"
+                >
+                  <label className="flex gap-3 items-center cursor-pointer text text-sm">
                     <input
                       type="radio"
                       name="role"
@@ -198,7 +249,7 @@ const LoginFormGeneral = () => {
                     />
                     Заказчик
                   </label>
-                  <label className='flex gap-3 items-center cursor-pointer text text-sm'>
+                  <label className="flex gap-3 items-center cursor-pointer text text-sm">
                     <input
                       type="radio"
                       name="role"
@@ -208,18 +259,22 @@ const LoginFormGeneral = () => {
                     />
                     Исполнитель
                   </label>
-                  <label className='flex gap-3 items-center cursor-pointer text text-sm'>
+                  <label className="flex gap-3 items-center cursor-pointer text text-sm">
                     <input
                       type="radio"
                       name="role"
                       value="SUPER_ADMIN"
-                      checked={selectedRole !== 'ROLE_PERFORMER' && selectedRole !== 'ROLE_USER'}
+                      checked={
+                        selectedRole !== 'ROLE_PERFORMER' &&
+                        selectedRole !== 'ROLE_USER'
+                      }
                       onChange={() => setSelectedRole(['SUPER_ADMIN'])}
                     />
                     Администратор
                   </label>
                 </div>
-                {selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER' ?  (
+                {selectedRole === 'ROLE_PERFORMER' ||
+                selectedRole === 'ROLE_USER' ? (
                   <Field
                     component={CustomFormikPhoneField}
                     name={'phone'}
@@ -238,7 +293,11 @@ const LoginFormGeneral = () => {
                   name={'password'}
                   label={t('password')}
                 />
-                {selectedRole === 'ROLE_PERFORMER' ?  <PerformerLoginModalFooter /> : <LoginModalFooter />}
+                {selectedRole === 'ROLE_PERFORMER' ? (
+                  <PerformerLoginModalFooter />
+                ) : (
+                  <LoginModalFooter />
+                )}
               </Form>
             </>
           );
@@ -252,7 +311,7 @@ export default LoginFormGeneral;
 
 const handleAddLocalOrders = async (base) => {
   const ids = getLSBasketIds();
-  if (ids.length === 0) {
+  if (!Array.isArray(ids) || ids.length === 0) {
     return;
   }
   try {
@@ -276,7 +335,7 @@ const handleAddLocalOrders = async (base) => {
 
 const handleAddLocalFavorites = async (base) => {
   const ids = getLsFavoritesIds();
-  if (ids.length === 0) {
+  if (!Array.isArray(ids) || ids.length === 0) {
     return;
   }
   try {

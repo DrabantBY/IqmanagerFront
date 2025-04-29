@@ -2,7 +2,11 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { HYDRATE } from 'next-redux-wrapper';
 import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
 import { CalendarDataType } from '../../components/Modal/OrderModal/Forms/TimeSelectionForm/TimeSelectionForm';
-import { PaymentCallBackStatus, PaymentNotification, PaymentNotificationResponse } from '../../components/Modal/PurchaseModal/model/types/payments';
+import {
+  PaymentCallBackStatus,
+  PaymentNotification,
+  PaymentNotificationResponse,
+} from '../../components/Modal/PurchaseModal/model/types/payments';
 import {
   IBasketItem,
   OrderStatusEnum,
@@ -15,6 +19,7 @@ import { CurrencyEnum } from '../../utils/currency/getCurrencyIcon';
 import { Category } from '../Categories/categoriesSlice';
 import { IndividualPost } from '../Posts/postByIdSlice';
 import { Post } from '../Posts/postsSlice';
+import type { AnyAction } from 'redux'; 
 
 type UserDataType = {
   id: number;
@@ -38,8 +43,8 @@ export const iqmanagerApi = createApi({
   }),
   // tagTypes: ['BasketOrders'],
   extractRehydrationInfo(action, { reducerPath }) {
-    if (action.type === HYDRATE) {
-      return action.payload[reducerPath];
+    if ((action as AnyAction).type === HYDRATE) {
+      return (action as any).payload?.[reducerPath];
     }
   },
 
@@ -178,7 +183,7 @@ export const iqmanagerApi = createApi({
         maxPrice,
         minPrice,
         minStars,
-        date
+        date,
       }) => {
         let baseURL = `/api/search?s=${searchEntry}`;
         baseURL += `&p=${page ? page : 0}`;
@@ -209,7 +214,7 @@ export const iqmanagerApi = createApi({
             return {
               data: data?.posts ?? [],
               numPosts: totalCount,
-              searchValue
+              searchValue,
             };
           },
         };
@@ -239,7 +244,10 @@ export const iqmanagerApi = createApi({
         body: data,
       }),
     }),
-    deleteOrderByBasketItemId: builder.mutation<string, { data: number[], autoReject?: boolean }>({
+    deleteOrderByBasketItemId: builder.mutation<
+      string,
+      { data: number[]; autoReject?: boolean }
+    >({
       query: ({ data, autoReject }) => ({
         url: '/api/delElOr',
         method: 'DELETE',

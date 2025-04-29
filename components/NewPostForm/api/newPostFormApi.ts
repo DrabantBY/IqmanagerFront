@@ -1,5 +1,8 @@
 import { performerApi } from '../../../store/api/performerApi';
-import { IndividualPost, RatesAndServicesType } from '../../../store/Posts/postByIdSlice';
+import {
+  IndividualPost,
+  RatesAndServicesType,
+} from '../../../store/Posts/postByIdSlice';
 import {
   Category,
   DeliveryType,
@@ -36,7 +39,8 @@ export const mapDeliveryType: Record<DeliveryType, string> = {
   PER_KILOMETER: 'Оплата за километр',
   FIXED: 'Фиксированная оплата',
   FIXED_AND_PER_KILOMETER: 'Фиксированная оплата + за километр',
-  FIXED_PLUS_FIXED: "Фиксированная оплата в пределах радиуса, далее + фиксированная плата"
+  FIXED_PLUS_FIXED:
+    'Фиксированная оплата в пределах радиуса, далее + фиксированная плата',
 };
 
 export interface PaymentTypeResponse {
@@ -66,7 +70,6 @@ export interface RatesAndServicesArg {
 export interface UpdateRatesAndServicesArg {
   ratesAndServices: RatesAndServicesType[];
   postId: number;
-
 }
 
 export interface ExtraArg {
@@ -98,7 +101,7 @@ const newPostFormApi = performerApi.injectEndpoints({
         };
       },
     }),
-    addVideoSet: build.mutation<void, {id: number, videos: string[]}>({
+    addVideoSet: build.mutation<void, { id: number; videos: string[] }>({
       query(data) {
         return {
           url: '/api/addVideoSet',
@@ -145,10 +148,7 @@ const newPostFormApi = performerApi.injectEndpoints({
         };
       },
     }),
-    deletePdfFromPost: build.mutation<
-      void,
-      { postId: number; pdfId: number;}
-    >({
+    deletePdfFromPost: build.mutation<void, { postId: number; pdfId: number }>({
       query({ postId, pdfId }) {
         return {
           url: `/api/deletePdfFromPost?postId=${postId}&pdfId=${pdfId}`,

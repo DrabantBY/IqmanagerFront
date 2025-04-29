@@ -10,13 +10,12 @@ interface VideoPlayerProps {
 
 export default function VideoPlayer({ videoKey }: VideoPlayerProps) {
   const userRole = useSelector((state: AppState) => state.header.data.role);
-  const baseUrl = userRole === 'ROLE_PERFORMER' ? PERFORMER_SERVER_BASE : CLIENT_SERVER_BASE;
-  const videoUrl = `${baseUrl}/api/video?key=${videoKey}`
+  const baseUrl =
+    userRole === 'ROLE_PERFORMER' ? PERFORMER_SERVER_BASE : CLIENT_SERVER_BASE;
+  const videoUrl = `${baseUrl}/api/video?key=${videoKey}`;
   return (
     <div className="flex flex-col w-full h-full mx-auto">
-      <VideoDisplay
-        src={videoUrl}
-      />
+      <VideoDisplay src={videoUrl} />
     </div>
   );
 }

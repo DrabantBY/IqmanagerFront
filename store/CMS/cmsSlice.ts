@@ -3,20 +3,30 @@ import { IBasketItem } from '../../components/PAGES/Basket/BasketPageContainer';
 import { AdminI } from '../../components/PAGES/CMS/Sections/AdminRulesSection/components/AdminsTable/model/types';
 import { BannerI } from '../../components/PAGES/CMS/Sections/BannersSection/components/BannersTable/model/types';
 import { ServerPaymentsFromClientsResponse } from '../../components/PAGES/CMS/Sections/ClientPaymentsSection/components/PaymentsFromClientsTable/model/types';
-import { AllContracts, ServerContractsResponse } from '../../components/PAGES/CMS/Sections/ContractsSection/components/AllContractsTable/model/types';
-import { getAllModerationPostsServerResponseI, PostI } from '../../components/PAGES/CMS/Sections/ModerationSection/components/ModerationPostsTable/model/types';
+import {
+  AllContracts,
+  ServerContractsResponse,
+} from '../../components/PAGES/CMS/Sections/ContractsSection/components/AllContractsTable/model/types';
+import {
+  getAllModerationPostsServerResponseI,
+  PostI,
+} from '../../components/PAGES/CMS/Sections/ModerationSection/components/ModerationPostsTable/model/types';
 import { ServerOrdersResponse } from '../../components/PAGES/CMS/Sections/OrdersSection/components/OrdersTable/model/types';
 import { ServerPerformerPaymentsResponse } from '../../components/PAGES/CMS/Sections/PerformersPaymentsSection/components/PerformerPaymentsTable/model/types';
 import { PromoI } from '../../components/PAGES/CMS/Sections/PromoSection/components/PromoTable/model/types';
 import { ServerRequestsResponse } from '../../components/PAGES/CMS/Sections/RequestsSection/model/types/requests';
-import { SEOPost, ServerSEOFilteredResponse, ServerSEOResponse } from '../../components/PAGES/CMS/Sections/SEOSection/components/model/types';
+import {
+  SEOPost,
+  ServerSEOFilteredResponse,
+  ServerSEOResponse,
+} from '../../components/PAGES/CMS/Sections/SEOSection/components/model/types';
 import { ServerPerformersResponse } from '../../components/PAGES/CMS/Sections/UsersSection/components/PerformersTable/model/types';
 import { ServerUsersResponse } from '../../components/PAGES/CMS/Sections/UsersSection/components/UsersTable/model/types';
 import { ImageType, VideoType } from '../Posts/postByIdSlice';
 import { CmsSectionsEnum } from './cmsSectionsEnum';
 
 export interface ModalState {
-  currentSection: CmsSectionsEnum;
+  currentSection: CmsSectionsEnum | null;
   drawerOpen: boolean;
   isContractFiltersApplied: boolean;
   filteredContracts: ServerContractsResponse | null;
@@ -43,7 +53,7 @@ export interface ModalState {
   filteredPostsOnModeration: getAllModerationPostsServerResponseI | null;
   isPostsOnModerationFiltersApplied: boolean;
   openRequestId: null | number;
-  postOnModerationStatus:'update' | null;
+  postOnModerationStatus: 'update' | null;
   selectedPostOnModeration: PostI | null;
   isPostStatusUpdatedWithFiltersApplied: boolean;
   filteredSEOPosts: ServerSEOFilteredResponse | null;
@@ -109,164 +119,260 @@ export const cmsSlice = createSlice({
     closeDrawer: (state) => {
       state.drawerOpen = false;
     },
-    setIsContractFiltersApplied: (state, action: {
-      payload: boolean
-    },) => {
+    setIsContractFiltersApplied: (
+      state,
+      action: {
+        payload: boolean;
+      },
+    ) => {
       state.isContractFiltersApplied = action.payload;
     },
-    setFilteredContracts: (state, action: {
-      payload: ServerContractsResponse | null
-    },) => {
+    setFilteredContracts: (
+      state,
+      action: {
+        payload: ServerContractsResponse | null;
+      },
+    ) => {
       state.filteredContracts = action.payload;
     },
-    setPromoFormStatus: (state, action: {
-      payload:'create' | 'update' | null;
-    },) => {
+    setPromoFormStatus: (
+      state,
+      action: {
+        payload: 'create' | 'update' | null;
+      },
+    ) => {
       state.promoFormStatus = action.payload;
     },
-    setSelectedPromo: (state, action: {
-      payload: PromoI | null;
-    }) => {
+    setSelectedPromo: (
+      state,
+      action: {
+        payload: PromoI | null;
+      },
+    ) => {
       state.selectedPromo = action.payload;
     },
-    setBannerFormStatus: (state, action: {
-      payload:'create' | 'update' | null;
-    },) => {
+    setBannerFormStatus: (
+      state,
+      action: {
+        payload: 'create' | 'update' | null;
+      },
+    ) => {
       state.bannerFormStatus = action.payload;
     },
-    setSelectedBanner: (state, action: {
-      payload: BannerI | null;
-    }) => {
+    setSelectedBanner: (
+      state,
+      action: {
+        payload: BannerI | null;
+      },
+    ) => {
       state.selectedBanner = action.payload;
     },
-    setOpenContractId: (state, action: {
-      payload: number | null;
-    },) => {
+    setOpenContractId: (
+      state,
+      action: {
+        payload: number | null;
+      },
+    ) => {
       state.openContractId = action.payload;
     },
-    setOpenTransactionId: (state, action: {
-      payload: string | null;
-    },) => {
+    setOpenTransactionId: (
+      state,
+      action: {
+        payload: string | null;
+      },
+    ) => {
       state.openTransactionId = action.payload;
     },
-    setIsPerformerFiltersApplied: (state, action: {
-      payload: boolean
-    },) => {
+    setIsPerformerFiltersApplied: (
+      state,
+      action: {
+        payload: boolean;
+      },
+    ) => {
       state.isPerformerFiltersApplied = action.payload;
     },
-    setFilteredPerformers: (state, action: {
-      payload: ServerPerformersResponse | null
-    },) => {
+    setFilteredPerformers: (
+      state,
+      action: {
+        payload: ServerPerformersResponse | null;
+      },
+    ) => {
       state.filteredPerformers = action.payload;
     },
-    setIsUserFiltersApplied: (state, action: {
-      payload: boolean
-    },) => {
+    setIsUserFiltersApplied: (
+      state,
+      action: {
+        payload: boolean;
+      },
+    ) => {
       state.isUserFiltersApplied = action.payload;
     },
-    setFilteredUsers: (state, action: {
-      payload: ServerUsersResponse | null
-    },) => {
+    setFilteredUsers: (
+      state,
+      action: {
+        payload: ServerUsersResponse | null;
+      },
+    ) => {
       state.filteredUsers = action.payload;
     },
-    setIsOrdersFiltersApplied: (state, action: {
-      payload: boolean
-    },) => {
+    setIsOrdersFiltersApplied: (
+      state,
+      action: {
+        payload: boolean;
+      },
+    ) => {
       state.isOrdersFiltersApplied = action.payload;
     },
-    setFilteredOrders: (state, action: {
-      payload: ServerOrdersResponse | null
-    },) => {
+    setFilteredOrders: (
+      state,
+      action: {
+        payload: ServerOrdersResponse | null;
+      },
+    ) => {
       state.filteredOrders = action.payload;
     },
-    setFilteredRequests: (state, action: {
-      payload: ServerRequestsResponse | null
-    }) => {
+    setFilteredRequests: (
+      state,
+      action: {
+        payload: ServerRequestsResponse | null;
+      },
+    ) => {
       state.filteredRequests = action.payload;
     },
-    setIsRequestsFiltersApplied: (state, action: {
-      payload: boolean
-    }) => {
+    setIsRequestsFiltersApplied: (
+      state,
+      action: {
+        payload: boolean;
+      },
+    ) => {
       state.isRequestsFiltersApplied = action.payload;
     },
-    setIsPerformerPaymentsFiltersApplied: (state, action: {
-      payload: boolean
-    },) => {
+    setIsPerformerPaymentsFiltersApplied: (
+      state,
+      action: {
+        payload: boolean;
+      },
+    ) => {
       state.isPerformerPaymentsFiltersApplied = action.payload;
     },
-    setFilteredPerformerPayments: (state, action: {
-      payload: ServerPerformerPaymentsResponse | null
-    },) => {
+    setFilteredPerformerPayments: (
+      state,
+      action: {
+        payload: ServerPerformerPaymentsResponse | null;
+      },
+    ) => {
       state.filteredPerformerPayments = action.payload;
     },
-    setIsPaymentsFromClientFilteresApplied: (state, action: {
-      payload: boolean
-    },) => {
+    setIsPaymentsFromClientFilteresApplied: (
+      state,
+      action: {
+        payload: boolean;
+      },
+    ) => {
       state.isPaymentsFromClientFilteresApplied = action.payload;
     },
-    setFilteredPaymentsFromClient: (state, action: {
-      payload: ServerPaymentsFromClientsResponse | null
-    },) => {
+    setFilteredPaymentsFromClient: (
+      state,
+      action: {
+        payload: ServerPaymentsFromClientsResponse | null;
+      },
+    ) => {
       state.filteredPaymentsFromClient = action.payload;
     },
-    setAdminRulesStatus: (state, action: {
-      payload:'create' | 'update' | null;
-    },) => {
+    setAdminRulesStatus: (
+      state,
+      action: {
+        payload: 'create' | 'update' | null;
+      },
+    ) => {
       state.adminStatus = action.payload;
     },
-    setSelectedAdmin: (state, action: {
-      payload: AdminI | null;
-    }) => {
+    setSelectedAdmin: (
+      state,
+      action: {
+        payload: AdminI | null;
+      },
+    ) => {
       state.selectedAdmin = action.payload;
     },
-    setIsPostsOnModerationFiltersApplied: (state, action: {
-      payload: boolean
-    },) => {
+    setIsPostsOnModerationFiltersApplied: (
+      state,
+      action: {
+        payload: boolean;
+      },
+    ) => {
       state.isPostsOnModerationFiltersApplied = action.payload;
     },
-    setFilteredPostsOnModeration: (state, action: {
-      payload: getAllModerationPostsServerResponseI | null
-    },) => {
+    setFilteredPostsOnModeration: (
+      state,
+      action: {
+        payload: getAllModerationPostsServerResponseI | null;
+      },
+    ) => {
       state.filteredPostsOnModeration = action.payload;
     },
-    setOpenRequestId: (state, action: {
-      payload: number | null;
-    },) => {
+    setOpenRequestId: (
+      state,
+      action: {
+        payload: number | null;
+      },
+    ) => {
       state.openRequestId = action.payload;
     },
-    setPostOnModerationStatus: (state, action: {
-      payload: 'update' | null;
-    },) => {
+    setPostOnModerationStatus: (
+      state,
+      action: {
+        payload: 'update' | null;
+      },
+    ) => {
       state.postOnModerationStatus = action.payload;
     },
-    setSelectedPostOnModeration: (state, action: {
-      payload: PostI | null;
-    }) => {
+    setSelectedPostOnModeration: (
+      state,
+      action: {
+        payload: PostI | null;
+      },
+    ) => {
       state.selectedPostOnModeration = action.payload;
     },
-    setIsPostStatusUpdatedWithFiltersApplied: (state, action: {
-      payload: boolean;
-    }) => {
+    setIsPostStatusUpdatedWithFiltersApplied: (
+      state,
+      action: {
+        payload: boolean;
+      },
+    ) => {
       state.isPostStatusUpdatedWithFiltersApplied = action.payload;
     },
-    setIsSEOFiltersApplied: (state, action: {
-      payload: boolean
-    },) => {
+    setIsSEOFiltersApplied: (
+      state,
+      action: {
+        payload: boolean;
+      },
+    ) => {
       state.isSEOFiltersApplied = action.payload;
     },
-    setFilteredSEOPosts: (state, action: {
-      payload: ServerSEOFilteredResponse | null
-    },) => {
+    setFilteredSEOPosts: (
+      state,
+      action: {
+        payload: ServerSEOFilteredResponse | null;
+      },
+    ) => {
       state.filteredSEOPosts = action.payload;
     },
-    setSEOFormStatus: (state, action: {
-      payload: 'update' | 'create' | null;
-    },) => {
+    setSEOFormStatus: (
+      state,
+      action: {
+        payload: 'update' | 'create' | null;
+      },
+    ) => {
       state.SEOFormStatus = action.payload;
     },
-    setSelectedSEOPost: (state, action: {
-      payload: SEOPost | null;
-    }) => {
+    setSelectedSEOPost: (
+      state,
+      action: {
+        payload: SEOPost | null;
+      },
+    ) => {
       state.selectedSEOPost = action.payload;
     },
   },
@@ -307,8 +413,7 @@ export const {
   setIsSEOFiltersApplied,
   setFilteredSEOPosts,
   setSelectedSEOPost,
-  setSEOFormStatus
-} =
-  cmsSlice.actions;
+  setSEOFormStatus,
+} = cmsSlice.actions;
 
 export default cmsSlice.reducer;

@@ -7,8 +7,10 @@ import CustomFormikCheckbox from '../../Formik/Fields/CustomFormikCheckbox';
 import CustomFormikInputField from '../../Formik/Fields/CustomFormikInputField';
 import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
 import FormikAreaSelectionField from '../../Formik/Fields/FormikAreaSelectionField';
-import { FormStepType, PerformerDataFormsEnum } from '../model/types/performerDataTypes';
-
+import {
+  FormStepType,
+  PerformerDataFormsEnum,
+} from '../model/types/performerDataTypes';
 
 interface Props {
   debug?: boolean;
@@ -56,10 +58,8 @@ const GeneralDataForm = ({ debug = false }: Props) => {
         <h3 className="text-sm text-justify">
           Ставя галочку &ldquo;Согласен&ldquo; я подверждаю, что я ознакомился
           с&nbsp;
-          <Link href={'/privacy-policy'}>
-            <a className="text-iqBlue font-bold">
-              Политикой конфиденциальности
-            </a>
+          <Link href={'/privacy-policy'} className="text-iqBlue font-bold">
+            Политикой конфиденциальности
           </Link>
           &nbsp;и даю согласие на обработку моих персональных данных и получение
           информации по каналам связи (смс рассылка и рассылка по адресам
@@ -105,7 +105,7 @@ const GeneralDataForm = ({ debug = false }: Props) => {
 
   const step: FormStepType = {
     component,
-    header: "Персональные данные",
+    header: 'Персональные данные',
     step: PerformerDataFormsEnum.GENERAL_DATA,
     validationSchema: debug ? DebugSchema : NormalSchema,
   };

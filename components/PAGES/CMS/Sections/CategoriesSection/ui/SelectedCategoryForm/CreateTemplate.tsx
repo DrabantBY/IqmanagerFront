@@ -3,10 +3,12 @@ import * as Yup from 'yup';
 import React from 'react';
 import { Button } from '@mui/material';
 import FormicTextField from '../../../../Shared/Formic/FormicTextField';
-import { useCreateTemplateMutation, useGetTemplatesQuery } from '../../api/cmsCategoriesApi';
-import { useDispatch } from 'react-redux';
+import {
+  useCreateTemplateMutation,
+  useGetTemplatesQuery,
+} from '../../api/cmsCategoriesApi';
 import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
-
+import { useAppDispatch } from '../../../../../../../store/store';
 
 const TemplateValidationSchema = Yup.object().shape({
   categoryNames: Yup.string().required('Обязательное поле'),
@@ -15,12 +17,12 @@ const TemplateValidationSchema = Yup.object().shape({
   template: Yup.number(),
 });
 
-type Props = {
+interface Props {
   setCreateTemplateMode: (boolean) => void;
 }
 
-const CreateTemplate = ({setCreateTemplateMode}: Props) => {
-  const dispatch = useDispatch();
+const CreateTemplate = ({ setCreateTemplateMode }: Props) => {
+  const dispatch = useAppDispatch();
   const [createTemplate] = useCreateTemplateMutation();
   const { refetch } = useGetTemplatesQuery();
 
@@ -29,27 +31,32 @@ const CreateTemplate = ({setCreateTemplateMode}: Props) => {
     id: 0,
     hidden: true,
     itsEnd: true,
-    blurImage: "nonoon",
+    blurImage: 'nonoon',
   };
 
   const onSubmit = async (values: typeof initialValues) => {
     try {
       const res = await createTemplate(values).unwrap();
       if (res === 'Successfully') {
-        refetch()
-        setCreateTemplateMode(false)
-        dispatch(addNotification({ message: 'Шаблон создан', styles: 'SUCCESS' }));
+        refetch();
+        setCreateTemplateMode(false);
+        dispatch(
+          addNotification({ message: 'Шаблон создан', styles: 'SUCCESS' }),
+        );
       }
     } catch (error) {
-      dispatch(addNotification({ message: 'Ошибка при создании шаблона', styles: 'ERROR' }));
+      dispatch(
+        addNotification({
+          message: 'Ошибка при создании шаблона',
+          styles: 'ERROR',
+        }),
+      );
     }
   };
 
   return (
     <>
-      <h3 className="boldText font-bold mb-6 text-center">
-        Создать шаблон
-      </h3>
+      <h3 className="boldText font-bold mb-6 text-center">Создать шаблон</h3>
       <Formik
         enableReinitialize
         initialValues={initialValues}
@@ -66,7 +73,11 @@ const CreateTemplate = ({setCreateTemplateMode}: Props) => {
               <h5 className="w-2/5 shrink-0">Название шаблона</h5>
               <FormicTextField name="categoryNames" label="Название шаблона" />
             </div>
-            <Button type="submit" variant="contained" className="bg-slate-600 self-center">
+            <Button
+              type="submit"
+              variant="contained"
+              className="bg-slate-600 self-center"
+            >
               Сохранить
             </Button>
           </Form>

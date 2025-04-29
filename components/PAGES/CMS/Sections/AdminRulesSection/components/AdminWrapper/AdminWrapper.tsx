@@ -5,7 +5,10 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
-import { setAdminRulesStatus, setSelectedAdmin } from '../../../../../../../store/CMS/cmsSlice';
+import {
+  setAdminRulesStatus,
+  setSelectedAdmin,
+} from '../../../../../../../store/CMS/cmsSlice';
 import { AppState } from '../../../../../../../store/store';
 import UpdateAdmin from './UpdateAdmin/UpdateAdmin';
 import CreateAdmin from './CreateAdmin/CreateAdmin';
@@ -37,7 +40,9 @@ const AdminWrapper: React.FC = () => {
       maxWidth="sm"
     >
       <DialogTitle>
-        {adminStatus === 'create' ? 'Добавить администратора' : 'Изменить администратора'}
+        {adminStatus === 'create'
+          ? 'Добавить администратора'
+          : 'Изменить администратора'}
         <IconButton
           aria-label="close"
           onClick={handleDialogClose}
@@ -53,8 +58,16 @@ const AdminWrapper: React.FC = () => {
       </DialogTitle>
       <DialogContent>
         <div className="promo-form-wrapper">
-          {adminStatus === 'create' && <CreateAdmin handleDialogClose={handleDialogClose}/>}
-          {adminStatus === 'update' && selectedAdmin && <UpdateAdmin admin={selectedAdmin} adminId={selectedAdmin.id} handleDialogClose={handleDialogClose}/>}
+          {adminStatus === 'create' && (
+            <CreateAdmin handleDialogClose={handleDialogClose} />
+          )}
+          {adminStatus === 'update' && selectedAdmin && (
+            <UpdateAdmin
+              admin={selectedAdmin}
+              adminId={selectedAdmin.id}
+              handleDialogClose={handleDialogClose}
+            />
+          )}
         </div>
       </DialogContent>
     </Dialog>
@@ -62,5 +75,3 @@ const AdminWrapper: React.FC = () => {
 };
 
 export default AdminWrapper;
-
-

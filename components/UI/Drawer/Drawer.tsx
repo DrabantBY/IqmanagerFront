@@ -38,7 +38,6 @@ function Drawer({
   isCloseOnBoxClick,
   toggleGlobalDrawer,
 }: DrawerProps) {
-
   const [state, setState] = useState({
     top: isOpen,
     left: isOpen,
@@ -73,8 +72,12 @@ function Drawer({
       {items?.map((item, index) => {
         if (item.href) {
           return (
-            <Link href={item.href} key={`${item.href}-${index}`}>
-              <a className={classNameItem}>{item.content}</a>
+            <Link
+              href={item.href}
+              key={`${item.href}-${index}`}
+              className={classNameItem}
+            >
+              {item.content}
             </Link>
           );
         }
@@ -95,7 +98,7 @@ function Drawer({
     <Box
       sx={{ width: anchor === 'top' || anchor === 'bottom' ? 'auto' : 300 }}
       role="presentation"
-      onClick={isCloseOnBoxClick ? toggleDrawer(anchor, false) : null}
+      onClick={isCloseOnBoxClick ? toggleDrawer(anchor, false) : undefined}
       onKeyDown={toggleDrawer(anchor, false)}
       className={classNameBox}
     >

@@ -12,7 +12,6 @@ import SearchForm from './Search/SearchForm';
 import ProceedRegistrationForm from './Auth/ProceedRegistrationForm/ProceedRegistrationForm';
 import ResetPassword from './Auth/ResetPassword/ResetPassword';
 import OrderSuccess from './OrderModal/OrderSuccess/OrderSuccess';
-import PurchaseModal from './PurchaseModal/PurchaseModal';
 import GetPerformerPhoneModal from './GetPerformerPhoneModal/GetPerformerPhoneModal';
 import clsx from 'clsx';
 import ProceedPerformerRegistrationForm from './Auth/ProceedRegistrationForm/ProceedPerformerRegistrationForm';
@@ -22,7 +21,6 @@ import PerformerResetPassword from './Auth/ResetPassword/PerformerResetPassword/
 import LoginFormGeneral from './Auth/LoginForm/LoginFormGeneral';
 import RegistrationFormGeneral from './Auth/RegistrationForm/RegistrationFormGeneral';
 import PerformerOrderInfo from './PerformerOrderInfo/ui/PerformerOrderInfo';
-
 
 const Modal = () => {
   const dispatch = useDispatch();
@@ -34,7 +32,7 @@ const Modal = () => {
   const refDiv = useRef(null);
 
   // when modal content is null, there is an ugly animation on modalClose. to fix it we keep prevContent
-  const [prevContent, setPrevContent] = useState<modalContentType>(null);
+  const [prevContent, setPrevContent] = useState<modalContentType | null>(null);
 
   useEffect(() => {
     if (content !== null) {
@@ -53,7 +51,6 @@ const Modal = () => {
       content === 'REGISTER' ||
       content === 'ORDER' ||
       content === 'EDIT_ORDER' ||
-      content === 'PURCHASE' ||
       content === 'REGISTER_PERFORMER' ||
       content === 'PERFORMER_LOGIN' ||
       content === 'PERFORMER_REGISTER_PERSONAL_DATA' ||
@@ -69,9 +66,9 @@ const Modal = () => {
       case 'REGISTER_PERSONAL_DATA':
         return <ProceedRegistrationForm />;
       case 'LOGIN':
-        return <LoginFormGeneral />
+        return <LoginFormGeneral />;
       case 'REGISTER':
-        return <RegistrationFormGeneral />
+        return <RegistrationFormGeneral />;
       case 'PERFORMER_REGISTER_PERSONAL_DATA':
         return <ProceedPerformerRegistrationForm />;
       case 'RESET_PASSWORD':
@@ -96,8 +93,6 @@ const Modal = () => {
         return <NewOrderModal />;
       case 'SEARCH':
         return <SearchForm onClose={closeModal} />;
-      case 'PURCHASE':
-        return <PurchaseModal />;
       case 'FEEDBACK_FORM':
         return <FeedbackForm />;
       case 'PERFORMER_ORDER_INFO':
@@ -121,8 +116,9 @@ const Modal = () => {
           className="fixed inset-0 z-50 overflow-y-auto"
           onClose={closeOnGrayshade}
         >
-          <Dialog.Overlay
+          <div
             className="fixed inset-0 bg-black opacity-40"
+            aria-hidden="true"
           />
           <div className="min-h-screen sm:px-4 text-center">
             <Transition.Child
@@ -134,9 +130,7 @@ const Modal = () => {
               leaveFrom="opacity-100"
               leaveTo="opacity-0"
             >
-              <Dialog.Overlay
-                className="fixed inset-0"
-              />
+              <div className="fixed inset-0" aria-hidden="true" />
             </Transition.Child>
 
             {/* This element is to trick the browser into centering the modal contents. */}
@@ -158,12 +152,6 @@ const Modal = () => {
               <div
                 data-id="modal-wrapper"
                 className={clsx(
-                  {
-                    'max-w-6xl':
-                      content !== 'SEARCH' &&
-                      (content === 'PURCHASE' || prevContent === 'PURCHASE'),
-                    'max-w-2xl': content !== 'SEARCH' && content !== 'PURCHASE',
-                  },
                   'inline-block rounded-iqL relative lg:w-6/12 md:w-4/6 sm:w-full min-h-[50%] sm:min-h-0 xl:py-[48px] md:py-[38px] sm:my-8 align-middle transition-all transform bg-white',
                 )}
               >

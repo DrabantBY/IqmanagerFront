@@ -11,7 +11,7 @@ import {
   ExtraTypesEnum,
 } from '../../../../store/Posts/postByIdSlice';
 import { setSelectedEventExtraById } from '../../../../store/SelectedEvent/selectedEventSlice';
-import { AppState } from '../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../store/store';
 import { CurrencyEnum } from '../../../../utils/currency/getCurrencyIcon';
 import ExtraCard from '../Components/ExtraCard';
 
@@ -23,7 +23,7 @@ interface Props {
 
 const ExtrasContainer = ({ extra, postCurrency }: Props) => {
   const selectedEvent = useSelector((state: AppState) => state.selectedEvent);
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const checkTariff = useCallback(() => {
     if (extra.type === ExtraTypesEnum.SELECT_SINGLE) {
@@ -78,15 +78,13 @@ const ExtrasContainer = ({ extra, postCurrency }: Props) => {
     toggleTranslate,
     isLoading,
     shouldTranslate,
-  } = useTranslate(extra.title, null, router.locale);
+  } = useTranslate(extra.title, '', router.locale ?? 'ru');
 
   return (
-    <div className='flex flex-col gap-y-6'>
+    <div className="flex flex-col gap-y-6">
       <div className="relative flex flex-col items-center gap-y-2">
         <div className="flex gap-x-2 items-center">
-          <h2 className="boldText textGradient text-center">
-            {titleValue}
-          </h2>
+          <h2 className="boldText textGradient text-center">{titleValue}</h2>
           <DefaultButton
             loading={isLoading}
             onClick={() => toggleTranslate((val) => !val)}
@@ -100,9 +98,7 @@ const ExtrasContainer = ({ extra, postCurrency }: Props) => {
         </span>
       </div>
 
-      <div
-        className='w-full flex flex-col gap-y-2'
-        >
+      <div className="w-full flex flex-col gap-y-2">
         {extrasSortedPriceAscending.map((item, index) => {
           return (
             <ExtraCard

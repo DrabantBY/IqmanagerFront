@@ -15,7 +15,7 @@ const ReviewCard = ({ comment }: Props) => {
   // const { t } = useTranslation('singlepost');
   const locale = useRouter().locale;
   const { value, DefaultButton, isLoading, toggleTranslate, shouldTranslate } =
-    useTranslate(comment.text, null, locale);
+    useTranslate(comment.text, '', locale ?? 'ru');
 
   return (
     <div className="w-full bg-white md:rounded-iqL sm:rounded-iqM p-6 flex flex-col gap-y-2">

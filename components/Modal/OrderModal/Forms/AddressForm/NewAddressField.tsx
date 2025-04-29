@@ -4,7 +4,7 @@ import { useTranslation } from 'next-i18next';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setSelectedEventAddress } from '../../../../../store/SelectedEvent/selectedEventSlice';
-import { AppState } from '../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../store/store';
 import Button from '../../../../UI/Buttons/Button';
 
 interface Props {
@@ -14,10 +14,11 @@ interface Props {
 const NewAddressField = ({ added, index }: Props) => {
   const { t } = useTranslation('modals');
   const [userInput, setUserInput] = useState('');
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const selectedEventAddress = useSelector(
-    (state: AppState) => state.selectedEvent.address,
+    (state: AppState) => state.selectedEvent.address ?? [],
   );
+  
   const [inputError, setInputError] = useState(false);
 
   const handleSubmit = () => {
@@ -84,7 +85,7 @@ const NewAddressField = ({ added, index }: Props) => {
             {index > 0 && (
               <Button
                 type="button"
-                title={null}
+                title={''}
                 style="GHOST"
                 overwriteBtnStyle="w-auto h-full p-0 px-2 py-2"
               >

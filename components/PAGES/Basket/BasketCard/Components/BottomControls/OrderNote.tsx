@@ -16,7 +16,7 @@ const OrderNote = ({ basketItem }: { basketItem: IBasketItem }) => {
             {t('advance-or-fullprice-not-paid')}
           </div>
         </div>
-    );
+      );
     case OrderStatusEnum.CANCELLED_ADVANCE_OVERDUE:
       return (
         <div className="bg-iqRed p-3 w-[66%] grid grid-cols-3 h-auto rounded-md smallText text-left">
@@ -25,7 +25,7 @@ const OrderNote = ({ basketItem }: { basketItem: IBasketItem }) => {
             {t('advance-paid-but-not-completely')}
           </div>
         </div>
-    );
+      );
     case OrderStatusEnum.CANCELLED_BY_PERFORMER:
       return (
         <div className="bg-iqRed p-3 w-[66%] grid grid-cols-3 h-auto rounded-md smallText text-left">
@@ -58,7 +58,7 @@ const OrderNote = ({ basketItem }: { basketItem: IBasketItem }) => {
         <div className="bg-iqGreen p-3 w-[66%] h-full flex items-center justify-center rounded-md smallText">
           {t('waiting-fulfillment')}
         </div>
-    );
+      );
     case OrderStatusEnum.WAITING_PERFORMER:
       return (
         <div className="bg-iqBlue p-3 w-[66%] text-center h-auto rounded-md smallText">

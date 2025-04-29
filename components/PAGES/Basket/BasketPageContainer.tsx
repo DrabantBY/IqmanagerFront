@@ -65,14 +65,18 @@ const BasketPageContainer = () => {
           currency: result.amount.currency,
           description: result.description,
           orderElementId: result.metadata.order_id.toString(),
-          paidInterest: parseInt(result.income_amount.value),
+          paidInterest: result.income_amount?.value
+          ? parseInt(result.income_amount.value)
+          : 0,        
           payDate: result.created_at,
           paymentMethod: result.payment_method.type,
           paymentStatus: result.status,
           price: parseInt(result.amount.value),
           isTest: result.test,
           transactionId: result.id,
-          refundedAmount: parseInt(result.refunded_amount.value) || 0,
+          refundedAmount: result.refunded_amount?.value
+          ? parseInt(result.refunded_amount.value)
+          : 0,        
         };
         await addPayment(dataToSend);
         hasPaymentBeenSent.current = true;
@@ -90,7 +94,6 @@ const BasketPageContainer = () => {
       handlePaymentNotification();
     }
   }, [paymentNotificationStatus, handlePaymentNotification]);
-
 
   const panels: Panel[] = [
     {

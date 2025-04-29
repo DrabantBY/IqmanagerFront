@@ -1,8 +1,7 @@
-import { Field } from "formik";
-import CustomFormikInputField from "../../../../../../Modal/Formik/Fields/CustomFormikInputField";
+import { Field } from 'formik';
+import CustomFormikInputField from '../../../../../../Modal/Formik/Fields/CustomFormikInputField';
 
 export const TimeSelection = () => {
-
   return (
     <div className="flex flex-col w-[300px]">
       <h3 className="text w-full mb-3">Время:</h3>

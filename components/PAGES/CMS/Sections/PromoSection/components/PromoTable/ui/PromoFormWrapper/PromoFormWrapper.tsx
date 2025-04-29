@@ -5,7 +5,10 @@ import CreatePromo from './CreatePromo/CreatePromo';
 import UpdatePromo from './UpdatePromo/UpdatePromo';
 import { Dialog, DialogContent, DialogTitle, IconButton } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { setPromoFormStatus, setSelectedPromo } from '../../../../../../../../../store/CMS/cmsSlice';
+import {
+  setPromoFormStatus,
+  setSelectedPromo,
+} from '../../../../../../../../../store/CMS/cmsSlice';
 
 const PromoFormWrapper: React.FC = () => {
   const dispatch = useDispatch();
@@ -34,7 +37,9 @@ const PromoFormWrapper: React.FC = () => {
       maxWidth="sm"
     >
       <DialogTitle>
-        {promoFormStatus === 'create' ? 'Создать промо акцию' : 'Редактировать промо акцию'}
+        {promoFormStatus === 'create'
+          ? 'Создать промо акцию'
+          : 'Редактировать промо акцию'}
         <IconButton
           aria-label="close"
           onClick={handleDialogClose}
@@ -50,8 +55,15 @@ const PromoFormWrapper: React.FC = () => {
       </DialogTitle>
       <DialogContent>
         <div className="promo-form-wrapper">
-          {promoFormStatus === 'create' && <CreatePromo handleDialogClose={handleDialogClose}/>}
-          {promoFormStatus === 'update' && selectedPromo && <UpdatePromo promoId={selectedPromo.id} handleDialogClose={handleDialogClose}/>}
+          {promoFormStatus === 'create' && (
+            <CreatePromo handleDialogClose={handleDialogClose} />
+          )}
+          {promoFormStatus === 'update' && selectedPromo && (
+            <UpdatePromo
+              promoId={selectedPromo.id}
+              handleDialogClose={handleDialogClose}
+            />
+          )}
         </div>
       </DialogContent>
     </Dialog>
@@ -59,4 +71,3 @@ const PromoFormWrapper: React.FC = () => {
 };
 
 export default PromoFormWrapper;
-

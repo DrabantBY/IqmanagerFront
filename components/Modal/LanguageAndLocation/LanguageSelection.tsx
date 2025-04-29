@@ -81,10 +81,10 @@ const LanguageSelection = () => {
 
 export default LanguageSelection;
 
-type LanguageType = {
+interface LanguageType {
   locale: LocalesEnum;
   fullNameUTF8: string;
-};
+}
 
 export enum LocalesEnum {
   ar = 'ar',

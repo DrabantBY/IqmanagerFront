@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import CloseIcon from '@heroicons/react/solid/XCircleIcon';
+import { XIcon } from '@heroicons/react/solid';
 import { VideoType } from '../../../store/Posts/postByIdSlice';
 import { Input } from '../../UI/Input/Input';
 import VideoModal from '../../ImagesModal/VideoModal';
@@ -9,10 +9,13 @@ import VideoList from './components/VideoList';
 interface VideosDisplayInFormProps {
   videos: VideoType[];
   onDeleteVideoLink: (id: number) => void;
-  onChangeVideoLink: (e: React.ChangeEvent<HTMLInputElement>, index: number) => void;
+  onChangeVideoLink: (
+    e: React.ChangeEvent<HTMLInputElement>,
+    index: number,
+  ) => void;
   onAddVideoLink: () => void;
-  onDeleteVideo?: (key: string, id: number) => void;
-  onPreviewChange: (data: {videoId: number, preview: File}) => void;
+  onDeleteVideo: (key: string, id: number) => void;
+  onPreviewChange: (data: { videoId: number; preview: File }) => void;
   onPreviewRemove: (videoId: number) => void;
   action: 'create' | 'edit';
 }
@@ -25,45 +28,46 @@ const VideosDisplayInForm = ({
   onDeleteVideo,
   onPreviewChange,
   onPreviewRemove,
-  action
+  action,
 }: VideosDisplayInFormProps) => {
   const [showVideoModal, setShowVideoModal] = useState(false);
   const [selectedVideo, _] = useState<VideoType | null>(null);
 
   const isExternalVideo = (path: string) =>
-    path.includes('youtube.com') || path.includes("youtu.be") || path.includes('rutube.ru');
+    path.includes('youtube.com') ||
+    path.includes('youtu.be') ||
+    path.includes('rutube.ru');
 
   const externalVideos = videos.filter(
     (video) =>
       typeof video.path === 'string' &&
-      (isExternalVideo(video.path) || video.path.trim() === '')
+      (isExternalVideo(video.path) || video.path.trim() === ''),
   );
 
   const internalVideos = videos.filter(
     (video) =>
       typeof video.path === 'string' &&
       !isExternalVideo(video.path) &&
-      video.path.trim() !== ''
+      video.path.trim() !== '',
   );
 
   return (
-    <div className='flex flex-col gap-3 w-full'>
-
+    <div className="flex flex-col gap-3 w-full">
       {action === 'edit' && (
         <>
-            <h3 className="boldText my-6">Загруженные видео</h3>
-            {internalVideos.length > 0 ? (
-              <VideoList 
-                videos={internalVideos} 
-                onDeleteVideo={onDeleteVideo} 
-                onPreviewChange={onPreviewChange}
-                onPreviewRemove={onPreviewRemove}
-              />
-            ) : (
-              <p className="text-iqDarkGray">Видео не загружены</p>
-            )}
+          <h3 className="boldText my-6">Загруженные видео</h3>
+          {internalVideos.length > 0 ? (
+            <VideoList
+              videos={internalVideos}
+              onDeleteVideo={onDeleteVideo}
+              onPreviewChange={onPreviewChange}
+              onPreviewRemove={onPreviewRemove}
+            />
+          ) : (
+            <p className="text-iqDarkGray">Видео не загружены</p>
+          )}
         </>
-      )} 
+      )}
 
       <h3 className="boldText my-6">Ссылки на видео</h3>
       {externalVideos.length > 0 ? (
@@ -77,7 +81,7 @@ const VideosDisplayInForm = ({
               required={false}
               onChange={(e) => onChangeVideoLink(e, index)}
             />
-            <CloseIcon
+            <XIcon
               width={18}
               height={18}
               className="text-iqGray cursor-pointer hover:fill-iqDarkGray h-[18px] w-[18px]"

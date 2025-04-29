@@ -8,39 +8,35 @@ import Button from '../../../../../UI/Buttons/Button';
 import { useState } from 'react';
 import { DeletePostForm } from '../../../../../NewPostForm/ui/DeletePostForm';
 import { addNotification } from '../../../../../../store/Notifications/notificationsSlice';
-import { useDispatch } from 'react-redux';
 import { TogglePublishStatusPostForm } from '../../../../../NewPostForm/ui/TogglePublishPostForm';
 import Pagination from '../../../../../UI/Pagination/Pagination';
 import { LoaderSmall } from '../../../../../UI/Loaders/LoaderSmall';
 import { PostsList } from './PostsList/PostsList';
 import { ActionsVariant } from '../model/types/post';
 import ErrorContainer from '../../../../../UI/Errors/ErrorContainer';
+import { useAppDispatch } from '../../../../../../store/store';
 
 const PostsSection = () => {
   const [currentPostId, setCurrentPostId] = useState<number | null>(null);
   const [action, setAction] = useState<ActionsVariant>('create');
 
   const [isOpenNewPostModal, setIsOpenNewPostModal] = useState(false);
-  const [deletePost, {isLoading: deleteLoading}] = useDeletePostMutation();
-  const [togglePublishPost, {isLoading: switchingLoading}] = useSwitchToHiddenPostMutation();
+  const [deletePost, { isLoading: deleteLoading }] = useDeletePostMutation();
+  const [togglePublishPost, { isLoading: switchingLoading }] =
+    useSwitchToHiddenPostMutation();
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [currentPage, setCurrentPage] = useState(0);
   const [postsPerPage, _] = useState(10);
-  const { posts, totalPosts, refetch:refetchPosts,  isLoading, error } = useGetMyPostsQuery(
-    {
-      page: currentPage,
-      size: postsPerPage,
-    },
-    {
-      selectFromResult: ({ data }) => ({
-        posts: data?.posts ?? [],
-        totalPosts: data?.size ?? 0,
-        isLoading,
-        error,
-      }),
-    },
-  );
+  const {
+    data,
+    isLoading,
+    error,
+    refetch: refetchPosts,
+  } = useGetMyPostsQuery({ page: currentPage, size: postsPerPage });
+
+  const posts = data?.posts ?? [];
+  const totalPosts = data?.size  ?? 0;
 
   const handlePageChange = (newPage: number) => {
     setCurrentPage(newPage);
@@ -58,16 +54,20 @@ const PostsSection = () => {
   };
 
   const onAcceptDelete = () => {
+    if (currentPostId == null) return; 
     deletePost(currentPostId)
       .unwrap()
       .then(() => {
-        dispatch(addNotification({ message: 'Объявление удалено', styles: 'SUCCESS' }));
+        dispatch(
+          addNotification({ message: 'Объявление удалено', styles: 'SUCCESS' }),
+        );
         onSuccess();
       });
 
     setIsOpenNewPostModal(false);
   };
   const onAcceptToggle = () => {
+    if (currentPostId == null) return; 
     togglePublishPost(currentPostId)
       .unwrap()
       .then(() => {
@@ -128,11 +128,13 @@ const PostsSection = () => {
             />
           )}
         </>
-      ) :  !isOpenNewPostModal && (
+      ) : (
+        !isOpenNewPostModal && (
           <p className="animate-fadein boldText text-center mx-auto mt-10">
             Пока еще нет объявлений
           </p>
-        )}
+        )
+      )}
 
       {isOpenNewPostModal && action === 'delete' && (
         <DeletePostForm onAccept={onAcceptDelete} onCancel={onCancelAction} />
@@ -153,7 +155,7 @@ const PostsSection = () => {
           <NewPostForm
             onSuccess={onSuccess}
             action={action}
-            postId={currentPostId}
+            postId={currentPostId ?? undefined}
           />
         )}
     </div>

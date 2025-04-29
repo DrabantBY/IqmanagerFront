@@ -2,7 +2,7 @@ import { FormikConfig, FormikValues } from 'formik';
 import { ReactElement } from 'react';
 import * as Yup from 'yup';
 interface IStepProps {
-  validationSchema: Yup.AnySchema;
+  validationSchema?: Yup.AnySchema;
   stepHeader: string;
   component: ReactElement;
 }

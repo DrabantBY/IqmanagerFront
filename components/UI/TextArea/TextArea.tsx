@@ -13,8 +13,16 @@ interface TextAreaProps extends HTMLInputProps {
   onChange?: (event: ChangeEvent<HTMLTextAreaElement>) => void;
 }
 
-const TextArea = (props :TextAreaProps) => {
-  const { label, placeholder, id, value, onChange, required = true, ...restProps } = props;
+const TextArea = (props: TextAreaProps) => {
+  const {
+    label,
+    placeholder,
+    id,
+    value,
+    onChange,
+    required = true,
+    ...restProps
+  } = props;
 
   const changeHandler = (event: ChangeEvent<HTMLTextAreaElement>) => {
     onChange?.(event);
@@ -22,13 +30,13 @@ const TextArea = (props :TextAreaProps) => {
   return (
     <div className="w-full relative flex flex-col items-start mb-3">
       {label && (
-          <label
-            htmlFor={id}
-            className={clsx('inputLabel mb-2', { 'noStar': !required })}
-          >
-            {label}
-          </label>
-        )}
+        <label
+          htmlFor={id}
+          className={clsx('inputLabel mb-2', { noStar: !required })}
+        >
+          {label}
+        </label>
+      )}
       {/* <label className="text-sm mb-2">{label}</label> */}
       <div className="textArea">
         <textarea

@@ -28,7 +28,12 @@ export interface Post {
   paymentType: PaymentType;
 }
 
-export type PostStatus = 'ON_MODERATION' | 'PUBLISHED' | 'DELETED' | 'HIDDEN' | 'DENIED';
+export type PostStatus =
+  | 'ON_MODERATION'
+  | 'PUBLISHED'
+  | 'DELETED'
+  | 'HIDDEN'
+  | 'DENIED';
 
 interface Coords {
   lat: number;
@@ -37,13 +42,15 @@ interface Coords {
 
 type PostsByCategoryIdType = {
   postsList?: Post[];
-  currentCategoryName: string;
-  postsNumber?: number;
+  currentCategoryName: string | null;
+  postsNumber?: number | null;
   loading: boolean;
   error: string | null;
   breadcrumbData: BreadcrumbEntry[];
   currentId: number;
 };
+
+
 
 interface PostsState {
   [id: number]: PostsByCategoryIdType;
@@ -93,14 +100,17 @@ export const postsSlice = createSlice({
       return { ...state, coords: { ...action.payload } };
     },
   },
-  extraReducers: {
-    [HYDRATE]: (state, action) => {
+  extraReducers: (builder) => {
+    builder.addCase(HYDRATE, (state, action) => {
+      const payload = (action as { payload?: { posts?: PostsState } }).payload;
+
+      if (!payload?.posts) return;
+
       return {
         ...state,
-        ...action.payload.posts,
-        // ...action.payload.posts.coords
+        ...payload.posts,
       };
-    },
+    });
   },
 });
 
@@ -146,7 +156,7 @@ export const clearPosts =
       }),
     );
   };
-  export const fetchPosts =
+export const fetchPosts =
   (
     id: number,
     country: string,
@@ -208,13 +218,13 @@ export const clearPosts =
         URL += `&date=${encodeURIComponent(date)}`;
       }
       URL += `&order=${encodeURIComponent(sorting ? sorting : 'price,asc')}`;
-      
+
       const dataRes = await fetch(`${CLIENT_SERVER_BASE}${URL}`, {
         method: 'GET',
         credentials: 'include',
       });
-      const nameFromHeader = await Buffer.from(
-        dataRes.headers.get('category'),
+      const nameFromHeader = Buffer.from(
+        dataRes.headers.get('category') ?? '',
         'base64',
       ).toString('utf-8');
       const data = await dataRes.json();

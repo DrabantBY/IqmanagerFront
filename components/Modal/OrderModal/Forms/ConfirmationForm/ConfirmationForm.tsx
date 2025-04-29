@@ -28,11 +28,11 @@ const ConfirmationForm = () => {
   );
 
   const locale = useRouter().locale;
-  const {
-    data: postData,
-  } = useGetPostByIdQuery({
-    id: formValues.postId,
+  const { data: postData } = useGetPostByIdQuery({
+    id: formValues.postId ?? 0,
     language: locale as LocalesEnum,
+  }, {
+    skip: !formValues.postId,
   });
 
   if (!postData) {
@@ -43,7 +43,7 @@ const ConfirmationForm = () => {
     );
   }
 
-  const calculatedPrice = calculatePrice(formValues, postData, distance);
+  const calculatedPrice = calculatePrice(formValues, postData, distance ?? 0);
   const formatData = () => {
     const data: ITableEntry[] = [];
     data.push({
@@ -91,12 +91,12 @@ const ConfirmationForm = () => {
       });
     }
     if (formValues.extras && formValues.extras.length > 0) {
-      let tariff = null;
+      let tariff = '';
       const services: string[] = [];
 
-      formValues.extras.forEach((entry) => {
+      formValues.extras?.forEach((entry) => {
         if (entry.type === ExtraTypesEnum.SELECT_SINGLE) {
-          tariff = entry.ratesAndServices[0].name;
+          tariff = entry.ratesAndServices[0]?.name ?? '';
         }
       });
       formValues.extras.forEach((entry) => {
@@ -127,11 +127,11 @@ const ConfirmationForm = () => {
       title: t('address'),
       values: [
         postData.deliveryType === DeliveryTypes.NO_DELIVERY
-          ? postData.address
-          : formValues.address.join('  ->  '),
+          ? postData.address ?? ''
+          : formValues.address?.join('  ->  ') ?? '',
       ],
-      // : formValues.address[formValues.address.length - 1],
     });
+    
     if (formValues.comments && formValues.comments.comment) {
       data.push({
         title: t('comment'),
@@ -237,45 +237,62 @@ const calculatePrice = (
     }
   } else if (postData.paymentType === PaymentTypes.HOURS_AND_FIX) {
     sum += basePrice;
-    sum += postData.conditions.additionalPrice * duration;
+    if (postData.conditions?.additionalPrice != null) {
+      sum += postData.conditions.additionalPrice * duration;
+    }    
   }
 
   // CALCUCATE SELECTED EXTRAS
-  formValues.extras.forEach((largeExtra) => {
-    if (largeExtra.type === ExtraTypesEnum.SELECT_MULTIPLE) {
-      let currentExtrasSum = 0;
-      largeExtra.ratesAndServices.forEach(
-        (extra) => (currentExtrasSum += extra.price),
-      );
-      sum += currentExtrasSum;
-    }
-  });
+  if (formValues.extras) {
+    formValues.extras.forEach((largeExtra) => {
+      if (largeExtra.type === ExtraTypesEnum.SELECT_MULTIPLE) {
+        let currentExtrasSum = 0;
+        largeExtra.ratesAndServices.forEach(
+          (extra) => (currentExtrasSum += extra.price),
+        );
+        sum += currentExtrasSum;
+      }
+    });
+  }
 
   // Calculate price for delivery
   if (postData.deliveryType === DeliveryTypes.FIXED) {
     sum += postData.priceForDeliveryFix;
   }
 
-  if(postData.deliveryType === DeliveryTypes.FIXED_AND_PER_KILOMETER) {
+  if (postData.deliveryType === DeliveryTypes.FIXED_AND_PER_KILOMETER) {
     sum += postData.priceForDeliveryFix;
     sum += postData.priceForDeliveryKm * distance;
   }
 
   if (postData.deliveryType === DeliveryTypes.FIXED_PLUS_FIXED) {
-    if(distance <= postData.conditions.radius) {
+    if (
+      postData.conditions?.radius !== undefined &&
+      postData.conditions.radius !== null &&
+      distance <= postData.conditions.radius
+    ) {
       sum += postData.priceForDeliveryFix;
     } else {
       sum += postData.priceForDeliveryFix + postData.priceForDeliveryFix;
     }
   }
+
   if (postData.deliveryType === DeliveryTypes.FREE_LIMITED_FIXED) {
-    if(distance > postData.conditions.radius) {
+    if (
+      postData.conditions?.radius !== undefined &&
+      postData.conditions.radius !== null &&
+      distance > postData.conditions.radius
+    ) {
       sum += postData.priceForDeliveryFix;
     }
   }
 
   if (postData.deliveryType === DeliveryTypes.FREE_LIMITED_KILOMETER) {
-    if (distance > postData.conditions.radius) {
+    if (
+      postData.conditions?.radius !== undefined &&
+      postData.conditions.radius !== null &&
+      distance > postData.conditions.radius
+    ) {
       sum += postData.priceForDeliveryKm * distance;
     }
   }
@@ -283,10 +300,11 @@ const calculatePrice = (
   if (postData.deliveryType === DeliveryTypes.PER_KILOMETER) {
     sum += postData.priceForDeliveryKm * distance;
   }
+
   return Math.round(sum);
 };
 
-export type OrderFormValuesType = {
+export interface OrderFormValuesType {
   postId?: number;
   date?: {
     year: number;
@@ -310,4 +328,4 @@ export type OrderFormValuesType = {
   };
   address?: string[];
   distance?: string;
-};
+}

@@ -1,13 +1,20 @@
 import { CheckIcon, XIcon } from '@heroicons/react/solid';
 import { FieldProps } from 'formik';
 import { getMapValueByString } from '../../../../utils/getMapValueByString';
-import 'tailwindcss/tailwind.css';
 import clsx from 'clsx';
+import 'tailwindcss/tailwind.css';
 
 const CustomFormikInputField:
   | string
   | React.ComponentType<
-      FieldProps & { label: string; showIndicator?: boolean; maxLen?: number, type?: string, inputWidth?:string, labelWidth?: string }
+      FieldProps & {
+        label: string;
+        showIndicator?: boolean;
+        maxLen?: number;
+        type?: string;
+        inputWidth?: string;
+        labelWidth?: string;
+      }
     > = ({
   field, // { name, value, onChange, onBlur }
   form: { touched, errors }, // also values, setXXXX, handleXXXX, dirty, isValid, status, etc.
@@ -24,15 +31,21 @@ const CustomFormikInputField:
   return (
     <div className="formField">
       <div className="inputWrapper">
-        <label className="inputLabel" style={{ maxWidth: labelWidth || null }}>{label}</label>
+      <label
+          className="inputLabel"
+          style={{ maxWidth: labelWidth ?? undefined }}
+        >
+          {label}
+        </label>
+
         <div
           className={clsx(
             'inputModal',
             { 'border-iqRed border-2': touchedCheck && errorCheck },
             'inputContainer',
-            'flex justify-between relative',
+            'flex justify-between relative'
           )}
-          style={{ width: inputWidth || null }}
+          style={{ width: inputWidth ?? undefined }}
         >
           <input
             className="inputField"

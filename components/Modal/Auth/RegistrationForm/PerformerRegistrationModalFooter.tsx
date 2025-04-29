@@ -16,7 +16,7 @@ const PerformerRegistrationModalFooter = () => {
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const togglePerformerLoginForm = () => {
-    if(isMobile) {
+    if (isMobile) {
       setIsDrawerOpen(true);
       setDrawerChildren('LOGIN');
     } else {

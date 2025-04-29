@@ -22,10 +22,10 @@ const PostReviews = ({ comments, isTitle = false }: Props) => {
   return (
     <div className="flex w-full flex-col">
       {isTitle && (
-          <h3 className="text mb-2" id="reviews">
-            {t('reviews')}
-            <span className="text ml-2">{comments.length}</span>
-          </h3>
+        <h3 className="text mb-2" id="reviews">
+          {t('reviews')}
+          <span className="text ml-2">{comments.length}</span>
+        </h3>
       )}
       <div className="flex flex-col gap-y-2">
         {comments

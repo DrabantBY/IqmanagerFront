@@ -1,14 +1,14 @@
 export const headers = [
   {
     id: 1,
-    name: 'Город'
+    name: 'Город',
   },
   {
     id: 2,
-    name: 'Регион'
+    name: 'Регион',
   },
   {
     id: 3,
-    name: 'Страна'
+    name: 'Страна',
   },
-]
+];

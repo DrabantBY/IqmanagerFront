@@ -10,7 +10,10 @@ import React from 'react';
 import PageHeader from '../components/UI/PageHeader';
 import ClientContractsContainer from '../components/PAGES/ClientContracts/ClientContractsContainer';
 
-const ContractTemplate = (props: { markdownAgent: string, markdownRent: string }) => {
+const ContractTemplate = (props: {
+  markdownAgent: string;
+  markdownRent: string;
+}) => {
   const { t } = useTranslation('contract-template');
 
   const documents = [

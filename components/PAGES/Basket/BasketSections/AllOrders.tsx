@@ -12,7 +12,6 @@ import BasketCard from '../BasketCard/BasketCard';
 import { OrderStatusEnum } from '../BasketPageContainer';
 import OrdersGrid from '../OrdersGrid';
 
-
 const AllOrders = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [ordersPerPage, _] = useState(10);
@@ -29,7 +28,7 @@ const AllOrders = () => {
 
   const { data, isLoading, error } = useGetBasketQuery(
     {
-      ids: isLoggedIn ? null : basketIds,
+      ids: isLoggedIn ? undefined : basketIds,
       refetchToggle: refetchBasketToggle,
       orderStatuses: [
         OrderStatusEnum.WAITING_EXECUTION,

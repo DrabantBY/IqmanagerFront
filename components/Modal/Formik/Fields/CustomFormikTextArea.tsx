@@ -17,7 +17,7 @@ const CustomFormikTextArea:
   return (
     <div className="w-full relative flex flex-col items-start mb-3">
       <label className="text-sm mb-2">{label}</label>
-      <div className='textArea'>
+      <div className="textArea">
         <textarea
           placeholder={placeholder}
           className="textArea"
@@ -28,7 +28,7 @@ const CustomFormikTextArea:
             paddingTop: '4px',
             paddingLeft: '8px',
             paddingRight: '8px',
-            outline: 'none'
+            outline: 'none',
           }}
           {...field}
           {...props}

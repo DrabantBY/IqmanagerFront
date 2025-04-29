@@ -9,7 +9,7 @@ import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
 
 import ResetPasswordModalFooter from './ResetPasswordModalFooter';
 import * as Yup from 'yup';
-import { AppState } from '../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../store/store';
 import { useTranslation } from 'next-i18next';
 import { phoneRegExp } from '../../../../consts/regex';
 import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
@@ -28,7 +28,7 @@ const ResetPassword = ({
   showHeader?: boolean;
   showCloseIcon?: boolean;
 }) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const { t } = useTranslation('modals');
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
@@ -44,7 +44,7 @@ const ResetPassword = ({
     passwordHidden: false,
   };
 
-  const handleSubmit = async (values: FormikValues, {resetForm}) => {
+  const handleSubmit = async (values: FormikValues, { resetForm }) => {
     try {
       const res = await fetch(`${CLIENT_SERVER_BASE}/api/passwordReset`, {
         method: 'POST',
@@ -70,7 +70,7 @@ const ResetPassword = ({
         }
         dispatch(
           addNotification({
-            message: "Пароль успешно изменен",
+            message: 'Пароль успешно изменен',
             styles: 'SUCCESS',
           }),
         );
@@ -91,17 +91,16 @@ const ResetPassword = ({
   };
   return (
     <ModalWrapper>
-      {showCloseIcon && isMobile && (<CloseIcon
-        onClick={handleCancel}
-        className="absolute top-[20px] right-[20px] cursor-pointer"
-        width={18}
-        height={18}
-        color="#CCCCCC"
-      />
+      {showCloseIcon && isMobile && (
+        <CloseIcon
+          onClick={handleCancel}
+          className="absolute top-[20px] right-[20px] cursor-pointer"
+          width={18}
+          height={18}
+          color="#CCCCCC"
+        />
       )}
-      {showHeader && (
-        <ModalHeader title={t('RESET-PASSWORD')}/>
-      )}
+      {showHeader && <ModalHeader title={t('RESET-PASSWORD')} />}
       <div className="w-full">
         <Formik
           initialValues={initialValues}
@@ -116,7 +115,7 @@ const ResetPassword = ({
             repeatPassword: Yup.string()
               .min(8, '')
               .required('Поле Пароль обязательно для заполнения')
-              .oneOf([Yup.ref('password'), '', null], t('passwords-not-same')),
+              .oneOf([Yup.ref('password'), ''], t('passwords-not-same')),
             verificationCode: Yup.string().required(
               'Поле Код обязательно для заполнения',
             ),
@@ -134,7 +133,9 @@ const ResetPassword = ({
                     label={t('phone')}
                     disabled={values.codeSent}
                   />
-                  {values.phone && <FormikPhoneVerificationField isPasswordReset={true} />}
+                  {values.phone && (
+                    <FormikPhoneVerificationField isPasswordReset={true} />
+                  )}
                   {values.codeSent && (
                     <>
                       <Field

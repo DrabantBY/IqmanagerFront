@@ -10,13 +10,13 @@ interface ImagePreviewProps {
   height?: string | number;
 }
 
-export default function ImagePreview ({
+export default function ImagePreview({
   src,
   alt = 'Фото превью',
   onRemove,
   width = '8rem',
   height = '8rem',
-}: ImagePreviewProps){
+}: ImagePreviewProps) {
   return (
     <div
       className="relative border rounded-md overflow-hidden"
@@ -35,11 +35,7 @@ export default function ImagePreview ({
       >
         <CloseIcon fontSize="small" />
       </IconButton>
-      <img
-        src={src}
-        alt={alt}
-        className="object-cover w-full h-full"
-      />
+      <img src={src} alt={alt} className="object-cover w-full h-full" />
     </div>
   );
 }

@@ -28,7 +28,7 @@ const RefundedOrders = () => {
 
   const { data, isLoading, error } = useGetBasketQuery(
     {
-      ids: isLoggedIn ? null : basketIds,
+      ids: isLoggedIn ? undefined : basketIds,
       refetchToggle: refetchBasketToggle,
       orderStatuses: [OrderStatusEnum.REFUND_REQUESTED],
       page: currentPage,
@@ -39,7 +39,6 @@ const RefundedOrders = () => {
       refetchOnFocus: true,
     },
   );
-
 
   const handlePageChange = (newPage: number) => {
     setCurrentPage(newPage);

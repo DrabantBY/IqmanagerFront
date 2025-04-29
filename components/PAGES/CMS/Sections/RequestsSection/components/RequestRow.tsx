@@ -1,6 +1,9 @@
 import TableCell from '@mui/material/TableCell';
 import React, { FC, useState } from 'react';
-import { useAddAdminToRequestMutation, useGetAdminsToControlRequestQuery } from '../api/requestsApi';
+import {
+  useAddAdminToRequestMutation,
+  useGetAdminsToControlRequestQuery,
+} from '../api/requestsApi';
 import { Request } from '../model/types/requests';
 import Button from '@mui/material/Button';
 import Select from '@mui/material/Select';
@@ -9,10 +12,10 @@ import IconButton from '@mui/material/IconButton';
 import SaveIcon from '@mui/icons-material/Save';
 import CircularProgress from '@mui/material/CircularProgress';
 import Tooltip from '@mui/material/Tooltip';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../../../../store/Notifications/notificationsSlice';
 import Visibility from '@mui/icons-material/Visibility';
 import { setOpenRequestId } from '../../../../../../store/CMS/cmsSlice';
+import { useAppDispatch } from '../../../../../../store/store';
 
 interface RequestRowProps {
   request: Request;
@@ -23,34 +26,34 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
   const [adminId, setAdminId] = useState<number | null>(null);
   const [isAssigning, setIsAssigning] = useState(false);
   const [addAdminToRequest] = useAddAdminToRequestMutation();
-  const { data: admins, isLoading: adminsLoading } = useGetAdminsToControlRequestQuery();
-  const dispatch = useDispatch();
+  const { data: admins, isLoading: adminsLoading } =
+    useGetAdminsToControlRequestQuery();
+  const dispatch = useAppDispatch();
 
   const handleSave = async () => {
-
     if (adminId && request.id) {
       try {
         addAdminToRequest({ requestId: request.id, adminId })
-        .unwrap()
-        .then(() => {
-          setIsAssigning(false);
-          refetch()
-        })
-        .catch((err) => {
-          if(err.data === 'AdminData added to RequestForm'){
+          .unwrap()
+          .then(() => {
             setIsAssigning(false);
-            refetch()
-          } else {
-            throw new Error('Error with adding admin to request')
-          }
-        })
+            refetch();
+          })
+          .catch((err) => {
+            if (err.data === 'AdminData added to RequestForm') {
+              setIsAssigning(false);
+              refetch();
+            } else {
+              throw new Error('Error with adding admin to request');
+            }
+          });
       } catch (error) {
-          dispatch(
-            addNotification({
-              message: 'Ошибка выбора администратора',
-              styles: 'ERROR',
-            })
-          );
+        dispatch(
+          addNotification({
+            message: 'Ошибка выбора администратора',
+            styles: 'ERROR',
+          }),
+        );
       }
     }
   };
@@ -60,8 +63,8 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
   };
 
   const handleShowContractRequest = () => {
-    dispatch(setOpenRequestId(request.id))
-  }
+    dispatch(setOpenRequestId(request.id));
+  };
 
   return (
     <>
@@ -74,7 +77,7 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
             adminsLoading ? (
               <CircularProgress size={24} />
             ) : (
-              <div className='flex gap-2'>
+              <div className="flex gap-2">
                 <Select
                   value={adminId ?? ''}
                   onChange={(e) => setAdminId(Number(e.target.value))}
@@ -90,33 +93,50 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
                   ))}
                 </Select>
                 <Tooltip title="Назначить администратора">
-                  <IconButton onClick={handleSave} color="primary" disabled={!adminId}>
+                  <IconButton
+                    onClick={handleSave}
+                    color="primary"
+                    disabled={!adminId}
+                  >
                     <SaveIcon />
                   </IconButton>
                 </Tooltip>
               </div>
             )
           ) : (
-            <Button onClick={handleAssign} variant="contained" color="primary" className='bg-slate-600'>
+            <Button
+              onClick={handleAssign}
+              variant="contained"
+              color="primary"
+              className="bg-slate-600"
+            >
               Взять в работу
             </Button>
           )
         ) : (
           (() => {
-            const selectedAdmin = admins?.find((admin) => admin.id === request.control);
+            const selectedAdmin = admins?.find(
+              (admin) => admin.id === request.control,
+            );
             return selectedAdmin
               ? `№ ${selectedAdmin.id} ${selectedAdmin.name ?? ''} ${selectedAdmin.lastName ?? ''}`
               : 'Не найден';
           })()
         )}
       </TableCell>
-      <TableCell align="center">{new Date(request.dateOrder).toLocaleString() ?? ''}</TableCell>
       <TableCell align="center">
-          <Tooltip title="Просмотреть заявку">
-            <IconButton aria-label="view" onClick={handleShowContractRequest} size="small">
-              <Visibility />
-            </IconButton>
-          </Tooltip>
+        {new Date(request.dateOrder).toLocaleString() ?? ''}
+      </TableCell>
+      <TableCell align="center">
+        <Tooltip title="Просмотреть заявку">
+          <IconButton
+            aria-label="view"
+            onClick={handleShowContractRequest}
+            size="small"
+          >
+            <Visibility />
+          </IconButton>
+        </Tooltip>
       </TableCell>
     </>
   );

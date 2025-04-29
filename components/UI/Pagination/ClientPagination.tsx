@@ -8,7 +8,11 @@ interface PaginationProps<T> {
   onPageChange: (pageNumber: number) => void;
 }
 
-const ClientPagination = <T,>({ events, itemsPerPage, onPageChange }: PaginationProps<T>) => {
+const ClientPagination = <T,>({
+  events,
+  itemsPerPage,
+  onPageChange,
+}: PaginationProps<T>) => {
   const maxPages = 5;
   const totalPages = Math.ceil(events.length / itemsPerPage);
   const [currentPage, setCurrentPage] = useState(1);
@@ -38,7 +42,7 @@ const ClientPagination = <T,>({ events, itemsPerPage, onPageChange }: Pagination
 
   return (
     <div className="flex gap-x-[18px] items-center justify-center mt-10">
-    <button
+      <button
         onClick={() => {
           if (currentPage > 1) {
             const newPage = currentPage - 1;
@@ -51,7 +55,7 @@ const ClientPagination = <T,>({ events, itemsPerPage, onPageChange }: Pagination
           'bg-white rounded-full flex items-center justify-center w-9 h-9',
           {
             'opacity-50 cursor-not-allowed': currentPage === 1,
-          }
+          },
         )}
       >
         <ArrowLeftIcon
@@ -60,31 +64,32 @@ const ClientPagination = <T,>({ events, itemsPerPage, onPageChange }: Pagination
           height={20}
           className="stroke-iqGradientColor"
         />
-    </button>
-    {slides.map((slide, index) => (
-      <Fragment key={`pagination-slide-${index}`}>
-        {index === currentSlide && (
-          <div className="flex gap-x-3">
-            {slide.map((page) => (
-              <button
-                key={`pagination-option-${page}`}
-                onClick={() => handlePageClick(page)}
-                className={clsx(
-                  {
-                    'text-transparent bg-iqGradient bg-clip-text pointer-events-none': page === currentPage,
-                    'text-iqGray': page !== currentPage,
-                  },
-                  'boldText select-none hover:text-transparent bg-iqGradient bg-clip-text transition-all duration-200',
-                )}
-              >
-                {page}
-              </button>
-            ))}
-          </div>
-        )}
-      </Fragment>
-    ))}
-    <button
+      </button>
+      {slides.map((slide, index) => (
+        <Fragment key={`pagination-slide-${index}`}>
+          {index === currentSlide && (
+            <div className="flex gap-x-3">
+              {slide.map((page) => (
+                <button
+                  key={`pagination-option-${page}`}
+                  onClick={() => handlePageClick(page)}
+                  className={clsx(
+                    {
+                      'text-transparent bg-iqGradient bg-clip-text pointer-events-none':
+                        page === currentPage,
+                      'text-iqGray': page !== currentPage,
+                    },
+                    'boldText select-none hover:text-transparent bg-iqGradient bg-clip-text transition-all duration-200',
+                  )}
+                >
+                  {page}
+                </button>
+              ))}
+            </div>
+          )}
+        </Fragment>
+      ))}
+      <button
         onClick={() => {
           if (currentPage < totalPages) {
             const newPage = currentPage + 1;
@@ -97,7 +102,7 @@ const ClientPagination = <T,>({ events, itemsPerPage, onPageChange }: Pagination
           'bg-white rounded-full flex items-center justify-center w-9 h-9',
           {
             'opacity-50 cursor-not-allowed': currentPage === totalPages,
-          }
+          },
         )}
       >
         <ArrowRightIcon
@@ -107,7 +112,7 @@ const ClientPagination = <T,>({ events, itemsPerPage, onPageChange }: Pagination
           className="stroke-iqGradientColor"
         />
       </button>
-  </div>
+    </div>
   );
 };
 

@@ -8,16 +8,20 @@ import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/sli
 import Button from '../../../UI/Buttons/Button';
 import ModalFooter from '../../Components/ModalFooter';
 
-const ResetPasswordModalFooter = ({ showFooter = true }: { showFooter?: boolean }) => {
+const ResetPasswordModalFooter = ({
+  showFooter = true,
+}: {
+  showFooter?: boolean;
+}) => {
   const { t } = useTranslation('modals');
   const dispatch = useDispatch();
   const { isSubmitting, isValid } = useFormikContext();
 
-const isMobile = useDeviceDetect();
+  const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
   const toggleLoginModal = () => {
-    if(isMobile) {
+    if (isMobile) {
       setIsDrawerOpen(true);
       setDrawerChildren('LOGIN');
     } else {
@@ -25,7 +29,7 @@ const isMobile = useDeviceDetect();
     }
   };
   const toggleRegisterModal = () => {
-    if(isMobile) {
+    if (isMobile) {
       setIsDrawerOpen(true);
       setDrawerChildren('REGISTER');
     } else {

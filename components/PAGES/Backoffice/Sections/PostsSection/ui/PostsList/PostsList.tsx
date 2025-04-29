@@ -8,10 +8,13 @@ interface PostsListProps {
   posts: Post[];
   isOpenNewPostModal: boolean;
   onClick: (id: number, variant: ActionsVariant) => () => void;
-
 }
 
-export const PostsList: FC<PostsListProps> = ({posts, isOpenNewPostModal, onClick}) => {
+export const PostsList: FC<PostsListProps> = ({
+  posts,
+  isOpenNewPostModal,
+  onClick,
+}) => {
   return (
     <>
       {!isOpenNewPostModal && posts?.length > 0 && (
@@ -23,7 +26,7 @@ export const PostsList: FC<PostsListProps> = ({posts, isOpenNewPostModal, onClic
               <CardContent
                 key={post.id}
                 categoryId={1}
-                data={{ ...post, zipImage: post.image }}
+                data={{ ...post, zipImage: post.image ?? '', address: post.address ?? '' }}
                 controlBtn={
                   <>
                     <Button
@@ -38,20 +41,20 @@ export const PostsList: FC<PostsListProps> = ({posts, isOpenNewPostModal, onClic
                       onClick={onClick(post.id, 'edit')}
                       title="Редактировать"
                     />
-                      <Button
-                        type="button"
-                        style="FANCY"
-                        onClick={onClick(
-                          post.id,
-                          `${post.status === 'HIDDEN' ? 'publish' : 'hide'}`,
-                        )}
-                        title={
-                          post.status === 'HIDDEN'
-                            ? 'Опубликовать'
-                            : 'Снять с публикации'
-                        }
-                        disabled={post.status === 'ON_MODERATION'}
-                      />
+                    <Button
+                      type="button"
+                      style="FANCY"
+                      onClick={onClick(
+                        post.id,
+                        `${post.status === 'HIDDEN' ? 'publish' : 'hide'}`,
+                      )}
+                      title={
+                        post.status === 'HIDDEN'
+                          ? 'Опубликовать'
+                          : 'Снять с публикации'
+                      }
+                      disabled={post.status === 'ON_MODERATION'}
+                    />
                   </>
                 }
               />

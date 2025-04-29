@@ -1,4 +1,4 @@
-// import { BadgeCheckIcon } from '@heroicons/react/outline';
+// import BadgeCheckIcon from "@heroicons/react/24/outline/BadgeCheckIcon";
 // import { useTranslation } from 'next-i18next';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -33,21 +33,20 @@ const ControlButtons = ({
   linkForSubmit,
   linkForReset,
   date,
-  setDate
+  setDate,
 }: Props) => {
   // const { t } = useTranslation('postspage');
   const router = useRouter();
   const dispatch = useDispatch();
 
-
   const getLink = (() => {
     const url = `${linkForSubmit}${
-        minPrice || minPrice === 0 ? `&minPrice=${minPrice}` : ''
+      minPrice || minPrice === 0 ? `&minPrice=${minPrice}` : ''
     }${maxPrice ? `&maxPrice=${maxPrice}` : ''}${
-        minStars ? `&minRating=${minStars}` : ''
+      minStars ? `&minRating=${minStars}` : ''
     }${date ? `&date=${date}` : ''}`;
     return url;
-})();
+  })();
 
   const handleApplyBtnClick = () => {
     setShowMobileMenu(false);
@@ -63,11 +62,17 @@ const ControlButtons = ({
     if (data) {
       const locationLS = JSON.parse(data);
       if (locationLS.country) {
-        dispatch(geolocationSlice.actions.setUserRegion({ location: locationLS }));
+        dispatch(
+          geolocationSlice.actions.setUserRegion({ location: locationLS }),
+        );
       }
     } else {
-      localStorage.setItem('lsLocation', JSON.stringify(DEFAULT_USER_ADDRESS))
-      dispatch(geolocationSlice.actions.setUserRegion({ location: DEFAULT_USER_ADDRESS }));
+      localStorage.setItem('lsLocation', JSON.stringify(DEFAULT_USER_ADDRESS));
+      dispatch(
+        geolocationSlice.actions.setUserRegion({
+          location: DEFAULT_USER_ADDRESS,
+        }),
+      );
     }
     // const location = {
     //   country: 'Россия',
@@ -81,13 +86,13 @@ const ControlButtons = ({
 
   return (
     <div className="flex gap-x-4 items-center justify-start pl-2">
-      <Link href={getLink} passHref>
-        <a
-          onClick={handleApplyBtnClick}
-          className="text-iqPurple text-sm cursor-pointer"
-        >
-          Применить
-        </a>
+      <Link
+        href={getLink}
+        passHref
+        onClick={handleApplyBtnClick}
+        className="text-iqPurple text-sm cursor-pointer"
+      >
+        Применить
         {/* <Button
           style="GHOST"
           title={t('apply-btn')}

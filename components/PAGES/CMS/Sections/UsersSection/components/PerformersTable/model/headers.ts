@@ -1,15 +1,15 @@
 export const headers = [
   {
     id: 1,
-    name: 'Имя'
+    name: 'Имя',
   },
   {
     id: 2,
-    name: 'Телефон'
+    name: 'Телефон',
   },
   {
     id: 3,
-    name: 'Ссылка на социальную сеть'
+    name: 'Ссылка на социальную сеть',
   },
   // {
   //   id: 4,
@@ -17,10 +17,10 @@ export const headers = [
   // }, // nobody knows what it is
   {
     id: 5,
-    name: 'Наличие договора'
+    name: 'Наличие договора',
   },
   {
     id: 6,
-    name: ''
+    name: '',
   },
 ];

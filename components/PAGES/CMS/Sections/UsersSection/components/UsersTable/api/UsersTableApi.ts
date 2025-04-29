@@ -1,20 +1,20 @@
-import { cmsApi } from "../../../../../../../../store/api/cmsApi";
-import { getAllUsersParamsI, ServerUsersResponse } from "../model/types";
+import { cmsApi } from '../../../../../../../../store/api/cmsApi';
+import { getAllUsersParamsI, ServerUsersResponse } from '../model/types';
 
 const AllUsersTableApi = cmsApi.injectEndpoints({
   overrideExisting: true,
   endpoints: (build) => ({
     getAllUsers: build.query<ServerUsersResponse, getAllUsersParamsI>({
-      query: (params) =>{
+      query: (params) => {
         return {
           url: '/api/getAllUsers',
           method: 'GET',
-          params
+          params,
         };
       },
     }),
     switchUserBlockStatus: build.query<ServerUsersResponse, number>({
-      query: (id) =>{
+      query: (id) => {
         return {
           url: `/api/switchUserBlockStatus/${id}`,
           method: 'PATCH',
@@ -28,7 +28,5 @@ const AllUsersTableApi = cmsApi.injectEndpoints({
   }),
 });
 
-export const {
-  useGetAllUsersQuery,
-  useLazySwitchUserBlockStatusQuery,
-} = AllUsersTableApi;
+export const { useGetAllUsersQuery, useLazySwitchUserBlockStatusQuery } =
+  AllUsersTableApi;

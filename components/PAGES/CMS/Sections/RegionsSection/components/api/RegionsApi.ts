@@ -1,21 +1,19 @@
-import { cmsApi } from "../../../../../../../store/api/cmsApi";
-import { GetAllCitiesResponce, GetAllCitiesParams } from "../model/types";
+import { cmsApi } from '../../../../../../../store/api/cmsApi';
+import { GetAllCitiesResponce, GetAllCitiesParams } from '../model/types';
 
 const RegionsApi = cmsApi.injectEndpoints({
   overrideExisting: true,
   endpoints: (build) => ({
     getAllCities: build.query<GetAllCitiesResponce, GetAllCitiesParams>({
-      query: (params) =>{ 
+      query: (params) => {
         return {
           url: 'api/getAllCities',
           method: 'GET',
-          params
-        }; 
+          params,
+        };
       },
     }),
   }),
 });
 
-export const {
-  useGetAllCitiesQuery
-} = RegionsApi;
+export const { useGetAllCitiesQuery } = RegionsApi;

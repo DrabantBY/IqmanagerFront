@@ -45,7 +45,7 @@ const PricingContainer = ({ post }: Props) => {
         title: t('additional-price'),
         values: [
           `${formatPrice(
-            post.conditions?.additionalPrice,
+            post.conditions?.additionalPrice ?? 0,
             post.currency,
             locale as LocalesEnum,
           )}/${t('hour')}`,

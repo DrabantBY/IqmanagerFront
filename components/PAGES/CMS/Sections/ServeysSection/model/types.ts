@@ -1,0 +1,38 @@
+export interface CreateSurveyAnswer {
+  answerText: string;
+  image?: string;
+}
+
+export interface CreateSurveyQuestion {
+  questionText: string;
+  questionType: number;
+  required: boolean;
+  answers: CreateSurveyAnswer[];
+}
+
+export interface CreateSurveyRequest {
+  eventType: string;
+  image?: string;
+  questions: CreateSurveyQuestion[];
+}
+
+export interface SurveyAnswer {
+  id: number;
+  answerText: string;
+  image: string | null;
+}
+
+export interface SurveyQuestion {
+  id: number;
+  questionText: string;
+  questionType: 1 | 2;
+  isRequired: boolean;
+  answers: SurveyAnswer[];
+}
+
+export interface Survey {
+  id: number;
+  eventType: string;
+  image: string | null;
+  questions: SurveyQuestion[];
+}

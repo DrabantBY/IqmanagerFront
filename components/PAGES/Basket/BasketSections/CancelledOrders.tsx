@@ -16,8 +16,12 @@ const CancelledOrders = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [ordersPerPage, _] = useState(10);
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const basketIds = useSelector((state: AppState) => state.header.data.basketIds);
-  const refetchBasketToggle = useSelector((state: AppState) => state.header.refetchBasketToggle);
+  const basketIds = useSelector(
+    (state: AppState) => state.header.data.basketIds,
+  );
+  const refetchBasketToggle = useSelector(
+    (state: AppState) => state.header.refetchBasketToggle,
+  );
 
   const { t } = useTranslation('basket');
 
@@ -25,7 +29,7 @@ const CancelledOrders = () => {
 
   const { data, isLoading, error } = useGetBasketQuery(
     {
-      ids: isLoggedIn ? null : basketIds,
+      ids: isLoggedIn ? undefined : basketIds,
       refetchToggle: refetchBasketToggle,
       orderStatuses: [
         OrderStatusEnum.CANCELLED_BY_PERFORMER,

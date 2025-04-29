@@ -20,7 +20,7 @@
   position: relative;
   background-color: #f5f2f2;
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     top: -4px;
     bottom: -4px;
@@ -34,5 +34,5 @@
 }
 
 .inputParent:focus-within::before {
-  background: linear-gradient(180deg, #A18BFF 0%, #7A58FB 100%);
+  background: linear-gradient(180deg, #a18bff 0%, #7a58fb 100%);
 }

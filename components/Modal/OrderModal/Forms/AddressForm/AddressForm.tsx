@@ -7,10 +7,8 @@ import { DEFAULT_ADDRESS } from '../../../../../consts/ymaps';
 import { useGetPostByIdQuery } from '../../../../../store/api/iqmApi';
 import { setRouteDistance } from '../../../../../store/Geolocation/geolocationSlice';
 // import { addNotification } from '../../../../../store/Notifications/notificationsSlice';
-import {
-  DeliveryTypes,
-} from '../../../../../store/Posts/postByIdSlice';
-import { AppState } from '../../../../../store/store';
+import { DeliveryTypes } from '../../../../../store/Posts/postByIdSlice';
+import { AppState, useAppDispatch } from '../../../../../store/store';
 // import { getGeoCoordsByAdress } from '../../../../../utils/getGeoCoordsByAdress/getGeoCoordsByAdress';
 // import GoogleMap from '../../../../GoogleMap/GoogleMap';
 // import { useFetchPointCoords } from '../../../../GoogleMap/useFetchPointCoords';
@@ -18,17 +16,20 @@ import { useUserCoords } from '../../../../YandexMap/model/selectors/getUserCoor
 import { YandexMap } from '../../../../YandexMap/YandexMap';
 import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
 import NewAddresInputs from './NewAddresInputs';
+import { OrderFormValuesType } from '../ConfirmationForm/ConfirmationForm';
 
 const AddressForm = () => {
   const locale = useRouter().locale;
   const { t } = useTranslation('modals');
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
-  const selectedEventID = useSelector((state: AppState) => state.selectedEvent.id);
+  const selectedEventID = useSelector(
+    (state: AppState) => state.selectedEvent.id,
+  );
 
   const { data: postData } = useGetPostByIdQuery(
     {
-      id: selectedEventID,
+      id: selectedEventID ?? 0,
       language: locale as LocalesEnum,
     },
     { skip: !selectedEventID },
@@ -38,11 +39,9 @@ const AddressForm = () => {
     dispatch(setRouteDistance(0));
   }, [dispatch]);
 
-  const { setFieldValue, values } = useFormikContext();
+  const { setFieldValue, values } = useFormikContext<OrderFormValuesType>();
 
-  const [addresses, setAddresses] = useState<string[]>(() => {
-    return values['address'];
-  });
+  const [addresses, setAddresses] = useState<string[]>(() => values.address ?? []);
 
 
   // const [defaultCoords, setDefaultCoords] = useState<{ lat: number; lng: number }>(null);
@@ -68,7 +67,6 @@ const AddressForm = () => {
       setFieldValue('address', addresses);
     }
   }, [addresses, setFieldValue, values]);
-
 
   return (
     <>

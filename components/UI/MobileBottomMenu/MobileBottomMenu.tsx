@@ -97,18 +97,20 @@ const MobileBottomMenu = () => {
         {buttons.map((button, index) => {
           if (button.link) {
             return (
-              <Link key={`bottom-menu-btn-${index}`} href={button.link}>
-                <a className="h-full p-2 w-auto shrink-0 hover:bg-slate-300 rounded-lg  cursor-pointer flex flex-col justify-center items-center  overflow-hidden">
-                  {button.icon}
-                </a>
+              <Link
+                key={`bottom-menu-btn-${index}`}
+                href={button.link}
+                className="h-full p-2 w-auto shrink-0 hover:bg-slate-300 rounded-lg  cursor-pointer flex flex-col justify-center items-center  overflow-hidden"
+              >
+                {button.icon}
               </Link>
             );
           }
           return (
             <div
               key={`bottom-menu-btn-${index}`}
-              onClick={button.onClick}
-              className="h-full p-2 w-auto shrink-0 hover:bg-slate-300 rounded-lg cursor-pointer flex flex-col justify-center items-center   overflow-hidden"
+              onClick={button.onClick ?? undefined}
+              className="h-full p-2 w-auto shrink-0 hover:bg-slate-300 rounded-lg cursor-pointer flex flex-col justify-center items-center overflow-hidden"
             >
               {button.icon}
             </div>

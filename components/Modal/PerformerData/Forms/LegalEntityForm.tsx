@@ -3,7 +3,10 @@ import CustomFormikInputField from '../../Formik/Fields/CustomFormikInputField';
 import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
 import * as Yup from 'yup';
 import { phoneRegExp } from '../../../../consts/regex';
-import { FormStepType, PerformerDataFormsEnum } from '../model/types/performerDataTypes';
+import {
+  FormStepType,
+  PerformerDataFormsEnum,
+} from '../model/types/performerDataTypes';
 
 interface Props {
   debug?: boolean;
@@ -77,7 +80,7 @@ const LegalEntityForm = ({ debug }: Props) => {
       .test(
         'len',
         'Должен содержать 13 цифр',
-        (val) => val && val.toString().length === 13,
+        (val) => typeof val === 'number' && val.toString().length === 13
       )
       .required('Поле обязательно для заполнения'),
     inn: Yup.string()
@@ -87,7 +90,7 @@ const LegalEntityForm = ({ debug }: Props) => {
       .test(
         'len',
         'Должен содержать 9 цифр',
-        (val) => val && val.toString().length === 9,
+        (val) => typeof val === 'number' && val.toString().length === 9
       )
       .required('Поле обязательно для заполнения'),
     organisationAddress: Yup.string().required(
@@ -101,21 +104,21 @@ const LegalEntityForm = ({ debug }: Props) => {
       .test(
         'len',
         'Должен содержать 20 цифр',
-        (val) => val && val.toString().length === 20,
+        (val) => typeof val === 'number' && val.toString().length === 20
       )
       .required('Поле обязательно для заполнения'),
     correspondentAccount: Yup.number()
       .test(
         'len',
         'Должен содержать 20 цифр',
-        (val) => val && val.toString().length === 20,
+        (val) => typeof val === 'number' && val.toString().length === 20
       )
       .required('Поле обязательно для заполнения'),
     bik: Yup.number()
       .test(
         'len',
         'Должен содержать 9 цифр',
-        (val) => val && val.toString().length === 9,
+        (val) => typeof val === 'number' && val.toString().length === 9
       )
       .required('Поле обязательно для заполнения'),
   });

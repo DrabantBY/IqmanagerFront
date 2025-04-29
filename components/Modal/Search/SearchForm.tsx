@@ -24,7 +24,12 @@ interface SearchFormProps {
 }
 
 const SearchForm = (props: SearchFormProps) => {
-  const { onClose } = props;
+  const { onClose } = props;  
+  const {
+    searchHistory,
+    handleAddToHistory,
+    handleClearHistory,
+  } = useSearchHistory();
 
   const { t } = useTranslation('modals');
   const inputFieldRef = useRef<HTMLInputElement>(null);
@@ -35,11 +40,11 @@ const SearchForm = (props: SearchFormProps) => {
 
   const showPostersLink = (() => {
     const keywords = ['Единственный поставщик', 'Авторские постановки'];
-    for (let i = 0; i < keywords.length; i++) {
-      const fmtKeyword = keywords[i].split(' ').join('').toLowerCase();
-      const fmtInput = input.split(' ').join('').toLowerCase();
+    const fmtInput = input.split(' ').join('').toLowerCase();
+    for (const keyword of keywords) {
+      const fmtKeyword = keyword.split(' ').join('').toLowerCase();
       if (fmtKeyword.includes(fmtInput) && input.length > 4) {
-        return keywords[i];
+        return keyword;
       }
     }
     return null;
@@ -82,22 +87,22 @@ const SearchForm = (props: SearchFormProps) => {
 
     const handleEnterPress = (e: KeyboardEvent) => {
       if (e.key === 'Enter') {
+        handleAddToHistory(input);
         router.push(`/search?value=${input}`);
         onClose?.();
       }
     };
     const refCopy = inputFieldRef;
     if (refCopy.current) {
-      inputFieldRef.current.addEventListener('keyup', handleEnterPress);
+      inputFieldRef.current?.addEventListener('keyup', handleEnterPress);
     }
     return () => {
       if (refCopy.current) {
-        refCopy.current.removeEventListener('keyup', handleEnterPress);
+        refCopy.current?.removeEventListener('keyup', handleEnterPress);
       }
     };
   }, [dispatch, input, onClose, router]);
 
-  const { handleAddToHistory } = useSearchHistory();
   const handleSelectPost = (post: Post) => {
     handleAddToHistory(post.name);
     onClose?.();
@@ -213,7 +218,11 @@ const SearchForm = (props: SearchFormProps) => {
           <div className="text-sm">{t('error')}</div>
         </div>
       )}
-      <SearchHistory onClose={onClose} />
+      <SearchHistory
+        items={searchHistory}
+        clear={handleClearHistory}
+        onClose={onClose}
+      />
     </div>
   );
 };

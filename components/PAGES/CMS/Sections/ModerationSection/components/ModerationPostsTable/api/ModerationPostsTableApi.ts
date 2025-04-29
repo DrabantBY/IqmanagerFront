@@ -1,38 +1,46 @@
-import { cmsApi } from "../../../../../../../../store/api/cmsApi";
-import { 
-  DeliveryTypeResponse, 
-  mapDeliveryType, 
-  mapPaymentType, 
+import { cmsApi } from '../../../../../../../../store/api/cmsApi';
+import {
+  DeliveryTypeResponse,
+  mapDeliveryType,
+  mapPaymentType,
   mapPostType,
   PaymentTypeResponse,
-  PostTypeResponse, 
-  } from "../../../../../../../NewPostForm/api/newPostFormApi";
-import { DeliveryType, PaymentType, PostType, Subcategory } from "../../../../../../../NewPostForm/model/types/post";
-import { Template } from "../../../../TemplatesSection/model/types/templateTypes";
-import { 
-  EditPostBody, 
-  ExtraUpdate, 
-  getAllModerationPostsParamsI, 
-  getAllModerationPostsServerResponseI, 
-  getPortToUpdateParam, 
-  PostConditions, 
-  PostI, 
-  ratesAndServiceI 
-} from "../model/types";
+  PostTypeResponse,
+} from '../../../../../../../NewPostForm/api/newPostFormApi';
+import {
+  DeliveryType,
+  PaymentType,
+  PostType,
+  Subcategory,
+} from '../../../../../../../NewPostForm/model/types/post';
+import { Template } from '../../../../TemplatesSection/model/types/templateTypes';
+import {
+  EditPostBody,
+  ExtraUpdate,
+  getAllModerationPostsParamsI,
+  getAllModerationPostsServerResponseI,
+  getPortToUpdateParam,
+  PostConditions,
+  PostI,
+  ratesAndServiceI,
+} from '../model/types';
 
 const ModerationPostsTableApi = cmsApi.injectEndpoints({
   endpoints: (build) => ({
-    getAllModerationPosts: build.query<getAllModerationPostsServerResponseI, getAllModerationPostsParamsI>({
-      query: (params) =>{ 
+    getAllModerationPosts: build.query<
+      getAllModerationPostsServerResponseI,
+      getAllModerationPostsParamsI
+    >({
+      query: (params) => {
         return {
           url: '/api/getModerationPosts',
           method: 'GET',
-          params
-        }; 
+          params,
+        };
       },
     }),
     switchPostBlockStatus: build.query<string, number>({
-      query: (id) =>{ 
+      query: (id) => {
         return {
           url: `/api/switchPostBlockStatus/${id}`,
           method: 'PATCH',
@@ -40,11 +48,11 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
             Accept: 'application/json',
             'Content-Type': 'application/json',
           },
-        }; 
+        };
       },
     }),
     switchPostLowPriceStatus: build.query<string, number>({
-      query: (id) =>{ 
+      query: (id) => {
         return {
           url: `/api/switchPostLowPriceStatus/${id}`,
           method: 'PATCH',
@@ -52,11 +60,11 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
             Accept: 'application/json',
             'Content-Type': 'application/json',
           },
-        }; 
+        };
       },
     }),
     switchPostStarStatus: build.query<string, number>({
-      query: (id) =>{ 
+      query: (id) => {
         return {
           url: `/api/switchPostStarStatus/${id}`,
           method: 'PATCH',
@@ -64,11 +72,11 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
             Accept: 'application/json',
             'Content-Type': 'application/json',
           },
-        }; 
+        };
       },
     }),
-    updatePostStatus: build.query<string, {id: number, status: string}>({
-      query: ({id, status}) =>{ 
+    updatePostStatus: build.query<string, { id: number; status: string }>({
+      query: ({ id, status }) => {
         return {
           url: `/api/updatePostStatus/${id}`,
           method: 'PATCH',
@@ -77,16 +85,16 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
             Accept: 'application/json',
             'Content-Type': 'application/json',
           },
-        }; 
+        };
       },
     }),
     getPostToUpdate: build.query<PostI, getPortToUpdateParam>({
-      query: (params) =>{ 
+      query: (params) => {
         return {
           url: '/api/getPostToUpdate',
           method: 'GET',
-          params
-        }; 
+          params,
+        };
       },
     }),
     editPost: build.mutation<string, EditPostBody>({
@@ -102,10 +110,10 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
         };
       },
     }),
-    addImageToSet: build.mutation<string, { id: number, image: File[] }>({
+    addImageToSet: build.mutation<string, { id: number; image: File[] }>({
       query: ({ id, image }) => {
         const formData = new FormData();
-        image.forEach(file => formData.append('image', file));
+        image.forEach((file) => formData.append('image', file));
         return {
           url: `/api/addImageToSet?id=${id}`,
           method: 'POST',
@@ -113,7 +121,7 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
         };
       },
     }),
-    addVideoToSet: build.mutation<string, { id: number, video: string }>({
+    addVideoToSet: build.mutation<string, { id: number; video: string }>({
       query: ({ id, video }) => {
         return {
           url: `/api/addVideoToSet?id=${id}`,
@@ -143,10 +151,10 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
         url: `/api/getTemplates`,
       }),
     }),
-    addPdfToSet: build.mutation<string, { id: number, pdf: File[] }>({
+    addPdfToSet: build.mutation<string, { id: number; pdf: File[] }>({
       query: ({ id, pdf }) => {
         const formData = new FormData();
-        pdf.forEach(file => formData.append('pdf', file));
+        pdf.forEach((file) => formData.append('pdf', file));
         return {
           url: `/api/addPdfToSet?id=${id}`,
           method: 'POST',
@@ -154,53 +162,67 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
         };
       },
     }),
-    deleteCategoryFromPost: build.mutation<string, {categoryId: number, postId: number}>({
+    deleteCategoryFromPost: build.mutation<
+      string,
+      { categoryId: number; postId: number }
+    >({
       query: (params) => {
         return {
           url: `/api/deleteCategoryFromPost`,
           method: 'DELETE',
-          params
+          params,
         };
       },
     }),
-    deleteImageFromPost: build.mutation<string, {imageId: number, keyImage: string, postId: number}>({
+    deleteImageFromPost: build.mutation<
+      string,
+      { imageId: number; keyImage: string; postId: number }
+    >({
       query: (params) => {
         return {
           url: `/api/deleteImageFromPost`,
           method: 'DELETE',
-          params
+          params,
         };
       },
     }),
-    deletePdfFromSet: build.mutation<string, {pdfId : number, postId: number}>({
-      query: (params) => {
-        return {
-          url: `/api/deletePdfFromSet`,
-          method: 'DELETE',
-          params
-        };
+    deletePdfFromSet: build.mutation<string, { pdfId: number; postId: number }>(
+      {
+        query: (params) => {
+          return {
+            url: `/api/deletePdfFromSet`,
+            method: 'DELETE',
+            params,
+          };
+        },
       },
-    }),
-    deleteRates: build.mutation<string, {ratesId: number}>({
+    ),
+    deleteRates: build.mutation<string, { ratesId: number }>({
       query: (params) => {
         return {
           url: `/api/deleteRates`,
           method: 'DELETE',
-          params
+          params,
         };
       },
     }),
-    updateCategoryToPost: build.mutation<string, { categories: number[], postId: number }>({
+    updateCategoryToPost: build.mutation<
+      string,
+      { categories: number[]; postId: number }
+    >({
       query: (params) => {
         return {
           url: `/api/updateCategoryToPost`,
           method: 'POST',
-          params
+          params,
         };
       },
     }),
-    updateConditions: build.mutation<string, { id: number, conditions: PostConditions }>({
-      query: ({ id, conditions}) => {
+    updateConditions: build.mutation<
+      string,
+      { id: number; conditions: PostConditions }
+    >({
+      query: ({ id, conditions }) => {
         return {
           url: `/api/updateConditions?id=${id}`,
           method: 'POST',
@@ -208,15 +230,17 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
         };
       },
     }),
-    updateExtra: build.mutation<string, { postId: number, extra: ExtraUpdate }>({
-      query: ({ postId, extra}) => {
-        return {
-          url: `/api/updateExtra?postId=${postId}`,
-          method: 'POST',
-          body: extra,
-        };
+    updateExtra: build.mutation<string, { postId: number; extra: ExtraUpdate }>(
+      {
+        query: ({ postId, extra }) => {
+          return {
+            url: `/api/updateExtra?postId=${postId}`,
+            method: 'POST',
+            body: extra,
+          };
+        },
       },
-    }),
+    ),
     updateMainImage: build.mutation<string, FormData>({
       query: (data) => {
         return {
@@ -226,11 +250,11 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
         };
       },
     }),
-    deleteMainImage: build.mutation<string, { id: number, mainImage: null }>({
-      query: ({ id, mainImage}) => {
+    deleteMainImage: build.mutation<string, { id: number; mainImage: null }>({
+      query: ({ id, mainImage }) => {
         const mainImageFormData = new FormData();
         mainImageFormData.append('id', id.toString());
-        mainImageFormData.append('mainImage', null);
+        mainImageFormData.append('mainImage', '');
         return {
           url: `/api/updateMainImage`,
           method: 'POST',
@@ -238,8 +262,11 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
         };
       },
     }),
-    updateRates: build.mutation<string, { id: number, ratesAndService: ratesAndServiceI[] }>({
-      query: ({ id, ratesAndService}) => {
+    updateRates: build.mutation<
+      string,
+      { id: number; ratesAndService: ratesAndServiceI[] }
+    >({
+      query: ({ id, ratesAndService }) => {
         return {
           url: `/api/updateRates?id=${id}`,
           method: 'POST',
@@ -302,12 +329,12 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
         };
       },
     }),
-    deleteRatesImage: build.mutation<string, {ratesId : number}>({
-      query: ({ratesId}) => {
+    deleteRatesImage: build.mutation<string, { ratesId: number }>({
+      query: ({ ratesId }) => {
         return {
           url: `/api/deleteRatesImage`,
           method: 'DELETE',
-          params: {ratesId}
+          params: { ratesId },
         };
       },
     }),
@@ -315,7 +342,7 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
   overrideExisting: true,
 });
 
-export const { 
+export const {
   useGetAllModerationPostsQuery,
   useLazySwitchPostBlockStatusQuery,
   useLazyUpdatePostStatusQuery,
@@ -344,5 +371,5 @@ export const {
   useAddImagesToRatesAndServiceMutation,
   useDeleteRatesImageMutation,
   useLazySwitchPostLowPriceStatusQuery,
-  useLazySwitchPostStarStatusQuery
+  useLazySwitchPostStarStatusQuery,
 } = ModerationPostsTableApi;

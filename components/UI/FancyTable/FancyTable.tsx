@@ -6,7 +6,7 @@ export interface ITableEntry {
   values: string[];
 }
 export const FancyTable = ({
-  tableHeader = null,
+  tableHeader,
   data,
   compact = false,
   noBold = false,
@@ -27,7 +27,7 @@ export const FancyTable = ({
   disableBorderlines?: boolean;
 }) => {
   return (
-    <div id='FANCY_TABLE' className={`${tableStyle} bg-white`}>
+    <div id="FANCY_TABLE" className={`${tableStyle} bg-white`}>
       {tableHeader && (
         <h4
           className={clsx('text-base mb-2 font-medium', {

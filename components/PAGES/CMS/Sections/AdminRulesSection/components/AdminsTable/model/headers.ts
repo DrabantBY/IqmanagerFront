@@ -1,26 +1,26 @@
 export const headers = [
   {
     id: 1,
-    name: 'Номер'
+    name: 'Номер',
   },
   {
     id: 2,
-    name: 'Имя'
+    name: 'Имя',
   },
   {
     id: 3,
-    name: 'Фамилия'
+    name: 'Фамилия',
   },
   {
     id: 4,
-    name: 'Телефон'
+    name: 'Телефон',
   },
   {
     id: 5,
-    name: 'Роль'
+    name: 'Роль',
   },
   {
     id: 6,
-    name: ''
+    name: '',
   },
-]
+];

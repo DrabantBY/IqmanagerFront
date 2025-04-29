@@ -1,5 +1,5 @@
 import { CalendarIcon } from '@heroicons/react/outline';
-import React from 'react'
+import React from 'react';
 
 function DatePicker({
   date,
@@ -22,9 +22,9 @@ function DatePicker({
           Дата:
         </span>
         <input
-          className='dateInput cursor-pointer'
+          className="dateInput cursor-pointer"
           type="date"
-          value={date ? date.split("T")[0] : ""}
+          value={date ? date.split('T')[0] : ''}
           onChange={handleChange}
         />
       </div>

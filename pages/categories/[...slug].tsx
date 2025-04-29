@@ -64,9 +64,17 @@ export default CategoriesById;
 export const getServerSideProps = wrapper.getServerSideProps(
   (store) =>
     async ({ query, locale }) => {
-      const id = parseInt(query.slug[0]);
-      await store.dispatch(fetchCategoriesById(id, locale as LocalesEnum));
-      let seoData;
+      const slug = query.slug;
+      if (!slug || !Array.isArray(slug) || !slug[0]) {
+        return {
+          notFound: true,
+        };
+      }
+
+      const id = parseInt(slug[0]);
+      await store.dispatch(fetchCategoriesById(id, (locale ?? 'ru') as LocalesEnum));
+      
+      let seoData = null;
 
       try {
         const seoDataRes = await fetch(
@@ -79,7 +87,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 
       return {
         props: {
-          ...(await serverSideTranslations(locale, [
+          ...(await serverSideTranslations(locale ?? 'ru', [
             'common',
             'header',
             'footer',
@@ -87,8 +95,9 @@ export const getServerSideProps = wrapper.getServerSideProps(
             'sidebar',
             'categories',
           ])),
-          seoData: seoData ? seoData : null,
+          seoData,
         },
       };
     },
 );
+

@@ -8,20 +8,20 @@ import { _arrayBufferToBase64 } from './FormikSingleImageUploadField';
 
 const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [lastX, setLastX] = useState<number>(null);
-  const [lastY, setLastY] = useState<number>(null);
+  const [lastX, setLastX] = useState<number | null>(null);
+  const [lastY, setLastY] = useState<number | null>(null);
   const [largeCanvas, setLargeCanvas] = useState(false);
   const [canvasTouched, setCanvasTouched] = useState(false);
   const { height, width } = useWindowSize();
-  // skip for when canvas is resized
   const [needSkip, setNeedSkip] = useState(false);
-  const [signature, setSignature] = useState(null);
-  const { setFieldValue, values } = useFormikContext();
+  const [signature, setSignature] = useState<string | null>(null);
+  const { setFieldValue, values } = useFormikContext<Record<string, File>>();
 
   useEffect(() => {
     const updateImage = async () => {
-      if (values[fieldName]) {
-        const buf = await values[fieldName].arrayBuffer();
+      const file = values[fieldName];
+      if (file) {
+        const buf = await file.arrayBuffer();
         setSignature(_arrayBufferToBase64(buf));
       }
     };
@@ -30,101 +30,97 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
 
   useEffect(() => {
     const refCopy = canvasRef;
-    if (!refCopy.current) {
-      return;
-    }
+    if (!refCopy.current) return;
     const rect = refCopy.current.getBoundingClientRect();
-    const scaleX = refCopy.current.width / rect.width; // relationship bitmap vs. element for x
-    const scaleY = refCopy.current.height / rect.height; // relationship bitmap vs. element for y
+    const scaleX = refCopy.current.width / rect.width;
+    const scaleY = refCopy.current.height / rect.height;
     const ctx = refCopy.current.getContext('2d');
+    if (!ctx) return;
+
     ctx.strokeStyle = '#000000';
     ctx.filter = 'blur(0.1px)';
 
-    ctx.moveTo(lastX, lastY);
     const handleMouseStart = (e: MouseEvent) => {
       setCanvasTouched(true);
       const y = (e.clientY - rect.top) * scaleY;
       const x = (e.clientX - rect.left) * scaleX;
+      ctx.moveTo(x, y);
       setLastX(x);
       setLastY(y);
     };
+
     const handleMouseEnd = () => {
       setLastX(null);
       setLastY(null);
     };
+
     const handleMouseMove = (e: MouseEvent) => {
-      if (e.buttons === 1) {
+      if (e.buttons === 1 && ctx && lastX !== null && lastY !== null) {
         const y = (e.clientY - rect.top) * scaleY;
         const x = (e.clientX - rect.left) * scaleX;
         ctx.moveTo(lastX, lastY);
         ctx.lineWidth = 1.5;
-
-        // skip drawing when canvas is resized
         if (!needSkip) {
           ctx.lineTo(x, y);
           ctx.stroke();
         }
-
         setLastX(x);
         setLastY(y);
-        if (needSkip) {
-          setNeedSkip(false);
-        }
+        if (needSkip) setNeedSkip(false);
       }
     };
+
     const handleTouchStart = (e: TouchEvent) => {
       e.preventDefault();
       setCanvasTouched(true);
-
       const y = (e.touches[0].clientY - rect.top) * scaleY;
       const x = (e.touches[0].clientX - rect.left) * scaleX;
       ctx.moveTo(x, y);
       setLastX(x);
       setLastY(y);
     };
+
     const handleTouchEnd = (e: TouchEvent) => {
       e.preventDefault();
       setLastX(null);
       setLastY(null);
     };
+
     const handleTouchMove = (e: TouchEvent) => {
       e.preventDefault();
       const y = (e.touches[0].clientY - rect.top) * scaleY;
       const x = (e.touches[0].clientX - rect.left) * scaleX;
       ctx.lineTo(x, y);
       ctx.lineWidth = 1.5;
-
       ctx.stroke();
       ctx.closePath();
+      ctx.moveTo(x, y);
       setLastX(x);
       setLastY(y);
-      ctx.moveTo(x, y);
     };
 
     const handleResize = () => {
       setLastX(null);
       setLastY(null);
     };
-    if (refCopy.current) {
-      refCopy.current.addEventListener('resize', handleResize);
-      refCopy.current.addEventListener('mousedown', handleMouseStart);
-      refCopy.current.addEventListener('mouseup', handleMouseEnd);
-      refCopy.current.addEventListener('mousemove', handleMouseMove);
-      refCopy.current.addEventListener('touchstart', handleTouchStart);
-      refCopy.current.addEventListener('touchend', handleTouchEnd);
-      refCopy.current.addEventListener('touchmove', handleTouchMove);
-    }
-    return () => {
-      if (refCopy.current) {
-        refCopy.current.removeEventListener('resize', handleResize);
 
-        refCopy.current.removeEventListener('mousedown', handleMouseStart);
-        refCopy.current.removeEventListener('mouseup', handleMouseEnd);
-        refCopy.current.removeEventListener('mousemove', handleMouseMove);
-        refCopy.current.removeEventListener('touchstart', handleTouchStart);
-        refCopy.current.removeEventListener('touchend', handleTouchEnd);
-        refCopy.current.removeEventListener('touchmove', handleTouchMove);
-      }
+    refCopy.current.addEventListener('resize', handleResize);
+    refCopy.current.addEventListener('mousedown', handleMouseStart);
+    refCopy.current.addEventListener('mouseup', handleMouseEnd);
+    refCopy.current.addEventListener('mousemove', handleMouseMove);
+    refCopy.current.addEventListener('touchstart', handleTouchStart);
+    refCopy.current.addEventListener('touchend', handleTouchEnd);
+    refCopy.current.addEventListener('touchmove', handleTouchMove);
+
+    return () => {
+      if (!refCopy.current) return;
+      refCopy.current.removeEventListener('resize', handleResize);
+      refCopy.current.removeEventListener('mousedown', handleMouseStart);
+      refCopy.current.removeEventListener('mouseup', handleMouseEnd);
+      refCopy.current.removeEventListener('mousemove', handleMouseMove);
+      refCopy.current.removeEventListener('touchstart', handleTouchStart);
+      refCopy.current.removeEventListener('touchend', handleTouchEnd);
+      refCopy.current.removeEventListener('touchmove', handleTouchMove);
     };
   }, [lastX, lastY, height, width, largeCanvas, needSkip, signature]);
 
@@ -132,26 +128,27 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
     setSignature(null);
     setFieldValue(fieldName, null);
     setCanvasTouched(false);
+  
     if (canvasRef.current) {
-      canvasRef.current.width = canvasRef.current.width * 1;
+      const canvas = canvasRef.current;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
     }
   };
-  const handleSaveSignature = async () => {
-    if (!canvasRef.current) {
-      return;
-    }
-    canvasRef.current.toBlob(
-      async (blob) => {
-        const buf = await blob.arrayBuffer();
-        setSignature(_arrayBufferToBase64(buf));
-        setFieldValue(fieldName, blob);
-      },
-      'image/png',
-      1,
-    );
-  };
-  const { t } = useTranslation('modals');
 
+  const handleSaveSignature = async () => {
+    if (!canvasRef.current) return;
+    canvasRef.current.toBlob(async (blob) => {
+      if (!blob) return;
+      const buf = await blob.arrayBuffer();
+      setSignature(_arrayBufferToBase64(buf));
+      setFieldValue(fieldName, blob);
+    }, 'image/png', 1);
+  };
+
+  const { t } = useTranslation('modals');
   return (
     <>
       {!signature && (

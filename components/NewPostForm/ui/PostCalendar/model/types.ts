@@ -1,4 +1,4 @@
-import { CalendarStatusEnum } from "../../../../Modal/OrderModal/Forms/TimeSelectionForm/TimeSelectionForm";
+import { CalendarStatusEnum } from '../../../../Modal/OrderModal/Forms/TimeSelectionForm/TimeSelectionForm';
 
 export interface NewEventDataPost {
   status: CalendarStatusEnum;

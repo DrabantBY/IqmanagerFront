@@ -18,7 +18,7 @@ const PriceRangeSection = ({
 
   const handlePriceChange = (
     e: React.ChangeEvent<HTMLInputElement>,
-    setPrice: React.Dispatch<React.SetStateAction<number>>
+    setPrice: React.Dispatch<React.SetStateAction<number>>,
   ) => {
     const value = parseInt(e.target.value) || 0;
     setPrice(value);
@@ -72,8 +72,6 @@ const PriceInputField = ({ label, value, onChange }: PriceInputFieldProps) => {
 };
 
 export default PriceRangeSection;
-
-
 
 // function valuetext(value: number) {
 //   return `${value}`;

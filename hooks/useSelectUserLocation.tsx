@@ -15,8 +15,8 @@ export const useSelectUserLocation = () => {
     if (typeof window === 'undefined') return;
 
     let defaultAddress;
-    if(country && region && city){
-      defaultAddress = {country, region, city} 
+    if (country && region && city) {
+      defaultAddress = { country, region, city };
     } else {
       defaultAddress = DEFAULT_USER_ADDRESS;
     }
@@ -25,39 +25,37 @@ export const useSelectUserLocation = () => {
     dispatch(setUserRegion({ location: defaultAddress }));
   }, [dispatch]);
 
-  const handleLocationFetch = useCallback(
-    async () => {
-      if (typeof window === 'undefined') return;
+  const handleLocationFetch = useCallback(async () => {
+    if (typeof window === 'undefined') return;
 
-      if (!navigator.geolocation) {
-        fallbackToDefaultLocation();
-        return;
-      }
+    if (!navigator.geolocation) {
+      fallbackToDefaultLocation();
+      return;
+    }
 
-      try {
-        const position = await new Promise<GeolocationPosition>((resolve, reject) =>
+    try {
+      const position = await new Promise<GeolocationPosition>(
+        (resolve, reject) =>
           navigator.geolocation.getCurrentPosition(resolve, reject, {
             enableHighAccuracy: false,
             timeout: 5000,
-          })
-        );
+          }),
+      );
 
-        const { latitude, longitude } = position.coords;
-        const addressData = await fetchAddressByCoords(latitude, longitude);
+      const { latitude, longitude } = position.coords;
+      const addressData = await fetchAddressByCoords(latitude, longitude);
 
-        if (addressData) {
-          localStorage.setItem('lsLocation', JSON.stringify(addressData));
-          dispatch(setUserRegion({ location: addressData }));
-        } else {
-          fallbackToDefaultLocation();
-        }
-      } catch (error) {
-        console.error('Geolocation or fetch error:', error);
+      if (addressData) {
+        localStorage.setItem('lsLocation', JSON.stringify(addressData));
+        dispatch(setUserRegion({ location: addressData }));
+      } else {
         fallbackToDefaultLocation();
       }
-    },
-    [dispatch, fallbackToDefaultLocation]
-  );
+    } catch (error) {
+      console.error('Geolocation or fetch error:', error);
+      fallbackToDefaultLocation();
+    }
+  }, [dispatch, fallbackToDefaultLocation]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;

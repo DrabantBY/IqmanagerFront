@@ -23,7 +23,6 @@ const UserDataPanel = () => {
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
-
   const formattedData = (() => {
     let values: ITableEntry[] = [];
     if (!data) {
@@ -84,18 +83,19 @@ const UserDataPanel = () => {
     <>
       {data && (
         <div className="animate-fadein flex flex-col items-left">
-          <h3 className="mb-12 boldText">
-            {t('your-data')}
-          </h3>
-          <FancyTable data={formattedData} tableStyle='md:w-1/2 sm:w-full rounded-iqXS bg-iqBg'/>
+          <h3 className="mb-12 boldText">{t('your-data')}</h3>
+          <FancyTable
+            data={formattedData}
+            tableStyle="md:w-1/2 sm:w-full rounded-iqXS bg-iqBg"
+          />
 
           <Button
-            type='button'
-              title={t('change')}
-              style="FANCY"
-              onClick={toggleChangeModal}
-              overwriteBtnStyle="my-3  w-fit"
-            />
+            type="button"
+            title={t('change')}
+            style="FANCY"
+            onClick={toggleChangeModal}
+            overwriteBtnStyle="my-3  w-fit"
+          />
         </div>
       )}
       {isLoading && (

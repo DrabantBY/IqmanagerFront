@@ -20,6 +20,7 @@ const ImageWindow = ({ images, currentImage }: Props) => {
   const imageWindowRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const refCopy = imageWindowRef.current;
+    if (!refCopy) return;
     const callback = (e: MouseEvent) => {
       const rect = refCopy.getBoundingClientRect();
       setMouseX((e.clientX - rect.left) / refCopy.clientWidth - 0.5);

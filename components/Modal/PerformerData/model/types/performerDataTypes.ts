@@ -29,7 +29,7 @@ export type FormStepType =
       component: JSX.Element;
     }
   | {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       step: any;
       header: string;
       component: JSX.Element;

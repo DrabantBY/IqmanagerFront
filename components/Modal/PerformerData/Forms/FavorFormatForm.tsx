@@ -3,17 +3,18 @@ import { useRouter } from 'next/router';
 import { useGetAllCategoriesQuery } from '../../../../store/api/categoriesApi';
 import { LocalesEnum } from '../../LanguageAndLocation/LanguageSelection';
 import { useMemo } from 'react';
-import { FormStepType, PerformerDataFormsEnum } from '../model/types/performerDataTypes';
+import {
+  FormStepType,
+  PerformerDataFormsEnum,
+} from '../model/types/performerDataTypes';
 import { FormikSelect } from '../../Formik/Fields/FormikSelect/FormikSelect';
 
-type FavorFormatFormProps = {
+interface FavorFormatFormProps {
   className?: string;
   debug?: boolean;
-};
+}
 
-const FavorFormatForm = ({
-  debug = false,
-}: FavorFormatFormProps) => {
+const FavorFormatForm = ({ debug = false }: FavorFormatFormProps) => {
   const router = useRouter();
   const entries = useGetAllCategoriesQuery({
     lg: router.locale as LocalesEnum,

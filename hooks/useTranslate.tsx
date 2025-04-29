@@ -5,24 +5,24 @@ import LoaderAbsolute from '../components/UI/Loaders/LoaderAbsolute';
 import sleep from '../utils/sleep';
 
 const apiKey = process.env.NEXT_PUBLIC_GOOGLE_TRANSLATE_API_KEY ?? '';
-const DISABLE_TRANSLATION = true; 
+const DISABLE_TRANSLATION = true;
 
 export const useTranslate = (
   value: string,
   originLang: string,
   targetLang: string,
 ) => {
-  const [translation, setTranslation] = useState<string>(null);
+  const [translation, setTranslation] = useState<string>('');
   const [showTranslation, setShowTranslation] = useState(false);
   const [isLoading, setLoading] = useState(false);
   useEffect(() => {
     //Disable translation hook
     if (DISABLE_TRANSLATION) {
-      setTranslation(null);
+      setTranslation('');
       return;
     }
 
-    if (translation === null && showTranslation) {
+    if (translation === '' && showTranslation) {
       const fetchTranslation = async () => {
         setLoading(true);
         const maxDelay = 400;
@@ -108,8 +108,9 @@ const DefaultButton = ({
   );
 };
 
-export const shouldTranslateIntoRussian = (text: string, threshold = 0.5) => {
-  // function counts the number of non-Russian symbols in text and decides if the text should be translated into Russian
+export const shouldTranslateIntoRussian = (text: string | undefined, threshold = 0.5) => {
+  if (!text) return false;
+
   const russianLetters = 'абвгдеёжзийклмнопрстуфхцчщэюя';
   let nonRussianLettersCount = 0;
   text.split('').forEach((char) => {
@@ -118,8 +119,9 @@ export const shouldTranslateIntoRussian = (text: string, threshold = 0.5) => {
     }
   });
   const nonRussianRatio = nonRussianLettersCount / text.length;
-  return nonRussianRatio > threshold ? true : false;
+  return nonRussianRatio > threshold;
 };
+
 
 interface ITranslationResponse {
   data: {

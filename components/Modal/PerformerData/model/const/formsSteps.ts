@@ -1,4 +1,4 @@
-import { PerformerDataFormsEnum } from "../types/performerDataTypes";
+import { PerformerDataFormsEnum } from '../types/performerDataTypes';
 
 export const IPForms = [
   PerformerDataFormsEnum.GENERAL_DATA,

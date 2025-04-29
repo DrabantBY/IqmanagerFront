@@ -3,7 +3,10 @@ import { useSelector, useDispatch } from 'react-redux';
 import { AppState } from '../../../../../../../../../store/store';
 import { Dialog, DialogContent, DialogTitle, IconButton } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import { setBannerFormStatus, setSelectedPromo } from '../../../../../../../../../store/CMS/cmsSlice';
+import {
+  setBannerFormStatus,
+  setSelectedPromo,
+} from '../../../../../../../../../store/CMS/cmsSlice';
 import UpdateBanner from './UpdateBanner/UpdateBanner';
 import CreateBanner from './CreateBanner/CreateBanner';
 
@@ -34,7 +37,9 @@ const BannersWrapper: React.FC = () => {
       maxWidth="sm"
     >
       <DialogTitle>
-        {bannerFormStatus === 'create' ? 'Создать баннер' : 'Редактировать баннер'}
+        {bannerFormStatus === 'create'
+          ? 'Создать баннер'
+          : 'Редактировать баннер'}
         <IconButton
           aria-label="close"
           onClick={handleDialogClose}
@@ -50,8 +55,15 @@ const BannersWrapper: React.FC = () => {
       </DialogTitle>
       <DialogContent>
         <div>
-          {bannerFormStatus === 'create' && <CreateBanner handleDialogClose={handleDialogClose}/>}
-          {bannerFormStatus === 'update' && selectedBanner && <UpdateBanner bannerId={selectedBanner.id} handleDialogClose={handleDialogClose}/>}
+          {bannerFormStatus === 'create' && (
+            <CreateBanner handleDialogClose={handleDialogClose} />
+          )}
+          {bannerFormStatus === 'update' && selectedBanner && (
+            <UpdateBanner
+              bannerId={selectedBanner.id}
+              handleDialogClose={handleDialogClose}
+            />
+          )}
         </div>
       </DialogContent>
     </Dialog>

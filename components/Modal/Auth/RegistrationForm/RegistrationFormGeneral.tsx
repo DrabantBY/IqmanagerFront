@@ -1,4 +1,4 @@
-// import { LoginIcon } from '@heroicons/react/outline';
+// import LoginIcon from "@heroicons/react/24/outline/LoginIcon";
 import clsx from 'clsx';
 import { useFormikContext, Field, Formik, Form, FormikValues } from 'formik';
 import { useTranslation } from 'next-i18next';
@@ -6,7 +6,10 @@ import { useTranslation } from 'next-i18next';
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import * as Yup from 'yup';
-import { CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from '../../../../consts/url';
+import {
+  CLIENT_SERVER_BASE,
+  PERFORMER_SERVER_BASE,
+} from '../../../../consts/url';
 import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
 import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
 import { UserRole } from '../../../../store/HeaderData/headerSlice';
@@ -22,29 +25,41 @@ import CustomFormikPasswordField from '../../Formik/Fields/CustomFormikPasswordF
 import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
 import PerformerRegistrationModalFooter from './PerformerRegistrationModalFooter';
 import RegistrationModalFooter from './RegistrationModalFooter';
+import { useAppDispatch } from '../../../../store/store';
 
 interface RegistrationFormProps {
   isPerformer?: boolean;
   isPasswordReset?: boolean;
 }
 
+interface RegistrationFormValues {
+  phone: string;
+  password: string;
+  repeatPassword: string;
+  passwordHidden: boolean;
+  verificationCode: string;
+  codeSent: boolean;
+  policy?: boolean;
+}
+
+
 export const FormikPhoneVerificationField = ({
-  isPerformer, 
-  isPasswordReset = false
+  isPerformer,
+  isPasswordReset = false,
 }: RegistrationFormProps) => {
-  const { values, setFieldValue } = useFormikContext();
+  const { values, setFieldValue } = useFormikContext<RegistrationFormValues>();
   const { t } = useTranslation('modals');
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const codeSent = values['codeSent'];
   const phone = values['phone'];
 
   const BASE_URL = isPerformer ? PERFORMER_SERVER_BASE : CLIENT_SERVER_BASE;
   const requestCode = async () => {
     try {
-      const url = isPasswordReset ? 
-      `${BASE_URL}/api/pswdResetCode?p=${encodeURIComponent(phone)}`: 
-      `${BASE_URL}/api/getCode?p=${encodeURIComponent(phone)}`;
-      
+      const url = isPasswordReset
+        ? `${BASE_URL}/api/pswdResetCode?p=${encodeURIComponent(phone)}`
+        : `${BASE_URL}/api/getCode?p=${encodeURIComponent(phone)}`;
+
       const res = await fetch(url);
       if (res.ok) {
         setFieldValue('codeSent', true);
@@ -54,7 +69,7 @@ export const FormikPhoneVerificationField = ({
             addNotification({
               styles: 'ERROR',
               message: 'Аккаунт с таким номером уже существует.',
-            })
+            }),
           );
         } else {
           dispatch(
@@ -103,7 +118,7 @@ export const FormikPhoneVerificationField = ({
 };
 
 const RegistrationFormGeneral = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [selectedRole, setSelectedRole] = useState<UserRole>('ROLE_USER');
 
   const isMobile = useDeviceDetect();
@@ -124,16 +139,20 @@ const RegistrationFormGeneral = () => {
   const [registerError, setRegisterError] = useState('');
 
   const handleSubmit = async (values: FormikValues) => {
-    const BASE_URL = selectedRole === 'ROLE_USER' ? CLIENT_SERVER_BASE : PERFORMER_SERVER_BASE;
-    const reqBody = selectedRole === 'ROLE_USER' ? ({
-      username: values.phone,
-      password: values.password.trim(),
-      code: values.verificationCode
-    }) : ({
-      phone: values.phone,
-      password: values.password.trim(),
-      code: values.verificationCode,
-    })
+    const BASE_URL =
+      selectedRole === 'ROLE_USER' ? CLIENT_SERVER_BASE : PERFORMER_SERVER_BASE;
+    const reqBody =
+      selectedRole === 'ROLE_USER'
+        ? {
+            username: values.phone,
+            password: values.password.trim(),
+            code: values.verificationCode,
+          }
+        : {
+            phone: values.phone,
+            password: values.password.trim(),
+            code: values.verificationCode,
+          };
     try {
       const res = await fetch(`${BASE_URL}/api/register/`, {
         method: 'POST',
@@ -146,9 +165,9 @@ const RegistrationFormGeneral = () => {
       if (res.ok && !isMobile) {
         dispatch(toggleModalOn('SUCCESS'));
         setTimeout(() => dispatch(toggleModalOn('LOGIN')), 1000);
-      }else if(res.ok && isMobile){
+      } else if (res.ok && isMobile) {
         setIsDrawerOpen(true);
-        setDrawerChildren('LOGIN')
+        setDrawerChildren('LOGIN');
       } else {
         if (isMobile) {
           setIsDrawerOpen(false);
@@ -156,13 +175,13 @@ const RegistrationFormGeneral = () => {
         setRegisterError(t('registration-fail'));
         dispatch(
           addNotification({
-              styles: 'ERROR',
-              message: t('registration-fail'),
-          })
+            styles: 'ERROR',
+            message: t('registration-fail'),
+          }),
         );
       }
     } catch (error) {
-      if(isMobile){
+      if (isMobile) {
         setIsDrawerOpen(false);
       }
       dispatch(
@@ -187,7 +206,7 @@ const RegistrationFormGeneral = () => {
         />
       )}
       <ModalHeader title={'Регистрация'}></ModalHeader>
-      <Formik
+      <Formik<RegistrationFormValues>
         initialValues={initialValues}
         onSubmit={handleSubmit}
         validationSchema={Yup.object().shape({
@@ -202,7 +221,7 @@ const RegistrationFormGeneral = () => {
             .min(8, '')
             // .matches(/[a-zA-Z]/)
             .required(t('field-required'))
-            .oneOf([Yup.ref('password'), '', null], t('passwords-not-same')),
+            .oneOf([Yup.ref('password'), ''], t('passwords-not-same')),
           verificationCode: Yup.string().required(t('field-required')),
           codeSent: Yup.bool().required(t('field-required')).isTrue(),
           passwordHidden: Yup.bool(),
@@ -221,8 +240,12 @@ const RegistrationFormGeneral = () => {
                 </div>
               )}
               <Form className="w-full animate-fadein">
-              <div role="group" aria-labelledby="role-selection" className="mb-4 flex justify-center gap-10 text-sm font-medium">
-                  <label className='flex gap-3 items-center cursor-pointer text text-sm'>
+                <div
+                  role="group"
+                  aria-labelledby="role-selection"
+                  className="mb-4 flex justify-center gap-10 text-sm font-medium"
+                >
+                  <label className="flex gap-3 items-center cursor-pointer text text-sm">
                     <input
                       type="radio"
                       name="role"
@@ -232,7 +255,7 @@ const RegistrationFormGeneral = () => {
                     />
                     Заказчик
                   </label>
-                  <label className='flex gap-3 items-center cursor-pointer text text-sm'>
+                  <label className="flex gap-3 items-center cursor-pointer text text-sm">
                     <input
                       type="radio"
                       name="role"
@@ -247,7 +270,7 @@ const RegistrationFormGeneral = () => {
                   component={CustomFormikPhoneField}
                   name={'phone'}
                   label={'Телефон'}
-                  disabled={values.codeReceived}
+                  disabled={values.codeSent}
                 />
                 <Field
                   component={CustomFormikPasswordField}
@@ -255,7 +278,7 @@ const RegistrationFormGeneral = () => {
                   showIndicator={false}
                   name={'password'}
                   label={t('password')}
-                  disabled={values.codeReceived}
+                  disabled={values.codeSent}
                 />
                 <Field
                   component={CustomFormikPasswordField}
@@ -264,13 +287,15 @@ const RegistrationFormGeneral = () => {
                   showIndicator={false}
                   name={'repeatPassword'}
                   label={t('repeat-password')}
-                  disabled={values.codeReceived}
+                  disabled={values.codeSent}
                 />
                 {values.password &&
                   values.repeatPassword &&
                   values.phone &&
                   values.password === values.repeatPassword && (
-                    <FormikPhoneVerificationField isPerformer={selectedRole === 'ROLE_PERFORMER'}/>
+                    <FormikPhoneVerificationField
+                      isPerformer={selectedRole === 'ROLE_PERFORMER'}
+                    />
                   )}
                 <Field
                   component={CustomFormikCheckbox}
@@ -278,7 +303,11 @@ const RegistrationFormGeneral = () => {
                   name={'policy'}
                   href="/privacy-policy"
                 />
-                {selectedRole === 'ROLE_USER' ? <RegistrationModalFooter /> : <PerformerRegistrationModalFooter />}
+                {selectedRole === 'ROLE_USER' ? (
+                  <RegistrationModalFooter />
+                ) : (
+                  <PerformerRegistrationModalFooter />
+                )}
               </Form>
             </>
           );

@@ -26,13 +26,15 @@ export const transformEventStatus = (
   if (event.status === CalendarStatusEnum.CONSIDERATION_OF_ORDER) {
     return 'На рассмотрении заказа';
   }
+
+  return 'Готов к работе';
 };
 
 export const getTimeOff = (event: CalendarEvent) => {
-    const beginTime = new Date(event.beginDate).toLocaleTimeString([], {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
+  const beginTime = new Date(event.beginDate).toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
   // const beginTime = new Date(event.beginDate).toTimeString();
 
   const endTime = new Date(event.endDate).toLocaleTimeString([], {
@@ -40,7 +42,7 @@ export const getTimeOff = (event: CalendarEvent) => {
     minute: '2-digit',
   });
   // const endTime = new Date(event.endDate).toTimeString();
-    return `${beginTime}-${endTime}`;
+  return `${beginTime}-${endTime}`;
 };
 
 export const getTypeAction = (event) => {
@@ -62,16 +64,24 @@ export const mapDatesToStatusClassName = (
     status: CalendarDayStatus;
   }[],
 ) => {
-  const isDateWithStatus = dates?.map((item: { date: string; status: CalendarDayStatus }) => item.date)
+  if (date.year === null || date.month === null || date.date === null) {
+    return '';
+  }
+  
+  const dateStr = new Date(date.year, date.month, date.date).toLocaleDateString();
+  
+  const isDateWithStatus = dates
+    ?.map((item: { date: string; status: CalendarDayStatus }) => item.date)
     .includes(new Date(date.year, date.month, date.date).toLocaleDateString());
-
-  const status = isDateWithStatus
+    
+    const status = isDateWithStatus
     ? dates.find(
-        (item: { date: string; status: CalendarDayStatus }) =>
+        (item) =>
           item.date ===
-          new Date(date.year, date.month, date.date).toLocaleDateString(),
-      ).status
+          new Date(date.year!, date.month!, date.date!).toLocaleDateString(),
+      )?.status ?? ''
     : '';
+  
 
   switch (status) {
     case 'Выходной':
@@ -90,9 +100,7 @@ export const mapDatesToStatusClassName = (
 };
 
 const transformChangePriceStatus = (status: string) => {
-  if (
-    status === 'PRICE_DOWN'
-  ) {
+  if (status === 'PRICE_DOWN') {
     return 'Снижение цены на';
   }
   if (status === 'PRICE_UP') {
@@ -101,14 +109,17 @@ const transformChangePriceStatus = (status: string) => {
   if (status === 'PRICE_DOWN_FOR_AGENT') {
     return 'Снижение цены для агентов на';
   }
-}
+};
 
 export const transformEvents = (events: CalendarEvent[]) => {
   const transformedEvents = events.map((event) => {
     const transformEvent = {
       id: event.id,
       status: transformEventStatus(event),
-      changePrice: event.changePrice === 0 ? '-' : `${transformChangePriceStatus(event.status)} ${event.changePrice}%`,
+      changePrice:
+        event.changePrice === 0
+          ? '-'
+          : `${transformChangePriceStatus(event.status)} ${event.changePrice}%`,
       beginDate: new Date(event.beginDate).toLocaleDateString(),
       endDate: event.endDate,
       time: getTimeOff(event),

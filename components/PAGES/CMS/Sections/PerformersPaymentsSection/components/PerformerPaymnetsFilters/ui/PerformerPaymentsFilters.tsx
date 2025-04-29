@@ -1,23 +1,27 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import * as Yup from 'yup';
-import { setFilteredPerformerPayments, setIsPerformerPaymentsFiltersApplied } from '../../../../../../../../store/CMS/cmsSlice';
+import {
+  setFilteredPerformerPayments,
+  setIsPerformerPaymentsFiltersApplied,
+} from '../../../../../../../../store/CMS/cmsSlice';
 import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
-import { AppState } from '../../../../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../../../../store/store';
 import FilterForm from '../../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterPerformerPaymentsMutation } from '../api/PerformerPaymentsFiltersApi';
 
-type Props = {
+interface Props {
   page: number;
   rowsPerPage: number;
 }
 
 function PerformerPaymentsFilter({ page, rowsPerPage }: Props) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [triggerFilter] = useFilterPerformerPaymentsMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
-  const isPerformerPaymentsFiltersApplied = cmsState.isPerformerPaymentsFiltersApplied;
+  const isPerformerPaymentsFiltersApplied =
+    cmsState.isPerformerPaymentsFiltersApplied;
 
   const filters = [
     { id: 1, name: 'lastName', label: 'Фамилия', type: 'text' },
@@ -41,25 +45,28 @@ function PerformerPaymentsFilter({ page, rowsPerPage }: Props) {
     orderId: Yup.number(),
   };
 
-  const loadFilteredPerformerPayments= useCallback(async (filters) => {
-    try {
-      const filterParams = {
-        ...filters,
-        page,
-        size: rowsPerPage,
-      };
-      const result = await triggerFilter(filterParams).unwrap();
-      dispatch(setFilteredPerformerPayments(result));
-      dispatch(setIsPerformerPaymentsFiltersApplied(true));
-    } catch (err) {
-      dispatch(
-        addNotification({
-          message: 'Не удалось отфильтровать платежи',
-          styles: 'ERROR',
-        }),
-      );
-    }
-  }, [dispatch, page, rowsPerPage, triggerFilter]);
+  const loadFilteredPerformerPayments = useCallback(
+    async (filters) => {
+      try {
+        const filterParams = {
+          ...filters,
+          page,
+          size: rowsPerPage,
+        };
+        const result = await triggerFilter(filterParams).unwrap();
+        dispatch(setFilteredPerformerPayments(result));
+        dispatch(setIsPerformerPaymentsFiltersApplied(true));
+      } catch (err) {
+        dispatch(
+          addNotification({
+            message: 'Не удалось отфильтровать платежи',
+            styles: 'ERROR',
+          }),
+        );
+      }
+    },
+    [dispatch, page, rowsPerPage, triggerFilter],
+  );
 
   useEffect(() => {
     if (isPerformerPaymentsFiltersApplied) {

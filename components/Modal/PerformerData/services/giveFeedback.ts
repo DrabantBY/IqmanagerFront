@@ -9,8 +9,8 @@ interface Feedback {
 
 const giveFeedback = clientApi.injectEndpoints({
   endpoints: (builder) => ({
-    giveFeedback: builder.mutation<Feedback, Omit<Feedback, 'id'>>({
-      query: (body) => ({
+    giveFeedback: builder.mutation({
+      query: (body: Omit<Feedback, 'id'>) => ({
         url: '/api/giveFeedback',
         method: 'POST',
         body,
@@ -19,5 +19,8 @@ const giveFeedback = clientApi.injectEndpoints({
   }),
   overrideExisting: true,
 });
+
+
+
 
 export const { useGiveFeedbackMutation } = giveFeedback;

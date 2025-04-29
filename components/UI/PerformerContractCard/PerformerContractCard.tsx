@@ -1,19 +1,18 @@
 import { useCallback } from 'react';
-import { useDispatch } from 'react-redux';
 import { PERFORMER_SERVER_BASE } from '../../../consts/url';
 import { addNotification } from '../../../store/Notifications/notificationsSlice';
 import { SignedContract } from '../../Modal/PerformerData/model/types/ContractFormSchema';
 import { dateParser } from '../../Modal/PerformerData/model/utils/dateParser';
 import { BackOficceDataCard } from '../BackOfficeDataCard/BackOficceDataCard';
 import Button from '../Buttons/Button';
-
+import { useAppDispatch } from '../../../store/store';
 
 interface Props {
   contract: SignedContract;
 }
 
 const PerformerContractCard = ({ contract }: Props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const onDownloadPDF = useCallback(async () => {
     try {
@@ -22,14 +21,15 @@ const PerformerContractCard = ({ contract }: Props) => {
         {
           method: 'GET',
           headers: {
-            'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+            'Content-Type':
+              'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
           },
           credentials: 'include',
         },
       );
       console.log(contract.path.split('.')[1]);
       const res = await response.blob();
-      if(res) {
+      if (res) {
         const url = window.URL.createObjectURL(res);
         const link = document.createElement('a');
         link.href = url;
@@ -39,17 +39,17 @@ const PerformerContractCard = ({ contract }: Props) => {
         link.parentNode?.removeChild(link);
 
         setTimeout(() => {
-        window.URL.revokeObjectURL(url);
-      }, 100);
+          window.URL.revokeObjectURL(url);
+        }, 100);
       } else {
         throw new Error('Invalid response data');
       }
-    }catch (e) {
+    } catch (e) {
       dispatch(
         addNotification({
           message: 'Ошибка загрузки контракта',
           styles: 'ERROR',
-        })
+        }),
       );
     }
   }, [contract, dispatch]);
@@ -87,7 +87,7 @@ const PerformerContractCard = ({ contract }: Props) => {
     },
   ];
 
-  return <BackOficceDataCard data={contractData} />
+  return <BackOficceDataCard data={contractData} />;
 };
 
 export default PerformerContractCard;

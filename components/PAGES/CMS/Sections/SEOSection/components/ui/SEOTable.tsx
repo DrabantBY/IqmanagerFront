@@ -4,7 +4,7 @@ import { setSEOFormStatus } from '../../../../../../../store/CMS/cmsSlice';
 import { AppState } from '../../../../../../../store/store';
 import { LoaderSmall } from '../../../../../../UI/Loaders/LoaderSmall';
 import UniversalTable from '../../../../Shared/Table/ui/UniversalTable';
-import { Button  } from '@mui/material';
+import { Button } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { useGetAllSEOPostsQuery } from '../api/SEOTableApi';
 import { headers } from '../model/headers';
@@ -12,8 +12,6 @@ import { SEOPost } from '../model/types';
 import PostRow from './PostRow/PostRow';
 import SEOFilter from './SEOFilter';
 import PostWrapper from './PostWrapper/PostWrapper';
-
-
 
 const SEOTable: React.FC = () => {
   const [page, setPage] = useState(0);
@@ -23,61 +21,73 @@ const SEOTable: React.FC = () => {
   const isSEOFiltersApplied = cmsState.isSEOFiltersApplied;
   const dispatch = useDispatch();
 
-  const { data: serverSEOResponse, isLoading, refetch } = useGetAllSEOPostsQuery({
-    page,
-    size: rowsPerPage,
-  },
-  {
-    skip: isSEOFiltersApplied,
-    refetchOnMountOrArgChange: true,
-  });
+  const {
+    data: serverSEOResponse,
+    isLoading,
+    refetch,
+  } = useGetAllSEOPostsQuery(
+    {
+      page,
+      size: rowsPerPage,
+    },
+    {
+      skip: isSEOFiltersApplied,
+      refetchOnMountOrArgChange: true,
+    },
+  );
 
   const allSEOPosts = serverSEOResponse?.seoPosts || [];
   const allSEOPostsSize = serverSEOResponse?.size || 0;
 
-  const posts = isSEOFiltersApplied ? filteredSEOPosts.requests : allSEOPosts;
-  const totalPostsSize = isSEOFiltersApplied ? filteredSEOPosts.size : allSEOPostsSize;
+  const posts = isSEOFiltersApplied && filteredSEOPosts ? filteredSEOPosts.requests : allSEOPosts;
+  const totalPostsSize = isSEOFiltersApplied && filteredSEOPosts
+    ? filteredSEOPosts.size
+    : allSEOPostsSize;
 
-  const handleChangePage = (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number) => {
+  const handleChangePage = (
+    event: React.MouseEvent<HTMLButtonElement> | null,
+    newPage: number,
+  ) => {
     setPage(newPage);
   };
 
-  const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChangeRowsPerPage = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
   };
 
   const handleCreateClick = () => {
-    dispatch(setSEOFormStatus('create'))
-  }
+    dispatch(setSEOFormStatus('create'));
+  };
 
   return (
     <>
-    <SEOFilter 
-        rowsPerPage={rowsPerPage}
-        page={page}
-    />
-    {isLoading ? (
-      <LoaderSmall />
-    ) : (
-      <>
-        <div>
-            <Button 
-              variant="contained" 
-              startIcon={<AddIcon />} 
-              className='bg-slate-600'
+      <SEOFilter rowsPerPage={rowsPerPage} page={page} />
+      {isLoading ? (
+        <LoaderSmall />
+      ) : (
+        <>
+          <div>
+            <Button
+              variant="contained"
+              startIcon={<AddIcon />}
+              className="bg-slate-600"
               onClick={handleCreateClick}
             >
               Создать
             </Button>
-        </div>
-        <UniversalTable
+          </div>
+          <UniversalTable
             headers={headers}
-            titleTable='СЕО Объявления'
-            ariaLable='SEO Posts table'
+            titleTable="СЕО Объявления"
+            ariaLable="SEO Posts table"
             labelRowsPerPage="Постов на странице"
             rows={posts}
-            renderRow={(post) => <PostRow post={post as SEOPost} refetch={refetch}/>}
+            renderRow={(post) => (
+              <PostRow post={post as SEOPost} refetch={refetch} />
+            )}
             emptyRows={0}
             rowsPerPage={rowsPerPage}
             page={page}
@@ -86,9 +96,9 @@ const SEOTable: React.FC = () => {
             onPageChange={handleChangePage}
             onRowsPerPageChange={handleChangeRowsPerPage}
           />
-        <PostWrapper refetch={refetch} />
-      </>
-    )}
+          <PostWrapper refetch={refetch} />
+        </>
+      )}
     </>
   );
 };

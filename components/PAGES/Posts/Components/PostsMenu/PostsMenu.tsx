@@ -10,12 +10,11 @@ import DatePicker from './DatePicker';
 import PriceRangeSection from './PriceRangeSection';
 import RatingSection from './RatingSection';
 
-export type UserLocationType = {
+export interface UserLocationType {
   country: string;
   region: string;
   city: string;
-};
-
+}
 
 interface Props {
   pageOptions: {
@@ -59,14 +58,19 @@ const PostsMenu = ({
   const [date, setDate] = useState<string | null>(null);
 
   useEffect(() => {
-    if (width >= 768) {
+    if (width !== undefined && width >= 768) {
       setShowMobileMenu(false);
     }
   }, [width, setShowMobileMenu]);
+  
 
   return (
     <div className="flex flex-col gap-y-2">
-      <div className={clsx('grid gap-2 lg:grid-cols-[auto_auto_auto] sm:grid-cols-1 md:grid-cols-1 items-center')}>
+      <div
+        className={clsx(
+          'grid gap-2 lg:grid-cols-[auto_auto_auto] sm:grid-cols-1 md:grid-cols-1 items-center',
+        )}
+      >
         {/* PRICE */}
         <PriceRangeSection
           maxPrice={maxPrice}

@@ -25,11 +25,13 @@ const VideoList = ({
 }: VideoListProps) => {
   const [selectedVideo, setSelectedVideo] = useState<VideoType | null>(null);
   const [showVideoModal, setShowVideoModal] = useState(false);
-  const [updatedPreviews, setUpdatedPreviews] = useState<Record<number, boolean>>({});
+  const [updatedPreviews, setUpdatedPreviews] = useState<
+    Record<number, boolean>
+  >({});
 
   const handlePreviewChange = (
     e: React.ChangeEvent<HTMLInputElement>,
-    videoId: number
+    videoId: number,
   ) => {
     const file = e.target.files?.[0];
     setUpdatedPreviews((prev) => ({
@@ -73,9 +75,7 @@ const VideoList = ({
                 alt="Video Preview"
                 className="w-full h-full object-cover rounded-md"
               />
-              <PlayCircleIcon
-                className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white text-opacity-90 text-3xl"
-              />
+              <PlayCircleIcon className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white text-opacity-90 text-3xl" />
             </div>
             {/* <span className="text-sm">{'Видео'}</span> */}
           </div>

@@ -10,7 +10,7 @@ type ButtonStylesTypes =
   | 'GHOST'
   | 'ERROR';
 
-type ButtonSizeTypes = 'S' | 'M' | 'L' | 'XL' | "XXL";
+type ButtonSizeTypes = 'S' | 'M' | 'L' | 'XL' | 'XXL';
 
 interface Props {
   onClick?: (unknown) => void;
@@ -37,7 +37,6 @@ const Button = ({
   size,
   fullwidth = false,
   className,
-
 }: Props) => {
   return (
     <button
@@ -45,7 +44,7 @@ const Button = ({
       disabled={disabled}
       onClick={onClick}
       className={clsx(
-        { [overwriteBtnStyle]: overwriteBtnStyle },
+        overwriteBtnStyle,
         {
           'pointer-events-none disabled:bg-white disabled:text-iqGray bg-none':
             disabled && style === 'PRIMARY',
@@ -64,7 +63,7 @@ const Button = ({
         },
         'group',
         className,
-      )}
+      )}      
     >
       {style === 'FANCY' && <div className="btnOverlay"></div>}
       {style === 'PRIMARY' && <div className="btnOverlayPrimary"></div>}

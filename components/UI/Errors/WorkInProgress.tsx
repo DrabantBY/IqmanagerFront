@@ -11,7 +11,7 @@ const WorkInProgress = () => {
   return (
     <ErrorContainer title="Мы работаем над этой страницей" icon={<CogIcon />}>
       <Button
-        type='button'
+        type="button"
         style="FANCY"
         onClick={returnHome}
         title="На главную"

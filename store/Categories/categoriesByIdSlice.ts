@@ -1,126 +1,143 @@
-import { createSlice } from '@reduxjs/toolkit';
+// store/Categories/categoriesByIdSlice.ts
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { HYDRATE } from 'next-redux-wrapper';
+import { AppThunk, AppState } from '../store';
+
 import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
-import { AppState, AppThunk } from '../store';
 import { Category } from './categoriesSlice';
+import type { UnknownAction } from 'redux';
 
-interface CategoriesState {
-  categoriesList: Category[];
-  currentCategoryId: number;
-  categoryName: string;
+/* ------------------------------------------------------------------ */
+/* Типы                                                                */
+/* ------------------------------------------------------------------ */
+export type BreadcrumbEntry = [string, number];
+
+export interface CategoriesState {
+  categoriesList: Category[] | null;
+  currentCategoryId: number | null;
+  categoryName: string | null;
   loading: boolean;
-  error: string;
-  breadcrumbData: BreadcrumbEntry[];
+  error: string | null;
+  breadcrumbData: BreadcrumbEntry[] | null;
 }
 
+/* ------------------------------------------------------------------ */
+/* Начальное состояние                                                 */
+/* ------------------------------------------------------------------ */
 const initialState: CategoriesState = {
+  categoriesList: null,
   currentCategoryId: null,
-  error: null,
   categoryName: null,
   loading: false,
-  categoriesList: null,
+  error: null,
   breadcrumbData: null,
 };
 
-export type BreadcrumbEntry = [string, number];
+interface HydrateAction extends UnknownAction {
+  type: typeof HYDRATE;
+  payload: Record<string, unknown>;
+}
 
+const isHydrateAction = (action: UnknownAction): action is HydrateAction => {
+  return action.type === HYDRATE;
+};
+
+
+/* ------------------------------------------------------------------ */
+/* Slice                                                               */
+/* ------------------------------------------------------------------ */
 export const categoriesByIdSlice = createSlice({
   name: 'categoriesById',
-
   initialState,
 
   reducers: {
-    setCategoriesById: (
-      state,
-      action: {
-        payload: {
-          categoriesList: Category[];
-          currentCategoryId: number;
-          categoryName: string;
-          loading: boolean;
-          error: string;
-          breadcrumbData: BreadcrumbEntry[];
-        };
-      },
-    ) => {
-      return action.payload;
+    setCategoriesById: (state, { payload }: { payload: CategoriesState }) => {
+      Object.assign(state, payload); // «Иммутабельное» обновление через Immer
     },
   },
-
-  extraReducers: {
-    [HYDRATE]: (state, action) => {
-      // console.log("HYDRATE", state, action.payload);
-      return {
-        ...state,
-        ...action.payload.categoriesById,
-      };
-    },
-  },
+  extraReducers: (builder) => {
+    builder.addCase(HYDRATE, (state, action) => {
+      if (isHydrateAction(action)) {
+        const payload = action.payload as { categoriesById?: CategoriesState };
+  
+        if (payload?.categoriesById) {
+          return {
+            ...state,
+            ...payload.categoriesById,
+          };
+        }
+      }
+  
+      return state;
+    });
+  }
+  
 });
 
+/* ------------------------------------------------------------------ */
+/* Thunk для загрузки категории                                        */
+/* ------------------------------------------------------------------ */
 export const fetchCategoriesById =
   (id: number, language: LocalesEnum): AppThunk =>
   async (dispatch) => {
+    const set = categoriesByIdSlice.actions.setCategoriesById;
+
     try {
+      // состояние «загрузка…»
       dispatch(
-        categoriesByIdSlice.actions.setCategoriesById({
+        set({
+          ...initialState,
           loading: true,
-          error: null,
           currentCategoryId: id,
-          categoriesList: null,
-          breadcrumbData: null,
-          categoryName: null,
         }),
       );
 
-      const res = await fetch(
-        `${CLIENT_SERVER_BASE}/api/category/${id}?lg=${language}`,
-        {
-          method: 'GET',
+      /* --- запросы ----------------------------------------------- */
+      const [catRes, bcRes] = await Promise.all([
+        fetch(`${CLIENT_SERVER_BASE}/api/category/${id}?lg=${language}`, {
           credentials: 'include',
-        },
-      );
+        }),
+        fetch(`${CLIENT_SERVER_BASE}/api/history/${id}?lg=${language}`, {
+          credentials: 'include',
+        }),
+      ]);
 
-      const nameFromHeader = await Buffer.from(
-        res.headers.get('category'),
+      const categoryName = Buffer.from(
+        catRes.headers.get('category') ?? '',
         'base64',
       ).toString('utf-8');
 
-      const data = await res.json();
+      const [categoriesList, breadcrumbData] = await Promise.all([
+        catRes.json() as Promise<Category[]>,
+        bcRes.json() as Promise<BreadcrumbEntry[]>,
+      ]);
 
-      const breadcrumbRes = await fetch(
-        `${CLIENT_SERVER_BASE}/api/history/${id}?lg=${language}`,
-        {
-          method: 'GET',
-          credentials: 'include',
-        },
-      );
-      const breadcrumbData = await breadcrumbRes.json();
-
+      /* --- успех -------------------------------------------------- */
       dispatch(
-        categoriesByIdSlice.actions.setCategoriesById({
-          categoriesList: data,
-          error: null,
+        set({
+          ...initialState,
+          categoriesList,
+          breadcrumbData,
+          categoryName,
           currentCategoryId: id,
           loading: false,
-          categoryName: nameFromHeader,
-          breadcrumbData: breadcrumbData,
         }),
       );
-    } catch (error) {
+    } catch {
+      /* --- ошибка -------------------------------------------------- */
       dispatch(
-        categoriesByIdSlice.actions.setCategoriesById({
-          error: `failed to fetch categories by id ${id}`,
-          loading: false,
+        set({
+          ...initialState,
+          error: `Failed to fetch categories by id ${id}`,
           currentCategoryId: id,
-          categoriesList: null,
-          categoryName: null,
-          breadcrumbData: null,
         }),
       );
     }
   };
 
-export const getCategoriesById = () => (state: AppState) =>
-  state?.[categoriesByIdSlice.name].categoriesList;
+/* ------------------------------------------------------------------ */
+/* Селектор                                                            */
+/* ------------------------------------------------------------------ */
+export const selectCategoriesById = (state: AppState) =>
+  state[categoriesByIdSlice.name].categoriesList;

@@ -1,7 +1,10 @@
 import { Field } from 'formik';
 import CustomFormikInputField from '../../Formik/Fields/CustomFormikInputField';
 import * as Yup from 'yup';
-import { FormStepType, PerformerDataFormsEnum } from '../model/types/performerDataTypes';
+import {
+  FormStepType,
+  PerformerDataFormsEnum,
+} from '../model/types/performerDataTypes';
 
 interface Props {
   debug?: boolean;
@@ -9,7 +12,12 @@ interface Props {
 const RegistrationINNForm = ({ debug }: Props) => {
   const component = (
     <>
-      <Field label={'ИНН'} name={'inn'} component={CustomFormikInputField} type={'number'} />
+      <Field
+        label={'ИНН'}
+        name={'inn'}
+        component={CustomFormikInputField}
+        type={'number'}
+      />
       <Field
         label={'Адрес регистрации'}
         name={'registrationAddress'}

@@ -1,6 +1,6 @@
-export type LinkHref = {
-    pathname: string;
-    query: {
-        section: string;
-    };
-};
+export interface LinkHref {
+  pathname: string;
+  query: {
+    section: string;
+  };
+}

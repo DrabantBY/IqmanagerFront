@@ -28,9 +28,9 @@ export const setHours = (
       : timeEnd.split(':')[1],
   );
 
-  if(typeDate === 'begin') {
+  if (typeDate === 'begin') {
     itemDate.setHours(timeStartHours, timeStartMinutes, 0, 0);
-  } else if(typeDate === 'end') {
+  } else if (typeDate === 'end') {
     itemDate.setHours(timeEndHours, timeEndMinutes, 0, 0);
   }
   return itemDate.toISOString();

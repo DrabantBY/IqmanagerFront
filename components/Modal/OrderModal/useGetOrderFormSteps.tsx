@@ -14,19 +14,17 @@ import CommentsForm from './Forms/CommentsForm/CommentsForm';
 import ConfirmationForm from './Forms/ConfirmationForm/ConfirmationForm';
 
 export const useGetOrderFormSteps = (
-  postData: IndividualPost,
-  calendarData: CalendarDataType[],
-  stepNames: {
+  postData?: IndividualPost,
+  calendarData?: CalendarDataType[],
+  stepNames?: {
     [key in OrderStepsEnum]: string;
   },
+  t?: TFunction
 ) => {
-  const { t } = useTranslation('modals');
-  if (!postData || !calendarData) {
-    return [];
-  }
+  if (!postData || !calendarData || !stepNames || !t) return [];
 
-  const neededSteps = (() => {
-    const steps = [];
+  const neededSteps: OrderStepsEnum[] = (() => {
+    const steps: OrderStepsEnum[] = [];
     if (postData.conditions?.askTheDuration) {
       steps.push(OrderStepsEnum.date);
       steps.push(OrderStepsEnum.time);
@@ -38,13 +36,14 @@ export const useGetOrderFormSteps = (
     if (postData.postType === PostTypes.PRODUCT) {
       steps.push(OrderStepsEnum.items);
     }
-    if (postData?.extra && postData?.extra?.length > 0) {
+    if (postData.extra?.length > 0) {
       steps.push(OrderStepsEnum.extras);
     }
     steps.push(OrderStepsEnum.comments);
     steps.push(OrderStepsEnum.confirmation);
     return steps;
   })();
+  
   const validationSchemas = getValidationSchemas(postData, t);
 
   const steps = [
@@ -173,7 +172,7 @@ const getValidationSchemas = (postData: IndividualPost, t: TFunction) => {
         eventName: Yup.string(),
       }),
     }),
-    confirmation: undefined,
+    confirmation: Yup.mixed(),
   };
   return res;
 };

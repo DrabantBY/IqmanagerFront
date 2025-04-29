@@ -72,15 +72,15 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
   }, []);
 
   const { data: calendarData, isLoading } = useGetCalendarDataByIdQuery(
-    selectedEventId,
+    selectedEventId ?? 0,
     {
       refetchOnMountOrArgChange: false,
       skip: !selectedEventId,
-    },
+    }
   );
   const { data: postData, isLoading: postDataLoading } = useGetPostByIdQuery(
     {
-      id: selectedEventId,
+      id: selectedEventId ?? 0,
       language: locale as LocalesEnum,
     },
     {
@@ -89,17 +89,26 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
     },
   );
 
-  const steps = useGetOrderFormSteps(postData, calendarData, {
-    address:  "Данные об адресе",
-    comments: t('order-comment'),
-    confirmation: t('order-confirmation'),
-    date: t('date'),
-    extras: 'Выберите услуги и тариф',
-    items: t('number'),
-    people: t('number-people'),
-    postId: '',
-    time: t('time'),
-  });
+  const steps = useGetOrderFormSteps(
+    postData,
+    calendarData,
+    {
+      address: 'Данные об адресе',
+      comments: t('order-comment'),
+      confirmation: t('order-confirmation'),
+      date: t('date'),
+      extras: 'Выберите услуги и тариф',
+      items: t('number'),
+      people: t('number-people'),
+      postId: '',
+      time: t('time'),
+    },
+    t,
+  );
+
+  if (!selectedEventId || !calendarData || !postData || isLoading || postDataLoading || wait) {
+    return <LoaderSmall />;
+  }
 
   // const modalContent = useSelector((state: AppState) => state.modal.content);
 
@@ -109,54 +118,48 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
   };
 
   const handleSubmit = async (values: OrderFormValuesType) => {
-    const filteredTitle = values.comments.eventName
-      .replaceAll(emailRE, '***')
-      .replaceAll(phoneRE, '***');
-    const filteredComment = values.comments.comment
-      .replaceAll(emailRE, '***')
-      .replaceAll(phoneRE, '***');
-    // const timeOffsetMs = new Date().getTimezoneOffset() * 60 * 1000;
-    let date;
-
-    // const eventAdress = values.address.filter((item) => item !== '').join('|');
-
-      if (values.time.endStamp === 0 && values.time.startStamp === 0) {
-        date = new Date().toISOString();
-      } else {
-        date = new Date(values.time.startStamp).toISOString();
-      //   date = (values.time.startStamp + (values.time.startStamp ? timeOffsetMs : 0)) /
-      //     1000;
-      }
-
+    const filteredTitle = values.comments?.eventName
+      ?.replaceAll(emailRE, '***')
+      ?.replaceAll(phoneRE, '***') ?? '';
+  
+    const filteredComment = values.comments?.comment
+      ?.replaceAll(emailRE, '***')
+      ?.replaceAll(phoneRE, '***') ?? '';
+  
+    const date =
+      values.time?.endStamp === 0 && values.time?.startStamp === 0
+        ? new Date().toISOString()
+        : new Date(values.time?.startStamp ?? Date.now()).toISOString();
+  
     const orderElement: OrderElement = {
-      // address: eventAdress.length > 0 ? eventAdress : postData?.address,
-      address: values.address.join('|'),
+      address: values.address?.join('|') ?? '',
       comment: filteredComment,
       dateEvent: date,
       duration:
-        (values.time.endStamp - values.time.startStamp) / 1000 / 60 / 60,
+        values.time && values.time.endStamp && values.time.startStamp
+          ? (values.time.endStamp - values.time.startStamp) / 1000 / 60 / 60
+          : 0,
       eventTitle: filteredTitle,
-      extra: values.extras.map((item) => {
-        return {
+      extra:
+        values.extras?.map((item) => ({
           title: item.title,
           type: item.type,
-          idRatesAndService: item.ratesAndServices.map((k) => k.id),
-        };
-      }),
-      idPost: values.postId,
-      people: values.people.numPeople,
-      quantity: values.items.numItems,
+          idRatesAndService: item.ratesAndServices
+            .map((k) => k.id)
+            .filter((id): id is number => typeof id === 'number'),
+        })) ?? [],
+      idPost: values.postId ?? 0,
+      people: values.people?.numPeople ?? 1,
+      quantity: values.items?.numItems ?? 1,
     };
-    if(distance) {
+  
+    if (distance) {
       await addOrderElement(orderElement, distance);
     } else {
       await addOrderElement(orderElement);
     }
-    // if (modalContent === 'ORDER') {
-    // await addOrderElement(orderElement, distance);
-    // }
   };
-
+  
   return (
     <>
       {(isLoading || postDataLoading || wait) && (
@@ -165,10 +168,13 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
         </div>
       )}
       {calendarData && postData && !wait && (
-        <div className={clsx({ 'w-full': fullWidth }, 'flex flex-col gap-y-2 items-center')}>
-          <div className="boldText mb-6">
-            {postData.name}
-          </div>
+        <div
+          className={clsx(
+            { 'w-full': fullWidth },
+            'flex flex-col gap-y-2 items-center',
+          )}
+        >
+          <div className="boldText mb-6">{postData.name}</div>
           <FormikStepper
             initialValues={initialValues}
             enableReinitialize={true}
@@ -189,7 +195,6 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
       )}
     </>
   );
-
 };
 
 export default NewOrderContent;
@@ -199,13 +204,13 @@ export enum DayTypeEnum {
   NOT_AVAILABLE,
 }
 
-export type DateType = {
-  date: number;
-  month: number;
-  year: number;
+export interface DateType {
+  date: number | null;
+  month: number | null;
+  year: number | null;
   weekday: number;
   type: DayTypeEnum;
-};
+}
 export const getDayInfo = (stamp: Date) => {
   const date = stamp.getDate();
   const month = stamp.getMonth();

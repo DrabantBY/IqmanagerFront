@@ -16,7 +16,7 @@ const LoginModalFooter = () => {
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
   const toggleResetPasswordForm = () => {
-    if(isMobile) {
+    if (isMobile) {
       setIsDrawerOpen(true);
       setDrawerChildren('RESET_PASSWORD');
     } else {
@@ -24,7 +24,7 @@ const LoginModalFooter = () => {
     }
   };
   const toggleRegisterForm = () => {
-    if(isMobile) {
+    if (isMobile) {
       setIsDrawerOpen(true);
       setDrawerChildren('REGISTER');
     } else {
@@ -49,7 +49,7 @@ const LoginModalFooter = () => {
         />
       </div>
       <div className="flex justify-between text-iqDarkGray w-full">
-        <span onClick={toggleResetPasswordForm}  className="cursor-pointer">
+        <span onClick={toggleResetPasswordForm} className="cursor-pointer">
           Забыл(а) пароль
         </span>
         <span onClick={toggleRegisterForm} className="cursor-pointer">

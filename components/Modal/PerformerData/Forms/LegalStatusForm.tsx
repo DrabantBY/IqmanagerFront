@@ -1,6 +1,10 @@
 import CustomFormikRadio from '../../Formik/Fields/CustomFormikRadio';
 import * as Yup from 'yup';
-import { FormStepType, LegalStatusEnum, PerformerDataFormsEnum } from '../model/types/performerDataTypes';
+import {
+  FormStepType,
+  LegalStatusEnum,
+  PerformerDataFormsEnum,
+} from '../model/types/performerDataTypes';
 
 const LegalStatusForm = ({
   setLegalStatus,
@@ -8,9 +12,7 @@ const LegalStatusForm = ({
 }: {
   setLegalStatus: React.Dispatch<React.SetStateAction<LegalStatusEnum>>;
   legalStatus: LegalStatusEnum;
-  }) => {
-
-
+}) => {
   const handleSelectLegalStatus = (s: LegalStatusEnum) => {
     setLegalStatus(s);
   };
@@ -25,13 +27,15 @@ const LegalStatusForm = ({
   };
 
   const legalStatusValidation = Yup.object().shape({
-    legalStatus: Yup.string().oneOf(Object.keys(legalStatusOptions)).required(''),
+    legalStatus: Yup.string()
+      .oneOf(Object.keys(legalStatusOptions))
+      .required(''),
   });
 
   const component = (
     <CustomFormikRadio
       name="legalStatus"
-      label={"Юридический статус"}
+      label={'Юридический статус'}
       options={legalStatusOptions}
       onSelect={handleSelectLegalStatus}
       default={legalStatus}

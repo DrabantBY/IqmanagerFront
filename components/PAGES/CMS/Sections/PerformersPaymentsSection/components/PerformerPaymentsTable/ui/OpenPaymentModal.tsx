@@ -8,22 +8,23 @@ import { LoaderMain } from '../../../../../../../UI/Loaders/LoaderMain';
 import ClientData from './ClientData';
 import { useGetBankPassportIndividualDetailsByPaymentIdQuery } from '../api/PerformerPaymentsApi';
 
-type Props = {
+interface Props {
   page: number;
   size: number;
-};
+}
 
 const OpenPaymentModal: React.FC<Props> = ({ page, size }) => {
   const dispatch = useDispatch();
   const cmsState = useSelector((state: AppState) => state.CMS);
   const openTransactionId = cmsState.openTransactionId;
 
-  const { data, isLoading, error } = useGetBankPassportIndividualDetailsByPaymentIdQuery(
-    { paymentId: openTransactionId },
-    {
-      skip: openTransactionId === null,
-    }
-  );
+  const { data, isLoading, error } =
+    useGetBankPassportIndividualDetailsByPaymentIdQuery(
+      { paymentId: openTransactionId ?? '' },
+      {
+        skip: openTransactionId == null,
+      },
+    );
 
   const [isDialogOpen, setDialogOpen] = useState(false);
 
@@ -67,10 +68,7 @@ const OpenPaymentModal: React.FC<Props> = ({ page, size }) => {
           {isLoading && <LoaderMain />}
           {error && <p>Ошибка: {(error as Error).message}</p>}
           {data && (
-            <ClientData
-              client={data}
-              handleDialogClose={handleDialogClose}
-            />
+            <ClientData client={data} handleDialogClose={handleDialogClose} />
           )}
         </div>
       </DialogContent>

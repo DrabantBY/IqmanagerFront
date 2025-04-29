@@ -7,9 +7,8 @@ import {
   setFavoritesIds,
   updateHeaderBasketAndFavs,
 } from '../../../../store/HeaderData/headerSlice';
-import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
-import { AppState } from '../../../../store/store';
+import { AppState, useAppDispatch, useAppSelector } from '../../../../store/store';
 import { toggleModalOn } from '../../../../store/Modal/modalSlice';
 import { checkLocalStorage } from '../../../../hooks/useCheckLocalStorage';
 import { getLSBasketIds } from '../../../../hooks/lsBasket/LSBasket';
@@ -25,50 +24,53 @@ import {
 } from '../../../../consts/url';
 import { addNotification } from '../../../../store/Notifications/notificationsSlice';
 
-export type LocationType = {
+export interface LocationType {
   country: string;
   region: string;
   city: string;
-};
+}
 
 const Header = () => {
   checkLocalStorage();
   const router = useRouter();
   const currentURL = router.asPath;
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
-  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const headerName = useSelector((state: AppState) => state.header.data.name);
-  const role = useSelector((state: AppState) => state.header.data.role);
-  const isBlocked = useSelector(
+  const isLoggedIn = useAppSelector((state: AppState) => state.header.isLoggedIn);
+  const headerName = useAppSelector((state: AppState) => state.header.data.name);
+  const role = useAppSelector((state: AppState) => state.header.data.role);
+  const isBlocked = useAppSelector(
     (state: AppState) => state.header.data.blockStatus,
   );
-  const refetchBasketToggle = useSelector(
+  const refetchBasketToggle = useAppSelector(
     (state: AppState) => state.header.refetchBasketToggle,
   );
 
   // Initial load: fetches data. If fails, set header data to the data in localStorage inside fetchHeaderData
 
-  const handleLogout = useCallback(async (baseURL) => {
-    try {
-      const res = await fetch(`${baseURL}/api/logout`, {
-        method: 'POST',
-        credentials: 'include',
-      });
-      if (res.ok) {
-        sessionStorage.setItem('justLoggedOut', 'true');
-        sessionStorage.removeItem('sessionLoggedIn');
-        dispatch(headerSlice.actions.clearHeader());
-        router.push('/');
-        document.cookie = 'userRole=; path=/; max-age=0';
+  const handleLogout = useCallback(
+    async (baseURL) => {
+      try {
+        const res = await fetch(`${baseURL}/api/logout`, {
+          method: 'POST',
+          credentials: 'include',
+        });
+        if (res.ok) {
+          sessionStorage.setItem('justLoggedOut', 'true');
+          sessionStorage.removeItem('sessionLoggedIn');
+          dispatch(headerSlice.actions.clearHeader());
+          router.push('/');
+          document.cookie = 'userRole=; path=/; max-age=0';
+        }
+      } catch (error) {
+        dispatch(addNotification({ message: 'Ошибка', styles: 'ERROR' }));
       }
-    } catch (error) {
-      dispatch(addNotification({ message: 'Ошибка', styles: 'ERROR' }));
-    }
-  }, [dispatch, router]);
+    },
+    [dispatch, router],
+  );
 
   useEffect(() => {
     const baseUrl =
@@ -101,16 +103,18 @@ const Header = () => {
         console.log('Error parsing userRole');
       }
     }
-
+  
     dispatch(fetchHeaderData(userRole as Role));
   }, [dispatch]);
+  
 
   useEffect(() => {
     if (!isLoggedIn) {
-      dispatch(setFavoritesIds(getLsFavoritesIds()));
-      dispatch(setBasketIds(getLSBasketIds()));
+      dispatch(setFavoritesIds(getLsFavoritesIds() ?? []));
+      dispatch(setBasketIds(getLSBasketIds() ?? []));
     }
   }, [dispatch, isLoggedIn]);
+  
 
   useEffect(() => {
     if (isLoggedIn && !headerName && !isMobile) {

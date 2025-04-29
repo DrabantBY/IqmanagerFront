@@ -1,13 +1,16 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { setPostOnModerationStatus, setSelectedPostOnModeration } from '../../../../../../../../store/CMS/cmsSlice';
+import {
+  setPostOnModerationStatus,
+  setSelectedPostOnModeration,
+} from '../../../../../../../../store/CMS/cmsSlice';
 import { AppState } from '../../../../../../../../store/store';
 import { Dialog, DialogContent, DialogTitle, IconButton } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useGetAllModerationPostsQuery } from '../api/ModerationPostsTableApi';
 import PostEditForm from './PostForm/PostEditForm';
 
-type Props = {
+interface Props {
   page: number;
   size: number;
 }
@@ -60,10 +63,18 @@ function UpdatePostStatusForm({ page, size }: Props) {
         </IconButton>
       </DialogTitle>
       <DialogContent>
-        {selectedPost && <PostEditForm postId={selectedPost.id} hasContract={selectedPost.hasContract} template={selectedPost.category} refetch={refetch} handleDialogClose={handleDialogClose} />}
+        {selectedPost && (
+          <PostEditForm
+            postId={selectedPost.id}
+            hasContract={selectedPost.hasContract}
+            template={selectedPost.category}
+            refetch={refetch}
+            handleDialogClose={handleDialogClose}
+          />
+        )}
       </DialogContent>
     </Dialog>
   );
 }
 
-export default UpdatePostStatusForm
+export default UpdatePostStatusForm;

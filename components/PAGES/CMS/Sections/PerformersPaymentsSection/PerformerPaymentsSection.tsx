@@ -1,12 +1,12 @@
-import React from 'react'
-import PerformerPaymentsTable from './components/PerformerPaymentsTable/ui/PerformerPaymentsTable'
+import React from 'react';
+import PerformerPaymentsTable from './components/PerformerPaymentsTable/ui/PerformerPaymentsTable';
 
 function PerformerPaymentsSection() {
   return (
     <section className="flex flex-col gap-5 w-full justify-between boldText font-bold">
-      <PerformerPaymentsTable/>
+      <PerformerPaymentsTable />
     </section>
-  )
+  );
 }
 
-export default PerformerPaymentsSection
+export default PerformerPaymentsSection;

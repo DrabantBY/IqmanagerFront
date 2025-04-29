@@ -24,4 +24,3 @@ export const sidebarSlice = createSlice({
 export const { toggleSidebarOff, toggleSidebarOn } = sidebarSlice.actions;
 
 export default sidebarSlice.reducer;
-

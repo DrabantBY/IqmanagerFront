@@ -1,5 +1,5 @@
 export interface PaymentClientI {
-  orderId: number; 
+  orderId: number;
   orderName: string;
   fullNameClient: string;
   emailClient: string;

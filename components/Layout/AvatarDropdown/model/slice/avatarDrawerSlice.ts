@@ -1,10 +1,10 @@
-import { PayloadAction } from "@reduxjs/toolkit";
-import { buildSlice } from "../../../../../store/lib/buildSlice/buildSlice";
-import { AvatarDrawerChildrenType } from "../libs/getDrawerChildren";
+import { PayloadAction } from '@reduxjs/toolkit';
+import { buildSlice } from '../../../../../store/lib/buildSlice/buildSlice';
+import { AvatarDrawerChildrenType } from '../libs/getDrawerChildren';
 
 export interface AvatarDrawerState {
   isOpen: boolean;
-  children?: AvatarDrawerChildrenType;
+  children: AvatarDrawerChildrenType | null;
 }
 
 const initialState: AvatarDrawerState = {

@@ -1,8 +1,8 @@
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import CardContent, {
   CardContentDataInterface,
 } from './components/CardContent';
-import { AppState } from '../../../store/store';
+import { AppState, useAppDispatch } from '../../../store/store';
 import Button from '../Buttons/Button';
 import {
   selectedEventSlice,
@@ -10,7 +10,7 @@ import {
 } from '../../../store/SelectedEvent/selectedEventSlice';
 import { toggleModalOn } from '../../../store/Modal/modalSlice';
 // import { useTranslation } from 'next-i18next';
-// import { HeartIcon } from '@heroicons/react/outline';
+// import HeartIcon from "@heroicons/react/24/outline/HeartIcon";
 // import clsx from 'clsx';
 import { useLikeButton } from '../../../hooks/userActions/useLikeButton';
 // import { useEffect } from 'react';
@@ -25,21 +25,28 @@ interface Props {
 }
 
 const PreviewCard = ({ parentData, categoryId }: Props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
-  const { setIsOrderDrawerOpen, setOrderDrawerChildren } = useOrderDrawerActions();
+  const { setIsOrderDrawerOpen, setOrderDrawerChildren } =
+    useOrderDrawerActions();
 
   const selectedEvent = useSelector((state: AppState) => state.selectedEvent);
 
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
 
   const userRole = useSelector((state: AppState) => state.header.data.role);
-  const favoritesIds = useSelector((state: AppState) => state.header.data.favoritesIds);
-  const basketIds = useSelector((state: AppState) => state.header.data.basketIds);
+  const favoritesIds = useSelector(
+    (state: AppState) => state.header.data.favoritesIds,
+  );
+  const basketIds = useSelector(
+    (state: AppState) => state.header.data.basketIds,
+  );
 
   const isUserClient = userRole === 'ROLE_USER';
 
-  const postInFavorites = isUserClient ? favoritesIds.includes(parentData.id) : false;
+  const postInFavorites = isUserClient
+    ? favoritesIds.includes(parentData.id)
+    : false;
   const postInBasket = isUserClient ? basketIds.includes(parentData.id) : false;
 
   const isMobile = useDeviceDetect();
@@ -51,11 +58,11 @@ const PreviewCard = ({ parentData, categoryId }: Props) => {
     }
     dispatch(setSelectedEventId(parentData.id));
 
-    if(!isMobile && isUserClient && isLoggedIn) {
+    if (!isMobile && isUserClient && isLoggedIn) {
       dispatch(toggleModalOn('ORDER'));
     }
 
-    if(isMobile && isUserClient && isLoggedIn) {
+    if (isMobile && isUserClient && isLoggedIn) {
       setIsOrderDrawerOpen(true);
       setOrderDrawerChildren('ORDER_CONTENT');
     }
@@ -64,7 +71,6 @@ const PreviewCard = ({ parentData, categoryId }: Props) => {
   const { handleLikeClick } = useLikeButton();
 
   const formattedData: CardContentDataInterface = (() => {
-    if (parentData) {
       return {
         currency: parentData.currency,
         id: parentData.id,
@@ -79,8 +85,6 @@ const PreviewCard = ({ parentData, categoryId }: Props) => {
         zipImage: parentData.zipImage,
         paymentType: parentData.paymentType,
       };
-    }
-    return null;
   })();
   return (
     <>

@@ -15,12 +15,13 @@ import { FormStepsType } from '../../OrderModal/OrderContent';
 import { PERFORMER_SERVER_BASE } from '../../../../consts/url';
 import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
 import { CloseIcon } from '../../../UI/Icons';
+import { useAppDispatch } from '../../../../store/store';
 
 const ProceedPerformerRegistrationForm = () => {
   const initialValues = {
     firstName: '',
     secondName: '',
-    mail: "",
+    mail: '',
     socialLink: '',
     // country: "",
     // region: "",
@@ -37,7 +38,7 @@ const ProceedPerformerRegistrationForm = () => {
   const steps: FormStepsType = [
     {
       component: <PerformerPersonalDataForm />,
-      header: null,
+      header: '',
       step: StepsEnum.personal_data,
       validationSchema: Yup.object().shape({
         firstName: Yup.string().required('Поле Имя обязательно для заполнения'),
@@ -45,8 +46,8 @@ const ProceedPerformerRegistrationForm = () => {
           'Поле Фамилия обязательно для заполнения',
         ),
         mail: Yup.string()
-        .email('Некорректный адрес электронной почты')
-        .required('Почта обязательна для заполнения'),
+          .email('Некорректный адрес электронной почты')
+          .required('Почта обязательна для заполнения'),
         socialLink: Yup.string(),
         // country: Yup.string().required(t("field-required")),
         // region: Yup.string().required(t("field-required")),
@@ -55,7 +56,7 @@ const ProceedPerformerRegistrationForm = () => {
     },
   ];
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 

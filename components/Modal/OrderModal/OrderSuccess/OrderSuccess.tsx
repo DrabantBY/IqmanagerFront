@@ -59,12 +59,10 @@ const OrderSuccess = () => {
         </div>
       </div>
     );
-  }
+  };
 
   if (isMobile) {
-    return (
-      <OrderSuccessContent />
-    );
+    return <OrderSuccessContent />;
   } else {
     return (
       <ModalWrapper>

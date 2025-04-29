@@ -1,19 +1,25 @@
-import { cmsApi } from "../../../../../../../../store/api/cmsApi";
-import { ServerPerformersResponse, getAllPerformersParamsI } from "../model/types";
+import { cmsApi } from '../../../../../../../../store/api/cmsApi';
+import {
+  ServerPerformersResponse,
+  getAllPerformersParamsI,
+} from '../model/types';
 
 const AllPerformersTableApi = cmsApi.injectEndpoints({
   endpoints: (build) => ({
-    getAllPerformers: build.query<ServerPerformersResponse, getAllPerformersParamsI>({
-      query: (params) =>{ 
+    getAllPerformers: build.query<
+      ServerPerformersResponse,
+      getAllPerformersParamsI
+    >({
+      query: (params) => {
         return {
           url: '/api/getAllPerformers',
           method: 'GET',
-          params
-        }; 
+          params,
+        };
       },
     }),
     switchPerformerBlockStatus: build.query<ServerPerformersResponse, number>({
-      query: (id) =>{ 
+      query: (id) => {
         return {
           url: `/api/switchPerformerBlockStatus/${id}`,
           method: 'PATCH',
@@ -21,13 +27,13 @@ const AllPerformersTableApi = cmsApi.injectEndpoints({
             Accept: 'application/json',
             'Content-Type': 'application/json',
           },
-        }; 
+        };
       },
     }),
   }),
 });
 
-export const { 
+export const {
   useGetAllPerformersQuery,
-  useLazySwitchPerformerBlockStatusQuery 
+  useLazySwitchPerformerBlockStatusQuery,
 } = AllPerformersTableApi;

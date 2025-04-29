@@ -1,5 +1,4 @@
-import { LegalStatusEnum } from "./performerDataTypes";
-
+import { LegalStatusEnum } from './performerDataTypes';
 
 export interface SignedContract {
   activities: string;
@@ -31,9 +30,9 @@ export interface PassportData {
   unitCode: `${number}-${number}`;
 }
 
-export interface INNData{
-  inn: `${number}`,
-  address: string,
+export interface INNData {
+  inn: `${number}`;
+  address: string;
 }
 
 export interface PersonalData {
@@ -84,7 +83,7 @@ export interface ContractFormSchema {
     'MainPassportPhoto',
     'RegistrationPassportPhoto',
     'PerformerWithPassportPhoto',
-    'Signature'
+    'Signature',
   ];
   formData: {
     personalData?: PersonalData;

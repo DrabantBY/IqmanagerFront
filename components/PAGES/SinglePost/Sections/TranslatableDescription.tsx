@@ -11,7 +11,7 @@ const TranslatableDescription = ({ description }: Props) => {
   const router = useRouter();
 
   const { value, DefaultButton, isLoading, toggleTranslate, shouldTranslate } =
-    useTranslate(description, null, router.locale);
+    useTranslate(description, '', router.locale ?? 'ru');
 
   return (
     <div className="flex self-start w-full h-auto flex-col gap-y-6">

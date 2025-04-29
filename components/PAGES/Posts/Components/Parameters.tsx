@@ -11,7 +11,7 @@ import { Fragment } from 'react';
 import { Listbox, Transition } from '@headlessui/react';
 
 // import clsx from 'clsx';
-import {ChevronDownIcon } from '@heroicons/react/outline';
+import { ChevronDownIcon } from '@heroicons/react/outline';
 
 interface Props {
   setShowMobileMenu: React.Dispatch<React.SetStateAction<boolean>>;
@@ -19,11 +19,11 @@ interface Props {
   linkForSorting: string;
   pageOptions?: PostsPageOptionsType;
 }
-export type LinkType = {
+export interface LinkType {
   type: SortingOptions;
   title: string;
   link: string;
-};
+}
 
 const Parameters = ({
   // setShowMobileMenu,
@@ -75,11 +75,11 @@ const Parameters = ({
       <Listbox
         value={sorting}
         onChange={(e) => {
-          // setSelectedOption(e.target.value as SortingOptions);
-          router.push(
-            links.find((link) => link.type === (e as SortingOptions)).link,
-          );
-        }}
+          const foundLink = links.find((link) => link.type === (e as SortingOptions));
+          if (foundLink) {
+            router.push(foundLink.link);
+          }
+        }}        
       >
         <div className="relative">
           <Listbox.Button className="relative w-full cursor-pointer rounded-iqM bg-white py-2 pl-6 pr-12 text-center  focus-visible:border-iqPurple focus-visible:outline-none border-transparent border text-iqPurple font-bold xl:text-lg md:text-base sm:text-[13px] h-[60px] group transition-colors duration-200">

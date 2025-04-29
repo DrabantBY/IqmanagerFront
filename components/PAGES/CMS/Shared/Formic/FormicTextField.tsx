@@ -2,11 +2,8 @@ import React from 'react';
 import TextField, { TextFieldProps } from '@mui/material/TextField';
 import { useField } from 'formik';
 
-const FormicTextField: React.FC<TextFieldProps> = ({
-  name,
-  ...otherProps
-}) => {
-  const [field, meta] = useField(name);
+const FormicTextField: React.FC<TextFieldProps> = ({ name, ...otherProps }) => {
+  const [field, meta] = useField(name as string);
 
   const configTextField: TextFieldProps = {
     ...field,
@@ -15,14 +12,12 @@ const FormicTextField: React.FC<TextFieldProps> = ({
     variant: 'outlined',
   };
 
-  if(meta && meta.touched && meta.error){
+  if (meta && meta.touched && meta.error) {
     configTextField.error = true;
     configTextField.helperText = meta.error;
   }
 
-  return (
-    <TextField {...configTextField} />
-  );
+  return <TextField {...configTextField} />;
 };
 
 export default FormicTextField;

@@ -31,11 +31,14 @@ const CustomFormikPasswordField:
 }) => {
   const touchedCheck = getMapValueByString(touched, field.name);
   const errorCheck = getMapValueByString(errors, field.name);
-  const { setFieldValue, values } = useFormikContext();
-  const showPassword = values[showPasswordFieldName];
+  const { setFieldValue, values } = useFormikContext<Record<string, any>>();
+  const showPassword = showPasswordFieldName ? values[showPasswordFieldName] : false;
   const toggleShowPassword = () => {
-    setFieldValue(showPasswordFieldName, !showPassword);
+    if (showPasswordFieldName) {
+      setFieldValue(showPasswordFieldName, !showPassword);
+    }
   };
+  
   return (
     <div className="formField">
       <div className="inputWrapper">
@@ -53,7 +56,14 @@ const CustomFormikPasswordField:
             data-id="password-input"
             disabled={disabled}
             className="inputField"
-            style={{ width: '100%', paddingRight: '8px', paddingLeft: '8px', outline: 'none', borderRadius: '10px', backgroundColor: '#F5F2F2'}}
+            style={{
+              width: '100%',
+              paddingRight: '8px',
+              paddingLeft: '8px',
+              outline: 'none',
+              borderRadius: '10px',
+              backgroundColor: '#F5F2F2',
+            }}
             type={showPassword && !disabled ? 'text' : 'password'}
             {...field}
             {...props}

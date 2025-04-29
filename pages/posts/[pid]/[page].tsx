@@ -32,7 +32,7 @@ const Posts = (props: Props) => {
       <Head>
         <title>IQmanager</title>
       </Head>
-      <PostsPageContainer id={pageData.id} pageOptions={pageData} />
+      <PostsPageContainer id={pageData.id ?? 0} pageOptions={pageData} />
     </>
   );
 };
@@ -59,9 +59,15 @@ interface Props {
 
 export default connect((state: AppState) => state)(Posts);
 
-const parseURLQuery = (query: string | string[], fallback = '') => {
-  return query ? (typeof query === 'string' ? query : query[0]) : fallback;
+const parseURLQuery = (query: string | string[] | undefined, fallback = '') => {
+  return typeof query === 'string'
+    ? query
+    : Array.isArray(query)
+      ? query[0] || fallback
+      : fallback;
 };
+
+
 
 export const getServerSideProps = wrapper.getServerSideProps(
   (store) =>
@@ -79,8 +85,8 @@ export const getServerSideProps = wrapper.getServerSideProps(
         : 0;
       const page = Number(parseURLQuery(query.page, '0'))
         ? Number(parseURLQuery(query.page, '0'))
-        : 0;      
-      
+        : 0;
+
       // AREA =============================================================
       const country = parseURLQuery(query.country, 'Россия');
       const region = parseURLQuery(query.region, 'Москва и Московская обл.');
@@ -136,7 +142,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
         number,
         number,
         LocalesEnum,
-        string?
+        string?,
       ] = [
         id,
         country,
@@ -162,7 +168,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 
       return {
         props: {
-          ...(await serverSideTranslations(locale, [
+          ...(await serverSideTranslations(locale ?? 'ru', [
             'common',
             'header',
             'footer',
@@ -202,7 +208,7 @@ export type SortingOptions =
   | SORT_BY_VIEWS_UP
   | SORT_BY_VIEWS_DOWN;
 
-export type PostsPageOptionsType = {
+export interface PostsPageOptionsType {
   id?: number;
   currentPage: number;
   sorting?: SortingOptions;
@@ -215,4 +221,4 @@ export type PostsPageOptionsType = {
   minStars: number;
   quantity: number;
   date?: string;
-};
+}

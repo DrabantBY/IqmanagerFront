@@ -4,7 +4,10 @@ import CustomFormikInputField from '../../Formik/Fields/CustomFormikInputField';
 
 import * as Yup from 'yup';
 import { passportOrgCode } from '../../../../consts/regex';
-import { FormStepType, PerformerDataFormsEnum } from '../model/types/performerDataTypes';
+import {
+  FormStepType,
+  PerformerDataFormsEnum,
+} from '../model/types/performerDataTypes';
 
 interface Props {
   debug?: boolean;

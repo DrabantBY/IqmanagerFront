@@ -16,7 +16,7 @@ const RegistrationModalFooter = () => {
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const toggleLoginForm = () => {
-    if(isMobile) {
+    if (isMobile) {
       setIsDrawerOpen(true);
       setDrawerChildren('LOGIN');
     } else {
@@ -35,7 +35,7 @@ const RegistrationModalFooter = () => {
           disabled={!isValid}
           type="submit"
           isLoading={isSubmitting}
-          size='XXL'
+          size="XXL"
         />
       </div>
     </ModalFooter>

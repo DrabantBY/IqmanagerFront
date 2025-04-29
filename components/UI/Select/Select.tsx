@@ -10,14 +10,22 @@ type SelectAttributes = Omit<ComponentPropsWithoutRef<'select'>, 'onChange'>;
 
 interface SelectProps<T extends string | number> extends SelectAttributes {
   options?: Option<T>[];
-  onChange?:(value: T) => void;
+  onChange?: (value: T) => void;
   value?: string | number;
   label?: string;
 }
 
 export const Select = <T extends string | number>(props: SelectProps<T>) => {
-  const { options, onChange, value, className, label, required = true, id, ...restProps } =
-    props;
+  const {
+    options,
+    onChange,
+    value,
+    className,
+    label,
+    required = true,
+    id,
+    ...restProps
+  } = props;
 
   const onValueChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     onChange?.(event.target.value as T);
@@ -27,7 +35,10 @@ export const Select = <T extends string | number>(props: SelectProps<T>) => {
     <div className="formField">
       <div className={clsx('w-full inputWrapper', className)}>
         {label && (
-          <label htmlFor={id} className={clsx('inputLabel w-[40%]', { noStar: !required })}>
+          <label
+            htmlFor={id}
+            className={clsx('inputLabel w-[40%]', { noStar: !required })}
+          >
             {label}
           </label>
         )}

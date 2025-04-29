@@ -19,7 +19,7 @@ const PerformerOrderCard = ({ order }: Props) => {
     },
     {
       title: 'Продолжительность',
-      children: (<span className='text'>{order.duration}/час</span>),
+      children: <span className="text">{order.duration}/час</span>,
     },
     {
       title: 'Место',
@@ -40,15 +40,13 @@ const PerformerOrderCard = ({ order }: Props) => {
     },
     {
       title: 'Статус',
-      children: <span className='text text-center'>{mapOrderStatus(order.status)}</span>
+      children: (
+        <span className="text text-center">{mapOrderStatus(order.status)}</span>
+      ),
     },
   ];
 
-  return (
-    <BackOficceDataCard
-      data={orderData}
-    />
-  );
+  return <BackOficceDataCard data={orderData} />;
 };
 
 export default PerformerOrderCard;

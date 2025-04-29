@@ -1,6 +1,6 @@
 .link {
   &:hover {
-    background-color: #1b0b3b;
+    background-color: white;
     .parent {
       path {
         &:nth-child(2) {
@@ -9,22 +9,11 @@
       }
     }
     svg.parentCart {
-      stroke: #6a11cb;
+      stroke: #0F18A7;
     }
     svg.parentSearch {
-      stroke: #6a11cb;
+      stroke: #0F18A7;
     }
-
-    // .parentUser {
-    //   path {
-    //     &:nth-child(3) {
-    //       opacity: 1;
-    //     }
-    //     &:nth-child(4) {
-    //       opacity: 1;
-    //     }
-    //   }
-    // }
   }
 }
 
@@ -40,14 +29,14 @@ svg.parent {
 svg.parentCart {
   transition: all 0.2s ease;
   &:hover {
-    stroke:#6a11cb;
+    stroke: #0F18A7;
   }
 }
 
 svg.parentSearch {
   transition: all 0.2s ease;
   &:hover {
-    stroke:#6a11cb
+    stroke: #0F18A7;
   }
 }
 
@@ -68,9 +57,9 @@ svg.parentSearch {
 //   opacity: 1;
 // }
 .link:hover .right {
-  stop-color: #2575fc;
+  stop-color: #0F18A7;
 }
 
 .link:hover .left {
-  stop-color: #6a11cb;
+  stop-color: #0F18A7;
 }

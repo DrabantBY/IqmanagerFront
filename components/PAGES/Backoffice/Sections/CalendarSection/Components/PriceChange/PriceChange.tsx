@@ -4,7 +4,7 @@ import CustomFormikInputField from '../../../../../../Modal/Formik/Fields/Custom
 export const PriceChange = () => {
   return (
     <div className="flex gap-x-2 w-[320px] flex-col">
-      <h3 className='text'>Скидка/наценка:</h3>
+      <h3 className="text">Скидка/наценка:</h3>
       <Field
         name={'priceUp'}
         type="number"

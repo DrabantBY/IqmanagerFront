@@ -1,15 +1,17 @@
-import { useState } from "react";
-import AllContracts from "../../../../ContractsForms/ui/AllContracts/AllContracts";
-import PerformerContractForm from "../../../../Modal/PerformerData/ContractForm";
-import PerformerTransportAnnexForm from "../../../../Modal/PerformerData/PerformerTransportAnnexForm";
-import Button from "../../../../UI/Buttons/Button";
+import { useState } from 'react';
+import AllContracts from '../../../../ContractsForms/ui/AllContracts/AllContracts';
+import PerformerContractForm from '../../../../Modal/PerformerData/ContractForm';
+import PerformerTransportAnnexForm from '../../../../Modal/PerformerData/PerformerTransportAnnexForm';
+import Button from '../../../../UI/Buttons/Button';
 
 const ContractsSection = () => {
   const [isVisibleContractForm, setIsVisibleContractForm] = useState(false);
-  const [isTransportAnnexFormVisible, setIsTransportAnnexFormVisible] = useState(false);
+  const [isTransportAnnexFormVisible, setIsTransportAnnexFormVisible] =
+    useState(false);
   const [hasPerformerMainContract, setHasPerformerMainContract] =
     useState(false);
-  const [isContractConfirmedByAdmin, setIsContractConfirmedByAdmin] = useState(false);
+  const [isContractConfirmedByAdmin, setIsContractConfirmedByAdmin] =
+    useState(false);
 
   const onClick = () => {
     setIsVisibleContractForm(true);
@@ -60,7 +62,13 @@ const ContractsSection = () => {
             />
           )}
         {!isTransportAnnexFormVisible && !isVisibleContractForm && (
-          <AllContracts getStatusMainContract={setHasPerformerMainContract} shouldRefetch={!isVisibleContractForm && !isTransportAnnexFormVisible} setIsContractConfirmedByAdmin={setIsContractConfirmedByAdmin}/>
+          <AllContracts
+            getStatusMainContract={setHasPerformerMainContract}
+            shouldRefetch={
+              !isVisibleContractForm && !isTransportAnnexFormVisible
+            }
+            setIsContractConfirmedByAdmin={setIsContractConfirmedByAdmin}
+          />
         )}
       </>
 

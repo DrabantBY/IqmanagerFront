@@ -6,7 +6,7 @@ interface TemplateRowProps {
   template: Template;
 }
 
-const TemplateRow:FC<TemplateRowProps> = ({ template }) => {
+const TemplateRow: FC<TemplateRowProps> = ({ template }) => {
   return (
     <>
       <TableCell>{template.id ?? ''}</TableCell>

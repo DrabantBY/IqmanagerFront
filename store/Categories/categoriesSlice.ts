@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, UnknownAction } from '@reduxjs/toolkit';
 import { HYDRATE } from 'next-redux-wrapper';
 import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
@@ -16,7 +16,7 @@ export interface Category {
 }
 
 interface CategoriesState {
-  categoriesList: Category[];
+  categoriesList: Category[] | null;
   loading: boolean;
   error: string | null;
 }
@@ -37,7 +37,7 @@ export const categoriesSlice = createSlice({
       state,
       action: {
         payload: {
-          error: string;
+          error: string | null;
           loading: boolean;
           categoriesList: Category[];
         };
@@ -46,15 +46,17 @@ export const categoriesSlice = createSlice({
       return action.payload;
     },
   },
-
-  extraReducers: {
-    [HYDRATE]: (state, action) => {
-      // console.log("HYDRATE", state, action.payload);
-      return {
-        ...state,
-        ...action.payload.categories,
-      };
-    },
+  extraReducers: (builder) => {
+    builder.addCase(HYDRATE, (state, action: UnknownAction) => {
+      const payload = (action as { payload?: { categories?: CategoriesState } })
+        .payload;
+      if (payload?.categories) {
+        return {
+          ...state,
+          ...payload.categories,
+        };
+      }
+    });
   },
 });
 

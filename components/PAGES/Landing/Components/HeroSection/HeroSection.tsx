@@ -1,8 +1,8 @@
-import { useRouter } from "next/router";
-import Button from "../../../../UI/Buttons/Button";
+import { useRouter } from 'next/router';
+import Button from '../../../../UI/Buttons/Button';
 
 export const HeroSection = () => {
-  const { push} = useRouter();
+  const { push } = useRouter();
   return (
     <section className="xl:pt-[100px] md:pt-[80px] sm:pt-[48px] lg:pb-[100px] md:pb-[80px] sm:pb-[48px]">
       <div className="hero__container">
@@ -11,10 +11,14 @@ export const HeroSection = () => {
             Все для организации праздников
           </h1>
           <h3 className="subtitle text-center">На одном портале</h3>
-          <Button type="button" style="PRIMARY" title="В каталог" onClick={() => push('/categories')}/>
+          <Button
+            type="button"
+            style="PRIMARY"
+            title="В каталог"
+            onClick={() => push('/categories')}
+          />
         </div>
       </div>
     </section>
   );
-
-}
+};

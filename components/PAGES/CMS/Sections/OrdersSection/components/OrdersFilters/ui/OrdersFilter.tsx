@@ -1,19 +1,22 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import {  useSelector } from 'react-redux';
 import * as Yup from 'yup';
-import { setFilteredOrders, setIsOrdersFiltersApplied } from '../../../../../../../../store/CMS/cmsSlice';
+import {
+  setFilteredOrders,
+  setIsOrdersFiltersApplied,
+} from '../../../../../../../../store/CMS/cmsSlice';
 import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
-import { AppState } from '../../../../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../../../../store/store';
 import FilterForm from '../../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterOrdersMutation } from '../api/OrdersFilterApi';
 
-type Props = {
+interface Props {
   page: number;
   rowsPerPage: number;
 }
 
 function OrdersFilter({ page, rowsPerPage }: Props) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [triggerFilter] = useFilterOrdersMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
@@ -23,18 +26,36 @@ function OrdersFilter({ page, rowsPerPage }: Props) {
     { id: 1, name: 'dateOrder', label: 'Дата заказа', type: 'date' },
     { id: 2, name: 'eventTitle', label: 'Название события', type: 'text' },
     { id: 3, name: 'id', label: 'Номер', type: 'number' },
-    { id: 4, name: 'statusOrder', label: 'Статус', type: 'select', options: [
+    {
+      id: 4,
+      name: 'statusOrder',
+      label: 'Статус',
+      type: 'select',
+      options: [
         { value: 'WAITING_PERFORMER', label: 'Ожидание ответа исполнителя' },
         { value: 'WAITING_PAYMENT', label: 'Ожидание оплаты' },
         { value: 'ADVANCE_PAID', label: 'Внесен аванс, ожидает полной оплаты' },
-        { value: 'WAITING_EXECUTION', label: 'Ожидает исполнения, заказ полностью оплачен' },
+        {
+          value: 'WAITING_EXECUTION',
+          label: 'Ожидает исполнения, заказ полностью оплачен',
+        },
         { value: 'EXECUTED', label: 'Исполнено' },
         { value: 'EXECUTED_REVIEWED', label: 'Исполнено просмотрено' },
-        { value: 'CANCELLED_ADVANCE_OVERDUE', label: 'Просрочена оплата после внесения аванса' },
-        { value: 'CANCELLED_NOT_PAID', label: 'Не внесен аванс или полная стоимость' },
+        {
+          value: 'CANCELLED_ADVANCE_OVERDUE',
+          label: 'Просрочена оплата после внесения аванса',
+        },
+        {
+          value: 'CANCELLED_NOT_PAID',
+          label: 'Не внесен аванс или полная стоимость',
+        },
         { value: 'CANCELLED_BY_PERFORMER', label: 'Отказано исполнителем' },
-        { value: 'REFUND_REQUESTED', label: 'Подана заявка на возврат средств' },
-    ] },
+        {
+          value: 'REFUND_REQUESTED',
+          label: 'Подана заявка на возврат средств',
+        },
+      ],
+    },
   ];
 
   const [filterValues, setFilterValues] = useState({
@@ -115,4 +136,3 @@ function OrdersFilter({ page, rowsPerPage }: Props) {
 }
 
 export default OrdersFilter;
-

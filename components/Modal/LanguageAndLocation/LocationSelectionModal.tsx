@@ -30,8 +30,7 @@ const LocationSelectionModal = () => {
   const dispatch = useDispatch();
   return (
     <ModalWrapper max>
-      <ModalHeader title={t('location')}>
-      </ModalHeader>
+      <ModalHeader title={t('location')}></ModalHeader>
       <FormikStepper
         initialValues={initialValues}
         enableReinitialize={true}
@@ -92,7 +91,7 @@ const LocationSelectionForm = () => {
   );
   const data: FormStepType = {
     component,
-    header: null,
+    header: '',
     step: StepsEnum.location,
     validationSchema: Yup.object().shape({
       country: Yup.string().required(t('field-required')),

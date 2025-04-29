@@ -1,8 +1,8 @@
 import { FC, useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
-import {useGetOrderByTransactionIdQuery} from '../../../../store/api/iqmApi';
+import { useGetOrderByTransactionIdQuery } from '../../../../store/api/iqmApi';
 import { addNotification } from '../../../../store/Notifications/notificationsSlice';
 import { LoaderMain } from '../../../UI/Loaders/LoaderMain';
+import { useAppDispatch } from '../../../../store/store';
 
 interface Props {
   hasPaymentAdded: boolean;
@@ -15,16 +15,15 @@ const TransactionNotification: FC<Props> = ({
 }) => {
   const transactionId = localStorage.getItem('transactionId');
   const [hasCompleted, setHasCompleted] = useState(false);
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const {
     data: transaction,
     isLoading: transactionLoading,
     error: transactionError,
-  } = useGetOrderByTransactionIdQuery(transactionId, {
+  } = useGetOrderByTransactionIdQuery(transactionId ?? '', {
     skip: !transactionId || !hasPaymentAdded,
   });
-
 
   useEffect(() => {
     if (transactionError) {

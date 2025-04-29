@@ -1,18 +1,13 @@
 import React from 'react';
-import { useDispatch } from 'react-redux';
-// import { useTranslation } from 'next-i18next';
 import { toggleModalOn } from '../../../../../../store/Modal/modalSlice';
+import { SearchIcon } from '../../../../../UI/Icons';
+import { useAppDispatch } from '../../../../../../store/store';
 import clsx from 'clsx';
 import st from './Components.module.scss';
-import { SearchIcon } from '../../../../../UI/Icons';
-
-// interface Props {
-//   searchInput: string;
-// }
 
 const Searching = () => {
-  const dispatch = useDispatch();
-  // const { t } = useTranslation('header');
+  const dispatch = useAppDispatch();
+
   const showSearchModal = () => {
     dispatch(toggleModalOn('SEARCH'));
   };
@@ -20,47 +15,33 @@ const Searching = () => {
   return (
     <>
       {/* DESKTOP SEARCH */}
-      {
-        <div
-          onClick={showSearchModal}
-          className={clsx(
-            'hidden relative cursor-pointer 2xl:h-10 2xl:w-10 h-9 w-9 rounded-full bg-iqBg transition-colors duration-200 items-center justify-center',
-            st.link,
-          )}
-        >
-          {/* <SearchIcon className="w-8 h-8 p-[2px] text-glow-yellow" /> */}
-          <SearchIcon
-            width={20}
-            height={20}
-            className={clsx(
-              'stroke-[#CCCCCC] stroke-[2px] transition-colors duration-200 shrink-0',
-              st.parentSearch,
-            )}
-          />
-        </div>
-      }
       <div
         onClick={showSearchModal}
         className={clsx(
-          'relative flex cursor-pointer 2xl:h-10 2xl:w-10 h-9 w-9 rounded-full bg-iqBg transition-colors duration-200 items-center justify-center',
-          st.link,
+          'text-[#0F18A7]  bg-white hidden relative cursor-pointer 2xl:h-10 2xl:w-10 h-9 w-9 rounded-full transition-colors duration-200 items-center justify-center',
+          st.link
         )}
       >
         <SearchIcon
           width={20}
           height={20}
-          className={clsx(
-            'stroke-[#CCCCCC] stroke-[2px] transition-colors duration-200',
-            st.parentSearch,
-          )}
+          className={clsx('stroke-[#0F18A7] stroke-[2px] transition-colors duration-200', st.parentSearch)}
         />
-        {/* <SearchIcon className="absolute left-3 shrink-0 opacity-50 w-6 h-6" />
-        <input
-          className="pl-10 pr-3 pointer-events-none text-sm bg-iqBg w-full h-full transition-colors"
-          placeholder={t('search') + '...'}
-          value={searchInput}
-          disabled={true}
-        /> */}
+      </div>
+
+      {/* MOBILE SEARCH */}
+      <div
+        onClick={showSearchModal}
+        className={clsx(
+          'text-[#0F18A7] group relative flex cursor-pointer 2xl:h-10 2xl:w-10 h-9 w-9 rounded-full bg-white transition-colors duration-200 items-center justify-center',
+          st.link
+        )}
+      >
+        <SearchIcon
+          width={20}
+          height={20}
+          className={clsx('stroke-[#0F18A7] stroke-[2px] transition-colors duration-200', st.parentSearch)}
+        />
       </div>
     </>
   );

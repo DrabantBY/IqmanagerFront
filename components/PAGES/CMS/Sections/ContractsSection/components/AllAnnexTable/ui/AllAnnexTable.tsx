@@ -9,23 +9,29 @@ const AllAnnexTable: React.FC = () => {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
 
-  const { data: serverAnnexesResponse, isFetching } = useGetAllAnnexesQuery({
-    page,
-    size: rowsPerPage,
-  },
-  {
-    refetchOnMountOrArgChange: true,
-  });
+  const { data: serverAnnexesResponse, isFetching } = useGetAllAnnexesQuery(
+    {
+      page,
+      size: rowsPerPage,
+    },
+    {
+      refetchOnMountOrArgChange: true,
+    },
+  );
 
   const allAnnexes = serverAnnexesResponse?.contractAnnexes || [];
   const totalAnnexsSize = serverAnnexesResponse?.size || 0;
 
-
-  const handleChangePage = (event: React.MouseEvent<HTMLButtonElement> | null, newPage: number) => {
+  const handleChangePage = (
+    event: React.MouseEvent<HTMLButtonElement> | null,
+    newPage: number,
+  ) => {
     setPage(newPage);
   };
 
-  const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChangeRowsPerPage = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
   };
@@ -37,8 +43,8 @@ const AllAnnexTable: React.FC = () => {
       ) : (
         <UniversalTable
           headers={headers}
-          titleTable='Приложения'
-          ariaLable='annex table'
+          titleTable="Приложения"
+          ariaLable="annex table"
           labelRowsPerPage="Приложений на странице"
           rows={allAnnexes}
           renderRow={(annex) => <AnnexRow annex={annex} />}
@@ -56,4 +62,3 @@ const AllAnnexTable: React.FC = () => {
 };
 
 export default AllAnnexTable;
-

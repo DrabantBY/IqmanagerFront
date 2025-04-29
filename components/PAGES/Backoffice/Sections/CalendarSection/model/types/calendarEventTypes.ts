@@ -1,4 +1,4 @@
-import { CalendarStatusEnum } from "../../../../../../Modal/OrderModal/Forms/TimeSelectionForm/TimeSelectionForm";
+import { CalendarStatusEnum } from '../../../../../../Modal/OrderModal/Forms/TimeSelectionForm/TimeSelectionForm';
 
 export const mockEvents: CalendarEvent[] = [
   {
@@ -35,7 +35,6 @@ export const mockEvents: CalendarEvent[] = [
   },
 ];
 
-
 export interface NewEventData {
   status: CalendarStatusEnum;
   changePrice: number;
@@ -53,19 +52,24 @@ export interface CalendarEvent {
 }
 
 export interface CalendarEventResponse {
-  calendar: CalendarEvent[],
-  size: number
+  calendar: CalendarEvent[];
+  size: number;
 }
 
 export interface TransformedCalendarEvent {
-  id:number,
-  status: string,
-  changePrice: string,
-  beginDate: string,
-  endDate: string,
-  time: string,
-  used: number,
-  actionType: string,
+  id: number;
+  status: string;
+  changePrice: string;
+  beginDate: string;
+  endDate: string;
+  time: string;
+  used: number;
+  actionType: string;
 }
 
-export type CalendarDayStatus = 'Готов к работе' | 'Выходной' | 'Занят мероприятием не полностью' | 'Занят мероприятием' | 'На рассмотрении заказа';
+export type CalendarDayStatus =
+  | 'Готов к работе'
+  | 'Выходной'
+  | 'Занят мероприятием не полностью'
+  | 'Занят мероприятием'
+  | 'На рассмотрении заказа';

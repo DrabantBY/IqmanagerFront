@@ -1,29 +1,38 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import * as Yup from 'yup';
-import { setFilteredPaymentsFromClient, setIsPaymentsFromClientFilteresApplied } from '../../../../../../../../store/CMS/cmsSlice';
+import {
+  setFilteredPaymentsFromClient,
+  setIsPaymentsFromClientFilteresApplied,
+} from '../../../../../../../../store/CMS/cmsSlice';
 import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
-import { AppState } from '../../../../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../../../../store/store';
 import FilterForm from '../../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterPaymentsFromClientsMutation } from '../api/PaymentsFromClientsFiltersApi';
 
-type Props = {
+interface Props {
   page: number;
   rowsPerPage: number;
 }
 
 function PaymentsFromClientsFilters({ page, rowsPerPage }: Props) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [triggerFilter] = useFilterPaymentsFromClientsMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
-  const isPaymentsFromClientFilteresApplied = cmsState.isPaymentsFromClientFilteresApplied;
+  const isPaymentsFromClientFilteresApplied =
+    cmsState.isPaymentsFromClientFilteresApplied;
 
   const filters = [
     { id: 1, name: 'orderId', label: 'Номер заказа', type: 'number' },
     { id: 2, name: 'postId', label: 'Номер объявления', type: 'number' },
     { id: 3, name: 'orderName', label: 'Наименование заказа', type: 'text' },
-    { id: 4, name: 'fullNameClient', label: 'Полное имя заказчика', type: 'text' },
+    {
+      id: 4,
+      name: 'fullNameClient',
+      label: 'Полное имя заказчика',
+      type: 'text',
+    },
     { id: 5, name: 'emailClient', label: 'Email заказчика', type: 'text' },
     { id: 6, name: 'payDate', label: 'Дата оплаты', type: 'date' },
     { id: 7, name: 'price', label: 'Сумма', type: 'number' },
@@ -32,7 +41,6 @@ function PaymentsFromClientsFilters({ page, rowsPerPage }: Props) {
     { id: 10, name: 'paymentNumber', label: 'Номер платежа', type: 'text' },
     { id: 11, name: 'paymentStatus', label: 'Статус оплаты', type: 'text' },
   ];
-
 
   const [filterValues, setFilterValues] = useState({
     documentNumber: '',

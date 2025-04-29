@@ -8,7 +8,6 @@ import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/sli
 import Button from '../../../UI/Buttons/Button';
 import ModalFooter from '../../Components/ModalFooter';
 
-
 const PerformerLoginModalFooter = () => {
   const { setTouched, isValid, isSubmitting } = useFormikContext();
   const { t } = useTranslation('modals');
@@ -25,7 +24,7 @@ const PerformerLoginModalFooter = () => {
     }
   };
   const togglePerformerRegistrationForm = () => {
-    if(isMobile) {
+    if (isMobile) {
       setIsDrawerOpen(true);
       setDrawerChildren('REGISTER');
     } else {

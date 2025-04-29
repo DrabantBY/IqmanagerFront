@@ -4,7 +4,7 @@ import React, { useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
 import { ConditionsType } from '../../../../../../../store/Posts/postByIdSlice';
-import { AppState } from '../../../../../../../store/store';
+import { AppState, useAppDispatch } from '../../../../../../../store/store';
 import {
   CalendarDataType,
   CalendarStatusEnum,
@@ -31,7 +31,7 @@ export const HourMinuteButton = ({
   const { t } = useTranslation('modals');
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [time, _, helpers] = useField('time');
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const allStatuses = interval.status.map((item) => item.status);
   // console.log('interval', interval)
   // console.log('calendarData', calendarData)
@@ -59,7 +59,10 @@ export const HourMinuteButton = ({
 
   const timeIntervalOk = (start: Date, end: Date) => {
     const busyIntervals = calendarData.filter(
-      (item) => item.status === CalendarStatusEnum.BUSY || item.status === CalendarStatusEnum.DAY_OFF || item.status === CalendarStatusEnum.NOT_FULLY_OCCUPIED,
+      (item) =>
+        item.status === CalendarStatusEnum.BUSY ||
+        item.status === CalendarStatusEnum.DAY_OFF ||
+        item.status === CalendarStatusEnum.NOT_FULLY_OCCUPIED,
     );
     // const offsetMilliseconds = new Date().getTimezoneOffset() * 60;
 
@@ -175,7 +178,7 @@ export const HourMinuteButton = ({
     let res = '';
     if (isDisabled) {
       res += 'В корзину уже добавлен заказ на указанное время\n\n';
-      return res
+      return res;
     }
     interval.status.forEach((status) => {
       if (
@@ -221,7 +224,7 @@ export const HourMinuteButton = ({
     if (isDisabled) {
       return 'bg-slate-500 cursor-default';
     }
-  
+
     switch (status) {
       case TimeButtonStatusEnum.rangeStart:
       case TimeButtonStatusEnum.rangeEnd:

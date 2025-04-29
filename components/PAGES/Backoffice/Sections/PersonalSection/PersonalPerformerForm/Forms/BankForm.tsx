@@ -1,8 +1,7 @@
-import { Field } from "formik";
-import CustomFormikInputField from "../../../../../../Modal/Formik/Fields/CustomFormikInputField";
+import { Field } from 'formik';
+import CustomFormikInputField from '../../../../../../Modal/Formik/Fields/CustomFormikInputField';
 import * as Yup from 'yup';
-import { FormStepType } from "../../../../../../Modal/PerformerData/model/types/performerDataTypes";
-
+import { FormStepType } from '../../../../../../Modal/PerformerData/model/types/performerDataTypes';
 
 interface Props {
   debug?: boolean;
@@ -46,11 +45,7 @@ const BankForm = ({ debug }: Props) => {
         name={'correspondentAccount'}
         label={'Корреспондентский счет'}
       />
-      <Field
-        component={CustomFormikInputField}
-        name={'bik'}
-        label={'БИК'}
-      />
+      <Field component={CustomFormikInputField} name={'bik'} label={'БИК'} />
     </>
   );
 
@@ -70,13 +65,9 @@ const BankForm = ({ debug }: Props) => {
     correspondentAccount: Yup.string()
       .matches(/^\d{20}$/, 'Должен содержать 20 цифр')
       .required('Поле обязательно для заполнения'),
-    bik: Yup.number()
-      .test(
-        'len',
-        'Должен содержать 9 цифр',
-        (val) => val && val.toString().length === 9,
-      )
-      .required('Поле обязательно для заполнения'),
+      bik: Yup.string()
+      .matches(/^\d{9}$/, 'Должен содержать 9 цифр')
+      .required('Поле обязательно для заполнения'),    
   });
 
   const debugSchema = Yup.object().shape({

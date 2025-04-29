@@ -1,26 +1,28 @@
-/* eslint-disable no-unsafe-optional-chaining */
+'use client';
 import { ChevronDownIcon } from '@heroicons/react/outline';
 import clsx from 'clsx';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
-import SwipeableViews from 'react-swipeable-views';
+import useEmblaCarousel from 'embla-carousel-react';
 
-export type Panel = { title: string; component: JSX.Element; query: string };
+export interface Panel {
+  title: string;
+  component: JSX.Element;
+  query: string;
+}
 
 interface TabsContainerProps {
   panels: Panel[];
   isSelect?: boolean;
 }
 
-const TabsContainer = (props: TabsContainerProps) => {
-  const { panels, isSelect = false } = props;
-  const { query: queryParams, push} = useRouter();
+const TabsContainer = ({ panels, isSelect = false }: TabsContainerProps) => {
+  const { query: queryParams, push } = useRouter();
+  const [selectedPanel, setSelectedPanel] = useState<Panel>(
+    panels.find(({ query }) => queryParams.section === query) || panels[0],
+  );
 
-  const [selectedPanel, setSelectedPanel] = useState<Panel>(() => {
-    return (
-      panels.find(({ query }) => queryParams.section === query) || panels[0]
-    );
-  });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false });
 
   useEffect(() => {
     setSelectedPanel(
@@ -28,15 +30,17 @@ const TabsContainer = (props: TabsContainerProps) => {
     );
   }, [queryParams.section, panels]);
 
+  useEffect(() => {
+    const index = panels.findIndex((p) => p.title === selectedPanel.title);
+    emblaApi?.scrollTo(index);
+  }, [selectedPanel, emblaApi, panels]);
+
   const onTabClick = (panel: Panel) => {
     setSelectedPanel(panel);
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-    const slug = queryParams.slug ? [...queryParams?.slug] : null;
+    const slug = Array.isArray(queryParams.slug) ? [...queryParams.slug] : null;
+
     if (!slug) {
-      push(`?section=${panel.query}`, null, { scroll: false });
-    } else {
-      return;
+      push(`?section=${panel.query}`, undefined, { scroll: false });
     }
   };
 
@@ -53,20 +57,18 @@ const TabsContainer = (props: TabsContainerProps) => {
               onClick={() => onTabClick(panel)}
               style={{ width: widthPanel, minWidth: 'max-content' }}
               className={clsx(
-                {
-                  'bg-iqGradientColor': selected,
-                  'bg-white group cursor-pointer hover:bg-iqGradientColor transition-colors duration-200':
-                    !selected,
-                },
+                selected
+                  ? 'bg-iqGradientColor'
+                  : 'bg-white group cursor-pointer hover:bg-iqGradientColor transition-colors duration-200',
                 'flex justify-center items-center rounded-iqL h-10 p-2 boldText transition-colors duration-200',
               )}
             >
               <span
-                className={clsx({
-                  'textGradient group-hover:text-white transition-colors duration-200':
-                    !selected,
-                  'text-white': selected,
-                })}
+                className={clsx(
+                  selected
+                    ? 'text-white'
+                    : 'textGradient group-hover:text-white transition-colors duration-200',
+                )}
               >
                 {panel.title}
               </span>
@@ -74,6 +76,8 @@ const TabsContainer = (props: TabsContainerProps) => {
           );
         })}
       </div>
+
+      {/* SELECT */}
       {isSelect && (
         <div className="mx-auto w-full relative">
           <select
@@ -85,40 +89,24 @@ const TabsContainer = (props: TabsContainerProps) => {
               )
             }
           >
-            {panels.map((panel) => {
-              const selected = panel.title === selectedPanel.title;
-              return (
-                <option
-                  className={clsx({
-                    textGradient: selected,
-                    'border-transparent text-slate-500/80 hover:text-black':
-                      !selected,
-                  })}
-                  key={`tab-${panel.title}`}
-                >
-                  {panel.title}
-                </option>
-              );
-            })}
+            {panels.map((panel) => (
+              <option key={`tab-${panel.title}`}>{panel.title}</option>
+            ))}
           </select>
           <ChevronDownIcon className="absolute text-blue-500 h-5 w-5 top-1/2 right-3 -translate-y-1/2" />
         </div>
       )}
 
       {/* PANELS */}
-      <SwipeableViews
-        className="w-full h-full"
-        index={panels.findIndex((panel) => panel.title === selectedPanel.title)}
-        disabled
-      >
-        {panels.map((panel) => {
-          return (
-            <div className="w-full h-auto" key={panel.title}>
-              {selectedPanel.component}
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex">
+          {panels.map((panel) => (
+            <div key={panel.title} className="min-w-full">
+              {panel.component}
             </div>
-          );
-        })}
-      </SwipeableViews>
+          ))}
+        </div>
+      </div>
     </div>
   );
 };

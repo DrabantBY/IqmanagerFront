@@ -1,90 +1,82 @@
-import { FormikValues } from "formik";
-import { CalendarStatusEnum } from "../../../../../../Modal/OrderModal/Forms/TimeSelectionForm/TimeSelectionForm";
-import { NewEventData } from "../types/calendarEventTypes";
-import { setHours } from "./setHoursToDate";
+import { FormikValues } from 'formik';
+import { CalendarStatusEnum } from '../../../../../../Modal/OrderModal/Forms/TimeSelectionForm/TimeSelectionForm';
+import { NewEventData } from '../types/calendarEventTypes';
+import { setHours } from './setHoursToDate';
 
-export const getSubmitData = async (values: FormikValues) => {
+export const getSubmitData = async (values: FormikValues): Promise<NewEventData[] | void> => {
   const { timeStart, timeEnd, selectedDates, priceUp, priceDown, button } = values;
 
+  if (selectedDates.length === 0) return;
+
   const newEventData: NewEventData[] = [];
-
   let status: CalendarStatusEnum;
-  let changePrice: number = 0;
-  let beginDates: string[];
-  let endDates: string[];
+  let changePrice = 0;
 
-  if (selectedDates.length === 0) {
-    return;
-  }
+  const generateDateRanges = (startTime: string, endTime: string) => {
+    const beginDates = selectedDates.map((item) =>
+      setHours(item, startTime, endTime, 'begin')
+    );
+    const endDates = selectedDates.map((item) =>
+      setHours(item, startTime, endTime, 'end')
+    );
+    return { beginDates, endDates };
+  };
+
   if (button === 'weekend') {
-    if (timeStart === '00:00' && timeEnd === '00:00') {
-      status = CalendarStatusEnum.DAY_OFF;
-      beginDates = selectedDates?.map((item) => {
-        return new Date(item).toISOString();
-      });
-      endDates = selectedDates?.map((item) => {
-        return new Date(item).toISOString();
-      });
-    } else {
-      status = CalendarStatusEnum.DAY_OFF;
+    status = CalendarStatusEnum.DAY_OFF;
+    const isFullDay = timeStart === '00:00' && timeEnd === '00:00';
 
-      beginDates = selectedDates?.map((item) => {
-        return setHours(item, timeStart, timeEnd, 'begin');
-      });
+    const beginDates = isFullDay
+      ? selectedDates.map((item) => new Date(item).toISOString())
+      : selectedDates.map((item) => setHours(item, timeStart, timeEnd, 'begin'));
 
-      endDates = selectedDates?.map((item) => {
-        return setHours(item, timeStart, timeEnd, 'end');
+    const endDates = isFullDay
+      ? selectedDates.map((item) => new Date(item).toISOString())
+      : selectedDates.map((item) => setHours(item, timeStart, timeEnd, 'end'));
+
+    beginDates.forEach((item, index) => {
+      newEventData.push({
+        beginDate: item,
+        endDate: endDates[index],
+        status,
+        changePrice,
       });
-    }
+    });
+
+    return newEventData;
   }
 
   if (button === 'price') {
-    if (Number(priceUp) > 0 && Number(priceDown) === 0) {
+    const isPriceUp = Number(priceUp) > 0;
+    const isPriceDown = Number(priceDown) > 0;
+
+    if (isPriceUp && isPriceDown) return;
+    if (!isPriceUp && !isPriceDown) return;
+
+    let endTime = timeEnd;
+    if (timeStart === '00:00' && timeEnd === '00:00') {
+      endTime = '23:45';
+    }
+
+    if (isPriceUp) {
       status = CalendarStatusEnum.PRICE_UP;
       changePrice = Number(priceUp);
-
-      let endTime = timeEnd;
-      if (timeStart === '00:00' && timeEnd === '00:00') {
-        endTime = '23:45';
-      }
-      beginDates = selectedDates?.map((item) => {
-        return setHours(item, timeStart, endTime, 'begin');
-      });
-      endDates = selectedDates?.map((item) => {
-        return setHours(item, timeStart, endTime, 'end');
-      });
-    }
-    if (Number(priceUp) === 0 && Number(priceDown) > 0) {
+    } else {
       status = CalendarStatusEnum.PRICE_DOWN;
       changePrice = Number(priceDown);
+    }
 
-      let endTime: string = timeEnd;
-      if (timeStart === '00:00' && timeEnd === '00:00') {
-        endTime = '23:45';
-      }
+    const { beginDates, endDates } = generateDateRanges(timeStart, endTime);
 
-      beginDates = selectedDates?.map((item) => {
-        return setHours(item, timeStart, endTime, 'begin');
+    beginDates.forEach((item, index) => {
+      newEventData.push({
+        beginDate: item,
+        endDate: endDates[index],
+        status,
+        changePrice,
       });
-
-      endDates = selectedDates?.map((item) => {
-        return setHours(item, timeStart, endTime, 'end');
-      });
-    }
-    if (Number(priceUp) <= 0 && Number(priceDown) <= 0) {
-      return;
-    }
-    if (Number(priceUp) > 0 && Number(priceDown) > 0) {
-      return;
-    }
-  }
-  beginDates.forEach((item, index) => {
-    newEventData.push({
-      beginDate: item,
-      endDate: endDates[index],
-      status,
-      changePrice,
     });
-  });
-  return newEventData;
+
+    return newEventData;
+  }
 };

@@ -1,30 +1,30 @@
-import { useDispatch, useSelector } from "react-redux";
-import { AppState } from "../../../../../../store/store";
-import FilterForm from "../../../Shared/FilterForm/ui/FilterForm";
-import { useFilterRequestsMutation } from "../api/requestsApi";
+import { useSelector } from 'react-redux';
+import { AppState, useAppDispatch } from '../../../../../../store/store';
+import FilterForm from '../../../Shared/FilterForm/ui/FilterForm';
+import { useFilterRequestsMutation } from '../api/requestsApi';
 import {
   setIsRequestsFiltersApplied,
-  setFilteredRequests
+  setFilteredRequests,
 } from '../../../../../../store/CMS/cmsSlice';
 import * as Yup from 'yup';
-import { useCallback, useEffect, useState } from "react";
-import { addNotification } from "../../../../../../store/Notifications/notificationsSlice";
+import { useCallback, useEffect, useState } from 'react';
+import { addNotification } from '../../../../../../store/Notifications/notificationsSlice';
 
-type Props = {
+interface Props {
   page: number;
   rowsPerPage: number;
   phones?: string[];
-};
+}
 
 function RequestsFilterForm({ page, rowsPerPage, phones }: Props) {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [triggerFilter] = useFilterRequestsMutation();
 
   const isRequestsFiltersApplied = useSelector(
     (state: AppState) => state.CMS.isRequestsFiltersApplied,
   );
 
-  const options = phones.map((phone) => ({ value: phone, label: phone }));
+  const options = phones?.map((phone) => ({ value: phone, label: phone }));
 
   const filters = [
     { id: 1, name: 'name', label: 'Имя пользователя', type: 'text' },
@@ -53,7 +53,8 @@ function RequestsFilterForm({ page, rowsPerPage, phones }: Props) {
     dateOrderEnd: Yup.string(),
   };
 
-  const loadFilteredContracts = useCallback(async (filters) => {
+  const loadFilteredContracts = useCallback(
+    async (filters) => {
       try {
         const filterParams = {
           ...filters,

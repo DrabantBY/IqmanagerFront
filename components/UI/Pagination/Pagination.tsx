@@ -16,7 +16,6 @@ const Pagination = ({
   currentPage,
   handlePageChange,
 }: Props) => {
- 
   const totalPages = Math.ceil(totalSize / elemsPerPage);
 
   return (
@@ -28,7 +27,7 @@ const Pagination = ({
           'bg-white rounded-full flex items-center justify-center w-9 h-9',
           {
             'opacity-50 cursor-not-allowed': currentPage === 0,
-          }
+          },
         )}
       >
         <ArrowLeftIcon
@@ -63,7 +62,7 @@ const Pagination = ({
           'bg-white rounded-full flex items-center justify-center w-9 h-9',
           {
             'opacity-50 cursor-not-allowed': currentPage === totalPages - 1,
-          }
+          },
         )}
       >
         <ArrowRightIcon

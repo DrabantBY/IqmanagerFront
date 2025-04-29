@@ -5,24 +5,10 @@ import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/Language
 interface IEntry {
   name: string;
   alpha2: CountryCode;
-  // "alpha3": "AFG",
-  // "numeric": "004",
-  // "locales": [
-  //   "ps-AF",
-  //   "fa-AF",
-  //   "uz-Arab-AF"
-  // ],
   default_locale: 'ps-AF';
   currency: 'AFN';
-  // "currency_name": "Afghani",
   languages: LocalesEnum[];
-  // "capital": "Kabul",
   emoji: '🇦🇫';
-  // "emojiU": "U+1F1E6 U+1F1EB",
-  // "fips": "AF",
-  // "internet": "AF",
-  // "continent": "Asia",
-  // "region": "South Asia"
 }
 
 export default function handler(req, res) {
@@ -39,9 +25,15 @@ export default function handler(req, res) {
     data = [];
   }
 
-  const locales = data.find(
+  const foundEntry = data.find(
     (entry) => entry.alpha2.toLowerCase() === countryCode.toLowerCase(),
-  ).languages;
+  );
+
+  if (!foundEntry) {
+    return res.status(404).json({ error: 'Country not found' });
+  }
+
+  const locales = foundEntry.languages;
 
   res.status(200).json(locales);
 }

@@ -4,9 +4,7 @@ import { useRouter } from 'next/router';
 import React, { FC, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useWait } from '../../../../hooks/useWait';
-import {
-  useGetBasketQuery
-} from '../../../../store/api/iqmApi';
+import { useGetBasketQuery } from '../../../../store/api/iqmApi';
 import { AppState } from '../../../../store/store';
 
 import ErrorContainer from '../../../UI/Errors/ErrorContainer';
@@ -42,7 +40,7 @@ const PurchasedPhones: FC<Props> = ({ hasPaymentAdded }) => {
 
   const { data, isLoading, error, refetch } = useGetBasketQuery(
     {
-      ids: isLoggedIn ? null : basketIds,
+      ids: isLoggedIn ? undefined : basketIds,
       refetchToggle: refetchBasketToggle,
       orderStatuses: [
         OrderStatusEnum.WAITING_EXECUTION,
@@ -59,7 +57,7 @@ const PurchasedPhones: FC<Props> = ({ hasPaymentAdded }) => {
 
   const onCompletePayment = () => {
     refetch();
-  }
+  };
 
   const handlePageChange = (newPage: number) => {
     setCurrentPage(newPage);

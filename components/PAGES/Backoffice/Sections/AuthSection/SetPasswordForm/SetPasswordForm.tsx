@@ -9,7 +9,7 @@ const SetPasswordForm = () => {
   const { t } = useTranslation('modals');
   const validation = Yup.object().shape({
     oldPassword: Yup.string()
-      .min(8, null)
+      .min(8)
       // .matches(/[a-zA-Z]/)
       .required(t('field-required')),
     newPassword: Yup.string()
@@ -17,10 +17,10 @@ const SetPasswordForm = () => {
       // .matches(/[a-zA-Z]/)
       .required(t('field-required')),
     repeatNewPassword: Yup.string()
-      .min(8, null)
+      .min(8)
       .required(t('field-required'))
       // .matches(/[a-zA-Z]/)
-      .oneOf([Yup.ref('newPassword'), '', null], t('passwords-not-same')),
+      .oneOf([Yup.ref('newPassword'), ''], t('passwords-not-same')),
   });
   return (
     <>

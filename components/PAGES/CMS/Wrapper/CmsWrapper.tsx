@@ -16,24 +16,55 @@ import { CmsSectionsEnum } from '../../../../store/CMS/cmsSectionsEnum';
 import { AvatarDropdown } from '../../../Layout/AvatarDropdown/AvatarDropdown';
 
 // Dynamic imports for CMS sections
-const RequestsSection = dynamic(() => import('../Sections/RequestsSection/RequestsSection'));
-const ContractsSection = dynamic(() => import('../Sections/ContractsSection/ContractsSection'));
-const UsersSection = dynamic(() => import('../Sections/UsersSection/UsersSection'));
-const PromoSection = dynamic(() => import('../Sections/PromoSection/PromoSection'));
-const CMSCategoriesContainer = dynamic(() => import('../Sections/CategoriesSection/ui/CMSCategoriesContainer'));
-const BannersSection = dynamic(() => import('../Sections/BannersSection/BannersSection'));
-const TemplatesSection = dynamic(() => import('../Sections/TemplatesSection/TemplatesSection'));
-const ClientPaymentsSection = dynamic(() => import('../Sections/ClientPaymentsSection/ClientPaymentsSection'));
-const PerformerPaymentsSection = dynamic(() => import('../Sections/PerformersPaymentsSection/PerformerPaymentsSection'));
-const OrdersSection = dynamic(() => import('../Sections/OrdersSection/OrdersSection'));
-const AdminRulesSection = dynamic(() => import('../Sections/AdminRulesSection/AdminRulesSection'));
-const ModerationSection = dynamic(() => import('../Sections/ModerationSection/ModerationSection'));
-const RegionsSection = dynamic(() => import('../Sections/RegionsSection/RegionsSection'));
+const RequestsSection = dynamic(
+  () => import('../Sections/RequestsSection/RequestsSection'),
+);
+const ContractsSection = dynamic(
+  () => import('../Sections/ContractsSection/ContractsSection'),
+);
+const UsersSection = dynamic(
+  () => import('../Sections/UsersSection/UsersSection'),
+);
+const PromoSection = dynamic(
+  () => import('../Sections/PromoSection/PromoSection'),
+);
+const CMSCategoriesContainer = dynamic(
+  () => import('../Sections/CategoriesSection/ui/CMSCategoriesContainer'),
+);
+const BannersSection = dynamic(
+  () => import('../Sections/BannersSection/BannersSection'),
+);
+const TemplatesSection = dynamic(
+  () => import('../Sections/TemplatesSection/TemplatesSection'),
+);
+const ClientPaymentsSection = dynamic(
+  () => import('../Sections/ClientPaymentsSection/ClientPaymentsSection'),
+);
+const PerformerPaymentsSection = dynamic(
+  () =>
+    import('../Sections/PerformersPaymentsSection/PerformerPaymentsSection'),
+);
+const OrdersSection = dynamic(
+  () => import('../Sections/OrdersSection/OrdersSection'),
+);
+const AdminRulesSection = dynamic(
+  () => import('../Sections/AdminRulesSection/AdminRulesSection'),
+);
+const ModerationSection = dynamic(
+  () => import('../Sections/ModerationSection/ModerationSection'),
+);
+const RegionsSection = dynamic(
+  () => import('../Sections/RegionsSection/RegionsSection'),
+);
 const SEOSection = dynamic(() => import('../Sections/SEOSection/SEOSection'));
+
+const ServeysSection = dynamic(() => import('../Sections/ServeysSection/SurveysSection'));
 
 const CmsWrapper = () => {
   const theme = useTheme();
-  const cmsCurrentSection = useSelector((state: AppState) => state.CMS.currentSection);
+  const cmsCurrentSection = useSelector(
+    (state: AppState) => state.CMS.currentSection,
+  );
   const open = useSelector((state: AppState) => state.CMS.drawerOpen);
 
   const dispatch = useDispatch();
@@ -76,6 +107,8 @@ const CmsWrapper = () => {
         return <RegionsSection />;
       case CmsSectionsEnum.POSTS_SEO:
         return <SEOSection />;
+      case CmsSectionsEnum.SURVEYS:
+        return <ServeysSection />;
       default:
         return <></>;
     }

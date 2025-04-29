@@ -1,5 +1,8 @@
 import { performerApi } from '../../../../../../../../store/api/performerApi';
-import { PerformerData, PersonalPerformerData } from '../types/personalPerformerFormTypes';
+import {
+  PerformerData,
+  PersonalPerformerData,
+} from '../types/personalPerformerFormTypes';
 
 const personalPerformerFormApi = performerApi.injectEndpoints({
   endpoints: (build) => ({
@@ -25,5 +28,7 @@ const personalPerformerFormApi = performerApi.injectEndpoints({
   overrideExisting: true,
 });
 
-export const { useSendPersonalPerformerFormMutation, useGetPersonalPerformerDataQuery } =
-  personalPerformerFormApi;
+export const {
+  useSendPersonalPerformerFormMutation,
+  useGetPersonalPerformerDataQuery,
+} = personalPerformerFormApi;

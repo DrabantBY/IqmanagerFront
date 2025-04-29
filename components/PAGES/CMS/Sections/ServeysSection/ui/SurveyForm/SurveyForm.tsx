@@ -44,11 +44,16 @@ const SurveyForm: React.FC<SurveyFormProps> = ({ initialValues, onSubmit, readOn
     { value: 2, label: 'Несколько вариантов ответа' },
   ];
 
+  const noop = () => {
+    console.warn('Submit function was not provided to SurveyForm');
+  };
+  
+
   return (
     <Formik
       initialValues={initialValues}
       validationSchema={SurveySchema}
-      onSubmit={onSubmit || (() => {})}
+      onSubmit={onSubmit || noop}
     >
       {({ values, handleSubmit }) => (
         <Form onSubmit={handleSubmit} className="flex flex-col gap-6">

@@ -39,10 +39,10 @@ export const CardItem: FC<CardItemProps> = ({
           src={imageUrl}
           alt={title}
           fill
-          style={{
-            objectFit: 'contain',
-            objectPosition: layoutClassName === 'card-layout-center' ? 'center' : 'right',
-          }}
+          className={clsx(
+            'object-cover transition-transform duration-200',
+            layoutClassName === 'card-layout-center' ? 'object-center' : 'object-right'
+          )}
         />
         {badge && (
           <span

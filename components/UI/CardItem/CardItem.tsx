@@ -34,7 +34,7 @@ export const CardItem: FC<CardItemProps> = ({
       )}
       onClick={onClick}
     >
-      <div className={clsx('relative', imageClassName)}>
+      <div className={clsx('relative overflow-hidden', imageClassName)}>
         <Image
           src={imageUrl}
           alt={title}

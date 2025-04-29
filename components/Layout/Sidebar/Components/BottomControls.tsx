@@ -79,7 +79,7 @@ const BottomControls = () => {
           <div className="flex space-y-2 flex-col py-3 border-t">
             <button
               // style="PRIMARY"
-              title={t('sign-in')}
+              title={t('sign-in') || ''}
               onClick={handleLoginPerformerBtn}
               className="w-full px-5 py-[10px] flex justify-center bg-black text-white mb-3 rounded text-sm"
             >
@@ -87,7 +87,7 @@ const BottomControls = () => {
             </button>
             <button
               onClick={openPerformerRegistrationModal}
-              title={t('sign-up')}
+              title={t('sign-up') || ''}
               // style="TRANSPARENT"
               className="w-full px-5 py-[10px] flex justify-center bg-white text-blue-500 group-hover:text-blue-600 mb-3 rounded text-sm"
             >

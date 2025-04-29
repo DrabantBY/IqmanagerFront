@@ -13,9 +13,9 @@ interface SurveyFormProps {
   survey: Survey;
 }
 
+
 const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
   const dispatch = useAppDispatch();
-
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [answers, setAnswers] = useState<Record<number, number[]>>({});
@@ -25,7 +25,7 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
   const handleAnswerChange = (questionId: number, answerId: number, isSingle: boolean) => {
     setAnswers((prev) => {
       if (isSingle) {
-        return { ...prev, [questionId]: [answerId] }; // один выбранный ответ
+        return { ...prev, [questionId]: [answerId] };
       }
   
       const existing = prev[questionId] ?? [];
@@ -40,16 +40,16 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
-  
+    const phoneRegex = /^\+?[0-9\s\-()]{7,20}$/;
+    
     if (!name.trim()) {
       newErrors.name = 'Заполните имя';
     }
-  
     if (!phone.trim()) {
       newErrors.phone = 'Заполните телефон';
-    } else if (phone.length < 6) {
-      newErrors.phone = 'Неверный формат телефона, слишком короткий номер';
-    }
+    } else if (!phoneRegex.test(phone)) {
+      newErrors.phone = 'Введите корректный номер телефона';
+    }    
   
     survey.questions.forEach((question) => {
       if (question.isRequired && (!answers[question.id] || answers[question.id].length === 0)) {
@@ -132,7 +132,7 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
             </h3>
             <div className="flex flex-col gap-2">
               {question.answers.map((answer) => (
-                <label key={answer.id} className="flex items-center gap-2">
+                <label key={answer.id} className="grid grid-cols-[auto_1fr] gap-4 items-center">
                   <Input
                     type={question.questionType === 1 ? 'radio' : 'checkbox'}
                     name={`question-${question.id}`}
@@ -144,6 +144,13 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
                     inputClassname="cursor-pointer h-5 w-5"
                     formFieldClassname="flex items-center"
                   />
+                  {answer.image && (
+                    <img
+                      src={answer.image}
+                      alt={answer.answerText}
+                      className="w-12 h-12 object-cover rounded"
+                    />
+                  )}
                   <span className="text">{answer.answerText}</span>
                 </label>
               ))}

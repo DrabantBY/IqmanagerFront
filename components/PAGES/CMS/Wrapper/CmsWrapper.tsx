@@ -58,6 +58,8 @@ const RegionsSection = dynamic(
 );
 const SEOSection = dynamic(() => import('../Sections/SEOSection/SEOSection'));
 
+const ServeysSection = dynamic(() => import('../Sections/ServeysSection/SurveysSection'));
+
 const CmsWrapper = () => {
   const theme = useTheme();
   const cmsCurrentSection = useSelector(
@@ -105,6 +107,8 @@ const CmsWrapper = () => {
         return <RegionsSection />;
       case CmsSectionsEnum.POSTS_SEO:
         return <SEOSection />;
+      case CmsSectionsEnum.SURVEYS:
+        return <ServeysSection />;
       default:
         return <></>;
     }

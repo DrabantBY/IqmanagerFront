@@ -10,12 +10,14 @@ interface FormikSelectFieldProps {
   name: string;
   label: string;
   options: { value: string | number; label: string; disabled?: boolean }[];
+  disabled?: boolean;
 }
 
 const FormikSelectField: React.FC<FormikSelectFieldProps> = ({
   name,
   label,
   options,
+  disabled = false, 
 }) => {
   const [field, meta, helpers] = useField(name);
 
@@ -28,19 +30,20 @@ const FormikSelectField: React.FC<FormikSelectFieldProps> = ({
       fullWidth
       variant="outlined"
       error={meta.touched && !!meta.error}
+      disabled={disabled}
     >
       <InputLabel>{label}</InputLabel>
       <Select
         {...field}
         label={label}
         onChange={handleChange}
-        value={field.value || options[0].value}
+        value={field.value ?? ''}
       >
         {options.map((option) => (
           <MenuItem
             key={option.value}
             value={option.value}
-            disabled={option?.disabled ?? false}
+            disabled={option.disabled ?? false}
           >
             {option.label}
           </MenuItem>

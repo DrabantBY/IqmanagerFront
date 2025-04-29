@@ -7,4 +7,8 @@ export const headers = [
     id: 2,
     name: 'Название события',
   },
+  {
+    id: 3,
+    name: '',
+  },
 ];

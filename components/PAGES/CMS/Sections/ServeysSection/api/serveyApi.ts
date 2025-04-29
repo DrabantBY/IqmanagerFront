@@ -12,7 +12,13 @@ const cmsSurveyApi = cmsApi.injectEndpoints({
     }),
     getSurveysList: builder.query<Survey[], void>({
       query: () => ({
-        url: '/api/survey/list',
+        url: '/api/survey/',
+        method: 'GET',
+      }),
+    }),
+    getSurveyById: builder.query<Survey, number>({
+      query: (id) => ({
+        url: `/api/survey/${id}`,
         method: 'GET',
       }),
     }),
@@ -20,4 +26,8 @@ const cmsSurveyApi = cmsApi.injectEndpoints({
   overrideExisting: true,
 });
 
-export const { useCreateSurveyMutation, useGetSurveysListQuery } = cmsSurveyApi;
+export const {
+  useCreateSurveyMutation,
+  useGetSurveysListQuery,
+  useGetSurveyByIdQuery,
+} = cmsSurveyApi;

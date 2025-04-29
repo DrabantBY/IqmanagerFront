@@ -6,11 +6,19 @@ import SurveyRow from './ServeyRow/ServeyRow';
 import { headers } from '../model/headers';
 import { Survey } from '../model/types';
 import { useGetSurveysListQuery } from '../api/serveyApi';
+import { Button, Dialog, DialogContent, DialogTitle, IconButton } from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
+import CreateSurvey from './CreateSurvey/CreateSurvey';
+import ViewSurveyModal from './ViewSurveyModal/ViewSurveyModal';
 
 
 const SurveysListTable = () => {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
+  
+  const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+  const [isViewDialogOpen, setIsViewDialogOpen] = useState(false);
+  const [selectedSurveyId, setSelectedSurveyId] = useState<number | null>(null);
 
   const {
     data: surveys,
@@ -34,12 +42,39 @@ const SurveysListTable = () => {
     setPage(0);
   };
 
+  const handleOpenCreateDialog = () => {
+    setIsCreateDialogOpen(true);
+  };
+
+  const handleCloseCreateDialog = () => {
+    setIsCreateDialogOpen(false);
+  };
+
+  const handleOpenViewSurvey = (survey: Survey) => {
+    setSelectedSurveyId(survey.id);
+    setIsViewDialogOpen(true);
+  };
+  
+  const handleCloseViewSurvey = () => {
+    setSelectedSurveyId(null);
+    setIsViewDialogOpen(false);
+  };
+
   if (error) {
     return <ErorrComponent>Не удалось загрузить опросы</ErorrComponent>;
   }
 
   return (
     <>
+      <Button
+        variant="contained"
+        color="primary"
+        onClick={handleOpenCreateDialog}
+        className="mb-4"
+      >
+        Создать новый опрос
+      </Button>
+
       {isFetching ? (
         <LoaderSmall />
       ) : (
@@ -49,7 +84,12 @@ const SurveysListTable = () => {
           ariaLable="surveys table"
           labelRowsPerPage="Опросов на странице"
           rows={surveys ?? []}
-          renderRow={(survey) => <SurveyRow survey={survey as Survey} />}
+          renderRow={(survey) => (
+            <SurveyRow
+              survey={survey as Survey}
+              onViewSurvey={handleOpenViewSurvey}
+            />
+          )}
           emptyRows={0}
           rowsPerPage={rowsPerPage}
           page={page}
@@ -58,6 +98,40 @@ const SurveysListTable = () => {
           onPageChange={handleChangePage}
           onRowsPerPageChange={handleChangeRowsPerPage}
         />
+      )}
+
+      <Dialog
+        open={isCreateDialogOpen}
+        onClose={handleCloseCreateDialog}
+        fullWidth
+        maxWidth="md"
+      >
+        <DialogTitle>
+          Создать опрос
+          <IconButton
+            aria-label="close"
+            onClick={handleCloseCreateDialog}
+            sx={{
+              position: 'absolute',
+              right: 8,
+              top: 8,
+              color: (theme) => theme.palette.grey[500],
+            }}
+          >
+            <CloseIcon />
+          </IconButton>
+        </DialogTitle>
+        <DialogContent>
+          <CreateSurvey handleDialogClose={handleCloseCreateDialog} />
+        </DialogContent>
+      </Dialog>
+
+      {selectedSurveyId !== null && (
+          <ViewSurveyModal
+            open={isViewDialogOpen}
+            onClose={handleCloseViewSurvey}
+            surveyId={selectedSurveyId}
+          />
       )}
     </>
   );

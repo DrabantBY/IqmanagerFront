@@ -187,11 +187,20 @@ const ShowRequest = () => {
 
                 <Grid container spacing={1}>
                   <Grid size={12}>
-                    {data.comment && (
-                      <Typography variant="body1">
-                        <strong>Текст обращения:</strong> {data.comment}
-                      </Typography>
-                    )}
+                  {data.comment && (
+                    <Typography
+                      variant="body1"
+                      sx={{
+                        whiteSpace: 'pre-wrap', 
+                        wordBreak: 'break-word',
+                        mt: 2,
+                      }}
+                    >
+                      <strong>Текст обращения:</strong>{' '}
+                      {data.comment}
+                    </Typography>
+                  )}
+
                   </Grid>
 
                   {data.image && (

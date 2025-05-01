@@ -90,6 +90,8 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
     },
   );
 
+  console.log('postData', postData)
+
   const steps = useGetOrderFormSteps(
     postData,
     calendarData,

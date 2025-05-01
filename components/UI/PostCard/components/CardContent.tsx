@@ -77,7 +77,20 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
   return (
     <div className="relative animate-fadein w-full bg-white md:rounded-iqL sm:rounded-iqM flex md:flex-row md:items-stretch sm:flex-col sm:items-center md:gap-x-4 xl:gap-x-6 sm:gap-y-3 py-2 px-2">
       <>
-        <Link
+      <Link
+          href={linkURL}
+          className="w-[304px] shrink-0 h-[281px] overflow-hidden sm:rounded-iqM md:rounded-iqL"
+        >
+          <img
+            src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${data.zipImage}`}
+            alt={`${data.name} image`}
+            className="w-full h-full object-cover object-top sm:rounded-iqM md:rounded-iqL"
+          />
+        </Link>
+
+
+
+      {/* <Link
           href={linkURL}
           className="w-[304px] shrink-0 h-full sm:rounded-iqM md:rounded-iqL overflow-hidden"
         >
@@ -92,7 +105,8 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
             objectPosition="top"
             className="animate-fadein aspect-[304/281] sm:rounded-iqM md:rounded-iqL h-full w-full"
           />
-        </Link>
+        </Link> */}
+
         {/* BODY */}
         <div className="w-full flex flex-col gap-y-2 xl:pb-[6px] md:py-[10px] sm:py-0 sm:px-0 md:pr-[10px] lg:py-4 lg:pr-4">
           <div className="flex w-full flex-col gap-y-2 mb-2">

@@ -21,6 +21,7 @@ import { LoaderSmall } from '../../../../../../UI/Loaders/LoaderSmall';
 import { ADMIN_SERVER_BASE } from '../../../../../../../consts/url';
 import { Category } from '../../model/types/Category';
 import { useAppDispatch } from '../../../../../../../store/store';
+import FormicNumberField from 'components/PAGES/CMS/Shared/Formic/FormicNumberField';
 
 interface SelectedCategoryFormProps {
   category: Category;
@@ -98,6 +99,7 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
       blurImage: category?.blurImage || null,
       history: category?.history || null,
       isChild: category?.idParent > 0 || false,
+      serialNumber: category?.serialNumber ?? 0, 
     }),
     [category, selectedTemplate],
   );
@@ -110,7 +112,9 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
     const idCategoryDataChanged =
       values.categoryNames !== initialValues.categoryNames ||
       values.hidden !== initialValues.hidden ||
-      values.itsEnd !== initialValues.itsEnd;
+      values.itsEnd !== initialValues.itsEnd ||
+      values.serialNumber !== initialValues.serialNumber;
+  
 
     const isImageChanged = typeof image !== 'string';
     const isTemplateChanged = template !== initialValues.template;
@@ -250,6 +254,10 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
                   resetPreview={resetPreview}
                 />
               </div>
+            </div>
+            <div className="flex gap-x-2 justify-start">
+              <h5 className="w-2/5 shrink-0">Порядковый номер</h5>
+              <FormicNumberField name="serialNumber" />
             </div>
             <div className="flex gap-x-2 justify-start">
               <h5 className="w-2/5 shrink-0">Скрытая категория</h5>

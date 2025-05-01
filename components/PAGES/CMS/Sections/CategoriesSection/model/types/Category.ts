@@ -3,6 +3,7 @@ export interface Category {
   idParent: number;
   itsEnd: boolean;
   image: string;
+  serialNumber: number;
   blurImage: string | null;
   hidden: boolean;
   categoryNames: string;
@@ -29,4 +30,5 @@ export interface NewCategoryI {
   itsEnd: boolean;
   template?: null;
   id: number;
+  serialNumber: number;
 }

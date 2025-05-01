@@ -19,6 +19,7 @@ import FormikSelectField from '../../../../Shared/Formic/FormikSelectField';
 import { LoaderSmall } from '../../../../../../UI/Loaders/LoaderSmall';
 import { Category, NewCategoryI } from '../../model/types/Category';
 import { useAppDispatch } from '../../../../../../../store/store';
+import FormicNumberField from 'components/PAGES/CMS/Shared/Formic/FormicNumberField';
 
 interface Props {
   setSelectedCategory: (arg: null | Category) => void;
@@ -32,6 +33,7 @@ interface initialValuesType {
   image: File | null;
   template: number | null;
   idParent: number;
+  serialNumber: number; 
 }
 
 const initialValues: initialValuesType = {
@@ -42,6 +44,7 @@ const initialValues: initialValuesType = {
   image: null,
   template: null,
   idParent: 0,
+  serialNumber: 0,
 };
 
 const CategoryValidationSchema = Yup.object().shape({
@@ -49,6 +52,7 @@ const CategoryValidationSchema = Yup.object().shape({
   hidden: Yup.boolean(),
   itsEnd: Yup.boolean(),
   template: Yup.number().nullable(),
+  serialNumber: Yup.number().min(0, 'Не может быть отрицательным').required('Обязательное поле'),
 });
 
 const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
@@ -97,6 +101,7 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
       id: 0,
       image: null,
       template: null,
+      serialNumber: values.serialNumber,
     };
 
     try {
@@ -199,6 +204,10 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
             <div className="flex gap-x-2 justify-start">
               <h5 className="w-2/5 shrink-0">Скрытая категория</h5>
               <FormikCheckBoxField name="hidden" />
+            </div>
+            <div className="flex gap-x-2 justify-start">
+              <h5 className="w-2/5 shrink-0">Порядковый номер</h5>
+              <FormicNumberField name="serialNumber" />
             </div>
             <div className="flex gap-x-2 justify-start">
               <h5 className="w-2/5 shrink-0">Конечная категория</h5>

@@ -13,6 +13,7 @@ export interface Category {
   blurImage: string;
   hidden: boolean;
   history: string;
+  serialNumber: number;
 }
 
 interface CategoriesState {

@@ -9,6 +9,7 @@ import {
 } from '../../api/cmsCategoriesApi';
 import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
 import { useAppDispatch } from '../../../../../../../store/store';
+import { setOriginalNode } from 'typescript';
 
 const TemplateValidationSchema = Yup.object().shape({
   categoryNames: Yup.string().required('Обязательное поле'),
@@ -32,6 +33,7 @@ const CreateTemplate = ({ setCreateTemplateMode }: Props) => {
     hidden: true,
     itsEnd: true,
     blurImage: 'nonoon',
+    serialNumber: 0,
   };
 
   const onSubmit = async (values: typeof initialValues) => {

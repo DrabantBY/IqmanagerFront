@@ -20,6 +20,7 @@ const Categories = ({ seoData }: Props) => {
   const { loading, error, categoriesList } = useSelector(
     (state: AppState) => state.categories,
   );
+
   const { t } = useTranslation('common');
   useSelectUserLocation();
 

@@ -66,8 +66,7 @@ export const BannersSection = () => {
                     key={`carousel-photo-${index}`}
                     className="min-w-0 flex-[0_0_100%] relative select-none w-full aspect-[350/350] md:aspect-[900/371] xl:aspect-[1343/371] flex items-center md:rounded-iqL sm:rounded-iqM overflow-hidden"
                     style={{
-                      // backgroundImage: `url(${CLIENT_SERVER_BASE}/api/downloadImage?key=${banner.bannerBackgroundImage})`,
-                      backgroundImage: `url('/assets/redesigned/banners/png.png')`,
+                      backgroundImage: `url(${CLIENT_SERVER_BASE}/api/downloadImage?key=${banner.bannerBackgroundImage})`,
                       backgroundPosition: 'center',
                       backgroundRepeat: 'no-repeat',
                       backgroundSize: 'cover',

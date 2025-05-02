@@ -1,6 +1,18 @@
 import clsx from 'clsx';
 import Image from 'next/image';
 
+const logos = [
+  '/assets/redesigned/clients/kassir-logo.svg',
+  '/assets/redesigned/clients/kassir-logo.svg',
+  '/assets/redesigned/clients/kassir-logo.svg',
+  '/assets/redesigned/clients/fesco-logo.svg',
+  '/assets/redesigned/clients/fesco-logo.svg',
+  '/assets/redesigned/clients/fesco-logo.svg',
+  '/assets/redesigned/clients/third-logo.svg',
+  '/assets/redesigned/clients/third-logo.svg',
+  '/assets/redesigned/clients/third-logo.svg',
+];
+
 export const ParnersSection = () => {
   return (
     <section className={clsx('font-interTight text-white my-[200px]')}>
@@ -71,44 +83,21 @@ export const ParnersSection = () => {
             </div>
           </div> */}
           <div className="mx-auto grid grid-cols-3 grid-rows-3 gap-[15px] justify-center items-center mb-[30px]">
-            <div className="w-[230px] h-[95px] bg-iqBlueColor flex items-center justify-center rounded-[20px]">
-              ЛОГО
-              {/* <Image src="/assets/redesigned/clients/02.png" alt="logo" width={144} height={22} /> */}
-            </div>
-            <div className="w-[230px] h-[95px] bg-iqBlueColor flex items-center justify-center rounded-[20px]">
-            ЛОГО
-              {/* <Image src="/assets/redesigned/clients/02.png" alt="logo" width={144} height={22} /> */}
-            </div>
-            <div className="w-[230px] h-[95px] bg-iqBlueColor flex items-center justify-center rounded-[20px]">
-            ЛОГО
-              {/* <Image src="/assets/redesigned/clients/02.png" alt="logo" width={144} height={22} /> */}
-            </div>
-            <div className="w-[230px] h-[95px] bg-iqBlueColor flex items-center justify-center rounded-[20px]">
-            ЛОГО
-              {/* <Image src="/assets/redesigned/clients/02.png" alt="logo" width={144} height={22} /> */}
-            </div>
-            <div className="w-[230px] h-[95px] bg-iqBlueColor flex items-center justify-center rounded-[20px]">
-            ЛОГО
-              {/* <Image src="/assets/redesigned/clients/02.png" alt="logo" width={144} height={22} /> */}
-            </div>
-            <div className="w-[230px] h-[95px] bg-iqBlueColor flex items-center justify-center rounded-[20px]">
-            ЛОГО
-              {/* <Image src="/assets/redesigned/clients/02.png" alt="logo" width={144} height={22} /> */}
-            </div>
-            <div className="w-[230px] h-[95px] bg-iqBlueColor flex items-center justify-center rounded-[20px]">
-            ЛОГО
-              {/* <Image src="/assets/redesigned/clients/02.png" alt="logo" width={144} height={22} /> */}
-            </div>
-            <div className="w-[230px] h-[95px] bg-iqBlueColor flex items-center justify-center rounded-[20px]">
-            ЛОГО
-              {/* <Image src="/assets/redesigned/clients/02.png" alt="logo" width={144} height={22} /> */}
-            </div>
-            <div className="w-[230px] h-[95px] bg-iqBlueColor flex items-center justify-center rounded-[20px]">
-            ЛОГО
-              {/* <Image src="/assets/redesigned/clients/02.png" alt="logo" width={144} height={22} /> */}
-            </div>
+              {logos.map((src, index) => (
+                <div
+                  key={index}
+                  className="w-[230px] h-[95px] bg-iqBlueColor flex items-center justify-center rounded-[20px]"
+                >
+                  <Image
+                    src={src}
+                    alt={`client-logo-${index}`}
+                    width={144}
+                    height={22}
+                    className="object-contain max-w-[80%] max-h-[60%]"
+                  />
+                </div>
+              ))}
           </div>
-
         </div>
       </div>
     </section>

@@ -32,7 +32,7 @@ const SocialMedia = (props: Props) => {
   ];
 
   return (
-    <section className="flex flex-col justify-center items-center gap-[75px]">
+    <section className="flex flex-col justify-center items-center gap-[5vh]">
       <h3 className="mb-4 md:mb-5 text-[36px] text-white mt-[97px]">
         Оставайтесь в курсе новостей
       </h3>

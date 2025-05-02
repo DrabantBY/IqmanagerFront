@@ -17,12 +17,18 @@ const Footer = () => {
   const { t } = useTranslation<'footer'>('footer');
 
   return (
-    <footer className="footer__container w-full bg-iqBlueColor font-interTight font-semibold text-[20px] rounded-tl-iqL rounded-tr-iqL">
-        {/* Соцсети */}
+      <footer
+        className="footer__container w-full bg-iqBlueColor font-interTight font-semibold text-[20px] rounded-tl-iqL rounded-tr-iqL bg-no-repeat bg-cover bg-bottom"
+        style={{
+          backgroundImage: 'url("/assets/redesigned/footer/footer_bg.svg")',
+          backgroundPosition: 'bottom center',
+        }}
+      >   
+      {/* Соцсети */}
         <SocialMedia
           title={t('social-media')}
         />
-      <div className="footer__container flex items-center gap-[240px] pb-[115px] mt-[130px]">
+      <div className="footer__container flex items-center gap-[240px] md:gap-[10vw] pb-[10vh] mt-[10vh]">
         {/* Логотип */}
         <Link
           href="/"

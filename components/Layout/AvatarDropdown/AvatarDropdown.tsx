@@ -179,14 +179,14 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
         classNameTrigger={clsx(
           'flex shrink-0 rounded-full bg-white',
           'items-center justify-center cursor-pointer',
-          '2xl:h-10 2xl:w-10 h-9 w-9 transition-colors duration-200',
+          'h-[39px] w-[38px] transition-colors duration-200',
           'hover:bg-iqBlueColor',
           className
         )}
         trigger={<UserIcon 
-          width={20} 
-          height={20} 
-          className="stroke-iqBlueColor stroke-[2px] transition-colors duration-200"
+          width={25} 
+          height={25} 
+          className="text-iqBlueColor transition-colors duration-200"
           />}
         toggleGlobalDrawer={handleGlobalDrawer}
       >

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { StepCard } from '../../../../UI/StepCard/StepCard';
 import Image from 'next/image';
+import clsx from 'clsx';
 
 const buttons = [
   {
@@ -38,9 +39,9 @@ const buttons = [
 export const TemplatesSection = () => {
   return (
     <section
-      className="templates__container font-interTight text-white flex gap-[13px] mt-[20px]"
+      className="templates__container font-interTight text-white flex flex-col md:flex-row justify-between gap-[20px] md:gap-[13px] mt-[20px]"
     >
-      <div className='relative bg-iqBlueColor w-[530px] h-[450px] rounded-iqL overflow-hidden'>
+      <div className='hidden lg:block relative bg-iqBlueColor w-full h-auto rounded-iqL overflow-hidden'>
         <Image
           src={'/assets/redesigned/templates/patterns.svg'}
           alt={'patterns'}
@@ -48,8 +49,8 @@ export const TemplatesSection = () => {
           style={{ objectFit: 'cover' }}
         />
       </div>
-      <div className='bg-iqBlueColor w-[530px] h-450px] rounded-iqL p-[30px]'>
-      <p className='font-medium text-[33px]'>
+      <div className='bg-iqBlueColor w-auto h-auto md:w-[440px] lg:w-[530px] lg:h-[450px] rounded-iqL p-[30px] shrink-0'>
+      <p className='font-medium text-[18px] md:text-[33px]'>
           IQ Manager — это умный конструктор мероприятий. 
           Мы помогаем  быстро и удобно связаться с профессионалами среды и организовать событие на любой вкус! 
           Как это сделать? Смотри
@@ -60,25 +61,31 @@ export const TemplatesSection = () => {
                 target.scrollIntoView({ behavior: 'smooth' });
               }
             }}
-            className='ml-2 bg-iqAccentColor text-iqBlueColor w-[83px] h-[40px] inline-flex justify-center items-center rounded-iqXL py-[1px] px-[10px]'
+            className='ml-2 bg-iqAccentColor text-iqBlueColor w-[46px] h-[25px] md:w-[83px] md:h-[40px] inline-flex justify-center items-center rounded-iqXL py-[1px] px-[10px]'
           >
             тут
           </button>
         </p>
       </div>
-      <div className='flex flex-col gap-[16px] font-medium text-[33px] text-iqBlueColor'>
-        {buttons.map((button) => {
-          return (
-            <Link 
-              key={button.id}
-              href={button.href}
-              className='bg-iqAccentColor text-iqBlueColor text-center rounded-iqXL w-[263px] h-[62px] flex items-center justify-center'
-            >
+      <div
+          className="
+          grid gap-x-[12px] gap-y-[16px] justify-between
+          [grid-template-columns:repeat(auto-fit,minmax(160px,1fr))]
+          font-medium text-[20px] md:text-[33px] text-iqBlueColor
+          md:flex md:flex-col md:gap-[16px]
+        "
+      >
+        {buttons.map((button, index) => (
+          <Link
+            key={button.id}
+            href={button.href}
+            className={clsx(
+              'bg-iqAccentColor text-iqBlueColor text-center rounded-iqXL w-[167px] h-[35px] md:w-[263px] md:h-[62px] flex items-center justify-center justify-self-center',
+            )}
+          >
             {button.title}
-            </Link>
-          )
-        })}
-        
+          </Link>
+        ))}
       </div>
     </section>
   );

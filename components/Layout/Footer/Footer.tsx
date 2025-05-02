@@ -12,31 +12,47 @@ import Button from '../../UI/Buttons/Button';
 import FirstColumn from './Sections/FirstColumn';
 import Logo from '../../../public/assets/redesigned/logo/logo.svg';
 import SecondColumn from './Sections/SecondColumn';
+import { useEffect, useState } from 'react';
 
 const Footer = () => {
   const { t } = useTranslation<'footer'>('footer');
+  const [bgImage, setBgImage] = useState('/assets/redesigned/footer/footer_bg.svg');
+
+  useEffect(() => {
+    const handleResize = () => {
+      const isMobile = window.innerWidth < 750;
+      setBgImage(
+        isMobile
+          ? '/assets/redesigned/footer/footer-bg-sm.svg'
+          : '/assets/redesigned/footer/footer_bg.svg'
+      );
+    };
+
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   return (
       <footer
-        className="footer__container w-full bg-iqBlueColor font-interTight font-semibold text-[20px] rounded-tl-iqL rounded-tr-iqL bg-no-repeat bg-cover bg-bottom"
+        className="footer__container w-full bg-iqBlueColor font-interTight font-semibold text-[20px] rounded-tl-iqL rounded-tr-iqL bg-no-repeat bg-cover bg-top"
         style={{
-          backgroundImage: 'url("/assets/redesigned/footer/footer_bg.svg")',
-          backgroundPosition: 'bottom center',
+          backgroundImage: `url("${bgImage}")`,
         }}
-      >   
+      >
       {/* Соцсети */}
         <SocialMedia
           title={t('social-media')}
         />
-      <div className="footer__container flex items-center gap-[240px] md:gap-[10vw] pb-[10vh] mt-[10vh]">
+      <div className="footer__container flex flex-col-reverse md:flex-row items-center gap-[15px] md:gap-[70px] xl:gap-[240px] pb-[10vh] mt-[10vh]">
         {/* Логотип */}
         <Link
           href="/"
-          className="sm:row-start-3 sm:col-start-1 md:row-start-1 md:col-span-1 flex shrink-0 items-center cursor-pointer p-0 relative w-[300px] h-auto "
+          className="sm:row-start-3 sm:col-start-1 md:row-start-1 md:col-span-1 flex shrink-0 items-center cursor-pointer p-0 relative w-[88px] md:w-[300px] h-auto "
         >
             <Logo className="w-full h-auto text-white" />
         </Link>
-        <div className='flex gap-[100px] '>
+        <div className='flex gap-[30px] md:gap-[40px] xl:gap-[100px] text-[16px] md:text-[20px]'>
           <FirstColumn />
           <SecondColumn />
         </div>

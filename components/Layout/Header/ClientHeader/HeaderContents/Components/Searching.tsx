@@ -18,14 +18,14 @@ const Searching = () => {
       <div
         onClick={showSearchModal}
         className={clsx(
-          'text-[#0F18A7]  bg-white hidden relative cursor-pointer 2xl:h-10 2xl:w-10 h-9 w-9 rounded-full transition-colors duration-200 items-center justify-center',
+          'text-[#0F18A7]  bg-white hidden relative cursor-pointer h-[39px] w-[38px] transition-colors duration-200 items-center justify-center',
           st.link
         )}
       >
         <SearchIcon
-          width={20}
-          height={20}
-          className={clsx('stroke-[#0F18A7] stroke-[2px] transition-colors duration-200', st.parentSearch)}
+          width={25}
+          height={25}
+          className={clsx('text-iqBlueColor transition-colors duration-200', st.parentSearch)}
         />
       </div>
 
@@ -33,14 +33,14 @@ const Searching = () => {
       <div
         onClick={showSearchModal}
         className={clsx(
-          'text-[#0F18A7] group relative flex cursor-pointer 2xl:h-10 2xl:w-10 h-9 w-9 rounded-full bg-white transition-colors duration-200 items-center justify-center',
+          'text-[#0F18A7] group relative flex cursor-pointer h-[39px] w-[38px] rounded-full bg-white transition-colors duration-200 items-center justify-center',
           st.link
         )}
       >
         <SearchIcon
-          width={20}
-          height={20}
-          className={clsx('stroke-[#0F18A7] stroke-[2px] transition-colors duration-200', st.parentSearch)}
+          width={25}
+          height={25}
+          className={clsx('text-iqBlueColor transition-colors duration-200', st.parentSearch)}
         />
       </div>
     </>

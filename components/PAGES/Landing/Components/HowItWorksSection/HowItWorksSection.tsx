@@ -24,27 +24,24 @@ export const HowItWorksSection = () => {
       id="howItWorks"
       className="xl:py-[100px] md:py-[80px] sm:py-[48px] font-interTight text-iqBlueColor"
     >
-      <div className="partners__container flex justify-center items-center">
-        <div className="relative flex flex-col xl:gap-y-[48px] md:gap-y-[38px] sm:gap-y-[24px] bg-iqSectionBgColor w-[90vw] rounded-iqL p-[30px] overflow-hidden">
+      <div className="flex justify-center items-center md:px-[30px] lg:px-[40px] xl:px-[50px]">
+        <div className="relative flex flex-col xl:gap-y-[48px] md:gap-y-[38px] sm:gap-y-[24px] bg-iqSectionBgColor w-[100vw] md:w-[90vw] md:rounded-iqL p-[30px] overflow-hidden">
           <div
-            className="absolute top-0 right-0 h-full pointer-events-none"
-            style={{
-              backgroundImage:
-                'url("/assets/redesigned/howItWorks/howItWorks-bg.svg")',
-              backgroundRepeat: 'no-repeat',
-              backgroundPosition: 'right top',
-              backgroundSize: 'auto 100%',
-              width: '100%',
-            }}
+              className="
+              hidden md:block
+              absolute top-0 right-0 h-full w-full pointer-events-none
+              bg-[url('/assets/redesigned/howItWorks/howItWorks-bg.svg')]
+              bg-no-repeat bg-right-top bg-[auto_100%]
+            "
           ></div>
 
-          <h2 className="text-[50px] font-bold z-10">Как это работает?</h2>
+          <h2 className="text-[30px] md:text-[50px] font-bold z-10">Как это работает?</h2>
           <div className="flex flex-col items-center gap-2 w-full z-10">
             {steps.map((step, index) => (
               <div key={step.number} className="w-full flex flex-col items-start">
                 <StepCard step={step} />
                 {index !== steps.length - 1 && (
-                  <div className="w-full h-[2px] bg-iqLightBlueColor my-[24px] rounded-full"></div>
+                  <div className="w-full h-[1px] md:h-[2px] bg-iqLightBlueColor my-[10px] md:my-[24px] rounded-full"></div>
                 )}
               </div>
             ))}

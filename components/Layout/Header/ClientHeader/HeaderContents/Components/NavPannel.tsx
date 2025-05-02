@@ -36,7 +36,7 @@ const NavPannel = () => {
   };
 
   return (
-    <nav className="text-[20px] leading-[24px] text-iqBlueColor flex w-full h-full font-semibold font-interTight md:order-none sm:order-1 sm:justify-between">
+    <nav className="text-[15px] lg:text-[20px] lg:leading-[24px] text-iqBlueColor font-semibold font-interTight  flex w-full h-full md:order-none sm:order-1 sm:justify-between">
       <Link
         href="/categories"
         className={clsx(
@@ -67,7 +67,7 @@ const NavPannel = () => {
       <button
         onClick={handleRequest}
         className={clsx(
-          'w-[206px] h-[35px] cursor-pointer transition-all duration-200 bg-iqGreenColor flex justify-center items-center rounded-iqXL',
+          'w-[150px] h-[25px] lg:w-[206px] lg:h-[35px] cursor-pointer transition-all duration-200 bg-iqGreenColor flex justify-center items-center rounded-iqXL',
         )}
       >
         решите за меня :)

@@ -34,7 +34,7 @@ module.exports = {
     },
     screens: {
       '2xl': '1350px',
-      xl: '1170px',
+      xl: '1235px',
       lg: '990px',
       md: '750px',
       sm: '350px',

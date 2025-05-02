@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import { useDeviceDetect } from 'hooks/useDeviceDetect';
 import Image from 'next/image';
 
 const logos = [
@@ -14,10 +15,13 @@ const logos = [
 ];
 
 export const ParnersSection = () => {
+  const isMobile = useDeviceDetect();
+  const MOBILE_CARDS_AMOUNT = 8;
+
   return (
-    <section className={clsx('font-interTight text-white my-[200px]')}>
+    <section className={clsx('font-interTight text-white my-[40px] md:my-[200px]')}>
       <div className="partners__container flex justify-center items-center">
-        <div className="flex flex-col xl:gap-y-[48px] md:gap-y-[38px] sm:gap-y-[24px] bg-iqLightBlueColor w-[70vw] rounded-iqL p-[30px]">
+        <div className="flex flex-col xl:gap-y-[48px] md:gap-y-[38px] sm:gap-y-[24px] bg-iqLightBlueColor w-full xl:w-[70vw] rounded-iqL p-[30px]">
           {/* <h2 className="title mx-auto text-center xl:max-w-[872px] lg:max-w-[680px] md:max-w-[720px] sm:max-w-[320px]">
             Наши партнеры
           </h2>
@@ -50,7 +54,7 @@ export const ParnersSection = () => {
               />
             </div>
           </div> */}
-          <h2 className="font-bold text-[50px] text-center">
+          <h2 className="font-bold text-[30px] md:text-[50px] text-center">
             Наши клиенты
           </h2>
           {/* <div className="flex items-center justify-center xl:gap-x-6 lg:gap-x-5 md:gap-x-6 sm:gap-x-[10px] flex-wrap">
@@ -82,21 +86,30 @@ export const ParnersSection = () => {
               />
             </div>
           </div> */}
-          <div className="mx-auto grid grid-cols-3 grid-rows-3 gap-[15px] justify-center items-center mb-[30px]">
-              {logos.map((src, index) => (
-                <div
-                  key={index}
-                  className="w-[230px] h-[95px] bg-iqBlueColor flex items-center justify-center rounded-[20px]"
-                >
-                  <Image
-                    src={src}
-                    alt={`client-logo-${index}`}
-                    width={144}
-                    height={22}
-                    className="object-contain max-w-[80%] max-h-[60%]"
-                  />
-                </div>
-              ))}
+          <div
+                className="
+                grid gap-[15px] mb-[30px]
+                grid-cols-2
+                sm:grid-cols-2
+                md:grid-cols-3
+                xl:grid-cols-3
+                w-full max-w-[1000px] mx-auto
+              "
+          >
+            {(isMobile ? logos.slice(0, MOBILE_CARDS_AMOUNT) : logos).map((src, index) => (
+              <div
+                key={index}
+                className="w-[136px] h-[53px] justify-self-center xl:w-[230px] xl:h-[95px] bg-iqBlueColor flex items-center justify-center rounded-[20px]"
+              >
+                <Image
+                  src={src}
+                  alt={`client-logo-${index}`}
+                  width={144}
+                  height={22}
+                  className="object-contain max-w-[80%] max-h-[60%]"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </div>

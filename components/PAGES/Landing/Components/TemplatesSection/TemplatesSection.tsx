@@ -55,16 +55,19 @@ export const TemplatesSection = () => {
           Мы помогаем  быстро и удобно связаться с профессионалами среды и организовать событие на любой вкус! 
           Как это сделать? Смотри
           <button
-            onClick={() => {
-              const target = document.getElementById('howItWorks');
-              if (target) {
-                target.scrollIntoView({ behavior: 'smooth' });
-              }
-            }}
-            className='ml-2 bg-iqAccentColor text-iqBlueColor w-[46px] h-[25px] md:w-[83px] md:h-[40px] inline-flex justify-center items-center rounded-iqXL py-[1px] px-[10px]'
-          >
-            тут
-          </button>
+              onClick={() => {
+                const target = document.getElementById('howItWorks');
+                if (target) {
+                  target.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
+              className="ml-2 w-[46px] h-[25px] md:w-[83px] md:h-[40px] inline-flex justify-center items-center rounded-iqXL py-[1px] px-[10px] 
+                        bg-iqAccentColor text-iqBlueColor 
+                        hover:bg-iqLightBlueColor hover:text-white 
+                        transition-colors duration-300"
+            >
+              тут
+            </button>
         </p>
       </div>
       <div
@@ -80,8 +83,12 @@ export const TemplatesSection = () => {
             key={button.id}
             href={button.href}
             className={clsx(
-              'bg-iqAccentColor text-iqBlueColor text-center rounded-iqXL w-[167px] h-[35px] md:w-[263px] md:h-[62px] flex items-center justify-center justify-self-center',
+              'bg-iqAccentColor text-iqBlueColor hover:bg-iqBlueColor hover:text-iqAccentColor',
+              'text-center rounded-iqXL w-[167px] h-[35px] md:w-[263px] md:h-[62px]',
+              'flex items-center justify-center justify-self-center',
+              'transition-colors duration-300'
             )}
+            
           >
             {button.title}
           </Link>

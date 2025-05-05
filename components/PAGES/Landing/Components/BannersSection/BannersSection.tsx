@@ -76,15 +76,18 @@ export const BannersSection = () => {
                       {banner.title}
                     </h2>
                     {banner.linkPresence && banner.linkAddress && (
-                      <div className="h-[40px] px-[19px] py-9px flex justify-center items-center absolute left-1/2 translate-x-[-50%] bottom-[50px] md:bottom-[25px] md:left-[50px] md:translate-x-0 bg-iqBlueColor rounded-iqM text-[20px] font-medium">
+                      <div
+                        className={clsx(
+                          'h-[40px] px-[19px] py-[9px] flex justify-center items-center absolute left-1/2 translate-x-[-50%] bottom-[50px] md:bottom-[25px] md:left-[50px] md:translate-x-0',
+                          'bg-iqBlueColor text-white font-medium text-[20px] rounded-iqM',
+                          'transition-colors duration-300 hover:bg-iqAccentColor hover:text-iqBlueColor'
+                        )}
+                      >
                         <a
                           href={banner.linkAddress}
-                          className="subtitle text-white font-bold"
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={(e) =>
-                            handleBannerLinkClick(e, banner.linkAddress)
-                          }
+                          onClick={(e) => handleBannerLinkClick(e, banner.linkAddress)}
                         >
                           {banner.linkInscription}
                         </a>

@@ -25,7 +25,7 @@ const Searching = () => {
         <SearchIcon
           width={25}
           height={25}
-          className={clsx('text-iqBlueColor transition-colors duration-200', st.parentSearch)}
+          className={clsx('text-iqBlueColor  hover:text-iqAccentColor transition-colors duration-200', st.parentSearch)}
         />
       </div>
 
@@ -40,7 +40,7 @@ const Searching = () => {
         <SearchIcon
           width={25}
           height={25}
-          className={clsx('text-iqBlueColor transition-colors duration-200', st.parentSearch)}
+          className={clsx('text-iqBlueColor  hover:text-iqAccentColor transition-colors duration-200', st.parentSearch)}
         />
       </div>
     </>

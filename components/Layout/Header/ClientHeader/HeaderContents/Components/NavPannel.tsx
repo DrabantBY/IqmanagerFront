@@ -36,7 +36,7 @@ const NavPannel = () => {
   };
 
   return (
-    <nav className="text-[15px] lg:text-[20px] lg:leading-[24px] text-iqBlueColor font-semibold font-interTight  flex w-full h-full md:order-none sm:order-1 sm:justify-between">
+    <nav className="text-[15px] lg:text-[20px] lg:leading-[24px] text-iqBlueColor duration-300  font-semibold font-interTight  flex w-full h-full md:order-none sm:order-1 sm:justify-between">
       <Link
         href="/categories"
         className={clsx(
@@ -44,7 +44,7 @@ const NavPannel = () => {
             'border-opacity-100': router.asPath === '/categories',
             'border-opacity-0': router.asPath !== '/categories',
           },
-          'cursor-pointer transition-all duration-200'
+          'cursor-pointer transition-all duration-200 hover:text-iqAccentColor'
         )}
       >
         каталог
@@ -57,7 +57,7 @@ const NavPannel = () => {
             'border-opacity-100': router.asPath === '/project-history',
             'border-opacity-0': router.asPath !== '/project-history',
           },
-          'cursor-pointer transition-all duration-200'
+          'cursor-pointer transition-all duration-200  hover:text-iqAccentColor'
         )}
       >
         о нас
@@ -67,7 +67,7 @@ const NavPannel = () => {
       <button
         onClick={handleRequest}
         className={clsx(
-          'w-[150px] h-[25px] lg:w-[206px] lg:h-[35px] cursor-pointer transition-all duration-200 bg-iqGreenColor flex justify-center items-center rounded-iqXL',
+          'w-[150px] h-[25px] lg:w-[206px] lg:h-[35px] cursor-pointer transition-all duration-200 bg-iqGreenColor hover:bg-iqBlueColor hover:text-iqAccentColor text-iqBlueColor flex justify-center items-center rounded-iqXL',
         )}
       >
         решите за меня :)
@@ -92,7 +92,7 @@ const NavPannel = () => {
             'border-opacity-100': router.asPath === '/contacts',
             'border-opacity-0': router.asPath !== '/contacts',
           },
-          'cursor-pointer transition-all duration-200'
+          'cursor-pointer transition-all duration-200  hover:text-iqAccentColor'
         )}
       >
         контакты

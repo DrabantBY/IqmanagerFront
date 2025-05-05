@@ -186,7 +186,7 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
         trigger={<UserIcon 
           width={25} 
           height={25} 
-          className="text-iqBlueColor transition-colors duration-200"
+          className="text-iqBlueColor transition-colors duration-200  hover:text-iqAccentColor"
           />}
         toggleGlobalDrawer={handleGlobalDrawer}
       >
@@ -199,7 +199,7 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
       items={avatarItems}
       direction="bottomL"
       trigger={
-        <UserIcon width={20} height={20} className="stroke-iqBlueColor stroke-[2px] transition-colors duration-200" />
+        <UserIcon width={20} height={20} className="stroke-iqBlueColor stroke-[2px] transition-colors duration-200  hover:text-iqAccentColor" />
       }
     />
   );

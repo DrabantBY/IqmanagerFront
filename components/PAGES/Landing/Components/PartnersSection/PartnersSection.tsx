@@ -19,7 +19,7 @@ export const ParnersSection = () => {
   const MOBILE_CARDS_AMOUNT = 8;
 
   return (
-    <section className={clsx('font-interTight text-white my-[40px] md:my-[200px]')}>
+    <section className={clsx('font-interTight text-white my-[40px] md:my-[100px]')}>
       <div className="partners__container flex justify-center items-center">
         <div className="flex flex-col xl:gap-y-[48px] md:gap-y-[38px] sm:gap-y-[24px] bg-iqLightBlueColor w-full xl:w-[70vw] rounded-iqL p-[30px]">
           {/* <h2 className="title mx-auto text-center xl:max-w-[872px] lg:max-w-[680px] md:max-w-[720px] sm:max-w-[320px]">

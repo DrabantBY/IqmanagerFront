@@ -25,7 +25,7 @@ export const HowItWorksSection = () => {
       className="xl:py-[100px] md:py-[80px] sm:py-[48px] font-interTight text-iqBlueColor"
     >
       <div className="flex justify-center items-center md:px-[30px] lg:px-[40px] xl:px-[50px]">
-        <div className="relative flex flex-col xl:gap-y-[48px] md:gap-y-[38px] sm:gap-y-[24px] bg-iqSectionBgColor w-[100vw] md:w-[90vw] md:rounded-iqL p-[30px] overflow-hidden">
+        <div className="relative flex flex-col xl:gap-y-[48px] md:gap-y-[38px] sm:gap-y-[24px] bg-iqSectionBgColor w-[100vw] md:w-[90vw] md:rounded-iqL p-[30px] overflow-hidden max-w-[1400px]">
           <div
               className="
               hidden md:block

@@ -14,7 +14,7 @@ export const PopularStarsSection = () => {
 
   return (
     <section className="popularCategories__container font-interTight font-medium flex flex-col gap-[25px] mt-[40px] md:mt-[120px]">
-        <div className="flex items-center justify-center gap-[15px]">
+        <div className="flex items-center justify-center md:justify-start gap-[15px]">
           <h2
             className="inline-block text-[30px] md:text-[50px] font-bold text-iqBlueColor leading-none w-auto"
           >
@@ -47,7 +47,7 @@ export const PopularStarsSection = () => {
       </div>
       <Link
         href={'/#'}
-        className="hidden md:flex bg-iqBlueColor text-white w-[171px] h-[40px] flex justify-center items-center rounded-iqM text-[20px] font-medium"
+        className="hidden md:flex bg-iqBlueColor hover:bg-iqLightBlueColor transition-colors duration-300 text-white w-[171px] h-[40px] flex justify-center items-center rounded-iqM text-[20px] font-medium"
       >
         смотреть все
       </Link>

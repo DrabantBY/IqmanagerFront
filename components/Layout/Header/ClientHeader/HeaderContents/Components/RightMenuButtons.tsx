@@ -25,7 +25,7 @@ const RightMenuButtons = () => {
         >
           <HeartIcon
             className={clsx(
-              'text-iqBlueColor transition-colors duration-200 shrink-0',
+              'text-iqBlueColor transition-colors duration-200 shrink-0  hover:text-iqAccentColor',
               st.parent,
             )}
             width={25}
@@ -58,7 +58,7 @@ const RightMenuButtons = () => {
         >
           <ShoppingCart
             className={clsx(
-              'text-iqBlueColor transition-colors duration-200 shrink-0',
+              'text-iqBlueColor transition-colors duration-200 shrink-0  hover:text-iqAccentColor',
               st.parentCart,
             )}
             width={25}

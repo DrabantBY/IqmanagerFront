@@ -1,15 +1,8 @@
-// todo : refactor all buttons into a single component
 import React, { ReactNode } from 'react';
 import LoaderAbsolute from '../Loaders/LoaderAbsolute';
 import clsx from 'clsx';
 
-type ButtonStylesTypes =
-  | 'FANCY'
-  | 'PRIMARY'
-  | 'TRANSPARENT'
-  | 'GHOST'
-  | 'ERROR';
-
+type ButtonStylesTypes = 'FANCY' | 'PRIMARY' | 'TRANSPARENT' | 'GHOST' | 'ERROR';
 type ButtonSizeTypes = 'S' | 'M' | 'L' | 'XL' | 'XXL';
 
 interface Props {
@@ -25,8 +18,45 @@ interface Props {
   fullwidth?: boolean;
   className?: string;
 }
+
+const styleMap = {
+  base: 'group transition-colors',
+
+  PRIMARY: {
+    container:
+      'btn-primary bg-iqBlueColor text-white hover:bg-iqLightBlueColor',
+    text: 'text-white',
+    hoverText: '',
+  },
+
+  FANCY: {
+    container:
+      'btn-secondary bg-iqBlueColor text-iqAccentColor hover:bg-iqAccentColor hover:text-iqBlueColor',
+    text: 'text-iqAccentColor group-hover:text-iqBlueColor',
+    hoverText: '',
+  },
+
+  TRANSPARENT: {
+    container: 'btn-white',
+    text: 'bg-iqGradient text-transparent bg-clip-text',
+    hoverText: '',
+  },
+
+  GHOST: {
+    container: 'btn-white',
+    text: 'bg-iqGradient text-transparent bg-clip-text',
+    hoverText: '',
+  },
+
+  ERROR: {
+    container: 'btn-error px-[24px] py-[8px]',
+    text: 'text-iqRed xl:text-lg sm:text-sm',
+    hoverText: '',
+  },
+};
+
 const Button = ({
-  type,
+  type = 'button',
   style,
   title,
   children,
@@ -38,6 +68,8 @@ const Button = ({
   fullwidth = false,
   className,
 }: Props) => {
+  const currentStyle = styleMap[style];
+
   return (
     <button
       type={type}
@@ -45,15 +77,15 @@ const Button = ({
       onClick={onClick}
       className={clsx(
         overwriteBtnStyle,
+        currentStyle.container,
         {
-          'pointer-events-none disabled:bg-white disabled:text-iqGray bg-none':
+          // Disabled states
+          'pointer-events-none disabled:bg-white disabled:text-iqGray':
             disabled && style === 'PRIMARY',
-          'pointer-events-none disabled:bg-iqGray disabled:text-iqDarkGray bg-none':
+          'pointer-events-none disabled:bg-iqGray disabled:text-iqDarkGray':
             (disabled && style === 'FANCY') || (disabled && style === 'GHOST'),
-          'btn-primary group': style === 'PRIMARY',
-          'btn-secondary group': style === 'FANCY',
-          'btn-white group': style === 'GHOST',
-          'btn-error group px-[24px] py-[8px]': style === 'ERROR',
+
+          // Sizes
           'w-10': size === 'S' && !fullwidth,
           'w-[102px]': size === 'M' && !fullwidth,
           'w-[127px]': size === 'L' && !fullwidth,
@@ -61,14 +93,15 @@ const Button = ({
           'w-auto': size === 'XXL' && !fullwidth,
           'w-full': fullwidth,
         },
-        'group',
-        className,
-      )}      
+        styleMap.base,
+        className
+      )}
     >
-      {style === 'FANCY' && <div className="btnOverlay"></div>}
-      {style === 'PRIMARY' && <div className="btnOverlayPrimary"></div>}
+      {(style === 'FANCY' || style === 'PRIMARY') && (
+        <div className={style === 'FANCY' ? 'btnOverlay' : 'btnOverlayPrimary'}></div>
+      )}
+
       <div className="w-full relative z-20 h-full flex items-center justify-center">
-        {/* TEXT AND ICONS */}
         {isLoading && (
           <LoaderAbsolute
             size="sm"
@@ -79,31 +112,19 @@ const Button = ({
             }
           />
         )}
-        <div
-          className={clsx(
-            {
-              'opacity-0': isLoading,
-              'opacity-100': !isLoading,
-            },
-            'h-auto w-auto',
-          )}
-        >
+
+        <div className={clsx({ 'opacity-0': isLoading, 'opacity-100': !isLoading }, 'h-auto w-auto')}>
           {children}
         </div>
+
         <span
           className={clsx(
             {
               'opacity-0': isLoading,
               'opacity-100': !isLoading,
-              'text-white':
-                (style === 'FANCY' || style === 'PRIMARY') && !disabled,
-              'md:text-lg sm:text-sm font-bold text-center group-hover:bg-iqGradient group-hover:text-transparent group-hover:bg-clip-text transition-all':
-                style === 'FANCY' || style === 'PRIMARY',
-              'bg-iqGradient text-transparent bg-clip-text xl:text-lg sm:text-sm':
-                style === 'TRANSPARENT' || style === 'GHOST',
-              'text-iqRed xl:text-lg sm:text-sm': style === 'ERROR',
             },
-            'transition-all z-20 relative font-bold text-lg',
+            currentStyle.text,
+            'z-20 relative font-bold text-lg text-center md:text-lg sm:text-sm transition-all'
           )}
         >
           {title}

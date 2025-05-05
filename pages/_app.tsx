@@ -39,7 +39,7 @@ const App = ({ Component, ...rest }: AppProps) => {
     <>
       <Provider store={store}>
         <Head>
-          <title>IQManager</title>
+          {/* <title>IQManager</title>
           <link
             rel="apple-touch-icon"
             sizes="180x180"
@@ -68,7 +68,6 @@ const App = ({ Component, ...rest }: AppProps) => {
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <meta name="mailru-domain" content="Kdc8pMBetWn81u0d" />
 
-          {/* FAVICON */}
           <link rel="shortcut icon" href="/favicon.ico" />
           <link rel="icon" sizes="16x16 32x32 64x64" href="/favicon.ico" />
           <link
@@ -109,7 +108,40 @@ const App = ({ Component, ...rest }: AppProps) => {
           />
           <meta name="msapplication-TileColor" content="#FFFFFF" />
           <meta name="msapplication-TileImage" content="/favicon-144.png" />
-          <meta name="msapplication-config" content="/browserconfig.xml" />
+          <meta name="msapplication-config" content="/browserconfig.xml" /> */}
+           {/* Apple Touch Icon */}
+            <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+            
+            {/* Light theme */}
+            <link rel="icon" href="/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
+            
+            {/* Dark theme */}
+            <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+
+            {/* Fallbacks */}
+            <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 64x64" />
+            <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+            <link rel="shortcut icon" href="/favicon.ico" />
+
+            {/* PNG Fallbacks (если вдруг нужны старым браузерам) */}
+            <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+            <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+            <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+
+            {/* Web Manifest */}
+            <link rel="manifest" href="/site.webmanifest" />
+
+            {/* Windows Tile */}
+            <meta name="msapplication-TileColor" content="#ffffff" />
+            <meta name="msapplication-TileImage" content="/favicon-144.png" />
+
+            {/* Mobile Title */}
+            <meta name="apple-mobile-web-app-title" content="IQManager" />
+
+            {/* Common Meta */}
+            <meta charSet="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <meta name="web_author" content="IQmanager" />
         </Head>
 
         <YMaps

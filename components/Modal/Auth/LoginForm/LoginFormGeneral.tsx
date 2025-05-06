@@ -136,10 +136,10 @@ const LoginFormGeneral = () => {
           ? `${PERFORMER_SERVER_BASE}`
           : `${ADMIN_SERVER_BASE}`;
     const username =
-          selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER'
-            ? values.phone
-            : values.login?.trim() ?? '';
-        
+      selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER'
+        ? values.phone
+        : (values.login?.trim() ?? '');
+
     try {
       if ((values.phone || values.login) && values.password) {
         const res = await fetch(`${base}/api/authenticate`, {

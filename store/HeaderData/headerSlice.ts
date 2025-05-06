@@ -143,14 +143,15 @@ export const headerSlice = createSlice({
 
   extraReducers: (builder) => {
     builder.addCase(HYDRATE, (state, action) => {
-      const incoming = (action as any).payload?.header as HeaderDataState | undefined;
+      const incoming = (action as any).payload?.header as
+        | HeaderDataState
+        | undefined;
       if (!incoming) return;
       if (state.isLoggedIn) return;
       if (!incoming.isLoggedIn) return;
       return { ...state, ...incoming };
     });
-  }
-  
+  },
 });
 
 interface HeaderApiData {
@@ -275,15 +276,13 @@ export const fetchHeaderData =
         }),
       );
 
-      const baseUrl =
-      Array.isArray(role)
+      const baseUrl = Array.isArray(role)
         ? ADMIN_SERVER_BASE
         : role === 'ROLE_USER'
           ? CLIENT_SERVER_BASE
           : role === 'ROLE_PERFORMER'
             ? PERFORMER_SERVER_BASE
-            : CLIENT_SERVER_BASE;   
-    
+            : CLIENT_SERVER_BASE;
 
       const res = await fetch(`${baseUrl}/api/header`, {
         method: 'GET',
@@ -346,11 +345,10 @@ export const fetchHeaderData =
       if (!isServer) {
         const favorites = getLsFavoritesIds() ?? [];
         const basket = getLSBasketIds() ?? [];
-        
+
         dispatch(setFavoritesIds(favorites));
         dispatch(setBasketIds(basket));
       }
-      
     }
   };
 
@@ -394,7 +392,6 @@ export interface HeaderDataState {
   loading: boolean;
   error: string | null;
 }
-
 
 export interface ISetHeader {
   payload: HeaderDataState;

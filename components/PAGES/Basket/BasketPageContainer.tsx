@@ -66,8 +66,8 @@ const BasketPageContainer = () => {
           description: result.description,
           orderElementId: result.metadata.order_id.toString(),
           paidInterest: result.income_amount?.value
-          ? parseInt(result.income_amount.value)
-          : 0,        
+            ? parseInt(result.income_amount.value)
+            : 0,
           payDate: result.created_at,
           paymentMethod: result.payment_method.type,
           paymentStatus: result.status,
@@ -75,8 +75,8 @@ const BasketPageContainer = () => {
           isTest: result.test,
           transactionId: result.id,
           refundedAmount: result.refunded_amount?.value
-          ? parseInt(result.refunded_amount.value)
-          : 0,        
+            ? parseInt(result.refunded_amount.value)
+            : 0,
         };
         await addPayment(dataToSend);
         hasPaymentBeenSent.current = true;

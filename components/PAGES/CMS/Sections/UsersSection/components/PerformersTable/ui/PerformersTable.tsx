@@ -34,12 +34,14 @@ const PerformersTable: React.FC = () => {
   const allPerformers = serverPerformersResponse?.performer || [];
   const allPerformersSize = serverPerformersResponse?.size || 0;
 
-  const performers = isPerformerFiltersApplied && filteredPerformers
-    ? filteredPerformers.performer || []
-    : allPerformers;
-  const totalPerformersSize = isPerformerFiltersApplied && filteredPerformers
-    ? filteredPerformers.size || 0
-    : allPerformersSize;
+  const performers =
+    isPerformerFiltersApplied && filteredPerformers
+      ? filteredPerformers.performer || []
+      : allPerformers;
+  const totalPerformersSize =
+    isPerformerFiltersApplied && filteredPerformers
+      ? filteredPerformers.size || 0
+      : allPerformersSize;
 
   const handleChangePage = (
     event: React.MouseEvent<HTMLButtonElement> | null,

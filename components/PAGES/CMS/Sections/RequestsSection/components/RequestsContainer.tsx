@@ -40,20 +40,19 @@ const RequestsContainer = () => {
     <ErorrComponent>Произошла ошибка при загрузке заявок</ErorrComponent>;
   }
 
-
   const allRequests = serverRequestsResponse?.requests || [];
   const safeFilteredRequests = filteredRequests ?? { size: 0, requests: [] };
 
   const totalRequestsSize = isRequestsFiltersApplied
     ? safeFilteredRequests.size
-    : serverRequestsResponse?.size ?? 0;
-  
+    : (serverRequestsResponse?.size ?? 0);
+
   const requests = isRequestsFiltersApplied
     ? safeFilteredRequests.requests
     : allRequests;
-  
-  const phones = serverRequestsResponse?.requests.map((request) => request.phone) || [];
 
+  const phones =
+    serverRequestsResponse?.requests.map((request) => request.phone) || [];
 
   const handleChangePage = (
     event: React.MouseEvent<HTMLButtonElement> | null,

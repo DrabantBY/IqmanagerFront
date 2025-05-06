@@ -21,10 +21,12 @@ const DateSelectionForm = ({
     (state: AppState) => state.selectedEvent.id,
   );
 
-  const { data: calendarDataByPostId } =
-    useGetCalendarDataByIdQuery(selectedEventId ?? 0, {
+  const { data: calendarDataByPostId } = useGetCalendarDataByIdQuery(
+    selectedEventId ?? 0,
+    {
       skip: !selectedEventId,
-    });
+    },
+  );
 
   // const isPerformerBusy = (date: DateType) => {
   //   const selectedDate = new Date(
@@ -46,7 +48,8 @@ const DateSelectionForm = ({
   // };
 
   const isPerformerBusy = (date: DateType) => {
-    if (date.date === null || date.month === null || date.year === null) return false;
+    if (date.date === null || date.month === null || date.year === null)
+      return false;
     const selectedDate = new Date(date.year, date.month, date.date);
     const selectedDateString = selectedDate.toISOString().split('T')[0];
 
@@ -162,7 +165,7 @@ const DateSelectionForm = ({
           {month.map((week, index) => (
             <div key={`week-${index}`} className="grid grid-cols-7">
               {week.map((date, index) => {
-                  const isSelected =
+                const isSelected =
                   date.year !== null &&
                   date.month !== null &&
                   date.date !== null &&
@@ -236,11 +239,7 @@ export const getWeekdaysByLocale = (
   const res: string[] = [];
 
   thirdWeek.forEach((day) => {
-    if (
-      day.year !== null &&
-      day.month !== null &&
-      day.date !== null
-    ) {
+    if (day.year !== null && day.month !== null && day.date !== null) {
       const date = new Date(day.year, day.month, day.date);
       const str = date.toLocaleString(loc, { weekday: 'short' });
       res.push(toTitleCase(str));
@@ -286,15 +285,17 @@ export const generateMonth = (year: number, month: number): DateType[][] => {
 
   // divide the days into weeks by 7
   const perWeek = 7;
-  const weeks: DateType[][] = days.reduce<DateType[][]>((resultArray, item, index) => {
-    const chunkIndex = Math.floor(index / perWeek);
-    if (!resultArray[chunkIndex]) {
-      resultArray[chunkIndex] = [];
-    }
-    resultArray[chunkIndex].push(item);
-    return resultArray;
-  }, []);
-  
+  const weeks: DateType[][] = days.reduce<DateType[][]>(
+    (resultArray, item, index) => {
+      const chunkIndex = Math.floor(index / perWeek);
+      if (!resultArray[chunkIndex]) {
+        resultArray[chunkIndex] = [];
+      }
+      resultArray[chunkIndex].push(item);
+      return resultArray;
+    },
+    [],
+  );
 
   return weeks;
 };

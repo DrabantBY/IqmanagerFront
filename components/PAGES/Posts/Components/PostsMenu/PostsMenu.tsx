@@ -62,7 +62,6 @@ const PostsMenu = ({
       setShowMobileMenu(false);
     }
   }, [width, setShowMobileMenu]);
-  
 
   return (
     <div className="flex flex-col gap-y-2">

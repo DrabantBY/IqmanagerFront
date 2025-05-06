@@ -108,7 +108,10 @@ const DefaultButton = ({
   );
 };
 
-export const shouldTranslateIntoRussian = (text: string | undefined, threshold = 0.5) => {
+export const shouldTranslateIntoRussian = (
+  text: string | undefined,
+  threshold = 0.5,
+) => {
   if (!text) return false;
 
   const russianLetters = 'абвгдеёжзийклмнопрстуфхцчщэюя';
@@ -121,7 +124,6 @@ export const shouldTranslateIntoRussian = (text: string | undefined, threshold =
   const nonRussianRatio = nonRussianLettersCount / text.length;
   return nonRussianRatio > threshold;
 };
-
 
 interface ITranslationResponse {
   data: {

@@ -93,11 +93,11 @@
   .btn-fancy {
     @apply relative z-10 px-[24px] py-[8px] rounded-iqM text-iqAccentColor bg-iqBlueColor transition-colors font-bold text-center;
   }
-  
+
   .btn-fancy:hover {
     @apply bg-iqAccentColor text-iqBlueColor;
   }
-  
+
   .error-field {
     @apply w-full animate-fadein bg-transparent h-auto p-2 text-iqRed text-left my-1 text-sm;
   }
@@ -393,7 +393,6 @@ select[multiple] option:hover {
   font-weight: 100 900;
   font-style: italic;
 }
-
 
 @font-face {
   font-family: 'Qanelas';

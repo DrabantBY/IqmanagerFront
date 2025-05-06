@@ -80,15 +80,17 @@ export const BannersSection = () => {
                         className={clsx(
                           'min-h-[40px] px-[19px] py-[9px] flex justify-center items-center absolute left-1/2 translate-x-[-50%] bottom-[50px] md:bottom-[25px] md:left-[50px] md:translate-x-0',
                           'bg-iqBlueColor text-white text-center font-medium text-[20px] rounded-iqM',
-                          'transition-colors duration-300 hover:bg-iqAccentColor hover:text-iqBlueColor'
+                          'transition-colors duration-300 hover:bg-iqAccentColor hover:text-iqBlueColor',
                         )}
                       >
                         <a
-                          className='leading-none'
+                          className="leading-none"
                           href={banner.linkAddress}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={(e) => handleBannerLinkClick(e, banner.linkAddress)}
+                          onClick={(e) =>
+                            handleBannerLinkClick(e, banner.linkAddress)
+                          }
                         >
                           {banner.linkInscription}
                         </a>
@@ -99,21 +101,20 @@ export const BannersSection = () => {
               </div>
             </div>
 
-              {/* Dots */}
-              <div className="flex absolute bottom-[25px] w-full items-center justify-center gap-x-[6px] max-w-[350px] overflow-hidden">
-                {banners.map((_, index) => (
-                  <button
-                    key={`dot-${index}`}
-                    onClick={() => emblaApi?.scrollTo(index)}
-                    className={clsx(
-                      'w-[12px] h-[12px] rounded-full cursor-pointer transition-colors duration-300 hover:bg-iqAccentColor',
-                      index === currentBanner ? 'bg-iqBlueColor' : 'bg-white'
-                    )}
-                  />
-                ))}
-              </div>
+            {/* Dots */}
+            <div className="flex absolute bottom-[25px] w-full items-center justify-center gap-x-[6px] max-w-[350px] overflow-hidden">
+              {banners.map((_, index) => (
+                <button
+                  key={`dot-${index}`}
+                  onClick={() => emblaApi?.scrollTo(index)}
+                  className={clsx(
+                    'w-[12px] h-[12px] rounded-full cursor-pointer transition-colors duration-300 hover:bg-iqAccentColor',
+                    index === currentBanner ? 'bg-iqBlueColor' : 'bg-white',
+                  )}
+                />
+              ))}
+            </div>
 
-          
             <button
               className="hidden md:block absolute left-[12px] top-1/2 -translate-y-1/2 z-10 text-white"
               onClick={() => emblaApi?.scrollPrev()}

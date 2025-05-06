@@ -2,7 +2,10 @@ import { performerApi } from '../../../store/api/performerApi';
 
 const videoApiPerformer = performerApi.injectEndpoints({
   endpoints: (build) => ({
-    uploadVideo: build.mutation<void, { postId: number; file: File; preview?: File }>({
+    uploadVideo: build.mutation<
+      void,
+      { postId: number; file: File; preview?: File }
+    >({
       query: ({ postId, file, preview }) => {
         const formData = new FormData();
         formData.append('postId', String(postId));
@@ -16,7 +19,7 @@ const videoApiPerformer = performerApi.injectEndpoints({
           body: formData,
         };
       },
-    }),    
+    }),
     deleteVideo: build.mutation<void, { key: string; postId: number }>({
       query: ({ key, postId }) => ({
         url: `/api/video?key=${key}&postId=${postId}`,

@@ -2,7 +2,12 @@ import React, { ReactNode } from 'react';
 import LoaderAbsolute from '../Loaders/LoaderAbsolute';
 import clsx from 'clsx';
 
-type ButtonStylesTypes = 'FANCY' | 'PRIMARY' | 'TRANSPARENT' | 'GHOST' | 'ERROR';
+type ButtonStylesTypes =
+  | 'FANCY'
+  | 'PRIMARY'
+  | 'TRANSPARENT'
+  | 'GHOST'
+  | 'ERROR';
 type ButtonSizeTypes = 'S' | 'M' | 'L' | 'XL' | 'XXL';
 
 interface Props {
@@ -94,7 +99,7 @@ const Button = ({
           'w-full': fullwidth,
         },
         styleMap.base,
-        className
+        className,
       )}
     >
       {/* {(style === 'FANCY' || style === 'PRIMARY') && (
@@ -113,7 +118,12 @@ const Button = ({
           />
         )}
 
-        <div className={clsx({ 'opacity-0': isLoading, 'opacity-100': !isLoading }, 'h-auto w-auto')}>
+        <div
+          className={clsx(
+            { 'opacity-0': isLoading, 'opacity-100': !isLoading },
+            'h-auto w-auto',
+          )}
+        >
           {children}
         </div>
 
@@ -124,7 +134,7 @@ const Button = ({
               'opacity-100': !isLoading,
             },
             !disabled && currentStyle.text,
-            'z-20 relative font-bold text-lg text-center md:text-lg sm:text-sm transition-all'
+            'z-20 relative font-bold text-lg text-center md:text-lg sm:text-sm transition-all',
           )}
         >
           {title}

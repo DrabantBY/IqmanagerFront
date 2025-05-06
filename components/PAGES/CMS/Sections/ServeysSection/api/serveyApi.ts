@@ -25,7 +25,10 @@ const cmsSurveyApi = cmsApi.injectEndpoints({
       }),
     }),
 
-    updateSurvey: builder.mutation<Survey, { id: number; dto: EditSurveyRequest }>({
+    updateSurvey: builder.mutation<
+      Survey,
+      { id: number; dto: EditSurveyRequest }
+    >({
       query: ({ id, dto }) => ({
         url: `/api/survey/update/${id}`,
         method: 'PUT',
@@ -85,7 +88,6 @@ const cmsSurveyApi = cmsApi.injectEndpoints({
   }),
   overrideExisting: true,
 });
-
 
 export const {
   useCreateSurveyMutation,

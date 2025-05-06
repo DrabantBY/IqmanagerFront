@@ -67,21 +67,24 @@ export const mapDatesToStatusClassName = (
   if (date.year === null || date.month === null || date.date === null) {
     return '';
   }
-  
-  const dateStr = new Date(date.year, date.month, date.date).toLocaleDateString();
-  
+
+  const dateStr = new Date(
+    date.year,
+    date.month,
+    date.date,
+  ).toLocaleDateString();
+
   const isDateWithStatus = dates
     ?.map((item: { date: string; status: CalendarDayStatus }) => item.date)
     .includes(new Date(date.year, date.month, date.date).toLocaleDateString());
-    
-    const status = isDateWithStatus
-    ? dates.find(
+
+  const status = isDateWithStatus
+    ? (dates.find(
         (item) =>
           item.date ===
           new Date(date.year!, date.month!, date.date!).toLocaleDateString(),
-      )?.status ?? ''
+      )?.status ?? '')
     : '';
-  
 
   switch (status) {
     case 'Выходной':

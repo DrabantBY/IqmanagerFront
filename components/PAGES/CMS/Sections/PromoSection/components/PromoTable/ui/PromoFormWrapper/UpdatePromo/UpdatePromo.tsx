@@ -155,7 +155,7 @@ function UpdatePromo({ promoId, handleDialogClose }: UpdatePromoProps) {
 
   return (
     <article className="bg-white rounded-sm p-5">
-     {isLoading || !promo ? (
+      {isLoading || !promo ? (
         <LoaderMain />
       ) : (
         <PromoForm

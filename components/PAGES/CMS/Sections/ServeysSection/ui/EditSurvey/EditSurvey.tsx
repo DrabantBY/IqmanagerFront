@@ -1,4 +1,10 @@
-import { useDeleteAnswerImageMutation, useDeleteSurveyImageMutation, useGetSurveyByIdQuery, useUpdateSurveyMutation, useUploadSurveyImageMutation } from '../../api/serveyApi';
+import {
+  useDeleteAnswerImageMutation,
+  useDeleteSurveyImageMutation,
+  useGetSurveyByIdQuery,
+  useUpdateSurveyMutation,
+  useUploadSurveyImageMutation,
+} from '../../api/serveyApi';
 import { Dialog, DialogTitle, DialogContent, IconButton } from '@mui/material';
 import { EditSurveyRequest, Survey } from '../../model/types';
 import { CloseIcon } from 'components/UI/Icons';
@@ -16,9 +22,17 @@ interface EditSurveyModalProps {
   surveyId: number;
 }
 
-
-const EditSurveyModal: FC<EditSurveyModalProps> = ({ open, onClose, surveyId }) => {
-  const { data: survey, isLoading, error, refetch } = useGetSurveyByIdQuery(surveyId, { skip: !open });
+const EditSurveyModal: FC<EditSurveyModalProps> = ({
+  open,
+  onClose,
+  surveyId,
+}) => {
+  const {
+    data: survey,
+    isLoading,
+    error,
+    refetch,
+  } = useGetSurveyByIdQuery(surveyId, { skip: !open });
   const [updateSurvey] = useUpdateSurveyMutation();
   const dispatch = useAppDispatch();
   const [uploadSurveyImage] = useUploadSurveyImageMutation();
@@ -28,10 +42,9 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({ open, onClose, surveyId }) 
   const [deletedAnswerImages, setDeletedAnswerImages] = useState<number[]>([]);
   const [deletedMainImage, setDeletedMainImage] = useState(false);
 
-
   const initialValues = useMemo<EditSurveyRequest | undefined>(() => {
     if (!survey) return undefined;
-  
+
     return {
       id: survey.id,
       eventType: survey.eventType,
@@ -49,12 +62,11 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({ open, onClose, surveyId }) 
       questionsToDelete: [],
     };
   }, [survey]);
-  
 
   const handleSubmit = async (values: EditSurveyRequest) => {
     try {
       const promises: Promise<any>[] = [];
-  
+
       const dto: EditSurveyRequest = {
         ...values,
         image: typeof values.image === 'string' ? values.image : undefined,
@@ -69,73 +81,91 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({ open, onClose, surveyId }) 
           })),
         })),
       };
-  
+
       const res = await updateSurvey({ id: values.id, dto }).unwrap();
-  
+
       if (Array.isArray(values.image)) {
-        promises.push(uploadSurveyImage({ id: values.id, image: values.image[0] }));
+        promises.push(
+          uploadSurveyImage({ id: values.id, image: values.image[0] }),
+        );
       }
-  
+
       values.questions.forEach((question, qIndex) => {
         question.answers.forEach((answer, aIndex) => {
           if (Array.isArray(answer.image)) {
-            const updatedAnswerId = res.questions?.[qIndex]?.answers?.[aIndex]?.id;
+            const updatedAnswerId =
+              res.questions?.[qIndex]?.answers?.[aIndex]?.id;
             if (updatedAnswerId) {
-              promises.push(uploadAnswerImage({ id: updatedAnswerId, image: answer.image[0] }));
+              promises.push(
+                uploadAnswerImage({
+                  id: updatedAnswerId,
+                  image: answer.image[0],
+                }),
+              );
             }
           }
         });
       });
 
-      if(deletedAnswerImages.length > 0){
+      if (deletedAnswerImages.length > 0) {
         deletedAnswerImages.forEach((imageId) => {
-          promises.push(deleteAnswerImage({id: imageId}));
+          promises.push(deleteAnswerImage({ id: imageId }));
         });
       }
 
-      if(deletedMainImage && res.image){
-        promises.push(deleteMainImage({id: values.id}));
+      if (deletedMainImage && res.image) {
+        promises.push(deleteMainImage({ id: values.id }));
       }
-  
+
       await Promise.all(promises);
       refetch();
-      dispatch(addNotification({ message: 'Опрос успешно обновлён', styles: 'SUCCESS' }));
+      dispatch(
+        addNotification({
+          message: 'Опрос успешно обновлён',
+          styles: 'SUCCESS',
+        }),
+      );
       onClose();
     } catch (e: any) {
       console.error('Ошибка при обновлении опроса', e);
-      dispatch(addNotification({ message: 'Возникла ошибка при обновлении опроса', styles: 'ERROR' }));
+      dispatch(
+        addNotification({
+          message: 'Возникла ошибка при обновлении опроса',
+          styles: 'ERROR',
+        }),
+      );
     }
   };
-  
-  
-  
-  
-  
-  
+
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="md">
       <DialogTitle>
         Редактировать опрос
-        <IconButton onClick={onClose} sx={{ position: 'absolute', right: 8, top: 8 }}>
+        <IconButton
+          onClick={onClose}
+          sx={{ position: 'absolute', right: 8, top: 8 }}
+        >
           <CloseIcon />
         </IconButton>
       </DialogTitle>
       <DialogContent>
-        {isLoading && <LoaderSmall/>}
+        {isLoading && <LoaderSmall />}
         {error && <ErorrComponent>Не удалось загрузить опрос</ErorrComponent>}
         {initialValues && (
           <SurveyForm
-          initialValues={initialValues}
-          onSubmit={handleSubmit}
-          deletedMainImage={deletedMainImage}
-          deletedAnswerImages={deletedAnswerImages}
-          onToggleMainImage={(isDeleted) => setDeletedMainImage(!isDeleted)}
-          onToggleAnswerImage={(answerId, isDeleted) => {
-            setDeletedAnswerImages(prev =>
-              isDeleted ? prev.filter(id => id !== answerId) : [...prev, answerId]
-            );
-          }}
-        />        
+            initialValues={initialValues}
+            onSubmit={handleSubmit}
+            deletedMainImage={deletedMainImage}
+            deletedAnswerImages={deletedAnswerImages}
+            onToggleMainImage={(isDeleted) => setDeletedMainImage(!isDeleted)}
+            onToggleAnswerImage={(answerId, isDeleted) => {
+              setDeletedAnswerImages((prev) =>
+                isDeleted
+                  ? prev.filter((id) => id !== answerId)
+                  : [...prev, answerId],
+              );
+            }}
+          />
         )}
       </DialogContent>
     </Dialog>

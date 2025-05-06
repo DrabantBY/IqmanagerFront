@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { HYDRATE } from 'next-redux-wrapper';
-import type { AnyAction } from 'redux'; 
+import type { AnyAction } from 'redux';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
 import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
 import { Category } from '../Categories/categoriesSlice';
@@ -30,7 +30,5 @@ export const categoriesApi = createApi({
   }),
 });
 
-export const {
-  useGetAllCategoriesQuery,
-  useGetHomeCategoriesQuery,
-} = categoriesApi;
+export const { useGetAllCategoriesQuery, useGetHomeCategoriesQuery } =
+  categoriesApi;

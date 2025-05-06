@@ -13,8 +13,16 @@ interface ViewSurveyModalProps {
   surveyId: number;
 }
 
-const ViewSurveyModal: FC<ViewSurveyModalProps> = ({ open, onClose, surveyId }) => {
-  const { data: survey, isLoading, error } = useGetSurveyByIdQuery(surveyId, {
+const ViewSurveyModal: FC<ViewSurveyModalProps> = ({
+  open,
+  onClose,
+  surveyId,
+}) => {
+  const {
+    data: survey,
+    isLoading,
+    error,
+  } = useGetSurveyByIdQuery(surveyId, {
     skip: !open,
   });
 
@@ -41,7 +49,12 @@ const ViewSurveyModal: FC<ViewSurveyModalProps> = ({ open, onClose, surveyId }) 
         <IconButton
           aria-label="close"
           onClick={onClose}
-          sx={{ position: 'absolute', right: 8, top: 8, color: (theme) => theme.palette.grey[500] }}
+          sx={{
+            position: 'absolute',
+            right: 8,
+            top: 8,
+            color: (theme) => theme.palette.grey[500],
+          }}
         >
           <CloseIcon />
         </IconButton>
@@ -49,9 +62,7 @@ const ViewSurveyModal: FC<ViewSurveyModalProps> = ({ open, onClose, surveyId }) 
       <DialogContent>
         {isLoading && <LoaderMain />}
         {error && <ErorrComponent>Не удалось загрузить опрос</ErorrComponent>}
-        {initialValues && (
-          <SurveyForm initialValues={initialValues} readOnly />
-        )}
+        {initialValues && <SurveyForm initialValues={initialValues} readOnly />}
       </DialogContent>
     </Dialog>
   );

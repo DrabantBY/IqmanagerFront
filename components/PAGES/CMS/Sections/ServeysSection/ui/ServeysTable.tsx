@@ -6,17 +6,22 @@ import SurveyRow from './ServeyRow/ServeyRow';
 import { headers } from '../model/headers';
 import { Survey } from '../model/types';
 import { useGetSurveysListQuery } from '../api/serveyApi';
-import { Button, Dialog, DialogContent, DialogTitle, IconButton } from '@mui/material';
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  IconButton,
+} from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import CreateSurvey from './CreateSurvey/CreateSurvey';
 import ViewSurveyModal from './ViewSurveyModal/ViewSurveyModal';
 import EditSurveyModal from './EditSurvey/EditSurvey';
 
-
 const SurveysListTable = () => {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
-  
+
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [selectedSurveyId, setSelectedSurveyId] = useState<number | null>(null);
@@ -25,7 +30,7 @@ const SurveysListTable = () => {
     data: surveys,
     error,
     isFetching,
-    refetch
+    refetch,
   } = useGetSurveysListQuery(undefined, {
     refetchOnMountOrArgChange: true,
   });
@@ -56,7 +61,7 @@ const SurveysListTable = () => {
     setSelectedSurveyId(survey.id);
     setIsEditDialogOpen(true);
   };
-  
+
   const handleCloseEditSurvey = () => {
     setSelectedSurveyId(null);
     setIsEditDialogOpen(false);
@@ -130,11 +135,11 @@ const SurveysListTable = () => {
       </Dialog>
 
       {selectedSurveyId !== null && (
-          <EditSurveyModal
-            open={isEditDialogOpen}
-            onClose={handleCloseEditSurvey}
-            surveyId={selectedSurveyId}
-          />
+        <EditSurveyModal
+          open={isEditDialogOpen}
+          onClose={handleCloseEditSurvey}
+          surveyId={selectedSurveyId}
+        />
       )}
     </>
   );

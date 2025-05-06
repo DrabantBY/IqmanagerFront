@@ -109,39 +109,68 @@ const App = ({ Component, ...rest }: AppProps) => {
           <meta name="msapplication-TileColor" content="#FFFFFF" />
           <meta name="msapplication-TileImage" content="/favicon-144.png" />
           <meta name="msapplication-config" content="/browserconfig.xml" /> */}
-           {/* Apple Touch Icon */}
-            <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-            
-            {/* Light theme */}
-            <link rel="icon" href="/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
-            
-            {/* Dark theme */}
-            <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+          {/* Apple Touch Icon */}
+          <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="/apple-touch-icon.png"
+          />
 
-            {/* Fallbacks */}
-            <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 64x64" />
-            <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-            <link rel="shortcut icon" href="/favicon.ico" />
+          {/* Light theme */}
+          <link
+            rel="icon"
+            href="/favicon-light.svg"
+            type="image/svg+xml"
+            media="(prefers-color-scheme: light)"
+          />
 
-            {/* PNG Fallbacks (если вдруг нужны старым браузерам) */}
-            <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-            <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-            <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+          {/* Dark theme */}
+          <link
+            rel="icon"
+            href="/favicon-dark.svg"
+            type="image/svg+xml"
+            media="(prefers-color-scheme: dark)"
+          />
 
-            {/* Web Manifest */}
-            <link rel="manifest" href="/site.webmanifest" />
+          {/* Fallbacks */}
+          <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 64x64" />
+          <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+          <link rel="shortcut icon" href="/favicon.ico" />
 
-            {/* Windows Tile */}
-            <meta name="msapplication-TileColor" content="#ffffff" />
-            <meta name="msapplication-TileImage" content="/favicon-144.png" />
+          {/* PNG Fallbacks (если вдруг нужны старым браузерам) */}
+          <link
+            rel="icon"
+            type="image/png"
+            sizes="16x16"
+            href="/favicon-16x16.png"
+          />
+          <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="/favicon-32x32.png"
+          />
+          <link
+            rel="icon"
+            type="image/png"
+            sizes="96x96"
+            href="/favicon-96x96.png"
+          />
 
-            {/* Mobile Title */}
-            <meta name="apple-mobile-web-app-title" content="IQManager" />
+          {/* Web Manifest */}
+          <link rel="manifest" href="/site.webmanifest" />
 
-            {/* Common Meta */}
-            <meta charSet="UTF-8" />
-            <meta name="viewport" content="width=device-width, initial-scale=1" />
-            <meta name="web_author" content="IQmanager" />
+          {/* Windows Tile */}
+          <meta name="msapplication-TileColor" content="#ffffff" />
+          <meta name="msapplication-TileImage" content="/favicon-144.png" />
+
+          {/* Mobile Title */}
+          <meta name="apple-mobile-web-app-title" content="IQManager" />
+
+          {/* Common Meta */}
+          <meta charSet="UTF-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta name="web_author" content="IQmanager" />
         </Head>
 
         <YMaps
@@ -215,4 +244,3 @@ class ErrorBoundary extends React.Component<
     return this.props.children;
   }
 }
-

@@ -112,16 +112,18 @@ const BottomControls = () => {
           onClick={handleLogout}
         />
       )}
-      {userRole && Array.isArray(userRole) && userRole.includes('SUPER_ADMIN') && (
-        <div className="pt-3 border-t">
-          <button
-            onClick={handleCMS}
-            className="w-full px-5 py-[10px] flex justify-center bg-black text-white mb-3 rounded text-sm"
-          >
-            Admin page
-          </button>
-        </div>
-      )}
+      {userRole &&
+        Array.isArray(userRole) &&
+        userRole.includes('SUPER_ADMIN') && (
+          <div className="pt-3 border-t">
+            <button
+              onClick={handleCMS}
+              className="w-full px-5 py-[10px] flex justify-center bg-black text-white mb-3 rounded text-sm"
+            >
+              Admin page
+            </button>
+          </div>
+        )}
     </div>
   );
 };

@@ -24,12 +24,9 @@ interface SearchFormProps {
 }
 
 const SearchForm = (props: SearchFormProps) => {
-  const { onClose } = props;  
-  const {
-    searchHistory,
-    handleAddToHistory,
-    handleClearHistory,
-  } = useSearchHistory();
+  const { onClose } = props;
+  const { searchHistory, handleAddToHistory, handleClearHistory } =
+    useSearchHistory();
 
   const { t } = useTranslation('modals');
   const inputFieldRef = useRef<HTMLInputElement>(null);

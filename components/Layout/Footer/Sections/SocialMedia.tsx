@@ -12,22 +12,30 @@ const SocialMedia = (props: Props) => {
     {
       title: 'youtube',
       link: 'https://www.youtube.com/channel/UCd1xferOKdSYP4o0CNYwA-A',
-      component: <YoutubeIcon className="w-[28px] md:w-[72px] xl:w-[144px] h-auto" />,
+      component: (
+        <YoutubeIcon className="w-[28px] md:w-[72px] xl:w-[144px] h-auto" />
+      ),
     },
     {
       title: 'vk',
       link: 'https://vk.com/public170148837',
-      component: <VKIcon className="w-[28px] md:w-[56px] xl:w-[112px] h-auto" />,
+      component: (
+        <VKIcon className="w-[28px] md:w-[56px] xl:w-[112px] h-auto" />
+      ),
     },
     {
       title: 'ok',
       link: 'https://ok.ru/profile/592150564882',
-      component: <OKIcon className="w-[28px] md:w-[58px] xl:w-[116px] h-auto" />,
+      component: (
+        <OKIcon className="w-[28px] md:w-[58px] xl:w-[116px] h-auto" />
+      ),
     },
     {
       title: 'tiktok',
       link: 'https://www.tiktok.com/@iqmanager',
-      component: <TiktokIcon className="w-[28px] md:w-[58px] xl:w-[116px] h-auto" />,
+      component: (
+        <TiktokIcon className="w-[28px] md:w-[58px] xl:w-[116px] h-auto" />
+      ),
     },
   ];
 
@@ -36,7 +44,12 @@ const SocialMedia = (props: Props) => {
       <h3 className="mb-4 md:mb-5 text-[30px] md:text-[36px] text-white mt-[25px] md:mt-[97px] text-center">
         Оставайтесь в курсе новостей
       </h3>
-      <nav className={clsx('flex flex-wrap gap-[35px] md:gap-[66px] text-iqBlueColor justify-center items-center', props.className)}>
+      <nav
+        className={clsx(
+          'flex flex-wrap gap-[35px] md:gap-[66px] text-iqBlueColor justify-center items-center',
+          props.className,
+        )}
+      >
         {links.map((l) => (
           <Link
             key={`link-${l.title}`}

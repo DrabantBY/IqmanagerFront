@@ -39,7 +39,7 @@ export interface PostSchema {
   image?: string;
   zipImageKey?: string;
   blurImage?: string;
-  template: number| null;
+  template: number | null;
   subcategory: number[];
   price: number;
   currency: Currency;

@@ -21,7 +21,7 @@ const SurveyRow: FC<SurveyRowProps> = ({ survey, onViewSurvey, refetch }) => {
 
   const handleDelete = async () => {
     try {
-      const res = await deleteSurvey({id: survey.id})
+      const res = await deleteSurvey({ id: survey.id })
         .unwrap()
         .then(() => {
           refetch?.();
@@ -50,7 +50,6 @@ const SurveyRow: FC<SurveyRowProps> = ({ survey, onViewSurvey, refetch }) => {
       );
     }
   };
-
 
   return (
     <>

@@ -72,8 +72,10 @@ export const getServerSideProps = wrapper.getServerSideProps(
       }
 
       const id = parseInt(slug[0]);
-      await store.dispatch(fetchCategoriesById(id, (locale ?? 'ru') as LocalesEnum));
-      
+      await store.dispatch(
+        fetchCategoriesById(id, (locale ?? 'ru') as LocalesEnum),
+      );
+
       let seoData = null;
 
       try {
@@ -100,4 +102,3 @@ export const getServerSideProps = wrapper.getServerSideProps(
       };
     },
 );
-

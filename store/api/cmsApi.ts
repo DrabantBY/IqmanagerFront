@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { HYDRATE } from 'next-redux-wrapper';
-import type { AnyAction } from 'redux'; 
+import type { AnyAction } from 'redux';
 import { ADMIN_SERVER_BASE } from '../../consts/url';
 
 // Define a service using a base URL and expected endpoints

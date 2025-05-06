@@ -75,11 +75,13 @@ const Parameters = ({
       <Listbox
         value={sorting}
         onChange={(e) => {
-          const foundLink = links.find((link) => link.type === (e as SortingOptions));
+          const foundLink = links.find(
+            (link) => link.type === (e as SortingOptions),
+          );
           if (foundLink) {
             router.push(foundLink.link);
           }
-        }}        
+        }}
       >
         <div className="relative">
           <Listbox.Button className="relative w-full cursor-pointer rounded-iqM bg-white py-2 pl-6 pr-12 text-center  focus-visible:border-iqPurple focus-visible:outline-none border-transparent border text-iqPurple font-bold xl:text-lg md:text-base sm:text-[13px] h-[60px] group transition-colors duration-200">

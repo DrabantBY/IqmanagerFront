@@ -8,7 +8,6 @@ export interface EditSurveyRequest extends CreateSurveyRequest {
   questionsToDelete?: number[];
 }
 
-
 export interface CreateSurveyQuestion {
   id?: number;
   questionText: string;

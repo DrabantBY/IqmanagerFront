@@ -84,15 +84,14 @@ const CmsDrawer = ({ drawerWidth, theme }: Props) => {
       </List>
       <Divider />
       <List>
-      <ListItemButton
-        onClick={() => {
-          router.push('/');
-        }}
-        sx={{ backgroundColor: '#0f0f0f', color: '#fff' }}
-      >
-        <ListItemText primary={'Главная'} />
-      </ListItemButton>
-
+        <ListItemButton
+          onClick={() => {
+            router.push('/');
+          }}
+          sx={{ backgroundColor: '#0f0f0f', color: '#fff' }}
+        >
+          <ListItemText primary={'Главная'} />
+        </ListItemButton>
       </List>
     </Drawer>
   );

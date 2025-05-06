@@ -134,7 +134,7 @@ const PromoForm: React.FC<PromoFormProps> = ({
                 <Grid size={12}>
                   <Grid container spacing={2}>
                     {initialValues.imagesSet.map((image) => (
-                      <Grid size={{xs: 12, sm: 6}} key={image.id}>
+                      <Grid size={{ xs: 12, sm: 6 }} key={image.id}>
                         <Box
                           key={image.id}
                           position="relative"

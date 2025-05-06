@@ -28,7 +28,6 @@ const BannerSchema = Yup.object().shape({
   title: Yup.string().nullable(),
 });
 
-
 interface BannerFormProps {
   initialValues: FormikValues & {
     id?: number;
@@ -38,7 +37,6 @@ interface BannerFormProps {
   setDeletedImage?: (id: number | null) => void;
   deletedImage?: number | null;
 }
-
 
 const BannerCustomForm: React.FC<BannerFormProps> = ({
   initialValues,
@@ -50,18 +48,18 @@ const BannerCustomForm: React.FC<BannerFormProps> = ({
   const bannerFormStatus = cmsState.bannerFormStatus;
 
   return (
-      <Formik
-        enableReinitialize
-        initialValues={{
-          ...initialValues,
-          bannerBackgroundImage:
-            initialValues.bannerBackgroundImage === null
-              ? ''
-              : initialValues.bannerBackgroundImage,
-        }}
-        validationSchema={BannerSchema}
-        onSubmit={onSubmit}
-      >
+    <Formik
+      enableReinitialize
+      initialValues={{
+        ...initialValues,
+        bannerBackgroundImage:
+          initialValues.bannerBackgroundImage === null
+            ? ''
+            : initialValues.bannerBackgroundImage,
+      }}
+      validationSchema={BannerSchema}
+      onSubmit={onSubmit}
+    >
       {({ handleSubmit, values }) => (
         <Form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <Grid container spacing={2}>
@@ -93,7 +91,10 @@ const BannerCustomForm: React.FC<BannerFormProps> = ({
             </Grid>
 
             <Grid size={12}>
-              <FormicTextField name="linkInscription" label="Надпись на ссылке" />
+              <FormicTextField
+                name="linkInscription"
+                label="Надпись на ссылке"
+              />
             </Grid>
 
             <Grid size={12}>
@@ -134,13 +135,17 @@ const BannerCustomForm: React.FC<BannerFormProps> = ({
                         src={`${ADMIN_SERVER_BASE}/api/downloadImage?key=${initialValues.bannerBackgroundImage}`}
                         alt={`preview-${initialValues.bannerBackgroundImage}`}
                         className="rounded-lg w-[300px]"
-                        onError={(e) => (e.currentTarget.style.display = 'none')}
+                        onError={(e) =>
+                          (e.currentTarget.style.display = 'none')
+                        }
                       />
                       {!deletedImage ? (
                         <Tooltip title="Удалить изображение">
                           <IconButton
                             size="small"
-                            onClick={() => setDeletedImage?.(initialValues.id ?? null)}
+                            onClick={() =>
+                              setDeletedImage?.(initialValues.id ?? null)
+                            }
                             style={{
                               position: 'absolute',
                               top: 0,
@@ -170,10 +175,14 @@ const BannerCustomForm: React.FC<BannerFormProps> = ({
                     </Box>
                   </Box>
                 </Grid>
-            )}
+              )}
 
-
-            <Grid container justifyContent="center" alignItems="center" sx={{ mt: 2 }}>
+            <Grid
+              container
+              justifyContent="center"
+              alignItems="center"
+              sx={{ mt: 2 }}
+            >
               <FormicInputImage
                 name="bannerBackgroundImage"
                 label="Выбрать изображение"
@@ -182,8 +191,17 @@ const BannerCustomForm: React.FC<BannerFormProps> = ({
               />
             </Grid>
 
-            <Grid container justifyContent="center" alignItems="center" sx={{ mt: 5 }}>
-              <Button type="submit" variant="contained" className="bg-slate-600">
+            <Grid
+              container
+              justifyContent="center"
+              alignItems="center"
+              sx={{ mt: 5 }}
+            >
+              <Button
+                type="submit"
+                variant="contained"
+                className="bg-slate-600"
+              >
                 Сохранить
               </Button>
             </Grid>

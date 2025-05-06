@@ -181,13 +181,15 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
           'items-center justify-center cursor-pointer',
           'h-[39px] w-[38px] transition-colors duration-200',
           'hover:bg-iqBlueColor',
-          className
+          className,
         )}
-        trigger={<UserIcon 
-          width={25} 
-          height={25} 
-          className="text-iqBlueColor transition-colors duration-200  hover:text-iqAccentColor"
-          />}
+        trigger={
+          <UserIcon
+            width={25}
+            height={25}
+            className="text-iqBlueColor transition-colors duration-200  hover:text-iqAccentColor"
+          />
+        }
         toggleGlobalDrawer={handleGlobalDrawer}
       >
         {drawerChildrenContent && getDrawerChildren(drawerChildrenContent)}
@@ -199,7 +201,11 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
       items={avatarItems}
       direction="bottomL"
       trigger={
-        <UserIcon width={20} height={20} className="text-iqBlueColor stroke-[2px] transition-colors duration-200  hover:text-iqAccentColor" />
+        <UserIcon
+          width={20}
+          height={20}
+          className="text-iqBlueColor stroke-[2px] transition-colors duration-200  hover:text-iqAccentColor"
+        />
       }
     />
   );

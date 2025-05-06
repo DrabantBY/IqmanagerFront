@@ -41,8 +41,9 @@ const AddressForm = () => {
 
   const { setFieldValue, values } = useFormikContext<OrderFormValuesType>();
 
-  const [addresses, setAddresses] = useState<string[]>(() => values.address ?? []);
-
+  const [addresses, setAddresses] = useState<string[]>(
+    () => values.address ?? [],
+  );
 
   // const [defaultCoords, setDefaultCoords] = useState<{ lat: number; lng: number }>(null);
   const { coordinates: defaultCoords } = useUserCoords();

@@ -5,7 +5,6 @@ import Navigation from './Components/Navigation';
 import BottomControls from './Components/BottomControls';
 import { Transition } from '@headlessui/react';
 
-
 export const Sidebar = () => {
   const dispatch = useDispatch();
   const sidebar = useSelector((state: AppState) => state.sidebar.isOpen);

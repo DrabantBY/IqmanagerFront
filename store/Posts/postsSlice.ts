@@ -50,8 +50,6 @@ type PostsByCategoryIdType = {
   currentId: number;
 };
 
-
-
 interface PostsState {
   [id: number]: PostsByCategoryIdType;
   coords: Coords;

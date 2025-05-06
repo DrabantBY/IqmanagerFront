@@ -150,7 +150,7 @@ function PaymentRow({ payment, refetch }: ClientPaymentRowPropsI) {
       <TableCell>
         {payment.dateOrder instanceof Date
           ? payment.dateOrder.toLocaleDateString()
-          : payment.dateOrder ?? ''}
+          : (payment.dateOrder ?? '')}
       </TableCell>
       <TableCell>{payment.fullNamePerformer ?? ''}</TableCell>
       <TableCell>{payment.price ?? ''}</TableCell>

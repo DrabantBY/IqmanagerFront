@@ -71,20 +71,20 @@ const PreviewCard = ({ parentData, categoryId }: Props) => {
   const { handleLikeClick } = useLikeButton();
 
   const formattedData: CardContentDataInterface = (() => {
-      return {
-        currency: parentData.currency,
-        id: parentData.id,
-        lowPrice: parentData.lowPrice,
-        star: parentData.star,
-        like: parentData.like,
-        name: parentData.name,
-        title: parentData.title,
-        address: parentData.address,
-        price: parentData.price,
-        stars: parentData.stars,
-        zipImage: parentData.zipImage,
-        paymentType: parentData.paymentType,
-      };
+    return {
+      currency: parentData.currency,
+      id: parentData.id,
+      lowPrice: parentData.lowPrice,
+      star: parentData.star,
+      like: parentData.like,
+      name: parentData.name,
+      title: parentData.title,
+      address: parentData.address,
+      price: parentData.price,
+      stars: parentData.stars,
+      zipImage: parentData.zipImage,
+      paymentType: parentData.paymentType,
+    };
   })();
   return (
     <>

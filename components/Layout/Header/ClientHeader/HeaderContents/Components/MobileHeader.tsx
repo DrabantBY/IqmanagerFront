@@ -10,10 +10,9 @@ import IconButton from '@mui/material/IconButton';
 import dynamic from 'next/dynamic';
 import clsx from 'clsx';
 
-const DynamicRightMenuButtons = dynamic(
-  () => import('./RightMenuButtons'),
-  { ssr: false }
-);
+const DynamicRightMenuButtons = dynamic(() => import('./RightMenuButtons'), {
+  ssr: false,
+});
 
 const MobileHeader = () => {
   const [open, setOpen] = useState(false);
@@ -60,12 +59,12 @@ const MobileHeader = () => {
             Контакты
           </Link>
           <button
-              onClick={() => toggleDrawer(false)}
-              className={clsx(
-                'w-[206px] h-[35px] cursor-pointer transition-all duration-200 bg-iqGreenColor flex justify-center items-center rounded-iqXL',
-              )}
-            >
-              решите за меня :)
+            onClick={() => toggleDrawer(false)}
+            className={clsx(
+              'w-[206px] h-[35px] cursor-pointer transition-all duration-200 bg-iqGreenColor flex justify-center items-center rounded-iqXL',
+            )}
+          >
+            решите за меня :)
           </button>
         </div>
       </Drawer>

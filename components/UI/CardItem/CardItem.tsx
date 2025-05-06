@@ -30,7 +30,7 @@ export const CardItem: FC<CardItemProps> = ({
       className={clsx(
         'relative bg-iqSectionBgColor',
         className,
-        layoutClassName
+        layoutClassName,
       )}
       onClick={onClick}
     >
@@ -41,7 +41,9 @@ export const CardItem: FC<CardItemProps> = ({
           fill
           className={clsx(
             'object-cover transition-transform duration-200',
-            layoutClassName === 'card-layout-center' ? 'object-center' : 'object-right'
+            layoutClassName === 'card-layout-center'
+              ? 'object-center'
+              : 'object-right',
           )}
         />
         {badge && (
@@ -68,7 +70,9 @@ export const CardItem: FC<CardItemProps> = ({
         <h4
           className={clsx(
             'text-iqBlueColor text-[22px] md:text-[33px] leading-tight break-words line-clamp-2',
-            layoutClassName === 'card-layout-center' ? 'max-w-full' : 'max-w-[calc(100%-50px)] md:max-w-[calc(100%-70px)]'
+            layoutClassName === 'card-layout-center'
+              ? 'max-w-full'
+              : 'max-w-[calc(100%-50px)] md:max-w-[calc(100%-70px)]',
           )}
           style={{ wordBreak: 'break-word' }}
         >

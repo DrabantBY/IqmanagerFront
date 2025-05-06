@@ -99,7 +99,7 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
       blurImage: category?.blurImage || null,
       history: category?.history || null,
       isChild: category?.idParent > 0 || false,
-      serialNumber: category?.serialNumber ?? 0, 
+      serialNumber: category?.serialNumber ?? 0,
     }),
     [category, selectedTemplate],
   );
@@ -114,7 +114,6 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
       values.hidden !== initialValues.hidden ||
       values.itsEnd !== initialValues.itsEnd ||
       values.serialNumber !== initialValues.serialNumber;
-  
 
     const isImageChanged = typeof image !== 'string';
     const isTemplateChanged = template !== initialValues.template;

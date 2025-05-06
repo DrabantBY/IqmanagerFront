@@ -77,7 +77,7 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
   return (
     <div className="relative animate-fadein w-full bg-white md:rounded-iqL sm:rounded-iqM flex md:flex-row md:items-stretch sm:flex-col sm:items-center md:gap-x-4 xl:gap-x-6 sm:gap-y-3 py-2 px-2">
       <>
-      <Link
+        <Link
           href={linkURL}
           className="w-[304px] shrink-0 h-[281px] overflow-hidden sm:rounded-iqM md:rounded-iqL"
         >
@@ -88,9 +88,7 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
           />
         </Link>
 
-
-
-      {/* <Link
+        {/* <Link
           href={linkURL}
           className="w-[304px] shrink-0 h-full sm:rounded-iqM md:rounded-iqL overflow-hidden"
         >

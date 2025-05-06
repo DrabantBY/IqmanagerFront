@@ -1,7 +1,15 @@
 import React, { useState } from 'react';
 import { Formik, Form, FieldArray, FormikValues } from 'formik';
 import * as Yup from 'yup';
-import { Box, Button, Grid, Typography, IconButton, Tooltip, Divider } from '@mui/material';
+import {
+  Box,
+  Button,
+  Grid,
+  Typography,
+  IconButton,
+  Tooltip,
+  Divider,
+} from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import AddIcon from '@mui/icons-material/Add';
 import { CreateSurveyRequest, EditSurveyRequest } from '../../model/types';
@@ -12,7 +20,7 @@ import FormicInputImage from 'components/PAGES/CMS/Shared/Formic/FormicInputImag
 import { useDeleteAnswerImageMutation } from '../../api/serveyApi';
 import { ADMIN_SERVER_BASE } from 'consts/url';
 import RestoreIcon from '@mui/icons-material/Restore';
-// import FormicInputImage from '../../../../Shared/Formic/FormicInputImage'; 
+// import FormicInputImage from '../../../../Shared/Formic/FormicInputImage';
 
 const SurveySchema = Yup.object().shape({
   eventType: Yup.string().required('Название опроса обязательно'),
@@ -21,7 +29,9 @@ const SurveySchema = Yup.object().shape({
     .of(
       Yup.object().shape({
         questionText: Yup.string().required('Текст вопроса обязателен'),
-        questionType: Yup.number().oneOf([1, 2]).required('Тип вопроса обязателен'),
+        questionType: Yup.number()
+          .oneOf([1, 2])
+          .required('Тип вопроса обязателен'),
         required: Yup.boolean().required('Обязательность вопроса обязательна'),
         answers: Yup.array()
           .of(
@@ -46,16 +56,14 @@ interface SurveyFormProps {
   onToggleMainImage?: (isDeleted: boolean) => void;
 }
 
-
-
-const SurveyForm: React.FC<SurveyFormProps> = ({ 
-  initialValues, 
-  onSubmit, 
-  readOnly, 
-  deletedAnswerImages,  
+const SurveyForm: React.FC<SurveyFormProps> = ({
+  initialValues,
+  onSubmit,
+  readOnly,
+  deletedAnswerImages,
   onToggleAnswerImage,
   deletedMainImage,
-  onToggleMainImage
+  onToggleMainImage,
 }) => {
   const questionTypeOptions = [
     { value: 1, label: 'Один вариант ответа' },
@@ -72,57 +80,80 @@ const SurveyForm: React.FC<SurveyFormProps> = ({
       validationSchema={SurveySchema}
       onSubmit={onSubmit || noop}
     >
-      {({ values, handleSubmit, setFieldValue  }) => (
+      {({ values, handleSubmit, setFieldValue }) => (
         <Form onSubmit={handleSubmit} className="flex flex-col gap-6 mt-5">
           <Grid container spacing={2}>
-                <Grid size={4}>
-                  <FormicTextField name="eventType" label="Название опроса" disabled={readOnly} />
-                </Grid>
+            <Grid size={4}>
+              <FormicTextField
+                name="eventType"
+                label="Название опроса"
+                disabled={readOnly}
+              />
+            </Grid>
 
-                <Grid size={4}>
-                  <FormicInputImage 
-                    name="image" 
-                    label="Выбрать изображение"
-                    description="Выберите одно изображение (не более 10Mb)"
-                    multiple={false}
+            <Grid size={4}>
+              <FormicInputImage
+                name="image"
+                label="Выбрать изображение"
+                description="Выберите одно изображение (не более 10Mb)"
+                multiple={false}
+              />
+            </Grid>
+
+            <Grid size={4}>
+              {typeof values.image === 'string' && values.image.length > 0 && (
+                <Box
+                  position="relative"
+                  mt={2}
+                  justifyContent="center"
+                  justifySelf="center"
+                >
+                  <img
+                    src={`${ADMIN_SERVER_BASE}/api/downloadImage?key=${values.image}`}
+                    alt="survey-main"
+                    className="rounded-md"
+                    style={{
+                      width: '100px',
+                      height: 'auto',
+                      filter: deletedMainImage ? 'grayscale(100%)' : 'none',
+                    }}
                   />
-                </Grid>
-
-                <Grid size={4}>
-                {typeof values.image === 'string' && values.image.length > 0 && (
-                    <Box position="relative" mt={2} justifyContent="center" justifySelf='center'>
-                      <img
-                        src={`${ADMIN_SERVER_BASE}/api/downloadImage?key=${values.image}`}
-                        alt="survey-main"
-                        className="rounded-md"
-                        style={{ 
-                          width: '100px',
-                          height: 'auto',
-                          filter: deletedMainImage ? 'grayscale(100%)' : 'none' 
+                  {!readOnly && (
+                    <Tooltip
+                      title={
+                        deletedMainImage
+                          ? 'Восстановить изображение'
+                          : 'Удалить изображение'
+                      }
+                    >
+                      <IconButton
+                        size="small"
+                        onClick={() =>
+                          onToggleMainImage?.(deletedMainImage ?? false)
+                        }
+                        sx={{
+                          position: 'absolute',
+                          top: -15,
+                          right: -15,
+                          backgroundColor: 'rgba(255,255,255,0.8)',
                         }}
-                      />
-                      {!readOnly && (
-                        <Tooltip title={deletedMainImage ? 'Восстановить изображение' : 'Удалить изображение'}>
-                          <IconButton
-                            size="small"
-                            onClick={() => onToggleMainImage?.(deletedMainImage ?? false)}
-                            sx={{
-                              position: 'absolute',
-                              top: -15,
-                              right: -15,
-                              backgroundColor: 'rgba(255,255,255,0.8)',
-                            }}
-                          >
-                            {deletedMainImage ? <RestoreIcon fontSize="small" /> : <CloseIcon fontSize="small" />}
-                          </IconButton>
-                        </Tooltip>
-                      )}
-                    </Box>
+                      >
+                        {deletedMainImage ? (
+                          <RestoreIcon fontSize="small" />
+                        ) : (
+                          <CloseIcon fontSize="small" />
+                        )}
+                      </IconButton>
+                    </Tooltip>
                   )}
-                </Grid>
+                </Box>
+              )}
+            </Grid>
 
             <Grid size={12}>
-              <Typography variant="h6" className="mb-2">Вопросы</Typography>
+              <Typography variant="h6" className="mb-2">
+                Вопросы
+              </Typography>
             </Grid>
 
             <FieldArray name="questions">
@@ -163,17 +194,23 @@ const SurveyForm: React.FC<SurveyFormProps> = ({
                         {!readOnly && (
                           <Grid size={1}>
                             <Tooltip title="Удалить вопрос">
-                            <IconButton
+                              <IconButton
                                 onClick={() => {
                                   const question = values.questions[qIndex];
                                   if ('id' in question && question.id) {
-                                    const currentToDelete = 'questionsToDelete' in values && values.questionsToDelete ? values.questionsToDelete : [];
-                                    setFieldValue('questionsToDelete', [...currentToDelete, question.id]);
+                                    const currentToDelete =
+                                      'questionsToDelete' in values &&
+                                      values.questionsToDelete
+                                        ? values.questionsToDelete
+                                        : [];
+                                    setFieldValue('questionsToDelete', [
+                                      ...currentToDelete,
+                                      question.id,
+                                    ]);
                                   }
                                   remove(qIndex);
                                 }}
                               >
-
                                 <CloseIcon />
                               </IconButton>
                             </Tooltip>
@@ -190,17 +227,29 @@ const SurveyForm: React.FC<SurveyFormProps> = ({
                             {({ push: pushAnswer, remove: removeAnswer }) => (
                               <Box className="flex flex-col gap-4">
                                 {question.answers.map((answer, aIndex) => {
-                                  const imageUrl = typeof answer.image === 'string' && answer.image.length > 0
-                                    ? `${ADMIN_SERVER_BASE}/api/downloadImage?key=${answer.image}`
-                                    : null;
+                                  const imageUrl =
+                                    typeof answer.image === 'string' &&
+                                    answer.image.length > 0
+                                      ? `${ADMIN_SERVER_BASE}/api/downloadImage?key=${answer.image}`
+                                      : null;
 
-                                    const answerId = 'id' in answer ? answer.id : undefined;
-                                    const isDeleted = !!(answerId && deletedAnswerImages?.includes(Number(answerId)));
+                                  const answerId =
+                                    'id' in answer ? answer.id : undefined;
+                                  const isDeleted = !!(
+                                    answerId &&
+                                    deletedAnswerImages?.includes(
+                                      Number(answerId),
+                                    )
+                                  );
 
                                   return (
                                     <Grid container spacing={2} key={aIndex}>
                                       <Grid size={10}>
-                                        <Box display="flex" flexDirection="column" gap={2}>
+                                        <Box
+                                          display="flex"
+                                          flexDirection="column"
+                                          gap={2}
+                                        >
                                           <FormicTextField
                                             name={`questions[${qIndex}].answers[${aIndex}].answerText`}
                                             label="Текст ответа"
@@ -220,26 +269,45 @@ const SurveyForm: React.FC<SurveyFormProps> = ({
                                               src={imageUrl}
                                               alt={`answer-preview-${answerId}`}
                                               className="rounded-md w-[300px]"
-                                              style={{ filter: isDeleted ? 'grayscale(100%)' : 'none' }}
+                                              style={{
+                                                filter: isDeleted
+                                                  ? 'grayscale(100%)'
+                                                  : 'none',
+                                              }}
                                             />
 
                                             {!readOnly && Boolean(answerId) && (
-                                              <Tooltip title={isDeleted ? 'Восстановить изображение' : 'Удалить изображение'}>
+                                              <Tooltip
+                                                title={
+                                                  isDeleted
+                                                    ? 'Восстановить изображение'
+                                                    : 'Удалить изображение'
+                                                }
+                                              >
                                                 <IconButton
                                                   size="small"
-                                                  onClick={() => onToggleAnswerImage?.(Number(answerId), isDeleted)}
+                                                  onClick={() =>
+                                                    onToggleAnswerImage?.(
+                                                      Number(answerId),
+                                                      isDeleted,
+                                                    )
+                                                  }
                                                   style={{
                                                     position: 'absolute',
                                                     top: 0,
                                                     right: 0,
-                                                    backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                                                    backgroundColor:
+                                                      'rgba(255, 255, 255, 0.8)',
                                                   }}
                                                 >
-                                                  {isDeleted ? <RestoreIcon fontSize="small" /> : <CloseIcon fontSize="small" />}
+                                                  {isDeleted ? (
+                                                    <RestoreIcon fontSize="small" />
+                                                  ) : (
+                                                    <CloseIcon fontSize="small" />
+                                                  )}
                                                 </IconButton>
                                               </Tooltip>
                                             )}
-
                                           </Box>
                                         )}
                                       </Grid>
@@ -247,7 +315,12 @@ const SurveyForm: React.FC<SurveyFormProps> = ({
                                       {!readOnly && (
                                         <Grid size={2}>
                                           <Tooltip title="Удалить ответ">
-                                            <IconButton onClick={() => removeAnswer(aIndex)} size="small">
+                                            <IconButton
+                                              onClick={() =>
+                                                removeAnswer(aIndex)
+                                              }
+                                              size="small"
+                                            >
                                               <CloseIcon fontSize="small" />
                                             </IconButton>
                                           </Tooltip>
@@ -262,7 +335,10 @@ const SurveyForm: React.FC<SurveyFormProps> = ({
                                     variant="outlined"
                                     startIcon={<AddIcon />}
                                     onClick={() =>
-                                      pushAnswer({ answerText: '', image: null })
+                                      pushAnswer({
+                                        answerText: '',
+                                        image: null,
+                                      })
                                     }
                                   >
                                     Добавить ответ

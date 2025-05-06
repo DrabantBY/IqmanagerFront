@@ -66,7 +66,6 @@ export const notificationsSlice = createSlice({
   },
 });
 
-
 export const addNotification =
   (message: NotificationItem): AppThunk =>
   async (dispatch) => {

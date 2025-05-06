@@ -20,7 +20,7 @@ export const getServerSideProps = async (ctx) => {
 };
 
 export default function Sitemap() {
-  return null; 
+  return null;
 }
 
 const getSinglePostsList = async () => {

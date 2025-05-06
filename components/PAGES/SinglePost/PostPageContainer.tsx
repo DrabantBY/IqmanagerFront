@@ -42,7 +42,6 @@ const PostPageContainer = ({ post }: Props) => {
     ],
     [post],
   );
-  
 
   const dispatch = useAppDispatch();
   useEffect(() => {

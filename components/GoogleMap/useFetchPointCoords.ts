@@ -61,7 +61,10 @@ export const useFetchPointCoords = (
   placeName: string,
   mode: 'POINT' | 'ROUTE',
 ) => {
-  const [originCoords, setOriginCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [originCoords, setOriginCoords] = useState<{
+    lat: number;
+    lng: number;
+  } | null>(null);
   const { t } = useTranslation('common');
   const [isLoading, setLoading] = useState(false);
   const [error, setError] = useState(false);

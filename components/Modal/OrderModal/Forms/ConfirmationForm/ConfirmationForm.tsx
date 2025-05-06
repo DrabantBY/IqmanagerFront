@@ -28,12 +28,15 @@ const ConfirmationForm = () => {
   );
 
   const locale = useRouter().locale;
-  const { data: postData } = useGetPostByIdQuery({
-    id: formValues.postId ?? 0,
-    language: locale as LocalesEnum,
-  }, {
-    skip: !formValues.postId,
-  });
+  const { data: postData } = useGetPostByIdQuery(
+    {
+      id: formValues.postId ?? 0,
+      language: locale as LocalesEnum,
+    },
+    {
+      skip: !formValues.postId,
+    },
+  );
 
   if (!postData) {
     return (
@@ -127,11 +130,11 @@ const ConfirmationForm = () => {
       title: t('address'),
       values: [
         postData.deliveryType === DeliveryTypes.NO_DELIVERY
-          ? postData.address ?? ''
-          : formValues.address?.join('  ->  ') ?? '',
+          ? (postData.address ?? '')
+          : (formValues.address?.join('  ->  ') ?? ''),
       ],
     });
-    
+
     if (formValues.comments && formValues.comments.comment) {
       data.push({
         title: t('comment'),
@@ -239,7 +242,7 @@ const calculatePrice = (
     sum += basePrice;
     if (postData.conditions?.additionalPrice != null) {
       sum += postData.conditions.additionalPrice * duration;
-    }    
+    }
   }
 
   // CALCUCATE SELECTED EXTRAS

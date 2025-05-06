@@ -7,7 +7,7 @@ interface ErrorMessagesProps {
   errors: Record<string, string>;
 }
 
-const ErrorMessages = ({ errors}: ErrorMessagesProps) => {
+const ErrorMessages = ({ errors }: ErrorMessagesProps) => {
   if (Object.keys(errors).length === 0) return null;
 
   return (

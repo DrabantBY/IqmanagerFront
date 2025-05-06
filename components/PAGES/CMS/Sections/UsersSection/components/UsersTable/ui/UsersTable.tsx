@@ -34,10 +34,14 @@ const UsersTable: React.FC = () => {
   const allUsers = serverUsersResponse?.users || [];
   const allUsersSize = serverUsersResponse?.size || 0;
 
-  const users = isUserFiltersApplied && filteredUsers ? filteredUsers.users || [] : allUsers;
-  const totalUsersSize = isUserFiltersApplied && filteredUsers
-    ? filteredUsers.size || 0
-    : allUsersSize;
+  const users =
+    isUserFiltersApplied && filteredUsers
+      ? filteredUsers.users || []
+      : allUsers;
+  const totalUsersSize =
+    isUserFiltersApplied && filteredUsers
+      ? filteredUsers.size || 0
+      : allUsersSize;
 
   const handleChangePage = (
     event: React.MouseEvent<HTMLButtonElement> | null,

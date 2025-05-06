@@ -4,15 +4,13 @@ import { useDeviceDetect } from 'hooks/useDeviceDetect';
 import NavPannel from './Components/NavPannel';
 import MobileHeader from './Components/MobileHeader';
 
-
 export const HeaderMain = () => {
   const isMobile = useDeviceDetect();
-
 
   return (
     <>
       {isMobile ? (
-        <div className='header__container h-[165px]'>
+        <div className="header__container h-[165px]">
           <MobileHeader />
         </div>
       ) : (

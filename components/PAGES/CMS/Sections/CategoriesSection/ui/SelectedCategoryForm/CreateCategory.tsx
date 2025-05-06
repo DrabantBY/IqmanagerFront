@@ -33,7 +33,7 @@ interface initialValuesType {
   image: File | null;
   template: number | null;
   idParent: number;
-  serialNumber: number; 
+  serialNumber: number;
 }
 
 const initialValues: initialValuesType = {
@@ -52,7 +52,9 @@ const CategoryValidationSchema = Yup.object().shape({
   hidden: Yup.boolean(),
   itsEnd: Yup.boolean(),
   template: Yup.number().nullable(),
-  serialNumber: Yup.number().min(0, 'Не может быть отрицательным').required('Обязательное поле'),
+  serialNumber: Yup.number()
+    .min(0, 'Не может быть отрицательным')
+    .required('Обязательное поле'),
 });
 
 const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
@@ -118,7 +120,6 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
           templateId: values.template,
         }).unwrap();
       }
-      
 
       if (values.isChild && values.idParent > 0) {
         await setCategoryRelationShip({

@@ -13,7 +13,6 @@ interface SurveyFormProps {
   survey: Survey;
 }
 
-
 const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
   const dispatch = useAppDispatch();
   const [name, setName] = useState('');
@@ -22,26 +21,32 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const handleAnswerChange = (questionId: number, answerId: number, isSingle: boolean) => {
+  const handleAnswerChange = (
+    questionId: number,
+    answerId: number,
+    isSingle: boolean,
+  ) => {
     setAnswers((prev) => {
       if (isSingle) {
         return { ...prev, [questionId]: [answerId] };
       }
-  
+
       const existing = prev[questionId] ?? [];
       if (existing.includes(answerId)) {
-        return { ...prev, [questionId]: existing.filter((id) => id !== answerId) };
+        return {
+          ...prev,
+          [questionId]: existing.filter((id) => id !== answerId),
+        };
       } else {
         return { ...prev, [questionId]: [...existing, answerId] };
       }
     });
   };
-  
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
     const phoneRegex = /^\+?[0-9\s\-()]{7,20}$/;
-    
+
     if (!name.trim()) {
       newErrors.name = 'Заполните имя';
     }
@@ -49,18 +54,21 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
       newErrors.phone = 'Заполните телефон';
     } else if (!phoneRegex.test(phone)) {
       newErrors.phone = 'Введите корректный номер телефона';
-    }    
-  
+    }
+
     survey.questions.forEach((question) => {
-      if (question.isRequired && (!answers[question.id] || answers[question.id].length === 0)) {
-        newErrors[`question-${question.id}`] = `Выберите ответ на вопрос: "${question.questionText}"`;
+      if (
+        question.isRequired &&
+        (!answers[question.id] || answers[question.id].length === 0)
+      ) {
+        newErrors[`question-${question.id}`] =
+          `Выберите ответ на вопрос: "${question.questionText}"`;
       }
     });
-  
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
-  
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,11 +82,13 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
         name,
         phone,
         surveyId: survey.id,
-        answers: Object.entries(answers).map(([questionId, selectedAnswerIds]) => ({
-          questionId: Number(questionId),
-          selectedAnswerIds,
-          customAnswerText: '',
-        })),
+        answers: Object.entries(answers).map(
+          ([questionId, selectedAnswerIds]) => ({
+            questionId: Number(questionId),
+            selectedAnswerIds,
+            customAnswerText: '',
+          }),
+        ),
       };
 
       const res = await fetch(`${CLIENT_SERVER_BASE}/api/survey/pass`, {
@@ -90,14 +100,24 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
 
       if (!res.ok) throw new Error('Ошибка при отправке опроса');
 
-      dispatch(addNotification({ message: 'Опрос успешно отправлен!', styles: 'SUCCESS' }));
+      dispatch(
+        addNotification({
+          message: 'Опрос успешно отправлен!',
+          styles: 'SUCCESS',
+        }),
+      );
       setName('');
       setPhone('');
       setAnswers({});
       setErrors({});
     } catch (error) {
       console.error(error);
-      dispatch(addNotification({ message: 'Не удалось отправить опрос', styles: 'ERROR' }));
+      dispatch(
+        addNotification({
+          message: 'Не удалось отправить опрос',
+          styles: 'ERROR',
+        }),
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -109,8 +129,8 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
       className="animate-fadein p-6 flex flex-col w-full max-w-[600px] mx-auto bg-white rounded-iqXS gap-6"
     >
       {survey.image && (
-        <img 
-          className='w-full my-3'
+        <img
+          className="w-full my-3"
           src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${survey.image}`}
         />
       )}
@@ -134,18 +154,27 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
           <div key={question.id}>
             <h3 className="boldText mb-2">
               {question.questionText}
-              {question.isRequired && <span className="text-red-500 ml-1">*</span>}
+              {question.isRequired && (
+                <span className="text-red-500 ml-1">*</span>
+              )}
             </h3>
             <div className="flex flex-col gap-2">
               {question.answers.map((answer) => (
-                <label key={answer.id} className="grid grid-cols-[auto_1fr] gap-4 items-center">
+                <label
+                  key={answer.id}
+                  className="grid grid-cols-[auto_1fr] gap-4 items-center"
+                >
                   <Input
                     type={question.questionType === 1 ? 'radio' : 'checkbox'}
                     name={`question-${question.id}`}
                     value={answer.id}
                     checked={answers[question.id]?.includes(answer.id) || false}
                     onChange={() =>
-                      handleAnswerChange(question.id, answer.id, question.questionType === 1)
+                      handleAnswerChange(
+                        question.id,
+                        answer.id,
+                        question.questionType === 1,
+                      )
                     }
                     inputClassname="cursor-pointer h-5 w-5"
                     formFieldClassname="flex items-center"
@@ -165,11 +194,7 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
         ))}
       </div>
 
-      {Object.keys(errors).length > 0 && (
-        <ErrorMessages
-          errors={errors}
-        />
-      )}
+      {Object.keys(errors).length > 0 && <ErrorMessages errors={errors} />}
 
       <Button
         isLoading={isSubmitting}

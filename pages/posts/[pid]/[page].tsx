@@ -67,8 +67,6 @@ const parseURLQuery = (query: string | string[] | undefined, fallback = '') => {
       : fallback;
 };
 
-
-
 export const getServerSideProps = wrapper.getServerSideProps(
   (store) =>
     async ({ locale, query, res }) => {

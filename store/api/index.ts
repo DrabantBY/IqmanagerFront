@@ -16,4 +16,4 @@ export {
   categoriesApi,
   footerApi,
   paymentApi,
-}
+};

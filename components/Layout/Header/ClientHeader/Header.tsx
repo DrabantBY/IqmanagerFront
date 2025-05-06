@@ -8,7 +8,11 @@ import {
   updateHeaderBasketAndFavs,
 } from '../../../../store/HeaderData/headerSlice';
 import { useRouter } from 'next/router';
-import { AppState, useAppDispatch, useAppSelector } from '../../../../store/store';
+import {
+  AppState,
+  useAppDispatch,
+  useAppSelector,
+} from '../../../../store/store';
 import { toggleModalOn } from '../../../../store/Modal/modalSlice';
 import { checkLocalStorage } from '../../../../hooks/useCheckLocalStorage';
 import { getLSBasketIds } from '../../../../hooks/lsBasket/LSBasket';
@@ -39,8 +43,12 @@ const Header = () => {
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
-  const isLoggedIn = useAppSelector((state: AppState) => state.header.isLoggedIn);
-  const headerName = useAppSelector((state: AppState) => state.header.data.name);
+  const isLoggedIn = useAppSelector(
+    (state: AppState) => state.header.isLoggedIn,
+  );
+  const headerName = useAppSelector(
+    (state: AppState) => state.header.data.name,
+  );
   const role = useAppSelector((state: AppState) => state.header.data.role);
   const isBlocked = useAppSelector(
     (state: AppState) => state.header.data.blockStatus,
@@ -103,10 +111,9 @@ const Header = () => {
         console.log('Error parsing userRole');
       }
     }
-  
+
     dispatch(fetchHeaderData(userRole as Role));
   }, [dispatch]);
-  
 
   useEffect(() => {
     if (!isLoggedIn) {
@@ -114,7 +121,6 @@ const Header = () => {
       dispatch(setBasketIds(getLSBasketIds() ?? []));
     }
   }, [dispatch, isLoggedIn]);
-  
 
   useEffect(() => {
     if (isLoggedIn && !headerName && !isMobile) {

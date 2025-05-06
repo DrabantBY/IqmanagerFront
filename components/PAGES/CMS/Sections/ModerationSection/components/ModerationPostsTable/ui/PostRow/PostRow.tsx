@@ -11,7 +11,10 @@ import { addNotification } from '../../../../../../../../../store/Notifications/
 import { PostI, StatusEnum } from '../../model/types';
 import { useLazySwitchPostBlockStatusQuery } from '../../api/ModerationPostsTableApi';
 import { setIsPostStatusUpdatedWithFiltersApplied } from '../../../../../../../../../store/CMS/cmsSlice';
-import { AppState, useAppDispatch } from '../../../../../../../../../store/store';
+import {
+  AppState,
+  useAppDispatch,
+} from '../../../../../../../../../store/store';
 
 interface PostRowProps {
   post: PostI;

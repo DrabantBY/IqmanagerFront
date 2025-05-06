@@ -65,9 +65,9 @@ const BankForm = ({ debug }: Props) => {
     correspondentAccount: Yup.string()
       .matches(/^\d{20}$/, 'Должен содержать 20 цифр')
       .required('Поле обязательно для заполнения'),
-      bik: Yup.string()
+    bik: Yup.string()
       .matches(/^\d{9}$/, 'Должен содержать 9 цифр')
-      .required('Поле обязательно для заполнения'),    
+      .required('Поле обязательно для заполнения'),
   });
 
   const debugSchema = Yup.object().shape({

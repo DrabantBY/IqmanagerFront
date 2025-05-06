@@ -52,7 +52,10 @@ import {
   RateUpdate,
   StatusEnum,
 } from '../../model/types';
-import { AppState, useAppDispatch } from '../../../../../../../../../store/store';
+import {
+  AppState,
+  useAppDispatch,
+} from '../../../../../../../../../store/store';
 import { setIsPostStatusUpdatedWithFiltersApplied } from '../../../../../../../../../store/CMS/cmsSlice';
 import FormikSelectField from '../../../../../../Shared/Formic/FormikSelectField';
 import { ADMIN_SERVER_BASE } from '../../../../../../../../../consts/url';
@@ -821,7 +824,6 @@ const PostEditForm = ({
                 </Typography>
               </Grid>
 
-
               {initialValues.image && (
                 <Grid size={12}>
                   <Box mt={2} display="flex" gap={2}>
@@ -947,7 +949,7 @@ const PostEditForm = ({
                   </Grid>
                 )}
 
-              <Grid size={{ xs: 12}}>
+              <Grid size={{ xs: 12 }}>
                 <FormicInputImage
                   name="images"
                   label="Добавить изображения"
@@ -956,13 +958,13 @@ const PostEditForm = ({
                 />
               </Grid>
 
-              <Grid size={{ xs: 12}}>
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="subtitle1" fontWeight="bold">
                   Ценовые характеристики
                 </Typography>
               </Grid>
 
-              <Grid size={{ xs: 12}}>
+              <Grid size={{ xs: 12 }}>
                 <FormikSelectField
                   name="paymentType"
                   label={isPaymentTypeLoading ? 'Загрузка...' : 'Тип оплаты:'}
@@ -973,21 +975,21 @@ const PostEditForm = ({
                 />
               </Grid>
 
-              <Grid size={{ xs: 12}}>
+              <Grid size={{ xs: 12 }}>
                 <FormicTextField name="currency" label="Валюта" disabled />
               </Grid>
-              <Grid size={{ xs: 12}}>
+              <Grid size={{ xs: 12 }}>
                 <FormicTextField name="price" label="Цена" />
               </Grid>
 
-              <Grid size={{ xs: 12}}>
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="subtitle1" fontWeight="bold">
                   Доставка
                 </Typography>
               </Grid>
 
               {initialValues.postType !== 'RENT' && (
-                 <Grid size={{ xs: 12}}>
+                <Grid size={{ xs: 12 }}>
                   <FormikSelectField
                     name="deliveryType"
                     label={
@@ -1005,7 +1007,7 @@ const PostEditForm = ({
                 </Grid>
               )}
               {needToFixDeliveryPrice(values.deliveryType, values.postType) && (
-                 <Grid size={{ xs: 12}}>
+                <Grid size={{ xs: 12 }}>
                   <FormicTextField
                     name="priceForDeliveryFix"
                     label="Фиксированная цена за доставку"
@@ -1017,7 +1019,7 @@ const PostEditForm = ({
                 values.deliveryType,
                 values.postType,
               ) && (
-                <Grid size={{ xs: 12}}>
+                <Grid size={{ xs: 12 }}>
                   <FormicTextField
                     name="priceForDeliveryKm"
                     label="Цена доставки за километр"
@@ -1025,7 +1027,7 @@ const PostEditForm = ({
                 </Grid>
               )}
 
-              <Grid size={{ xs: 12}}>
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="subtitle1" fontWeight="bold">
                   Видео
                 </Typography>
@@ -1314,7 +1316,7 @@ const PostEditForm = ({
 
                   {values.extra.map((opt, index) => (
                     <React.Fragment key={opt.id}>
-                     <Grid size={12}>
+                      <Grid size={12}>
                         {values.extra[index].type ===
                         ExtraTypesEnum.SELECT_SINGLE ? (
                           <Typography fontWeight="bold">Тарифы</Typography>

@@ -19,7 +19,6 @@ const directionClasses: Record<PopupsDirection, string> = {
   topL: 'bottom-full mb-2 right-0',
 };
 
-
 export const Dropdown = memo(function Dropdown(props: DropdownProps) {
   const { items, direction = 'bottomR', trigger } = props;
 
@@ -63,7 +62,6 @@ export const Dropdown = memo(function Dropdown(props: DropdownProps) {
               item.disabled && 'opacity-70',
               'hover:bg-iqAccentColor hover:text-iqBlueColor',
             );
-            
 
             if (item.href) {
               return (
@@ -71,7 +69,10 @@ export const Dropdown = memo(function Dropdown(props: DropdownProps) {
                   {({ active }) => (
                     <CustomLink
                       href={item.href}
-                      className={clsx(itemClasses, active && 'bg-iqAccentColor text-iqBlueColor')}
+                      className={clsx(
+                        itemClasses,
+                        active && 'bg-iqAccentColor text-iqBlueColor',
+                      )}
                     >
                       {item.content}
                     </CustomLink>

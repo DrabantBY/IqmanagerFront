@@ -46,7 +46,7 @@ const PurchaseModal = ({ basketItemData }: PurchaseModalProps) => {
   ];
 
   const handleLoginBtn = () => {
-    dispatch(modalSlice.actions.setOrderData({ data: null  }));
+    dispatch(modalSlice.actions.setOrderData({ data: null }));
     dispatch(toggleModalOn('LOGIN'));
   };
 
@@ -234,7 +234,6 @@ const getTariff = (extra: ExtraType[]): TariffType => {
   });
   return tariff;
 };
-
 
 const getServices = (extra: ExtraType[]) => {
   const services: {

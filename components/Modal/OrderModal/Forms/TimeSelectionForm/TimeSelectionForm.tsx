@@ -82,12 +82,15 @@ const TimeSelectionForm = () => {
     data: postData,
     isLoading: postLoading,
     error: postError,
-  } = useGetPostByIdQuery({
-    id: selectedEventId ?? 0,
-    language: locale as LocalesEnum,
-  }, {
-    skip: !selectedEventId,
-  });
+  } = useGetPostByIdQuery(
+    {
+      id: selectedEventId ?? 0,
+      language: locale as LocalesEnum,
+    },
+    {
+      skip: !selectedEventId,
+    },
+  );
 
   const { validateForm } = useFormikContext();
 
@@ -334,7 +337,7 @@ const TimeSelectionForm = () => {
                     case CalendarStatusEnum.PRICE_DOWN_FOR_AGENT:
                       return t('price-down-agent') + ` (${item.changePrice}%)`;
                     default:
-                        return ''; 
+                      return '';
                   }
                 })(),
                 values: [
@@ -391,20 +394,24 @@ const TimeSelectionForm = () => {
             />
           </div>
         </div>
-        {calendarData && postData && conditions && intervals && intervals.length > 0 && (
-          <div className="w-full grid grid-cols-4 gap-x-2 gap-y-4 py-4 px-6 rounded-iqS bg-iqPurple">
-            {intervals.map((interval, index) => (
-              <HourMinuteButton
-                key={`time-button-${interval.start}-${interval.end}`}
-                interval={interval}
-                calendarData={calendarData}
-                conditions={conditions}
-                index={index}
-                isDisabled={interval.isDisabled}
-              />
-            ))}
-          </div>
-        )}
+        {calendarData &&
+          postData &&
+          conditions &&
+          intervals &&
+          intervals.length > 0 && (
+            <div className="w-full grid grid-cols-4 gap-x-2 gap-y-4 py-4 px-6 rounded-iqS bg-iqPurple">
+              {intervals.map((interval, index) => (
+                <HourMinuteButton
+                  key={`time-button-${interval.start}-${interval.end}`}
+                  interval={interval}
+                  calendarData={calendarData}
+                  conditions={conditions}
+                  index={index}
+                  isDisabled={interval.isDisabled}
+                />
+              ))}
+            </div>
+          )}
       </div>
       {time.value.startStamp > 0 && time.value.endStamp > 0 && (
         <div className="w-full mt-6 animate-fadein">

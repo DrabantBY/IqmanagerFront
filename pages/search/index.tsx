@@ -81,7 +81,6 @@ const parseURLQuery = (query: string | string[] | undefined): string => {
   return '';
 };
 
-
 const useSearchPageOptions = () => {
   const router = useRouter();
   const [searchValue, setSearchValue] = useState<string>(() => {

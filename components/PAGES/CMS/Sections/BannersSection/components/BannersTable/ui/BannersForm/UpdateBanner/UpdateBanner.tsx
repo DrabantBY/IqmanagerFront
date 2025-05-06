@@ -49,7 +49,6 @@ function UpdateBanner({ bannerId, handleDialogClose }: UpdateBannerProps) {
           acc[key] = formData[key];
         }
         return acc;
-  
       }, {} as any);
 
       const bannerBackgroundImage = formData.bannerBackgroundImage?.[0];

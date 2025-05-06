@@ -121,9 +121,8 @@ export const NewPostForm = (props: NewPostFormProps) => {
   const { data: subcategories, isSuccess: isSuccessGetSubcategories } =
     useGetSubcategoriesQuery(
       { id: formFields.template as number },
-      { skip: !formFields.template }
+      { skip: !formFields.template },
     );
-  
 
   const { data: postTypes, isLoading: isLoadingPostTypes } =
     useGetPostTypesQuery();
@@ -529,9 +528,8 @@ export const NewPostForm = (props: NewPostFormProps) => {
   const onRemoveImage = (imageId: number, keyImage: string) => {
     const image = { imageId, keyImage };
     setImagesToBeDeleted((prev) => [...prev, image]);
-    const filteredImages = formFields.imagesSet?.filter(
-      (image) => image.id !== imageId,
-    ) ?? [];    
+    const filteredImages =
+      formFields.imagesSet?.filter((image) => image.id !== imageId) ?? [];
     newPostActions.setField({ key: 'imagesSet', value: filteredImages });
   };
 
@@ -558,7 +556,8 @@ export const NewPostForm = (props: NewPostFormProps) => {
 
   const onRemovePDF = (pdfId: number) => {
     setPdfsToBeDeleted((prev) => [...prev, pdfId]);
-    const filteredPDF = formFields.pdfSet?.filter((pdf) => pdf.id !== pdfId) ?? [];
+    const filteredPDF =
+      formFields.pdfSet?.filter((pdf) => pdf.id !== pdfId) ?? [];
     newPostActions.setField({ key: 'pdfSet', value: filteredPDF });
   };
 
@@ -1018,7 +1017,6 @@ export const NewPostForm = (props: NewPostFormProps) => {
           />
         </div>
       )}
-
     </>
   );
 };

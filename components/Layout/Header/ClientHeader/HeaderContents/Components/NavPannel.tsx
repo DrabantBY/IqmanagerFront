@@ -36,7 +36,7 @@ const NavPannel = () => {
   };
 
   return (
-    <nav className="text-[15px] lg:text-[20px] lg:leading-[24px] text-iqBlueColor duration-300  font-semibold font-interTight  flex w-full h-full md:order-none sm:order-1 sm:justify-between">
+    <nav className="text-[15px] xl:text-[20px] xl:leading-[24px] text-iqBlueColor duration-300  font-semibold font-interTight  flex w-full h-full md:order-none sm:order-1 sm:justify-between">
       <Link
         href="/categories"
         className={clsx(

@@ -31,7 +31,7 @@ const styleMap = {
 
   FANCY: {
     container:
-      'btn-secondary bg-iqBlueColor text-iqAccentColor hover:bg-iqAccentColor hover:text-iqBlueColor',
+      'relative py-[8px] px-[24px] rounded-iqM bg-iqBlueColor hover:bg-iqAccentColor transition-colors font-bold text-center overflow-hidden group',
     text: 'text-iqAccentColor group-hover:text-iqBlueColor',
     hoverText: '',
   },
@@ -97,9 +97,9 @@ const Button = ({
         className
       )}
     >
-      {(style === 'FANCY' || style === 'PRIMARY') && (
+      {/* {(style === 'FANCY' || style === 'PRIMARY') && (
         <div className={style === 'FANCY' ? 'btnOverlay' : 'btnOverlayPrimary'}></div>
-      )}
+      )} */}
 
       <div className="w-full relative z-20 h-full flex items-center justify-center">
         {isLoading && (
@@ -123,7 +123,7 @@ const Button = ({
               'opacity-0': isLoading,
               'opacity-100': !isLoading,
             },
-            currentStyle.text,
+            !disabled && currentStyle.text,
             'z-20 relative font-bold text-lg text-center md:text-lg sm:text-sm transition-all'
           )}
         >

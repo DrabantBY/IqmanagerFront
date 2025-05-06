@@ -128,7 +128,7 @@ const SearchForm = (props: SearchFormProps) => {
       <h3 className="w-full text-left boldText">{t('site-search')}</h3>
       <div
         className={clsx(
-          'w-full h-10 p-[10px] bg-iqBg border-2 border-transparent my-6 rounded-iqM flex items-center',
+          'w-full h-10 p-[10px] bg-[#f5f2f2] border-2 border-transparent my-6 rounded-iqM flex items-center',
           st.inputParent,
         )}
       >
@@ -148,7 +148,7 @@ const SearchForm = (props: SearchFormProps) => {
           value={input}
           placeholder={t('start-searching')}
           ref={inputFieldRef}
-          className="w-full placeholder:text-sm text-sm h-full placeholder:text-iqGray  text-iqDarkGray bg-iqBg outline-none pr-2"
+          className="w-full placeholder:text-sm text-sm h-full placeholder:text-iqGray  text-iqDarkGray bg-[#f5f2f2]  outline-none pr-2"
         />
       </div>
       {data && !isFetching && !searchDelay && (

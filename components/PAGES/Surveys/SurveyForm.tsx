@@ -108,6 +108,12 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
       onSubmit={handleSubmit}
       className="animate-fadein p-6 flex flex-col w-full max-w-[600px] mx-auto bg-white rounded-iqXS gap-6"
     >
+      {survey.image && (
+        <img 
+          className='w-full my-3'
+          src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${survey.image}`}
+        />
+      )}
       <Input
         label="Ваше имя"
         name="name"

@@ -42,7 +42,7 @@ const SocialMedia = (props: Props) => {
             key={`link-${l.title}`}
             href={l.link}
             target="_blank"
-            className="w-[58px] h-[58px] md:w-[115px] md:h-[115px] xl:w-[230px] xl:h-[230px] bg-white rounded-full flex items-center justify-center shadow-md hover:shadow-xl transition-all"
+            className="w-[58px] h-[58px] md:w-[115px] md:h-[115px] xl:w-[230px] xl:h-[230px] bg-white rounded-full flex items-center justify-center shadow-md hover:bg-iqAccentColor hover:text-iqBlueColor transition-all"
           >
             {l.component}
           </Link>

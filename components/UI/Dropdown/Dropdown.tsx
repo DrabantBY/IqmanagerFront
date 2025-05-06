@@ -58,11 +58,12 @@ export const Dropdown = memo(function Dropdown(props: DropdownProps) {
         >
           {items?.map((item) => {
             const itemClasses = clsx(
-              'py-[10px] px-[10px] w-full text-white cursor-pointer text-center',
+              'py-[10px] px-[10px] w-full text-white cursor-pointer text-center transition-colors',
               item.className,
               item.disabled && 'opacity-70',
-              'hover:bg-iqShadow transition-colors',
+              'hover:bg-iqAccentColor hover:text-iqBlueColor',
             );
+            
 
             if (item.href) {
               return (
@@ -70,7 +71,7 @@ export const Dropdown = memo(function Dropdown(props: DropdownProps) {
                   {({ active }) => (
                     <CustomLink
                       href={item.href}
-                      className={clsx(itemClasses, active && 'bg-iqShadow')}
+                      className={clsx(itemClasses, active && 'bg-iqAccentColor text-iqBlueColor')}
                     >
                       {item.content}
                     </CustomLink>

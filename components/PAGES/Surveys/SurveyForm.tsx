@@ -1,6 +1,7 @@
 'use client';
 
 import { FC, useState } from 'react';
+import { Field } from 'formik';
 import { Survey } from '../CMS/Sections/ServeysSection/model/types';
 import { useAppDispatch } from '../../../store/store';
 import { CLIENT_SERVER_BASE } from '../../../consts/url';
@@ -8,6 +9,7 @@ import { addNotification } from '../../../store/Notifications/notificationsSlice
 import { Input } from '../../UI/Input/Input';
 import Button from '../../UI/Buttons/Button';
 import ErrorMessages from './ErrorMessage';
+import CustomFormikTextArea from 'components/Modal/Formik/Fields/CustomFormikTextArea';
 
 interface SurveyFormProps {
   survey: Survey;
@@ -16,6 +18,8 @@ interface SurveyFormProps {
 const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
   const dispatch = useAppDispatch();
   const [name, setName] = useState('');
+  const [customerComment, setCustomerComment] = useState('');
+  const [customAnswers, setCustomAnswers] = useState<Record<number, string>>({});
   const [phone, setPhone] = useState('');
   const [answers, setAnswers] = useState<Record<number, number[]>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -81,15 +85,20 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
       const payload = {
         name,
         phone,
+        comment: customerComment,
         surveyId: survey.id,
         answers: Object.entries(answers).map(
-          ([questionId, selectedAnswerIds]) => ({
-            questionId: Number(questionId),
-            selectedAnswerIds,
-            customAnswerText: '',
-          }),
+          ([questionId, selectedAnswerIds]) => {
+            const qId = Number(questionId);
+            return {
+              questionId: qId,
+              selectedAnswerIds,
+              customAnswerText: customAnswers[qId] || '',
+            };
+          },
         ),
       };
+      
 
       const res = await fetch(`${CLIENT_SERVER_BASE}/api/survey/pass`, {
         method: 'POST',
@@ -110,6 +119,7 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
       setPhone('');
       setAnswers({});
       setErrors({});
+      setCustomerComment('');
     } catch (error) {
       console.error(error);
       dispatch(
@@ -179,6 +189,22 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
                     inputClassname="cursor-pointer h-5 w-5"
                     formFieldClassname="flex items-center"
                   />
+                    {answer.answerText === 'Другое' &&
+                      answers[question.id]?.includes(answer.id) && (
+                        <textarea
+                          value={customAnswers[question.id] || ''}
+                          onChange={(e) =>
+                            setCustomAnswers((prev) => ({
+                              ...prev,
+                              [question.id]: e.target.value,
+                            }))
+                          }
+                          placeholder="Введите ваш вариант"
+                          className="border rounded-md p-2 mt-2 resize-y"
+                        />
+                    )}
+
+
                   {answer.image && (
                     <img
                       src={answer.image}
@@ -193,6 +219,18 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
           </div>
         ))}
       </div>
+
+      <label className="flex flex-col gap-2">
+        <span className="boldText">Ваш комментарий</span>
+        <textarea
+          value={customerComment}
+          onChange={e => setCustomerComment(e.target.value)}
+          rows={4}
+          maxLength={1000}
+          className="border rounded-md p-2 resize-y"
+          placeholder="Напишите свои пожелания"
+        />
+      </label>
 
       {Object.keys(errors).length > 0 && <ErrorMessages errors={errors} />}
 

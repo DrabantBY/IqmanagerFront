@@ -48,8 +48,8 @@ const styleMap = {
   },
 
   GHOST: {
-    container: 'btn-white',
-    text: 'bg-iqGradient text-transparent bg-clip-text',
+    container: 'relative py-[8px] px-[24px] rounded-iqM bg-white hover:bg-iqLightBlueColor transition-colors font-bold text-center overflow-hidden group',
+    text: 'bg-iqBlueColor text-transparent bg-clip-text',
     hoverText: '',
   },
 

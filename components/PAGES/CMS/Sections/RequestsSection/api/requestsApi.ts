@@ -50,6 +50,14 @@ const requestsApi = cmsApi.injectEndpoints({
         method: 'POST',
       }),
     }),
+    setComment: builder.mutation<void, { id: number; comment: string }>({
+      query: ({ id, comment }) => ({
+        url: `/api/comment`,
+        method: 'POST',
+        params: { id, comment },
+        responseHandler: 'text',
+      }),
+    }),
   }),
 });
 
@@ -59,4 +67,5 @@ export const {
   useFilterRequestsMutation,
   useGetAdminsToControlRequestQuery,
   useAddAdminToRequestMutation,
+  useSetCommentMutation,
 } = requestsApi;

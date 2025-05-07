@@ -3,13 +3,13 @@ import {
   useDeleteSurveyImageMutation,
   useGetSurveyByIdQuery,
   useUpdateSurveyMutation,
+  useUploadAnswerImageMutation,
   useUploadSurveyImageMutation,
 } from '../../api/serveyApi';
 import { Dialog, DialogTitle, DialogContent, IconButton } from '@mui/material';
-import { EditSurveyRequest, Survey } from '../../model/types';
+import { EditSurveyRequest } from '../../model/types';
 import { CloseIcon } from 'components/UI/Icons';
 import SurveyForm from '../SurveyForm/SurveyForm';
-import { LoaderMain } from 'components/UI/Loaders/LoaderMain';
 import { ErorrComponent } from 'components/UI/ErrorComponent/ErorrComponent';
 import { FC, useMemo, useState } from 'react';
 import { LoaderSmall } from 'components/UI/Loaders/LoaderSmall';
@@ -36,7 +36,7 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({
   const [updateSurvey] = useUpdateSurveyMutation();
   const dispatch = useAppDispatch();
   const [uploadSurveyImage] = useUploadSurveyImageMutation();
-  const [uploadAnswerImage] = useUploadSurveyImageMutation();
+  const [uploadAnswerImage] = useUploadAnswerImageMutation();
   const [deleteAnswerImage] = useDeleteAnswerImageMutation();
   const [deleteMainImage] = useDeleteSurveyImageMutation();
   const [deletedAnswerImages, setDeletedAnswerImages] = useState<number[]>([]);
@@ -66,7 +66,7 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({
   const handleSubmit = async (values: EditSurveyRequest) => {
     try {
       const promises: Promise<any>[] = [];
-
+      console.log('submit')
       const dto: EditSurveyRequest = {
         ...values,
         image: typeof values.image === 'string' ? values.image : undefined,
@@ -80,7 +80,9 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({
             image: typeof a.image === 'string' ? a.image : undefined,
           })),
         })),
+        questionsToDelete: values.questionsToDelete ?? [],
       };
+      
 
       const res = await updateSurvey({ id: values.id, dto }).unwrap();
 

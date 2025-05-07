@@ -40,39 +40,35 @@ const CreateSurvey = ({
           })),
         })),
       };
-
+  
       const createdSurvey = await createSurvey(surveyPayload).unwrap();
-
+  
       const uploadPromises: Promise<any>[] = [];
-
-      if (values.image instanceof File) {
+      console.log('values', values)
+      if (Array.isArray(values.image)) {
         uploadPromises.push(
-          uploadSurveyImage({ id: createdSurvey.id, image: values.image }),
+          uploadSurveyImage({ id: createdSurvey.id, image: values.image[0] }),
         );
       }
-
+  
       values.questions.forEach((question: any, qIndex: number) => {
         question.answers.forEach((answer: any, aIndex: number) => {
-          if (answer.image instanceof File) {
-            const createdAnswer =
-              createdSurvey.questions[qIndex]?.answers[aIndex];
-            if (createdAnswer) {
-              uploadPromises.push(
-                uploadAnswerImage({
-                  id: createdAnswer.id,
-                  image: answer.image,
-                }),
-              );
-            }
+          const createdAnswer = createdSurvey?.questions?.[qIndex]?.answers?.[aIndex];
+          if (answer.image instanceof File && createdAnswer?.id) {
+            uploadPromises.push(
+              uploadAnswerImage({
+                id: createdAnswer.id,
+                image: answer.image[0],
+              }),
+            );
           }
         });
       });
 
       await Promise.all(uploadPromises);
-
-      refetch();
+      await refetch();
       handleDialogClose();
-
+  
       dispatch(
         addNotification({
           message: 'Опрос успешно добавлен',
@@ -89,6 +85,7 @@ const CreateSurvey = ({
       );
     }
   };
+  
 
   return (
     <article className="bg-white rounded-sm p-5">

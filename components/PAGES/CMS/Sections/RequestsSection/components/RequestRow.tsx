@@ -3,6 +3,7 @@ import React, { FC, useState } from 'react';
 import {
   useAddAdminToRequestMutation,
   useGetAdminsToControlRequestQuery,
+  useSetCommentMutation,
 } from '../api/requestsApi';
 import { Request } from '../model/types/requests';
 import Button from '@mui/material/Button';
@@ -16,6 +17,10 @@ import { addNotification } from '../../../../../../store/Notifications/notificat
 import Visibility from '@mui/icons-material/Visibility';
 import { setOpenRequestId } from '../../../../../../store/CMS/cmsSlice';
 import { useAppDispatch } from '../../../../../../store/store';
+import TextField from '@mui/material/TextField';
+import Box from '@mui/material/Box';
+import { Clear, Done, Edit } from '@mui/icons-material';
+import Typography from '@mui/material/Typography';
 
 interface RequestRowProps {
   request: Request;
@@ -29,6 +34,28 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
   const { data: admins, isLoading: adminsLoading } =
     useGetAdminsToControlRequestQuery();
   const dispatch = useAppDispatch();
+  const [isEditingComment, setIsEditingComment] = useState(false);
+  const [comment, setComment] = useState(request.commentFromAdmin ?? '');
+  const [
+    setCommentRequest,
+    { isLoading: savingComment },
+  ] = useSetCommentMutation();
+
+  const saveComment = async () => {
+    try {
+      await setCommentRequest({ id: request.id, comment }).unwrap();
+      setIsEditingComment(false);
+      refetch();
+    } catch {
+      dispatch(addNotification({ message: 'Ошибка сохранения комментария', styles: 'ERROR' }));
+    }
+  };
+  
+  const cancelEdit = () => {
+    setIsEditingComment(false);
+    setComment(request.commentFromAdmin ?? '');
+  };
+  
 
   const handleSave = async () => {
     if (adminId && request.id) {
@@ -65,6 +92,11 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
   const handleShowContractRequest = () => {
     dispatch(setOpenRequestId(request.id));
   };
+
+  const rawComment = request.commentFromAdmin ?? '—';
+  const preview =
+    rawComment.length > 150 ? `${rawComment.slice(0, 150)}…` : rawComment;
+
 
   return (
     <>
@@ -124,6 +156,57 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
           })()
         )}
       </TableCell>
+      <TableCell align="center" sx={{ minWidth: 220 }}>
+        {isEditingComment ? (
+          <Box display="flex" alignItems="center" gap={1}>
+            <TextField
+              variant="standard"
+              size="small"
+              value={comment}
+              sx={{ flexGrow: 1 }}
+              autoFocus
+              onChange={(e) => setComment(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && saveComment()}
+            />
+            {savingComment ? (
+              <CircularProgress size={20} />
+            ) : (
+              <>
+                <IconButton size="small" color="primary" onClick={saveComment} disabled={!comment.trim()}>
+                  <Done fontSize="small" />
+                </IconButton>
+                <IconButton size="small" onClick={cancelEdit}>
+                  <Clear fontSize="small" />
+                </IconButton>
+              </>
+            )}
+          </Box>
+        ) : (
+          <Box display="flex" alignItems="center" gap={1}>
+            <Tooltip title={rawComment}> 
+              <Typography
+                variant="caption"
+                sx={{
+                  maxWidth: 180,
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  display: 'block',
+                }}
+              >
+                {preview}
+              </Typography>
+            </Tooltip>
+
+            <Tooltip title="Редактировать комментарий">
+              <IconButton size="small" onClick={() => setIsEditingComment(true)}>
+                <Edit fontSize="small" />
+              </IconButton>
+            </Tooltip>
+          </Box>
+        )}
+      </TableCell>
+
       <TableCell align="center">
         {new Date(request.dateOrder).toLocaleString() ?? ''}
       </TableCell>

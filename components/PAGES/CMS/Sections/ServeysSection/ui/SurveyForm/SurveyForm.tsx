@@ -1,26 +1,39 @@
-import React, { useState } from 'react';
-import { Formik, Form, FieldArray, FormikValues } from 'formik';
-import * as Yup from 'yup';
+import React from 'react';
 import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
   Box,
-  Button,
-  Grid,
-  Typography,
-  IconButton,
-  Tooltip,
+  Card,
+  CardContent,
+  CardActions,
+  Chip,
   Divider,
+  Fab,
+  FormHelperText,
+  Grid,
+  IconButton,
+  LinearProgress,
+  Stack,
+  Tooltip,
+  Typography,
 } from '@mui/material';
-import CloseIcon from '@mui/icons-material/Close';
-import AddIcon from '@mui/icons-material/Add';
+import { ExpandMore, Delete, Add, Save } from '@mui/icons-material';
+import { Formik, Form, FieldArray } from 'formik';
+import * as Yup from 'yup';
 import { CreateSurveyRequest, EditSurveyRequest } from '../../model/types';
-import FormicTextField from '../../../../Shared/Formic/FormicTextField';
-import FormikSelectField from '../../../../Shared/Formic/FormikSelectField';
-import FormikCheckBoxField from '../../../../Shared/Formic/FormikCheckboxField';
+import FormicTextField from 'components/PAGES/CMS/Shared/Formic/FormicTextField';
 import FormicInputImage from 'components/PAGES/CMS/Shared/Formic/FormicInputImage';
-import { useDeleteAnswerImageMutation } from '../../api/serveyApi';
-import { ADMIN_SERVER_BASE } from 'consts/url';
-import RestoreIcon from '@mui/icons-material/Restore';
-// import FormicInputImage from '../../../../Shared/Formic/FormicInputImage';
+import FormikSelectField from 'components/PAGES/CMS/Shared/Formic/FormikSelectField';
+import FormikCheckBoxField from 'components/PAGES/CMS/Shared/Formic/FormikCheckboxField';
+import Button from 'components/UI/Buttons/Button';
+import { answerWord, collectErrors, getPreviewUrl } from './helpers';
+
+
+const questionTypeOptions = [
+  { value: 1, label: 'Один ответ' },
+  { value: 2, label: 'Несколько вариантов ответа' },
+];
 
 const SurveySchema = Yup.object().shape({
   eventType: Yup.string().required('Название опроса обязательно'),
@@ -56,336 +69,342 @@ interface SurveyFormProps {
   onToggleMainImage?: (isDeleted: boolean) => void;
 }
 
-const SurveyForm: React.FC<SurveyFormProps> = ({
+export default function SurveyForm({
   initialValues,
-  onSubmit,
-  readOnly,
-  deletedAnswerImages,
-  onToggleAnswerImage,
-  deletedMainImage,
-  onToggleMainImage,
-}) => {
-  const questionTypeOptions = [
-    { value: 1, label: 'Один вариант ответа' },
-    { value: 2, label: 'Несколько вариантов ответа' },
-  ];
-
-  const noop = () => {
-    console.warn('Submit function was not provided to SurveyForm');
-  };
+  onSubmit = () => {},
+  readOnly = false,
+}: SurveyFormProps) {
 
   return (
     <Formik
       initialValues={initialValues}
       validationSchema={SurveySchema}
-      onSubmit={onSubmit || noop}
+      onSubmit={onSubmit}
+      validateOnBlur
     >
-      {({ values, handleSubmit, setFieldValue }) => (
-        <Form onSubmit={handleSubmit} className="flex flex-col gap-6 mt-5">
-          <Grid container spacing={2}>
-            <Grid size={4}>
-              <FormicTextField
-                name="eventType"
-                label="Название опроса"
-                disabled={readOnly}
+      {({
+        values,
+        handleSubmit,
+        setFieldValue,
+        isSubmitting,
+        errors,
+        isValid,
+      }) => {
+        /* progress bar */
+        const filled = values.questions.filter(q => q.questionText).length;
+        const progress = (filled / values.questions.length) * 100 || 0;
+        const preview = getPreviewUrl(values.image);
+        return (
+          <Form noValidate onSubmit={handleSubmit}>
+            {/* MAIN CARD */}
+            <Card elevation={3}>
+              <LinearProgress
+                variant="determinate"
+                value={progress}
+                sx={{ borderRadius: 1 }}
               />
-            </Grid>
 
-            <Grid size={4}>
-              <FormicInputImage
-                name="image"
-                label="Выбрать изображение"
-                description="Выберите одно изображение (не более 10Mb)"
-                multiple={false}
-              />
-            </Grid>
+              <CardContent>
+                <Stack spacing={3}>
+                  {/* EVENT TYPE + MAIN IMAGE */}
+                  <Grid container spacing={2}>
+                    <Grid size={6}>
+                      <FormicTextField
+                        name="eventType"
+                        label="Название опроса"
+                        disabled={readOnly}
+                        fullWidth
+                      />
+                    </Grid>
 
-            <Grid size={4}>
-              {typeof values.image === 'string' && values.image.length > 0 && (
-                <Box
-                  position="relative"
-                  mt={2}
-                  justifyContent="center"
-                  justifySelf="center"
-                >
-                  <img
-                    src={`${ADMIN_SERVER_BASE}/api/downloadImage?key=${values.image}`}
-                    alt="survey-main"
-                    className="rounded-md"
-                    style={{
-                      width: '100px',
-                      height: 'auto',
-                      filter: deletedMainImage ? 'grayscale(100%)' : 'none',
-                    }}
-                  />
-                  {!readOnly && (
-                    <Tooltip
-                      title={
-                        deletedMainImage
-                          ? 'Восстановить изображение'
-                          : 'Удалить изображение'
-                      }
-                    >
-                      <IconButton
-                        size="small"
-                        onClick={() =>
-                          onToggleMainImage?.(deletedMainImage ?? false)
-                        }
-                        sx={{
-                          position: 'absolute',
-                          top: -15,
-                          right: -15,
-                          backgroundColor: 'rgba(255,255,255,0.8)',
-                        }}
-                      >
-                        {deletedMainImage ? (
-                          <RestoreIcon fontSize="small" />
-                        ) : (
-                          <CloseIcon fontSize="small" />
-                        )}
-                      </IconButton>
-                    </Tooltip>
-                  )}
-                </Box>
-              )}
-            </Grid>
-
-            <Grid size={12}>
-              <Typography variant="h6" className="mb-2">
-                Вопросы
-              </Typography>
-            </Grid>
-
-            <FieldArray name="questions">
-              {({ push, remove }) => (
-                <>
-                  {values.questions.map((question, qIndex) => (
-                    <Box
-                      key={qIndex}
-                      className="border rounded p-6 mb-6"
-                      sx={{ borderColor: '#ccc', backgroundColor: '#fafafa' }}
-                    >
-                      <Grid container spacing={2}>
-                        <Grid size={11}>
-                          <FormicTextField
-                            name={`questions[${qIndex}].questionText`}
-                            label="Текст вопроса"
-                            disabled={readOnly}
+                    <Grid size={6}>
+                      <FormicInputImage
+                        name="image"
+                        label="Обложка опроса"
+                        description="JPEG/PNG до 10 MB"
+                        disabled={readOnly}
+                      />
+                      {preview && (
+                        <Box mt={1}>
+                          <img
+                            src={preview}
+                            alt="survey-cover"
+                            style={{ width: 160, borderRadius: 8, objectFit: 'cover' }}
                           />
-                          <Grid container spacing={2} className="mt-2">
-                            <Grid size={6}>
-                              <FormikSelectField
-                                name={`questions[${qIndex}].questionType`}
-                                label="Тип вопроса"
-                                options={questionTypeOptions}
-                                disabled={readOnly}
-                              />
-                            </Grid>
-                            <Grid size={6}>
-                              <FormikCheckBoxField
-                                name={`questions[${qIndex}].required`}
-                                label="Обязательный вопрос"
-                                disabled={readOnly}
-                              />
-                            </Grid>
-                          </Grid>
-                        </Grid>
+                        </Box>
+                      )}
+                      <FormHelperText>
+                        Рекомендуемое соотношение 4 × 3
+                      </FormHelperText>
+                    </Grid>
+                  </Grid>
 
-                        {!readOnly && (
-                          <Grid size={1}>
-                            <Tooltip title="Удалить вопрос">
-                              <IconButton
-                                onClick={() => {
-                                  const question = values.questions[qIndex];
-                                  if ('id' in question && question.id) {
-                                    const currentToDelete =
-                                      'questionsToDelete' in values &&
-                                      values.questionsToDelete
-                                        ? values.questionsToDelete
-                                        : [];
-                                    setFieldValue('questionsToDelete', [
-                                      ...currentToDelete,
-                                      question.id,
-                                    ]);
-                                  }
-                                  remove(qIndex);
-                                }}
+                  {/* QUESTIONS LIST */}
+                  <FieldArray name="questions">
+                    {({ push, remove }) => (
+                      <>
+                        {values.questions.map((q, i) => (
+                          <Accordion
+                            key={i}
+                            disableGutters
+                            sx={{ bgcolor: 'white' }}
+                          >
+                            <AccordionSummary 
+                              expandIcon={<ExpandMore />}
+                              sx={{
+                                '&:hover': {
+                                  bgcolor: 'transparent',
+                                },
+                              }}
+                            >
+                              <Stack
+                                direction="row"
+                                spacing={1}
+                                alignItems="center"
+                                sx={{ width: 1 }}
                               >
-                                <CloseIcon />
-                              </IconButton>
-                            </Tooltip>
-                          </Grid>
-                        )}
+                                <Typography variant="subtitle1" noWrap>
+                                  {`Вопрос ${i + 1}: ${q.questionText}`|| `Вопрос ${i + 1}`}
+                                </Typography>
+                                {q.required && (
+                                  <Chip
+                                    label="Обязательный"
+                                    color="error"
+                                    size="small"
+                                  />
+                                )}
+                                <Box sx={{ flexGrow: 1 }} />
+                                <Chip
+                                  label={`${q.answers.length} ${answerWord(q.answers.length)}`}
+                                  size="small"
+                                  variant="outlined"
+                                />
+                                {!readOnly && (
+                                  <Tooltip title="Удалить вопрос">
+                                    <IconButton
+                                      size="small"
+                                      onClick={() => remove(i)}
+                                    >
+                                      <Delete fontSize="small" />
+                                    </IconButton>
+                                  </Tooltip>
+                                )}
+                              </Stack>
+                            </AccordionSummary>
 
-                        <Grid size={12}>
-                          <Divider sx={{ my: 2 }} />
-                          <Typography variant="subtitle1" gutterBottom>
-                            Варианты ответа
-                          </Typography>
+                            <AccordionDetails>
+                              <Stack spacing={2}>
+                                {/* QUESTION TEXT / TYPE / REQUIRED */}
+                                <FormicTextField
+                                  name={`questions[${i}].questionText`}
+                                  label="Текст вопроса"
+                                  fullWidth
+                                  disabled={readOnly}
+                                />
 
-                          <FieldArray name={`questions[${qIndex}].answers`}>
-                            {({ push: pushAnswer, remove: removeAnswer }) => (
-                              <Box className="flex flex-col gap-4">
-                                {question.answers.map((answer, aIndex) => {
-                                  const imageUrl =
-                                    typeof answer.image === 'string' &&
-                                    answer.image.length > 0
-                                      ? `${ADMIN_SERVER_BASE}/api/downloadImage?key=${answer.image}`
-                                      : null;
+                                <Grid container spacing={2}>
+                                  <Grid size={6}>
+                                    <FormikSelectField
+                                      name={`questions[${i}].questionType`}
+                                      label="Тип вопроса"
+                                      options={questionTypeOptions}
+                                      disabled={readOnly}
+                                    />
+                                  </Grid>
+                                  <Grid size={6}>
+                                    <FormikCheckBoxField
+                                      name={`questions[${i}].required`}
+                                      label="Обязательный"
+                                      disabled={readOnly}
+                                    />
+                                  </Grid>
+                                </Grid>
 
-                                  const answerId =
-                                    'id' in answer ? answer.id : undefined;
-                                  const isDeleted = !!(
-                                    answerId &&
-                                    deletedAnswerImages?.includes(
-                                      Number(answerId),
-                                    )
-                                  );
+                                <Divider />
 
-                                  return (
-                                    <Grid container spacing={2} key={aIndex}>
-                                      <Grid size={10}>
-                                        <Box
-                                          display="flex"
-                                          flexDirection="column"
-                                          gap={2}
-                                        >
-                                          <FormicTextField
-                                            name={`questions[${qIndex}].answers[${aIndex}].answerText`}
-                                            label="Текст ответа"
-                                            disabled={readOnly}
-                                          />
-                                          <FormicInputImage
-                                            name={`questions[${qIndex}].answers[${aIndex}].image`}
-                                            label="Выбрать изображение"
-                                            description="Выберите одно изображение (не более 10Mb)"
-                                            multiple={false}
-                                          />
-                                        </Box>
+                                {/* ANSWERS */}
+                                <Typography variant="subtitle2">
+                                  Ответы
+                                </Typography>
+                                <FieldArray name={`questions[${i}].answers`}>
+                                  {({
+                                    push: pushAnswer,
+                                    remove: removeAnswer,
+                                  }) => (
+                                    <>
+                                     {q.answers.map((a, j) => {
+                                        const answerPreview = getPreviewUrl(a.image);
 
-                                        {imageUrl && (
-                                          <Box position="relative" mt={1}>
-                                            <img
-                                              src={imageUrl}
-                                              alt={`answer-preview-${answerId}`}
-                                              className="rounded-md w-[300px]"
-                                              style={{
-                                                filter: isDeleted
-                                                  ? 'grayscale(100%)'
-                                                  : 'none',
-                                              }}
+                                        return (
+                                          <Stack
+                                            key={j}
+                                            direction="row"
+                                            spacing={2}
+                                            alignItems="flex-start"
+                                          >
+                                            <FormicTextField
+                                              name={`questions[${i}].answers[${j}].answerText`}
+                                              label="Текст ответа"
+                                              fullWidth
+                                              disabled={readOnly}
                                             />
 
-                                            {!readOnly && Boolean(answerId) && (
-                                              <Tooltip
-                                                title={
-                                                  isDeleted
-                                                    ? 'Восстановить изображение'
-                                                    : 'Удалить изображение'
-                                                }
+                                            <FormicInputImage
+                                              name={`questions[${i}].answers[${j}].image`}
+                                              label="Изображение"
+                                              multiple={false}
+                                              disabled={readOnly}
+                                            />
+
+                                            {answerPreview && (
+                                              <Box
+                                                sx={{
+                                                  width: 200,
+                                                  borderRadius: 1,
+                                                  overflow: 'hidden',
+                                                  border: '1px solid #eee',
+                                                }}
                                               >
-                                                <IconButton
-                                                  size="small"
-                                                  onClick={() =>
-                                                    onToggleAnswerImage?.(
-                                                      Number(answerId),
-                                                      isDeleted,
-                                                    )
-                                                  }
-                                                  style={{
-                                                    position: 'absolute',
-                                                    top: 0,
-                                                    right: 0,
-                                                    backgroundColor:
-                                                      'rgba(255, 255, 255, 0.8)',
-                                                  }}
-                                                >
-                                                  {isDeleted ? (
-                                                    <RestoreIcon fontSize="small" />
-                                                  ) : (
-                                                    <CloseIcon fontSize="small" />
-                                                  )}
+                                                <img
+                                                  src={answerPreview}
+                                                  alt={`answer-${j}`}
+                                                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                                />
+                                              </Box>
+                                            )}
+
+                                            {!readOnly && (
+                                              <Tooltip title="Удалить ответ">
+                                                <IconButton size="small" onClick={() => removeAnswer(j)}>
+                                                  <Delete fontSize="small" />
                                                 </IconButton>
                                               </Tooltip>
                                             )}
-                                          </Box>
-                                        )}
-                                      </Grid>
+                                          </Stack>
+                                        );
+                                      })}
 
                                       {!readOnly && (
-                                        <Grid size={2}>
-                                          <Tooltip title="Удалить ответ">
-                                            <IconButton
-                                              onClick={() =>
-                                                removeAnswer(aIndex)
-                                              }
+                                        <Stack direction="row" spacing={1} mt={1}>
+                                          <Tooltip title="Добавить ответ">
+                                            <Fab
                                               size="small"
+                                              color="primary"
+                                              onClick={() =>
+                                                pushAnswer({
+                                                  answerText: '',
+                                                  image: null,
+                                                })
+                                              }
                                             >
-                                              <CloseIcon fontSize="small" />
-                                            </IconButton>
+                                              <Add />
+                                            </Fab>
                                           </Tooltip>
-                                        </Grid>
+
+                                          <Tooltip title="Добавить вариант 'Другое'">
+                                            <Fab
+                                              size="small"
+                                              color="secondary"
+                                              onClick={() =>
+                                                pushAnswer({
+                                                  answerText: 'Другое',
+                                                  image: null,
+                                                })
+                                              }
+                                            >
+                                              <Add />
+                                            </Fab>
+                                          </Tooltip>
+                                        </Stack>
                                       )}
-                                    </Grid>
-                                  );
-                                })}
+                                    </>
+                                  )}
+                                </FieldArray>
+                              </Stack>
+                            </AccordionDetails>
+                          </Accordion>
+                        ))}
 
-                                {!readOnly && (
-                                  <Button
-                                    variant="outlined"
-                                    startIcon={<AddIcon />}
-                                    onClick={() =>
-                                      pushAnswer({
-                                        answerText: '',
-                                        image: null,
-                                      })
-                                    }
-                                  >
-                                    Добавить ответ
-                                  </Button>
-                                )}
-                              </Box>
-                            )}
-                          </FieldArray>
-                        </Grid>
-                      </Grid>
+                        {!readOnly && (
+                          <Fab
+                            color="secondary"
+                            variant="extended"
+                            sx={{ alignSelf: 'flex-start', mt: 2 }}
+                            onClick={() =>
+                              push({
+                                questionText: '',
+                                questionType: 1,
+                                required: true,
+                                answers: [{ answerText: '', image: null }],
+                              })
+                            }
+                          >
+                            <Add sx={{ mr: 1 }} />
+                            Добавить вопрос
+                          </Fab>
+                        )}
+                      </>
+                    )}
+                  </FieldArray>
+
+                  {/* GLOBAL FORM ERRORS */}
+
+                  {errors && Object.keys(errors).length > 0 && (
+                    <Box sx={{ my: 2 }}>
+                      {collectErrors(errors).map((msg, idx) => (
+                        <Typography
+                          key={idx}
+                          variant="subtitle2"
+                          color="error"
+                          sx={{ display: 'block', lineHeight: 1.4 }}
+                        >
+                          • {msg}
+                        </Typography>
+                      ))}
                     </Box>
-                  ))}
-
-                  {!readOnly && (
-                    <Button
-                      variant="contained"
-                      startIcon={<AddIcon />}
-                      onClick={() =>
-                        push({
-                          questionText: '',
-                          questionType: 1,
-                          required: true,
-                          answers: [{ answerText: '', image: null }],
-                        })
-                      }
-                    >
-                      Добавить вопрос
-                    </Button>
                   )}
-                </>
-              )}
-            </FieldArray>
-          </Grid>
+                </Stack>
+              </CardContent>
 
-          {!readOnly && onSubmit && (
-            <Button
-              type="submit"
-              variant="contained"
-              className="bg-slate-600 mt-8"
-            >
-              Сохранить опрос
-            </Button>
-          )}
-        </Form>
-      )}
+              {/* CARD ACTIONS */}
+              {!readOnly && (
+                <CardActions
+                  sx={{
+                    justifyContent: 'center',
+                    position: { xs: 'static', sm: 'relative' },
+                  }}
+                >
+                  <Button
+                    isLoading={isSubmitting}
+                    type="submit"
+                    style="FANCY"
+                    title="Сохранить"
+                    className="self-center"
+                    disabled={isSubmitting || !isValid}
+                  />
+                </CardActions>
+              )}
+            </Card>
+
+            {/* FLOATING SUBMIT (mobile) */}
+            {!readOnly && (
+              <Fab
+                color="primary"
+                aria-label="save"
+                type="submit"
+                sx={{
+                  position: 'fixed',
+                  bottom: 24,
+                  right: 24,
+                  display: { sm: 'none' },
+                }}
+              >
+                <Save />
+              </Fab>
+            )}
+          </Form>
+        );
+      }}
     </Formik>
   );
-};
-
-export default SurveyForm;
+}

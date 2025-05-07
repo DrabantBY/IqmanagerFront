@@ -187,6 +187,19 @@ const ShowRequest = () => {
 
                 <Grid container spacing={1}>
                   <Grid size={12}>
+                        <Typography
+                          variant="body1"
+                          sx={{
+                            whiteSpace: 'pre-wrap',
+                            wordBreak: 'break-word',
+                            mt: 2,
+                          }}
+                        >
+                          <strong>Комментарий администратора:</strong> {data.commentFromAdmin ?? 'Отсутствует'}
+                        </Typography>
+                  </Grid>
+
+                  <Grid size={12}>
                     {data.comment && (
                       <Typography
                         variant="body1"

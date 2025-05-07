@@ -23,6 +23,7 @@ const roleToSectionMap = {
     CmsSectionsEnum.CATEGORIES,
     CmsSectionsEnum.PROMOS,
     CmsSectionsEnum.REGIONS,
+    CmsSectionsEnum.SURVEYS,
   ],
   CONTRACT: [CmsSectionsEnum.CONTRACTS],
   MODERATOR: [CmsSectionsEnum.MODERATION],

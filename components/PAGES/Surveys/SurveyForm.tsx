@@ -25,6 +25,8 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  console.log('survey', survey);
+
   const handleAnswerChange = (
     questionId: number,
     answerId: number,
@@ -120,6 +122,7 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
       setAnswers({});
       setErrors({});
       setCustomerComment('');
+      setCustomAnswers({});
     } catch (error) {
       console.error(error);
       dispatch(
@@ -170,58 +173,63 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
             </h3>
             <div className="flex flex-col gap-2">
               {question.answers.map((answer) => (
-                <label
-                  key={answer.id}
-                  className="grid grid-cols-[auto_1fr] gap-4 items-center"
-                >
-                  <Input
-                    type={question.questionType === 1 ? 'radio' : 'checkbox'}
-                    name={`question-${question.id}`}
-                    value={answer.id}
-                    checked={answers[question.id]?.includes(answer.id) || false}
-                    onChange={() =>
-                      handleAnswerChange(
-                        question.id,
-                        answer.id,
-                        question.questionType === 1,
-                      )
-                    }
-                    inputClassname="cursor-pointer h-5 w-5"
-                    formFieldClassname="flex items-center"
-                  />
-                    {answer.answerText === 'Другое' &&
-                      answers[question.id]?.includes(answer.id) && (
-                        <textarea
-                          value={customAnswers[question.id] || ''}
-                          onChange={(e) =>
-                            setCustomAnswers((prev) => ({
-                              ...prev,
-                              [question.id]: e.target.value,
-                            }))
-                          }
-                          placeholder="Введите ваш вариант"
-                          className="border rounded-md p-2 mt-2 resize-y"
-                        />
+                <>
+                  <label
+                    key={answer.id}
+                    className="flex items-center gap-3 flex-wrap cursor-pointer"
+                  >
+                    <Input
+                      type={question.questionType === 1 ? 'radio' : 'checkbox'}
+                      name={`question-${question.id}`}
+                      value={answer.id}
+                      checked={answers[question.id]?.includes(answer.id) || false}
+                      onChange={() =>
+                        handleAnswerChange(
+                          question.id,
+                          answer.id,
+                          question.questionType === 1,
+                        )
+                      }
+                      inputClassname="cursor-pointer h-5 w-5"
+                      formFieldClassname="flex items-center"
+                    />
+
+                    {answer.image && (
+                      <img
+                        src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${answer.image}`}
+                        alt={answer.answerText}
+                        className="w-12 h-12 object-cover rounded"
+                      />
                     )}
 
+                    <span className="text">{answer.answerText}</span>
 
-                  {answer.image && (
-                    <img
-                      src={answer.image}
-                      alt={answer.answerText}
-                      className="w-12 h-12 object-cover rounded"
-                    />
-                  )}
-                  <span className="text">{answer.answerText}</span>
-                </label>
+                    {answer.answerText === 'Другое' && (
+                      <textarea
+                        value={customAnswers[question.id] || ''}
+                        onChange={(e) =>
+                          setCustomAnswers((prev) => ({
+                            ...prev,
+                            [question.id]: e.target.value,
+                          }))
+                        }
+                        disabled={!answers[question.id]?.includes(answer.id)}
+                        placeholder="Введите ваш вариант"
+                        className="border rounded-md p-2 resize-y w-full max-w-[300px] disabled:opacity-50 disabled:cursor-not-allowed"
+                      />
+                    )}
+
+                  </label>
+
+                </>
               ))}
             </div>
           </div>
         ))}
       </div>
 
-      <label className="flex flex-col gap-2">
-        <span className="boldText">Ваш комментарий</span>
+      <label className="flex flex-col gap-2 mt-5">
+        <span className="boldText">Kомментарий</span>
         <textarea
           value={customerComment}
           onChange={e => setCustomerComment(e.target.value)}

@@ -104,15 +104,14 @@ const Header = () => {
     let userRole = localStorage.getItem(USER_ROLE);
     if (userRole) {
       try {
-        if (Array.isArray(userRole)) {
-          userRole = JSON.parse(userRole);
-        }
+        userRole = JSON.parse(userRole);
       } catch {
-        console.log('Error parsing userRole');
+        console.log('Error parsing userRole from localStorage');
+        userRole = null;
       }
     }
-
     dispatch(fetchHeaderData(userRole as Role));
+    
   }, [dispatch]);
 
   useEffect(() => {

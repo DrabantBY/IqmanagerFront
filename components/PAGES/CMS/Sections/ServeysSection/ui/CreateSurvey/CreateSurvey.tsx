@@ -41,26 +41,29 @@ const CreateSurvey = ({
         })),
       };
   
-      const createdSurvey = await createSurvey(surveyPayload).unwrap();
+      const res = await createSurvey(surveyPayload).unwrap();
   
       const uploadPromises: Promise<any>[] = [];
       console.log('values', values)
       if (Array.isArray(values.image)) {
         uploadPromises.push(
-          uploadSurveyImage({ id: createdSurvey.id, image: values.image[0] }),
+          uploadSurveyImage({ id: res.id, image: values.image[0] }),
         );
       }
   
-      values.questions.forEach((question: any, qIndex: number) => {
-        question.answers.forEach((answer: any, aIndex: number) => {
-          const createdAnswer = createdSurvey?.questions?.[qIndex]?.answers?.[aIndex];
-          if (answer.image instanceof File && createdAnswer?.id) {
-            uploadPromises.push(
-              uploadAnswerImage({
-                id: createdAnswer.id,
-                image: answer.image[0],
-              }),
-            );
+      values.questions.forEach((question, qIndex) => {
+        question.answers.forEach((answer, aIndex) => {
+          if (Array.isArray(answer.image)) {
+            const updatedAnswerId =
+              res.questions?.[qIndex]?.answers?.[aIndex]?.id;
+            if (updatedAnswerId) {
+              uploadPromises.push(
+                uploadAnswerImage({
+                  id: updatedAnswerId,
+                  image: answer.image[0],
+                }),
+              );
+            }
           }
         });
       });

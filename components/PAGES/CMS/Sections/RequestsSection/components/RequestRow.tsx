@@ -21,6 +21,7 @@ import TextField from '@mui/material/TextField';
 import Box from '@mui/material/Box';
 import { Clear, Done, Edit } from '@mui/icons-material';
 import Typography from '@mui/material/Typography';
+import Collapse from '@mui/material/Collapse';
 
 interface RequestRowProps {
   request: Request;
@@ -114,6 +115,7 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
                   value={adminId ?? ''}
                   onChange={(e) => setAdminId(Number(e.target.value))}
                   displayEmpty
+                  size="small"
                 >
                   <MenuItem value="" disabled>
                     Выберите администратора
@@ -156,55 +158,88 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
           })()
         )}
       </TableCell>
-      <TableCell align="center" sx={{ minWidth: 220 }}>
-        {isEditingComment ? (
-          <Box display="flex" alignItems="center" gap={1}>
-            <TextField
-              variant="standard"
-              size="small"
-              value={comment}
-              sx={{ flexGrow: 1 }}
-              autoFocus
-              onChange={(e) => setComment(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && saveComment()}
-            />
-            {savingComment ? (
-              <CircularProgress size={20} />
-            ) : (
-              <>
-                <IconButton size="small" color="primary" onClick={saveComment} disabled={!comment.trim()}>
-                  <Done fontSize="small" />
-                </IconButton>
-                <IconButton size="small" onClick={cancelEdit}>
-                  <Clear fontSize="small" />
-                </IconButton>
-              </>
-            )}
-          </Box>
-        ) : (
-          <Box display="flex" alignItems="center" gap={1}>
-            <Tooltip title={rawComment}> 
-              <Typography
-                variant="caption"
-                sx={{
-                  maxWidth: 180,
-                  whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  display: 'block',
+      <TableCell align="center" sx={{ minWidth: 220, position: 'relative' }}>
+        <Box position="relative" paddingRight={4}>
+          <Collapse in={isEditingComment} timeout={300} unmountOnExit>
+            <Box display="flex" flexDirection="column" gap={1}>
+              <TextField
+                multiline
+                minRows={2}
+                maxRows={6}
+                fullWidth
+                variant="outlined"
+                size="small"
+                value={comment}
+                autoFocus
+                placeholder="Введите комментарий..."
+                onChange={(e) => setComment(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') cancelEdit();
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    saveComment();
+                  }
                 }}
-              >
-                {preview}
-              </Typography>
-            </Tooltip>
+              />
+              <Box display="flex" justifyContent="flex-end" gap={1}>
+                {savingComment ? (
+                  <CircularProgress size={20} />
+                ) : (
+                  <>
+                    <Tooltip title="Сохранить">
+                      <IconButton
+                        size="small"
+                        color="primary"
+                        onClick={saveComment}
+                        disabled={!comment.trim()}
+                      >
+                        <Done fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                    <Tooltip title="Отменить">
+                      <IconButton size="small" onClick={cancelEdit}>
+                        <Clear fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  </>
+                )}
+              </Box>
+            </Box>
+          </Collapse>
 
-            <Tooltip title="Редактировать комментарий">
-              <IconButton size="small" onClick={() => setIsEditingComment(true)}>
-                <Edit fontSize="small" />
-              </IconButton>
-            </Tooltip>
-          </Box>
-        )}
+          <Collapse in={!isEditingComment} timeout={300} unmountOnExit>
+            <>
+              <Tooltip title={rawComment}>
+                <Typography
+                  variant="caption"
+                  sx={{
+                    maxWidth: 180,
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    display: 'block',
+                  }}
+                >
+                  {preview}
+                </Typography>
+              </Tooltip>
+
+              <Tooltip title="Редактировать комментарий">
+                <IconButton
+                  size="small"
+                  onClick={() => setIsEditingComment(true)}
+                  sx={{
+                    position: 'absolute',
+                    top: 4,
+                    right: 4,
+                  }}
+                >
+                  <Edit fontSize="small" />
+                </IconButton>
+              </Tooltip>
+            </>
+          </Collapse>
+        </Box>
       </TableCell>
 
       <TableCell align="center">

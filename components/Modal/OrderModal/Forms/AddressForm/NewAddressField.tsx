@@ -18,7 +18,7 @@ const NewAddressField = ({ added, index }: Props) => {
   const selectedEventAddress = useSelector(
     (state: AppState) => state.selectedEvent.address ?? [],
   );
-  
+
   const [inputError, setInputError] = useState(false);
 
   const handleSubmit = () => {

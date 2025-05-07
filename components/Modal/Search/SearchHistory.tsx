@@ -7,7 +7,11 @@ interface SearchHistoryProps {
   onClose?: () => void;
 }
 
-export const SearchHistory = ({ items, clear, onClose }: SearchHistoryProps) => {
+export const SearchHistory = ({
+  items,
+  clear,
+  onClose,
+}: SearchHistoryProps) => {
   const { t } = useTranslation('modals');
 
   if (items.length === 0) return null;

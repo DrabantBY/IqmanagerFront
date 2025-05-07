@@ -19,13 +19,16 @@ const Searching = () => {
         onClick={showSearchModal}
         className={clsx(
           'text-[#0F18A7]  bg-white hidden relative cursor-pointer h-[39px] w-[38px] transition-colors duration-200 items-center justify-center',
-          st.link
+          st.link,
         )}
       >
         <SearchIcon
           width={25}
           height={25}
-          className={clsx('text-iqBlueColor  hover:text-iqAccentColor transition-colors duration-200', st.parentSearch)}
+          className={clsx(
+            'text-iqBlueColor  hover:text-iqAccentColor transition-colors duration-200',
+            st.parentSearch,
+          )}
         />
       </div>
 
@@ -34,13 +37,16 @@ const Searching = () => {
         onClick={showSearchModal}
         className={clsx(
           'text-[#0F18A7] group relative flex cursor-pointer h-[39px] w-[38px] rounded-full bg-white transition-colors duration-200 items-center justify-center',
-          st.link
+          st.link,
         )}
       >
         <SearchIcon
           width={25}
           height={25}
-          className={clsx('text-iqBlueColor  hover:text-iqAccentColor transition-colors duration-200', st.parentSearch)}
+          className={clsx(
+            'text-iqBlueColor  hover:text-iqAccentColor transition-colors duration-200',
+            st.parentSearch,
+          )}
         />
       </div>
     </>

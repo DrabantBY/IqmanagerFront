@@ -14,36 +14,47 @@ export const PopularStarsSection = () => {
 
   return (
     <section className="popularCategories__container font-interTight font-medium flex flex-col gap-[25px] mt-[40px] md:mt-[120px]">
-        <div className="flex items-center justify-center md:justify-start gap-[15px]">
-          <h2
-            className="inline-block text-[30px] md:text-[50px] font-bold text-iqBlueColor leading-none w-auto"
-          >
-            Популярные звезды
-          </h2>
+      <div className="flex items-center justify-center md:justify-start gap-[15px]">
+        <h2 className="inline-block text-[30px] md:text-[50px] font-bold text-iqBlueColor leading-none w-auto">
+          Популярные звезды
+        </h2>
 
-          <Link
-            href="/categories"
-            className="md:hidden w-[30px] h-[30px] flex items-center justify-center text-iqBlueColor"
-            aria-label="Смотреть все"
-          >
-            <ChevronRightIcon className="w-auto h-[30px] font-bold" />
-          </Link>
-        </div>
+        <Link
+          href="/categories"
+          className="md:hidden w-[30px] h-[30px] flex items-center justify-center text-iqBlueColor"
+          aria-label="Смотреть все"
+        >
+          <ChevronRightIcon className="w-auto h-[30px] font-bold" />
+        </Link>
+      </div>
       <div className="flex flex-col md:flex-row gap-[30px] md:gap-[12px] flex-wrap justify-between items-center">
         {isLoading && <LoaderSmall />}
-        {isError && <ErrorContainer title={'Ошибка загрузки звезд'} icon={<EmojiSadIcon />} />}
-        {!isLoading && !isError && stars?.slice(0, STARS_TO_SHOW).map((artist) => (
-          <CardItem
-            key={artist.id}
-            title={artist.name || artist.title}
-            imageUrl={artist.image ? `${CLIENT_SERVER_BASE}/api/downloadImage?key=${artist.image}` : '/assets/redesigned/popularStars/popularStarMock.png'}
-            href={`/post/${artist.id}`}
-            badge={artist.lowPrice ? 'Лучшая цена!' : undefined}
-            className="w-[257px] h-auto md:w-[300px] md:h-[461px] flex flex-col justify-center items-center gap-[30px] rounded-iqM"
-            imageClassName="w-[206px] md:w-[260px] h-[224px] md:h-[284px] rounded-iqM mt-[30px]"
-            layoutClassName="card-layout-center"
+        {isError && (
+          <ErrorContainer
+            title={'Ошибка загрузки звезд'}
+            icon={<EmojiSadIcon />}
           />
-        ))}
+        )}
+        {!isLoading &&
+          !isError &&
+          stars
+            ?.slice(0, STARS_TO_SHOW)
+            .map((artist) => (
+              <CardItem
+                key={artist.id}
+                title={artist.name || artist.title}
+                imageUrl={
+                  artist.image
+                    ? `${CLIENT_SERVER_BASE}/api/downloadImage?key=${artist.image}`
+                    : '/assets/redesigned/popularStars/popularStarMock.png'
+                }
+                href={`/post/${artist.id}`}
+                badge={artist.lowPrice ? 'Лучшая цена!' : undefined}
+                className="w-[257px] h-auto md:w-[300px] md:h-[461px] flex flex-col justify-center items-center gap-[30px] rounded-iqM"
+                imageClassName="w-[206px] md:w-[260px] h-[224px] md:h-[284px] rounded-iqM mt-[30px]"
+                layoutClassName="card-layout-center"
+              />
+            ))}
       </div>
       <Link
         href={'/#'}
@@ -54,4 +65,3 @@ export const PopularStarsSection = () => {
     </section>
   );
 };
-

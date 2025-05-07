@@ -1,9 +1,15 @@
 export interface CreateSurveyAnswer {
   answerText: string;
-  image?: string;
+  image?: string | File;
+}
+
+export interface EditSurveyRequest extends CreateSurveyRequest {
+  id: number;
+  questionsToDelete?: number[];
 }
 
 export interface CreateSurveyQuestion {
+  id?: number;
   questionText: string;
   questionType: number;
   required: boolean;
@@ -12,7 +18,7 @@ export interface CreateSurveyQuestion {
 
 export interface CreateSurveyRequest {
   eventType: string;
-  image?: string;
+  image?: string | File;
   questions: CreateSurveyQuestion[];
 }
 

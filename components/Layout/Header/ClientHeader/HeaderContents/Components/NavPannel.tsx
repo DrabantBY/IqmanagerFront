@@ -11,10 +11,9 @@ import OrganizationPhone from './OrganizationPhone';
 import dynamic from 'next/dynamic';
 import { adminRoles } from '../../../../../../consts/adminRoles';
 
-const DynamicRightMenuButtons = dynamic(
-  () => import('./RightMenuButtons'),
-  { ssr: false }
-);
+const DynamicRightMenuButtons = dynamic(() => import('./RightMenuButtons'), {
+  ssr: false,
+});
 
 const NavPannel = () => {
   const router = useRouter();
@@ -23,7 +22,9 @@ const NavPannel = () => {
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
-  const isAdmin = Array.isArray(userRole) && userRole.some(role => adminRoles.includes(role));
+  const isAdmin =
+    Array.isArray(userRole) &&
+    userRole.some((role) => adminRoles.includes(role));
 
   const handleRequest = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -36,7 +37,7 @@ const NavPannel = () => {
   };
 
   return (
-    <nav className="text-[15px] lg:text-[20px] lg:leading-[24px] text-iqBlueColor duration-300  font-semibold font-interTight  flex w-full h-full md:order-none sm:order-1 sm:justify-between">
+    <nav className="text-[15px] xl:text-[20px] xl:leading-[24px] text-iqBlueColor duration-300  font-semibold font-interTight  flex w-full h-full md:order-none sm:order-1 sm:justify-between">
       <Link
         href="/categories"
         className={clsx(
@@ -44,7 +45,7 @@ const NavPannel = () => {
             'border-opacity-100': router.asPath === '/categories',
             'border-opacity-0': router.asPath !== '/categories',
           },
-          'cursor-pointer transition-all duration-200 hover:text-iqAccentColor'
+          'cursor-pointer transition-all duration-200 hover:text-iqAccentColor',
         )}
       >
         каталог
@@ -57,7 +58,7 @@ const NavPannel = () => {
             'border-opacity-100': router.asPath === '/project-history',
             'border-opacity-0': router.asPath !== '/project-history',
           },
-          'cursor-pointer transition-all duration-200  hover:text-iqAccentColor'
+          'cursor-pointer transition-all duration-200  hover:text-iqAccentColor',
         )}
       >
         о нас
@@ -92,7 +93,7 @@ const NavPannel = () => {
             'border-opacity-100': router.asPath === '/contacts',
             'border-opacity-0': router.asPath !== '/contacts',
           },
-          'cursor-pointer transition-all duration-200  hover:text-iqAccentColor'
+          'cursor-pointer transition-all duration-200  hover:text-iqAccentColor',
         )}
       >
         контакты

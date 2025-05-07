@@ -13,7 +13,6 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
 import { useAppDispatch } from '../../../../../../../../../store/store';
 
-
 interface Props {
   admin: AdminI;
   onEditRoles: (admin: AdminI) => void;

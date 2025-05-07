@@ -24,11 +24,11 @@ const OurEvents = () => {
   const [selectedImage, setSelectedImage] = useState(0);
 
   const images: ImageType[] = data
-  ? data.map((item) => ({
-      id: item.id,
-      path: item.path,
-    }))
-  : [];
+    ? data.map((item) => ({
+        id: item.id,
+        path: item.path,
+      }))
+    : [];
 
   return (
     <>

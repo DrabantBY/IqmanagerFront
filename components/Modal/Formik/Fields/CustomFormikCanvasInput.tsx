@@ -128,7 +128,7 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
     setSignature(null);
     setFieldValue(fieldName, null);
     setCanvasTouched(false);
-  
+
     if (canvasRef.current) {
       const canvas = canvasRef.current;
       const ctx = canvas.getContext('2d');
@@ -140,12 +140,16 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
 
   const handleSaveSignature = async () => {
     if (!canvasRef.current) return;
-    canvasRef.current.toBlob(async (blob) => {
-      if (!blob) return;
-      const buf = await blob.arrayBuffer();
-      setSignature(_arrayBufferToBase64(buf));
-      setFieldValue(fieldName, blob);
-    }, 'image/png', 1);
+    canvasRef.current.toBlob(
+      async (blob) => {
+        if (!blob) return;
+        const buf = await blob.arrayBuffer();
+        setSignature(_arrayBufferToBase64(buf));
+        setFieldValue(fieldName, blob);
+      },
+      'image/png',
+      1,
+    );
   };
 
   const { t } = useTranslation('modals');

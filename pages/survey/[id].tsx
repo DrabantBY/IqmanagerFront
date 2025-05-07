@@ -9,7 +9,6 @@ import PageHeader from '../../components/UI/PageHeader';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
 import SurveyForm from '../../components/PAGES/Surveys/SurveyForm';
 
-
 const SurveyPage = ({ survey }: { survey: Survey | null }) => {
   const router = useRouter();
 
@@ -34,8 +33,10 @@ const SurveyPage = ({ survey }: { survey: Survey | null }) => {
 
 export default SurveyPage;
 
-
-export const getServerSideProps: GetServerSideProps = async ({ params, locale }) => {
+export const getServerSideProps: GetServerSideProps = async ({
+  params,
+  locale,
+}) => {
   const { id } = params || {};
 
   try {
@@ -76,7 +77,6 @@ export const getServerSideProps: GetServerSideProps = async ({ params, locale })
     };
   }
 };
-
 
 export async function getSurveyById(id: number): Promise<Survey | null> {
   const res = await fetch(`${CLIENT_SERVER_BASE}/api/survey/${id}`);

@@ -132,21 +132,21 @@ const ShowRequest = () => {
                   Данные заявки
                 </Typography>
                 <Grid container spacing={3}>
-                  <Grid size={{xs: 12, sm: 4}}>
+                  <Grid size={{ xs: 12, sm: 4 }}>
                     {data.id && (
                       <Typography variant="body1">
                         <strong>ID:</strong> {data.id}
                       </Typography>
                     )}
                   </Grid>
-                  <Grid size={{xs: 12, sm: 4}}>
+                  <Grid size={{ xs: 12, sm: 4 }}>
                     {data.name && (
                       <Typography variant="body1">
                         <strong>Имя:</strong> {data.name}
                       </Typography>
                     )}
                   </Grid>
-                  <Grid size={{xs: 12, sm: 4}}>
+                  <Grid size={{ xs: 12, sm: 4 }}>
                     {data.phone && (
                       <Typography variant="body1">
                         <strong>Телефон:</strong> {data.phone}
@@ -158,7 +158,7 @@ const ShowRequest = () => {
                 <Divider sx={{ my: 3 }} />
 
                 <Grid container spacing={3}>
-                  <Grid size={{xs: 12, sm: 4}}>
+                  <Grid size={{ xs: 12, sm: 4 }}>
                     {data.control && (
                       <Typography variant="body1">
                         <strong>В работе у:</strong>{' '}
@@ -173,7 +173,7 @@ const ShowRequest = () => {
                       </Typography>
                     )}
                   </Grid>
-                  <Grid size={{xs: 12, sm: 4}}>
+                  <Grid size={{ xs: 12, sm: 4 }}>
                     {data.dateOrder && (
                       <Typography variant="body1">
                         <strong>Дата обращения:</strong>{' '}
@@ -187,20 +187,31 @@ const ShowRequest = () => {
 
                 <Grid container spacing={1}>
                   <Grid size={12}>
-                  {data.comment && (
-                    <Typography
-                      variant="body1"
-                      sx={{
-                        whiteSpace: 'pre-wrap', 
-                        wordBreak: 'break-word',
-                        mt: 2,
-                      }}
-                    >
-                      <strong>Текст обращения:</strong>{' '}
-                      {data.comment}
-                    </Typography>
-                  )}
+                        <Typography
+                          variant="body1"
+                          sx={{
+                            whiteSpace: 'pre-wrap',
+                            wordBreak: 'break-word',
+                            mt: 2,
+                          }}
+                        >
+                          <strong>Комментарий администратора:</strong> {data.commentFromAdmin ?? 'Отсутствует'}
+                        </Typography>
+                  </Grid>
 
+                  <Grid size={12}>
+                    {data.comment && (
+                      <Typography
+                        variant="body1"
+                        sx={{
+                          whiteSpace: 'pre-wrap',
+                          wordBreak: 'break-word',
+                          mt: 2,
+                        }}
+                      >
+                        <strong>Текст обращения:</strong> {data.comment}
+                      </Typography>
+                    )}
                   </Grid>
 
                   {data.image && (

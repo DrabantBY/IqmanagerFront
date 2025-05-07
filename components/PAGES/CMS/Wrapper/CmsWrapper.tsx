@@ -58,7 +58,9 @@ const RegionsSection = dynamic(
 );
 const SEOSection = dynamic(() => import('../Sections/SEOSection/SEOSection'));
 
-const ServeysSection = dynamic(() => import('../Sections/ServeysSection/SurveysSection'));
+const ServeysSection = dynamic(
+  () => import('../Sections/ServeysSection/SurveysSection'),
+);
 
 const CmsWrapper = () => {
   const theme = useTheme();

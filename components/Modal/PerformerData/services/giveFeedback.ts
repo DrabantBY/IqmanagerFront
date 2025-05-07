@@ -20,7 +20,4 @@ const giveFeedback = clientApi.injectEndpoints({
   overrideExisting: true,
 });
 
-
-
-
 export const { useGiveFeedbackMutation } = giveFeedback;

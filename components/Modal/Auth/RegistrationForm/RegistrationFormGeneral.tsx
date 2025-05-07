@@ -42,7 +42,6 @@ interface RegistrationFormValues {
   policy?: boolean;
 }
 
-
 export const FormikPhoneVerificationField = ({
   isPerformer,
   isPasswordReset = false,

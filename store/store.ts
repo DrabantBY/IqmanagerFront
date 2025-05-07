@@ -91,7 +91,6 @@ export type AppThunk<ReturnType = void> = ThunkAction<
   Action
 >;
 
-
 export const useAppDispatch: () => AppDispatch = useDispatch;
 export const useAppSelector: TypedUseSelectorHook<AppState> = useSelector;
 

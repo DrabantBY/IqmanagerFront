@@ -19,26 +19,27 @@ export type AvatarDrawerChildrenType =
   | 'RESET_PASSWORD'
   | null;
 
-  export const getDrawerChildren = (children: AvatarDrawerChildrenType): ReactNode => {
-    if (children === null) {
-      return null;
-    }
-  
-    switch (children) {
-      case 'REGISTER_PERSONAL_DATA':
-        return <ProceedRegistrationForm />;
-      case 'LOGIN':
-        return <LoginFormGeneral />;
-      case 'REGISTER':
-        return <RegistrationFormGeneral />;
-      case 'PERFORMER_REGISTER_PERSONAL_DATA':
-        return <ProceedPerformerRegistrationForm />;
-      case 'REQUEST':
-        return <Request />;
-      case 'RESET_PASSWORD':
-        return <ResetPassword />;
-      case 'PERFORMER_RESET_PASSWORD':
-        return <PerformerResetPassword />;
-    }
-  };
-  
+export const getDrawerChildren = (
+  children: AvatarDrawerChildrenType,
+): ReactNode => {
+  if (children === null) {
+    return null;
+  }
+
+  switch (children) {
+    case 'REGISTER_PERSONAL_DATA':
+      return <ProceedRegistrationForm />;
+    case 'LOGIN':
+      return <LoginFormGeneral />;
+    case 'REGISTER':
+      return <RegistrationFormGeneral />;
+    case 'PERFORMER_REGISTER_PERSONAL_DATA':
+      return <ProceedPerformerRegistrationForm />;
+    case 'REQUEST':
+      return <Request />;
+    case 'RESET_PASSWORD':
+      return <ResetPassword />;
+    case 'PERFORMER_RESET_PASSWORD':
+      return <PerformerResetPassword />;
+  }
+};

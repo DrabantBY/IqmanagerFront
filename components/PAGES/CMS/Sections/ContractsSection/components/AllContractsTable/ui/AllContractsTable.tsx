@@ -28,14 +28,15 @@ const AllContractsTable: React.FC = () => {
   );
 
   const allContracts = serverContractsResponse?.contracts || [];
-  const totalContractsSize = isContractFiltersApplied && filteredContracts
-  ? filteredContracts.size || 0
-  : serverContractsResponse?.size || 0;
+  const totalContractsSize =
+    isContractFiltersApplied && filteredContracts
+      ? filteredContracts.size || 0
+      : serverContractsResponse?.size || 0;
 
-  const contracts = isContractFiltersApplied && filteredContracts
-    ? filteredContracts.contracts || []
-    : allContracts;
-
+  const contracts =
+    isContractFiltersApplied && filteredContracts
+      ? filteredContracts.contracts || []
+      : allContracts;
 
   const handleChangePage = (
     event: React.MouseEvent<HTMLButtonElement> | null,

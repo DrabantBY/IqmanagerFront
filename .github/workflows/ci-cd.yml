@@ -54,7 +54,6 @@ jobs:
           --build-arg NEXT_PUBLIC_SITE_URL=${{ secrets.NEXT_PUBLIC_SITE_URL }} \
           -t ghcr.io/iqmanagersite/iqmanager-front:$TAG .
 
-
       - name: Push Docker Image to GHCR
         run: docker push ghcr.io/iqmanagersite/iqmanager-front:$TAG
 

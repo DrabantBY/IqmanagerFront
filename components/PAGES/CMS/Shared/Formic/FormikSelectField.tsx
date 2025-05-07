@@ -17,7 +17,7 @@ const FormikSelectField: React.FC<FormikSelectFieldProps> = ({
   name,
   label,
   options,
-  disabled = false, 
+  disabled = false,
 }) => {
   const [field, meta, helpers] = useField(name);
 

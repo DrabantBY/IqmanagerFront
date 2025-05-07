@@ -11,7 +11,6 @@ type FormikStepperProps = FormikConfig<FormikValues> & {
   children: React.ReactElement | React.ReactElement[];
 };
 
-
 export function FormikStepper({
   children,
   resetToFirstStep,

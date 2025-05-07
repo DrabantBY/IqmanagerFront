@@ -56,7 +56,9 @@ const ExtraCard = ({
     if (mode === ExtraTypesEnum.SELECT_MULTIPLE) {
       if (!extraSelected()) {
         const newRatesAndServices = () => {
-          const extraItem = selectedEvent.extras.find((item) => item.id === extra.id);
+          const extraItem = selectedEvent.extras.find(
+            (item) => item.id === extra.id,
+          );
           return extraItem?.ratesAndServices ?? [];
         };
         dispatch(
@@ -79,16 +81,19 @@ const ExtraCard = ({
           ),
         );
       } else {
-        const extraItem = selectedEvent.extras.find((item) => item.id === extra.id);
+        const extraItem = selectedEvent.extras.find(
+          (item) => item.id === extra.id,
+        );
         dispatch(
           setSelectedEventExtraById(
             {
               id: extra.id,
               title: extra.title,
               type: extra.type,
-              ratesAndServices: extraItem?.ratesAndServices?.filter(
-                (extra) => extra.id !== item.id,
-              ) ?? [],
+              ratesAndServices:
+                extraItem?.ratesAndServices?.filter(
+                  (extra) => extra.id !== item.id,
+                ) ?? [],
             },
             extra.id,
           ),

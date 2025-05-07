@@ -1,4 +1,4 @@
-import { GetServerSideProps, GetStaticProps } from 'next';
+import { GetServerSideProps } from 'next';
 import { useRouter } from 'next/router';
 import React, { useCallback } from 'react';
 import { CLIENT_SERVER_BASE } from '../../consts/url';

@@ -22,7 +22,7 @@ const PhotosCarousel = ({
       setCurrentPhoto(currentPhoto === 0 ? 0 : currentPhoto - 1);
     }
   };
-  
+
   const incrementCurrentIndex = () => {
     if (setCurrentPhoto && currentPhoto !== null) {
       setCurrentPhoto(
@@ -30,23 +30,24 @@ const PhotosCarousel = ({
       );
     }
   };
-  
+
   return (
     <div
       className={clsx(
         'shrink-0 w-full flex-row items-center gap-x-3 justify-center flex',
       )}
     >
-        <div
-          className={clsx(
-            {
-              'opacity-10 pointer-events-none': currentPhoto !== null && currentPhoto < 1,
-              'cursor-pointer': currentPhoto !== null && currentPhoto >= 1,
-            },
-            'flex justify-center items-center w-[30px] h-[30px] rounded-full bg-iqBg hover:bg-iqGray transition-colors',
-          )}
-          onClick={decrementCurrentIndex}
-        >
+      <div
+        className={clsx(
+          {
+            'opacity-10 pointer-events-none':
+              currentPhoto !== null && currentPhoto < 1,
+            'cursor-pointer': currentPhoto !== null && currentPhoto >= 1,
+          },
+          'flex justify-center items-center w-[30px] h-[30px] rounded-full bg-iqBg hover:bg-iqGray transition-colors',
+        )}
+        onClick={decrementCurrentIndex}
+      >
         <ArrowLeftIcon
           strokeWidth={4}
           className="h-[15px] w-[15px] stroke-iqGradientColor"
@@ -121,8 +122,10 @@ const PhotosCarousel = ({
       <div
         className={clsx(
           {
-            'opacity-10 pointer-events-none': currentPhoto !== null && currentPhoto === media.length - 1,
-            'cursor-pointer': currentPhoto !== null && currentPhoto !== media.length - 1,            
+            'opacity-10 pointer-events-none':
+              currentPhoto !== null && currentPhoto === media.length - 1,
+            'cursor-pointer':
+              currentPhoto !== null && currentPhoto !== media.length - 1,
           },
           'flex justify-center items-center w-[30px] h-[30px] rounded-full bg-iqBg hover:bg-iqGray transition-colors',
         )}

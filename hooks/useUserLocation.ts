@@ -29,7 +29,6 @@ export const useUserLocation = () => {
         }
       }
       setLocation(DEFAULT_USER_ADDRESS);
-
     } catch (e) {
       console.error('Error reading user location from localStorage', e);
       setLocation(DEFAULT_USER_ADDRESS);

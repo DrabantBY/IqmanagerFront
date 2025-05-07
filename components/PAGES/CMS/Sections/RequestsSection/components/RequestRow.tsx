@@ -3,6 +3,7 @@ import React, { FC, useState } from 'react';
 import {
   useAddAdminToRequestMutation,
   useGetAdminsToControlRequestQuery,
+  useSetCommentMutation,
 } from '../api/requestsApi';
 import { Request } from '../model/types/requests';
 import Button from '@mui/material/Button';
@@ -16,6 +17,11 @@ import { addNotification } from '../../../../../../store/Notifications/notificat
 import Visibility from '@mui/icons-material/Visibility';
 import { setOpenRequestId } from '../../../../../../store/CMS/cmsSlice';
 import { useAppDispatch } from '../../../../../../store/store';
+import TextField from '@mui/material/TextField';
+import Box from '@mui/material/Box';
+import { Clear, Done, Edit } from '@mui/icons-material';
+import Typography from '@mui/material/Typography';
+import Collapse from '@mui/material/Collapse';
 
 interface RequestRowProps {
   request: Request;
@@ -29,6 +35,28 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
   const { data: admins, isLoading: adminsLoading } =
     useGetAdminsToControlRequestQuery();
   const dispatch = useAppDispatch();
+  const [isEditingComment, setIsEditingComment] = useState(false);
+  const [comment, setComment] = useState(request.commentFromAdmin ?? '');
+  const [
+    setCommentRequest,
+    { isLoading: savingComment },
+  ] = useSetCommentMutation();
+
+  const saveComment = async () => {
+    try {
+      await setCommentRequest({ id: request.id, comment }).unwrap();
+      setIsEditingComment(false);
+      refetch();
+    } catch {
+      dispatch(addNotification({ message: 'Ошибка сохранения комментария', styles: 'ERROR' }));
+    }
+  };
+  
+  const cancelEdit = () => {
+    setIsEditingComment(false);
+    setComment(request.commentFromAdmin ?? '');
+  };
+  
 
   const handleSave = async () => {
     if (adminId && request.id) {
@@ -66,6 +94,11 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
     dispatch(setOpenRequestId(request.id));
   };
 
+  const rawComment = request.commentFromAdmin ?? '—';
+  const preview =
+    rawComment.length > 150 ? `${rawComment.slice(0, 150)}…` : rawComment;
+
+
   return (
     <>
       <TableCell>{request.id ?? ''}</TableCell>
@@ -82,6 +115,7 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
                   value={adminId ?? ''}
                   onChange={(e) => setAdminId(Number(e.target.value))}
                   displayEmpty
+                  size="small"
                 >
                   <MenuItem value="" disabled>
                     Выберите администратора
@@ -124,6 +158,90 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
           })()
         )}
       </TableCell>
+      <TableCell align="center" sx={{ minWidth: 220, position: 'relative' }}>
+        <Box position="relative" paddingRight={4}>
+          <Collapse in={isEditingComment} timeout={300} unmountOnExit>
+            <Box display="flex" flexDirection="column" gap={1}>
+              <TextField
+                multiline
+                minRows={2}
+                maxRows={6}
+                fullWidth
+                variant="outlined"
+                size="small"
+                value={comment}
+                autoFocus
+                placeholder="Введите комментарий..."
+                onChange={(e) => setComment(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') cancelEdit();
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    saveComment();
+                  }
+                }}
+              />
+              <Box display="flex" justifyContent="flex-end" gap={1}>
+                {savingComment ? (
+                  <CircularProgress size={20} />
+                ) : (
+                  <>
+                    <Tooltip title="Сохранить">
+                      <IconButton
+                        size="small"
+                        color="primary"
+                        onClick={saveComment}
+                        disabled={!comment.trim()}
+                      >
+                        <Done fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                    <Tooltip title="Отменить">
+                      <IconButton size="small" onClick={cancelEdit}>
+                        <Clear fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  </>
+                )}
+              </Box>
+            </Box>
+          </Collapse>
+
+          <Collapse in={!isEditingComment} timeout={300} unmountOnExit>
+            <>
+              <Tooltip title={rawComment}>
+                <Typography
+                  variant="caption"
+                  sx={{
+                    maxWidth: 180,
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    display: 'block',
+                  }}
+                >
+                  {preview}
+                </Typography>
+              </Tooltip>
+
+              <Tooltip title="Редактировать комментарий">
+                <IconButton
+                  size="small"
+                  onClick={() => setIsEditingComment(true)}
+                  sx={{
+                    position: 'absolute',
+                    top: 4,
+                    right: 4,
+                  }}
+                >
+                  <Edit fontSize="small" />
+                </IconButton>
+              </Tooltip>
+            </>
+          </Collapse>
+        </Box>
+      </TableCell>
+
       <TableCell align="center">
         {new Date(request.dateOrder).toLocaleString() ?? ''}
       </TableCell>

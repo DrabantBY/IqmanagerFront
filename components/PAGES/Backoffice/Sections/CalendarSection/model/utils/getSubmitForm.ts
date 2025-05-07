@@ -3,8 +3,11 @@ import { CalendarStatusEnum } from '../../../../../../Modal/OrderModal/Forms/Tim
 import { NewEventData } from '../types/calendarEventTypes';
 import { setHours } from './setHoursToDate';
 
-export const getSubmitData = async (values: FormikValues): Promise<NewEventData[] | void> => {
-  const { timeStart, timeEnd, selectedDates, priceUp, priceDown, button } = values;
+export const getSubmitData = async (
+  values: FormikValues,
+): Promise<NewEventData[] | void> => {
+  const { timeStart, timeEnd, selectedDates, priceUp, priceDown, button } =
+    values;
 
   if (selectedDates.length === 0) return;
 
@@ -14,10 +17,10 @@ export const getSubmitData = async (values: FormikValues): Promise<NewEventData[
 
   const generateDateRanges = (startTime: string, endTime: string) => {
     const beginDates = selectedDates.map((item) =>
-      setHours(item, startTime, endTime, 'begin')
+      setHours(item, startTime, endTime, 'begin'),
     );
     const endDates = selectedDates.map((item) =>
-      setHours(item, startTime, endTime, 'end')
+      setHours(item, startTime, endTime, 'end'),
     );
     return { beginDates, endDates };
   };
@@ -28,7 +31,9 @@ export const getSubmitData = async (values: FormikValues): Promise<NewEventData[
 
     const beginDates = isFullDay
       ? selectedDates.map((item) => new Date(item).toISOString())
-      : selectedDates.map((item) => setHours(item, timeStart, timeEnd, 'begin'));
+      : selectedDates.map((item) =>
+          setHours(item, timeStart, timeEnd, 'begin'),
+        );
 
     const endDates = isFullDay
       ? selectedDates.map((item) => new Date(item).toISOString())

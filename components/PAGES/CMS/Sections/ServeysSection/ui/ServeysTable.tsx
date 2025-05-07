@@ -6,24 +6,31 @@ import SurveyRow from './ServeyRow/ServeyRow';
 import { headers } from '../model/headers';
 import { Survey } from '../model/types';
 import { useGetSurveysListQuery } from '../api/serveyApi';
-import { Button, Dialog, DialogContent, DialogTitle, IconButton } from '@mui/material';
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  IconButton,
+} from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import CreateSurvey from './CreateSurvey/CreateSurvey';
 import ViewSurveyModal from './ViewSurveyModal/ViewSurveyModal';
-
+import EditSurveyModal from './EditSurvey/EditSurvey';
 
 const SurveysListTable = () => {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
-  
+
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
-  const [isViewDialogOpen, setIsViewDialogOpen] = useState(false);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [selectedSurveyId, setSelectedSurveyId] = useState<number | null>(null);
 
   const {
     data: surveys,
     error,
     isFetching,
+    refetch,
   } = useGetSurveysListQuery(undefined, {
     refetchOnMountOrArgChange: true,
   });
@@ -50,14 +57,14 @@ const SurveysListTable = () => {
     setIsCreateDialogOpen(false);
   };
 
-  const handleOpenViewSurvey = (survey: Survey) => {
+  const handleOpenEditSurvey = (survey: Survey) => {
     setSelectedSurveyId(survey.id);
-    setIsViewDialogOpen(true);
+    setIsEditDialogOpen(true);
   };
-  
-  const handleCloseViewSurvey = () => {
+
+  const handleCloseEditSurvey = () => {
     setSelectedSurveyId(null);
-    setIsViewDialogOpen(false);
+    setIsEditDialogOpen(false);
   };
 
   if (error) {
@@ -87,7 +94,8 @@ const SurveysListTable = () => {
           renderRow={(survey) => (
             <SurveyRow
               survey={survey as Survey}
-              onViewSurvey={handleOpenViewSurvey}
+              onViewSurvey={handleOpenEditSurvey}
+              refetch={refetch}
             />
           )}
           emptyRows={0}
@@ -127,11 +135,11 @@ const SurveysListTable = () => {
       </Dialog>
 
       {selectedSurveyId !== null && (
-          <ViewSurveyModal
-            open={isViewDialogOpen}
-            onClose={handleCloseViewSurvey}
-            surveyId={selectedSurveyId}
-          />
+        <EditSurveyModal
+          open={isEditDialogOpen}
+          onClose={handleCloseEditSurvey}
+          surveyId={selectedSurveyId}
+        />
       )}
     </>
   );

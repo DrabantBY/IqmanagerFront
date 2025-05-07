@@ -174,20 +174,22 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
         classNameItem={clsx(
           drawerChildrenContent
             ? ''
-            : 'py-[10px] px-[10px] w-full text-white cursor-pointer text-center focus-within:text-transparent bg-iqBlueColor',
+            : 'py-[10px] px-[10px] w-full text-white cursor-pointer text-center focus-within:text-transparent bg-iqBlueColor ',
         )}
         classNameTrigger={clsx(
           'flex shrink-0 rounded-full bg-white',
           'items-center justify-center cursor-pointer',
           'h-[39px] w-[38px] transition-colors duration-200',
           'hover:bg-iqBlueColor',
-          className
+          className,
         )}
-        trigger={<UserIcon 
-          width={25} 
-          height={25} 
-          className="text-iqBlueColor transition-colors duration-200  hover:text-iqAccentColor"
-          />}
+        trigger={
+          <UserIcon
+            width={25}
+            height={25}
+            className="text-iqBlueColor transition-colors duration-200  hover:text-iqAccentColor"
+          />
+        }
         toggleGlobalDrawer={handleGlobalDrawer}
       >
         {drawerChildrenContent && getDrawerChildren(drawerChildrenContent)}
@@ -199,7 +201,11 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
       items={avatarItems}
       direction="bottomL"
       trigger={
-        <UserIcon width={20} height={20} className="stroke-iqBlueColor stroke-[2px] transition-colors duration-200  hover:text-iqAccentColor" />
+        <UserIcon
+          width={20}
+          height={20}
+          className="text-iqBlueColor stroke-[2px] transition-colors duration-200  hover:text-iqAccentColor"
+        />
       }
     />
   );

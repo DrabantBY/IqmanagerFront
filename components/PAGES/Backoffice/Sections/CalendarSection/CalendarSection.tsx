@@ -32,18 +32,18 @@ const CalendarSection = () => {
   const { data: postCalendars, isLoading: isPostCalendarsLoading } =
     useCalendarsWithPostSelectQuery();
 
-    const calendarQuery = useGetCalendarQuery(
-      { postId: selectedCalendar ?? undefined },
-      { 
-        selectFromResult: ({ data, isLoading, error }) => ({
-          events:        data?.calendar ?? [],
-          totalEvents:   data?.size ?? 0,
-          isLoading,
-          error,
-        }),
-      },
-    );
-    
+  const calendarQuery = useGetCalendarQuery(
+    { postId: selectedCalendar ?? undefined },
+    {
+      selectFromResult: ({ data, isLoading, error }) => ({
+        events: data?.calendar ?? [],
+        totalEvents: data?.size ?? 0,
+        isLoading,
+        error,
+      }),
+    },
+  );
+
   const { refetch } = calendarQuery;
   const { events, totalEvents, isLoading, error } = calendarQuery;
 

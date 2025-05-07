@@ -47,7 +47,5 @@ export interface StarFromApi {
   status: string;
 }
 
-export const {
-  useGetPopularCategoriesQuery,
-  useGetPopularStarsQuery,
-} = landingApi;
+export const { useGetPopularCategoriesQuery, useGetPopularStarsQuery } =
+  landingApi;

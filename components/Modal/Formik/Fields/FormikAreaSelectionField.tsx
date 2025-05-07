@@ -48,7 +48,6 @@ const FormikAreaSelectionField = (props: {
       skip: !debouncedUserRegion || countriesData.data?.[0]?.id == null,
     },
   );
-  
 
   const citiesData = useGetCitiesQuery(
     {

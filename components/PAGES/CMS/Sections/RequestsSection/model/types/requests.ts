@@ -7,6 +7,7 @@ export interface Request {
   dateOrder: string;
   file?: File;
   control: number;
+  commentFromAdmin: string | null;
 }
 
 export interface ServerRequestsResponse {

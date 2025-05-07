@@ -207,4 +207,3 @@ interface ISetPost {
     data: IndividualPost | null;
   };
 }
-

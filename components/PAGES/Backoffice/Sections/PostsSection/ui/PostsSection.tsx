@@ -36,7 +36,7 @@ const PostsSection = () => {
   } = useGetMyPostsQuery({ page: currentPage, size: postsPerPage });
 
   const posts = data?.posts ?? [];
-  const totalPosts = data?.size  ?? 0;
+  const totalPosts = data?.size ?? 0;
 
   const handlePageChange = (newPage: number) => {
     setCurrentPage(newPage);
@@ -54,7 +54,7 @@ const PostsSection = () => {
   };
 
   const onAcceptDelete = () => {
-    if (currentPostId == null) return; 
+    if (currentPostId == null) return;
     deletePost(currentPostId)
       .unwrap()
       .then(() => {
@@ -67,7 +67,7 @@ const PostsSection = () => {
     setIsOpenNewPostModal(false);
   };
   const onAcceptToggle = () => {
-    if (currentPostId == null) return; 
+    if (currentPostId == null) return;
     togglePublishPost(currentPostId)
       .unwrap()
       .then(() => {

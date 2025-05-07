@@ -34,7 +34,6 @@ const SelectCountryAndRegionField = ({ countryFieldName, regionFieldName }) => {
       skip: !debouncedUserRegion || !countriesData.data?.[0]?.id,
     },
   );
-  
 
   const { setFieldValue } = useFormikContext();
 

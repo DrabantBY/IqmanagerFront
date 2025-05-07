@@ -38,10 +38,8 @@ const buttons = [
 
 export const TemplatesSection = () => {
   return (
-    <section
-      className="templates__container font-interTight text-white flex flex-col md:flex-row justify-between gap-[20px] md:gap-[13px] mt-[20px]"
-    >
-      <div className='hidden lg:block relative bg-iqBlueColor w-full h-auto rounded-iqL overflow-hidden'>
+    <section className="templates__container font-interTight text-white flex flex-col md:flex-row justify-between gap-[20px] md:gap-[13px] mt-[20px]">
+      <div className="hidden lg:block relative bg-iqBlueColor w-full h-auto rounded-iqL overflow-hidden">
         <Image
           src={'/assets/redesigned/templates/patterns.svg'}
           alt={'patterns'}
@@ -49,29 +47,29 @@ export const TemplatesSection = () => {
           style={{ objectFit: 'cover' }}
         />
       </div>
-      <div className='bg-iqBlueColor w-auto h-auto md:w-[440px] lg:w-[530px] lg:h-[450px] rounded-iqL p-[30px] shrink-0'>
-      <p className='font-medium text-[18px] md:text-[33px]'>
-          IQ Manager — это умный конструктор мероприятий. 
-          Мы помогаем  быстро и удобно связаться с профессионалами среды и организовать событие на любой вкус! 
-          Как это сделать? Смотри
+      <div className="bg-iqBlueColor w-auto h-auto md:w-[440px] lg:w-[530px] lg:h-[450px] rounded-iqL p-[30px] shrink-0">
+        <p className="font-medium text-[18px] md:text-[33px]">
+          IQ Manager — это умный конструктор мероприятий. Мы помогаем быстро и
+          удобно связаться с профессионалами среды и организовать событие на
+          любой вкус! Как это сделать? Смотри
           <button
-              onClick={() => {
-                const target = document.getElementById('howItWorks');
-                if (target) {
-                  target.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
-              className="ml-2 w-[46px] h-[25px] md:w-[83px] md:h-[40px] inline-flex justify-center items-center rounded-iqXL py-[1px] px-[10px] 
+            onClick={() => {
+              const target = document.getElementById('howItWorks');
+              if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
+            className="ml-2 w-[46px] h-[25px] md:w-[83px] md:h-[40px] inline-flex justify-center items-center rounded-iqXL py-[1px] px-[10px] 
                         bg-iqAccentColor text-iqBlueColor 
                         hover:bg-iqLightBlueColor hover:text-white 
                         transition-colors duration-300"
-            >
-              тут
-            </button>
+          >
+            тут
+          </button>
         </p>
       </div>
       <div
-          className="
+        className="
           grid gap-x-[12px] gap-y-[16px] justify-between
           [grid-template-columns:repeat(auto-fit,minmax(160px,1fr))]
           font-medium text-[20px] md:text-[33px] text-iqBlueColor
@@ -86,9 +84,8 @@ export const TemplatesSection = () => {
               'bg-iqAccentColor text-iqBlueColor hover:bg-iqBlueColor hover:text-iqAccentColor',
               'text-center rounded-iqXL w-[167px] h-[35px] md:w-[263px] md:h-[62px]',
               'flex items-center justify-center justify-self-center',
-              'transition-colors duration-300'
+              'transition-colors duration-300',
             )}
-            
           >
             {button.title}
           </Link>

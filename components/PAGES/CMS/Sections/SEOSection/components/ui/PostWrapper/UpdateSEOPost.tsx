@@ -133,7 +133,10 @@ function UpdateSEOPost({ id, handleDialogClose }: UpdateSEOPostProps) {
                   </Grid>
 
                   <Grid size={12}>
-                    <FormicTextField name="uploadStatus" label="Статус загрузки" />
+                    <FormicTextField
+                      name="uploadStatus"
+                      label="Статус загрузки"
+                    />
                   </Grid>
 
                   <Grid size={12}>

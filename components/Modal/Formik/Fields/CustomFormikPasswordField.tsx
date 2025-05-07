@@ -32,13 +32,15 @@ const CustomFormikPasswordField:
   const touchedCheck = getMapValueByString(touched, field.name);
   const errorCheck = getMapValueByString(errors, field.name);
   const { setFieldValue, values } = useFormikContext<Record<string, any>>();
-  const showPassword = showPasswordFieldName ? values[showPasswordFieldName] : false;
+  const showPassword = showPasswordFieldName
+    ? values[showPasswordFieldName]
+    : false;
   const toggleShowPassword = () => {
     if (showPasswordFieldName) {
       setFieldValue(showPasswordFieldName, !showPassword);
     }
   };
-  
+
   return (
     <div className="formField">
       <div className="inputWrapper">

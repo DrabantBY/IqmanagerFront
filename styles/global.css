@@ -47,15 +47,15 @@
     @apply py-[19px] px-[60px] rounded-iqXL bg-iqGradient disabled:bg-none disabled:bg-white disabled:text-iqGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-colors;
   }
 
-  button,
+  /* button,
   button[type='button'].btn-secondary {
-    @apply relative py-[8px] px-[24px] rounded-iqM bg-iqGradient disabled:bg-none disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-all overflow-hidden;
+    @apply relative py-[8px] px-[24px] rounded-iqM bg-iqBlueColor  disabled:bg-none disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-all overflow-hidden;
   }
 
   button,
   button[type='submit'].btn-secondary {
-    @apply relative py-[8px] px-[24px] rounded-iqM bg-iqGradient disabled:bg-none  disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-all overflow-hidden;
-  }
+    @apply relative py-[8px] px-[24px] rounded-iqM bg-iqBlueColor disabled:bg-none  disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-all overflow-hidden;
+  } */
 
   .textArea {
     @apply w-full border-2 rounded border-iqGradientColor focus-within:border-iqDarkGradientColor focus-within:border-2 focus-visible:border-iqDarkGradientColor focus-visible:border-2;
@@ -93,11 +93,11 @@
   .btn-fancy {
     @apply relative z-10 px-[24px] py-[8px] rounded-iqM text-iqAccentColor bg-iqBlueColor transition-colors font-bold text-center;
   }
-  
+
   .btn-fancy:hover {
     @apply bg-iqAccentColor text-iqBlueColor;
   }
-  
+
   .error-field {
     @apply w-full animate-fadein bg-transparent h-auto p-2 text-iqRed text-left my-1 text-sm;
   }
@@ -393,7 +393,6 @@ select[multiple] option:hover {
   font-weight: 100 900;
   font-style: italic;
 }
-
 
 @font-face {
   font-family: 'Qanelas';

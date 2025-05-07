@@ -7,7 +7,6 @@ import { useSelector, useDispatch } from 'react-redux';
 import { AppState } from '../store/store';
 import BackofficePageContainer from '../components/PAGES/Backoffice/BackofficePageContainer';
 import React, { useEffect } from 'react';
-import { useRouter } from 'next/router';
 import { toggleModalOff, toggleModalOn } from '../store/Modal/modalSlice';
 import ErrorContainer from '../components/UI/Errors/ErrorContainer';
 import { useDeviceDetect } from '../hooks/useDeviceDetect';

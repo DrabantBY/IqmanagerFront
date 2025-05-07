@@ -43,7 +43,6 @@ const isHydrateAction = (action: UnknownAction): action is HydrateAction => {
   return action.type === HYDRATE;
 };
 
-
 /* ------------------------------------------------------------------ */
 /* Slice                                                               */
 /* ------------------------------------------------------------------ */
@@ -60,7 +59,7 @@ export const categoriesByIdSlice = createSlice({
     builder.addCase(HYDRATE, (state, action) => {
       if (isHydrateAction(action)) {
         const payload = action.payload as { categoriesById?: CategoriesState };
-  
+
         if (payload?.categoriesById) {
           return {
             ...state,
@@ -68,11 +67,10 @@ export const categoriesByIdSlice = createSlice({
           };
         }
       }
-  
+
       return state;
     });
-  }
-  
+  },
 });
 
 /* ------------------------------------------------------------------ */

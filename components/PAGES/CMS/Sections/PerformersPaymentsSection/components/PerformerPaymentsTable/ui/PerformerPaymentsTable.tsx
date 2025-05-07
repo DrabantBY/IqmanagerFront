@@ -35,12 +35,14 @@ const PerformerPaymentsTable: React.FC = () => {
   const allPayments = serverPerformerPaymentsResponse?.payments || [];
   const totalPaymentsSize = serverPerformerPaymentsResponse?.size || 0;
 
-  const payments = isPerformerPaymentsFiltersApplied && filteredPerformerPayments
-    ? filteredPerformerPayments.payments || []
-    : allPayments;
-  const totalPerformerPaymentsSize = isPerformerPaymentsFiltersApplied && filteredPerformerPayments
-    ? filteredPerformerPayments.size || 0
-    : totalPaymentsSize;
+  const payments =
+    isPerformerPaymentsFiltersApplied && filteredPerformerPayments
+      ? filteredPerformerPayments.payments || []
+      : allPayments;
+  const totalPerformerPaymentsSize =
+    isPerformerPaymentsFiltersApplied && filteredPerformerPayments
+      ? filteredPerformerPayments.size || 0
+      : totalPaymentsSize;
 
   const handleChangePage = (
     event: React.MouseEvent<HTMLButtonElement> | null,

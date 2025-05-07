@@ -77,9 +77,13 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
     {
       refetchOnMountOrArgChange: false,
       skip: !selectedEventId,
-    }
+    },
   );
-  const { data: postData, isLoading: postDataLoading, error: postError } = useGetPostByIdQuery(
+  const {
+    data: postData,
+    isLoading: postDataLoading,
+    error: postError,
+  } = useGetPostByIdQuery(
     {
       id: selectedEventId ?? 0,
       language: locale as LocalesEnum,
@@ -90,7 +94,7 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
     },
   );
 
-  console.log('postData', postData)
+  console.log('postData', postData);
 
   const steps = useGetOrderFormSteps(
     postData,
@@ -112,13 +116,8 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
   if (postError) {
     return <ErrorContainer title="Не удалось загрузить информацию о событии" />;
   }
-  
-  if (
-    !selectedEventId ||
-    !calendarData ||
-    !postData ||
-    wait
-  ) {
+
+  if (!selectedEventId || !calendarData || !postData || wait) {
     return <LoaderSmall />;
   }
 
@@ -130,19 +129,21 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
   };
 
   const handleSubmit = async (values: OrderFormValuesType) => {
-    const filteredTitle = values.comments?.eventName
-      ?.replaceAll(emailRE, '***')
-      ?.replaceAll(phoneRE, '***') ?? '';
-  
-    const filteredComment = values.comments?.comment
-      ?.replaceAll(emailRE, '***')
-      ?.replaceAll(phoneRE, '***') ?? '';
-  
+    const filteredTitle =
+      values.comments?.eventName
+        ?.replaceAll(emailRE, '***')
+        ?.replaceAll(phoneRE, '***') ?? '';
+
+    const filteredComment =
+      values.comments?.comment
+        ?.replaceAll(emailRE, '***')
+        ?.replaceAll(phoneRE, '***') ?? '';
+
     const date =
       values.time?.endStamp === 0 && values.time?.startStamp === 0
         ? new Date().toISOString()
         : new Date(values.time?.startStamp ?? Date.now()).toISOString();
-  
+
     const orderElement: OrderElement = {
       address: values.address?.join('|') ?? '',
       comment: filteredComment,
@@ -164,14 +165,14 @@ const NewOrderContent = ({ fullWidth = false }: NewOrderContentProps) => {
       people: values.people?.numPeople ?? 1,
       quantity: values.items?.numItems ?? 1,
     };
-  
+
     if (distance) {
       await addOrderElement(orderElement, distance);
     } else {
       await addOrderElement(orderElement);
     }
   };
-  
+
   return (
     <>
       {(isLoading || postDataLoading || wait) && (

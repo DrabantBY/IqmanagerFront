@@ -92,7 +92,7 @@ const PostCalendar = ({ postId, setIsCalendarCreated }: Props) => {
             message: conflictMessage ?? 'Ошибка',
             styles: 'ERROR',
           }),
-        );        
+        );
         return;
       }
 

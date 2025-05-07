@@ -19,7 +19,7 @@ import { CurrencyEnum } from '../../utils/currency/getCurrencyIcon';
 import { Category } from '../Categories/categoriesSlice';
 import { IndividualPost } from '../Posts/postByIdSlice';
 import { Post } from '../Posts/postsSlice';
-import type { AnyAction } from 'redux'; 
+import type { AnyAction } from 'redux';
 
 type UserDataType = {
   id: number;

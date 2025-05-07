@@ -22,7 +22,7 @@ export const Like: React.FC<LikeProps> = ({
         if (handleLikeClick && typeof id === 'number') {
           handleLikeClick(id);
         }
-      }}      
+      }}
     >
       <HeartIcon
         width={20}

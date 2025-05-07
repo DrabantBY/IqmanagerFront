@@ -68,17 +68,27 @@ const FormikSingleImageUploadField = ({
 
     ctx.drawImage(
       oc,
-      0, 0, oc.width * multiplier * 2, oc.height * multiplier * 2,
-      0, 0, canvas.width * 2, canvas.height * 2
+      0,
+      0,
+      oc.width * multiplier * 2,
+      oc.height * multiplier * 2,
+      0,
+      0,
+      canvas.width * 2,
+      canvas.height * 2,
     );
 
-    canvas.toBlob(async (blob) => {
-      if (!blob) return;
-      const buf = await blob.arrayBuffer();
-      setImage(_arrayBufferToBase64(buf));
-      setFieldValue(name, blob);
-      setImageLoading(false);
-    }, 'image/jpeg', 1);
+    canvas.toBlob(
+      async (blob) => {
+        if (!blob) return;
+        const buf = await blob.arrayBuffer();
+        setImage(_arrayBufferToBase64(buf));
+        setFieldValue(name, blob);
+        setImageLoading(false);
+      },
+      'image/jpeg',
+      1,
+    );
   };
 
   const handleDrop = async (e: React.DragEvent<HTMLDivElement>) => {

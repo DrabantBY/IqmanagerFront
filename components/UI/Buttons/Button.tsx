@@ -2,7 +2,12 @@ import React, { ReactNode } from 'react';
 import LoaderAbsolute from '../Loaders/LoaderAbsolute';
 import clsx from 'clsx';
 
-type ButtonStylesTypes = 'FANCY' | 'PRIMARY' | 'TRANSPARENT' | 'GHOST' | 'ERROR';
+type ButtonStylesTypes =
+  | 'FANCY'
+  | 'PRIMARY'
+  | 'TRANSPARENT'
+  | 'GHOST'
+  | 'ERROR';
 type ButtonSizeTypes = 'S' | 'M' | 'L' | 'XL' | 'XXL';
 
 interface Props {
@@ -31,7 +36,7 @@ const styleMap = {
 
   FANCY: {
     container:
-      'btn-secondary bg-iqBlueColor text-iqAccentColor hover:bg-iqAccentColor hover:text-iqBlueColor',
+      'relative py-[8px] px-[24px] rounded-iqM bg-iqBlueColor hover:bg-iqAccentColor transition-colors font-bold text-center overflow-hidden group',
     text: 'text-iqAccentColor group-hover:text-iqBlueColor',
     hoverText: '',
   },
@@ -43,8 +48,8 @@ const styleMap = {
   },
 
   GHOST: {
-    container: 'btn-white',
-    text: 'bg-iqGradient text-transparent bg-clip-text',
+    container: 'relative py-[8px] px-[24px] rounded-iqM bg-white hover:bg-iqLightBlueColor transition-colors font-bold text-center overflow-hidden group',
+    text: 'bg-iqBlueColor text-transparent bg-clip-text',
     hoverText: '',
   },
 
@@ -94,12 +99,12 @@ const Button = ({
           'w-full': fullwidth,
         },
         styleMap.base,
-        className
+        className,
       )}
     >
-      {(style === 'FANCY' || style === 'PRIMARY') && (
+      {/* {(style === 'FANCY' || style === 'PRIMARY') && (
         <div className={style === 'FANCY' ? 'btnOverlay' : 'btnOverlayPrimary'}></div>
-      )}
+      )} */}
 
       <div className="w-full relative z-20 h-full flex items-center justify-center">
         {isLoading && (
@@ -113,7 +118,12 @@ const Button = ({
           />
         )}
 
-        <div className={clsx({ 'opacity-0': isLoading, 'opacity-100': !isLoading }, 'h-auto w-auto')}>
+        <div
+          className={clsx(
+            { 'opacity-0': isLoading, 'opacity-100': !isLoading },
+            'h-auto w-auto',
+          )}
+        >
           {children}
         </div>
 
@@ -123,8 +133,8 @@ const Button = ({
               'opacity-0': isLoading,
               'opacity-100': !isLoading,
             },
-            currentStyle.text,
-            'z-20 relative font-bold text-lg text-center md:text-lg sm:text-sm transition-all'
+            !disabled && currentStyle.text,
+            'z-20 relative font-bold text-lg text-center md:text-lg sm:text-sm transition-all',
           )}
         >
           {title}

@@ -9,7 +9,6 @@ import { AppState, useAppDispatch } from '../../store/store';
 import { useFetchPointCoords } from '../GoogleMap/useFetchPointCoords';
 import { Routes } from './Routes';
 
-
 interface YandexMapProps {
   defaultCoords: { latitude: number; longitude: number; timestamp: number };
   origin?: string;

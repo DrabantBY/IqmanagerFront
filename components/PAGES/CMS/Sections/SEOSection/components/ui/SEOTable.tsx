@@ -39,10 +39,14 @@ const SEOTable: React.FC = () => {
   const allSEOPosts = serverSEOResponse?.seoPosts || [];
   const allSEOPostsSize = serverSEOResponse?.size || 0;
 
-  const posts = isSEOFiltersApplied && filteredSEOPosts ? filteredSEOPosts.requests : allSEOPosts;
-  const totalPostsSize = isSEOFiltersApplied && filteredSEOPosts
-    ? filteredSEOPosts.size
-    : allSEOPostsSize;
+  const posts =
+    isSEOFiltersApplied && filteredSEOPosts
+      ? filteredSEOPosts.requests
+      : allSEOPosts;
+  const totalPostsSize =
+    isSEOFiltersApplied && filteredSEOPosts
+      ? filteredSEOPosts.size
+      : allSEOPostsSize;
 
   const handleChangePage = (
     event: React.MouseEvent<HTMLButtonElement> | null,

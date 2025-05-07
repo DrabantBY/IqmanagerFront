@@ -49,7 +49,6 @@ const FeedbackForm = () => {
         console.log('Отзыв успешно отправлен');
       }
     }
-    
   }, [dispatch, error, isLoading, status, text]);
 
   if (orderId === null) {
@@ -60,7 +59,7 @@ const FeedbackForm = () => {
         </div>
       </ModalWrapper>
     );
-  }  
+  }
 
   return (
     <ModalWrapper max>

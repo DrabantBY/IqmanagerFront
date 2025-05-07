@@ -95,7 +95,7 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
   useEffect(() => {
     if (width !== undefined && width >= 768 && showMobileMenu) {
       setShowMobileMenu(false);
-    }    
+    }
   }, [width, showMobileMenu]);
 
   if (!posts) {
@@ -155,13 +155,12 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
           <div className="flex flex-col items-center sm:gap-y-[48px] md:gap-y-[38px] lg:gap-y-[80px] xl:gap-y-[100px]">
             {posts.postsList && posts.postsList.length > 0 && (
               <PostCardsContainer
-              categoryId={id}
-              posts={{
-                ...posts,
-                postsNumber: posts.postsNumber ?? undefined,
-              }}
-            />
-            
+                categoryId={id}
+                posts={{
+                  ...posts,
+                  postsNumber: posts.postsNumber ?? undefined,
+                }}
+              />
             )}
             {posts.postsList && posts.postsList.length === 0 && (
               <ErrorContainer

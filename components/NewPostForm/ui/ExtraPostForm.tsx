@@ -141,7 +141,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
     value: string | number,
   ) => {
     if (!formFields.ratesAndServices) return;
-  
+
     extraPostActions.setField({
       key: 'ratesAndServices',
       value: {
@@ -150,7 +150,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
       },
     });
   };
-  
+
   const onChangeExtraImages = (
     e: React.ChangeEvent<HTMLInputElement>,
     id: string,
@@ -166,7 +166,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
 
   const onRemoveExtraImage = (key: string) => {
     if (!formFields.ratesAndServices) return;
-  
+
     extraPostActions.setField({
       key: 'ratesAndServices',
       value: {
@@ -177,24 +177,22 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
         },
       },
     });
-  
+
     setExtraImages((prev) => {
       if (!prev) return null;
       const updated = { ...prev };
       delete updated[key];
       return updated;
     });
-    
   };
-  
 
   const onRateAndServiceDelete = async (id: string) => {
     const rate = formFields.ratesAndServices?.[id];
     if (!rate) return;
-  
+
     const realRateId = rate.id;
     const keyImage = rate.image;
-  
+
     if (realRateId && keyImage && postId !== undefined) {
       try {
         const response = await deleteRates({
@@ -214,18 +212,19 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
         return;
       }
     }
-  
+
     // Убедимся, что ratesAndServices определён перед Object.entries
     if (!formFields.ratesAndServices) return;
-  
-    const filteredFormFields = Object.entries(formFields.ratesAndServices)
-      .filter(([key]) => key !== id);
-  
+
+    const filteredFormFields = Object.entries(
+      formFields.ratesAndServices,
+    ).filter(([key]) => key !== id);
+
     extraPostActions.setField({
       key: 'ratesAndServices',
       value: Object.fromEntries(filteredFormFields),
     });
-  
+
     if (extraImages) {
       const filteredImages = Object.entries(extraImages).filter(
         ([key]) => key !== id,
@@ -233,17 +232,16 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
       setExtraImages(Object.fromEntries(filteredImages));
     }
   };
-  
 
   const prepareRatesAndServices = () => {
     if (!formFields.ratesAndServices) {
       return { updatedRates: [], tempIdMap: {} };
     }
-  
+
     const updatedRates = Object.entries(formFields.ratesAndServices).map(
       ([tempId, rate]) => {
         const previousImage = initialRatesAndServices?.[tempId]?.image;
-  
+
         return {
           ...rate,
           tempId,
@@ -251,17 +249,16 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
         };
       },
     );
-  
+
     const tempIdMap = Object.fromEntries(
-      Object.entries(formFields.ratesAndServices)
+      Object.entries(formFields.ratesAndServices),
     );
-  
+
     return {
       updatedRates,
       tempIdMap,
     };
   };
-  
 
   const filterRatesAndServices = (rates) => {
     const ratesWithId = rates.filter((rate) => rate.id);
@@ -271,7 +268,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
 
   const onExtraCreated = async () => {
     if (postId === undefined) {
-      console.error("postId is undefined");
+      console.error('postId is undefined');
       dispatch(
         addNotification({
           message: 'Ошибка',
@@ -510,10 +507,15 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
     } else {
       if (actionVariant === 'edit' && extraId) {
         if (typeof extraId !== 'number') {
-          dispatch(addNotification({ message: 'Ошибка: не указан ID доп. условий', styles: 'ERROR' }));
+          dispatch(
+            addNotification({
+              message: 'Ошибка: не указан ID доп. условий',
+              styles: 'ERROR',
+            }),
+          );
           return;
         }
-      
+
         const updateExtraArg = {
           extra: {
             type: formFields.type,

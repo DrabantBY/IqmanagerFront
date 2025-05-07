@@ -1,5 +1,4 @@
-import SurveysListTable from "./ui/ServeysTable";
-
+import SurveysListTable from './ui/ServeysTable';
 
 function SurveysSection() {
   return (

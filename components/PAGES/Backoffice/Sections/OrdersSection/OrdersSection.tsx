@@ -14,15 +14,13 @@ import { useAppDispatch } from '../../../../../store/store';
 const OrdersSection = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [ordersPerPage, _] = useState(10);
-  const { data, isLoading, error, refetch } = useGetPerformerOrdersQuery(
-      {
-        page: currentPage,
-        size: ordersPerPage,
-      },
-  );
-  
+  const { data, isLoading, error, refetch } = useGetPerformerOrdersQuery({
+    page: currentPage,
+    size: ordersPerPage,
+  });
+
   const orders = data?.orders ?? [];
-  const totalOrders = data?.size  ?? 0;
+  const totalOrders = data?.size ?? 0;
 
   const [takeOrder, { isLoading: isTakeOrderLoading }] = useTakeOrderMutation();
   const dispatch = useAppDispatch();

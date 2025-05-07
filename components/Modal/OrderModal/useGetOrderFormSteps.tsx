@@ -19,7 +19,7 @@ export const useGetOrderFormSteps = (
   stepNames?: {
     [key in OrderStepsEnum]: string;
   },
-  t?: (key: string, opts?: any) => string
+  t?: (key: string, opts?: any) => string,
 ) => {
   if (!postData || !calendarData || !stepNames || !t) return [];
 
@@ -43,7 +43,7 @@ export const useGetOrderFormSteps = (
     steps.push(OrderStepsEnum.confirmation);
     return steps;
   })();
-  
+
   const validationSchemas = getValidationSchemas(postData, t);
 
   const steps = [
@@ -109,7 +109,9 @@ enum OrderStepsEnum {
   confirmation = 'confirmation',
 }
 
-const getValidationSchemas = (postData: IndividualPost, t: (key: string, opts?: any) => string
+const getValidationSchemas = (
+  postData: IndividualPost,
+  t: (key: string, opts?: any) => string,
 ) => {
   // const { t } = useTranslation("modals");
   const res: {

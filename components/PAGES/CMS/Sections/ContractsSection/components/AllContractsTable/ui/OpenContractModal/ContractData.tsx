@@ -224,7 +224,7 @@ const ContractData: React.FC<ContractDataProps> = ({
               Банковские реквизиты
             </Typography>
             <Grid container spacing={2}>
-            <Grid size={{ xs: 12 }}>
+              <Grid size={{ xs: 12 }}>
                 {contract.bank && (
                   <Typography variant="body1">
                     <strong>Банк:</strong> {contract.bank}

@@ -140,7 +140,7 @@ const ClientData: React.FC<ClientDataProps> = ({
               </Typography>
             )}
           </Grid>
-        <Grid size={{ xs: 12, sm: 6 }}>
+          <Grid size={{ xs: 12, sm: 6 }}>
             {client.correspondentAccount && (
               <Typography variant="body1">
                 <strong>Корреспондентский счет:</strong>{' '}
@@ -171,7 +171,7 @@ const ClientData: React.FC<ClientDataProps> = ({
           Дополнительные данные
         </Typography>
         <Grid container spacing={2}>
-        <Grid size={12}>
+          <Grid size={12}>
             {client.legalStatus && (
               <Typography variant="body1">
                 <strong>Юридический статус:</strong>{' '}

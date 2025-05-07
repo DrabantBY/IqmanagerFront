@@ -15,7 +15,6 @@ import {
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import CreateSurvey from './CreateSurvey/CreateSurvey';
-import ViewSurveyModal from './ViewSurveyModal/ViewSurveyModal';
 import EditSurveyModal from './EditSurvey/EditSurvey';
 
 const SurveysListTable = () => {

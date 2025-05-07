@@ -61,7 +61,7 @@ const SurveySchema = Yup.object().shape({
 
 interface SurveyFormProps {
   initialValues: CreateSurveyRequest | EditSurveyRequest;
-  onSubmit?: (values: CreateSurveyRequest | EditSurveyRequest) => void;
+  onSubmit: (values: CreateSurveyRequest | EditSurveyRequest) => void;
   readOnly?: boolean;
   deletedAnswerImages?: number[];
   onToggleAnswerImage?: (answerId: number, isDeleted: boolean) => void;
@@ -71,7 +71,7 @@ interface SurveyFormProps {
 
 export default function SurveyForm({
   initialValues,
-  onSubmit = () => {},
+  onSubmit,
   readOnly = false,
 }: SurveyFormProps) {
 
@@ -85,7 +85,6 @@ export default function SurveyForm({
       {({
         values,
         handleSubmit,
-        setFieldValue,
         isSubmitting,
         errors,
         isValid,
@@ -133,9 +132,9 @@ export default function SurveyForm({
                           />
                         </Box>
                       )}
-                      <FormHelperText>
-                        Рекомендуемое соотношение 4 × 3
-                      </FormHelperText>
+                      {/* <FormHelperText>
+                        Рекомендуемое соотношение 4x3
+                      </FormHelperText> */}
                     </Grid>
                   </Grid>
 
@@ -164,7 +163,7 @@ export default function SurveyForm({
                                 sx={{ width: 1 }}
                               >
                                 <Typography variant="subtitle1" noWrap>
-                                  {`Вопрос ${i + 1}: ${q.questionText}`|| `Вопрос ${i + 1}`}
+                                {`Вопрос ${i + 1}: ${q.questionText}` || `Вопрос ${i + 1}`}
                                 </Typography>
                                 {q.required && (
                                   <Chip

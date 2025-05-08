@@ -44,7 +44,7 @@ const CreateSurvey = ({
       const res = await createSurvey(surveyPayload).unwrap();
   
       const uploadPromises: Promise<any>[] = [];
-      console.log('values', values)
+
       if (Array.isArray(values.image)) {
         uploadPromises.push(
           uploadSurveyImage({ id: res.id, image: values.image[0] }),
@@ -53,18 +53,21 @@ const CreateSurvey = ({
   
       values.questions.forEach((question, qIndex) => {
         question.answers.forEach((answer, aIndex) => {
-          if (Array.isArray(answer.image)) {
-            const updatedAnswerId =
-              res.questions?.[qIndex]?.answers?.[aIndex]?.id;
+          if (Array.isArray(answer.image) && answer.image[0]) {
+            const updatedAnswerId = res.questions?.[qIndex]?.answers?.find(
+              (resAnswer) => resAnswer.answerText === answer.answerText
+            )?.id;
+          
             if (updatedAnswerId) {
               uploadPromises.push(
                 uploadAnswerImage({
                   id: updatedAnswerId,
                   image: answer.image[0],
-                }),
+                })
               );
             }
           }
+          
         });
       });
 

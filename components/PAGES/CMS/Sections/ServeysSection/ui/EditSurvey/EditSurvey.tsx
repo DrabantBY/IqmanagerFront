@@ -66,7 +66,7 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({
   const handleSubmit = async (values: EditSurveyRequest) => {
     try {
       const promises: Promise<any>[] = [];
-      console.log('submit')
+
       const dto: EditSurveyRequest = {
         ...values,
         image: typeof values.image === 'string' ? values.image : undefined,
@@ -93,10 +93,12 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({
       }
 
       values.questions.forEach((question, qIndex) => {
-        question.answers.forEach((answer, aIndex) => {
+        question.answers.forEach((answer) => {
           if (Array.isArray(answer.image)) {
-            const updatedAnswerId =
-              res.questions?.[qIndex]?.answers?.[aIndex]?.id;
+            const updatedAnswerId = res.questions?.[qIndex]?.answers?.find(
+              (resAnswer) => resAnswer.answerText === answer.answerText
+            )?.id;
+      
             if (updatedAnswerId) {
               promises.push(
                 uploadAnswerImage({
@@ -108,6 +110,7 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({
           }
         });
       });
+      
 
       if (deletedAnswerImages.length > 0) {
         deletedAnswerImages.forEach((imageId) => {

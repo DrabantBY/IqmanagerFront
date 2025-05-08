@@ -11,6 +11,7 @@ interface Props {
   bannerClassName?: string;
   className?: string;
   categoryTree?: BreadcrumbEntry[];
+  categoryTitle?: string;
 }
 const PageHeader = ({
   title,
@@ -19,6 +20,7 @@ const PageHeader = ({
   className,
   bannerClassName = '',
   categoryTree,
+  categoryTitle = ''
 }: Props) => {
   const { t } = useTranslation('common');
 
@@ -35,13 +37,18 @@ const PageHeader = ({
           className={clsx(
             'pageHeaderBanner__container',
             bannerClassName,
-            'flex sm:flex-col md:flex-row items-baseline w-full mb-4',
+            'flex flex-col items-baseline w-full mb-4 gap-2',
           )}
         >
           {mainCategory && (
             <h2 className="bigTitle text-white xl:max-w-[593px] md:max-w-[478px] sm:max-w-[231px] text-center mx-auto">
               {mainCategory}
             </h2>
+          )}
+          {categoryTitle && (
+            <h3 className="subtitle text-white mt-4 text-center w-full">
+              {categoryTitle}
+            </h3>
           )}
         </div>
       )}

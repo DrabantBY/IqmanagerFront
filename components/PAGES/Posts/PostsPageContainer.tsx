@@ -120,6 +120,7 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
           />
         }
         title={posts.currentCategoryName ?? ''}
+        categoryTitle={posts.currentCategoryTitle ?? ''}
         bannerClassName='bg-[url("/assets/redesigned/banners/category_banner.png")] bg-cover bg-center bg-no-repeat md:py-[100px] md:px-[120px] sm:py-[73px] sm:px-[45px] sm:rounded-iqM md:rounded-iqL lg:rounded-iqXl'
       />
 

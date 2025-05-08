@@ -34,6 +34,7 @@ interface initialValuesType {
   template: number | null;
   idParent: number;
   serialNumber: number;
+  title: string | null;
 }
 
 const initialValues: initialValuesType = {
@@ -45,6 +46,7 @@ const initialValues: initialValuesType = {
   template: null,
   idParent: 0,
   serialNumber: 0,
+  title: '',
 };
 
 const CategoryValidationSchema = Yup.object().shape({
@@ -55,6 +57,7 @@ const CategoryValidationSchema = Yup.object().shape({
   serialNumber: Yup.number()
     .min(0, 'Не может быть отрицательным')
     .required('Обязательное поле'),
+  title: Yup.string().nullable(),
 });
 
 const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
@@ -104,6 +107,7 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
       image: null,
       template: null,
       serialNumber: values.serialNumber,
+      title: values.title ?? '',
     };
 
     try {
@@ -190,6 +194,10 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
               />
             </div>
             <div className="flex gap-x-2 justify-start">
+              <h5 className="w-2/5 shrink-0">Подзаголовок</h5>
+              <FormicTextField name="title" multiline={true} label="Подзаголовок (необязательно)" />
+            </div>
+            <div className="flex gap-x-2 justify-start">
               <h5 className="w-2/5 shrink-0">Фото</h5>
               <div className="flex gap-x-2 justify-between">
                 <FormicInputImage
@@ -208,7 +216,7 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
             </div>
             <div className="flex gap-x-2 justify-start">
               <h5 className="w-2/5 shrink-0">Порядковый номер</h5>
-              <FormicNumberField name="serialNumber" />
+              <FormicNumberField name="serialNumber" min={0} />
             </div>
             <div className="flex gap-x-2 justify-start">
               <h5 className="w-2/5 shrink-0">Конечная категория</h5>

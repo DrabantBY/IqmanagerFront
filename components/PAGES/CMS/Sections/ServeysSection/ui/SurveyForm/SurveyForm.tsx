@@ -45,7 +45,6 @@ const SurveySchema = Yup.object().shape({
         questionType: Yup.number()
           .oneOf([1, 2])
           .required('Тип вопроса обязателен'),
-        required: Yup.boolean().required('Обязательность вопроса обязательна'),
         answers: Yup.array()
           .of(
             Yup.object().shape({
@@ -165,7 +164,7 @@ export default function SurveyForm({
                                 <Typography variant="subtitle1" noWrap>
                                 {`Вопрос ${i + 1}: ${q.questionText}` || `Вопрос ${i + 1}`}
                                 </Typography>
-                                {q.required && (
+                                {q.isRequired && (
                                   <Chip
                                     label="Обязательный"
                                     color="error"
@@ -212,7 +211,7 @@ export default function SurveyForm({
                                   </Grid>
                                   <Grid size={6}>
                                     <FormikCheckBoxField
-                                      name={`questions[${i}].required`}
+                                      name={`questions[${i}].isRequired`}
                                       label="Обязательный"
                                       disabled={readOnly}
                                     />

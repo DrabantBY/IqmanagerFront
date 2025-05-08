@@ -12,7 +12,7 @@ export interface CreateSurveyQuestion {
   id?: number;
   questionText: string;
   questionType: number;
-  required: boolean;
+  isRequired: boolean;
   answers: CreateSurveyAnswer[];
 }
 

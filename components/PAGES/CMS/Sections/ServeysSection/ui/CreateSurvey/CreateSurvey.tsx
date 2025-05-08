@@ -34,7 +34,7 @@ const CreateSurvey = ({
         questions: values.questions.map((q: any) => ({
           questionText: q.questionText,
           questionType: Number(q.questionType),
-          required: Boolean(q.required),
+          isRequired: Boolean(q.isRequired),
           answers: q.answers.map((a: any) => ({
             answerText: a.answerText,
           })),

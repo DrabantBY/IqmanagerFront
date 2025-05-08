@@ -9,6 +9,7 @@ export interface Category {
   categoryNames: string;
   history: string | null;
   template?: string | null;
+  title: string | null;
 }
 
 export interface Template {
@@ -31,4 +32,5 @@ export interface NewCategoryI {
   template?: null;
   id: number;
   serialNumber: number;
+  title?: string | null;
 }

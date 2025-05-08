@@ -43,6 +43,7 @@ interface Coords {
 type PostsByCategoryIdType = {
   postsList?: Post[];
   currentCategoryName: string | null;
+  currentCategoryTitle: string | null;
   postsNumber?: number | null;
   loading: boolean;
   error: string | null;
@@ -148,6 +149,7 @@ export const clearPosts =
           postsList: [],
           postsNumber: prevState ? prevState.postsNumber : null,
           currentCategoryName: prevState ? prevState.currentCategoryName : null,
+          currentCategoryTitle: prevState ? prevState.currentCategoryTitle : null,
           breadcrumbData: [],
           currentId: id,
         },
@@ -179,6 +181,7 @@ export const fetchPosts =
             postsList: [],
             postsNumber: null,
             currentCategoryName: null,
+            currentCategoryTitle: null,
             breadcrumbData: [],
             currentId: id,
           },
@@ -225,6 +228,10 @@ export const fetchPosts =
         dataRes.headers.get('category') ?? '',
         'base64',
       ).toString('utf-8');
+      const categoryTitleFromHeader = Buffer.from(
+        dataRes.headers.get('title') ?? '',
+        'base64',
+      ).toString('utf-8');
       const data = await dataRes.json();
 
       const breadcrumbRes = await fetch(
@@ -244,6 +251,7 @@ export const fetchPosts =
             postsList: data?.posts ?? [],
             postsNumber: data?.totalCount ?? 0,
             currentCategoryName: nameFromHeader,
+            currentCategoryTitle: categoryTitleFromHeader,
             breadcrumbData: breadcrumbData,
             currentId: id,
           },
@@ -258,6 +266,7 @@ export const fetchPosts =
             postsList: [],
             postsNumber: null,
             currentCategoryName: null,
+            currentCategoryTitle: null,
             breadcrumbData: [],
             currentId: id,
           },

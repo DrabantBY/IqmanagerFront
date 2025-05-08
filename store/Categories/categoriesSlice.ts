@@ -14,6 +14,7 @@ export interface Category {
   hidden: boolean;
   history: string;
   serialNumber: number;
+  title: string | null;
 }
 
 interface CategoriesState {

@@ -34,6 +34,8 @@ const CategoryValidationSchema = Yup.object().shape({
   hidden: Yup.boolean(),
   itsEnd: Yup.boolean(),
   template: Yup.number().nullable(),
+  title: Yup.string().nullable(),
+
 });
 
 const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
@@ -100,6 +102,7 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
       history: category?.history || null,
       isChild: category?.idParent > 0 || false,
       serialNumber: category?.serialNumber ?? 0,
+      title: category?.title ?? '',
     }),
     [category, selectedTemplate],
   );
@@ -113,7 +116,8 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
       values.categoryNames !== initialValues.categoryNames ||
       values.hidden !== initialValues.hidden ||
       values.itsEnd !== initialValues.itsEnd ||
-      values.serialNumber !== initialValues.serialNumber;
+      values.serialNumber !== initialValues.serialNumber ||
+      values.title !== initialValues.title;
 
     const isImageChanged = typeof image !== 'string';
     const isTemplateChanged = template !== initialValues.template;
@@ -125,6 +129,7 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
     try {
       if (idCategoryDataChanged) {
         await updateCategory(filteredValues);
+        console.log('filteredValues', filteredValues);
       }
 
       if (isTemplateChanged) {
@@ -228,6 +233,15 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
               />
             </div>
             <div className="flex gap-x-2 justify-start">
+              <h5 className="w-2/5 shrink-0">Подзаголовок</h5>
+              <FormicTextField
+                name="title"
+                multiline={true}
+                label="Подзаголовок (необязательно)"
+              />
+            </div>
+
+            <div className="flex gap-x-2 justify-start">
               <h5 className="w-2/5 shrink-0">Фото</h5>
               <div className="flex gap-x-2 justify-between">
                 {initialValues?.image && (
@@ -256,7 +270,7 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
             </div>
             <div className="flex gap-x-2 justify-start">
               <h5 className="w-2/5 shrink-0">Порядковый номер</h5>
-              <FormicNumberField name="serialNumber" />
+              <FormicNumberField name="serialNumber" min={0} />
             </div>
             <div className="flex gap-x-2 justify-start">
               <h5 className="w-2/5 shrink-0">Скрытая категория</h5>

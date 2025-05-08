@@ -53,7 +53,7 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({
         id: q.id,
         questionText: q.questionText,
         questionType: q.questionType,
-        required: q.isRequired ?? false,
+        isRequired: q.isRequired ?? false,
         answers: q.answers.map((a) => ({
           answerText: a.answerText,
           image: a.image ?? '',
@@ -74,7 +74,7 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({
           id: q.id,
           questionText: q.questionText,
           questionType: q.questionType,
-          required: q.required,
+          isRequired: q.isRequired,
           answers: q.answers.map((a) => ({
             answerText: a.answerText,
             image: typeof a.image === 'string' ? a.image : undefined,

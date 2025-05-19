@@ -12,6 +12,8 @@ const FirstColumn = () => {
     { path: '/requisites', title: 'реквизиты' },
     { path: '/partners', title: 'партнеры' },
     { path: '/clients', title: 'клиенты' },
+    { path: '/privacy-policy', title: 'политика конфиденциальности' },
+    { path: '/contract-template/', title: 'договор с заказчиком' },
   ];
 
   return (

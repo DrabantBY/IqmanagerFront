@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import useEmblaCarousel from 'embla-carousel-react';
 
+
 export interface Panel {
   title: string;
   component: JSX.Element;
@@ -22,7 +23,12 @@ const TabsContainer = ({ panels, isSelect = false }: TabsContainerProps) => {
     panels.find(({ query }) => queryParams.section === query) || panels[0],
   );
 
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false });
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    loop: false,
+    dragFree: false,
+    watchDrag: false
+  });
+  
 
   useEffect(() => {
     setSelectedPanel(

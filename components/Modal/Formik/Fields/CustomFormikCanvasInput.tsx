@@ -128,12 +128,15 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
     setSignature(null);
     setFieldValue(fieldName, null);
     setCanvasTouched(false);
+    setLastX(null);
+    setLastY(null);
 
     if (canvasRef.current) {
       const canvas = canvasRef.current;
       const ctx = canvas.getContext('2d');
       if (ctx) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.beginPath();
       }
     }
   };

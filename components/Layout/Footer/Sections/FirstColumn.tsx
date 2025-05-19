@@ -9,6 +9,7 @@ const FirstColumn = () => {
   const links: LinkItem[] = [
     { path: '/categories', title: 'каталог' },
     { path: '/project-history', title: 'о нас' },
+    { path: '/requisites', title: 'реквизиты' },
     { path: '/partners', title: 'партнеры' },
     { path: '/clients', title: 'клиенты' },
   ];

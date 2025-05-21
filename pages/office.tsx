@@ -77,6 +77,7 @@ const Office = ({ isCalendar }: OfficeProps) => {
         {isCalendar ? (
           <>
             <title>IQКалендарь</title>
+            <meta name="apple-mobile-web-app-title" content="IQКалендарь" />
             <link
               rel="apple-touch-icon"
               sizes="180x180"

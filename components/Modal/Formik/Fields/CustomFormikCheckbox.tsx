@@ -1,62 +1,88 @@
-// import CheckIcon from "@heroicons/react/24/outline/CheckIcon";
-import { FieldProps } from 'formik';
+import { useField } from 'formik';
+import clsx from 'clsx';
 import Link from 'next/link';
-import { getMapValueByString } from '../../../../utils/getMapValueByString';
 
-const CustomFormikCheckbox:
-  | string
-  | React.ComponentType<FieldProps & { label: string; href?: string }> = ({
-  field, // { name, value, onChange, onBlur }
-  form: { touched, errors, getFieldHelpers }, // also values, setXXXX, handleXXXX, dirty, isValid, status, etc.
+type Props = {
+  name: string;
+  label?: React.ReactNode | ((checked: boolean) => React.ReactNode);
+  linkHref?: string;
+  linkText?: React.ReactNode;
+  afterLink?: React.ReactNode;
+  className?: string;
+};
+
+const AgreementCheckbox: React.FC<Props> = ({
+  name,
   label,
-  href,
-  ...props
+  linkHref,
+  linkText,
+  afterLink,
+  className,
 }) => {
-  const touchedCheck = getMapValueByString(touched, field.name);
-  const errorCheck = getMapValueByString(errors, field.name);
-  const helpers = getFieldHelpers(field.name);
+  const [field, meta, helpers] = useField<boolean>({
+    name,
+    type: 'checkbox',
+  });
+  const { value, ...fieldWithoutValue } = field;
+  const renderCaption = () => {
+    const chunks: React.ReactNode[] = [];
+
+    if (label)
+      chunks.push(
+        typeof label === 'function' ? label(field.value) : label,
+        ' '
+      );
+
+    if (linkHref)
+      chunks.push(
+        <Link
+          key="link"
+          href={linkHref}
+          target="_blank"
+          className="text-indigo-500 font-semibold underline-offset-2 hover:underline"
+        >
+          {linkText}
+        </Link>,
+        ' '
+      );
+
+    if (afterLink) chunks.push(afterLink);
+
+    return chunks;
+  };
+
   return (
-    <div className="w-full relative flex flex-col items-start mb-[18px]">
-      <div
-        onClick={() => {
-          helpers.setValue(!field.value);
-        }}
-        className="flex items-center cursor-pointer"
-      >
-        <div className="transition-all h-4 w-4 border-4 border-iqGray bg-transparent flex justify-center items-center shrink-0 mt-1 rounded-[4px] overflow-hidden">
-          {field.value === true && (
-            <div className="bg-iqGradient h-2 w-2 rounded-[2px] animate-popup"></div>
-            // <CheckIcon className="h-full w-full animate-popup" />
+    <div className={clsx('flex flex-col w-full mb-4', className)}>
+      <label className="flex gap-2 items-start cursor-pointer select-none">
+        <span
+          onClick={() => helpers.setValue(!field.value)}
+          className={clsx(
+            'mt-1 h-4 w-4 rounded-[4px] border-4 flex-shrink-0',
+            field.value
+              ? 'border-iqGradientColor bg-iqGradientColor/60'
+              : 'border-iqGray bg-transparent'
           )}
-        </div>
+        >
+          {field.value && (
+            <span className="block h-2 w-2 m-px bg-white rounded-xs" />
+          )}
+        </span>
+
         <input
-          className="float-left mt-1 opacity-0 scale-0"
           type="checkbox"
-          {...field}
-          {...props}
-          style={{ border: 'none', outline: 'none', opacity: 0, scale: 0 }}
+          checked={value}
+          {...fieldWithoutValue}
+          className="absolute opacity-0 pointer-events-none"
         />
-        <label className="text-sm ml-2 text-justify cursor-pointer">
-          {label}
-          {href && (
-            <>
-              <Link
-                href={'/privacy-policy'}
-                target="_blank"
-                className="text-indigo-500 font-bold"
-              >
-                Политикой конфиденциальности
-              </Link>{' '}
-              и даю согласие на обработку моих персональных данных
-            </>
-          )}
-        </label>
-      </div>
-      {touchedCheck && errorCheck && (
-        <div className="error-field">{errorCheck}</div>
+
+        <span className="text-sm text-justify">{renderCaption()}</span>
+      </label>
+
+      {meta.touched && meta.error && (
+        <span className="text-xs text-red-500 mt-1">{meta.error}</span>
       )}
     </div>
   );
 };
 
-export default CustomFormikCheckbox;
+export default AgreementCheckbox;

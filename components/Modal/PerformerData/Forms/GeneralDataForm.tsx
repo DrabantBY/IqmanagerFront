@@ -3,7 +3,6 @@ import { Field } from 'formik';
 import Link from 'next/link';
 import * as Yup from 'yup';
 import { phoneRegExp } from '../../../../consts/regex';
-import CustomFormikCheckbox from '../../Formik/Fields/CustomFormikCheckbox';
 import CustomFormikInputField from '../../Formik/Fields/CustomFormikInputField';
 import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
 import FormikAreaSelectionField from '../../Formik/Fields/FormikAreaSelectionField';
@@ -11,6 +10,7 @@ import {
   FormStepType,
   PerformerDataFormsEnum,
 } from '../model/types/performerDataTypes';
+import AgreementCheckbox from '../../Formik/Fields/CustomFormikCheckbox';
 
 interface Props {
   debug?: boolean;
@@ -49,11 +49,18 @@ const GeneralDataForm = ({ debug = false }: Props) => {
         countryFieldName={'country'}
         regionFieldName={'region'}
       />
-      <Field
+      <AgreementCheckbox
+        name="policy"
+        label="Ознакомлен(а) с"
+        linkHref="/privacy-policy"
+        linkText="Политикой конфиденциальности"
+         afterLink="и согласен(на) на обработку персональных данных"
+      />
+      {/* <Field
         component={CustomFormikCheckbox}
         label={'Согласен на обработку персональных данных'}
         name={'policy'}
-      />
+      /> */}
       <div className="w-full flex items-start">
         <h3 className="text-sm text-justify">
           Ставя галочку &ldquo;Согласен&ldquo; я подверждаю, что я ознакомился

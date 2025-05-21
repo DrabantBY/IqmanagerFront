@@ -39,7 +39,7 @@ const App = ({ Component, ...rest }: AppProps) => {
     <>
       <Provider store={store}>
         <Head>
-          {/* <title>IQManager</title>
+          {/*
           <link
             rel="apple-touch-icon"
             sizes="180x180"
@@ -109,6 +109,7 @@ const App = ({ Component, ...rest }: AppProps) => {
           <meta name="msapplication-TileColor" content="#FFFFFF" />
           <meta name="msapplication-TileImage" content="/favicon-144.png" />
           <meta name="msapplication-config" content="/browserconfig.xml" /> */}
+          <title>IQManager</title>
           {/* Apple Touch Icon */}
           <link
             rel="apple-touch-icon"

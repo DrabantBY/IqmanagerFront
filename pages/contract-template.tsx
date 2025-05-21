@@ -19,7 +19,7 @@ const ContractTemplate = (props: {
   const documents = [
     {
       name: t('agentContract'),
-      link: '/assets/documentsWebsite/Агентский_Договор_пуб_аферта.doc',
+      link: '/assets/documentsWebsite/Агентский_Договор_пуб_аферта.doc',
     },
     {
       name: t('rentContract'),

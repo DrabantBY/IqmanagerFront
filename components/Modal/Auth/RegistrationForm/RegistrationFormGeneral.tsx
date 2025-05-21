@@ -20,12 +20,12 @@ import Button from '../../../UI/Buttons/Button';
 import { CloseIcon } from '../../../UI/Icons';
 import ModalHeader from '../../Components/ModalHeader';
 import ModalWrapper from '../../Components/ModalWrapper';
-import CustomFormikCheckbox from '../../Formik/Fields/CustomFormikCheckbox';
 import CustomFormikPasswordField from '../../Formik/Fields/CustomFormikPasswordField';
 import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
 import PerformerRegistrationModalFooter from './PerformerRegistrationModalFooter';
 import RegistrationModalFooter from './RegistrationModalFooter';
 import { useAppDispatch } from '../../../../store/store';
+import AgreementCheckbox from '../../Formik/Fields/CustomFormikCheckbox';
 
 interface RegistrationFormProps {
   isPerformer?: boolean;
@@ -40,6 +40,7 @@ interface RegistrationFormValues {
   verificationCode: string;
   codeSent: boolean;
   policy?: boolean;
+  contract?: boolean;
 }
 
 export const FormikPhoneVerificationField = ({
@@ -119,19 +120,22 @@ export const FormikPhoneVerificationField = ({
 const RegistrationFormGeneral = () => {
   const dispatch = useAppDispatch();
   const [selectedRole, setSelectedRole] = useState<UserRole>('ROLE_USER');
-
+  const isClient = selectedRole === 'ROLE_USER';
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const { handleCancel } = useCancelFormAction();
 
-  const initialValues = {
+  const initialValues: RegistrationFormValues = {
     phone: '',
     password: '',
     repeatPassword: '',
     passwordHidden: true,
     verificationCode: '',
     codeSent: false,
+    policy: false,
+    contract: false,
   };
+  
 
   const { t } = useTranslation('modals');
 
@@ -227,6 +231,12 @@ const RegistrationFormGeneral = () => {
           policy: Yup.boolean()
             .oneOf([true], 'Политика обязательна для заполнения')
             .required('Политика обязательна для заполнения'),
+            contract:
+            selectedRole === 'ROLE_USER'
+              ? Yup.boolean()
+                  .oneOf([true], 'Необходимо принять договор-оферту')
+                  .required()
+              : Yup.boolean(),
         })}
       >
         {({ values }) => {
@@ -296,12 +306,27 @@ const RegistrationFormGeneral = () => {
                       isPerformer={selectedRole === 'ROLE_PERFORMER'}
                     />
                   )}
-                <Field
+                {/* <Field
                   component={CustomFormikCheckbox}
                   label={`Я ознакомился(ась) с `}
                   name={'policy'}
                   href="/privacy-policy"
+                /> */}
+                <AgreementCheckbox
+                  name="policy"
+                  label="Ознакомлен(а) с"
+                  linkHref="/privacy-policy"
+                  linkText="Политикой конфиденциальности"
+                  afterLink="и согласен(на) на обработку персональных данных"
                 />
+                {isClient && (
+                  <AgreementCheckbox
+                    name="contract"
+                    label="Я принимаю"
+                    linkHref="/contract"
+                    linkText="условия публичного договора-оферты"
+                  />
+                )}
                 {selectedRole === 'ROLE_USER' ? (
                   <RegistrationModalFooter />
                 ) : (

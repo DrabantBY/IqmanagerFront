@@ -32,6 +32,7 @@ const Request = () => {
     phone: '',
     requestText: '',
     image: '',
+    policy: false,
   };
 
   const steps: FormStepsType = [
@@ -46,7 +47,8 @@ const Request = () => {
           .required(t('field-required')),
         requestText: Yup.string().required(t('field-required')),
         image: Yup.mixed(),
-        captchaOk: Yup.bool().isTrue().required(t('field-required')),
+        policy: Yup.bool().isTrue('Поле обязательно для заполнения').required(t('field-required')),
+        captchaOk: Yup.bool().isTrue('Поле обязательно для заполнения').required(t('field-required')),
       }),
     },
   ];

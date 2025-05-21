@@ -2,7 +2,7 @@ import { useField } from 'formik';
 import clsx from 'clsx';
 import Link from 'next/link';
 
-type Props = {
+interface Props {
   name: string;
   label?: React.ReactNode | ((checked: boolean) => React.ReactNode);
   linkHref?: string;

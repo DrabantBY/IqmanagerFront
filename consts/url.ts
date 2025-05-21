@@ -19,10 +19,10 @@
 // export const PERFORMER_SERVER_BASE = 'http://91.197.98.105:8082';
 // export const ADMIN_SERVER_BASE = 'http://91.197.98.105:8083';
 
-export const CLIENT_SERVER_BASE = 'http://localhost:8081';
-export const PERFORMER_SERVER_BASE = 'http://localhost:8082';
-export const ADMIN_SERVER_BASE = 'http://localhost:8083';
+// export const CLIENT_SERVER_BASE = 'http://localhost:8081';
+// export const PERFORMER_SERVER_BASE = 'http://localhost:8082';
+// export const ADMIN_SERVER_BASE = 'http://localhost:8083';
 
-// export const CLIENT_SERVER_BASE = 'https://iqmanager.org/client-api';
-// export const PERFORMER_SERVER_BASE = 'https://iqmanager.org/performer-api';
-// export const ADMIN_SERVER_BASE = 'https://iqmanager.org/admin-api';
+export const CLIENT_SERVER_BASE = 'https://iqmanager.org/client-api';
+export const PERFORMER_SERVER_BASE = 'https://iqmanager.org/performer-api';
+export const ADMIN_SERVER_BASE = 'https://iqmanager.org/admin-api';

@@ -9,7 +9,7 @@ interface Props {
   linkText?: React.ReactNode;
   afterLink?: React.ReactNode;
   className?: string;
-};
+}
 
 const AgreementCheckbox: React.FC<Props> = ({
   name,

@@ -77,7 +77,7 @@ const Office = ({ isCalendar }: OfficeProps) => {
             <link rel="manifest" href="/manifest-calendar.json" key="site-manifest"/>
           )}
         {!isCalendar && (
-            <link rel="manifest" href="/manifest.json" key="site-manifest"/>
+            <link rel="manifest" href="/site.webmanifest" key="site-manifest"/>
         )}
         {isCalendar ? (
           <>

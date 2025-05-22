@@ -15,8 +15,25 @@ import { AdminLayout } from '../components/Layout/AdminLayout';
 
 const App = ({ Component, ...rest }: AppProps) => {
   const { store, props } = wrapper.useWrappedStore(rest);
-  const { asPath } = useRouter();
+  const { asPath, query, isReady, pathname } = useRouter();
   const isCMSPage = asPath.includes('/cmspage');
+
+  const querySection =
+  typeof query.section === 'string'
+    ? query.section
+    : Array.isArray(query.section)
+    ? query.section[0]
+    : undefined;
+
+const isCalendar =
+  isReady && pathname === '/office' && querySection === 'calendar';
+
+  const MAIN_VER = 'v1';
+  const CALENDAR_VER  = 'v1';
+
+  const manifestHref = isCalendar
+    ? `/site.calendar.${CALENDAR_VER}.webmanifest`
+    : `/site.main.${MAIN_VER}.webmanifest`;
 
   // useEffect(() => {
   //   setReady(true);
@@ -159,7 +176,11 @@ const App = ({ Component, ...rest }: AppProps) => {
           />
 
           {/* Web Manifest */}
-          <link rel="manifest" href="/site.webmanifest" key="site-manifest"/>
+          <link
+            rel="manifest"
+            href={manifestHref}
+            key="site-manifest"
+          />
 
           {/* Windows Tile */}
           <meta name="msapplication-TileColor" content="#ffffff" />

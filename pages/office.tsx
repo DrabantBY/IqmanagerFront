@@ -73,12 +73,6 @@ const Office = ({ isCalendar }: OfficeProps) => {
       <Head>
         <meta name="description" content={t('seoDesc')} />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        {isCalendar && (
-            <link rel="manifest" href="/manifest-calendar.json" key="site-manifest"/>
-          )}
-        {!isCalendar && (
-            <link rel="manifest" href="/site.webmanifest" key="site-manifest"/>
-        )}
         {isCalendar ? (
           <>
             <title>IQКалендарь</title>

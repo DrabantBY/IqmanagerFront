@@ -159,7 +159,7 @@ const App = ({ Component, ...rest }: AppProps) => {
           />
 
           {/* Web Manifest */}
-          <link rel="manifest" href="/site.webmanifest" />
+          <link rel="manifest" href="/site.webmanifest" key="site-manifest"/>
 
           {/* Windows Tile */}
           <meta name="msapplication-TileColor" content="#ffffff" />

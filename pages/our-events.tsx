@@ -35,6 +35,12 @@ const OurEvents = () => {
       <Head>
         <title>{t('our-events-header')} | IQManager</title>
         <meta name="description" content={t('seoDesc')} />
+        {/* Web Manifest */}
+        <link
+            rel="manifest"
+            href='/site.webmanifest'
+            key="site-manifest"
+        />
       </Head>
       {data && (
         <div className="animate-fadein">

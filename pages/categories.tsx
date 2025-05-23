@@ -39,6 +39,12 @@ const Categories = ({ seoData }: Props) => {
             <title>{t('categories')} | IQManager</title>
           </>
         )}
+        {/* Web Manifest */}
+        <link
+            rel="manifest"
+            href='/site.webmanifest'
+            key="site-manifest"
+        />
       </Head>
       {loading && <LoaderMain />}
       {error && (

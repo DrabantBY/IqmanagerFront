@@ -45,13 +45,18 @@ const App = ({ Component, ...rest }: AppProps) => {
 
           <link rel="apple-touch-icon" href="/web-app-manifest-192x192.png" />
 
-          <link rel="icon" href="/favicon-light.svg" type="image/svg+xml" />
+          <link rel="icon" type="image/png"
+            sizes="32x32"
+            href="/favicon-32-new.png?v=2" />
+          <link rel="icon" type="image/png"
+              sizes="16x16"
+              href="/favicon-16-new.png?v=2" />
+          <link rel="icon" href="/favicon-new.ico?v=2" type="image/x-icon"/>
 
-          <link rel="icon" type="image/png" sizes="192x192" href="/web-app-manifest-192x192.png" />
-          <link rel="icon" type="image/png" sizes="512x512" href="/web-app-manifest-512x512.png" />
-          <link rel="shortcut icon" href="/favicon.ico" />
-          <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-          <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+          {/* <link rel="icon" type="image/png" sizes="192x192" href="/web-app-manifest-192x192.png" />
+          <link rel="icon" type="image/png" sizes="512x512" href="/web-app-manifest-512x512.png" /> */}
+          <link rel="shortcut icon" href="/favicon-new.ico?v=2" type="image/x-icon"/>
+
 
           <meta name="msapplication-TileColor" content="#FFFFFF" />
           <meta name="msapplication-TileImage" content="/favicon-144.png" />

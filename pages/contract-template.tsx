@@ -31,6 +31,12 @@ const ContractTemplate = (props: {
       <Head>
         <title>{t('contract-template-header')} | IQManager</title>
         <meta name="description" content={t('seoDesc')} />
+        {/* Web Manifest */}
+        <link
+            rel="manifest"
+            href='/site.webmanifest'
+            key="site-manifest"
+        />
       </Head>
       <div className="animate-fadein">
         <PageHeader title={t('contract-template-header')} />

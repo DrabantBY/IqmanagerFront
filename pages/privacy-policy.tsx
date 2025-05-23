@@ -16,6 +16,12 @@ const PrivacyPolicy = (props: { markdown: string }) => {
       <Head>
         <title>{t('privacy-policy-header')} | IQManager</title>
         <meta name="description" content={t('seoDesc')} />
+        {/* Web Manifest */}
+        <link
+            rel="manifest"
+            href='/site.webmanifest'
+            key="site-manifest"
+        />
       </Head>
       <div className="animate-fadein">
         <PageHeader title={t('privacy-policy-header')}></PageHeader>

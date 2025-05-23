@@ -53,6 +53,12 @@ const HowItWorksPerformer = () => {
       <Head>
         <title>{t('seoTitle')}</title>
         <meta name="description" content={t('seoDesc')} />
+        {/* Web Manifest */}
+        <link
+            rel="manifest"
+            href='/site.webmanifest'
+            key="site-manifest"
+        />
       </Head>
       <div className="animate-fadein">
         <PageHeader title={t('how-it-works-performer-header')}></PageHeader>

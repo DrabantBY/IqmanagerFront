@@ -10,6 +10,12 @@ const Cmspage = () => {
     <>
       <Head>
         <title>IQManager | CMS</title>
+        {/* Web Manifest */}
+        <link
+            rel="manifest"
+            href='/site.webmanifest'
+            key="site-manifest"
+        />
       </Head>
       <CmsWrapper />
     </>

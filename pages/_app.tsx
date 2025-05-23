@@ -15,25 +15,8 @@ import { AdminLayout } from '../components/Layout/AdminLayout';
 
 const App = ({ Component, ...rest }: AppProps) => {
   const { store, props } = wrapper.useWrappedStore(rest);
-  const { asPath, query, isReady, pathname } = useRouter();
+  const { asPath } = useRouter();
   const isCMSPage = asPath.includes('/cmspage');
-
-  const querySection =
-  typeof query.section === 'string'
-    ? query.section
-    : Array.isArray(query.section)
-    ? query.section[0]
-    : undefined;
-
-const isCalendar =
-  isReady && pathname === '/office' && querySection === 'calendar';
-
-  const MAIN_VER = 'v1';
-  const CALENDAR_VER  = 'v1';
-
-  const manifestHref = isCalendar
-    ? `/site.calendar.${CALENDAR_VER}.webmanifest`
-    : `/site.main.${MAIN_VER}.webmanifest`;
 
   // useEffect(() => {
   //   setReady(true);
@@ -175,19 +158,9 @@ const isCalendar =
             href="/favicon-96x96.png"
           />
 
-          {/* Web Manifest */}
-          <link
-            rel="manifest"
-            href={manifestHref}
-            key="site-manifest"
-          />
-
           {/* Windows Tile */}
           <meta name="msapplication-TileColor" content="#ffffff" />
           <meta name="msapplication-TileImage" content="/favicon-144.png" />
-
-          {/* Mobile Title */}
-          <meta name="apple-mobile-web-app-title" content="IQManager" />
 
           {/* Common Meta */}
           <meta charSet="UTF-8" />

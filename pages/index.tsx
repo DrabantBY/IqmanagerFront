@@ -29,6 +29,7 @@ const Home = () => {
     <>
       <Head>
         <title>{`IQManager | ${t('seoTitle')}`}</title>
+        <meta name="apple-mobile-web-app-title" content="IQManager" />
         <meta name="description" content={`${t('seoDesc')}`} />
       </Head>
       <div>

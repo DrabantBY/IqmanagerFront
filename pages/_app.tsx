@@ -40,74 +40,26 @@ const App = ({ Component, ...rest }: AppProps) => {
       <Provider store={store}>
         <Head>
           <meta charSet="UTF-8" />
-          <meta name="web_author" content="IQmanager" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta name="web_author" content="IQmanager" />
 
-          {/* <link
-            rel="apple-touch-icon"
-            sizes="180x180"
-            href="/favicon-180.png"
-          />
-          <link
-            rel="apple-touch-icon"
-            sizes="152x152"
-            href="/favicon-152.png"
-          />
-          <link
-            rel="apple-touch-icon"
-            sizes="120x120"
-            href="/favicon-120.png"
-          />
-          <link rel="apple-touch-icon" sizes="96x96" href="/favicon-96.png" /> */}
           <link rel="apple-touch-icon" href="/web-app-manifest-192x192.png" />
-          <link rel="shortcut icon" href="/favicon.ico" />
 
-           {/* PNG Fallbacks (если вдруг нужны старым браузерам) */}
-          <link rel="icon" sizes="16x16 32x32 64x64" href="/favicon.ico" />
+          <link rel="icon" href="/favicon-light.svg" type="image/svg+xml" />
+
           <link
             rel="icon"
-            type="image/png"
-            sizes="196x196"
-            href="/favicon-192.png"
-          />
-          <link
-            rel="icon"
-            type="image/png"
-            sizes="160x160"
-            href="/favicon-160.png"
-          />
-          <link
-            rel="icon"
-            type="image/png"
-            sizes="96x96"
-            href="/favicon-96.png"
-          />
-          <link
-            rel="icon"
-            type="image/png"
-            sizes="64x64"
-            href="/favicon-64.png"
-          />
-          <link
-            rel="icon"
-            type="image/png"
-            sizes="32x32"
-            href="/favicon-32.png"
-          />
-          <link
-            rel="icon"
-            type="image/png"
-            sizes="16x16"
-            href="/favicon-16.png"
+            href="/favicon-dark.svg"
+            type="image/svg+xml"
+            media="(prefers-color-scheme: dark)"
           />
           <link rel="icon" type="image/png" sizes="192x192" href="/web-app-manifest-192x192.png" />
           <link rel="icon" type="image/png" sizes="512x512" href="/web-app-manifest-512x512.png" />
+          <link rel="shortcut icon" href="/favicon.ico" />
+
           <meta name="msapplication-TileColor" content="#FFFFFF" />
           <meta name="msapplication-TileImage" content="/favicon-144.png" />
-          <meta name="msapplication-config" content="/browserconfig.xml" />
-
-          {/* Fallbacks */}
-          <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+          {/* <meta name="msapplication-config" content="/browserconfig.xml" /> */}
 
           <meta name="apple-mobile-web-app-capable" content="yes" />
         </Head>

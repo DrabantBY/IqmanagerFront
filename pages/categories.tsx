@@ -36,7 +36,7 @@ const Categories = ({ seoData }: Props) => {
           </>
         ) : (
           <>
-            <title>{t('categories')} | IQManager</title>
+            <title>{`IQManager | Каталог артистов на праздники | ${t('categories')}`}</title>
           </>
         )}
       </Head>

@@ -49,7 +49,9 @@ const App = ({ Component, ...rest }: AppProps) => {
 
           <link rel="icon" type="image/png" sizes="192x192" href="/web-app-manifest-192x192.png" />
           <link rel="icon" type="image/png" sizes="512x512" href="/web-app-manifest-512x512.png" />
-          <link rel="shortcut icon" href="/favicon2.ico" />
+          <link rel="shortcut icon" href="/favicon.ico" />
+          <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+          <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
 
           <meta name="msapplication-TileColor" content="#FFFFFF" />
           <meta name="msapplication-TileImage" content="/favicon-144.png" />

@@ -77,13 +77,11 @@ const Office = ({ isCalendar }: OfficeProps) => {
             <>
               <title>IQКалендарь</title>
               <meta name="apple-mobile-web-app-title" content="IQКалендарь" />
-              <link rel="manifest" href="/site.calendar.webmanifest" />
             </>
           ) : (
             <>
               <title>Личный кабинет | IQManager</title>
-              <meta name="apple-mobile-web-app-title" content="IQManager" />
-              <link rel="manifest" href="/site.webmanifest" />
+              <meta name="apple-mobile-web-app-title" content="Личный кабинет | IQManager" />
             </>
         )}
       </Head>

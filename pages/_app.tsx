@@ -53,14 +53,13 @@ const App = ({ Component, ...rest }: AppProps) => {
               href="/favicon-16-new.png?v=2" />
           <link rel="icon" href="/favicon-new.ico?v=2" type="image/x-icon"/>
 
-          {/* <link rel="icon" type="image/png" sizes="192x192" href="/web-app-manifest-192x192.png" />
-          <link rel="icon" type="image/png" sizes="512x512" href="/web-app-manifest-512x512.png" /> */}
-          <link rel="shortcut icon" href="/favicon-new.ico?v=2" type="image/x-icon"/>
-
-
           <meta name="msapplication-TileColor" content="#FFFFFF" />
           <meta name="msapplication-TileImage" content="/favicon-144.png" />
-          {/* <meta name="msapplication-config" content="/browserconfig.xml" /> */}
+          <meta name="msapplication-config" content="/browserconfig.xml" />
+
+          <link rel="icon" type="image/png" sizes="192x192" href="/web-app-manifest-192x192.png" />
+          <link rel="icon" type="image/png" sizes="512x512" href="/web-app-manifest-512x512.png" />
+          <link rel="shortcut icon" href="/favicon-new.ico?v=2" type="image/x-icon"/>
 
           <meta name="apple-mobile-web-app-capable" content="yes" />
         </Head>

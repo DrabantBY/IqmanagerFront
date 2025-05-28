@@ -1,18 +1,6 @@
 import clsx from 'clsx';
+import ClientsGrid from 'components/UI/ClientsGrid/ClientsGrid';
 import { useDeviceDetect } from 'hooks/useDeviceDetect';
-import Image from 'next/image';
-
-const logos = [
-  '/assets/redesigned/clients/kassir-logo.svg',
-  '/assets/redesigned/clients/kassir-logo.svg',
-  '/assets/redesigned/clients/kassir-logo.svg',
-  '/assets/redesigned/clients/fesco-logo.svg',
-  '/assets/redesigned/clients/fesco-logo.svg',
-  '/assets/redesigned/clients/fesco-logo.svg',
-  '/assets/redesigned/clients/third-logo.svg',
-  '/assets/redesigned/clients/third-logo.svg',
-  '/assets/redesigned/clients/third-logo.svg',
-];
 
 export const ParnersSection = () => {
   const isMobile = useDeviceDetect();
@@ -23,7 +11,7 @@ export const ParnersSection = () => {
       className={clsx('font-interTight text-white my-[40px] md:my-[100px]')}
     >
       <div className="partners__container flex justify-center items-center">
-        <div className="flex flex-col xl:gap-y-[48px] md:gap-y-[38px] sm:gap-y-[24px] bg-iqLightBlueColor w-full xl:w-[70vw] rounded-iqL p-[30px]">
+          <ClientsGrid title="Наши клиенты" cardsAmount={9}/>
           {/* <h2 className="title mx-auto text-center xl:max-w-[872px] lg:max-w-[680px] md:max-w-[720px] sm:max-w-[320px]">
             Наши партнеры
           </h2>
@@ -56,9 +44,9 @@ export const ParnersSection = () => {
               />
             </div>
           </div> */}
-          <h2 className="font-bold text-[30px] md:text-[50px] text-center">
+          {/* <h2 className="font-bold text-[30px] md:text-[50px] text-center">
             Наши клиенты
-          </h2>
+          </h2> */}
           {/* <div className="flex items-center justify-center xl:gap-x-6 lg:gap-x-5 md:gap-x-6 sm:gap-x-[10px] flex-wrap">
             <div className="flex items-center justify-center xl:rounded-iqXL lg:rounded-iqL md:rounded-iqM sm:rounded-[10px] sm:w-[100px] sm:h-[50px] md:w-[224px] md:h-[114px] lg:w-[252px] lg:h-[129px] xl:w-[312px] xl:h-[160px] bg-white relative shrink-0">
               <Image
@@ -88,7 +76,7 @@ export const ParnersSection = () => {
               />
             </div>
           </div> */}
-          <div
+          {/* <div
             className="
                 grid gap-[15px] mb-[30px]
                 grid-cols-2
@@ -114,8 +102,7 @@ export const ParnersSection = () => {
                 </div>
               ),
             )}
-          </div>
-        </div>
+          </div> */}
       </div>
     </section>
   );

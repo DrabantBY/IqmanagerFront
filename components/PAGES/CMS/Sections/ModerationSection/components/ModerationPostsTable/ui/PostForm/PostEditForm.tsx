@@ -1487,6 +1487,7 @@ const PostEditForm = ({
                 container
                 justifyContent="center"
                 alignItems="center"
+                size={{ xs: 12 }}
                 sx={{ mt: 2 }}
               >
                 <Button

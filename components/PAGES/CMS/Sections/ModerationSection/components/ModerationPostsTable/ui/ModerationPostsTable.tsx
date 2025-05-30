@@ -13,6 +13,7 @@ import { headers } from '../model/headers';
 import { PostI } from '../model/types';
 import PostRow from './PostRow/PostRow';
 import UpdatePostStatusForm from './UpdatePostStatusForm';
+import UpdatePerformerForm from './UpdatePerformerFrom';
 
 const ModerationPostsTable: React.FC = () => {
   const [page, setPage] = useState(0);
@@ -74,6 +75,12 @@ const ModerationPostsTable: React.FC = () => {
     }
   };
 
+  const handlePerformerRowEditClick = (post: PostI) => {
+    dispatch(setPostOnModerationStatus('change-performer'));
+    dispatch(setSelectedPostOnModeration(post));
+  };
+  
+
   return (
     <>
       <ModerationPostsFilters rowsPerPage={rowsPerPage} page={page} />
@@ -92,6 +99,7 @@ const ModerationPostsTable: React.FC = () => {
                 post={post as PostI}
                 refetch={refetch}
                 onClick={handlePostRowEditClick}
+                onPerformerChange={handlePerformerRowEditClick}
               />
             )}
             emptyRows={0}
@@ -102,6 +110,7 @@ const ModerationPostsTable: React.FC = () => {
             onPageChange={handleChangePage}
             onRowsPerPageChange={handleChangeRowsPerPage}
           />
+          <UpdatePerformerForm  size={rowsPerPage} page={page} />
           <UpdatePostStatusForm size={rowsPerPage} page={page} />
         </>
       )}

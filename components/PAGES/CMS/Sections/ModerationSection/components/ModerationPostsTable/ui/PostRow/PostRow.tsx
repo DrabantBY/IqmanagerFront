@@ -6,6 +6,7 @@ import Tooltip from '@mui/material/Tooltip';
 import LockIcon from '@mui/icons-material/Lock';
 import LockOpenIcon from '@mui/icons-material/LockOpen';
 import EditIcon from '@mui/icons-material/Edit';
+import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import { useSelector } from 'react-redux';
 import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
 import { PostI, StatusEnum } from '../../model/types';
@@ -20,9 +21,10 @@ interface PostRowProps {
   post: PostI;
   refetch: () => void;
   onClick: (post: PostI) => void;
+  onPerformerChange: (post: PostI) => void;
 }
 
-const PostRow: React.FC<PostRowProps> = ({ post, refetch, onClick }) => {
+const PostRow: React.FC<PostRowProps> = ({ post, refetch, onClick, onPerformerChange }) => {
   const [switchPostBlockStatus] = useLazySwitchPostBlockStatusQuery();
   const dispatch = useAppDispatch();
   const cmsState = useSelector((state: AppState) => state.CMS);
@@ -82,6 +84,10 @@ const PostRow: React.FC<PostRowProps> = ({ post, refetch, onClick }) => {
     onClick(post);
   };
 
+  const handleChangePerformerClick = () => {
+    onPerformerChange(post);
+  };
+
   return (
     <>
       <TableCell>{post.id ?? ''}</TableCell>
@@ -123,6 +129,15 @@ const PostRow: React.FC<PostRowProps> = ({ post, refetch, onClick }) => {
             size="small"
           >
             <EditIcon />
+          </IconButton>
+        </Tooltip>
+        <Tooltip title="Изменить исполнителя">
+          <IconButton
+            onClick={handleChangePerformerClick}
+            color="primary"
+            size="small"
+          >
+            <ManageAccountsIcon />
           </IconButton>
         </Tooltip>
       </TableCell>

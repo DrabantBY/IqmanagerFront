@@ -1,3 +1,4 @@
+import { PerformerI } from 'components/PAGES/CMS/Sections/UsersSection/components/PerformersTable/model/types';
 import { cmsApi } from '../../../../../../../../store/api/cmsApi';
 import {
   DeliveryTypeResponse,
@@ -338,6 +339,23 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
         };
       },
     }),
+    changePostOwner: build.mutation<string, { performerId: number, postId: number }>({
+      query: ({ performerId, postId }) => {
+        return {
+          url: `/api/changePostOwner`,
+          method: 'POST',
+          params: {  performerId, postId  },
+          responseHandler: (res) => res.text(),
+        };
+      },
+    }),
+    searchPerf: build.query<PerformerI[], { fullName?: string; id?: number; phone?: string }>({
+      query: (params) => ({
+        url: `/api/searchPerf`,
+        method: 'POST',
+        params,
+      }),
+    }),
   }),
   overrideExisting: true,
 });
@@ -372,4 +390,6 @@ export const {
   useDeleteRatesImageMutation,
   useLazySwitchPostLowPriceStatusQuery,
   useLazySwitchPostStarStatusQuery,
+  useChangePostOwnerMutation,
+  useSearchPerfQuery,
 } = ModerationPostsTableApi;

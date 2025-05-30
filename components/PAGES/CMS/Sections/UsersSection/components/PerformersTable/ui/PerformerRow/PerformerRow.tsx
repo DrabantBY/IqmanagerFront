@@ -63,6 +63,9 @@ const PerformerRow: React.FC<PerformerRowProps> = ({ performer, refetch }) => {
   return (
     <>
       <TableCell>
+        {performer.id ?? ''}
+      </TableCell>
+      <TableCell>
         {(performer.name ?? '') + ' ' + (performer.lastName ?? '')}
       </TableCell>
       <TableCell>{performer.phone ?? ''}</TableCell>

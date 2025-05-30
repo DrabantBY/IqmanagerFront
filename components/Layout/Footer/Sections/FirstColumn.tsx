@@ -7,13 +7,13 @@ interface LinkItem {
 
 const FirstColumn = () => {
   const links: LinkItem[] = [
-    { path: '/categories', title: 'каталог' },
-    { path: '/project-history', title: 'о нас' },
-    { path: '/requisites', title: 'реквизиты' },
-    { path: '/partners', title: 'партнеры' },
-    { path: '/clients', title: 'клиенты' },
-    { path: '/privacy-policy', title: 'политика конфиденциальности' },
-    { path: '/contract-template/', title: 'договор с заказчиком' },
+    { path: '/categories', title: 'Каталог' },
+    { path: '/project-history', title: 'О нас' },
+    { path: '/partners', title: 'Партнеры' },
+    { path: '/clients', title: 'Клиенты' },
+    { path: '/requisites', title: 'Реквизиты' },
+    { path: '/privacy-policy', title: 'Политика конфиденциальности' },
+    { path: '/contract-template/', title: 'Договор с заказчиком' },
   ];
 
   return (

@@ -6,12 +6,14 @@ import { CLIENTS } from 'consts/clients';
 
 interface ClientGridProps {
   title: string;
+  data: typeof CLIENTS;
   cardsAmount?: number;
+  isLinkActive?: boolean;
 }
 
-const MOBILE_CARDS_AMOUNT = 12;
+const DEFAULT_CARDS_AMOUNT = 12;
 
-const ClientsGrid: React.FC<ClientGridProps> = ({ title, cardsAmount = MOBILE_CARDS_AMOUNT }) => {
+const LogosGrid: React.FC<ClientGridProps> = ({ title, data, cardsAmount = DEFAULT_CARDS_AMOUNT, isLinkActive = false }) => {
   const [showAll, setShowAll] = useState(false);
   const sectionRef = useRef<HTMLDivElement | null>(null);
 
@@ -25,7 +27,7 @@ const ClientsGrid: React.FC<ClientGridProps> = ({ title, cardsAmount = MOBILE_CA
     });
   };
 
-  const displayedClients = showAll ? CLIENTS : CLIENTS.slice(0, MOBILE_CARDS_AMOUNT);
+  const displayedLogos = showAll ? data : data.slice(0, cardsAmount);
 
   return (
     <section
@@ -49,14 +51,17 @@ const ClientsGrid: React.FC<ClientGridProps> = ({ title, cardsAmount = MOBILE_CA
               flex flex-wrap justify-center gap-[15px] mb-[30px]
             "
           >
-            {displayedClients.map((client, index) => (
+            {displayedLogos.map((client, index) => (
               <a
                 key={index}
                 href={client.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pointer-events-none cursor-default w-[136px] h-[53px] justify-self-center xl:w-[230px] xl:h-[95px] bg-iqBlueColor flex items-center justify-center rounded-[20px]"
-              >
+                className={clsx(
+                  'w-[136px] h-[53px] justify-self-center xl:w-[230px] xl:h-[95px] bg-iqBlueColor flex items-center justify-center rounded-[20px]',
+                  !isLinkActive && 'pointer-events-none cursor-default'
+                )}
+                >
                 <Image
                   src={client.img}
                   alt={client.altText}
@@ -71,17 +76,20 @@ const ClientsGrid: React.FC<ClientGridProps> = ({ title, cardsAmount = MOBILE_CA
           </div>
         </div>
 
-        <button
-          onClick={toggleShowAll}
-          className={clsx(
-            'w-[150px] h-[25px] lg:w-[206px] lg:h-[35px] cursor-pointer transition-all duration-200 bg-iqGreenColor hover:bg-iqBlueColor hover:text-iqAccentColor text-iqBlueColor flex justify-center items-center rounded-iqXL font-semibold'
-          )}
-        >
-          {showAll ? 'скрыть' : 'смотреть все'}
-        </button>
+        {data.length > cardsAmount && (
+          <button
+            onClick={toggleShowAll}
+            className={clsx(
+              'w-[150px] h-[25px] lg:w-[206px] lg:h-[35px] cursor-pointer transition-all duration-200 bg-iqGreenColor hover:bg-iqBlueColor hover:text-iqAccentColor text-iqBlueColor flex justify-center items-center rounded-iqXL font-semibold'
+            )}
+          >
+            {showAll ? 'скрыть' : 'смотреть все'}
+          </button>
+        )}
+
       </div>
     </section>
   );
 };
 
-export default ClientsGrid;
+export default LogosGrid;

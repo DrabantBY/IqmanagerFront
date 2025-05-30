@@ -1,7 +1,8 @@
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Head from 'next/head';
-import ClientsGrid from 'components/UI/ClientsGrid/ClientsGrid';
+import LogosGrid from 'components/UI/LogosGrid/LogosGrid';
+import { CLIENTS } from 'consts/clients';
 
 const Clients = () => {
   const { t } = useTranslation('clients');
@@ -14,7 +15,7 @@ const Clients = () => {
       </Head>
 
       <div className="animate-fadein my-[40px]">
-        <ClientsGrid title="Наши клиенты" />
+        <LogosGrid title="Наши клиенты" data={CLIENTS} />
       </div>
     </>
   );

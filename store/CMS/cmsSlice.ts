@@ -53,7 +53,7 @@ export interface ModalState {
   filteredPostsOnModeration: getAllModerationPostsServerResponseI | null;
   isPostsOnModerationFiltersApplied: boolean;
   openRequestId: null | number;
-  postOnModerationStatus: 'update' | null;
+  postOnModerationStatus: 'update' | 'change-performer' | null;
   selectedPostOnModeration: PostI | null;
   isPostStatusUpdatedWithFiltersApplied: boolean;
   filteredSEOPosts: ServerSEOFilteredResponse | null;
@@ -322,7 +322,7 @@ export const cmsSlice = createSlice({
     setPostOnModerationStatus: (
       state,
       action: {
-        payload: 'update' | null;
+        payload: 'update' | 'change-performer' | null;
       },
     ) => {
       state.postOnModerationStatus = action.payload;

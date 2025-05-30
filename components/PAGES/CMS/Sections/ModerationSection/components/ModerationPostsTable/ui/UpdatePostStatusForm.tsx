@@ -26,19 +26,22 @@ function UpdatePostStatusForm({ page, size }: Props) {
     size,
   });
 
-  const [isDialogOpen, setDialogOpen] = useState(!!postOnModerationStatus);
+  const [isDialogOpen, setDialogOpen] = useState(false);
+
+  useEffect(() => {
+    if (postOnModerationStatus === 'update') {
+      setDialogOpen(true);
+    } else {
+      setDialogOpen(false); 
+    }
+  }, [postOnModerationStatus]);
+  
 
   const handleDialogClose = () => {
     setDialogOpen(false);
     dispatch(setPostOnModerationStatus(null));
     dispatch(setSelectedPostOnModeration(null));
   };
-
-  useEffect(() => {
-    if (postOnModerationStatus) {
-      setDialogOpen(true);
-    }
-  }, [postOnModerationStatus]);
 
   return (
     <Dialog

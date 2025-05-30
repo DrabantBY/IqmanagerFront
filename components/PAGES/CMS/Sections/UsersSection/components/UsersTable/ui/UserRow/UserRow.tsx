@@ -62,6 +62,9 @@ const UserRow: React.FC<UserRowProps> = ({ user, refetch }) => {
 
   return (
     <>
+      <TableCell>
+        {user.id ?? ''}
+      </TableCell>
       <TableCell>{(user.name ?? '') + ' ' + (user.lastName ?? '')}</TableCell>
       <TableCell>{user.phone ?? ''}</TableCell>
       <TableCell>{user.email ?? ''}</TableCell>

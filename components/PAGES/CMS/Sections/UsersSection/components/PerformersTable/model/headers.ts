@@ -1,5 +1,9 @@
 export const headers = [
   {
+    id: 0,
+    name: 'ID',
+  },
+  {
     id: 1,
     name: 'Имя',
   },

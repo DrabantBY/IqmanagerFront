@@ -35,7 +35,12 @@ const CMSCategoriesContainer = () => {
           selectedCategoryId={selectedCategory?.id}
         />
       </div>
-      <section className="bg-iqBg p-3 boldText font-bold animate-fadein flex-grow">
+      <section
+        className="
+          bg-iqBg p-3 font-bold animate-fadein flex-grow
+          sticky top-[90px] self-start                
+        "
+      >
         <div className="flex justify-between mb-5">
           <h2 className="subtitle font-bold mb-6">Информация о категории</h2>
           <Box display={'flex'} gap={5}>

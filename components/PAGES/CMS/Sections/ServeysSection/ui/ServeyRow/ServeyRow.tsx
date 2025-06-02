@@ -4,6 +4,7 @@ import { Survey } from '../../model/types';
 import Tooltip from '@mui/material/Tooltip';
 import IconButton from '@mui/material/IconButton';
 import DeleteIcon from '@mui/icons-material/Delete';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import { Edit } from '@mui/icons-material';
 import { useAppDispatch } from 'store/store';
 import { addNotification } from 'store/Notifications/notificationsSlice';
@@ -33,11 +34,36 @@ const SurveyRow: FC<SurveyRowProps> = ({ survey, onViewSurvey, refetch }) => {
     }
   };
 
+  const handleCopyLink = async () => {
+    const link = `${window.location.origin}/survey/${survey.id}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      dispatch(
+        addNotification({
+          message: 'Ссылка скопирована в буфер обмена',
+          styles: 'SUCCESS',
+        }),
+      );
+    } catch {
+      dispatch(
+        addNotification({
+          message: 'Не удалось скопировать ссылку',
+          styles: 'ERROR',
+        }),
+      );
+    }
+  };
+
   return (
     <>
       <TableCell>{survey.id}</TableCell>
       <TableCell>{survey.eventType}</TableCell>
       <TableCell>
+        <Tooltip title="Копировать ссылку">
+          <IconButton onClick={handleCopyLink} size="small" aria-label="copy-link">
+            <ContentCopyIcon fontSize="inherit" />
+          </IconButton>
+        </Tooltip>
         <Tooltip title="Редактировать опрос">
           <IconButton
             aria-label="view"

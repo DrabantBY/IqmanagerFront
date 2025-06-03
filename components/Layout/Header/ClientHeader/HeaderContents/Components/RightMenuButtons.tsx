@@ -19,7 +19,7 @@ const RightMenuButtons = () => {
         <Link
           href="/office?section=favorites"
           className={clsx(
-            'flex shrink-0 relative rounded-full bg-white transition-colors duration-200 items-center justify-center cursor-pointer h-[39px] w-[38px]',
+            'flex shrink-0 relative rounded-full bg-white transition-colors duration-200 items-center justify-center cursor-pointer  h-[30px] w-[30px]',
             st.link,
           )}
         >
@@ -52,7 +52,7 @@ const RightMenuButtons = () => {
         <Link
           href="/basket"
           className={clsx(
-            'flex shrink-0 relative rounded-full bg-white transition-colors duration-200 items-center justify-center cursor-pointer h-[39px] w-[38px]',
+            'flex shrink-0 relative rounded-full bg-white transition-colors duration-200 items-center justify-center cursor-pointer  h-[30px] w-[30px]',
             st.link,
           )}
         >

@@ -48,7 +48,7 @@ const NavPannel = () => {
           'cursor-pointer transition-all duration-200 hover:text-iqAccentColor',
         )}
       >
-        каталог
+        Каталог
       </Link>
 
       <Link
@@ -61,7 +61,7 @@ const NavPannel = () => {
           'cursor-pointer transition-all duration-200  hover:text-iqAccentColor',
         )}
       >
-        о нас
+        О нас
       </Link>
 
       {/* Заменяем Link на кнопку, чтобы избежать некорректного href="#" */}
@@ -96,7 +96,7 @@ const NavPannel = () => {
           'cursor-pointer transition-all duration-200  hover:text-iqAccentColor',
         )}
       >
-        контакты
+        Контакты
       </Link>
 
       <OrganizationPhone />

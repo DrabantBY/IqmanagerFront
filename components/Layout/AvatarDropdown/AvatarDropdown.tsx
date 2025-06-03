@@ -179,7 +179,7 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
         classNameTrigger={clsx(
           'flex shrink-0 rounded-full bg-white',
           'items-center justify-center cursor-pointer',
-          'h-[39px] w-[38px] transition-colors duration-200',
+          'h-[28px] w-[30px] transition-colors duration-200',
           'hover:bg-iqBlueColor',
           className,
         )}
@@ -202,8 +202,8 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
       direction="bottomL"
       trigger={
         <UserIcon
-          width={20}
-          height={20}
+          width={25}
+          height={25}
           className="text-iqBlueColor stroke-[2px] transition-colors duration-200  hover:text-iqAccentColor"
         />
       }

@@ -18,7 +18,7 @@ const Searching = () => {
       <div
         onClick={showSearchModal}
         className={clsx(
-          'text-[#0F18A7]  bg-white hidden relative cursor-pointer h-[39px] w-[38px] transition-colors duration-200 items-center justify-center',
+          'text-[#0F18A7]  bg-white hidden relative cursor-pointer  h-[30px] w-[30px] transition-colors duration-200 items-center justify-center',
           st.link,
         )}
       >
@@ -36,7 +36,7 @@ const Searching = () => {
       <div
         onClick={showSearchModal}
         className={clsx(
-          'text-[#0F18A7] group relative flex cursor-pointer h-[39px] w-[38px] rounded-full bg-white transition-colors duration-200 items-center justify-center',
+          'text-[#0F18A7] group relative flex cursor-pointer h-[30px] w-[30px] rounded-full bg-white transition-colors duration-200 items-center justify-center',
           st.link,
         )}
       >

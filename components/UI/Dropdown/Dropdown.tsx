@@ -25,14 +25,14 @@ export const Dropdown = memo(function Dropdown(props: DropdownProps) {
   return (
     <Menu
       as="div"
-      className="z-[10000] relative transition-all duration-200 ease-out h-[40px]"
+      className="z-[10000] relative transition-all duration-200 ease-out h-[30px]"
     >
       <Menu.Button
         className={clsx(
           'flex shrink-0 rounded-full bg-iqBg',
           'hover:bg-white',
           'items-center justify-center cursor-pointer',
-          '2xl:h-10 2xl:w-10 h-9 w-9',
+          'h-[30px] w-[30px]',
           'transition-colors duration-200',
           'outline-none focus:outline-none focus-visible:outline-none',
         )}

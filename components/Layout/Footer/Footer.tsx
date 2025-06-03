@@ -37,7 +37,7 @@ const Footer = () => {
 
   return (
     <footer
-      className="footer__container w-full bg-iqBlueColor font-interTight font-semibold text-[20px] rounded-tl-iqL rounded-tr-iqL bg-no-repeat bg-cover bg-top"
+      className="footer w-full bg-iqBlueColor font-interTight font-semibold text-[20px] rounded-tl-iqL rounded-tr-iqL bg-no-repeat bg-cover bg-top"
       style={{
         backgroundImage: `url("${bgImage}")`,
       }}

@@ -13,7 +13,7 @@ const RightMenuButtons = () => {
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
   const role = headerData.data.role;
   return (
-    <div className="flex gap-[10px] md:gap-2 flex-wrap justify-end">
+    <div className="flex gap-[10px] md:gap-2 flex-wrap justify-end py-[10px] md:py-[0px]">
       <Searching />
       {isLoggedIn && role === 'ROLE_USER' && (
         <Link

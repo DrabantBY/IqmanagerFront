@@ -21,3 +21,15 @@ export interface getAllPerformersParamsI {
   page: number;
   size: number;
 }
+
+export interface PerformerSideInfoDto {
+  id?: number;
+  label: string;
+  value: string;
+}
+
+export interface PerformerSideInfo {
+  id: number;
+  label: string;
+  value: string;
+}

@@ -1,4 +1,4 @@
-import { Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
+import { Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@mui/material';
 import Button from 'components/UI/Buttons/Button';
 
 
@@ -24,7 +24,17 @@ const ConfirmDialog = ({
   return (
     <Dialog open={open} onClose={onCancel} maxWidth="xs" fullWidth>
       <DialogTitle className="title">{title}</DialogTitle>
-      <DialogContent className="subtitle">{message}</DialogContent>
+      <DialogContent className="subtitle">
+        <Typography
+            variant="body1"
+            sx={{
+              py: 1,
+              color: 'text.secondary',
+            }}
+          >
+            {message}
+          </Typography>
+      </DialogContent>
       <DialogActions className="px-6 pb-4 flex gap-4">
         <Button
           title={confirmText}

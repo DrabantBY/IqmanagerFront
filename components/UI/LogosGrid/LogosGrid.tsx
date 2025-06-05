@@ -32,7 +32,7 @@ const LogosGrid: React.FC<ClientGridProps> = ({ title, data, cardsAmount = DEFAU
   return (
     <section
       ref={sectionRef}
-      className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px] w-full"
+      className="pb-[40px] md:pb-[120px] w-full"
     >
       <div
         className="

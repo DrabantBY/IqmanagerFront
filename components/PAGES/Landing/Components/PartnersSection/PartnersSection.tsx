@@ -6,7 +6,7 @@ export const ParnersSection = () => {
 
   return (
     <section
-      className={clsx('font-interTight text-white my-[40px] md:my-[100px]')}
+      className={clsx('font-interTight text-white my-[40px] md:my-[20px]')}
     >
       <div className="partners__container flex justify-center items-center">
         <LogosGrid title="Наши клиенты" data={CLIENTS} cardsAmount={12} />

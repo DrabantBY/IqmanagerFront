@@ -26,9 +26,6 @@ const PhotosContainer = ({ photos, videos }: Props) => {
   const [showImagesModal, setShowImagesModal] = useState(false);
   const [showVideoModal, setShowVideoModal] = useState(false);
 
-  const photosMaxQuantity = photos.slice(0, 4);
-  // const videosMaxQuantity = videos.slice(0, 4);
-
   useEffect(() => {
     if (!emblaApi) return;
     emblaApi.on('select', () => setCurrentPhoto(emblaApi.selectedScrollSnap()));
@@ -86,7 +83,7 @@ const PhotosContainer = ({ photos, videos }: Props) => {
 
           <div ref={emblaRef} className="overflow-hidden w-full h-full">
             <div className="flex">
-              {photosMaxQuantity.map((img, index) => (
+              {photos.map((img, index) => (
                 <div
                   key={`carousel-photo-${index}`}
                   className="relative flex-[0_0_100%] select-none md:rounded-iqL sm:rounded-iqM overflow-hidden sm:w-full aspect-[4/3] md:w-[400px] md:h-[311px] min-h-[229px] flex items-center justify-center"

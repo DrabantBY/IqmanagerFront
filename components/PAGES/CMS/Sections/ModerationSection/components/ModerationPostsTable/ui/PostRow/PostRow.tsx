@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import TableCell from '@mui/material/TableCell';
 import Checkbox from '@mui/material/Checkbox';
 import IconButton from '@mui/material/IconButton';
@@ -16,6 +16,8 @@ import {
   AppState,
   useAppDispatch,
 } from '../../../../../../../../../store/store';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import PostSideInfoModal from '../PostSideInfoModal';
 
 interface PostRowProps {
   post: PostI;
@@ -27,6 +29,7 @@ interface PostRowProps {
 const PostRow: React.FC<PostRowProps> = ({ post, refetch, onClick, onPerformerChange }) => {
   const [switchPostBlockStatus] = useLazySwitchPostBlockStatusQuery();
   const dispatch = useAppDispatch();
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const cmsState = useSelector((state: AppState) => state.CMS);
   const isPostsOnModerationFiltersApplied =
     cmsState.isPostsOnModerationFiltersApplied;
@@ -88,6 +91,9 @@ const PostRow: React.FC<PostRowProps> = ({ post, refetch, onClick, onPerformerCh
     onPerformerChange(post);
   };
 
+  const handleOpenModal = () => setIsModalOpen(true);
+  const handleCloseModal = () => setIsModalOpen(false);
+
   return (
     <>
       <TableCell>{post.id ?? ''}</TableCell>
@@ -140,7 +146,18 @@ const PostRow: React.FC<PostRowProps> = ({ post, refetch, onClick, onPerformerCh
             <ManageAccountsIcon />
           </IconButton>
         </Tooltip>
+        <Tooltip title="Доп. информация">
+          <IconButton onClick={handleOpenModal} color={'primary'}>
+            <InfoOutlinedIcon />
+          </IconButton>
+        </Tooltip>
       </TableCell>
+      {isModalOpen && (
+        <PostSideInfoModal
+          postId={post.id}
+          onClose={handleCloseModal}
+        />
+      )}
     </>
   );
 };

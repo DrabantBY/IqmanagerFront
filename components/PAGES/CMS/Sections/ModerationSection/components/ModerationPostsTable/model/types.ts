@@ -169,3 +169,15 @@ export const extraTypeOptions = [
     value: ExtraTypesEnum.SELECT_MULTIPLE,
   },
 ];
+
+export interface PostSideInfoDto {
+  id?: number;
+  label: string;
+  value: string;
+}
+
+export interface PostSideInfo {
+  id: number;
+  label: string;
+  value: string;
+}

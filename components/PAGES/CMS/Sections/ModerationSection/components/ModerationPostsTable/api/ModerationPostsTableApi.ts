@@ -23,6 +23,8 @@ import {
   getPortToUpdateParam,
   PostConditions,
   PostI,
+  PostSideInfo,
+  PostSideInfoDto,
   ratesAndServiceI,
 } from '../model/types';
 
@@ -356,6 +358,61 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
         params,
       }),
     }),
+    
+    getPostSideInfo: build.query<PostSideInfo[], { postId: number }>({
+      query: ({ postId }) => ({
+        url: '/api/postSideInfo',
+        method: 'GET',
+        params: { postId },
+      }),
+    }),
+
+    createPostSideInfo: build.mutation<
+      string,
+      { postId: number; postSideInfoDto: PostSideInfoDto }
+    >({
+      query: ({ postId, postSideInfoDto }) => ({
+        url: '/api/postSideInfo',
+        method: 'POST',
+        params: { postId },
+        body: postSideInfoDto,
+        headers: { 'Content-Type': 'application/json' },
+        responseHandler: (response) => response.text(),
+      }),
+    }),
+
+    updatePostSideInfo: build.mutation<
+      string,
+      {
+        postId: number;
+        sideInfoId: number;
+        postSideInfoDto: PostSideInfoDto;
+      }
+    >({
+      query: ({ postId, sideInfoId, postSideInfoDto }) => ({
+        url: '/api/postSideInfo',
+        method: 'PUT',
+        params: {
+          postId,
+          sideInfoId,
+        },
+        body: postSideInfoDto,
+        headers: { 'Content-Type': 'application/json' },
+        responseHandler: (response) => response.text(),
+      }),
+    }),
+
+    deletePostSideInfo: build.mutation<
+      string,
+      { postId: number; sideInfoId: number }
+    >({
+      query: ({ postId, sideInfoId }) => ({
+        url: `/api/postSideInfo/${sideInfoId}`,
+        method: 'DELETE',
+        params: { postId },
+        responseHandler: (response) => response.text(),
+      }),
+    }),
   }),
   overrideExisting: true,
 });
@@ -392,4 +449,8 @@ export const {
   useLazySwitchPostStarStatusQuery,
   useChangePostOwnerMutation,
   useSearchPerfQuery,
+  useGetPostSideInfoQuery,
+  useCreatePostSideInfoMutation,
+  useUpdatePostSideInfoMutation,
+  useDeletePostSideInfoMutation,
 } = ModerationPostsTableApi;

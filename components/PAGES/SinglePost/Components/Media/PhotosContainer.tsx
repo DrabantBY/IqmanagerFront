@@ -108,7 +108,7 @@ const PhotosContainer = ({ photos, videos }: Props) => {
           </div>
 
           {photos.length > 1 && (
-            <div className="flex absolute bottom-[-20px] w-full h-10 items-center justify-center gap-x-2 ">
+            <div className="flex absolute bottom-[-10px] w-full h-10 items-center justify-center gap-x-2 ">
               {photos.map((_, index) => (
                 <button
                   key={`dot-${index}`}

@@ -72,9 +72,9 @@ const PhotosCarousel = ({
 
       <div className="relative w-[300px] h-[70px] overflow-hidden">
         <div
-          className="absolute flex gap-x-2"
+          className="absolute top-1/2 -translate-y-1/2 flex gap-x-2"
           style={{
-            transform: `translateX(-${offset}px)`,
+            transform: `translate(-${offset}px, -50%)`,
             transition: '0.3s ease',
           }}
         >

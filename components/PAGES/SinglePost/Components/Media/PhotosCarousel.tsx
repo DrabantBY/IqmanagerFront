@@ -17,6 +17,12 @@ const PhotosCarousel = ({
   currentPhoto = null,
   setCurrentPhoto,
 }: Props) => {
+  const THUMB_WIDTH = 70;
+  const GAP = 8;
+  const WINDOW = 4;
+
+  const safeIndex = currentPhoto ?? 0;
+
   const decrementCurrentIndex = () => {
     if (setCurrentPhoto && currentPhoto !== null) {
       setCurrentPhoto(currentPhoto === 0 ? 0 : currentPhoto - 1);
@@ -30,6 +36,16 @@ const PhotosCarousel = ({
       );
     }
   };
+
+  const rawOffset =
+  (THUMB_WIDTH + GAP) * Math.max(safeIndex - Math.floor(WINDOW / 2), 0);
+
+  const maxOffset =
+    media.length <= WINDOW
+      ? 0
+      : (media.length - WINDOW) * (THUMB_WIDTH + GAP);
+
+  const offset = Math.min(rawOffset, maxOffset);
 
   return (
     <div
@@ -54,14 +70,12 @@ const PhotosCarousel = ({
         />
       </div>
 
-      <div className={clsx({}, 'relative w-[300px] h-[70px] overflow-hidden')}>
+      <div className="relative w-[300px] h-[70px] overflow-hidden">
         <div
-          className={clsx(
-            'absolute flex w-full h-full flex-row gap-x-2 justify-center items-center',
-          )}
+          className="absolute flex gap-x-2"
           style={{
-            // transform: `translateY(-${80 * (currentPhoto - 2)}px)`,
-            transition: `0.3s ease`,
+            transform: `translateX(-${offset}px)`,
+            transition: '0.3s ease',
           }}
         >
           {media.map((item, index) => (

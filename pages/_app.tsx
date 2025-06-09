@@ -4,7 +4,7 @@ import { Provider } from 'react-redux';
 import { appWithTranslation } from 'next-i18next';
 import type { AppProps } from 'next/app';
 import { wrapper } from '../store/store';
-import React, { useEffect } from 'react';
+import React, { Component, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { YMaps } from '@pbe/react-yandex-maps';
 import ErrorContainer from '../components/UI/Errors/ErrorContainer';
@@ -12,6 +12,7 @@ import { EmojiSadIcon } from '@heroicons/react/outline';
 import { ClientLayout } from '../components/Layout/ClientLayout';
 import Head from 'next/head';
 import { AdminLayout } from '../components/Layout/AdminLayout';
+import CookieBanner from 'components/CookieBanner/CookieBanner';
 
 const App = ({ Component, ...rest }: AppProps) => {
   const { store, props } = wrapper.useWrappedStore(rest);
@@ -74,10 +75,12 @@ const App = ({ Component, ...rest }: AppProps) => {
             {isCMSPage ? (
               <AdminLayout>
                 <Component {...props.pageProps} />
+                <CookieBanner />
               </AdminLayout>
             ) : (
               <ClientLayout>
                 <Component {...props.pageProps} />
+                <CookieBanner />
               </ClientLayout>
             )}
           </ErrorBoundary>

@@ -17,6 +17,7 @@ interface Props {
   width?: number | string;
 }
 const PhotosContainer = ({ photos, videos }: Props) => {
+
   const [currentPhoto, setCurrentPhoto] = useState(0);
   const [selectedVideo, setSelectedVideo] = useState<VideoType>(
     () => videos[0] || { id: 0, path: '' },
@@ -26,7 +27,7 @@ const PhotosContainer = ({ photos, videos }: Props) => {
   const [showVideoModal, setShowVideoModal] = useState(false);
 
   const photosMaxQuantity = photos.slice(0, 4);
-  const videosMaxQuantity = videos.slice(0, 4);
+  // const videosMaxQuantity = videos.slice(0, 4);
 
   useEffect(() => {
     if (!emblaApi) return;
@@ -47,7 +48,7 @@ const PhotosContainer = ({ photos, videos }: Props) => {
       className="shrink-0 flex flex-col w-full max-w-[410px] md:w-[410px]"
     >
       <ImagesModal
-        images={photosMaxQuantity}
+        images={photos}
         showImagesModal={showImagesModal}
         setShowImagesModal={setShowImagesModal}
         selectedImage={currentPhoto}
@@ -60,7 +61,7 @@ const PhotosContainer = ({ photos, videos }: Props) => {
       <div className="flex relative w-full flex-col-reverse gap-y-2">
         <div>
           <PreviewCarousel
-            media={photosMaxQuantity}
+            media={photos}
             currentPhoto={currentPhoto}
             setCurrentPhoto={scrollTo}
           />
@@ -68,7 +69,7 @@ const PhotosContainer = ({ photos, videos }: Props) => {
             <VideosCarousel
               setShowVideoModal={setShowVideoModal}
               showVideoModal={showVideoModal}
-              videos={videosMaxQuantity}
+              videos={videos}
               selectedVideo={selectedVideo}
               setSelectedVideo={setSelectedVideo}
             />
@@ -107,14 +108,14 @@ const PhotosContainer = ({ photos, videos }: Props) => {
           </div>
 
           {photos.length > 1 && (
-            <div className="flex absolute bottom-[-20px] w-full h-10 items-center justify-center gap-x-2 max-w-[260px] sm:max-w-xs">
+            <div className="flex absolute bottom-[-20px] w-full h-10 items-center justify-center gap-x-2 ">
               {photos.map((_, index) => (
                 <button
                   key={`dot-${index}`}
                   onClick={() => scrollTo(index)}
                   className={clsx(
-                    'h-2 w-2 mx-1 rounded-full transition-colors duration-300',
-                    index === currentPhoto ? 'bg-indigo-800' : 'bg-slate-300',
+                    'h-2 w-2 mx-1 rounded-full transition-colors duration-300 hover:bg-iqAccentColor',
+                    index === currentPhoto ? 'bg-iqBlueColor' : 'bg-white',
                   )}
                 />
               ))}

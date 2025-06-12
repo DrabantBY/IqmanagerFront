@@ -33,9 +33,17 @@ export default function CookieBanner() {
   if (!show) return null;
 
   return (
-    <div className="cookies__container flex flex-col md:flex-row gap-3 font-interTight font-medium text-md fixed bottom-0 inset-x-0 z-50 bg-slate-200 shadow-2xl
-                    sm:flex sm:items-center sm:justify-between p-5 space-y-4 sm:space-y-0">
-    
+<div
+      className="
+        fixed bottom-0 left-1/2 -translate-x-1/2
+        z-50
+        w-full max-w-[1400px]
+        bg-slate-200 shadow-2xl
+        flex flex-col md:flex-row gap-3
+        p-5 font-interTight font-medium text-md
+        sm:items-center sm:justify-between
+      "
+    >
       <p className="leading-5">
         Мы используем файлы cookie для корректной работы сайта и улучшения
         пользовательского опыта. Продолжая использовать сайт, вы соглашаетесь с обработкой cookie в соответствии с

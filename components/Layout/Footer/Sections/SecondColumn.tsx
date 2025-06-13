@@ -4,8 +4,8 @@ const SecondColumn = () => {
       <a href="tel:+74957834850" className="hover:underline">
         8 495 783 48 50
       </a>
-      <a href="mailto:iqmanager@com" className="hover:underline">
-        iqmanager@com
+      <a href="mailto:01iqmanager@gmail.com" className="hover:underline">
+        01iqmanager@gmail.com
       </a>
     </address>
   );

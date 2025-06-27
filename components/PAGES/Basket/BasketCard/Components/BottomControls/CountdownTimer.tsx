@@ -6,12 +6,14 @@ import {
   addMilliseconds,
   differenceInHours,
   formatTimeLeft,
+  toValidDate,
 } from '../model/libs/formatTime';
 import { getAutoRejectTime, getCancelTime } from '../model/libs/getIntervals';
 import { TimerManager } from './TimerSingleton';
 import { useAppDispatch } from '../../../../../../store/store';
 
 const CountdownTimer = ({ basketItem }: { basketItem: IBasketItem }) => {
+  console.log('basketItem', basketItem)
   const dispatch = useAppDispatch();
   const [deleteOrder] = useDeleteOrderByBasketItemIdMutation();
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
@@ -32,8 +34,9 @@ const CountdownTimer = ({ basketItem }: { basketItem: IBasketItem }) => {
   }, [deleteOrder, dispatch, basketItem.id]);
 
   useEffect(() => {
-    const orderDate = new Date(basketItem.dateOrder * 1000);
-    const eventDate = new Date(basketItem.dateEvent * 1000);
+    const orderDate = toValidDate(basketItem.dateOrder);
+    const eventDate = toValidDate(basketItem.dateEvent);
+    
     const hoursUntilEvent = differenceInHours(orderDate, eventDate);
 
     let timeUntilAction = 0;

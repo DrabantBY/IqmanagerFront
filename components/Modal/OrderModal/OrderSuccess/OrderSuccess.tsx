@@ -1,16 +1,20 @@
 import { CheckIcon } from '@heroicons/react/outline';
 import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
 import { toggleModalOff } from '../../../../store/Modal/modalSlice';
 import { useOrderDrawerActions } from '../../../PAGES/Posts/model/slice/orderDrawerSlice';
 import Button from '../../../UI/Buttons/Button';
 import ModalWrapper from '../../Components/ModalWrapper';
+import { AppState } from 'store/store';
+import { isAdminForBasketRole } from 'utils/isAdminForBasketRole';
 
 const OrderSuccess = () => {
   const dispatch = useDispatch();
   const router = useRouter();
+  const role = useSelector((state: AppState) => state.header.data.role);
+  const isAdmin = isAdminForBasketRole(role);
 
   const isMobile = useDeviceDetect();
   const { setIsOrderDrawerOpen } = useOrderDrawerActions();
@@ -22,7 +26,12 @@ const OrderSuccess = () => {
     if (!isMobile) {
       dispatch(toggleModalOff());
     }
-    router.push('/basket');
+    if(isAdmin){
+      router.push('/admin-basket');
+    } else {
+      router.push('/basket');
+    }
+    
   };
   const handleCloseModal = () => {
     if (isMobile) {

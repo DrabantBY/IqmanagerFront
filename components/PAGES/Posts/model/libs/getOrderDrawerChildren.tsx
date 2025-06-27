@@ -1,15 +1,18 @@
 import { ReactNode } from 'react';
-import NewOrderModal from '../../../../Modal/OrderModal/OrderModal';
 import OrderSuccess from '../../../../Modal/OrderModal/OrderSuccess/OrderSuccess';
+import AdminOrderModal from 'components/Modal/OrderModal/AdminOrderModal';
+import ClientOrderModal from 'components/Modal/OrderModal/ClientOrderModal';
 
 type getDrawerChildren = (children: OrderChildrenType) => ReactNode;
 
-export type OrderChildrenType = 'ORDER_CONTENT' | 'SUCCESS_ORDER_MODAL';
+export type OrderChildrenType = 'ORDER_CONTENT' | 'SUCCESS_ORDER_MODAL' | 'ORDER_CONTENT_ADMIN';
 
 export const getOrderDrawerChildren: getDrawerChildren = (children) => {
   switch (children) {
     case 'ORDER_CONTENT':
-      return <NewOrderModal />;
+      return <ClientOrderModal />;
+    case 'ORDER_CONTENT_ADMIN':
+      return <AdminOrderModal />
     case 'SUCCESS_ORDER_MODAL':
       return <OrderSuccess />;
     default:

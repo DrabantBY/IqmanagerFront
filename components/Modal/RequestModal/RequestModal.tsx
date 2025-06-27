@@ -5,10 +5,8 @@ import FormikStepComponent from '../Formik/FormikStepComponent';
 import RequestModalForm from './RequestModalForm/RequestModalForm';
 import * as Yup from 'yup';
 import ModalHeader from '../Components/ModalHeader';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../store/Notifications/notificationsSlice';
 import { useTranslation } from 'next-i18next';
-import { FormStepsType } from '../OrderModal/OrderContent';
 import { toggleModalOff } from '../../../store/Modal/modalSlice';
 import { CLIENT_SERVER_BASE } from '../../../consts/url';
 import { useDeviceDetect } from '../../../hooks/useDeviceDetect';
@@ -16,6 +14,7 @@ import { useAvatarDrawerActions } from '../../Layout/AvatarDropdown/model/slice/
 import { CloseIcon } from '../../UI/Icons';
 import { useCancelFormAction } from '../../../hooks/useCancelAvatarDrawer';
 import { useAppDispatch } from '../../../store/store';
+import { FormStepsType } from '../OrderModal/OrderFormBase/OrderFormBase';
 
 enum StepsEnum {
   request_form,

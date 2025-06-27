@@ -41,8 +41,6 @@ const extraPost = buildSlice({
     ) => {
       let key: keyof PerformerPostByIdResponce;
       for (key in payload) {
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
         switch (key) {
           case 'extra':
             if (payload[key] && payload[key]?.[0]) {
@@ -66,15 +64,7 @@ const extraPost = buildSlice({
         }
       }
     },
-    clearForm: (state: ExtraNewPostSchema) => {
-      let key: keyof ExtraNewPostSchema;
-
-      for (key in state) {
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
-        state[key] = initialState[key];
-      }
-    },
+    clearForm: () => ({ ...initialState })
   },
 });
 

@@ -22,6 +22,7 @@ import Button from '../../UI/Buttons/Button';
 import FancyTable, { ITableEntry } from '../../UI/FancyTable/FancyTable';
 import { LocalesEnum } from '../LanguageAndLocation/LanguageSelection';
 import PaymentContainer from './Components/PaymentContainer';
+import { toValidDateInOrder } from 'utils/validateDateInOrder';
 
 interface PurchaseModalProps {
   basketItemData: IBasketItem;
@@ -136,28 +137,20 @@ const formatData = (basketItem: IBasketItem, locale: LocalesEnum) => {
       ],
     },
   ];
-  if (basketItem.dateEvent) {
+  const startDate = toValidDateInOrder(basketItem.dateEvent);
+  if (startDate) {
     data.push({
       title: 'Начало',
-      values: [
-        new Date(basketItem.dateEvent * 1000).toLocaleString(),
-        // basketItem.dateEvent.toLocaleString()
-        // formatEventDate({ dateEvent: basketItem.dateEvent, locale: locale }),
-      ],
+      values: [startDate.toLocaleString()],
     });
   }
-  if (basketItem.dateEvent && basketItem.duration) {
-    const dateTime = basketItem.dateEvent + basketItem.duration * 60 * 60;
+  
+  if (startDate && basketItem.duration) {
+    const endDate = new Date(startDate);
+    endDate.setHours(endDate.getHours() + basketItem.duration);
     data.push({
       title: 'Конец',
-      values: [
-        new Date(dateTime * 1000).toLocaleString(),
-
-        // formatEventDate({
-        //   dateEvent: basketItem.dateEvent + basketItem.duration * 60 * 60,
-        //   locale: locale,
-        // }),
-      ],
+      values: [endDate.toLocaleString()],
     });
   }
   if (basketItem.duration) {

@@ -17,8 +17,8 @@ import ErrorContainer from '../../../../UI/Errors/ErrorContainer';
 import FancyTable from '../../../../UI/FancyTable/FancyTable';
 import { LoaderSmall } from '../../../../UI/Loaders/LoaderSmall';
 import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
-import { getDayInfo } from '../../OrderContent';
 import { HourMinuteButton } from './components/HourMinuteButton';
+import { getDayInfo } from '../../util/helpers';
 
 const TimeSelectionForm = () => {
   const { t } = useTranslation('modals');

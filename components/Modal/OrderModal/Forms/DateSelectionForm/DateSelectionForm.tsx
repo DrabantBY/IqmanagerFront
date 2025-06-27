@@ -5,12 +5,12 @@ import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
 import { FormikStepProps } from '../../../Formik/FormikStepComponent';
 import clsx from 'clsx';
 import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/solid';
-import { DateType, DayTypeEnum, getDayInfo } from '../../OrderContent';
 import { useGetCalendarDataByIdQuery } from '../../../../../store/api/iqmApi';
 import { useSelector } from 'react-redux';
 import { AppState } from '../../../../../store/store';
 import { CalendarStatusEnum } from '../TimeSelectionForm/TimeSelectionForm';
 import { useRouter } from 'next/router';
+import { DateType, DayTypeEnum, getDayInfo } from '../../util/helpers';
 
 const DateSelectionForm = ({
   name,

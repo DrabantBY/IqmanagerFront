@@ -9,17 +9,13 @@ import {
   returnYearMonthString,
   getWeekdaysByLocale,
 } from '../../../../../../Modal/OrderModal/Forms/DateSelectionForm/DateSelectionForm';
-import {
-  DateType,
-  DayTypeEnum,
-  getDayInfo,
-} from '../../../../../../Modal/OrderModal/OrderContent';
 import Button from '../../../../../../UI/Buttons/Button';
 import { CalendarEvent } from '../../model/types/calendarEventTypes';
 import {
   mapDatesToStatusClassName,
   transformEventStatus,
 } from '../../model/utils/transformEvent';
+import { DateType, DayTypeEnum, getDayInfo } from 'components/Modal/OrderModal/util/helpers';
 
 const PerformerCalendar = ({
   currentCalendar,

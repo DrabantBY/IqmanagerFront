@@ -6,7 +6,7 @@ import { Dialog, Transition } from '@headlessui/react';
 import Request from './RequestModal/RequestModal';
 import LanguageSelection from './LanguageAndLocation/LanguageSelection';
 import ModalSuccess from './Components/ModalSuccess';
-import NewOrderModal from './OrderModal/OrderModal';
+// import NewOrderModal from './OrderModal/OrderModal';
 import LocationSelectionForm from './LanguageAndLocation/LocationSelectionModal';
 import SearchForm from './Search/SearchForm';
 import ProceedRegistrationForm from './Auth/ProceedRegistrationForm/ProceedRegistrationForm';
@@ -21,6 +21,8 @@ import PerformerResetPassword from './Auth/ResetPassword/PerformerResetPassword/
 import LoginFormGeneral from './Auth/LoginForm/LoginFormGeneral';
 import RegistrationFormGeneral from './Auth/RegistrationForm/RegistrationFormGeneral';
 import PerformerOrderInfo from './PerformerOrderInfo/ui/PerformerOrderInfo';
+import AdminOrderModal from './OrderModal/AdminOrderModal';
+import ClientOrderModal from './OrderModal/ClientOrderModal';
 
 const Modal = () => {
   const dispatch = useDispatch();
@@ -50,7 +52,6 @@ const Modal = () => {
       content === 'REGISTER_PERSONAL_DATA' ||
       content === 'REGISTER' ||
       content === 'ORDER' ||
-      content === 'EDIT_ORDER' ||
       content === 'REGISTER_PERFORMER' ||
       content === 'PERFORMER_LOGIN' ||
       content === 'PERFORMER_REGISTER_PERSONAL_DATA' ||
@@ -84,13 +85,13 @@ const Modal = () => {
       case 'SUCCESS':
         return <ModalSuccess />;
       case 'ORDER':
-        return <NewOrderModal />;
+        return <ClientOrderModal />;
+      case 'ORDER_ADMIN':
+        return <AdminOrderModal />
       case 'GET_PERFORMER_PHONE':
         return <GetPerformerPhoneModal />;
       case 'ORDER_SUCCESS':
         return <OrderSuccess />;
-      case 'EDIT_ORDER':
-        return <NewOrderModal />;
       case 'SEARCH':
         return <SearchForm onClose={closeModal} />;
       case 'FEEDBACK_FORM':

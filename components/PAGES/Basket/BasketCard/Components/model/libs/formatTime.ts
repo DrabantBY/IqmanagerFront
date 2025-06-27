@@ -16,3 +16,15 @@ export const differenceInHours = (dateLeft, dateRight) => {
 export const addMilliseconds = (date, milliseconds) => {
   return new Date(date.getTime() + milliseconds); // Создание новой даты с добавленными миллисекундами
 };
+
+export const toValidDate = (input: string | number): Date => {
+  if (!input) return new Date(NaN);
+
+  if (typeof input === 'number' || /^\d+$/.test(input)) {
+    const ts = Number(input);
+    const isSeconds = ts < 1e12;
+    return new Date(isSeconds ? ts * 1000 : ts);
+  }
+
+  return new Date(input);
+};

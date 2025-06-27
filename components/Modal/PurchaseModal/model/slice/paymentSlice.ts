@@ -21,14 +21,7 @@ const payment = buildSlice({
     ) => {
       state[payload.key] = payload.value;
     },
-    clearNotification: (state: PaymentNotification) => {
-      let key: keyof PaymentNotification;
-      for (key in state) {
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
-        state[key] = initialState[key];
-      }
-    },
+    clearNotification: () => Object.assign({}, initialState)
   },
 });
 

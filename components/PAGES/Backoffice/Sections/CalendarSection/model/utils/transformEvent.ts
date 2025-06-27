@@ -1,5 +1,5 @@
+import { DateType } from 'components/Modal/OrderModal/util/helpers';
 import { CalendarStatusEnum } from '../../../../../../Modal/OrderModal/Forms/TimeSelectionForm/TimeSelectionForm';
-import { DateType } from '../../../../../../Modal/OrderModal/OrderContent';
 import { CalendarDayStatus, CalendarEvent } from '../types/calendarEventTypes';
 
 export const transformEventStatus = (

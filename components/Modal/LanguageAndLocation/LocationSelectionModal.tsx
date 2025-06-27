@@ -11,7 +11,7 @@ import ModalHeader from '../Components/ModalHeader';
 import { FormStepType } from '../PerformerData/model/types/performerDataTypes';
 import { geolocationSlice } from '../../../store/Geolocation/geolocationSlice';
 import { useTranslation } from 'next-i18next';
-import { FormStepsType } from '../OrderModal/OrderContent';
+import { FormStepsType } from '../OrderModal/OrderFormBase/OrderFormBase';
 
 enum StepsEnum {
   location = 'location',

@@ -331,4 +331,5 @@ export interface OrderFormValuesType {
   };
   address?: string[];
   distance?: string;
+  userId?: number;
 }

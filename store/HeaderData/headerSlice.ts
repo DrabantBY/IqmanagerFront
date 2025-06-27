@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { HYDRATE } from 'next-redux-wrapper';
 import { getLSBasketIds } from '../../hooks/lsBasket/LSBasket';
 import { getLsFavoritesIds } from '../../hooks/lsFavorites/LSFavorites';
@@ -62,15 +62,19 @@ export const headerSlice = createSlice({
     },
     addBasketId: (
       state,
-      action: {
-        payload: {
-          data: number;
-        };
-      },
+      action: PayloadAction<number>,
     ) => {
-      state.data.basketIds = [...state.data.basketIds, action.payload.data];
-      state.data.basketCount = state.data.basketCount + 1;
+      const id = action.payload;
+      if (!Array.isArray(state.data.basketIds)) {
+        state.data.basketIds = [];
+      }
+
+      if (!state.data.basketIds.includes(id)) {
+        state.data.basketIds.push(id);
+        state.data.basketCount += 1;
+      }
     },
+    
     removeBasketId: (
       state,
       action: {
@@ -227,11 +231,7 @@ export const setFavoritesIds =
 export const addBasketId =
   (id: number): AppThunk =>
   (dispatch) => {
-    dispatch(
-      headerSlice.actions.addBasketId({
-        data: id,
-      }),
-    );
+    dispatch(headerSlice.actions.addBasketId(id));
   };
 export const removeBasketId =
   (id: number): AppThunk =>

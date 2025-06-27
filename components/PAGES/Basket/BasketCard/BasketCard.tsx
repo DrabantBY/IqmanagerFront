@@ -7,10 +7,11 @@ import PurchaseModal from '../../../Modal/PurchaseModal/PurchaseModal';
 
 interface Props {
   basketItem: IBasketItem;
+  refetch?: () => void;
   // onOrderDeletion: (id: number[]) => void;
 }
 
-const BasketCard = ({ basketItem }: Props) => {
+const BasketCard = ({ basketItem, refetch }: Props) => {
   const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
   return (
     <div className="w-full relative p-4 bg-white flex flex-col gap-y-3 justify-between rounded-iqL">
@@ -18,6 +19,7 @@ const BasketCard = ({ basketItem }: Props) => {
         <DeleteConfirmation
           basketItem={basketItem}
           setShowDeleteConfirmation={setShowDeleteConfirmation}
+          refetch={refetch}
         />
       )}
       <OrderHead basketItem={basketItem} />

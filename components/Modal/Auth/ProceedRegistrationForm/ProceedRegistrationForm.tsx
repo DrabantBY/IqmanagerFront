@@ -11,13 +11,13 @@ import { FormikStepper } from '../../Formik/FormikStepper';
 import PersonalDataForm from './PersonalDataForm/PersonalDataForm';
 import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
 import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
-import { FormStepsType } from '../../OrderModal/OrderContent';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
 import { CloseIcon } from '../../../UI/Icons';
 import { useGetUserDataQuery } from '../../../../store/api/iqmApi';
 import { AppState, useAppDispatch } from '../../../../store/store';
 import { useEffect, useState } from 'react';
+import { FormStepsType } from 'components/Modal/OrderModal/OrderFormBase/OrderFormBase';
 
 const ProceedRegistrationForm = () => {
   const [refetchToggle, setRefetchToggle] = useState(false);

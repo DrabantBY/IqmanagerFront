@@ -63,17 +63,17 @@
 
   button,
   button[type='button'].btn-white {
-    @apply py-[8px] px-[24px] rounded-iqM bg-white hover:bg-iqPurple disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-colors;
+    @apply py-[8px] px-[24px] rounded-iqM text-iqAccentColor bg-iqBlueColor hover:bg-iqAccentColor hover:text-iqBlueColor disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-colors;
   }
 
   button,
   button[type='submit'].btn-white {
-    @apply py-[8px] px-[24px] rounded-iqM bg-white hover:bg-iqPurple  disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-colors;
+    @apply py-[8px] px-[24px] rounded-iqM text-iqAccentColor bg-iqBlueColor hover:bg-iqAccentColor hover:text-iqBlueColor  disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-colors;
   }
 
   button,
   button[type='submit'].btn-white {
-    @apply py-[8px] px-[24px] rounded-iqM bg-white hover:bg-iqPurple  disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-colors;
+    @apply py-[8px] px-[24px] rounded-iqM text-iqAccentColor bg-iqBlueColor hover:bg-iqAccentColor hover:text-iqBlueColor  disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-colors;
   }
 
   button,

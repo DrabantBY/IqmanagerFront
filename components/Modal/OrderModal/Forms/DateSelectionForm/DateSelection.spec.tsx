@@ -1,5 +1,5 @@
 import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
-import { returnMonthName } from '../../OrderContent';
+import { returnMonthName } from '../../util/helpers';
 import {
   checkDayIsYesterday,
   daysInMonth,

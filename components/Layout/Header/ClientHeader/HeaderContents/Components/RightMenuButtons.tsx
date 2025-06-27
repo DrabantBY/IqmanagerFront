@@ -7,6 +7,7 @@ import st from './Components.module.scss';
 
 import Searching from './Searching';
 import { AvatarDropdown } from '../../../../AvatarDropdown/AvatarDropdown';
+import { isAdminForBasketRole } from 'utils/isAdminForBasketRole';
 
 const RightMenuButtons = () => {
   const headerData = useSelector((state: AppState) => state.header);
@@ -48,9 +49,9 @@ const RightMenuButtons = () => {
           )}
         </Link>
       )}
-      {isLoggedIn && role === 'ROLE_USER' && (
+      {isLoggedIn && (role === 'ROLE_USER' || isAdminForBasketRole(role)) && (
         <Link
-          href="/basket"
+          href={role === 'ROLE_USER' ? "/basket" : "/admin-basket"}
           className={clsx(
             'flex shrink-0 relative rounded-full bg-white transition-colors duration-200 items-center justify-center cursor-pointer  h-[30px] w-[30px]',
             st.link,
@@ -64,7 +65,7 @@ const RightMenuButtons = () => {
             width={25}
             height={25}
           />
-          {headerData && headerData.data && (
+          {headerData && headerData.data && role === 'ROLE_USER' && (
             <div
               className={clsx(
                 {

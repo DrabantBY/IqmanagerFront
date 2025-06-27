@@ -55,23 +55,13 @@ const newPost = buildSlice({
             Array.isArray(videos) && videos.length > 0
               ? videos
               : [{ id: 0, path: '' }];
-          continue; // чтобы не переопределить ниже
+          continue;
         }
 
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
         state[key] = payload[key];
       }
     },
-    clearForm: (state: PostSchema) => {
-      let key: keyof PostSchema;
-
-      for (key in state) {
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
-        state[key] = initialState[key];
-      }
-    },
+    clearForm: () => ({ ...initialState })
   },
 });
 

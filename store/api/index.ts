@@ -6,6 +6,7 @@ import { imagesApi } from './imagesApi';
 import { categoriesApi } from './categoriesApi';
 import { footerApi } from './footerApi';
 import { paymentApi } from './paymentApi';
+import { adminBasketApi } from './adminBasketApi';
 
 export {
   iqmanagerApi,
@@ -16,4 +17,5 @@ export {
   categoriesApi,
   footerApi,
   paymentApi,
+  adminBasketApi,
 };

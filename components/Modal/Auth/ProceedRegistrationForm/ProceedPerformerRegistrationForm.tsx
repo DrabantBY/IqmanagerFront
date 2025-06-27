@@ -11,11 +11,11 @@ import { FormikStepper } from '../../Formik/FormikStepper';
 import PerformerPersonalDataForm from './PersonalDataForm/PerformerPersonalDataForm';
 import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
 import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
-import { FormStepsType } from '../../OrderModal/OrderContent';
 import { PERFORMER_SERVER_BASE } from '../../../../consts/url';
 import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
 import { CloseIcon } from '../../../UI/Icons';
 import { useAppDispatch } from '../../../../store/store';
+import { FormStepsType } from 'components/Modal/OrderModal/OrderFormBase/OrderFormBase';
 
 const ProceedPerformerRegistrationForm = () => {
   const initialValues = {

@@ -46,7 +46,7 @@ export default function CookieBanner() {
     >
       <p className="leading-5">
         Мы используем файлы cookie для корректной работы сайта и улучшения
-        пользовательского опыта. Продолжая использовать сайт, вы соглашаетесь с обработкой cookie в соответствии с
+        пользовательского опыта. Продолжая использовать сайт, вы соглашаетесь с обработкой cookie в соответствии 
         с&nbsp;<a href="/privacy-policy" target="_blank"
                   className="underline text-iqBlueColor hover:text-iqAccentColor">
           Политикой конфиденциальности

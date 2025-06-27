@@ -16,10 +16,12 @@ import {
 import { AppState, useAppDispatch } from '../../../../../store/store';
 import { formatPrice } from '../../../../../utils/strings/formatPrice';
 import { LocalesEnum } from '../../../../Modal/LanguageAndLocation/LanguageSelection';
-import NewOrderModal from '../../../../Modal/OrderModal/OrderModal';
 import { mapPaymentType } from '../../../../NewPostForm/api/newPostFormApi';
 import Button from '../../../../UI/Buttons/Button';
 import FancyTable, { ITableEntry } from '../../../../UI/FancyTable/FancyTable';
+import ClientOrderModal from 'components/Modal/OrderModal/ClientOrderModal';
+import { isAdminForBasketRole } from 'utils/isAdminForBasketRole';
+import AdminOrderModal from 'components/Modal/OrderModal/AdminOrderModal';
 
 interface Props {
   post: IndividualPost;
@@ -215,7 +217,7 @@ const AddToBasketContainer = ({ post }: Props) => {
       {/* SEPARATION */}
       {role === 'ROLE_USER' && (
         <>
-          <NewOrderModal />
+          <ClientOrderModal />
           <div className="w-full flex justify-center">
             <Button
               onClick={handleShowPhoneNumber}
@@ -224,6 +226,11 @@ const AddToBasketContainer = ({ post }: Props) => {
               overwriteBtnStyle="w-fit"
             />
           </div>
+        </>
+      )}
+      {isAdminForBasketRole(role) && (
+        <>
+          <AdminOrderModal />
         </>
       )}
     </div>

@@ -30,12 +30,19 @@ export const useAddOrder = () => {
 
     const buildUrl = (distance?: number, userId?: number) => {
       const basePath = userId ? '/api/addOrderElForUser' : '/api/addOrderEl';
-      const server   = userId ? ADMIN_SERVER_BASE     : CLIENT_SERVER_BASE;
-      const url = new URL(basePath, server);
-    
-      if (userId)   url.searchParams.append('userId',    String(userId));
-      if (distance && distance > 0)
-                    url.searchParams.append('distance', String(distance));
+      const server = userId ? ADMIN_SERVER_BASE : CLIENT_SERVER_BASE;
+
+      const url = new URL(basePath, server.endsWith('/') ? server : server + '/');
+      
+      if (userId) {
+        url.searchParams.append('userId', String(userId));
+      }
+      if (distance && distance > 0) {
+        url.searchParams.append('distance', String(distance));
+      }
+      
+      return url.toString();
+      
   
       return url.toString();
     };

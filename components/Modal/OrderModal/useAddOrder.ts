@@ -31,21 +31,20 @@ export const useAddOrder = () => {
     const buildUrl = (distance?: number, userId?: number) => {
       const basePath = userId ? '/api/addOrderElForUser' : '/api/addOrderEl';
       const server = userId ? ADMIN_SERVER_BASE : CLIENT_SERVER_BASE;
-
-      const url = new URL(basePath, server.endsWith('/') ? server : server + '/');
-      
+    
+      const fullUrl = `${server.replace(/\/$/, '')}${basePath}`;
+      const url = new URL(fullUrl);
+    
       if (userId) {
         url.searchParams.append('userId', String(userId));
       }
       if (distance && distance > 0) {
         url.searchParams.append('distance', String(distance));
       }
-      
-      return url.toString();
-      
-  
+    
       return url.toString();
     };
+    
 
   const handleSuccessUI = () => {
     if (isMobile) {

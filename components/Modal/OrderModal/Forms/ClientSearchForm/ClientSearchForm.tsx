@@ -79,7 +79,7 @@ export const ClientSearchStep: FC = () => {
         value={query}
         onChange={handleChange}
         className="w-full"
-        inputClassname="border-iqBlueColor"
+        autoFocus
       />
 
       {showDropdown && (

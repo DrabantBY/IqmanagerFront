@@ -42,7 +42,7 @@ const Input = (props: InputProps, ref: ForwardedRef<HTMLInputElement>) => {
           name="name"
           multiple={multiple ? true : false}
           className={clsx(
-            'disabled:bg-iqGray disabled:text-iqDarkGray disabled:border-iqkGray focus-within:border-iqDarkGradientColor focus-visible:border-iqDarkGradientColor',
+            'border border-iqBlueColor disabled:bg-iqGray disabled:text-iqDarkGray disabled:border-iqkGray focus-within:border-iqDarkGradientColor focus-visible:border-iqDarkGradientColor',
             'flex-shrink-0 p-2 h-10 w-[70%] bg-iqBg text-sm text-iqDarkGray rounded-[10px] transition-all outline-none border-2 border-solid border-transparent',
             inputClassname,
           )}

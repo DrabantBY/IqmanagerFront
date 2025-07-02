@@ -11,21 +11,21 @@ const SocialMedia = (props: Props) => {
   const links = [
     {
       title: 'youtube',
-      link: 'https://www.youtube.com/channel/UCd1xferOKdSYP4o0CNYwA-A',
+      link: 'https://www.youtube.com/@iQmanager1',
       component: (
         <YoutubeIcon className="w-[28px] md:w-[72px] xl:w-[144px] h-auto" />
       ),
     },
     {
       title: 'vk',
-      link: 'https://vk.com/public170148837',
+      link: 'https://vk.com/iq_manager_org?from=groups',
       component: (
         <VKIcon className="w-[28px] md:w-[56px] xl:w-[112px] h-auto" />
       ),
     },
     {
       title: 'ok',
-      link: 'https://ok.ru/profile/592150564882',
+      link: 'https://ok.ru/group/70000036951570',
       component: (
         <OKIcon className="w-[28px] md:w-[58px] xl:w-[116px] h-auto" />
       ),

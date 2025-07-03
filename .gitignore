@@ -3,5 +3,4 @@ node_modules
 default.conf
 .env
 nginx.conf
-.env.example
 .env.local

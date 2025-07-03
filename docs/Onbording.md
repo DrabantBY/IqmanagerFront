@@ -14,7 +14,7 @@
 
 ```bash
 git clone https://github.com/IqmanagerSite/IqmanagerFront.git
-cd IQmanagerFront
+cd IqmanagerFront
 ```
 
 ### 2.  Создать .env файл по примеру .env.example 
@@ -22,7 +22,6 @@ cd IQmanagerFront
 ### 3.  Запустить проект 
 
 ```bash
-cd /path-to-project
 npm install
 npm run dev
 ```

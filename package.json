@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "next lint --fix",
     "format": "prettier . --write",
-    "docker": "docker-compose up -d"
+    "docker": "docker-compose up -d",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -77,6 +80,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-testing-library": "^7.1.1",
+    "jest-environment-jsdom": "^30.0.4",
     "next-images": "^1.8.5",
     "next-sitemap": "^4.2.3",
     "postcss": "^8.5.3",

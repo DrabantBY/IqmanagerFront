@@ -8,3 +8,5 @@ export { default as TiktokIcon } from './footer/tiktok.svg';
 export { default as VKIcon } from './footer/vk.svg';
 export { default as YoutubeIcon } from './footer/youtube.svg';
 export { default as ArrowRight } from './banners/arrow_right.svg';
+export { default as InstagramIcon } from './footer/instagram.svg';
+export { default as TelegramIcon } from './footer/telegram.svg';

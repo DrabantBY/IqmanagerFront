@@ -5,19 +5,19 @@ interface LinkItem {
   path: string;
 }
 
-const FirstColumn = () => {
-  const links: LinkItem[] = [
-    { path: '/categories', title: 'Каталог' },
-    { path: '/project-history', title: 'О нас' },
-    { path: '/partners', title: 'Партнеры' },
-    { path: '/clients', title: 'Клиенты' },
-    { path: '/requisites', title: 'Реквизиты' },
-    { path: '/privacy-policy', title: 'Политика конфиденциальности' },
-    { path: '/contract-template/', title: 'Договор с заказчиком' },
-  ];
+const links: LinkItem[] = [
+  { path: '/categories', title: 'Каталог' },
+  { path: '/project-history', title: 'О нас' },
+  { path: '/partners', title: 'Партнеры' },
+  { path: '/clients', title: 'Клиенты' },
+  { path: '/requisites', title: 'Реквизиты' },
+  { path: '/privacy-policy', title: 'Политика конфиденциальности' },
+  { path: '/contract-template/', title: 'Договор с заказчиком' },
+];
 
+const FirstColumn = () => {
   return (
-    <div className="flex flex-col gap-2 text-white">
+    <div className="flex flex-col gap-2 text-white text-balance">
       {links.map((link) => (
         <Link
           key={link.title}

@@ -31,3 +31,11 @@
   }
 
 }
+
+.categoryListItemActive {
+  color: rgb(15, 24, 167, 0.4);
+
+  svg {
+    transform: rotate(-90deg);
+  }
+}

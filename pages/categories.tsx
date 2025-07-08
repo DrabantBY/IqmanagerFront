@@ -15,13 +15,14 @@ import { useSelectUserLocation } from '../hooks/useSelectUserLocation';
 import Head from 'next/head';
 import { CLIENT_SERVER_BASE } from '../consts/url';
 import { CategoryShell } from './categories/CategoryShell';
+import { useGetPopularCategoriesQuery } from 'store/api/landingApi';
 
 const Categories = ({ seoData }: Props) => {
   const { loading, error, categoriesList } = useSelector(
     (state: AppState) => state.categories,
   );
 
-  console.log(categoriesList);
+  const { data, isSuccess } = useGetPopularCategoriesQuery();
 
   const { t } = useTranslation('common');
   useSelectUserLocation();
@@ -50,8 +51,8 @@ const Categories = ({ seoData }: Props) => {
           icon={<EmojiSadIcon />}
         />
       )}
-      {categoriesList && !error ? (
-        <CategoryShell list={categoriesList} />
+      {categoriesList && !error && isSuccess ? (
+        <CategoryShell list={categoriesList} popular={data} />
       ) : null}
     </>
   );

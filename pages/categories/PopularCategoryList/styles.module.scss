@@ -1,0 +1,20 @@
+
+.popularCategorySection {
+
+}
+
+.popularCategoryTitle {
+  block-size: 42px;
+  font-size: 20px;
+  font-weight: 600;
+  align-content: center;
+  margin-block-end: 16px;
+  color: var(--clr-violet);
+}
+
+.popularCategoryList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 10px;
+  row-gap: 18px;
+}

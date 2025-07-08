@@ -426,6 +426,10 @@ select[multiple] option:hover {
 
 
 :root {
+  --clr-white: #ffffff;
+  --clr-green: #b6e01e;
   --clr-blue: #0f18a7;
+  --clr-violet: #92a2ff;
+  --clr-cyan: #b2bdff;
   --clr-dark: #ebefff;
 }

@@ -1,0 +1,33 @@
+.categoryListSection {
+  font-weight: 500;
+  margin-inline-start: -45px;
+  inline-size: 270px;
+  color: var(--clr-blue);
+}
+
+.categoryListTitle {
+  font-size: 28px;
+  text-align: center;
+  margin-block-end: 16px;
+}
+
+.categoryListBody {
+  font-size: 15px;
+  padding-block: 40px;
+  padding-inline-start: 45px;
+  padding-inline-end: 24px;
+  border-start-end-radius: 20px;
+  border-end-end-radius: 20px;
+  background-color: var(--clr-dark);
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  hr {
+    margin-block: 12px;
+  }
+
+}

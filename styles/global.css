@@ -423,3 +423,9 @@ select[multiple] option:hover {
   font-style: normal;
   font-display: swap;
 }
+
+
+:root {
+  --clr-blue: #0f18a7;
+  --clr-dark: #ebefff;
+}

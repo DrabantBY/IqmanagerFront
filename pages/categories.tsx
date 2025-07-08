@@ -6,7 +6,6 @@ import { LoaderMain } from '../components/UI/Loaders/LoaderMain';
 import { fetchCategories } from '../store/Categories/categoriesSlice';
 import { AppState } from '../store/store';
 import { wrapper } from '../store/store';
-import CategoriesPageContainer from '../components/PAGES/Categories/CategoriesPageContainer';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import ErrorContainer from '../components/UI/Errors/ErrorContainer';
 import { EmojiSadIcon } from '@heroicons/react/outline';
@@ -15,11 +14,14 @@ import { useTranslation } from 'next-i18next';
 import { useSelectUserLocation } from '../hooks/useSelectUserLocation';
 import Head from 'next/head';
 import { CLIENT_SERVER_BASE } from '../consts/url';
+import { CategoryShell } from './categories/CategoryShell';
 
 const Categories = ({ seoData }: Props) => {
   const { loading, error, categoriesList } = useSelector(
     (state: AppState) => state.categories,
   );
+
+  console.log(categoriesList);
 
   const { t } = useTranslation('common');
   useSelectUserLocation();
@@ -48,9 +50,9 @@ const Categories = ({ seoData }: Props) => {
           icon={<EmojiSadIcon />}
         />
       )}
-      {categoriesList && !error && (
-        <CategoriesPageContainer categoriesList={categoriesList} />
-      )}
+      {categoriesList && !error ? (
+        <CategoryShell list={categoriesList} />
+      ) : null}
     </>
   );
 };

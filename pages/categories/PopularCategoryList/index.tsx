@@ -1,3 +1,4 @@
+import { PopularCategoryItem } from '../PopularCategoryItem';
 import type { CategoryFromApi } from 'store/api/landingApi';
 import styles from './styles.module.scss';
 
@@ -11,8 +12,8 @@ export const PopularCategoryList = ({ categories }: PopularCategoryProps) => {
       <h2 className={styles.popularCategoryTitle}>Популярно сейчас</h2>
 
       <ul className={styles.popularCategoryList}>
-        {categories.map(({ id, categoryNames }) => (
-          <li key={id}>{categoryNames}</li>
+        {categories.map((category) => (
+          <PopularCategoryItem key={category.id} category={category} />
         ))}
       </ul>
     </section>

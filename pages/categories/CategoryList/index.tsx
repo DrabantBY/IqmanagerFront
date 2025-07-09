@@ -17,7 +17,7 @@ export const CategoryList = ({ categories }: CategoryListPropsType) => {
 
       <ul className={styles.categoryListBody}>
         <li className={styles.categoryListItemActive}>
-          <Link href={'/'}>
+          <Link href={'/categories'}>
             Популярно сейчас <SvgArrow />
           </Link>
         </li>
@@ -27,7 +27,7 @@ export const CategoryList = ({ categories }: CategoryListPropsType) => {
         {categories.map(({ id, categoryNames }, index) => (
           <Fragment key={id}>
             <li>
-              <Link href={'/'}>
+              <Link href={`/categories/${id}`}>
                 {categoryNames} <SvgArrow />
               </Link>
             </li>

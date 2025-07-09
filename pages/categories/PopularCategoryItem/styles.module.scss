@@ -1,0 +1,134 @@
+.categoryItemShell {
+  display: grid;
+  grid-template-columns: minmax(100px, 200px) 1fr;
+  column-gap: 18px;
+  padding-block: 12px;
+  padding-inline: 12px;
+  border-radius: 20px;
+  background-color: var(--clr-dark);
+}
+
+
+.categoryItemFigure {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.categoryItemImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.categoryItemInfo {
+  display: grid;
+  row-gap: 10px;
+}
+
+.categoryItemTitle {
+  display: flex;
+  justify-content: space-between;
+  column-gap: 8px;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--clr-blue);
+}
+
+.categoryItemId {
+  display: block;
+  padding-inline: 4px;
+  padding-block: 4px;
+  align-self: flex-start;
+  align-content: center;
+  font-size: 8px;
+  font-weight: 500;
+  color: var(--clr-violet);
+  border: 1px solid currentColor ;
+  border-radius: 10px;
+}
+
+.categoryItemBody {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 8px;
+}
+
+.categoryItemPrice {
+  flex-grow: 1;
+  font-size: 16px;
+  font-weight: 600;
+  text-wrap: nowrap;
+}
+
+.categoryItemTooltip {
+  position: relative;
+  display: block;
+
+  &:hover {
+    color: var(--clr-blue);
+    cursor: pointer;
+
+    &::after {
+      display: block;
+    }
+  }
+
+  &::after {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: 24px;
+    display: none;
+    content: attr(data-tooltip);
+    text-wrap: nowrap;
+    padding-inline: 4px;
+    padding-block-start: 4px;
+    padding-block-end: 2px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--clr-blue);
+    background-color: var(--clr-violet);
+    border-radius: 2px;
+  }
+}
+
+.categoryItemTooltip + .categoryItemTooltip {
+  margin-inline-end: 10px;
+}
+
+.categoryItemRating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 4px;
+}
+
+.categoryItemText {
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  font-size: 13px;
+  text-wrap: balance;
+}
+
+.categoryItemLink {
+  align-self: end;
+  justify-self: start;
+  padding-inline: 10px;
+  padding-block: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--clr-white);
+  background-color: var(--clr-blue);
+  border-radius: 20px;
+
+  &:hover {
+    background-color: var(--clr-violet);
+  }
+}

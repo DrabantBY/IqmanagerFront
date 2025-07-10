@@ -34,7 +34,7 @@ const getSinglePostsList = async () => {
     console.log(error);
   }
   allIds.forEach((id) => {
-    list.push(`${process.env.SITE_URL}/post/${id}`);
+    list.push(`${process.env.NEXT_PUBLIC_SITE_URL}/post/${id}`);
   });
   return list;
 };
@@ -56,7 +56,7 @@ const getCategoriesWithCatsWithin = async (cats: Category[]) => {
     .filter((cat) => cat.itsEnd === false)
     .map((item) => item.id);
   return parentalCatsIds.map(
-    (id) => `${process.env.SITE_URL}/categories/${id}?lg=ru`,
+    (id) => `${process.env.NEXT_PUBLIC_SITE_URL}/categories/${id}?lg=ru`,
   );
 };
 
@@ -77,11 +77,11 @@ const getPostsLists = async (cats: Category[]) => {
           numPosts = parseInt(await numRes.text());
         } catch (error) {
           console.log(error);
-          return [`${process.env.SITE_URL}/posts/${id}/0`];
+          return [`${process.env.NEXT_PUBLIC_SITE_URL}/posts/${id}/0`];
         }
         const numPages = Math.ceil(numPosts / postsPerPage);
         for (let i = 0; i < numPages; i++) {
-          const url = `${process.env.SITE_URL}/posts/${id}/${i}`;
+          const url = `${process.env.NEXT_PUBLIC_SITE_URL}/posts/${id}/${i}`;
           set.add(url);
         }
       }),

@@ -13,7 +13,6 @@ import { TimerManager } from './TimerSingleton';
 import { useAppDispatch } from '../../../../../../store/store';
 
 const CountdownTimer = ({ basketItem }: { basketItem: IBasketItem }) => {
-  console.log('basketItem', basketItem)
   const dispatch = useAppDispatch();
   const [deleteOrder] = useDeleteOrderByBasketItemIdMutation();
   const [timeLeft, setTimeLeft] = useState<number | null>(null);

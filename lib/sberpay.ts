@@ -1,6 +1,12 @@
+let widgetModulePromise: Promise<typeof import('@sber-ecom-core/sberpay-widget')> | null = null;
+
 export async function getSberWidget() {
   if (typeof window === 'undefined') return null;
 
-  const module = await import('@sber-ecom-core/sberpay-widget');
-  return module.createWidget('PRODUCTION');
+  if (!widgetModulePromise) {
+    widgetModulePromise = import('@sber-ecom-core/sberpay-widget');
+  }
+
+  const { createWidget } = await widgetModulePromise;
+  return createWidget('PRODUCTION');
 }

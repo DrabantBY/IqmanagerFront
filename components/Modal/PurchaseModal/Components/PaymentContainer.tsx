@@ -10,9 +10,9 @@ import {
 import { usePaymentActions } from '../model/slice/paymentSlice';
 import { useAppDispatch } from 'store/store';
 import { addNotification } from 'store/Notifications/notificationsSlice';
-import { getSberWidget } from 'lib/sberpay';
 import { useRegisterOrderMutation, useUpdatePaymentOrderMutation } from '../api/sberApi';
 import { savePaymentProvider } from 'lib/storage';
+import { getSberWidget } from 'lib/sberpay';
 
 
 const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
@@ -65,8 +65,6 @@ const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
         returnUrl,
         features: 'FORCE_SSL',
       }).unwrap();
-
-      console.log('SberPay registration result:', reg);
   
       if (reg.errorCode !== 0) {
         throw new Error(reg.errorMessage || 'Ошибка регистрации заказа');

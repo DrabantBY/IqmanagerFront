@@ -4,7 +4,6 @@
 import { AppState, wrapper } from '../../store/store';
 import { fetchCategoriesById } from '../../store/Categories/categoriesByIdSlice';
 import { useSelector } from 'react-redux';
-import CategoriesPageContainer from '../../components/PAGES/Categories/CategoriesPageContainer';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import ErrorContainer from '../../components/UI/Errors/ErrorContainer';
 import { EmojiSadIcon } from '@heroicons/react/outline';
@@ -15,12 +14,15 @@ import Head from 'next/head';
 import { ICategorySeo } from '../categories';
 import React from 'react';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
+import { CategoryShell } from './CategoryShell';
+import { fetchCategories } from '../../store/Categories/categoriesSlice';
 
 const CategoriesById = ({ seoData }: Props) => {
   useSelectUserLocation();
 
   const categoriesById = useSelector((state: AppState) => state.categoriesById);
   const { t } = useTranslation('common');
+  const { categoriesList } = useSelector((state: AppState) => state.categories);
 
   return (
     <>
@@ -36,14 +38,10 @@ const CategoriesById = ({ seoData }: Props) => {
           <React.Fragment>
             <title>{categoriesById.categoryName}</title>
           </React.Fragment>
-        ) : (
-          <></>
-        )}
+        ) : null}
       </Head>
-      {categoriesById && categoriesById.categoriesList && (
-        <CategoriesPageContainer
-          categoriesList={categoriesById.categoriesList}
-        />
+      {categoriesById && categoriesList && (
+        <CategoryShell list={categoriesList} sublist={categoriesById} />
       )}
       {categoriesById && categoriesById.error && (
         <ErrorContainer
@@ -72,9 +70,13 @@ export const getServerSideProps = wrapper.getServerSideProps(
       }
 
       const id = parseInt(slug[0]);
-      await store.dispatch(
-        fetchCategoriesById(id, (locale ?? 'ru') as LocalesEnum),
-      );
+
+      await Promise.all([
+        store.dispatch(fetchCategories(locale as LocalesEnum)),
+        store.dispatch(
+          fetchCategoriesById(id, (locale ?? 'ru') as LocalesEnum),
+        ),
+      ]);
 
       let seoData = null;
 

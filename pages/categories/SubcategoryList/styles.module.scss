@@ -1,0 +1,32 @@
+.subcategorySection {
+  padding-block-start: 30px;
+  padding-inline: 45px;
+  padding-block-end: 70px;
+  color: var(--clr-blue);
+  background-color: var(--clr-dark);
+  border-radius: 20px;
+  align-self: self-start;
+}
+
+.subcategoryTitle {
+  font-size: 36px;
+  font-weight: 600;
+  margin-block-end: 40px;
+}
+
+.subcategoryList {
+  column-count: 3;
+  column-gap: 60px;
+  column-rule: 1px solid currentColor;
+
+  font-size: 20px;
+
+  li:hover {
+    color: var(--clr-violet);
+  }
+
+ > li + li {
+    margin-block-start: 16px;
+  }
+}
+

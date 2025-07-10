@@ -108,6 +108,7 @@
 }
 
 .categoryItemText {
+  max-block-size: calc(4 * 1.2rem);
   display: -webkit-box;
   overflow: hidden;
   text-overflow: ellipsis;

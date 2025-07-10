@@ -26,7 +26,7 @@ export const CategoryList = ({ categories }: CategoryListPropsType) => {
 
         {categories.map(({ id, categoryNames }, index) => (
           <Fragment key={id}>
-            <li>
+            <li className={styles.categoryListItem}>
               <Link href={`/categories/${id}`}>
                 {categoryNames} <SvgArrow />
               </Link>

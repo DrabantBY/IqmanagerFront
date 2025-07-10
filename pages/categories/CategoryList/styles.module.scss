@@ -20,18 +20,24 @@
   border-end-end-radius: 20px;
   background-color: var(--clr-dark);
 
-  a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
   hr {
     margin-block: 12px;
     border: 0;
     border-top: 1px solid;
     color: rgb(15, 24, 167, 0.4);
   }
+}
+
+.categoryListItemActive, .categoryListItem {
+  > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.categoryListItem:hover {
+  color: var(--clr-violet);
 }
 
 .categoryListItemActive {

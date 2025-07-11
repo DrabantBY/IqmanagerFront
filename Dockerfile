@@ -2,7 +2,8 @@ FROM node:alpine AS build
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install --legacy-peer-deps
+COPY lib/sberpay-widget-0.3.5.tgz ./lib/
+RUN npm ci --legacy-peer-deps
 
 COPY . .
 

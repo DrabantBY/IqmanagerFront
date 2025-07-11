@@ -28,7 +28,6 @@ import {
 export default async function handler(req, res) {
   if (req.method === 'POST') {
     const { payment_id } = req.body;
-    console.log(payment_id);
     const shopId = YOOKASSA_SHOP_ID;
     const secretKey = YOOKASSA_API_KEY;
     const url = YOOKASSA_PAYMENT_URL;

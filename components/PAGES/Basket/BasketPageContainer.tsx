@@ -13,7 +13,7 @@ import RecentOrders from './BasketSections/RecentOrders';
 import FulfilledOrders from './BasketSections/FulfilledOrders';
 import CancelledOrders from './BasketSections/CancelledOrders';
 import RefundedOrders from './BasketSections/RefundedOrders';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { AppState } from '../../../store/store';
 import PurchasedPhones from './BasketSections/PurchasedPhones';
 import AllOrders from './BasketSections/AllOrders';
@@ -24,6 +24,9 @@ import {
 import { useCreatePaymentNotificationMutation } from '../../Modal/PurchaseModal/api/paymentsApi';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { PaymentCallBackStatus } from '../../Modal/PurchaseModal/model/types/payments';
+import { useSearchParams } from 'next/navigation';
+import { useUpdatePaymentOrderMutation } from 'components/Modal/PurchaseModal/api/sberApi';
+import { clearPaymentProvider, loadPaymentProvider } from 'lib/storage';
 
 enum BasketSectionsEnum {
   ALL = 'ALL',
@@ -38,6 +41,9 @@ const BasketPageContainer = () => {
   const { t } = useTranslation('basket');
   const isLoggedIn = useSelector((state: AppState) => state.header?.isLoggedIn);
   const role = useSelector((state: AppState) => state.header?.data?.role);
+
+  const searchParams = useSearchParams();
+  const [updatePaymentOrder] = useUpdatePaymentOrderMutation();
 
   const hasPaymentBeenSent = useRef(false);
   const [hasPaymentAdded, setHasPaymentAdded] = useState(false);
@@ -81,6 +87,7 @@ const BasketPageContainer = () => {
         await addPayment(dataToSend);
         hasPaymentBeenSent.current = true;
         setHasPaymentAdded(true);
+        clearPaymentProvider()
       } catch (error) {
         console.error('Ошибка при отправке платежа:', error);
       }
@@ -90,10 +97,40 @@ const BasketPageContainer = () => {
   }, [paymentNotificationStatus, addPayment, createPaymentNotification]);
 
   useEffect(() => {
-    if (paymentNotificationStatus === 'pending') {
+    const paymentProvider = loadPaymentProvider();
+    if (paymentProvider === 'yookassa' && paymentNotificationStatus === 'pending') {
       handlePaymentNotification();
     }
   }, [paymentNotificationStatus, handlePaymentNotification]);
+
+  useEffect(() => {
+    const paymentProvider = loadPaymentProvider();
+    const state = searchParams.get('state');
+    const bankInvoiceId = searchParams.get('bankInvoiceId');
+  
+    if (
+      paymentProvider === 'sber' &&
+      state === 'success' &&
+      bankInvoiceId &&
+      !hasPaymentBeenSent.current
+    ) {
+      (async () => {
+        try {
+          await updatePaymentOrder({
+            orderId: bankInvoiceId,
+          }).unwrap();
+  
+          hasPaymentBeenSent.current = true;
+          setHasPaymentAdded(true);
+          clearPaymentProvider();
+        } catch (err) {
+          console.error('Ошибка при обновлении платежа от Сбера:', err);
+        }
+      })();
+    }
+  }, [searchParams, updatePaymentOrder, paymentNotificationStatus ]);
+  
+  
 
   const panels: Panel[] = [
     {
@@ -235,3 +272,5 @@ export enum OrderStatusEnum {
   /** Подана заявка на возврат средств */
   REFUND_REQUESTED = 'REFUND_REQUESTED',
 }
+
+

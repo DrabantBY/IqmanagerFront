@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
-import SvgArrow from '../../../public/assets/redesigned/categories/arrow.svg';
+import SvgArrowDown from 'public/assets/redesigned/categories/arrow-down.svg';
 
 import type { Category } from 'store/Categories/categoriesSlice';
 
@@ -18,7 +18,7 @@ export const CategoryList = ({ categories }: CategoryListPropsType) => {
       <ul className={styles.categoryListBody}>
         <li className={styles.categoryListItemActive}>
           <Link href={'/categories'}>
-            Популярно сейчас <SvgArrow />
+            Популярно сейчас <SvgArrowDown />
           </Link>
         </li>
 
@@ -28,7 +28,7 @@ export const CategoryList = ({ categories }: CategoryListPropsType) => {
           <Fragment key={id}>
             <li className={styles.categoryListItem}>
               <Link href={`/categories/${id}`}>
-                {categoryNames} <SvgArrow />
+                {categoryNames} <SvgArrowDown />
               </Link>
             </li>
             {index === categories.length - 1 ? null : <hr />}

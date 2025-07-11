@@ -15,8 +15,6 @@ interface CategoryItemProps {
 }
 
 export const PopularCategoryItem = ({ category }: CategoryItemProps) => {
-  console.log(category);
-
   return (
     <li className={styles.categoryItemShell}>
       <figure className={styles.categoryItemFigure}>

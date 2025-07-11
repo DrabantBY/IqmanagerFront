@@ -12,10 +12,10 @@ import { useTranslation } from 'next-i18next';
 import { useSelectUserLocation } from '../../hooks/useSelectUserLocation';
 import Head from 'next/head';
 import { ICategorySeo } from '../categories';
-import React from 'react';
+import { Fragment } from 'react';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
 import { CategoryShell } from './CategoryShell';
-import { fetchCategories } from '../../store/Categories/categoriesSlice';
+import { fetchCategories } from 'store/Categories/categoriesSlice';
 
 const CategoriesById = ({ seoData }: Props) => {
   useSelectUserLocation();
@@ -28,16 +28,16 @@ const CategoriesById = ({ seoData }: Props) => {
     <>
       <Head>
         {seoData ? (
-          <React.Fragment>
+          <Fragment>
             <title>{seoData.title}</title>
             <meta name="keywords" content={seoData.keywords} />
             <link rel="canonical" href={seoData.canonical} />
             <meta name="description" content={seoData.description} />
-          </React.Fragment>
+          </Fragment>
         ) : categoriesById && categoriesById.categoryName ? (
-          <React.Fragment>
+          <Fragment>
             <title>{categoriesById.categoryName}</title>
-          </React.Fragment>
+          </Fragment>
         ) : null}
       </Head>
       {categoriesById && categoriesList && (

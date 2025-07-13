@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { BreadcrumbEntry } from 'store/Categories/categoriesByIdSlice';
-import SvgArrowLeft from 'public/assets/redesigned/categories/arrow-left.svg';
 
 import styles from './styles.module.scss';
 
@@ -9,15 +8,21 @@ interface BreadcrumbsPropsType {
 }
 
 export const Breadcrumbs = ({ links }: BreadcrumbsPropsType) => {
+  const normalData = links.toReversed().slice(2);
+
   return (
     <div className={styles.breadcrumbsShell}>
-      {links.length === 1 ? null : <SvgArrowLeft height={16} />}
-
-      <ul className={styles.breadcrumbsList}>
-        {links.map(([label, id], index) => (
+      <ul
+        className={
+          normalData.length === 1
+            ? styles.breadcrumbsList
+            : styles.breadcrumbsMarkerList
+        }
+      >
+        {normalData.map(([label, id], index) => (
           <li key={id}>
             <Link href={`/categories/${id}`}>
-              {index === links.length - 1 ? label : `${label} /`}
+              {index === normalData.length - 1 ? label : `${label} /`}
             </Link>
           </li>
         ))}

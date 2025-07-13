@@ -17,7 +17,7 @@ import { CLIENT_SERVER_BASE } from '../../consts/url';
 import { CategoryShell } from './CategoryShell';
 import { fetchCategories } from 'store/Categories/categoriesSlice';
 
-const CategoriesById = ({ seoData }: Props) => {
+const CategoriesById = ({ seoData, ids }: Props) => {
   useSelectUserLocation();
 
   const categoriesById = useSelector((state: AppState) => state.categoriesById);
@@ -40,8 +40,13 @@ const CategoriesById = ({ seoData }: Props) => {
           </Fragment>
         ) : null}
       </Head>
-      {categoriesById && categoriesList && (
-        <CategoryShell list={categoriesList} sublist={categoriesById} />
+
+      {ids[1] ? null : (
+        <CategoryShell
+          list={categoriesList!}
+          sublist={categoriesById}
+          activeId={Number(categoriesById.breadcrumbData?.at(-3)?.[1])}
+        />
       )}
       {categoriesById && categoriesById.error && (
         <ErrorContainer
@@ -55,6 +60,7 @@ const CategoriesById = ({ seoData }: Props) => {
 
 interface Props {
   seoData: ICategorySeo;
+  ids: [number, number];
 }
 
 export default CategoriesById;
@@ -69,12 +75,15 @@ export const getServerSideProps = wrapper.getServerSideProps(
         };
       }
 
-      const id = parseInt(slug[0]);
+      const [prevId, lastId] = slug.map(Number);
 
       await Promise.all([
         store.dispatch(fetchCategories(locale as LocalesEnum)),
         store.dispatch(
-          fetchCategoriesById(id, (locale ?? 'ru') as LocalesEnum),
+          fetchCategoriesById(
+            lastId ?? prevId,
+            (locale ?? 'ru') as LocalesEnum,
+          ),
         ),
       ]);
 
@@ -82,7 +91,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 
       try {
         const seoDataRes = await fetch(
-          `${CLIENT_SERVER_BASE}/api/seoCategories/${id}`,
+          `${CLIENT_SERVER_BASE}/api/seoCategories/${lastId ?? prevId}`,
         );
         seoData = await seoDataRes.json();
       } catch (error) {
@@ -100,6 +109,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
             'categories',
           ])),
           seoData,
+          ids: [prevId, lastId ?? null],
         },
       };
     },

@@ -13,9 +13,7 @@ export const SubcategoryList = ({ subcategories }: SubcategoryListProps) => {
   return (
     <div>
       {subcategories.breadcrumbData ? (
-        <Breadcrumbs
-          links={subcategories.breadcrumbData.toReversed().slice(2)}
-        />
+        <Breadcrumbs links={subcategories.breadcrumbData} />
       ) : null}
 
       <section className={styles.subcategorySection}>
@@ -25,11 +23,19 @@ export const SubcategoryList = ({ subcategories }: SubcategoryListProps) => {
 
         {subcategories.categoriesList ? (
           <ul className={styles.subcategoryList}>
-            {subcategories.categoriesList.map(({ id, categoryNames }) => (
-              <li key={id}>
-                <Link href={`/categories/${id}`}>{categoryNames}</Link>
-              </li>
-            ))}
+            {subcategories.categoriesList.map(
+              ({ id, idParent, itsEnd, categoryNames }) => {
+                const href = itsEnd
+                  ? `/categories/${idParent}/${id}`
+                  : `/categories/${id}`;
+
+                return (
+                  <li key={id}>
+                    <Link href={href}>{categoryNames}</Link>
+                  </li>
+                );
+              },
+            )}
           </ul>
         ) : null}
       </section>

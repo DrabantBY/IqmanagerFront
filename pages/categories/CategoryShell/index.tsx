@@ -11,16 +11,18 @@ interface CategoryShellPropsType {
   list: Category[];
   popular?: CategoryFromApi[];
   sublist?: Category[];
+  activeId?: number;
 }
 
 export const CategoryShell = ({
   list,
   popular,
   sublist,
+  activeId,
 }: CategoryShellPropsType) => {
   return (
     <div className={`${styles.categoryShell} __container`}>
-      <CategoryList categories={list} />
+      <CategoryList categories={list} activeId={activeId} />
       {popular ? <PopularCategoryList categories={popular} /> : null}
       {sublist ? <SubcategoryList subcategories={sublist} /> : null}
     </div>

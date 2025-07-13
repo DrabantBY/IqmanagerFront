@@ -9,8 +9,15 @@
   color: var(--clr-violet);
 }
 
-.breadcrumbsList {
+.breadcrumbsList,
+.breadcrumbsMarkerList {
   display: flex;
   align-items: center;
   column-gap: 8px;
 }
+
+.breadcrumbsMarkerList > li:first-child::before {
+  content: url('/assets/redesigned/categories/arrow-left.svg');
+  margin-inline-end: 12px;
+}
+

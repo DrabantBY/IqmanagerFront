@@ -60,10 +60,7 @@ export const headerSlice = createSlice({
         state.data.favoritesIds = action.payload.data;
       }
     },
-    addBasketId: (
-      state,
-      action: PayloadAction<number>,
-    ) => {
+    addBasketId: (state, action: PayloadAction<number>) => {
       const id = action.payload;
       if (!Array.isArray(state.data.basketIds)) {
         state.data.basketIds = [];
@@ -74,7 +71,7 @@ export const headerSlice = createSlice({
         state.data.basketCount += 1;
       }
     },
-    
+
     removeBasketId: (
       state,
       action: {
@@ -289,7 +286,9 @@ export const fetchHeaderData =
         credentials: 'include',
       });
       const data: HeaderApiData = (await res.json()) as HeaderApiData;
-      let userRole = data.role;
+
+      const userRole = data.role;
+
       if (Array.isArray(userRole)) {
         localStorage.setItem(USER_ROLE, JSON.stringify(userRole));
         document.cookie = `userRole=${encodeURIComponent(JSON.stringify(userRole))}; path=/`;
@@ -324,7 +323,7 @@ export const fetchHeaderData =
           },
           error: null,
           loading: false,
-          isLoggedIn: true,
+          isLoggedIn: !!data.name,
           // triedToFetch: true,
           refetchBasketToggle: 0,
         }),
@@ -371,7 +370,7 @@ export type AdminRoles =
 
 export type Role = UserRole | AdminRoles[] | null;
 
-export type UserData = {
+export interface UserData {
   name: string | null;
   favoritesIds: number[];
   favoritesCount: number;
@@ -383,7 +382,7 @@ export type UserData = {
   country?: string | null;
   region?: string | null;
   city?: string | null;
-};
+}
 
 export interface HeaderDataState {
   data: UserData;

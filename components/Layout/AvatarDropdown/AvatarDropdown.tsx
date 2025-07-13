@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 import { useCallback, useMemo } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { adminRoles } from '../../../consts/adminRoles';
 import {
   ADMIN_SERVER_BASE,
@@ -44,11 +44,9 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
 
   const { isOpen, children: drawerChildrenContent } = useAvatarDrawerState();
 
-  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const headerDataName = useSelector(
-    (state: AppState) => state.header.data.name,
-  );
-  const userRole = useSelector((state: AppState) => state.header.data.role);
+  const { isLoggedIn, data } = useSelector((state: AppState) => state.header);
+
+  const { name: headerDataName, role: userRole } = data;
 
   const isUserPerformer = userRole === 'ROLE_PERFORMER';
   const isUserClient = userRole === 'ROLE_USER';
@@ -56,7 +54,8 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
     Array.isArray(userRole) &&
     userRole.some((role) => adminRoles.includes(role));
 
-  const userName = headerDataName || '';
+  const userName = headerDataName ?? '';
+
   const userRoleString = isUserPerformer
     ? 'исполн.'
     : isUserClient
@@ -161,9 +160,7 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
     return (
       <Drawer
         isOpen={isOpen}
-        isCloseOnBoxClick={
-          headerDataName && !drawerChildrenContent ? true : false
-        }
+        isCloseOnBoxClick={!!headerDataName && !drawerChildrenContent}
         items={avatarItems}
         directions={directions}
         classNameBox={clsx(

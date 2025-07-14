@@ -159,7 +159,7 @@ interface HeaderApiData {
   name: string;
   agent: boolean;
   favorites: number[];
-  basket: number[];
+  basket: number[] | null;
   role: Role;
   blockStatus: boolean;
   country?: string;
@@ -199,7 +199,7 @@ export const updateHeaderBasketAndFavs = (): AppThunk => async (dispatch) => {
     });
     const data: HeaderApiData = (await res.json()) as HeaderApiData;
     if (res.ok) {
-      dispatch(headerSlice.actions.setBasketIds({ data: data.basket }));
+      dispatch(headerSlice.actions.setBasketIds({ data: data.basket ?? [] }));
       dispatch(headerSlice.actions.setFavoritesIds({ data: data.favorites }));
     }
   } catch (error) {
@@ -309,13 +309,13 @@ export const fetchHeaderData =
       dispatch(
         headerSlice.actions.setHeader({
           data: {
-            basketCount: data.basket?.length,
+            basketCount: data.basket?.length ?? 0,
             favoritesCount: data.favorites?.length,
             agent: data.agent,
             name: data.name,
             role: data.role,
             blockStatus: data.blockStatus,
-            basketIds: data.basket,
+            basketIds: data.basket ?? [],
             favoritesIds: data.favorites ?? [],
             country: data.country || '',
             region: data.region || '',

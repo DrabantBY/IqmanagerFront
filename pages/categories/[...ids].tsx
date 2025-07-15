@@ -1,5 +1,6 @@
 import type { InferGetServerSidePropsType, GetServerSideProps } from 'next';
 import type { CategoriesType } from '@categories/types';
+import type { BreadcrumbsType } from '@common/types';
 
 import Head from 'next/head';
 
@@ -13,7 +14,7 @@ type SubcategoriesPagePropsType = {
   activeId: number;
   menu: CategoriesType.Menu[];
   submenu: CategoriesType.Menu[];
-  breadcrumbs: CategoriesType.BreadcrumbSrc[];
+  breadcrumbs: BreadcrumbsType.Data;
 };
 
 export const getServerSideProps = (async ({ params }) => {
@@ -43,7 +44,7 @@ const SubcategoriesPage = ({
   return (
     <>
       <Head>
-        <title>{`IQManager | ${breadcrumbs[0][0]}`}</title>
+        <title>{`IQManager | ${breadcrumbs.links.at(-1)?.label}`}</title>
       </Head>
 
       <div className={`${styles.categoryShell} __container`}>

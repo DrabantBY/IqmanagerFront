@@ -1,8 +1,8 @@
-import type { CategoriesType } from '@categories/types';
+import type { BreadcrumbsType } from '@common/types';
 
 export const parseBreadcrumbs = (
-  arr: CategoriesType.BreadcrumbSrc[],
-): CategoriesType.BreadcrumbsData => {
+  arr: BreadcrumbsType.Item[],
+): BreadcrumbsType.Data => {
   return arr.reduceRight(
     (acc, [label, id]) => {
       if (label !== 'root' && label !== null && id !== null) {
@@ -15,8 +15,8 @@ export const parseBreadcrumbs = (
     },
     {
       title: '',
-      path: '/categories',
+      path: '',
       links: [],
-    } as CategoriesType.BreadcrumbsData,
+    } as BreadcrumbsType.Data,
   );
 };

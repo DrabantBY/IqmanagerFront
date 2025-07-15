@@ -18,12 +18,4 @@ export namespace CategoriesType {
   type Popular = Base & {
     template: string | null;
   };
-
-  type BreadcrumbSrc = [string, number];
-
-  type BreadcrumbsData = {
-    title: string;
-    path: string;
-    links: { label: string; href: string }[];
-  };
 }

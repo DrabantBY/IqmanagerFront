@@ -1,35 +1,33 @@
 import type { CategoriesType } from '@categories/types';
+import type { BreadcrumbsType } from '@common/types';
 
 import Link from 'next/link';
 
-import { Breadcrumbs } from '@categories/components';
-
-import { parseBreadcrumbs } from '@categories/utils';
+import { Breadcrumbs } from '@common/ui';
 
 import styles from './styles.module.scss';
 
 type CategoriesSubmenuProps = {
   submenu: CategoriesType.Menu[];
-  breadcrumbs: CategoriesType.BreadcrumbSrc[];
+  breadcrumbs: BreadcrumbsType.Data;
 };
 
 export const CategoriesSubmenu = ({
   submenu,
   breadcrumbs,
 }: CategoriesSubmenuProps) => {
-  const breadcrumbsData: CategoriesType.BreadcrumbsData =
-    parseBreadcrumbs(breadcrumbs);
-
   return (
     <div>
-      <Breadcrumbs links={breadcrumbsData.links} />
+      <Breadcrumbs links={breadcrumbs.links} />
 
       <section className={styles.submenuSection}>
-        <h2 className={styles.submenuTitle}>{breadcrumbsData.title}</h2>
+        <h2 className={styles.submenuTitle}>{breadcrumbs.title}</h2>
 
         <ul className={styles.submenuList}>
-          {submenu.map(({ id, categoryNames }) => {
-            const href = `${breadcrumbsData.path}/${id}`;
+          {submenu.map(({ id, categoryNames, itsEnd }) => {
+            const href = itsEnd
+              ? { pathname: '/posts', query: { id } }
+              : `/categories${breadcrumbs.path}/${id}`;
 
             return (
               <li key={id}>

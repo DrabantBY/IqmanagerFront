@@ -21,6 +21,8 @@
     "paths": {
       "next-i18next": ["./i18n-safe"],
       "@categories/*": ["./modules/categories/*"],
+      "@posts/*": ["./modules/posts/*"],
+      "@common/*": ["./modules/common/*"]
     }
   },
 

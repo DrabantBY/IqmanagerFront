@@ -1,25 +1,26 @@
-import Image from 'next/image';
-import Link from 'next/link';
+import type { CategoriesType } from '@categories/types';
 
-import type { CategoryFromApi } from 'store/api/landingApi';
+import Link from 'next/link';
+import Image from 'next/image';
 
 import PercentSvg from 'public/assets/redesigned/categories/persent.svg';
 import LikeSvg from 'public/assets/redesigned/categories/like.svg';
 import StarSvg from 'public/assets/redesigned/categories/star.svg';
 
 import placeholder from 'public/assets/redesigned/categories/placeholder.jpg';
+
 import styles from './styles.module.scss';
 
-interface CategoryItemProps {
-  category: CategoryFromApi;
-}
+type PopularCategoryPropsType = {
+  category: CategoriesType.Popular;
+};
 
-export const PopularCategoryItem = ({ category }: CategoryItemProps) => {
+export const PopularCategory = ({ category }: PopularCategoryPropsType) => {
   return (
-    <li className={styles.categoryItemShell}>
-      <figure className={styles.categoryItemFigure}>
+    <li className={styles.popularItemShell}>
+      <figure className={styles.popularItemFigure}>
         <Image
-          className={styles.categoryItemImage}
+          className={styles.popularItemImage}
           src={placeholder}
           alt="popular category picture"
           fill={true}
@@ -27,38 +28,38 @@ export const PopularCategoryItem = ({ category }: CategoryItemProps) => {
         />
       </figure>
 
-      <div className={styles.categoryItemInfo}>
-        <h3 className={styles.categoryItemTitle}>
+      <div className={styles.popularItemInfo}>
+        <h3 className={styles.popularItemTitle}>
           {category.categoryNames}
-          <span className={styles.categoryItemId}>{category.id}</span>
+          <span className={styles.popularItemId}>{category.id}</span>
         </h3>
 
-        <div className={styles.categoryItemBody}>
-          <span className={styles.categoryItemPrice}>222 040 ₽</span>
+        <div className={styles.popularItemBody}>
+          <span className={styles.popularItemPrice}>222 040 ₽</span>
 
           <span
-            className={styles.categoryItemTooltip}
+            className={styles.popularItemTooltip}
             data-tooltip="IQM рекомендует"
           >
             <LikeSvg />
           </span>
           <span
-            className={styles.categoryItemTooltip}
+            className={styles.popularItemTooltip}
             data-tooltip="Низкая цена"
           >
             <PercentSvg />
           </span>
 
-          <span className={styles.categoryItemRating}>
+          <span className={styles.popularItemRating}>
             <StarSvg fill="currentColor" />
-            <StarSvg fill="currentColor" />
-            <StarSvg fill="currentColor" />
-            <StarSvg fill="currentColor" />
+            <StarSvg />
+            <StarSvg />
+            <StarSvg />
             <StarSvg />
           </span>
         </div>
 
-        <p className={styles.categoryItemText}>
+        <p className={styles.popularItemText}>
           Специальное предложение! Свадьба "под ключ"! В стоимость входит: -
           Банкет в лофте ART CLUB ЛОФТ “Беговая” площадью 900м2 на 50 человек
           (салаты, холодные закуски, горячее, фруктовые и мясные нарезки,
@@ -73,7 +74,7 @@ export const PopularCategoryItem = ({ category }: CategoryItemProps) => {
         </p>
 
         <Link
-          className={styles.categoryItemLink}
+          className={styles.popularItemLink}
           href={`/categories/${category.id}`}
         >
           подробнее

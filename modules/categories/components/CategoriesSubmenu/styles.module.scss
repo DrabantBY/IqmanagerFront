@@ -1,4 +1,4 @@
-.subcategorySection {
+.submenuSection {
   padding-block-start: 30px;
   padding-inline: 45px;
   padding-block-end: 70px;
@@ -8,17 +8,16 @@
   align-self: self-start;
 }
 
-.subcategoryTitle {
+.submenuTitle {
   font-size: 36px;
   font-weight: 600;
   margin-block-end: 40px;
 }
 
-.subcategoryList {
+.submenuList {
   column-count: 3;
   column-gap: 60px;
   column-rule: 1px solid currentColor;
-
   font-size: 20px;
 
   li:hover {

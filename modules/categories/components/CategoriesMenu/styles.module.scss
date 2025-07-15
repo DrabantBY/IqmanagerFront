@@ -1,17 +1,17 @@
-.categoryListSection {
+.menuSection {
   font-weight: 500;
   margin-inline-start: -45px;
   inline-size: 270px;
   color: var(--clr-blue);
 }
 
-.categoryListTitle {
+.menuTitle {
   font-size: 28px;
   text-align: center;
   margin-block-end: 16px;
 }
 
-.categoryListBody {
+.menuBody {
   font-size: 15px;
   padding-block: 40px;
   padding-inline-start: 45px;
@@ -19,6 +19,9 @@
   border-start-end-radius: 20px;
   border-end-end-radius: 20px;
   background-color: var(--clr-dark);
+
+  a {
+  }
 
   hr {
     margin-block: 12px;
@@ -28,7 +31,8 @@
   }
 }
 
-.categoryListItemActive, .categoryListItem {
+.menuItem,
+.menuItemActive {
   > a {
     display: flex;
     align-items: center;
@@ -36,11 +40,11 @@
   }
 }
 
-.categoryListItem:hover {
+.menuItem:hover {
   color: var(--clr-violet);
 }
 
-.categoryListItemActive {
+.menuItemActive {
   color: rgb(15, 24, 167, 0.4);
 
   svg {

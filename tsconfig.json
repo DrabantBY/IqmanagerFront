@@ -19,7 +19,8 @@
     "plugins": [{ "name": "next" }],
     "baseUrl": ".",
     "paths": {
-      "next-i18next": ["./i18n-safe"]
+      "next-i18next": ["./i18n-safe"],
+      "@categories/*": ["./modules/categories/*"],
     }
   },
 

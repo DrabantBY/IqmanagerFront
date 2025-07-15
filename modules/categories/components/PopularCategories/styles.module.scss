@@ -1,17 +1,16 @@
-.popularCategorySection {
+.popularSection {
   color: var(--clr-violet);
 }
 
-
-.popularCategoryTitle {
+.popularTitle {
   font-size: 20px;
   font-weight: 600;
-  align-content: center;
   padding-block: 8px;
   margin-block-end: 12px;
+  color: var(--clr-violet);
 }
 
-.popularCategoryList {
+.popularList {
   display: grid;
   column-gap: 10px;
   row-gap: 18px;

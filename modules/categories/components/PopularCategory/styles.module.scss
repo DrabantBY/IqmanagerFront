@@ -1,4 +1,4 @@
-.categoryItemShell {
+.popularItemShell {
   display: grid;
   grid-template-columns: minmax(100px, 200px) 1fr;
   column-gap: 18px;
@@ -8,8 +8,7 @@
   background-color: var(--clr-dark);
 }
 
-
-.categoryItemFigure {
+.popularItemFigure {
   position: relative;
   inline-size: 100%;
   aspect-ratio: 1 / 1;
@@ -17,17 +16,17 @@
   border-radius: 20px;
 }
 
-.categoryItemImage {
+.popularItemImage {
   object-fit: cover;
   object-position: center;
 }
 
-.categoryItemInfo {
+.popularItemInfo {
   display: grid;
   row-gap: 10px;
 }
 
-.categoryItemTitle {
+.popularItemTitle {
   display: flex;
   justify-content: space-between;
   column-gap: 8px;
@@ -37,7 +36,7 @@
   color: var(--clr-blue);
 }
 
-.categoryItemId {
+.popularItemId {
   display: block;
   padding-inline: 4px;
   padding-block: 4px;
@@ -46,11 +45,11 @@
   font-size: 8px;
   font-weight: 500;
   color: var(--clr-violet);
-  border: 1px solid currentColor ;
+  border: 1px solid currentColor;
   border-radius: 10px;
 }
 
-.categoryItemBody {
+.popularItemBody {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -58,14 +57,14 @@
   column-gap: 8px;
 }
 
-.categoryItemPrice {
+.popularItemPrice {
   flex-grow: 1;
   font-size: 16px;
   font-weight: 600;
   text-wrap: nowrap;
 }
 
-.categoryItemTooltip {
+.popularItemTooltip {
   position: relative;
   display: block;
 
@@ -96,18 +95,19 @@
   }
 }
 
-.categoryItemTooltip + .categoryItemTooltip {
+.popularItemTooltip + .popularItemTooltip {
   margin-inline-end: 10px;
 }
 
-.categoryItemRating {
+.popularItemRating {
   display: flex;
   align-items: center;
   justify-content: center;
   column-gap: 4px;
 }
 
-.categoryItemText {
+.popularItemText {
+  max-block-size: calc(4 * 1.2em);
   display: -webkit-box;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -117,11 +117,12 @@
   text-wrap: balance;
 }
 
-.categoryItemLink {
+.popularItemLink {
   align-self: end;
   justify-self: start;
   padding-inline: 10px;
-  padding-block: 4px;
+  padding-block-start: 2px;
+  padding-block-end: 4px;
   font-size: 14px;
   font-weight: 500;
   color: var(--clr-white);

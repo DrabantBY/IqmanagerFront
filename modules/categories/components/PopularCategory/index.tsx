@@ -7,7 +7,9 @@ import PercentSvg from 'public/assets/redesigned/categories/persent.svg';
 import LikeSvg from 'public/assets/redesigned/categories/like.svg';
 import StarSvg from 'public/assets/redesigned/categories/star.svg';
 
-import placeholder from 'public/assets/redesigned/categories/placeholder.jpg';
+import placeholder from 'public/assets/redesigned/categories/placeholder-popular.jpg';
+
+import { formatCurrency } from '@common/utils';
 
 import styles from './styles.module.scss';
 
@@ -30,12 +32,14 @@ export const PopularCategory = ({ category }: PopularCategoryPropsType) => {
 
       <div className={styles.popularItemInfo}>
         <h3 className={styles.popularItemTitle}>
-          {category.categoryNames}
+          {category.name}
           <span className={styles.popularItemId}>{category.id}</span>
         </h3>
 
         <div className={styles.popularItemBody}>
-          <span className={styles.popularItemPrice}>222 040 ₽</span>
+          <span className={styles.popularItemPrice}>
+            {formatCurrency(category.price, category.currency)}
+          </span>
 
           <span
             className={styles.popularItemTooltip}
@@ -51,32 +55,22 @@ export const PopularCategory = ({ category }: PopularCategoryPropsType) => {
           </span>
 
           <span className={styles.popularItemRating}>
-            <StarSvg fill="currentColor" />
-            <StarSvg />
-            <StarSvg />
-            <StarSvg />
-            <StarSvg />
+            {Array.from({ length: 5 }, (_, i) => (
+              <StarSvg
+                key={i}
+                fill={
+                  !category.stars && category.stars >= i + 1
+                    ? 'currentColor'
+                    : 'none'
+                }
+              />
+            ))}
           </span>
         </div>
 
-        <p className={styles.popularItemText}>
-          Специальное предложение! Свадьба "под ключ"! В стоимость входит: -
-          Банкет в лофте ART CLUB ЛОФТ “Беговая” площадью 900м2 на 50 человек
-          (салаты, холодные закуски, горячее, фруктовые и мясные нарезки,
-          напитки); - Выездная регистрация; - Оформление подиума молодоженов
-          живыми цветами; - Декор живыми цветами столов гостей (10шт); - Букет
-          невесты и бутоньерка для жениха; - Печатная фотозона с вашими именами
-          и датой вашей свадьбы; - 20 гелиевых шаров; - Фотограф на 3 часа; -
-          Видеограф на 3 часа; - Фотостудия для молодожен на 2 часа; - Ведущий
-          со сценарной программой; - DJ с аппаратурой; - 3 номера шоу-программы;
-          - Кавер-группа. - Организация и поддержка; - Координация в день
-          мероприятия.
-        </p>
+        <p className={styles.popularItemText}>{category.title}</p>
 
-        <Link
-          className={styles.popularItemLink}
-          href={`/categories/${category.id}`}
-        >
+        <Link className={styles.popularItemLink} href={`/post/${category.id}`}>
           подробнее
         </Link>
       </div>

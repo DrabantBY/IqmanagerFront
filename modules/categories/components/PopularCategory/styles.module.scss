@@ -32,17 +32,13 @@
   column-gap: 8px;
   font-weight: 600;
   font-size: 20px;
-  line-height: 1;
   color: var(--clr-blue);
 }
 
 .popularItemId {
-  display: block;
   padding-inline: 4px;
-  padding-block: 4px;
   align-self: flex-start;
-  align-content: center;
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 500;
   color: var(--clr-violet);
   border: 1px solid currentColor;
@@ -78,17 +74,18 @@
   }
 
   &::after {
+    content: attr(data-tooltip);
+    display: none;
+    block-size: 18px;
     position: absolute;
     inset-inline-start: 0;
     inset-block-end: 24px;
-    display: none;
-    content: attr(data-tooltip);
-    text-wrap: nowrap;
     padding-inline: 4px;
-    padding-block-start: 4px;
-    padding-block-end: 2px;
+    align-content: center;
+    line-height: 1;
     font-size: 10px;
     font-weight: 600;
+    text-wrap: nowrap;
     color: var(--clr-blue);
     background-color: var(--clr-violet);
     border-radius: 2px;
@@ -107,7 +104,7 @@
 }
 
 .popularItemText {
-  max-block-size: calc(4 * 1.2em);
+  max-block-size: calc(4 * 1.2rem);
   display: -webkit-box;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -118,11 +115,12 @@
 }
 
 .popularItemLink {
+  block-size: 22px;
   align-self: end;
   justify-self: start;
+  align-content: center;
   padding-inline: 10px;
-  padding-block-start: 2px;
-  padding-block-end: 4px;
+  line-height: 1;
   font-size: 14px;
   font-weight: 500;
   color: var(--clr-white);

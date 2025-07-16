@@ -1,5 +1,5 @@
 export namespace CategoriesType {
-  type Base = {
+  type Menu = {
     id: number;
     idParent: number;
     itsEnd: boolean;
@@ -8,14 +8,25 @@ export namespace CategoriesType {
     blurImage: string | null;
     hidden: boolean;
     history: string | null;
-  };
-
-  type Menu = Base & {
     serialNumber: number;
     title: string | null;
   };
 
-  type Popular = Base & {
-    template: string | null;
+  type Popular = {
+    id: number;
+    name: string;
+    title: string;
+    image: string;
+    blurImage: null | string;
+    address: string;
+    views: number;
+    like: boolean;
+    stars: number;
+    star: boolean;
+    lowPrice: boolean;
+    price: number;
+    currency: string;
+    paymentType: string;
+    status: string;
   };
 }

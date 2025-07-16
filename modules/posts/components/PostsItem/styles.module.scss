@@ -1,0 +1,136 @@
+.postItemShell {
+  display: grid;
+  grid-template-columns: minmax(100px, 340px) 1fr minmax(100px, 230px);
+  column-gap: 24px;
+  padding-block: 12px;
+  padding-inline-start: 15px;
+  padding-inline-end: 30px;
+  border-radius: 20px;
+  background-color: var(--clr-dark);
+}
+
+.postItemFigure {
+  position: relative;
+  inline-size: 100%;
+ block-size: 200px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.postItemImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.postItemTitle {
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--clr-blue);
+}
+
+.postItemSubtitle {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--clr-blue);
+  margin-block-end: 18px;
+}
+
+.postItemText {
+  max-block-size: calc(8 * 1.2rem);
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 8;
+  -webkit-box-orient: vertical;
+  font-size: 13px;
+  text-wrap: balance;
+  margin-block-end: 8px;
+}
+
+.postItemFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-inline-start: 30px;
+  border-left: 1px solid currentColor;
+}
+
+.postItemId {
+  padding-inline: 4px;
+  align-self: end;
+  font-size: 9px;
+  font-weight: 500;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+}
+
+.postTooltip {
+  display: flex;
+  align-items:end;
+  gap: 10px;
+  flex-grow: 1;
+}
+
+.postItemTooltip {
+  position: relative;
+  display: block;
+
+  &:hover {
+    color: var(--clr-blue);
+    cursor: pointer;
+
+    &::after {
+      display: block;
+    }
+  }
+
+  &::after {
+    content: attr(data-tooltip);
+    display: none;
+    block-size: 18px;
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: 24px;
+    padding-inline: 4px;
+    align-content: center;
+    line-height: 1;
+    font-size: 10px;
+    font-weight: 600;
+    text-wrap: nowrap;
+    color: var(--clr-blue);
+    background-color: var(--clr-violet);
+    border-radius: 2px;
+  }
+}
+
+.postItemRating {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 4px;
+}
+
+.postItemPrice {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--clr-blue);
+  text-wrap: nowrap;
+}
+
+.postItemLink {
+  display: block;
+  block-size: 34px;
+  align-content: center;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--clr-white);
+  background-color: var(--clr-blue);
+  border-radius: 20px;
+
+  &:hover {
+    background-color: var(--clr-violet);
+  }
+}

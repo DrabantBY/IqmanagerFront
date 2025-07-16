@@ -1,16 +1,16 @@
 import type { InferGetServerSidePropsType, GetServerSideProps } from 'next';
-import type { PostsType } from '@posts/types';
-
 import type { BreadcrumbsType } from '@common/types';
+import type { PostsType } from '@posts/types';
 
 import Head from 'next/head';
 
+import { PostsFilter, PostsList } from '@posts/components';
 import { PostsService } from '@posts/services';
 
 import styles from './page.module.scss';
 
 type PostsPagePropsType = {
-  posts: PostsType.List;
+  list: PostsType.List;
   breadcrumbs: BreadcrumbsType.Data;
 };
 
@@ -24,17 +24,16 @@ export const getServerSideProps = (async ({ query }) => {
     ...query,
   } as PostsType.QueryParams;
 
-  const [posts, breadcrumbs] = await PostsService.loadPostsPageData(params);
+  const [list, breadcrumbs] = await PostsService.loadPostsPageData(params);
 
   return {
-    props: { posts, breadcrumbs },
+    props: { list, breadcrumbs },
   };
 }) satisfies GetServerSideProps<PostsPagePropsType>;
 
-const PostsPage = ({
-  posts,
-  breadcrumbs,
-}: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const PostsPage = (
+  props: InferGetServerSidePropsType<typeof getServerSideProps>,
+) => {
   return (
     <>
       <Head>
@@ -42,7 +41,8 @@ const PostsPage = ({
       </Head>
 
       <div className={`${styles.postsShell} __container`}>
-        {JSON.stringify(posts)}
+        <PostsFilter />
+        <PostsList {...props} />
       </div>
     </>
   );

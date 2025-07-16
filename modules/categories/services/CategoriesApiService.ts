@@ -18,7 +18,7 @@ export class CategoriesApiService extends BreadcrumbsApiService {
   }
 
   static async fetchPopular(): Promise<CategoriesType.Popular[]> {
-    const response = await fetch(`${CLIENT_SERVER_BASE}/api/pop`);
+    const response = await fetch(`${CLIENT_SERVER_BASE}/api/popularPosts`);
     return await response.json();
   }
 }

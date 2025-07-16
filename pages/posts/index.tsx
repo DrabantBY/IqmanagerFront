@@ -4,36 +4,38 @@ import type { PostsType } from '@posts/types';
 
 import Head from 'next/head';
 
+import { QUANTITY } from '@common/const';
+import { Pagination } from '@common/ui';
 import { PostsFilter, PostsList } from '@posts/components';
 import { PostsService } from '@posts/services';
 
 import styles from './page.module.scss';
 
 type PostsPagePropsType = {
+  query: Record<string, string | string[] | undefined>;
   list: PostsType.List;
   breadcrumbs: BreadcrumbsType.Data;
 };
 
 export const getServerSideProps = (async ({ query }) => {
-  const params = {
-    p: query.p ?? 0,
-    q: query.q ?? 10,
-    c: query.c ?? 'Россия',
-    r: query.r ?? 'Москва и Московская обл.',
-    city: query.city ?? 'Москва',
-    ...query,
-  } as PostsType.QueryParams;
-
-  const [list, breadcrumbs] = await PostsService.loadPostsPageData(params);
+  const [list, breadcrumbs] = await PostsService.loadPostsPageData(
+    query as PostsType.QueryParams,
+  );
 
   return {
-    props: { list, breadcrumbs },
+    props: {
+      query,
+      list,
+      breadcrumbs,
+    },
   };
 }) satisfies GetServerSideProps<PostsPagePropsType>;
 
-const PostsPage = (
-  props: InferGetServerSidePropsType<typeof getServerSideProps>,
-) => {
+const PostsPage = ({
+  query,
+  list,
+  breadcrumbs,
+}: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   return (
     <>
       <Head>
@@ -42,7 +44,12 @@ const PostsPage = (
 
       <div className={`${styles.postsShell} __container`}>
         <PostsFilter />
-        <PostsList {...props} />
+        <PostsList list={list} breadcrumbs={breadcrumbs} />
+        <Pagination
+          length={Math.ceil(list.totalCount / QUANTITY)}
+          query={query}
+          pathname="/posts"
+        />
       </div>
     </>
   );

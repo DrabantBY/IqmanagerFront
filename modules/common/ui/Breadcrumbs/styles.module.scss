@@ -21,6 +21,6 @@
 }
 
 .breadcrumbsMarkerList > li:first-child::before {
-  content: url('/assets/redesigned/categories/arrow-prev.svg');
+  content: url("data:image/svg+xml;utf8,<svg width='7' height='12' viewBox='0 0 7 12' fill='none' stroke='%2392a2ff' xmlns='http://www.w3.org/2000/svg'><path d='M6 11.1997L1 6.19971L6 1.19971'  stroke-opacity='0.4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
   margin-inline-end: 12px;
 }

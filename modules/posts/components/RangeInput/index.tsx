@@ -42,11 +42,11 @@ export const RangeInput = memo(
       }
     }, [minValue, maxValue, max]);
 
-    const onInputMinValue = (e: ChangeEvent<HTMLInputElement>) => {
+    const onInputMinValue = (e: ChangeEvent<HTMLInputElement>): void => {
       setMinValue(e.target.valueAsNumber);
     };
 
-    const onInputMaxValue = (e: ChangeEvent<HTMLInputElement>) => {
+    const onInputMaxValue = (e: ChangeEvent<HTMLInputElement>): void => {
       setMaxValue(e.target.valueAsNumber);
     };
 

@@ -1,0 +1,57 @@
+.rangeShell {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, auto);
+  grid-template-areas:
+    'label label'
+    'range range';
+  gap: 8px;
+}
+
+.rangeMaxLabel,
+.rangeMinLabel {
+  color: var(--clr-blue);
+  font-weight: 600;
+}
+
+.rangeMaxLabel {
+  justify-self: end;
+}
+
+.rangeItem {
+  appearance: none;
+  background-color: transparent;
+  cursor: pointer;
+  grid-area: range;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    block-size: 12px;
+    inline-size: 12px;
+    margin-block-start: -5px;
+    border-radius: 100%;
+    background-color: var(--clr-blue);
+  }
+
+  &::-webkit-slider-runnable-track {
+    block-size: 2px;
+  }
+
+  &:has(+ &)::-webkit-slider-thumb {
+    position: relative;
+    z-index: 1;
+  }
+
+  &:has(+ &)::-webkit-slider-runnable-track {
+    background-image: linear-gradient(
+      to right,
+      var(--clr-violet) 0%,
+      var(--clr-violet) var(--min-range),
+      var(--clr-blue) var(--min-range),
+      var(--clr-blue) var(--max-range),
+      var(--clr-violet) var(--max-range),
+      var(--clr-violet) 100%
+    );
+  }
+}

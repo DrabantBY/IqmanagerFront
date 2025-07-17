@@ -1,13 +1,101 @@
 .filterSection {
+  font-size: 12px;
   font-weight: 500;
   margin-inline-start: -45px;
   inline-size: 270px;
+  color: var(--clr-violet);
+}
+
+.filterTitle {
+  font-size: 28px;
+  text-align: center;
+  margin-block-end: 16px;
   color: var(--clr-blue);
 }
 
+.filterForm {
+  padding-block: 40px;
+  padding-inline-start: 45px;
+  padding-inline-end: 24px;
+  border-start-end-radius: 20px;
+  border-end-end-radius: 20px;
+  background-color: var(--clr-dark);
 
-.filterTitle {
-    font-size: 28px;
-    text-align: center;
-    margin-block-end: 16px;
+  hr {
+    margin-block-start: 30px;
+    margin-block-end: 8px;
+    border: 0;
+    border-top: 1px solid;
+    color: rgb(15, 24, 167, 0.4);
+  }
+}
+
+.filterSubtitle {
+  font-size: 20px;
+  font-weight: 500;
+  margin-block-end: 20px;
+  color: var(--clr-blue);
+}
+
+.filterSearch {
+  font-family: inherit;
+  //font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  //border: none;
+  outline: none;
+  background-color: transparent;
+
+  &::placeholder {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  line-height: 1;
+  inline-size: 100%;
+  block-size: 28px;
+  padding-inline-start: 10px;
+  font-size: 14px;
+  border: 1px solid currentColor;
+  border-radius: 20px;
+
+  &:focus {
+    border-color: var(--clr-blue);
+    caret-color: var(--clr-blue);
+  }
+}
+
+.filterBtnSubmit {
+  font-family: inherit;
+  font-weight: inherit;
+  //font-size: inherit;
+  //color: inherit;
+  border: none;
+  outline: none;
+  background: none;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  display: block;
+  block-size: 34px;
+  inline-size: 100%;
+  margin-block-start: 20px;
+  align-content: center;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--clr-white);
+  background-color: var(--clr-blue);
+  border-radius: 20px;
+
+  &:hover {
+    color: var(--clr-white);
+    background-color: var(--clr-violet);
+  }
 }

@@ -5,8 +5,8 @@ import type { PostsType } from '@posts/types';
 import Head from 'next/head';
 
 import { QUANTITY } from '@common/const';
-import { Pagination } from '@common/ui';
-import { PostsFilter, PostsList } from '@posts/components';
+
+import { PostsFilter, PostsList, Pagination } from '@posts/components';
 import { PostsService } from '@posts/services';
 
 import styles from './page.module.scss';

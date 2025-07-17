@@ -8,14 +8,21 @@
   color: var(--clr-violet);
 }
 
+.paginationItemArrow:has(+ .paginationItemActive),
+.paginationItemActive + .paginationItemArrow {
+  pointer-events: none;
+}
+
 .paginationItem, .paginationItemActive {
   padding-inline: 10px;
 }
 
-.paginationItem:hover {
-  color: var(--clr-cyan)
+.paginationItemActive,
+.paginationItem:hover,
+.paginationItemArrow:hover {
+    color: var(--clr-blue)
 }
 
-.paginationItemActive {
-  color: var(--clr-blue);
-}
+
+
+

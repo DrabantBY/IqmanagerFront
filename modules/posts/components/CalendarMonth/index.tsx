@@ -1,9 +1,7 @@
 import type { ChangeEvent } from 'react';
-
 import { memo, useState } from 'react';
 
 import { WEEK_DAYS } from '@common/const';
-
 import { formatDate } from '@common/utils';
 
 import { CalendarDay } from '@posts/components';
@@ -15,28 +13,35 @@ import styles from './styles.module.scss';
 
 type CalendarMonthPropsType = {
   name: string;
-  date?: Date;
+  date: Date;
+  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
   header?: boolean;
 };
 
 export const CalendarMonth = memo(
-  ({ name, date = new Date(), header = false }: CalendarMonthPropsType) => {
+  ({ name, date, onChange, header = false }: CalendarMonthPropsType) => {
     const [currentDate, setCurrentDate] = useState<Date>(date);
 
     const setPrevMonth = () => {
       setCurrentDate(
-        (prevDate) => new Date(prevDate.setMonth(prevDate.getMonth() - 1)),
+        (prevDate) =>
+          new Date(
+            prevDate.getFullYear(),
+            prevDate.getMonth() - 1,
+            prevDate.getDate(),
+          ),
       );
     };
 
     const setNextMonth = () => {
       setCurrentDate(
-        (prevDate) => new Date(prevDate.setMonth(prevDate.getMonth() + 1)),
+        (prevDate) =>
+          new Date(
+            prevDate.getFullYear(),
+            prevDate.getMonth() + 1,
+            prevDate.getDate(),
+          ),
       );
-    };
-
-    const onChangeDay = (e: ChangeEvent<HTMLInputElement>) => {
-      setCurrentDate(new Date(e.target.value));
     };
 
     const amountDays = new Date(
@@ -92,11 +97,17 @@ export const CalendarMonth = memo(
           )}
 
           {Array.from({ length: amountDays }, (_, i) => {
-            const value = `${new Date(
+            const value = new Date(
               currentDate.getFullYear(),
               currentDate.getMonth(),
               i + 1,
-            )}`;
+            ).toISOString();
+
+            const current = new Date(
+              date.getFullYear(),
+              date.getMonth(),
+              date.getDate(),
+            ).toISOString();
 
             return (
               <CalendarDay
@@ -104,7 +115,8 @@ export const CalendarMonth = memo(
                 label={i + 1}
                 name={name}
                 value={value}
-                onChange={onChangeDay}
+                onChange={onChange}
+                checked={value === current}
               />
             );
           })}

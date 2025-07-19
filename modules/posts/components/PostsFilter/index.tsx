@@ -1,30 +1,48 @@
 import {
   MIN_PRICE,
   MAX_PRICE,
-  STEP_PRICE,
   MIN_TIME,
   MAX_TIME,
   STEP_TIME,
 } from '@common/const';
 
+import { usePostsFilter } from '@posts/hooks';
+
 import { RangeInput, CalendarMonth, TextInput } from '@posts/components';
 
 import styles from './styles.module.scss';
 
-export const PostsFilter = () => {
+type PostsFilterPropsType = {
+  query: Record<string, string | string[] | undefined>;
+};
+
+export const PostsFilter = ({ query }: PostsFilterPropsType) => {
+  const { formValue, setFormValue, submitFormValue } = usePostsFilter(query);
+
   return (
     <section className={styles.filterSection}>
       <h2 className={styles.filterTitle}>Фильтры</h2>
 
-      <form className={styles.filterForm} name="posts-filter">
-        <fieldset name="search">
-          <TextInput type="text" name="postSearch" placeholder="Найти" />
+      <form className={styles.filterForm} onSubmit={submitFormValue}>
+        <fieldset>
+          <TextInput
+            type="text"
+            name="search"
+            placeholder="Найти"
+            value={formValue.search}
+            onInput={setFormValue}
+          />
         </fieldset>
 
         <hr />
 
-        <fieldset name="date">
-          <CalendarMonth header name="postDate" />
+        <fieldset>
+          <CalendarMonth
+            header
+            name="date"
+            date={formValue.date ? new Date(formValue.date) : new Date()}
+            onChange={setFormValue}
+          />
         </fieldset>
 
         <hr />
@@ -36,8 +54,11 @@ export const PostsFilter = () => {
             min={MIN_TIME}
             max={MAX_TIME}
             step={STEP_TIME}
-            nameMin="postMinTime"
-            nameMax="postMaxTime"
+            nameMin="minTime"
+            nameMax="maxTime"
+            minValue={formValue.minTime as number}
+            maxValue={formValue.maxTime as number}
+            onInput={setFormValue}
             timeFormat
           />
         </fieldset>
@@ -47,12 +68,24 @@ export const PostsFilter = () => {
         <fieldset name="price">
           <legend className={styles.filterSubtitle}>Стоимость</legend>
 
-          <RangeInput
+          <TextInput
+            type="number"
+            name="min"
+            placeholder="От"
+            value={formValue.min}
+            onInput={setFormValue}
             min={MIN_PRICE}
             max={MAX_PRICE}
-            step={STEP_PRICE}
-            nameMin="postMinPrice"
-            nameMax="postMaxPrice"
+          />
+
+          <TextInput
+            type="number"
+            name="max"
+            placeholder="До"
+            value={formValue.max}
+            onInput={setFormValue}
+            min={MIN_PRICE}
+            max={MAX_PRICE}
           />
         </fieldset>
 

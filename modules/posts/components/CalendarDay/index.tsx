@@ -9,6 +9,7 @@ type CalendarDayPropsType = {
   name: string;
   value: string;
   onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  checked: boolean;
 };
 
 export const CalendarDay = memo(({ label, ...other }: CalendarDayPropsType) => {

@@ -35,6 +35,16 @@
     border-top: 1px solid;
     color: rgb(15, 24, 167, 0.4);
   }
+
+  fieldset[name='price'] {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+
+    & > input {
+      font-size: 12px;
+    }
+  }
 }
 
 .filterBtnSubmit {

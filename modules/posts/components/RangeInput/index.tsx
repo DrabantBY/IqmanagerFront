@@ -1,6 +1,6 @@
 import type { ChangeEvent } from 'react';
 
-import { memo, useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef } from 'react';
 
 import { formatNumber, formatTime } from '@common/utils';
 
@@ -12,8 +12,9 @@ type RangeInputPropsType = {
   step: number;
   nameMin: string;
   nameMax: string;
-  currentMin?: number;
-  currentMax?: number;
+  onInput: (e: ChangeEvent<HTMLInputElement>) => void;
+  minValue?: number;
+  maxValue?: number;
   timeFormat?: boolean;
 };
 
@@ -24,13 +25,11 @@ export const RangeInput = memo(
     step,
     nameMin,
     nameMax,
-    currentMin = min,
-    currentMax = max,
+    onInput,
+    minValue = min,
+    maxValue = max,
     timeFormat = false,
   }: RangeInputPropsType) => {
-    const [minValue, setMinValue] = useState(currentMin);
-    const [maxValue, setMaxValue] = useState(currentMax);
-
     const rangeRef = useRef<null | HTMLInputElement>(null);
 
     useEffect(() => {
@@ -42,14 +41,6 @@ export const RangeInput = memo(
         rangeRef.current.style.setProperty('--max-range', maxRange);
       }
     }, [minValue, maxValue, max]);
-
-    const onInputMinValue = (e: ChangeEvent<HTMLInputElement>): void => {
-      setMinValue(e.target.valueAsNumber);
-    };
-
-    const onInputMaxValue = (e: ChangeEvent<HTMLInputElement>): void => {
-      setMaxValue(e.target.valueAsNumber);
-    };
 
     return (
       <div className={styles.rangeShell}>
@@ -70,7 +61,7 @@ export const RangeInput = memo(
           name={nameMin}
           type="range"
           value={minValue}
-          onInput={onInputMinValue}
+          onInput={onInput}
           min={min}
           max={max}
           step={step}
@@ -81,7 +72,7 @@ export const RangeInput = memo(
           name={nameMax}
           type="range"
           value={maxValue}
-          onInput={onInputMaxValue}
+          onInput={onInput}
           min={min}
           max={max}
           step={step}

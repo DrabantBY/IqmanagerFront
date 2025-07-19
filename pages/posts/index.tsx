@@ -11,6 +11,10 @@ import { PostsService } from '@posts/services';
 
 import styles from './page.module.scss';
 
+//refactor error container (empty page)
+import ErrorContainer from 'components/UI/Errors/ErrorContainer';
+import { SearchIcon } from '@heroicons/react/outline';
+
 type PostsPagePropsType = {
   query: Record<string, string | string[] | undefined>;
   list: PostsType.List;
@@ -43,13 +47,25 @@ const PostsPage = ({
       </Head>
 
       <div className={`${styles.postsShell} __container`}>
-        <PostsFilter />
-        <PostsList list={list} breadcrumbs={breadcrumbs} />
-        <Pagination
-          length={Math.ceil(list.totalCount / QUANTITY)}
-          query={query}
-          pathname="/posts"
-        />
+        <PostsFilter query={query} />
+
+        {list.posts.length > 0 ? (
+          <>
+            <PostsList list={list} breadcrumbs={breadcrumbs} />
+            <Pagination
+              length={Math.ceil(list.totalCount / QUANTITY)}
+              query={query}
+              pathname="/posts"
+            />
+          </>
+        ) : (
+          <ErrorContainer
+            title="По вашему запросу ничего не найдено"
+            icon={<SearchIcon />}
+          >
+            <h2 className="title">Попробуйте изменить параметры поиска</h2>
+          </ErrorContainer>
+        )}
       </div>
     </>
   );

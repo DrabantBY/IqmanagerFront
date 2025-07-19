@@ -9,8 +9,9 @@
   border-radius: 20px;
 
   &:focus {
-    caret-color: var(--clr-blue);
-    border-color: var(--clr-blue);
+    color: var(--clr-blue);
+    caret-color: currentColor;
+    border-color: currentColor;
   }
 
   &::placeholder {

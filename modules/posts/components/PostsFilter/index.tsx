@@ -7,7 +7,7 @@ import {
   STEP_TIME,
 } from '@common/const';
 
-import { RangeInput } from '@posts/components';
+import { RangeInput, CalendarMonth, TextInput } from '@posts/components';
 
 import styles from './styles.module.scss';
 
@@ -18,16 +18,14 @@ export const PostsFilter = () => {
 
       <form className={styles.filterForm} name="posts-filter">
         <fieldset name="search">
-          <input
-            className={styles.filterSearch}
-            type="text"
-            placeholder="Найти"
-          />
+          <TextInput type="text" name="postSearch" placeholder="Найти" />
         </fieldset>
 
         <hr />
 
-        <fieldset name="date">тут кастомный календарь</fieldset>
+        <fieldset name="date">
+          <CalendarMonth header name="postDate" />
+        </fieldset>
 
         <hr />
 
@@ -38,8 +36,8 @@ export const PostsFilter = () => {
             min={MIN_TIME}
             max={MAX_TIME}
             step={STEP_TIME}
-            nameMin="minTime"
-            nameMax="maxTime"
+            nameMin="postMinTime"
+            nameMax="postMaxTime"
             timeFormat
           />
         </fieldset>
@@ -53,8 +51,8 @@ export const PostsFilter = () => {
             min={MIN_PRICE}
             max={MAX_PRICE}
             step={STEP_PRICE}
-            nameMin="minPrice"
-            nameMax="maxPrice"
+            nameMin="postMinPrice"
+            nameMax="postMaxPrice"
           />
         </fieldset>
 

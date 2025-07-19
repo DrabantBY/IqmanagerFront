@@ -13,16 +13,13 @@
   pointer-events: none;
 }
 
-.paginationItem, .paginationItemActive {
+.paginationItem,
+.paginationItemActive {
   padding-inline: 10px;
 }
 
 .paginationItemActive,
 .paginationItem:hover,
 .paginationItemArrow:hover {
-    color: var(--clr-blue)
+  color: var(--clr-blue);
 }
-
-
-
-

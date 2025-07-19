@@ -1,5 +1,6 @@
-export const formatNumber = (price: number, locale = 'ru-RU'): string => {
-  const formatter = new Intl.NumberFormat(locale);
+import { DEFAULT_LOCALE } from '@common/const';
 
-  return formatter.format(price);
-};
+export const formatNumber = (
+  price: number,
+  locale: string = DEFAULT_LOCALE,
+): string => new Intl.NumberFormat(locale).format(price);

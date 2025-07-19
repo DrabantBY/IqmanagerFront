@@ -47,41 +47,32 @@
     @apply py-[19px] px-[60px] rounded-iqXL bg-iqGradient disabled:bg-none disabled:bg-white disabled:text-iqGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-colors;
   }
 
-  /* button,
-  button[type='button'].btn-secondary {
-    @apply relative py-[8px] px-[24px] rounded-iqM bg-iqBlueColor  disabled:bg-none disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-all overflow-hidden;
-  }
-
-  button,
-  button[type='submit'].btn-secondary {
-    @apply relative py-[8px] px-[24px] rounded-iqM bg-iqBlueColor disabled:bg-none  disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-all overflow-hidden;
-  } */
 
   .textArea {
     @apply w-full border-2 rounded border-iqGradientColor focus-within:border-iqDarkGradientColor focus-within:border-2 focus-visible:border-iqDarkGradientColor focus-visible:border-2;
   }
 
-  button,
+
   button[type='button'].btn-white {
     @apply py-[8px] px-[24px] rounded-iqM text-iqAccentColor bg-iqBlueColor hover:bg-iqAccentColor hover:text-iqBlueColor disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-colors;
   }
 
-  button,
+
   button[type='submit'].btn-white {
     @apply py-[8px] px-[24px] rounded-iqM text-iqAccentColor bg-iqBlueColor hover:bg-iqAccentColor hover:text-iqBlueColor  disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-colors;
   }
 
-  button,
+
   button[type='submit'].btn-white {
     @apply py-[8px] px-[24px] rounded-iqM text-iqAccentColor bg-iqBlueColor hover:bg-iqAccentColor hover:text-iqBlueColor  disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none border-0 xl:text-lg sm:text-sm font-bold text-center transition-colors;
   }
 
-  button,
+
   button[type='submit'].btn-error {
     @apply py-[8px] px-[24px] rounded-iqM bg-transparent group-hover:bg-transparent group-hover:outline-iqRed  disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none text-center transition-colors;
   }
 
-  button,
+
   button[type='button'].btn-error {
     @apply py-[8px] px-[24px] rounded-iqM bg-transparent group-hover:bg-transparent group-hover:outline-iqRed  disabled:bg-iqGray disabled:text-iqDarkGray disabled:pointer-events-none text-center transition-colors;
   }
@@ -183,10 +174,6 @@ input::-webkit-inner-spin-button {
   background: #1b0b3b;
 }
 
-/* Firefox
-input[type='number'] {
-  -moz-appearance: textfield;
-} */
 
 html {
   height: 100%;
@@ -403,4 +390,50 @@ select[multiple] option:hover {
   --clr-violet: #92a2ff;
   --clr-cyan: #b2bdff;
   --clr-dark: #ebefff;
+}
+
+
+input {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  border: none;
+  outline: none;
+  background-color: transparent;
+}
+
+input::placeholder {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+
+}
+
+input[type="range"] {
+  appearance: none;
+  background-color: transparent;
+  cursor: pointer;
+
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+}
+
+button {
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  color: inherit;
+  border: none;
+  outline: none;
+  background: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }

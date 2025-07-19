@@ -7,4 +7,4 @@ export const MIN_PRICE = 0;
 export const STEP_PRICE = 100000;
 export const MAX_TIME = 1440;
 export const MIN_TIME = 0;
-export const STEP_TIME = 10;
+export const STEP_TIME = 5;

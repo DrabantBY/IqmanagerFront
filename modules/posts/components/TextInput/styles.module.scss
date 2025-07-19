@@ -1,0 +1,19 @@
+.textInput {
+  line-height: 1;
+  inline-size: 100%;
+  block-size: 28px;
+  padding-inline-start: 10px;
+  font-size: 14px;
+  color: var(--clr-violet);
+  border: 1px solid currentColor;
+  border-radius: 20px;
+
+  &:focus {
+    caret-color: var(--clr-blue);
+    border-color: var(--clr-blue);
+  }
+
+  &::placeholder {
+    color: currentColor;
+  }
+}

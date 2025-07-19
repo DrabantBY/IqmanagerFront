@@ -13,6 +13,13 @@
   color: var(--clr-blue);
 }
 
+.filterSubtitle {
+  font-size: 20px;
+  font-weight: 500;
+  margin-block-end: 20px;
+  color: var(--clr-blue);
+}
+
 .filterForm {
   padding-block: 40px;
   padding-inline-start: 45px;
@@ -30,58 +37,7 @@
   }
 }
 
-.filterSubtitle {
-  font-size: 20px;
-  font-weight: 500;
-  margin-block-end: 20px;
-  color: var(--clr-blue);
-}
-
-.filterSearch {
-  font-family: inherit;
-  //font-size: inherit;
-  font-weight: inherit;
-  color: inherit;
-  //border: none;
-  outline: none;
-  background-color: transparent;
-
-  &::placeholder {
-    font-family: inherit;
-    font-size: inherit;
-    font-weight: inherit;
-    line-height: inherit;
-    color: inherit;
-  }
-
-  line-height: 1;
-  inline-size: 100%;
-  block-size: 28px;
-  padding-inline-start: 10px;
-  font-size: 14px;
-  border: 1px solid currentColor;
-  border-radius: 20px;
-
-  &:focus {
-    border-color: var(--clr-blue);
-    caret-color: var(--clr-blue);
-  }
-}
-
 .filterBtnSubmit {
-  font-family: inherit;
-  font-weight: inherit;
-  //font-size: inherit;
-  //color: inherit;
-  border: none;
-  outline: none;
-  background: none;
-  cursor: pointer;
-
-  &:disabled {
-    cursor: not-allowed;
-  }
-
   display: block;
   block-size: 34px;
   inline-size: 100%;

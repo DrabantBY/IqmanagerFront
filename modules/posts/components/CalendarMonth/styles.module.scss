@@ -1,0 +1,29 @@
+.calendarHeader {
+  display: grid;
+  grid-template-columns: repeat(3, auto) 1fr;
+  gap: 4px;
+  margin-block-end: 30px;
+  font-weight: 600;
+  color: var(--clr-blue);
+  text-transform: capitalize;
+  text-align: right;
+}
+
+.calendarAction {
+  &:hover {
+    color: var(--clr-violet);
+  }
+}
+
+.calendarWeekDays {
+  margin-block-end: 6px;
+  color: var(--clr-blue);
+}
+
+.calendarWeekDays,
+.calendarMonthDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  place-items: center;
+  font-weight: 500;
+}

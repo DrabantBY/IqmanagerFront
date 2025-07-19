@@ -1,7 +1,9 @@
+import { DEFAULT_CURRENCY, DEFAULT_LOCALE } from '@common/const';
+
 export const formatCurrency = (
   price: number,
-  currency = 'RUB',
-  locale = 'ru-RU',
+  currency: string = DEFAULT_CURRENCY,
+  locale: string = DEFAULT_LOCALE,
 ): string => {
   const options: Intl.NumberFormatOptions = {
     style: 'currency',
@@ -11,7 +13,5 @@ export const formatCurrency = (
     maximumFractionDigits: 0,
   };
 
-  const formatter = new Intl.NumberFormat(locale, options);
-
-  return formatter.format(price);
+  return new Intl.NumberFormat(locale, options).format(price);
 };

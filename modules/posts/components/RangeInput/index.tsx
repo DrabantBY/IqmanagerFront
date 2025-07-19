@@ -1,4 +1,6 @@
-import { ChangeEvent, memo, useEffect, useRef, useState } from 'react';
+import type { ChangeEvent } from 'react';
+
+import { memo, useEffect, useRef, useState } from 'react';
 
 import { formatNumber, formatTime } from '@common/utils';
 
@@ -15,7 +17,6 @@ type RangeInputPropsType = {
   timeFormat?: boolean;
 };
 
-// eslint-disable-next-line react/display-name
 export const RangeInput = memo(
   ({
     min,

@@ -5,6 +5,7 @@ import type { BreadcrumbsType } from '@common/types';
 import Head from 'next/head';
 
 import { Breadcrumbs } from '@common/ui';
+import { useResizeObserver } from '@common/hooks';
 
 import { CategoriesMenu, CategoriesSubmenu } from '@categories/components';
 
@@ -43,6 +44,8 @@ const SubcategoriesPage = ({
   submenu,
   breadcrumbs,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+  const isMobile = useResizeObserver();
+
   return (
     <>
       <Head>
@@ -50,16 +53,17 @@ const SubcategoriesPage = ({
       </Head>
 
       <div className={`${styles.categoryShell} __container`}>
-        <CategoriesMenu menu={menu} activeId={activeId} />
+        <CategoriesMenu menu={menu} activeId={activeId} mobile={isMobile} />
         <div>
           <div className={styles.categoryHeader}>
-            <Breadcrumbs links={breadcrumbs.links} />
+            <Breadcrumbs links={breadcrumbs.links} mobile={isMobile} />
           </div>
 
           <CategoriesSubmenu
             submenu={submenu}
             title={breadcrumbs.title}
             path={breadcrumbs.path}
+            mobile={isMobile}
           />
         </div>
       </div>

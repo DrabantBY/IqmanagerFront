@@ -3,30 +3,35 @@ import Link from 'next/link';
 import styles from './styles.module.scss';
 
 type BreadcrumbsPropsType = {
-  root?: string;
   links: { label: string; href: string }[];
+  root?: string;
+  mobile?: boolean;
 };
 
 export const Breadcrumbs = ({
-  root = '/categories',
   links,
+  root = '/categories',
+  mobile = false,
 }: BreadcrumbsPropsType) => {
+  const routes = mobile
+    ? [
+        {
+          label: 'Назад',
+          href: links.at(-2)?.href ?? '',
+        },
+      ]
+    : links;
+
   return (
     <div className={styles.breadcrumbsShell}>
-      <ul
-        className={
-          links.length === 1
-            ? styles.breadcrumbsList
-            : styles.breadcrumbsMarkerList
-        }
-      >
-        {links.map(({ label, href }, index) => {
+      <ul className={styles.breadcrumbsList}>
+        {routes.map(({ label, href }, index) => {
           const link = `${root}${href}`;
 
           return (
             <li key={index}>
               <Link href={link}>
-                {index === links.length - 1 ? label : `${label} /`}
+                {index === routes.length - 1 ? label : `${label} /`}
               </Link>
             </li>
           );

@@ -8,16 +8,20 @@ type CategoriesSubmenuProps = {
   submenu: CategoriesType.Menu[];
   title: string;
   path: string;
+  mobile?: boolean;
 };
 
 export const CategoriesSubmenu = ({
   submenu,
   title,
   path,
+  mobile = false,
 }: CategoriesSubmenuProps) => {
   return (
     <section className={styles.submenuSection}>
-      <h2 className={styles.submenuTitle}>{title}</h2>
+      <h2 className={styles.submenuTitle}>
+        {mobile ? title.split(' / ').at(-1) : title}
+      </h2>
 
       <ul className={styles.submenuList}>
         {submenu.map(({ id, categoryNames, itsEnd }) => {

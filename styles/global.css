@@ -392,6 +392,19 @@ select[multiple] option:hover {
   --clr-dark: #ebefff;
 }
 
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+div[class*='__container'] {
+  max-inline-size: 1440px;
+  padding-inline: 20px;
+  margin-inline: auto;
+
+  @media screen and (min-width: 1440px) {
+    padding-inline: 50px;
+  }
+}
 
 input {
   font-family: inherit;

@@ -6,6 +6,7 @@ import Head from 'next/head';
 
 import { QUANTITY } from '@common/const';
 import { Breadcrumbs } from '@common/ui';
+import { useResizeObserver } from '@common/hooks';
 
 import { PostsFilter, PostsList, Pagination, Sorting } from '@posts/components';
 import { PostsService } from '@posts/services';
@@ -41,6 +42,8 @@ const PostsPage = ({
   list,
   breadcrumbs,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+  const isMobile = useResizeObserver();
+
   return (
     <>
       <Head>

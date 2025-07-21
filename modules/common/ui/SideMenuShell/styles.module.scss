@@ -1,0 +1,45 @@
+.menuDialog {
+  block-size: 100vh;
+  max-block-size: 100vh;
+  color: var(--clr-blue);
+  background-color: var(--clr-dark);
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  transform: translateX(-100%);
+  transition:
+    transform 0.2s,
+    display 0.2s,
+    overlay 0.2s;
+  transition-behavior: allow-discrete;
+  scrollbar-width: none;
+
+  &[open] {
+    transform: translateX(0);
+
+    @starting-style {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+.menuDialogContent {
+  block-size: 100%;
+  padding-block: 30px;
+  padding-inline-start: 20px;
+  padding-inline-end: 30px;
+}
+
+.menuDialogTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: 40px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.menuDialogClose {
+  &:hover {
+    color: var(--clr-violet);
+  }
+}

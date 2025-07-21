@@ -1,6 +1,7 @@
 import type { PostsType } from '@posts/types';
 
 import Image from 'next/image';
+import Link from 'next/link';
 
 import { formatCurrency } from '@common/utils';
 
@@ -12,9 +13,9 @@ import placeholder from 'public/assets/redesigned/categories/placeholder-post.jp
 
 import styles from './styles.module.scss';
 
-import { useOpenOrderUI } from 'hooks/useOpenOrderUI';
-import { useSelector } from 'react-redux';
-import { AppState } from 'store/store';
+// import { useOpenOrderUI } from 'hooks/useOpenOrderUI';
+// import { useSelector } from 'react-redux';
+// import { AppState } from 'store/store';
 // import { useLikeButton } from 'hooks/userActions/useLikeButton';
 
 type PostsItemPropsType = {
@@ -22,10 +23,10 @@ type PostsItemPropsType = {
 };
 
 export const PostsItem = ({ post }: PostsItemPropsType) => {
-  const openOrder = useOpenOrderUI();
-  const { basketIds, role, favoritesIds } = useSelector(
-    (s: AppState) => s.header.data,
-  );
+  // const openOrder = useOpenOrderUI();
+  // const { basketIds, role, favoritesIds } = useSelector(
+  //   (s: AppState) => s.header.data,
+  // );
 
   // const { handleLikeClick } = useLikeButton();
   // const postInFavorites =
@@ -81,15 +82,19 @@ export const PostsItem = ({ post }: PostsItemPropsType) => {
           {formatCurrency(post.price, post.currency)}
         </span>
 
-        <button
-          className={styles.postItemLink}
-          disabled={role === 'ROLE_USER' && basketIds.includes(post.id)}
-          onClick={() => openOrder(post.id)}
-        >
-          {role === 'ROLE_USER' && basketIds.includes(post.id)
-            ? 'приглашен'
-            : 'пригласить'}
-        </button>
+        <Link className={styles.postItemLink} href={`/post/${post.id}`}>
+          подробнее
+        </Link>
+
+        {/*<button*/}
+        {/*  className={styles.postItemLink}*/}
+        {/*  disabled={role === 'ROLE_USER' && basketIds.includes(post.id)}*/}
+        {/*  onClick={() => openOrder(post.id)}*/}
+        {/*>*/}
+        {/*  {role === 'ROLE_USER' && basketIds.includes(post.id)*/}
+        {/*    ? 'приглашен'*/}
+        {/*    : 'пригласить'}*/}
+        {/*</button>*/}
       </div>
     </li>
   );

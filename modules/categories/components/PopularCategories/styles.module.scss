@@ -1,3 +1,5 @@
+@use 'styles/variables' as vars;
+
 .popularSection {
   color: var(--clr-violet);
 }
@@ -12,10 +14,10 @@
 
 .popularList {
   display: grid;
-  column-gap: 10px;
   row-gap: 18px;
 
-  @media screen and (min-width: 768px) {
+  @media screen and (min-width: vars.$sm) {
     grid-template-columns: repeat(2, 1fr);
+    column-gap: 10px;
   }
 }

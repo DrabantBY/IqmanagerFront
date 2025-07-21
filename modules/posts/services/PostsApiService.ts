@@ -16,6 +16,7 @@ export class PostsApiService extends BreadcrumbsApiService {
     queryParams.c ??= COUNTRY;
     queryParams.r ??= REGION;
     queryParams.city ??= CITY;
+    queryParams.order ??= 'price,asc';
 
     const searchParams = new URLSearchParams(queryParams);
 

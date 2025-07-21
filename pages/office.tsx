@@ -72,17 +72,20 @@ const Office = ({ isCalendar }: OfficeProps) => {
     <>
       <Head>
         <meta name="description" content={t('seoDesc')} />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
         {isCalendar ? (
-            <>
-              <title>IQКалендарь</title>
-              <meta name="apple-mobile-web-app-title" content="IQКалендарь" />
-            </>
-          ) : (
-            <>
-              <title>Личный кабинет | IQManager</title>
-              <meta name="apple-mobile-web-app-title" content="Личный кабинет | IQManager" />
-            </>
+          <>
+            <title>IQКалендарь</title>
+            <meta name="mobile-web-app-title" content="IQКалендарь" />
+          </>
+        ) : (
+          <>
+            <title>Личный кабинет | IQManager</title>
+            <meta
+              name="mobile-web-app-title"
+              content="Личный кабинет | IQManager"
+            />
+          </>
         )}
       </Head>
 

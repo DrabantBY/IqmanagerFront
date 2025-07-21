@@ -25,7 +25,7 @@ export const PopularCategory = ({ category }: PopularCategoryPropsType) => {
           className={styles.popularItemImage}
           src={placeholder}
           alt="popular category picture"
-          fill={true}
+          fill
           sizes="200px"
         />
       </figure>

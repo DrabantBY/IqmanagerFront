@@ -14,7 +14,6 @@ import { useDispatch } from 'react-redux';
 import { toggleModalOn } from 'store/Modal/modalSlice';
 import { useDeviceDetect } from 'hooks/useDeviceDetect';
 
-
 const DynamicRightMenuButtons = dynamic(() => import('./RightMenuButtons'), {
   ssr: false,
 });
@@ -48,7 +47,13 @@ const MobileHeader = () => {
         href="/"
         className="flex w-[150px] h-[130px] shrink-0 items-center p-0 relative hover:scale-105 transition-transform duration-200"
       >
-        <Image priority alt="iqmanager logo" layout="fill" src="/assets/redesigned/logo/logo.png" />
+        <Image
+          priority
+          alt="iqmanager logo"
+          fill
+          src="/assets/redesigned/logo/logo.png"
+          sizes="150px"
+        />
       </Link>
 
       <div className="flex">
@@ -81,7 +86,7 @@ const MobileHeader = () => {
             className={clsx(
               'w-[206px] h-[35px] cursor-pointer transition-all duration-200',
               'bg-iqGreenColor flex justify-center items-center rounded-iqXL',
-              'hover:bg-iqBlueColor hover:text-iqAccentColor'
+              'hover:bg-iqBlueColor hover:text-iqAccentColor',
             )}
           >
             решите за меня :)

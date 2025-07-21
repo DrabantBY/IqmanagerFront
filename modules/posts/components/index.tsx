@@ -6,3 +6,4 @@ export * from './RangeInput';
 export * from './CalendarMonth';
 export * from './CalendarDay';
 export * from './TextInput';
+export * from './Sorting';

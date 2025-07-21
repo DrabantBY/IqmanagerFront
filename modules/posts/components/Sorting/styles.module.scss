@@ -1,0 +1,15 @@
+.sortingList {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 50px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--clr-blue);
+}
+
+.sortingItem > a {
+  &:hover {
+    color: var(--clr-violet) !important;
+  }
+}

@@ -4,6 +4,8 @@ import type { BreadcrumbsType } from '@common/types';
 
 import Head from 'next/head';
 
+import { Breadcrumbs } from '@common/ui';
+
 import { CategoriesMenu, CategoriesSubmenu } from '@categories/components';
 
 import { CategoriesService } from '@categories/services';
@@ -49,7 +51,17 @@ const SubcategoriesPage = ({
 
       <div className={`${styles.categoryShell} __container`}>
         <CategoriesMenu menu={menu} activeId={activeId} />
-        <CategoriesSubmenu submenu={submenu} breadcrumbs={breadcrumbs} />
+        <div>
+          <div className={styles.categoryHeader}>
+            <Breadcrumbs links={breadcrumbs.links} />
+          </div>
+
+          <CategoriesSubmenu
+            submenu={submenu}
+            title={breadcrumbs.title}
+            path={breadcrumbs.path}
+          />
+        </div>
       </div>
     </>
   );

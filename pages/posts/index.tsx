@@ -5,8 +5,9 @@ import type { PostsType } from '@posts/types';
 import Head from 'next/head';
 
 import { QUANTITY } from '@common/const';
+import { Breadcrumbs } from '@common/ui';
 
-import { PostsFilter, PostsList, Pagination } from '@posts/components';
+import { PostsFilter, PostsList, Pagination, Sorting } from '@posts/components';
 import { PostsService } from '@posts/services';
 
 import styles from './page.module.scss';
@@ -51,7 +52,18 @@ const PostsPage = ({
 
         {list.posts.length > 0 ? (
           <>
-            <PostsList list={list} breadcrumbs={breadcrumbs} />
+            <div>
+              <div className={styles.postsHeader}>
+                <Breadcrumbs
+                  links={[
+                    { label: 'Все категории', href: '' },
+                    ...breadcrumbs.links,
+                  ]}
+                />
+                <Sorting pathname="/posts" query={query} />
+              </div>
+              <PostsList list={list} />
+            </div>
             <Pagination
               length={Math.ceil(list.totalCount / QUANTITY)}
               query={query}

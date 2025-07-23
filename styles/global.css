@@ -370,6 +370,7 @@ select[multiple] option:hover {
 
 :root {
   box-sizing: border-box;
+  scrollbar-gutter: stable;
 
   --clr-white: #ffffff;
   --clr-green: #b6e01e;
@@ -403,11 +404,13 @@ body {
 
 body {
   scroll-behavior: smooth;
+
 }
 
 
 body:has(dialog[open]) {
   overflow: hidden;
+
 }
 
 div[class*='__container'] {

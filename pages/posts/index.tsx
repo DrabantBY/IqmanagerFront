@@ -3,6 +3,7 @@ import type { BreadcrumbsType } from '@common/types';
 import type { PostsType } from '@posts/types';
 
 import Head from 'next/head';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 
 import { QUANTITY } from '@common/const';
 import { Breadcrumbs } from '@common/ui';
@@ -30,6 +31,14 @@ export const getServerSideProps = (async ({ query }) => {
 
   return {
     props: {
+      ...(await serverSideTranslations('ru', [
+        'common',
+        'header',
+        'footer',
+        'modals',
+        'sidebar',
+        'categories',
+      ])),
       query,
       list,
       breadcrumbs,

@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react';
-
 import Link from 'next/link';
 
 import { SideMenuShell } from '@common/ui';
@@ -21,36 +19,39 @@ export const MobileMenu = ({ handler }: MobileMenuPropsType) => {
           <MenuSvg width={25} height={25} />
         </button>
       )}
-      closeBtn={(onClick: () => void): ReactNode => (
-        <button
-          className={styles.openRequestBtn}
-          type="button"
-          onClick={() => {
-            onClick();
-            handler();
-          }}
-        >
-          решите за меня :)
-        </button>
-      )}
     >
-      <nav>
-        <ul className={styles.menuList}>
-          <li>
-            <Link href="/categories">Каталог</Link>
-          </li>
+      {(closeMenu) => (
+        <>
+          <nav>
+            <ul className={styles.menuList}>
+              <li onClick={closeMenu}>
+                <Link href="/categories">Каталог</Link>
+              </li>
 
-          <hr />
-          <li>
-            <Link href="/project-history">О нас</Link>
-          </li>
+              <hr />
+              <li onClick={closeMenu}>
+                <Link href="/project-history">О нас</Link>
+              </li>
 
-          <hr />
-          <li>
-            <Link href="/contacts">Контакты</Link>
-          </li>
-        </ul>
-      </nav>
+              <hr />
+              <li onClick={closeMenu}>
+                <Link href="/contacts">Контакты</Link>
+              </li>
+            </ul>
+          </nav>
+
+          <button
+            className={styles.openRequestBtn}
+            type="button"
+            onClick={() => {
+              handler();
+              closeMenu();
+            }}
+          >
+            решите за меня :)
+          </button>
+        </>
+      )}
     </SideMenuShell>
   );
 };

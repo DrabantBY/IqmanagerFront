@@ -28,7 +28,6 @@ export const PostsFilter = ({
   if (mobile) {
     return (
       <SideMenuShell
-        propagation
         title="Фильтры"
         openBtn={(openMenu) => (
           <button
@@ -40,76 +39,93 @@ export const PostsFilter = ({
           </button>
         )}
       >
-        <form className={styles.filterForm} onSubmit={submitFormValue}>
-          <fieldset>
-            <TextInput
-              type="text"
-              name="search"
-              placeholder="Найти"
-              value={formValue.search}
-              onInput={setFormValue}
-            />
-          </fieldset>
+        {(closeMenu) => (
+          <form className={styles.filterForm} onSubmit={submitFormValue}>
+            <fieldset>
+              <TextInput
+                type="text"
+                name="search"
+                placeholder="Найти"
+                value={formValue.search}
+                onInput={setFormValue}
+              />
+            </fieldset>
 
-          <hr />
+            <hr />
 
-          <fieldset>
-            <CalendarMonth
-              header
-              name="date"
-              date={formValue.date ? new Date(formValue.date) : new Date()}
-              onChange={setFormValue}
-            />
-          </fieldset>
+            <fieldset>
+              <CalendarMonth
+                header
+                name="date"
+                date={formValue.date ? new Date(formValue.date) : new Date()}
+                onChange={setFormValue}
+              />
+            </fieldset>
 
-          <hr />
+            <hr />
 
-          <fieldset name="time">
-            <legend className={styles.filterSubtitle}>Время</legend>
+            <fieldset name="time">
+              <legend className={styles.filterSubtitle}>Время</legend>
 
-            <RangeInput
-              min={MIN_TIME}
-              max={MAX_TIME}
-              step={STEP_TIME}
-              nameMin="minTime"
-              nameMax="maxTime"
-              minValue={formValue.minTime as number}
-              maxValue={formValue.maxTime as number}
-              onInput={setFormValue}
-              timeFormat
-            />
-          </fieldset>
+              <RangeInput
+                min={MIN_TIME}
+                max={MAX_TIME}
+                step={STEP_TIME}
+                nameMin="minTime"
+                nameMax="maxTime"
+                minValue={formValue.minTime as number}
+                maxValue={formValue.maxTime as number}
+                onInput={setFormValue}
+                timeFormat
+              />
+            </fieldset>
 
-          <hr />
+            <hr />
 
-          <fieldset name="price">
-            <legend className={styles.filterSubtitle}>Стоимость</legend>
+            <fieldset name="price">
+              <legend className={styles.filterSubtitle}>Стоимость</legend>
 
-            <TextInput
-              type="number"
-              name="min"
-              placeholder="От"
-              value={formValue.min}
-              onInput={setFormValue}
-              min={MIN_PRICE}
-              max={MAX_PRICE}
-            />
+              <TextInput
+                type="number"
+                name="min"
+                placeholder="От"
+                value={formValue.min}
+                onInput={setFormValue}
+                min={MIN_PRICE}
+                max={MAX_PRICE}
+              />
 
-            <TextInput
-              type="number"
-              name="max"
-              placeholder="До"
-              value={formValue.max}
-              onInput={setFormValue}
-              min={MIN_PRICE}
-              max={MAX_PRICE}
-            />
-          </fieldset>
+              <TextInput
+                type="number"
+                name="max"
+                placeholder="До"
+                value={formValue.max}
+                onInput={setFormValue}
+                min={MIN_PRICE}
+                max={MAX_PRICE}
+              />
 
-          <button className={styles.filterBtnSubmit} type="submit">
-            показать
-          </button>
-        </form>
+              {/*<RangeInput*/}
+              {/*  min={MIN_PRICE}*/}
+              {/*  max={MAX_PRICE}*/}
+              {/*  step={STEP_PRICE}*/}
+              {/*  nameMin="minPrice"*/}
+              {/*  nameMax="maxPrice"*/}
+              {/*  minValue={Number(formValue.min || MIN_PRICE)}*/}
+              {/*  maxValue={Number(formValue.max || MAX_PRICE)}*/}
+              {/*  onInput={setFormValue}*/}
+              {/*/>*/}
+            </fieldset>
+
+            <button
+              className={styles.filterBtnSubmit}
+              type="submit"
+              onClick={closeMenu}
+            >
+              показать
+            </button>
+          </form>
+        )}
       </SideMenuShell>
     );
   }
@@ -182,6 +198,17 @@ export const PostsFilter = ({
             min={MIN_PRICE}
             max={MAX_PRICE}
           />
+
+          {/*<RangeInput*/}
+          {/*  min={MIN_PRICE}*/}
+          {/*  max={MAX_PRICE}*/}
+          {/*  step={STEP_PRICE}*/}
+          {/*  nameMin="minPrice"*/}
+          {/*  nameMax="maxPrice"*/}
+          {/*  minValue={Number(formValue.min || MIN_PRICE)}*/}
+          {/*  maxValue={Number(formValue.max || MAX_PRICE)}*/}
+          {/*  onInput={setFormValue}*/}
+          {/*/>*/}
         </fieldset>
 
         <button className={styles.filterBtnSubmit} type="submit">

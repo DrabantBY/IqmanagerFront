@@ -144,13 +144,6 @@
 @tailwind components;
 @tailwind utilities;
 
-*,
-*::after,
-*::before {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
 
 .aspectRatioSizer {
   display: grid;
@@ -174,14 +167,6 @@ input::-webkit-inner-spin-button {
   background: #1b0b3b;
 }
 
-
-html {
-  height: 100%;
-}
-
-body {
-  height: 100%;
-}
 
 #__next {
   min-height: 100%;
@@ -384,6 +369,8 @@ select[multiple] option:hover {
 
 
 :root {
+  box-sizing: border-box;
+
   --clr-white: #ffffff;
   --clr-green: #b6e01e;
   --clr-blue: #0f18a7;
@@ -391,6 +378,33 @@ select[multiple] option:hover {
   --clr-cyan: #b2bdff;
   --clr-dark: #ebefff;
 }
+
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+  padding-block: 0;
+  padding-inline: 0;
+  margin-block: 0;
+  margin-inline: 0;
+}
+
+*::before,
+*::after {
+  font-size: inherit;
+}
+
+html,
+body {
+  block-size: 100%;
+  inline-size: 100%;
+}
+
+body {
+  scroll-behavior: smooth;
+}
+
 
 body:has(dialog[open]) {
   overflow: hidden;

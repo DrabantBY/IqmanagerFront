@@ -34,8 +34,8 @@ export const RangeInput = memo(
 
     useEffect(() => {
       if (rangeRef.current) {
-        const minRange = `${(Math.min(minValue, maxValue) / max) * 100}%`;
-        const maxRange = `${(Math.max(minValue, maxValue) / max) * 100}%`;
+        const minRange = `${(minValue / max) * 100}%`;
+        const maxRange = `${(maxValue / max) * 100}%`;
 
         rangeRef.current.style.setProperty('--min-range', minRange);
         rangeRef.current.style.setProperty('--max-range', maxRange);

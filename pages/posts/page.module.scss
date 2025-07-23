@@ -1,21 +1,38 @@
 @use 'styles/variables' as vars;
 
 .postsShell {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
   margin-block: 70px;
+}
+
+.postsMobileTitle {
+  margin-block-end: 16px;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  text-wrap: pretty;
+  color: var(--clr-blue);
+  grid-column: 1 / -1;
 
   @media screen and (min-width: vars.$md) {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 10px;
+    display: none;
   }
 }
 
 .postsHeader {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 12px;
-  margin-block-start: 8px;
-  margin-block-end: 20px;
+  margin-block-end: 28px;
+
+  @media screen and (min-width: vars.$md) {
+    flex-wrap: wrap;
+    margin-block-start: 8px;
+    margin-block-end: 20px;
+    justify-content: space-between;
+    align-self: start;
+  }
 }

@@ -1,11 +1,19 @@
+@use 'styles/variables' as vars;
+
 .paginationList {
-  grid-column: -2 / -1;
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-block-start: 60px;
   font-size: 20px;
   font-weight: 500;
   color: var(--clr-violet);
+
+  @media screen and (min-width: vars.$md) {
+    margin-block-start: 80px;
+    grid-column: -2 / -1;
+  }
 }
 
 .paginationItemArrow:has(+ .paginationItemActive),

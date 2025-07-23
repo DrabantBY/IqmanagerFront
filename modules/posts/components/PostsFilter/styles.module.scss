@@ -4,8 +4,8 @@
   font-size: 12px;
   font-weight: 500;
   margin-inline-start: -45px;
-  inline-size: 270px;
   color: var(--clr-violet);
+  grid-row: 1 / 4;
 }
 
 .filterTitle {
@@ -23,6 +23,7 @@
 }
 
 .filterForm {
+  inline-size: 270px;
   border-start-end-radius: 20px;
   border-end-end-radius: 20px;
   background-color: var(--clr-dark);
@@ -38,10 +39,15 @@
   fieldset[name='price'] {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
+    column-gap: 6px;
+    row-gap: 16px;
 
     & > input {
       font-size: 12px;
+    }
+
+    & > div {
+      grid-column: 1 / -1;
     }
   }
 
@@ -75,6 +81,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  grid-row: 2/3;
+  align-self: start;
+  margin-block-start: 5px;
   color: var(--clr-blue);
 
   &:hover {

@@ -51,23 +51,26 @@ const PostsPage = ({
       </Head>
 
       <div className={`${styles.postsShell} __container`}>
+        <h2 className={styles.postsMobileTitle}>
+          {breadcrumbs.links.at(-1)?.label}
+        </h2>
+
         <PostsFilter query={query} mobile={isMobile} />
 
         {list.posts.length > 0 ? (
           <>
-            <div>
-              <div className={styles.postsHeader}>
-                <Breadcrumbs
-                  links={[
-                    { label: 'Все категории', href: '' },
-                    ...breadcrumbs.links,
-                  ]}
-                  mobile={isMobile}
-                />
-                <Sorting pathname="/posts" query={query} />
-              </div>
-              <PostsList list={list} />
+            <div className={styles.postsHeader}>
+              <Breadcrumbs
+                links={[
+                  { label: 'Все категории', href: '' },
+                  ...breadcrumbs.links,
+                ]}
+                mobile={isMobile}
+              />
+              <Sorting pathname="/posts" query={query} mobile={isMobile} />
             </div>
+
+            <PostsList list={list} />
             <Pagination
               length={Math.ceil(list.totalCount / QUANTITY)}
               query={query}

@@ -30,9 +30,9 @@
           content: '';
           position: absolute;
           inset-inline-end: 255px;
-          inset-block-start: 25px;
+          inset-block-start: 12px;
           inline-size: 1px;
-          block-size: calc(100% - 50px);
+          block-size: calc(100% - 24px);
           background-color: var(--clr-violet);
         }
       }
@@ -73,14 +73,13 @@
 
 .postItemSubtitle {
   display: none;
-
   font-weight: 500;
   font-size: 14px;
   color: var(--clr-blue);
 
   @media screen and (min-width: vars.$xl) {
     display: block;
-    margin-block-end: 18px;
+    margin-block-end: 10px;
     grid-row: 2 / 3;
     grid-column: 2 / 3;
   }

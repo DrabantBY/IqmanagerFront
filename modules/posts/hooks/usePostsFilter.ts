@@ -9,6 +9,14 @@ function reducer(
   state: Record<string, string | number>,
   action: any,
 ): Record<string, string | number> {
+  // if (action.type === 'minPrice') {
+  //   return { ...state, min: action[action.type] };
+  // }
+  //
+  // if (action.type === 'maxPrice') {
+  //   return { ...state, max: action[action.type] };
+  // }
+
   return { ...state, [action.type]: action[action.type] };
 }
 

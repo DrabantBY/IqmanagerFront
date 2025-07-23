@@ -7,10 +7,11 @@ import CloseSvg from 'public/assets/redesigned/categories/close.svg';
 import styles from './styles.module.scss';
 
 type SideMenuPropsType = {
-  children;
+  children: ReactNode;
   openBtn: (value: () => void) => ReactNode;
   title: string;
   closeBtn?: (value: () => void) => ReactNode;
+  propagation?: boolean;
 };
 
 export const SideMenuShell = ({
@@ -18,6 +19,7 @@ export const SideMenuShell = ({
   title,
   openBtn,
   closeBtn,
+  propagation = false,
 }: SideMenuPropsType) => {
   const dialogRef = useRef<null | HTMLDialogElement>(null);
 
@@ -34,7 +36,14 @@ export const SideMenuShell = ({
       {openBtn(openMenu)}
 
       <dialog className={styles.menuDialog} ref={dialogRef} onClick={closeMenu}>
-        <div className={styles.menuDialogContent}>
+        <div
+          className={styles.menuDialogContent}
+          onClick={(e) => {
+            if (propagation) {
+              e.stopPropagation();
+            }
+          }}
+        >
           <div className={styles.menuDialogTitle}>
             <h2>{title}</h2>
             <button

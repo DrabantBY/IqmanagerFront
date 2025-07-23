@@ -2,6 +2,8 @@ import type { CategoriesType } from '@categories/types';
 
 import Link from 'next/link';
 
+import { sortWords } from '@common/utils';
+
 import styles from './styles.module.scss';
 
 type CategoriesSubmenuProps = {
@@ -24,17 +26,19 @@ export const CategoriesSubmenu = ({
       </h2>
 
       <ul className={styles.submenuList}>
-        {submenu.map(({ id, categoryNames, itsEnd }) => {
-          const href = itsEnd
-            ? { pathname: '/posts', query: { id } }
-            : `/categories${path}/${id}`;
+        {submenu
+          .toSorted((a, b) => sortWords(a.categoryNames, b.categoryNames))
+          .map(({ id, categoryNames, itsEnd }) => {
+            const href = itsEnd
+              ? { pathname: '/posts', query: { id } }
+              : `/categories${path}/${id}`;
 
-          return (
-            <li key={id}>
-              <Link href={href}>{categoryNames}</Link>
-            </li>
-          );
-        })}
+            return (
+              <li key={id}>
+                <Link href={href}>{categoryNames}</Link>
+              </li>
+            );
+          })}
       </ul>
     </section>
   );

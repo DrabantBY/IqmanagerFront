@@ -51,7 +51,7 @@ const PostsPage = ({
       </Head>
 
       <div className={`${styles.postsShell} __container`}>
-        <PostsFilter query={query} />
+        <PostsFilter query={query} mobile={isMobile} />
 
         {list.posts.length > 0 ? (
           <>
@@ -62,6 +62,7 @@ const PostsPage = ({
                     { label: 'Все категории', href: '' },
                     ...breadcrumbs.links,
                   ]}
+                  mobile={isMobile}
                 />
                 <Sorting pathname="/posts" query={query} />
               </div>

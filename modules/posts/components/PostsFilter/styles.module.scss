@@ -1,3 +1,5 @@
+@use 'styles/variables' as vars;
+
 .filterSection {
   font-size: 12px;
   font-weight: 500;
@@ -21,9 +23,6 @@
 }
 
 .filterForm {
-  padding-block: 40px;
-  padding-inline-start: 45px;
-  padding-inline-end: 24px;
   border-start-end-radius: 20px;
   border-end-end-radius: 20px;
   background-color: var(--clr-dark);
@@ -45,6 +44,12 @@
       font-size: 12px;
     }
   }
+
+  @media screen and (min-width: vars.$md) {
+    padding-block: 40px;
+    padding-inline-start: 45px;
+    padding-inline-end: 24px;
+  }
 }
 
 .filterBtnSubmit {
@@ -63,5 +68,16 @@
   &:hover {
     color: var(--clr-white);
     background-color: var(--clr-violet);
+  }
+}
+
+.menuOpenBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-blue);
+
+  &:hover {
+    color: var(--clr-violet);
   }
 }

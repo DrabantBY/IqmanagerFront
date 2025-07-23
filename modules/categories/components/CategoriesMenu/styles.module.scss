@@ -55,17 +55,13 @@
 }
 
 .menuOpenBtn {
-  block-size: 32px;
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding-inline: 10px;
-  line-height: 1;
-  color: var(--clr-white);
-  background-color: var(--clr-blue);
-  border-radius: 20px;
+  justify-content: center;
+  color: var(--clr-blue);
+  transform: translateY(135%);
 
   &:hover {
-    background-color: var(--clr-violet);
+    color: var(--clr-violet);
   }
 }

@@ -8,7 +8,7 @@ export const formatCurrency = (
   const options: Intl.NumberFormatOptions = {
     style: 'currency',
     currency,
-    useGrouping: false,
+    useGrouping: true,
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   };

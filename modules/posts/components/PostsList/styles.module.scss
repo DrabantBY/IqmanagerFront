@@ -1,7 +1,17 @@
+@use 'styles/variables' as vars;
+
 .postsList {
   display: grid;
   gap: 10px;
   color: var(--clr-violet);
   margin-block-end: 80px;
   grid-column: 2 / -1;
+
+  @media screen and (min-width: vars.$sm) {
+    grid-template-columns: repeat(2, 1fr);
+
+    @media screen and (min-width: vars.$xl) {
+      grid-template-columns: initial;
+    }
+  }
 }

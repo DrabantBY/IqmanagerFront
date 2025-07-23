@@ -32,7 +32,7 @@ export const CategoriesMenu = ({
             type="button"
             onClick={openMenu}
           >
-            <LinkSvg /> Все категории
+            <LinkSvg width={25} height={25} />
           </button>
         )}
       >

@@ -3,10 +3,15 @@
 .breadcrumbsShell {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   column-gap: 12px;
   font-size: 20px;
   font-weight: 600;
   color: var(--clr-violet);
+
+  @media screen and (min-width: vars.$md) {
+    justify-content: initial;
+  }
 }
 
 .breadcrumbsList {

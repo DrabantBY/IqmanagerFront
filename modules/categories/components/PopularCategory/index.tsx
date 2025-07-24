@@ -3,13 +3,14 @@ import type { CategoriesType } from '@categories/types';
 import Link from 'next/link';
 import Image from 'next/image';
 
+import { CLIENT_SERVER_BASE } from 'consts/url';
+
+import { IMAGE_BLUR_DATA } from '@common/const';
+import { formatCurrency } from '@common/utils';
+
 import PercentSvg from 'public/assets/redesigned/categories/persent.svg';
 import LikeSvg from 'public/assets/redesigned/categories/like.svg';
 import StarSvg from 'public/assets/redesigned/categories/star.svg';
-
-import placeholder from 'public/assets/redesigned/categories/placeholder-popular.jpg';
-
-import { formatCurrency } from '@common/utils';
 
 import styles from './styles.module.scss';
 
@@ -23,7 +24,9 @@ export const PopularCategory = ({ category }: PopularCategoryPropsType) => {
       <figure className={styles.popularItemFigure}>
         <Image
           className={styles.popularItemImage}
-          src={placeholder}
+          src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${category.image}`}
+          placeholder="blur"
+          blurDataURL={IMAGE_BLUR_DATA}
           alt="popular category picture"
           fill
           sizes="200px"

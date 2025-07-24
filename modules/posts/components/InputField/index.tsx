@@ -4,8 +4,9 @@ import { memo } from 'react';
 
 import styles from './styles.module.scss';
 
-type TextInputPropsType = {
+type InputFieldPropsType = {
   type: string;
+  inputmode: string;
   name: string;
   value: string | number;
   onInput: (e: ChangeEvent<HTMLInputElement>) => void;
@@ -14,6 +15,6 @@ type TextInputPropsType = {
   max?: number;
 };
 
-export const TextInput = memo((props: TextInputPropsType) => {
+export const InputField = memo((props: InputFieldPropsType) => {
   return <input className={styles.textInput} {...props} />;
 });

@@ -5,5 +5,5 @@ export * from './PostsItem';
 export * from './RangeInput';
 export * from './CalendarMonth';
 export * from './CalendarDay';
-export * from './TextInput';
+export * from './InputField';
 export * from './Sorting';

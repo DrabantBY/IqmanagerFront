@@ -7,7 +7,7 @@ import {
 } from '@common/const';
 import { SideMenuShell } from '@common/ui';
 
-import { RangeInput, CalendarMonth, TextInput } from '@posts/components';
+import { RangeInput, CalendarMonth, InputField } from '@posts/components';
 import { usePostsFilter } from '@posts/hooks';
 
 import FilterSvg from 'public/assets/redesigned/categories/filter.svg';
@@ -42,8 +42,9 @@ export const PostsFilter = ({
         {(closeMenu) => (
           <form className={styles.filterForm} onSubmit={submitFormValue}>
             <fieldset>
-              <TextInput
-                type="text"
+              <InputField
+                type="search"
+                inputmode="search"
                 name="search"
                 placeholder="Найти"
                 value={formValue.search}
@@ -85,8 +86,9 @@ export const PostsFilter = ({
             <fieldset name="price">
               <legend className={styles.filterSubtitle}>Стоимость</legend>
 
-              <TextInput
+              <InputField
                 type="number"
+                inputmode="number"
                 name="min"
                 placeholder="От"
                 value={formValue.min}
@@ -95,8 +97,9 @@ export const PostsFilter = ({
                 max={MAX_PRICE}
               />
 
-              <TextInput
+              <InputField
                 type="number"
+                inputmode="number"
                 name="max"
                 placeholder="До"
                 value={formValue.max}
@@ -136,8 +139,9 @@ export const PostsFilter = ({
 
       <form className={styles.filterForm} onSubmit={submitFormValue}>
         <fieldset>
-          <TextInput
-            type="text"
+          <InputField
+            type="search"
+            inputmode="search"
             name="search"
             placeholder="Найти"
             value={formValue.search}
@@ -179,8 +183,9 @@ export const PostsFilter = ({
         <fieldset name="price">
           <legend className={styles.filterSubtitle}>Стоимость</legend>
 
-          <TextInput
+          <InputField
             type="number"
+            inputmode="number"
             name="min"
             placeholder="От"
             value={formValue.min}
@@ -189,8 +194,9 @@ export const PostsFilter = ({
             max={MAX_PRICE}
           />
 
-          <TextInput
+          <InputField
             type="number"
+            inputmode="number"
             name="max"
             placeholder="До"
             value={formValue.max}
@@ -198,17 +204,6 @@ export const PostsFilter = ({
             min={MIN_PRICE}
             max={MAX_PRICE}
           />
-
-          {/*<RangeInput*/}
-          {/*  min={MIN_PRICE}*/}
-          {/*  max={MAX_PRICE}*/}
-          {/*  step={STEP_PRICE}*/}
-          {/*  nameMin="minPrice"*/}
-          {/*  nameMax="maxPrice"*/}
-          {/*  minValue={Number(formValue.min || MIN_PRICE)}*/}
-          {/*  maxValue={Number(formValue.max || MAX_PRICE)}*/}
-          {/*  onInput={setFormValue}*/}
-          {/*/>*/}
         </fieldset>
 
         <button className={styles.filterBtnSubmit} type="submit">

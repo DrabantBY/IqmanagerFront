@@ -3,13 +3,13 @@ import type { PostsType } from '@posts/types';
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { CLIENT_SERVER_BASE } from 'consts/url';
+import { IMAGE_BLUR_DATA } from '@common/const';
 import { formatCurrency } from '@common/utils';
 
 import LikeSvg from 'public/assets/redesigned/categories/like.svg';
 import PercentSvg from 'public/assets/redesigned/categories/persent.svg';
 import StarSvg from 'public/assets/redesigned/categories/star.svg';
-
-import placeholder from 'public/assets/redesigned/categories/placeholder-post.jpg';
 
 import styles from './styles.module.scss';
 
@@ -23,7 +23,9 @@ export const PostsItem = ({ post }: PostsItemPropsType) => {
       <figure className={styles.postItemFigure}>
         <Image
           className={styles.postItemImage}
-          src={placeholder}
+          src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${post.image}`}
+          placeholder="blur"
+          blurDataURL={IMAGE_BLUR_DATA}
           alt="post picture"
           fill
           sizes="340px"

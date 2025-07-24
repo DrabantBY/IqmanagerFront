@@ -107,17 +107,6 @@ export const PostsFilter = ({
                 min={MIN_PRICE}
                 max={MAX_PRICE}
               />
-
-              {/*<RangeInput*/}
-              {/*  min={MIN_PRICE}*/}
-              {/*  max={MAX_PRICE}*/}
-              {/*  step={STEP_PRICE}*/}
-              {/*  nameMin="minPrice"*/}
-              {/*  nameMax="maxPrice"*/}
-              {/*  minValue={Number(formValue.min || MIN_PRICE)}*/}
-              {/*  maxValue={Number(formValue.max || MAX_PRICE)}*/}
-              {/*  onInput={setFormValue}*/}
-              {/*/>*/}
             </fieldset>
 
             <button

@@ -43,6 +43,7 @@ export const TemplatesSection = () => {
         <Image
           src={'/assets/redesigned/templates/patterns.svg'}
           alt={'patterns'}
+          priority
           fill
           style={{ objectFit: 'cover' }}
         />

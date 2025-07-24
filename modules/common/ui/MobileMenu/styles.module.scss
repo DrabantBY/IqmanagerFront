@@ -1,0 +1,46 @@
+.menuOpenBtn {
+  margin-block: 10px;
+  color: var(--clr-blue);
+
+  &:hover {
+    color: var(--clr-violet);
+  }
+}
+
+.menuList {
+  min-inline-size: 200px;
+  font-size: 15px;
+  font-weight: 500;
+
+  li > a {
+    display: block;
+
+    &:hover {
+      color: var(--clr-violet);
+    }
+  }
+
+  hr {
+    margin-block: 12px;
+    border: 0;
+    border-top: 1px solid;
+    color: rgb(15, 24, 167, 0.4);
+  }
+}
+
+.openRequestBtn {
+  display: block;
+  inline-size: 100%;
+  block-size: 36px;
+  align-content: center;
+  margin-block-start: 24px;
+  background-color: var(--clr-green);
+  border-radius: 20px;
+
+  line-height: 1;
+
+  &:hover {
+    color: var(--clr-green);
+    background-color: var(--clr-blue);
+  }
+}

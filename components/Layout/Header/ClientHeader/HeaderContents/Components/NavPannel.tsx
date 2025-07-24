@@ -81,8 +81,9 @@ const NavPannel = () => {
         <Image
           priority
           alt="iqmanager logo"
-          layout="fill"
+          fill
           src="/assets/redesigned/logo/logo.png"
+          sizes="150px"
         />
       </Link>
 

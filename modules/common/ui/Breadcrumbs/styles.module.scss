@@ -1,0 +1,36 @@
+@use 'styles/variables' as vars;
+
+.breadcrumbsShell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  column-gap: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--clr-violet);
+
+  @media screen and (min-width: vars.$md) {
+    justify-content: initial;
+  }
+}
+
+.breadcrumbsList {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+  flex-wrap: wrap;
+  text-wrap: nowrap;
+
+  & > li:first-child::before {
+    content: url("data:image/svg+xml;utf8,<svg width='7' height='12' viewBox='0 0 7 12' fill='none' stroke='%2392a2ff' xmlns='http://www.w3.org/2000/svg'><path d='M6 11.1997L1 6.19971L6 1.19971'  stroke-opacity='0.4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    margin-inline-end: 12px;
+  }
+
+  & > li:last-child:not(:first-child) {
+    pointer-events: none;
+  }
+
+  a:hover {
+    color: var(--clr-cyan);
+  }
+}

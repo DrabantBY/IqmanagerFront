@@ -1,0 +1,10 @@
+export const QUANTITY = 10;
+export const CITY = 'Москва';
+export const COUNTRY = 'Россия';
+export const REGION = 'Москва и Московская обл.';
+export const MAX_PRICE = 10000000;
+export const MIN_PRICE = 0;
+export const STEP_PRICE = 5000;
+export const MAX_TIME = 1440;
+export const MIN_TIME = 0;
+export const STEP_TIME = 5;

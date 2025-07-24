@@ -1,0 +1,219 @@
+@use 'styles/variables' as vars;
+
+.postItemShell {
+  display: flex;
+  flex-direction: column;
+  row-gap: 10px;
+  padding-block: 25px;
+  padding-inline: 25px;
+  border-radius: 20px;
+  background-color: var(--clr-dark);
+
+  @media screen and (min-width: vars.$md) {
+    padding-inline: 6px;
+
+    @media screen and (min-width: vars.$lg) {
+      padding-inline: 25px;
+
+      @media screen and (min-width: vars.$xl) {
+        position: relative;
+        display: grid;
+        grid-template-columns: 340px 1fr 230px;
+        grid-template-rows: repeat(4, auto);
+        column-gap: 24px;
+        row-gap: 0;
+        padding-block: 12px;
+        padding-inline-start: 15px;
+        padding-inline-end: 30px;
+
+        &::after {
+          content: '';
+          position: absolute;
+          inset-inline-end: 255px;
+          inset-block-start: 12px;
+          inline-size: 1px;
+          block-size: calc(100% - 24px);
+          background-color: var(--clr-violet);
+        }
+      }
+    }
+  }
+}
+
+.postItemFigure {
+  position: relative;
+  inline-size: 100%;
+  block-size: 200px;
+  overflow: hidden;
+  border-radius: 20px;
+
+  @media screen and (min-width: vars.$xl) {
+    grid-row: 1 / 6;
+  }
+}
+
+.postItemImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.postItemTitle {
+  flex-grow: 1;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--clr-blue);
+
+  @media screen and (min-width: vars.$xl) {
+    font-size: 20px;
+    line-height: 1.2;
+    margin-block-end: 6px;
+  }
+}
+
+.postItemSubtitle {
+  display: none;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--clr-blue);
+
+  @media screen and (min-width: vars.$xl) {
+    display: block;
+    margin-block-end: 10px;
+    grid-row: 2 / 3;
+    grid-column: 2 / 3;
+  }
+}
+
+.postItemId {
+  display: none;
+  padding-inline: 4px;
+  font-size: 9px;
+  font-weight: 500;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  align-self: start;
+  justify-self: end;
+
+  @media screen and (min-width: vars.$xl) {
+    display: block;
+    grid-row: 1 / 3;
+  }
+}
+
+.postItemText {
+  max-block-size: calc(3 * 1.2rem);
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  font-size: 13px;
+  text-wrap: pretty;
+
+  @media screen and (min-width: vars.$xl) {
+    max-block-size: calc(8 * 1.2rem);
+    -webkit-line-clamp: 8;
+    grid-column: 2 / 3;
+    grid-row: 3 / 6;
+  }
+}
+
+.postItemRating {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  @media screen and (min-width: vars.$xl) {
+    margin-inline-start: 25px;
+    flex-direction: column;
+    align-items: initial;
+    align-self: start;
+    grid-row: 3 / 4;
+  }
+}
+
+.postItemStars {
+  display: flex;
+  align-items: center;
+  column-gap: 4px;
+
+  @media screen and (min-width: vars.$xl) {
+    order: 1;
+  }
+}
+
+.postItemTooltips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.postItemTooltip {
+  position: relative;
+
+  &:hover {
+    color: var(--clr-blue);
+    cursor: pointer;
+
+    &::after {
+      display: block;
+    }
+  }
+
+  &::after {
+    content: attr(data-tooltip);
+    display: none;
+    block-size: 18px;
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: 24px;
+    padding-inline: 4px;
+    align-content: center;
+    line-height: 1;
+    font-size: 10px;
+    font-weight: 600;
+    text-wrap: nowrap;
+    color: var(--clr-blue);
+    background-color: var(--clr-violet);
+    border-radius: 2px;
+  }
+}
+
+.postItemPrice {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--clr-violet);
+  text-wrap: nowrap;
+
+  @media screen and (min-width: vars.$xl) {
+    margin-inline-start: 25px;
+    font-size: 30px;
+    color: var(--clr-blue);
+    align-self: center;
+  }
+}
+
+.postItemLink {
+  display: block;
+  block-size: 34px;
+  margin-block-start: 12px;
+  align-content: center;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--clr-white);
+  background-color: var(--clr-blue);
+  border-radius: 20px;
+
+  &:hover {
+    background-color: var(--clr-violet);
+  }
+
+  @media screen and (min-width: vars.$xl) {
+    margin-block-start: 0;
+    margin-inline-start: 25px;
+    align-self: end;
+  }
+}

@@ -1,0 +1,67 @@
+@use 'styles/variables' as vars;
+
+.menuSection {
+  font-weight: 500;
+  margin-inline-start: -45px;
+  inline-size: 270px;
+  color: var(--clr-blue);
+}
+
+.menuTitle {
+  font-size: 28px;
+  text-align: center;
+  margin-block-end: 16px;
+}
+
+.menuBody {
+  font-size: 15px;
+
+  hr {
+    margin-block: 12px;
+    border: 0;
+    border-top: 1px solid;
+    color: rgb(15, 24, 167, 0.4);
+  }
+
+  @media screen and (min-width: vars.$md) {
+    padding-block: 40px;
+    padding-inline-start: 45px;
+    padding-inline-end: 24px;
+    border-start-end-radius: 20px;
+    border-end-end-radius: 20px;
+    background-color: var(--clr-dark);
+  }
+}
+
+.menuItem,
+.menuItemActive {
+  > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.menuItem:hover {
+  color: var(--clr-violet);
+}
+
+.menuItemActive {
+  color: rgb(15, 24, 167, 0.4);
+
+  svg {
+    transform: rotate(-90deg);
+  }
+}
+
+.menuOpenBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-blue);
+  transform: translateY(135%);
+
+  &:hover {
+    color: var(--clr-violet);
+  }
+}

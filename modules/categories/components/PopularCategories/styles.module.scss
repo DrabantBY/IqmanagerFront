@@ -1,0 +1,32 @@
+@use 'styles/variables' as vars;
+
+.popularSection {
+  color: var(--clr-violet);
+}
+
+.popularTitle {
+  margin-block-end: 36px;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--clr-blue);
+
+  @media screen and (min-width: vars.$md) {
+    font-size: 20px;
+    font-weight: 600;
+    padding-block: 8px;
+    margin-block-end: 12px;
+    text-align: initial;
+    color: var(--clr-violet);
+  }
+}
+
+.popularList {
+  display: grid;
+  row-gap: 18px;
+
+  @media screen and (min-width: vars.$sm) {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 10px;
+  }
+}

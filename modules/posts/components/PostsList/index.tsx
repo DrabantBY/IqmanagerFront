@@ -1,0 +1,18 @@
+import { PostsType } from '@posts/types';
+import { PostsItem } from '@posts/components';
+
+import styles from './styles.module.scss';
+
+type PostsListPropsType = {
+  list: PostsType.List;
+};
+
+export const PostsList = ({ list }: PostsListPropsType) => {
+  return (
+    <ul className={styles.postsList}>
+      {list.posts.map((post) => (
+        <PostsItem key={post.id} post={post} />
+      ))}
+    </ul>
+  );
+};

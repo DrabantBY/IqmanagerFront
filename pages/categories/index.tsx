@@ -2,7 +2,6 @@ import type { InferGetServerSidePropsType, GetServerSideProps } from 'next';
 import type { CategoriesType } from '@categories/types';
 
 import Head from 'next/head';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 
 import { useResizeObserver } from '@common/hooks';
 
@@ -21,15 +20,6 @@ export const getServerSideProps = (async () => {
 
   return {
     props: {
-      ...(await serverSideTranslations('ru', [
-        'common',
-        'header',
-        'footer',
-        'modals',
-        'sidebar',
-        'categories',
-      ])),
-
       menu,
       popular,
     },

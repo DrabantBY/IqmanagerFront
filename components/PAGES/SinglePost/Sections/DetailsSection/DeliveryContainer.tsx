@@ -1,6 +1,3 @@
-// TRANSLATION DONE
-
-import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 import {
   DeliveryTypes,
@@ -17,7 +14,6 @@ interface Props {
 }
 
 const DeliveryContainer = ({ post }: Props) => {
-  const { t } = useTranslation('singlepost');
   const locale = useRouter().locale;
   const formatBasePrice = () => {
     if (
@@ -25,7 +21,7 @@ const DeliveryContainer = ({ post }: Props) => {
       post.deliveryType === DeliveryTypes.FREE_LIMITED_KILOMETER ||
       post.deliveryType === DeliveryTypes.FREE_UNLIMITED
     ) {
-      return t('free-within-radius')
+      return 'Бесплатно (в пределах ###radius### км. от ###address###)'
         .replace('###radius###', post.conditions?.radius?.toString() ?? '0')
         .replace('###address###', post.address ?? '');
     }
@@ -45,7 +41,7 @@ const DeliveryContainer = ({ post }: Props) => {
         post.priceForDeliveryKm,
         post.currency,
         locale as LocalesEnum,
-      )} ${t('per-km')}`;
+      )} за километр`;
     }
     return '';
   };
@@ -54,7 +50,7 @@ const DeliveryContainer = ({ post }: Props) => {
       post.deliveryType === DeliveryTypes.FIXED_AND_PER_KILOMETER ||
       post.deliveryType === DeliveryTypes.FREE_LIMITED_KILOMETER
     ) {
-      return t('paid-per-km')
+      return '###price### за километр (при выезде за ###radius### км. от ###address###)'
         .replace('###radius###', post.conditions?.radius?.toString() ?? '0')
         .replace('###address###', post.address ?? '')
         .replace(
@@ -72,7 +68,7 @@ const DeliveryContainer = ({ post }: Props) => {
       post.deliveryType === DeliveryTypes.FREE_LIMITED_FIXED ||
       post.deliveryType === DeliveryTypes.FIXED_PLUS_FIXED
     ) {
-      return t('free-with-radius')
+      return '###price### (при выезде за ###radius### км. от ###address###)'
         .replace(
           '###price###',
           `${formatPrice(
@@ -91,12 +87,12 @@ const DeliveryContainer = ({ post }: Props) => {
     const data: ITableEntry[] = [];
     if (post.deliveryType === DeliveryTypes.NO_DELIVERY) {
       data.push({
-        title: t('delivery'),
-        values: [t('no-delivery')],
+        title: 'Доставка',
+        values: ['отсутствует'],
       });
     } else {
       data.push({
-        title: t('base-price'),
+        title: 'Базовая стоимость',
         values: [formatBasePrice()],
       });
     }
@@ -108,7 +104,7 @@ const DeliveryContainer = ({ post }: Props) => {
       post.deliveryType === DeliveryTypes.FIXED_PLUS_FIXED
     ) {
       data.push({
-        title: t('additional-price'),
+        title: 'Доплата',
         values: [formatAdditionalPrice()],
       });
     }
@@ -127,8 +123,8 @@ const DeliveryContainer = ({ post }: Props) => {
       data={formatData()}
       tableHeader={
         post.postType === PostTypes.PRODUCT
-          ? t('delivery-price')
-          : t('person-delivery-price')
+          ? 'Стоимость доставки'
+          : 'Стоимость выезда'
       }
       rowTitleStyle="DIM"
       tableStyle="mb-3"

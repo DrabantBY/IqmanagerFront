@@ -1,11 +1,6 @@
-// TRANSLATION DONE
-
-// import clsx from 'clsx';
-import { useTranslation } from 'next-i18next';
-import { useRouter } from 'next/router';
 import { useCallback, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { useTranslate } from '../../../../hooks/useTranslate';
+import { useSelector } from 'react-redux';
+
 import {
   ExtraType,
   ExtraTypesEnum,
@@ -48,10 +43,9 @@ const ExtrasContainer = ({ extra, postCurrency }: Props) => {
   useEffect(() => {
     const tariffSelected =
       selectedEvent.extras.filter(
-        (item) => item.type === ExtraTypesEnum.SELECT_SINGLE,
-      ).length > 0
-        ? true
-        : false;
+        ({ type }) => type === ExtraTypesEnum.SELECT_SINGLE,
+      ).length > 0;
+
     try {
       if (!tariffSelected || selectedEvent.extras.length === 0) {
         checkTariff();
@@ -61,40 +55,21 @@ const ExtrasContainer = ({ extra, postCurrency }: Props) => {
     }
   }, [checkTariff, selectedEvent.extras, selectedEvent.id]);
 
-  const { t } = useTranslation('common');
-
   // sort extras in ascending order
   const extrasSortedPriceAscending = extra.ratesAndServices
     .slice()
     .sort((a, b) => a.price - b.price);
 
-  const router = useRouter();
-
-  // TRANSLATION
-  const {
-    value: titleValue,
-    DefaultButton,
-    isTranslatedValue,
-    toggleTranslate,
-    isLoading,
-    shouldTranslate,
-  } = useTranslate(extra.title, '', router.locale ?? 'ru');
-
   return (
     <div className="flex flex-col gap-y-6">
       <div className="relative flex flex-col items-center gap-y-2">
         <div className="flex gap-x-2 items-center">
-          <h2 className="boldText textGradient text-center">{titleValue}</h2>
-          <DefaultButton
-            loading={isLoading}
-            onClick={() => toggleTranslate((val) => !val)}
-            shouldTranslate={shouldTranslate}
-          />
+          <h2 className="boldText textGradient text-center">{extra.title}</h2>
         </div>
         <span className="smallText">
           {extra.type === ExtraTypesEnum.SELECT_SINGLE
-            ? t('one-option-to-select')
-            : t('many-services-to-select')}
+            ? 'Выберите только один вариант'
+            : 'Выберите несколько'}
         </span>
       </div>
 
@@ -107,7 +82,6 @@ const ExtrasContainer = ({ extra, postCurrency }: Props) => {
               item={item}
               mode={extra.type}
               extra={extra}
-              showTranslation={isTranslatedValue}
             />
           );
         })}

@@ -1,13 +1,9 @@
-//loc ok
-//seo ok
-
 import React from 'react';
 import { AppState, wrapper } from '../../store/store';
 import { connect, useSelector } from 'react-redux';
 import { LoaderMain } from '../../components/UI/Loaders/LoaderMain';
 import { fetchPostById } from '../../store/Posts/postByIdSlice';
 import PostPageContainer from '../../components/PAGES/SinglePost/PostPageContainer';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import ErrorContainer from '../../components/UI/Errors/ErrorContainer';
 import { EmojiSadIcon } from '@heroicons/react/outline';
 import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
@@ -77,14 +73,6 @@ export const getServerSideProps = wrapper.getServerSideProps(
 
       return {
         props: {
-          ...(await serverSideTranslations(locale ?? 'ru', [
-            'common',
-            'header',
-            'footer',
-            'modals',
-            'sidebar',
-            'singlepost',
-          ])),
           seoData,
         },
       };

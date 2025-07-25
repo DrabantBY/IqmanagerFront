@@ -1,13 +1,10 @@
-// import BadgeCheckIcon from "@heroicons/react/24/outline/BadgeCheckIcon";
-// import { useTranslation } from 'next-i18next';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React from 'react';
 import { useDispatch } from 'react-redux';
 import { DEFAULT_USER_ADDRESS } from '../../../../../consts/ymaps';
 import { geolocationSlice } from '../../../../../store/Geolocation/geolocationSlice';
-import { LocationType } from '../../../Categories/CategoryCard';
-// import Button from '../../../../UI/Buttons/Button';
+// import { LocationType } from '../../../Categories/CategoryCard';
 
 interface Props {
   minPrice: number;
@@ -35,7 +32,6 @@ const ControlButtons = ({
   date,
   setDate,
 }: Props) => {
-  // const { t } = useTranslation('postspage');
   const router = useRouter();
   const dispatch = useDispatch();
 

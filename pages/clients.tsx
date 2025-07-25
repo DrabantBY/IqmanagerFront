@@ -1,17 +1,16 @@
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Head from 'next/head';
 import LogosGrid from 'components/UI/LogosGrid/LogosGrid';
 import { CLIENTS } from 'consts/clients';
 
 const Clients = () => {
-  const { t } = useTranslation('clients');
-
   return (
     <>
       <Head>
-        <title>{t('clients-header')} | IQManager</title>
-        <meta name="description" content={t('seoDesc')} />
+        <title>Наши клиенты | IQManager</title>
+        <meta
+          name="description"
+          content="Клиенты компании IQmanager по организации праздников под ключ."
+        />
       </Head>
 
       <div className="animate-fadein my-[40px]">
@@ -22,16 +21,3 @@ const Clients = () => {
 };
 
 export default Clients;
-
-export const getStaticProps = async ({ locale }) => ({
-  props: {
-    ...(await serverSideTranslations(locale as string, [
-      'common',
-      'header',
-      'footer',
-      'sidebar',
-      'modals',
-      'clients',
-    ])),
-  },
-});

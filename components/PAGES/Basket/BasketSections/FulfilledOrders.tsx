@@ -1,5 +1,5 @@
 import { SearchIcon } from '@heroicons/react/outline';
-import { useTranslation } from 'next-i18next';
+
 import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useWait } from '../../../../hooks/useWait';
@@ -22,7 +22,6 @@ const FulfilledOrders = () => {
   const refetchBasketToggle = useSelector(
     (state: AppState) => state.header.refetchBasketToggle,
   );
-  const { t } = useTranslation('basket');
 
   const { wait } = useWait();
 
@@ -51,7 +50,7 @@ const FulfilledOrders = () => {
     <div className="w-full h-auto">
       {data && data.basket.length > 0 && (
         <div className="text-sm w-full mb-6 text-slate-500/80">
-          {t('quantity')}: {data.size}
+          Количество: {data.size}
         </div>
       )}
       {/* {data && data.length > 0 && !wait && <BasketMenu />} */}
@@ -74,13 +73,13 @@ const FulfilledOrders = () => {
       )}
       {data && data.basket.length < 1 && !wait && (
         <ErrorContainer
-          title={t('nothing-here')}
+          title="Тут ничего нет"
           icon={<SearchIcon />}
         ></ErrorContainer>
       )}
       {error && !wait && (
         <ErrorContainer
-          title={t('load-err')}
+          title="Ошибка загрузки"
           icon={<SearchIcon />}
         ></ErrorContainer>
       )}

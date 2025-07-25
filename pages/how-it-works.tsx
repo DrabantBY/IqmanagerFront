@@ -1,23 +1,20 @@
-//seo ok
-//loc ok
-
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import React from 'react';
 import Head from 'next/head';
-import { useTranslation } from 'next-i18next';
 import PageHeader from '../components/UI/PageHeader';
 import { VideoComponent } from '../components/UI/VideoComponent/VideoComponent';
 
 const HowItWorks = () => {
-  const { t } = useTranslation('how-it-works');
   return (
     <>
       <Head>
-        <title>{t('seoTitle')}</title>
-        <meta name="description" content={t('seoDesc')} />
+        <title>Инструкции для заказчиков компании IQmanager</title>
+        <meta
+          name="description"
+          content="Подробные инструкции по заказу мероприятий и отдельных услуг на портале IQmanager. Информация для заказчиков, инструкции в формате видео и PDF."
+        />
       </Head>
       <div className="animate-fadein">
-        <PageHeader title={t('how-it-works-header')}></PageHeader>
+        <PageHeader title="Инструкция для заказчика" />
         <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
           <div className="how-it-works__container">
             <div className="video__wrapper flex gap-x-6 gap-y-6 sm:flex-col md:flex-row justify-center">
@@ -42,16 +39,3 @@ const HowItWorks = () => {
 };
 
 export default HowItWorks;
-
-export const getStaticProps = async ({ locale }) => ({
-  props: {
-    ...(await serverSideTranslations(locale as string, [
-      'common',
-      'header',
-      'footer',
-      'sidebar',
-      'modals',
-      'how-it-works',
-    ])),
-  },
-});

@@ -1,5 +1,5 @@
 import { Formik, Form, Field, FormikValues } from 'formik';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { toggleModalOn } from '../../../../store/Modal/modalSlice';
 import { addNotification } from '../../../../store/Notifications/notificationsSlice';
 import ModalHeader from '../../Components/ModalHeader';
@@ -10,7 +10,6 @@ import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
 import ResetPasswordModalFooter from './ResetPasswordModalFooter';
 import * as Yup from 'yup';
 import { AppState, useAppDispatch } from '../../../../store/store';
-import { useTranslation } from 'next-i18next';
 import { phoneRegExp } from '../../../../consts/regex';
 import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
 import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
@@ -29,7 +28,7 @@ const ResetPassword = ({
   showCloseIcon?: boolean;
 }) => {
   const dispatch = useAppDispatch();
-  const { t } = useTranslation('modals');
+
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const { handleCancel } = useCancelFormAction();
@@ -79,7 +78,7 @@ const ResetPassword = ({
         setIsDrawerOpen(false);
         dispatch(
           addNotification({
-            message: t('pass-reset-fail'),
+            message: 'Не удалось сбросить пароль',
             styles: 'ERROR',
           }),
         );
@@ -100,7 +99,7 @@ const ResetPassword = ({
           color="#CCCCCC"
         />
       )}
-      {showHeader && <ModalHeader title={t('RESET-PASSWORD')} />}
+      {showHeader && <ModalHeader title="Восстановление пароля" />}
       <div className="w-full">
         <Formik
           initialValues={initialValues}
@@ -110,16 +109,18 @@ const ResetPassword = ({
               .matches(phoneRegExp, 'Некорректный номер телефона')
               .required('Поле Телефон обязательно для заполнения'),
             password: Yup.string()
-              .min(8, t('register-password-min'))
+              .min(8, 'Минимальная длина пароля - 8 символов')
               .required('Поле Пароль обязательно для заполнения'),
             repeatPassword: Yup.string()
               .min(8, '')
               .required('Поле Пароль обязательно для заполнения')
-              .oneOf([Yup.ref('password'), ''], t('passwords-not-same')),
+              .oneOf([Yup.ref('password'), ''], 'Пароли должны совпадать'),
             verificationCode: Yup.string().required(
               'Поле Код обязательно для заполнения',
             ),
-            codeSent: Yup.bool().required(t('field-required')).isTrue(),
+            codeSent: Yup.bool()
+              .required('Поле обязательно к заполнению')
+              .isTrue(),
             passwordHidden: Yup.bool(),
           })}
         >
@@ -129,8 +130,8 @@ const ResetPassword = ({
                 <Form className="w-full">
                   <Field
                     component={CustomFormikPhoneField}
-                    name={'phone'}
-                    label={t('phone')}
+                    name="phone"
+                    label="Телефон"
                     disabled={values.codeSent}
                   />
                   {values.phone && (
@@ -140,18 +141,18 @@ const ResetPassword = ({
                     <>
                       <Field
                         component={CustomFormikPasswordField}
-                        showPasswordFieldName={'showPassword'}
+                        showPasswordFieldName="showPassword"
                         showIndicator={true}
-                        name={'password'}
-                        label={t('password')}
+                        name="password"
+                        label="Пароль"
                       />
                       <Field
                         component={CustomFormikPasswordField}
-                        showPasswordFieldName={'showPassword'}
+                        showPasswordFieldName="showPassword"
                         hideControls={true}
                         showIndicator={true}
-                        name={'repeatPassword'}
-                        label={t('repeat-password')}
+                        name="repeatPassword"
+                        label="Повторите пароль"
                       />
                     </>
                   )}

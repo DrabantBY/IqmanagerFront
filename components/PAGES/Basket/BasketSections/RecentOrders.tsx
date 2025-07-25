@@ -1,5 +1,5 @@
 import { SearchIcon } from '@heroicons/react/outline';
-import { useTranslation } from 'next-i18next';
+
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useWait } from '../../../../hooks/useWait';
@@ -27,7 +27,6 @@ const RecentOrders = () => {
     (state: AppState) => state.header.refetchBasketToggle,
   );
 
-  const { t } = useTranslation('basket');
   const [currentTime, setCurrentTime] = useState(() => {
     return Number(new Date());
   });
@@ -82,10 +81,7 @@ const RecentOrders = () => {
             };
             const { total } = remainingTime();
 
-            if (total > 0 || !order.dateEvent) {
-              return true;
-            }
-            return false;
+            return total > 0 || !order.dateEvent;
           })
           .sort((a, b) => a.dateEvent - b.dateEvent)
       : null;
@@ -112,13 +108,13 @@ const RecentOrders = () => {
       {data && data.basket.length > 0 && (
         <div className="flex w-fit h-10 items-center mb-6 space-x-6">
           <div className="smallText  text-iqGray">
-            {t('quantity')}: {filteredOrders?.length ?? 0}
+            Количество: {filteredOrders?.length ?? 0}
           </div>
           <div>
             {/* это кнопка обновить */}
             <Button
               style="TRANSPARENT"
-              title={t('update')}
+              title="Обновить"
               onClick={handleUpdate}
               isLoading={isFetching}
               overwriteBtnStyle="w-fit h-fit px-0 "
@@ -140,13 +136,13 @@ const RecentOrders = () => {
         (data && data.basket.length < 1)) &&
         !wait && (
           <ErrorContainer
-            title={t('nothing-here')}
+            title="Тут ничего нет"
             icon={<SearchIcon />}
           ></ErrorContainer>
         )}
       {error && !wait && (
         <ErrorContainer
-          title={t('load-err')}
+          title="Ошибка загрузки"
           icon={<SearchIcon />}
         ></ErrorContainer>
       )}

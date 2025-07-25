@@ -1,11 +1,10 @@
-import { useTranslation } from 'next-i18next';
 import { IndividualPost, PostTypes } from '../../../store/Posts/postByIdSlice';
 import * as Yup from 'yup';
 import TimeSelectionForm, {
   CalendarDataType,
 } from './Forms/TimeSelectionForm/TimeSelectionForm';
 import PeopleSelectionForm from './Forms/PeopleSelectionForm/PeopleSelectionForm';
-// import { useRouter } from 'next/router';
+
 import ItemsSelectionForm from './Forms/ItemsSelectioinForm/ItemsSelectionForm';
 import ExtraSelectionForm from './Forms/ExtrasSelectionForm/ExtraSelectionForm';
 import DateSelectionForm from './Forms/DateSelectionForm/DateSelectionForm';
@@ -46,7 +45,7 @@ export const useGetOrderFormSteps = (
 
   const validationSchemas = getValidationSchemas(postData, t);
 
-  const steps = [
+  return [
     {
       step: OrderStepsEnum.date,
       header: stepNames.date,
@@ -93,8 +92,6 @@ export const useGetOrderFormSteps = (
       component: <ConfirmationForm />,
     },
   ].filter((item) => neededSteps.includes(item.step));
-
-  return steps;
 };
 
 enum OrderStepsEnum {
@@ -113,7 +110,6 @@ const getValidationSchemas = (
   postData: IndividualPost,
   t: (key: string, opts?: any) => string,
 ) => {
-  // const { t } = useTranslation("modals");
   const res: {
     [key in OrderStepsEnum]: Yup.AnySchema;
   } = {

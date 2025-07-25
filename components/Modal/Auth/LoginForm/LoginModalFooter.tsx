@@ -1,5 +1,5 @@
 import { useFormikContext } from 'formik';
-import { useTranslation } from 'next-i18next';
+
 import React from 'react';
 import { useDispatch } from 'react-redux';
 import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
@@ -10,7 +10,7 @@ import ModalFooter from '../../Components/ModalFooter';
 
 const LoginModalFooter = () => {
   const { setTouched, isValid, isSubmitting } = useFormikContext();
-  const { t } = useTranslation('modals');
+
   const dispatch = useDispatch();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
@@ -43,7 +43,7 @@ const LoginModalFooter = () => {
           style="FANCY"
           disabled={!isValid}
           type="submit"
-          title={t('log-in')}
+          title="Войти"
           isLoading={isSubmitting}
           fullwidth
         />

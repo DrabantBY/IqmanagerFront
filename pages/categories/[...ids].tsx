@@ -3,7 +3,6 @@ import type { CategoriesType } from '@categories/types';
 import type { BreadcrumbsType } from '@common/types';
 
 import Head from 'next/head';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 
 import { Breadcrumbs } from '@common/ui';
 import { useResizeObserver } from '@common/hooks';
@@ -31,14 +30,6 @@ export const getServerSideProps = (async ({ params }) => {
 
   return {
     props: {
-      ...(await serverSideTranslations('ru', [
-        'common',
-        'header',
-        'footer',
-        'modals',
-        'sidebar',
-        'categories',
-      ])),
       activeId: Number(ids[0]),
       menu,
       submenu,

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useTranslation } from 'next-i18next';
+
 import { useSelector } from 'react-redux';
 import { ADMIN_SERVER_BASE, CLIENT_SERVER_BASE } from 'consts/url';
 import { useDeviceDetect } from 'hooks/useDeviceDetect';
@@ -12,7 +12,6 @@ import { addLSOrderElement } from 'hooks/lsBasket/LSBasket';
 import { fetchOrder } from 'utils/fetchOrder';
 import { ExtraTypesEnum } from 'store/Posts/postByIdSlice';
 
-
 interface AddOrderOptions {
   distance?: number | null;
   userId?: number;
@@ -20,31 +19,29 @@ interface AddOrderOptions {
 
 export const useAddOrder = () => {
   const [isLoading, setIsLoading] = useState(false);
-  const { t } = useTranslation('modals');
 
-  const header         = useSelector((s: AppState) => s.header);
-  const dispatch       = useAppDispatch();
-  const isMobile       = useDeviceDetect();
+  const header = useSelector((s: AppState) => s.header);
+  const dispatch = useAppDispatch();
+  const isMobile = useDeviceDetect();
   const { setIsOrderDrawerOpen, setOrderDrawerChildren } =
     useOrderDrawerActions();
 
-    const buildUrl = (distance?: number, userId?: number) => {
-      const basePath = userId ? '/api/addOrderElForUser' : '/api/addOrderEl';
-      const server = userId ? ADMIN_SERVER_BASE : CLIENT_SERVER_BASE;
-    
-      const fullUrl = `${server.replace(/\/$/, '')}${basePath}`;
-      const url = new URL(fullUrl);
-    
-      if (userId) {
-        url.searchParams.append('userId', String(userId));
-      }
-      if (distance && distance > 0) {
-        url.searchParams.append('distance', String(distance));
-      }
-    
-      return url.toString();
-    };
-    
+  const buildUrl = (distance?: number, userId?: number) => {
+    const basePath = userId ? '/api/addOrderElForUser' : '/api/addOrderEl';
+    const server = userId ? ADMIN_SERVER_BASE : CLIENT_SERVER_BASE;
+
+    const fullUrl = `${server.replace(/\/$/, '')}${basePath}`;
+    const url = new URL(fullUrl);
+
+    if (userId) {
+      url.searchParams.append('userId', String(userId));
+    }
+    if (distance && distance > 0) {
+      url.searchParams.append('distance', String(distance));
+    }
+
+    return url.toString();
+  };
 
   const handleSuccessUI = () => {
     if (isMobile) {
@@ -59,7 +56,7 @@ export const useAddOrder = () => {
     dispatch(
       addNotification({
         styles: 'ERROR',
-        message: t('error'),
+        message: 'Ошибка',
       }),
     );
   };
@@ -93,8 +90,8 @@ export const useAddOrder = () => {
         if (saveToLS) addLSOrderElement(idToAdd);
         handleSuccessUI();
       }
-    } catch(error) {
-      console.log('error', error)
+    } catch (error) {
+      console.log('error', error);
       handleErrorUI();
     } finally {
       setIsLoading(false);
@@ -102,8 +99,7 @@ export const useAddOrder = () => {
   };
 
   return { addOrderElement, isLoading };
-}
-
+};
 
 export interface OrderElement {
   address: string;

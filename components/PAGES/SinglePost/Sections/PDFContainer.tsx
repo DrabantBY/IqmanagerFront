@@ -1,5 +1,3 @@
-import { useTranslation } from 'next-i18next';
-import { useDispatch } from 'react-redux';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 import { addNotification } from '../../../../store/Notifications/notificationsSlice';
 import { PDFType } from '../../../../store/Posts/postByIdSlice';
@@ -12,7 +10,6 @@ interface Props {
 }
 
 const PDFContainer = ({ pdfSet }: Props) => {
-  const { t } = useTranslation('singlepost');
   const dispatch = useAppDispatch();
 
   const handleDownloadClick = async (path: string, name: string) => {
@@ -46,7 +43,7 @@ const PDFContainer = ({ pdfSet }: Props) => {
 
   return (
     <div>
-      <h3 className="subheader font-medium mr-4">{t('documents-pdf')}</h3>
+      <h3 className="subheader font-medium mr-4">Документы</h3>
       <div className="w-full h-auto flex flex-col gap-2">
         {pdfSet.map((item, index) => (
           <div

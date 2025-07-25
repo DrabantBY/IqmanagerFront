@@ -1,6 +1,5 @@
 import clsx from 'clsx';
 import { Form, Formik, FormikConfig, FormikValues } from 'formik';
-import { useTranslation } from 'next-i18next';
 import React, { useState } from 'react';
 import Button from '../../UI/Buttons/Button';
 import ModalFooter from '../Components/ModalFooter';
@@ -19,7 +18,7 @@ export function FormikStepper({
   const childrenArray = React.Children.toArray(
     children,
   ) as React.ReactElement[];
-  const { t } = useTranslation('modals');
+
   const [step, setStep] = useState(0);
   const currentChild = childrenArray[step];
   const [, setCompleted] = useState(false);
@@ -94,7 +93,7 @@ export function FormikStepper({
                   disabled={step === 0}
                   type="button"
                   style="FANCY"
-                  title={t('back')}
+                  title="Назад"
                   overwriteBtnStyle="w-[50%]"
                 />
 
@@ -103,13 +102,13 @@ export function FormikStepper({
                     style="FANCY"
                     disabled={!isValid}
                     isLoading={isSubmitting}
-                    title={t('confirm')}
+                    title="Подтвердить"
                     type="submit"
                     overwriteBtnStyle="w-[50%]"
                   />
                 ) : (
                   <Button
-                    title={t('next-btn')}
+                    title="Далее"
                     style="FANCY"
                     disabled={!isValid}
                     type="submit"

@@ -1,8 +1,7 @@
 // TRANSLATION DONE
 
 import clsx from 'clsx';
-// import { useTranslation } from 'next-i18next';
-import React, { useEffect, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { useWindowSize } from '../../../../../hooks/useWindowSize';
 import { SortingOptions } from '../../../../../pages/posts/[pid]/[page]';
 import ControlButtons from './ControlButtons';
@@ -10,11 +9,11 @@ import DatePicker from './DatePicker';
 import PriceRangeSection from './PriceRangeSection';
 import RatingSection from './RatingSection';
 
-export interface UserLocationType {
-  country: string;
-  region: string;
-  city: string;
-}
+// export interface UserLocationType {
+//   country: string;
+//   region: string;
+//   city: string;
+// }
 
 interface Props {
   pageOptions: {
@@ -31,7 +30,7 @@ interface Props {
     date?: string;
   };
   // pageData?: PostsPageDataType;
-  setShowMobileMenu: React.Dispatch<React.SetStateAction<boolean>>;
+  setShowMobileMenu: Dispatch<SetStateAction<boolean>>;
   menuMode: 'MOBILE' | 'DESKTOP';
   linkForSubmit: string;
   linkForReset: string;
@@ -39,13 +38,12 @@ interface Props {
 
 const PostsMenu = ({
   setShowMobileMenu,
-  // menuMode,
   linkForSubmit,
   pageOptions,
   linkForReset,
 }: Props) => {
   const { width } = useWindowSize();
-  // const { t } = useTranslation('postspage');
+
   const [minPrice, setMinPrice] = useState(() => {
     return pageOptions.minPrice ? pageOptions.minPrice : 0;
   });

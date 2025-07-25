@@ -1,9 +1,8 @@
 import { DocumentTextIcon, PlusIcon } from '@heroicons/react/outline';
 import clsx from 'clsx';
 import { useRouter } from 'next/router';
-import { memo, useEffect, useState } from 'react';
+import { memo, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { useTranslate } from '../../../../hooks/useTranslate';
 import {
   ExtraType,
   ExtraTypesEnum,
@@ -23,16 +22,9 @@ interface Props {
   mode: ExtraTypesEnum;
   extra: ExtraType;
   postCurrency: CurrencyEnum;
-  showTranslation: boolean;
 }
 
-const ExtraCard = ({
-  item,
-  extra,
-  mode,
-  postCurrency,
-  showTranslation,
-}: Props) => {
+const ExtraCard = ({ item, extra, mode, postCurrency }: Props) => {
   const dispatch = useAppDispatch();
   const selectedEvent = useSelector((state: AppState) => state.selectedEvent);
   const router = useRouter();
@@ -121,16 +113,6 @@ const ExtraCard = ({
     }
   };
 
-  const { value, toggleTranslate } = useTranslate(
-    item.name,
-    '',
-    router.locale ?? 'ru',
-  );
-
-  useEffect(() => {
-    toggleTranslate(showTranslation);
-  }, [showTranslation, toggleTranslate]);
-
   return (
     <>
       <ImagesModal
@@ -143,7 +125,7 @@ const ExtraCard = ({
         onClick={handleSelect}
         className="group bg-white cursor-pointer px-6 py-4 transition-all rounded-iqL flex justify-between items-center"
       >
-        <h4 className="text">{value}</h4>
+        <h4 className="text">{item.name}</h4>
 
         <div className="flex gap-x-2 items-center">
           <div className="boldText">

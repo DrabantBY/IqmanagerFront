@@ -1,5 +1,5 @@
 export {};
-// import { useTranslation } from "next-i18next";
+
 // import { useRouter } from "next/router";
 // import React from "react";
 // import { useDispatch, useSelector } from "react-redux";
@@ -17,7 +17,7 @@ export {};
 //     const headerData = useSelector((state: AppState) => state.header);
 //     const router = useRouter();
 //     const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-//     const { t } = useTranslation("common");
+
 //     const handleLogoutPerformer = async () => {
 //       try {
 //         const res = await fetch(

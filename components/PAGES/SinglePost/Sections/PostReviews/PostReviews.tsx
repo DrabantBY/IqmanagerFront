@@ -1,6 +1,5 @@
 // TRANSLATION DONE
 
-import { useTranslation } from 'next-i18next';
 import { useState } from 'react';
 import { CommentType } from '../../../../../store/Posts/postByIdSlice';
 import Button from '../../../../UI/Buttons/Button';
@@ -14,7 +13,6 @@ interface Props {
 const defaultNumReviews = 4;
 
 const PostReviews = ({ comments, isTitle = false }: Props) => {
-  const { t } = useTranslation('singlepost');
   const [showAll, setShowAll] = useState(false);
   const toggleShowAll = () => {
     setShowAll(!showAll);
@@ -23,7 +21,7 @@ const PostReviews = ({ comments, isTitle = false }: Props) => {
     <div className="flex w-full flex-col">
       {isTitle && (
         <h3 className="text mb-2" id="reviews">
-          {t('reviews')}
+          Отзывы
           <span className="text ml-2">{comments.length}</span>
         </h3>
       )}
@@ -40,7 +38,7 @@ const PostReviews = ({ comments, isTitle = false }: Props) => {
       {comments.length > defaultNumReviews && (
         <div className="mx-auto my-6">
           <Button
-            title={showAll ? t('hide-reviews') : t('all-reviews')}
+            title={showAll ? 'Скрыть' : 'Все отзывы'}
             style="TRANSPARENT"
             overwriteBtnStyle="w-fit"
             onClick={toggleShowAll}

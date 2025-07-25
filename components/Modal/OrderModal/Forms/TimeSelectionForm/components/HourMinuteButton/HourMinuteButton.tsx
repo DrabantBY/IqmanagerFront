@@ -1,7 +1,7 @@
 import { useField } from 'formik';
-import { useTranslation } from 'next-i18next';
-import React, { useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+
+import { useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
 import { ConditionsType } from '../../../../../../../store/Posts/postByIdSlice';
 import { AppState, useAppDispatch } from '../../../../../../../store/store';
@@ -28,13 +28,9 @@ export const HourMinuteButton = ({
   index: number;
   isDisabled?: boolean;
 }) => {
-  const { t } = useTranslation('modals');
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [time, _, helpers] = useField('time');
   const dispatch = useAppDispatch();
   const allStatuses = interval.status.map((item) => item.status);
-  // console.log('interval', interval)
-  // console.log('calendarData', calendarData)
 
   const busyStatuses = [
     CalendarStatusEnum.BUSY,
@@ -92,7 +88,7 @@ export const HourMinuteButton = ({
       dispatch(
         addNotification({
           styles: 'ERROR',
-          message: t('max-duration') + ' ' + conditions.maxTime,
+          message: `Максимальная длительность: ${conditions.maxTime}`,
         }),
       );
       return isOk;
@@ -106,7 +102,7 @@ export const HourMinuteButton = ({
       dispatch(
         addNotification({
           styles: 'ERROR',
-          message: t('min-duration') + ' ' + conditions.minTime,
+          message: `Минимальная длительность: ${conditions.minTime}`,
         }),
       );
       return isOk;
@@ -114,7 +110,10 @@ export const HourMinuteButton = ({
 
     if (!isOk) {
       dispatch(
-        addNotification({ styles: 'ERROR', message: t('timerange-busy') }),
+        addNotification({
+          styles: 'ERROR',
+          message: 'Промежуток времени уже занят',
+        }),
       );
     }
     return isOk;
@@ -189,25 +188,25 @@ export const HourMinuteButton = ({
       }
       switch (status.status) {
         case CalendarStatusEnum.BUSY:
-          res += `${t('timerange-busy')}\n\n`;
+          res += `Промежуток времени уже занят\n\n`;
           break;
         case CalendarStatusEnum.DAY_OFF:
-          res += `${t('timerange-busy')}\n\n`;
+          res += `Промежуток времени уже занят\n\n`;
           break;
         case CalendarStatusEnum.NOT_FULLY_OCCUPIED:
-          res += `${t('timerange-busy')}\n\n`;
+          res += `Промежуток времени уже занят\n\n`;
           break;
         case CalendarStatusEnum.CONSIDERATION_OF_ORDER:
           res += `Исполнитель возможно будет занят\n\n`;
           break;
         case CalendarStatusEnum.PRICE_DOWN:
-          res += `${t('price-down')} (${status.changePrice}%)\n\n`;
+          res += `Цена снижена (${status.changePrice}%)\n\n`;
           break;
         case CalendarStatusEnum.PRICE_DOWN_FOR_AGENT:
-          res += `${t('price-down-agent')} (${status.changePrice}%)\n\n`;
+          res += `Для агента цена снижена (${status.changePrice}%)\n\n`;
           break;
         case CalendarStatusEnum.PRICE_UP:
-          res += `${t('price-up')} (${status.changePrice}%)\n\n`;
+          res += `Цена повышена (${status.changePrice}%)\n\n`;
           break;
         default:
           break;

@@ -1,8 +1,8 @@
 import { Field, Form, Formik } from 'formik';
-import { useTranslation } from 'next-i18next';
+
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import * as Yup from 'yup';
 import {
   ADMIN_SERVER_BASE,
@@ -120,7 +120,6 @@ const LoginFormGeneral = () => {
     isLoggedIn,
   ]);
 
-  const { t } = useTranslation('modals');
   const [loginError, setLoginError] = useState('');
   const router = useRouter();
 
@@ -170,11 +169,11 @@ const LoginFormGeneral = () => {
         } else if (res.status === 401) {
           setLoginError('Неправильный логин или пароль');
         } else {
-          setLoginError(t('connection-error'));
+          setLoginError('Ошибка подключения');
         }
       }
     } catch (error) {
-      setLoginError(t('connection-error'));
+      setLoginError('Ошибка подключения');
     }
 
     const resToken = await fetch(`${base}/api/token`, {
@@ -277,21 +276,21 @@ const LoginFormGeneral = () => {
                 selectedRole === 'ROLE_USER' ? (
                   <Field
                     component={CustomFormikPhoneField}
-                    name={'phone'}
-                    label={t('phone')}
+                    name="phone"
+                    label="Телефон"
                   />
                 ) : (
                   <Field
                     component={CustomFormikInputField}
-                    name={'login'}
-                    label={'Логин'}
+                    name="login"
+                    label="Логин"
                   />
                 )}
                 <Field
                   component={CustomFormikPasswordField}
-                  showPasswordFieldName={'showPassword'}
-                  name={'password'}
-                  label={t('password')}
+                  showPasswordFieldName="showPassword"
+                  name="password"
+                  label="Пароль"
                 />
                 {selectedRole === 'ROLE_PERFORMER' ? (
                   <PerformerLoginModalFooter />

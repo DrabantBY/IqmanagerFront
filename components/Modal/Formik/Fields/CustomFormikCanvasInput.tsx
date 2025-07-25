@@ -1,6 +1,6 @@
 import { XCircleIcon } from '@heroicons/react/solid';
 import { useFormikContext } from 'formik';
-import { useTranslation } from 'next-i18next';
+
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { useWindowSize } from '../../../../hooks/useWindowSize';
@@ -155,7 +155,6 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
     );
   };
 
-  const { t } = useTranslation('modals');
   return (
     <>
       {!signature && (
@@ -170,7 +169,7 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
                 canvasTouched ? 'opacity-0' : 'opacity-100'
               } group-hover:opacity-0 transition-opacity pointer-events-none text-slate-500/70 p-6 top-0 left-0 h-full w-full flex items-center justify-center`}
             >
-              {t('sign-mouse-finger')}
+              Можно расписаться мышкой или пальцем на телефоне
             </div>
 
             <canvas ref={canvasRef} className="h-full bg-transparent w-full" />
@@ -184,14 +183,14 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
                   }}
                   className="text-[10px] mr-2 btn-transparent p-0"
                 >
-                  {t('done-btn')}
+                  Завершить
                 </button>
                 <button
                   type="button"
                   onClick={handleClearCanvas}
                   className="text-[10px] mr-2 btn-transparent p-0"
                 >
-                  {t('clear')}
+                  Очистить
                 </button>
                 <XCircleIcon
                   onClick={() => {
@@ -210,7 +209,7 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
               onClick={handleClearCanvas}
               className="btn-transparent"
             >
-              {t('clear')}
+              Очистить
             </button>
             <button
               type="button"
@@ -220,7 +219,7 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
               }}
               className="hidden md:block btn-transparent"
             >
-              {t('magnify')}
+              Увеличить
             </button>
           </div>
         </>
@@ -241,7 +240,7 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
           onClick={handleSaveSignature}
           className="btn-secondary animate-fadein w-full"
         >
-          {t('confirm')}
+          Подтвердить
         </button>
       )}
       {signature && (
@@ -251,7 +250,7 @@ const CustomFormikCanvasInput = ({ fieldName }: { fieldName: string }) => {
             className="btn-transparent"
             onClick={handleClearCanvas}
           >
-            {t('delete')}
+            Удалить
           </button>
         </div>
       )}

@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { useTranslation } from 'next-i18next';
+
 import { useRouter } from 'next/router';
 import { useCallback, useMemo } from 'react';
 import { useSelector } from 'react-redux';
@@ -36,7 +36,7 @@ interface AvatarDropdownProps {
 
 export const AvatarDropdown = (props: AvatarDropdownProps) => {
   const { className } = props;
-  const { t } = useTranslation('common');
+
   const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const { push } = useRouter();
@@ -110,39 +110,22 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
         document.cookie = 'userRole=; path=/; max-age=0';
       }
     } catch (error) {
-      dispatch(addNotification({ message: t('error'), styles: 'ERROR' }));
+      dispatch(addNotification({ message: 'Ошибка', styles: 'ERROR' }));
     }
-  }, [dispatch, t, isUserClient, isUserPerformer, push]);
+  }, [dispatch, isUserClient, isUserPerformer, push]);
 
   const avatarItems: AvatarItem[] = useMemo(() => {
     if (!isLoggedIn) {
-      const initialItems = getInitialDropdownItems(
-        handleLoginBtn,
-        handleSignInBtn,
-      );
-
-      return initialItems;
+      return getInitialDropdownItems(handleLoginBtn, handleSignInBtn);
     }
     if (isLoggedIn && isUserPerformer) {
-      const performerDropdownItems = getPerformerDropdownItems(
-        userDropdownTitle,
-        handleLogout,
-      );
-      return performerDropdownItems;
+      return getPerformerDropdownItems(userDropdownTitle, handleLogout);
     }
     if (isLoggedIn && isUserClient) {
-      const clientDropdownItems = getClientDropdownItems(
-        userDropdownTitle,
-        handleLogout,
-      );
-      return clientDropdownItems;
+      return getClientDropdownItems(userDropdownTitle, handleLogout);
     }
     if (isLoggedIn && isAdmin) {
-      const adminDropdownItems = getAdminDropdownItems(
-        userDropdownTitle,
-        handleLogout,
-      );
-      return adminDropdownItems;
+      return getAdminDropdownItems(userDropdownTitle, handleLogout);
     }
     return [];
   }, [

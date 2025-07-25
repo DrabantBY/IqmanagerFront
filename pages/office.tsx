@@ -1,6 +1,4 @@
 import { GetServerSideProps } from 'next';
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Head from 'next/head';
 import ClientOfficePageContainer from '../components/PAGES/ClientOffice/ClientOfficePageContainer';
 import { useSelector, useDispatch } from 'react-redux';
@@ -18,8 +16,6 @@ interface OfficeProps {
 }
 
 const Office = ({ isCalendar }: OfficeProps) => {
-  const { t: tClient } = useTranslation('clientoffice');
-  const { t: tPerformer } = useTranslation('backoffice');
   const dispatch = useDispatch();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
@@ -28,7 +24,9 @@ const Office = ({ isCalendar }: OfficeProps) => {
   const userRole = useSelector((state: AppState) => state.header.data.role);
   const isUserPerformer = userRole === 'ROLE_PERFORMER';
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const t = isUserPerformer ? tPerformer : tClient;
+  const content = isUserPerformer
+    ? 'Личный кабинет исполнителя IQManager'
+    : 'Личный кабинет клиента IQManager';
 
   useEffect(() => {
     if (isLoggedIn) {
@@ -71,7 +69,7 @@ const Office = ({ isCalendar }: OfficeProps) => {
   return (
     <>
       <Head>
-        <meta name="description" content={t('seoDesc')} />
+        <meta name="description" content={content} />
         <meta name="mobile-web-app-capable" content="yes" />
         {isCalendar ? (
           <>
@@ -102,25 +100,11 @@ const Office = ({ isCalendar }: OfficeProps) => {
 
 export default Office;
 
-export const getServerSideProps: GetServerSideProps = async ({
-  req,
-  res,
-  locale,
-  query,
-}) => {
+export const getServerSideProps: GetServerSideProps = async ({ query }) => {
   const isCalendar = query.section === 'calendar';
 
   return {
     props: {
-      ...(await serverSideTranslations(locale as string, [
-        'common',
-        'header',
-        'footer',
-        'sidebar',
-        'modals',
-        'clientoffice',
-        'backoffice',
-      ])),
       isCalendar,
     },
   };

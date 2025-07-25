@@ -1,6 +1,5 @@
 import { SearchIcon } from '@heroicons/react/outline';
 import clsx from 'clsx';
-import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
@@ -20,8 +19,6 @@ const SearchBar = () => {
       setError(true);
     }
   }, [input, router]);
-
-  const { t } = useTranslation('common');
 
   useEffect(() => {
     const refCopy = inputRef.current;
@@ -49,8 +46,7 @@ const SearchBar = () => {
             setError(false);
           }}
           ref={inputRef}
-          // onSubmit={() => console.log("hello")}
-          placeholder={t('browse-website') + '...'}
+          placeholder="Поиск по сайту..."
           value={input}
           onChange={handleInputChange}
           className={clsx(
@@ -67,9 +63,7 @@ const SearchBar = () => {
         className="bg-slate-300 shrink-0 md:ml-3 md:static hover:bg-slate-400/80 md:border-2 md:hover:border-sky-500 md:bg-transparent md:hover:bg-transparent transition-colors absolute top-1 right-1 flex items-center justify-center h-10 md:h-14 w-10 md:w-auto rounded-xl"
       >
         <SearchIcon className="h-6 w-6 shrink-0 text-white md:hidden" />
-        <div className="shrink-0 hidden md:block px-5 text-sky-700">
-          {t('search')}
-        </div>
+        <div className="shrink-0 hidden md:block px-5 text-sky-700">Поиск</div>
       </button>
     </div>
   );

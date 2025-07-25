@@ -1,5 +1,4 @@
 import { CheckIcon } from '@heroicons/react/outline';
-import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 import { useDispatch, useSelector } from 'react-redux';
 import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
@@ -26,12 +25,11 @@ const OrderSuccess = () => {
     if (!isMobile) {
       dispatch(toggleModalOff());
     }
-    if(isAdmin){
+    if (isAdmin) {
       router.push('/admin-basket');
     } else {
       router.push('/basket');
     }
-    
   };
   const handleCloseModal = () => {
     if (isMobile) {
@@ -41,8 +39,6 @@ const OrderSuccess = () => {
       dispatch(toggleModalOff());
     }
   };
-
-  const { t } = useTranslation('modals');
 
   const OrderSuccessContent = () => {
     return (
@@ -54,14 +50,14 @@ const OrderSuccess = () => {
           <Button
             type="button"
             onClick={handleGoToBasket}
-            title={t('see-orders')}
+            title="Перейти к заказам"
             style="FANCY"
             overwriteBtnStyle="w-[50%]"
           />
           <Button
             type="button"
             onClick={handleCloseModal}
-            title={t('stay')}
+            title="Остаться"
             style="FANCY"
             overwriteBtnStyle="w-[50%]"
           />

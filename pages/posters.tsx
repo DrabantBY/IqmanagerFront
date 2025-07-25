@@ -1,9 +1,4 @@
-//loc ok
-//seo ok
-
 import { EmojiSadIcon } from '@heroicons/react/outline';
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Head from 'next/head';
 import Image from 'next/image';
 import { useState } from 'react';
@@ -18,7 +13,6 @@ import fallbackBase64Img from '../utils/fallbackBase64Img';
 import { CLIENT_SERVER_BASE } from '../consts/url';
 
 const Posters = () => {
-  const { t } = useTranslation('posters');
   const { data, isLoading, error } = useGetPostersQuery(null);
 
   const [showImagesModal, setShowImagesModal] = useState(false);
@@ -34,8 +28,14 @@ const Posters = () => {
   return (
     <>
       <Head>
-        <title>{t('seoTitle')}</title>
-        <meta name="description" content={t('seoDesc')} />
+        <title>
+          Афиша мероприятий. Организация и проведение праздников event-агентство
+          IQManager
+        </title>
+        <meta
+          name="description"
+          content="Вы можете ознакомиться с мероприятиями, проводимыми нашим агентством"
+        />
       </Head>
       {data && (
         <div className="animate-fadein">
@@ -46,7 +46,7 @@ const Posters = () => {
             selectedImage={selectedImage}
           />
 
-          <PageHeader title={t('posters-header')}></PageHeader>
+          <PageHeader title="Наша афиша"></PageHeader>
           <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
             <div className="posters__container">
               <div className="grid md:grid-cols-3 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-4 md:gap-x-6 md:gap-y-6 h-auto">
@@ -71,7 +71,7 @@ const Posters = () => {
                         layout="fill"
                         objectFit="cover"
                         objectPosition="top"
-                        alt={`${t('image-alt')} ${item.name}`}
+                        alt={`Афиша фото ${item.name}`}
                       />
                     </AspectImage>
                   </div>
@@ -83,7 +83,7 @@ const Posters = () => {
       )}
       {error && (
         <ErrorContainer
-          title={t('error-text')}
+          title="Не удалось загрузить афишу"
           icon={<EmojiSadIcon />}
         ></ErrorContainer>
       )}
@@ -93,19 +93,6 @@ const Posters = () => {
 };
 
 export default Posters;
-
-export const getStaticProps = async ({ locale }) => ({
-  props: {
-    ...(await serverSideTranslations(locale as string, [
-      'common',
-      'header',
-      'footer',
-      'sidebar',
-      'modals',
-      'posters',
-    ])),
-  },
-});
 
 export interface PosterType {
   name: string;

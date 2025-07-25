@@ -1,4 +1,3 @@
-// import { useTranslation } from 'next-i18next';
 import {
   IndividualPost,
   PostTypes,
@@ -11,7 +10,6 @@ interface Props {
   post: IndividualPost;
 }
 const DetailsSection = ({ post }: Props) => {
-  // const { t } = useTranslation('singlepost');
   return (
     <div className="w-full md:rounded-iqL sm:rounded-iqM bg-white p-6">
       <PricingContainer post={post} />

@@ -1,4 +1,3 @@
-import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 import React from 'react';
 import { useSelector } from 'react-redux';
@@ -16,10 +15,9 @@ const ClientOfficePageContainer = () => {
   const isloading = useSelector((state: AppState) => state.header.loading);
   const { push } = useRouter();
 
-  const { t } = useTranslation('clientoffice');
   const panels: Panel[] = [
     {
-      title: t('my-data'),
+      title: 'Мои данные',
       component: (
         // <div className="w-fit md:py-4 md:mt-16 mx-auto sm:p-6 md:rounded-xl md:px-10 md:bg-white md:shadow ">
         <UserDataPanel />
@@ -36,7 +34,7 @@ const ClientOfficePageContainer = () => {
       title: 'Настройки доступа',
       component: (
         <div className="animate-fadein flex flex-col items-center bg-white md:w-1/2 sm:w-full mx-auto py-4 md:px-0 sm:px-2 rounded-iqXS relative">
-          <h3 className="mb-6 mt-6 boldText">{t('pass-change')}</h3>
+          <h3 className="mb-6 mt-6 boldText">Изменение пароля</h3>
           <ResetPassword
             showHeader={false}
             showFooter={false}
@@ -58,7 +56,7 @@ const ClientOfficePageContainer = () => {
     <div className="w-full animate-fadein max-w-8xl mx-auto h-auto min-h-[500px] relative mb-32">
       {isLoggedIn && !wait && !isloading && (
         <>
-          <PageHeader title={t('personal-account')}></PageHeader>
+          <PageHeader title="Личный кабинет" />
           <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
             <div className="office__container">
               <TabsContainer panels={panels} />

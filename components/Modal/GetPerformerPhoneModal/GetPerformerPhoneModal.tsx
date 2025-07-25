@@ -1,6 +1,6 @@
 import { DeviceMobileIcon } from '@heroicons/react/outline';
 import clsx from 'clsx';
-import { useTranslation } from 'next-i18next';
+
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { CLIENT_SERVER_BASE } from '../../../consts/url';
@@ -13,7 +13,6 @@ import ModalHeader from '../Components/ModalHeader';
 import ModalWrapper from '../Components/ModalWrapper';
 
 const GetPerformerPhoneModal = () => {
-  const { t } = useTranslation('modals');
   const currentPost = useSelector((state: AppState) => state.postById.postData);
   const dispatch = useDispatch();
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
@@ -61,7 +60,7 @@ const GetPerformerPhoneModal = () => {
   //todo : add getting a paid phone
   return (
     <ModalWrapper shouldBeWide={true}>
-      <ModalHeader title={t('get-phone')}>
+      <ModalHeader title="Узнать номер телефона">
         <DeviceMobileIcon className="hidden md:block h-7 w-7 ml-2" />
       </ModalHeader>
 
@@ -87,27 +86,31 @@ const GetPerformerPhoneModal = () => {
                 style="PRIMARY"
                 isLoading={loading}
                 onClick={handleFetchFreePhone}
-                title={t('show-phone')}
+                title="Показать номер"
               />
             </div>
           </div>
           <div className="w-full pt-4 h-auto mx-6 border-t">
             <div className="w-full text-left mb-2 font-medium">
-              {t('attention')}:
+              Обратите внимание:
             </div>
             <div className="w-full text-left text-sm leading-6 text-slate-800">
-              {t('get-phone-notice')}
+              Если вы связываетесь с исполнителем самостоятельно, АйКьюМенеджер
+              не несет ответственности за ход и исполнение Ваших с исполнителем
+              договоренностей
             </div>
           </div>
         </div>
       ) : (
         <>
           <div className="w-full h-auto bg-slate-50 rounded-lg flex flex-col p-4 md:p-8 items-center justify-center min-h-[240px]">
-            <div className="mb-4">{t('log-in-to-continue')}</div>
+            <div className="mb-4">
+              Для продолжения необходимо авторизироваться
+            </div>
             <Button
               type="button"
               onClick={handleLogin}
-              title={t('log-in')}
+              title="Войти"
               style="PRIMARY"
             />
           </div>

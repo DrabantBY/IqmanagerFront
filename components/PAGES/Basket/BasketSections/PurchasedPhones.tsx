@@ -1,6 +1,6 @@
 import { SearchIcon } from '@heroicons/react/outline';
-import { useTranslation } from 'next-i18next';
-import { useRouter } from 'next/router';
+
+// import { useRouter } from 'next/router';
 import React, { FC, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useWait } from '../../../../hooks/useWait';
@@ -21,7 +21,6 @@ interface Props {
 }
 
 const PurchasedPhones: FC<Props> = ({ hasPaymentAdded }) => {
-  const { t } = useTranslation('basket');
   const { wait } = useWait();
   const [currentPage, setCurrentPage] = useState(0);
   const [ordersPerPage, _] = useState(10);
@@ -72,7 +71,7 @@ const PurchasedPhones: FC<Props> = ({ hasPaymentAdded }) => {
       <div className="w-full h-auto">
         {data && data.basket.length > 0 && (
           <div className="text-sm w-full mb-6 text-slate-500/80">
-            {t('quantity')}: {data.size}
+            Количество: {data.size}
           </div>
         )}
         {data && data.basket.length > 0 && !wait && (
@@ -96,10 +95,10 @@ const PurchasedPhones: FC<Props> = ({ hasPaymentAdded }) => {
           </div>
         )}
         {data && data.basket.length < 1 && !wait && (
-          <ErrorContainer title={t('nothing-here')} icon={<SearchIcon />} />
+          <ErrorContainer title="Тут ничего нет" icon={<SearchIcon />} />
         )}
         {error && !wait && (
-          <ErrorContainer title={t('load-err')} icon={<SearchIcon />} />
+          <ErrorContainer title="Ошибка загрузки" icon={<SearchIcon />} />
         )}
         {(isLoading || wait) && (
           <div className="relative w-full h-full min-h-[500px]">

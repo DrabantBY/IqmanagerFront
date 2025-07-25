@@ -1,5 +1,3 @@
-import { useTranslation } from 'next-i18next';
-import { useDispatch } from 'react-redux';
 import * as Yup from 'yup';
 import { fetchHeaderData } from '../../../../store/HeaderData/headerSlice';
 import { toggleModalOn } from '../../../../store/Modal/modalSlice';
@@ -23,9 +21,6 @@ const ProceedPerformerRegistrationForm = () => {
     secondName: '',
     mail: '',
     socialLink: '',
-    // country: "",
-    // region: "",
-    // city: "",
   };
 
   const { handleCancel } = useCancelFormAction();
@@ -33,7 +28,6 @@ const ProceedPerformerRegistrationForm = () => {
   enum StepsEnum {
     personal_data = 'personal_data',
   }
-  const { t } = useTranslation('modals');
 
   const steps: FormStepsType = [
     {
@@ -49,9 +43,6 @@ const ProceedPerformerRegistrationForm = () => {
           .email('Некорректный адрес электронной почты')
           .required('Почта обязательна для заполнения'),
         socialLink: Yup.string(),
-        // country: Yup.string().required(t("field-required")),
-        // region: Yup.string().required(t("field-required")),
-        // city: Yup.string().required(t("field-required")),
       }),
     },
   ];
@@ -71,7 +62,7 @@ const ProceedPerformerRegistrationForm = () => {
           color="#CCCCCC"
         />
       )}
-      <ModalHeader title={t('personal-data')}></ModalHeader>
+      <ModalHeader title="Личные данные" />
       <FormikStepper
         initialValues={initialValues}
         enableReinitialize={true}
@@ -109,7 +100,7 @@ const ProceedPerformerRegistrationForm = () => {
             dispatch(
               addNotification({
                 styles: 'ERROR',
-                message: t('error'),
+                message: 'Ошибка',
               }),
             );
           }

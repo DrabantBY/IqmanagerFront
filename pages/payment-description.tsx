@@ -1,25 +1,21 @@
-//seo ok
-//loc ok
-
 import Markdown from 'markdown-to-jsx';
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import React from 'react';
 import fs from 'fs';
 import PageHeader from '../components/UI/PageHeader';
 import Head from 'next/head';
 
 const PaymentDescription = (props: { markdown: string }) => {
-  const { t } = useTranslation('payment-description');
-
   return (
     <>
       <Head>
-        <title>{t('seoTitle')}</title>
-        <meta name="description" content={t('seoDesc')} />
+        <title>Описание процесса оплаты – IQmanager</title>
+        <meta
+          name="description"
+          content="Подробное описание процесса оплаты услуг через портал IQmanager. Оплата с помощью банковской карты, действия при аннулировании заказа."
+        />
       </Head>
       <div className="animate-fadein">
-        <PageHeader title={t('payment-description-header')}></PageHeader>
+        <PageHeader title="Процесс оплаты" />
         <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
           <div className="payment-description__container">
             <Markdown
@@ -77,14 +73,6 @@ export const getStaticProps = async ({ locale }: { locale: string }) => {
 
   return {
     props: {
-      ...(await serverSideTranslations(locale, [
-        'common',
-        'header',
-        'footer',
-        'sidebar',
-        'modals',
-        'payment-description',
-      ])),
       markdown: JSON.stringify(markdown),
     },
   };

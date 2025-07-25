@@ -1,7 +1,7 @@
 import { ViewGridIcon } from '@heroicons/react/outline';
 import { ChevronRightIcon } from '@heroicons/react/solid';
 import clsx from 'clsx';
-import { useTranslation } from 'next-i18next';
+
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { Fragment } from 'react';
@@ -14,8 +14,7 @@ interface Props {
 }
 
 const Breadcrumb = ({ data, origin }: Props) => {
-  const { t } = useTranslation('common');
-  const formattedData = formatData(t('categories'), data);
+  const formattedData = formatData('Категории', data);
   const router = useRouter();
 
   return (

@@ -1,11 +1,9 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import {
   CurrencyEnum,
   getCurrencyIcon,
 } from '../../../../utils/currency/getCurrencyIcon';
-import fallbackBase64Img from '../../../../utils/fallbackBase64Img';
 import truncateString from '../../../../utils/strings/truncateString';
 import { LocalesEnum } from '../../../Modal/LanguageAndLocation/LanguageSelection';
 import RatingContainer from './RatingContainer';
@@ -20,7 +18,6 @@ import HoverIcon from '../../HoverIcon/HoverIcon';
 import { ThumbUpIcon } from '@heroicons/react/outline';
 import { StarIcon } from '@heroicons/react/solid';
 import PercentIcon from '@mui/icons-material/Percent';
-import { useTranslation } from 'next-i18next';
 
 export interface CardContentDataInterface extends Post {
   id: number;
@@ -48,9 +45,7 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
   const userRole = useSelector((state: AppState) => state.header.data.role);
   const isUserPerformer = userRole === 'ROLE_PERFORMER';
   const { asPath } = useRouter();
-  const isSectionAdvertisements =
-    asPath === '/office?section=advertisements' ? true : false;
-  const { t } = useTranslation('singlepost');
+  const isSectionAdvertisements = asPath === '/office?section=advertisements';
 
   const linkURL = `/post/${data.id}${
     categoryId ? `?id_category=${categoryId}` : ''
@@ -87,23 +82,6 @@ const CardContent = ({ data, categoryId, controlBtn }: Props) => {
             className="w-full h-full object-cover object-top sm:rounded-iqM md:rounded-iqL"
           />
         </Link>
-
-        {/* <Link
-          href={linkURL}
-          className="w-[304px] shrink-0 h-full sm:rounded-iqM md:rounded-iqL overflow-hidden"
-        >
-          <Image
-            placeholder="blur"
-            blurDataURL={fallbackBase64Img}
-            alt={`${data.name} image`}
-            src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${data.zipImage}`}
-            width={304}
-            height={281}
-            objectFit="cover"
-            objectPosition="top"
-            className="animate-fadein aspect-[304/281] sm:rounded-iqM md:rounded-iqL h-full w-full"
-          />
-        </Link> */}
 
         {/* BODY */}
         <div className="w-full flex flex-col gap-y-2 xl:pb-[6px] md:py-[10px] sm:py-0 sm:px-0 md:pr-[10px] lg:py-4 lg:pr-4">

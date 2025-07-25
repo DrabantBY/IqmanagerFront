@@ -10,7 +10,7 @@ import { useLSLocation } from '../../PAGES/Categories/CategoryCard';
 import ModalHeader from '../Components/ModalHeader';
 import { FormStepType } from '../PerformerData/model/types/performerDataTypes';
 import { geolocationSlice } from '../../../store/Geolocation/geolocationSlice';
-import { useTranslation } from 'next-i18next';
+
 import { FormStepsType } from '../OrderModal/OrderFormBase/OrderFormBase';
 
 enum StepsEnum {
@@ -18,7 +18,6 @@ enum StepsEnum {
 }
 
 const LocationSelectionModal = () => {
-  const { t } = useTranslation('modals');
   const initialValues = {
     country: '',
     region: '',
@@ -30,7 +29,7 @@ const LocationSelectionModal = () => {
   const dispatch = useDispatch();
   return (
     <ModalWrapper max>
-      <ModalHeader title={t('location')}></ModalHeader>
+      <ModalHeader title="Расположение" />
       <FormikStepper
         initialValues={initialValues}
         enableReinitialize={true}
@@ -79,7 +78,6 @@ const LocationSelectionModal = () => {
 export default LocationSelectionModal;
 
 const LocationSelectionForm = () => {
-  const { t } = useTranslation('modals');
   const component = (
     <>
       <FormikAreaSelectionField
@@ -94,9 +92,9 @@ const LocationSelectionForm = () => {
     header: '',
     step: StepsEnum.location,
     validationSchema: Yup.object().shape({
-      country: Yup.string().required(t('field-required')),
-      region: Yup.string().required(t('field-required')),
-      city: Yup.string().required(t('field-required')),
+      country: Yup.string().required('Поле обязательно к заполнению'),
+      region: Yup.string().required('Поле обязательно к заполнению'),
+      city: Yup.string().required('Поле обязательно к заполнению'),
     }),
   };
   return data;

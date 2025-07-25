@@ -1,5 +1,4 @@
 import PageHeader from '../../UI/PageHeader';
-import { useTranslation } from 'next-i18next';
 import TabsContainer, { Panel } from '../../UI/TabsContainer/TabsContainer';
 import {
   DeliveryTypes,
@@ -17,10 +16,7 @@ import { useSelector } from 'react-redux';
 import { AppState } from '../../../store/store';
 import PurchasedPhones from './BasketSections/PurchasedPhones';
 import AllOrders from './BasketSections/AllOrders';
-import {
-  useAddPaymentMutation,
-  useDeleteOrderByBasketItemIdMutation,
-} from '../../../store/api/iqmApi';
+import { useAddPaymentMutation } from '../../../store/api/iqmApi';
 import { useCreatePaymentNotificationMutation } from '../../Modal/PurchaseModal/api/paymentsApi';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { PaymentCallBackStatus } from '../../Modal/PurchaseModal/model/types/payments';
@@ -38,7 +34,6 @@ enum BasketSectionsEnum {
 }
 
 const BasketPageContainer = () => {
-  const { t } = useTranslation('basket');
   const isLoggedIn = useSelector((state: AppState) => state.header?.isLoggedIn);
   const role = useSelector((state: AppState) => state.header?.data?.role);
 
@@ -87,7 +82,7 @@ const BasketPageContainer = () => {
         await addPayment(dataToSend);
         hasPaymentBeenSent.current = true;
         setHasPaymentAdded(true);
-        clearPaymentProvider()
+        clearPaymentProvider();
       } catch (error) {
         console.error('Ошибка при отправке платежа:', error);
       }
@@ -98,7 +93,10 @@ const BasketPageContainer = () => {
 
   useEffect(() => {
     const paymentProvider = loadPaymentProvider();
-    if (paymentProvider === 'yookassa' && paymentNotificationStatus === 'pending') {
+    if (
+      paymentProvider === 'yookassa' &&
+      paymentNotificationStatus === 'pending'
+    ) {
       handlePaymentNotification();
     }
   }, [paymentNotificationStatus, handlePaymentNotification]);
@@ -107,7 +105,7 @@ const BasketPageContainer = () => {
     const paymentProvider = loadPaymentProvider();
     const state = searchParams.get('state');
     const bankInvoiceId = searchParams.get('bankInvoiceId');
-  
+
     if (
       paymentProvider === 'sber' &&
       state === 'success' &&
@@ -119,7 +117,7 @@ const BasketPageContainer = () => {
           await updatePaymentOrder({
             orderId: bankInvoiceId,
           }).unwrap();
-  
+
           hasPaymentBeenSent.current = true;
           setHasPaymentAdded(true);
           clearPaymentProvider();
@@ -128,9 +126,7 @@ const BasketPageContainer = () => {
         }
       })();
     }
-  }, [searchParams, updatePaymentOrder, paymentNotificationStatus ]);
-  
-  
+  }, [searchParams, updatePaymentOrder, paymentNotificationStatus]);
 
   const panels: Panel[] = [
     {
@@ -144,17 +140,17 @@ const BasketPageContainer = () => {
       query: BasketSectionsEnum.RECENT,
     },
     {
-      title: t('orders-fulfilled'),
+      title: 'Заказ выполнен',
       component: <FulfilledOrders />,
       query: BasketSectionsEnum.EXECUTED,
     },
     {
-      title: t('orders-cancelled'),
+      title: 'Отмененные',
       component: <CancelledOrders />,
       query: BasketSectionsEnum.CANCELED,
     },
     {
-      title: t('orders-refund'),
+      title: 'Возврат средств',
       component: <RefundedOrders />,
       query: BasketSectionsEnum.REFUND,
     },
@@ -272,5 +268,3 @@ export enum OrderStatusEnum {
   /** Подана заявка на возврат средств */
   REFUND_REQUESTED = 'REFUND_REQUESTED',
 }
-
-

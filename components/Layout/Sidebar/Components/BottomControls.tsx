@@ -1,7 +1,6 @@
-import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 import React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { headerSlice } from '../../../../store/HeaderData/headerSlice';
 import { toggleModalOn } from '../../../../store/Modal/modalSlice';
 import { addNotification } from '../../../../store/Notifications/notificationsSlice';
@@ -17,7 +16,6 @@ const BottomControls = () => {
   const userRole = useSelector((state: AppState) => state.header.data.role);
   const router = useRouter();
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const { t } = useTranslation('common');
 
   const handleLogout = async () => {
     try {
@@ -30,7 +28,7 @@ const BottomControls = () => {
         dispatch(headerSlice.actions.clearHeader());
       }
     } catch (error) {
-      dispatch(addNotification({ message: t('error'), styles: 'ERROR' }));
+      dispatch(addNotification({ message: 'Ошибка', styles: 'ERROR' }));
     }
   };
 
@@ -65,21 +63,17 @@ const BottomControls = () => {
       {!isLoggedIn && (
         <>
           <div className="flex space-y-2 flex-col py-3 border-t">
-            <Button
-              style="PRIMARY"
-              title={t('sign-in')}
-              onClick={handleLoginBtn}
-            />
+            <Button style="PRIMARY" title="Войти" onClick={handleLoginBtn} />
             <Button
               onClick={handleSignInBtn}
-              title={t('sign-up')}
+              title="Регистрация"
               style="TRANSPARENT"
             />
           </div>
           <div className="flex space-y-2 flex-col py-3 border-t">
             <button
               // style="PRIMARY"
-              title={t('sign-in') || ''}
+              title="Войти"
               onClick={handleLoginPerformerBtn}
               className="w-full px-5 py-[10px] flex justify-center bg-black text-white mb-3 rounded text-sm"
             >
@@ -87,7 +81,7 @@ const BottomControls = () => {
             </button>
             <button
               onClick={openPerformerRegistrationModal}
-              title={t('sign-up') || ''}
+              title="Регистрация"
               // style="TRANSPARENT"
               className="w-full px-5 py-[10px] flex justify-center bg-white text-blue-500 group-hover:text-blue-600 mb-3 rounded text-sm"
             >
@@ -100,17 +94,13 @@ const BottomControls = () => {
         <Link href="/office">
           <Button
             style="PRIMARY"
-            title={t('client-office')}
+            title="Личный кабинет"
             onClick={handleClientOffice}
           />
         </Link>
       )}
       {isLoggedIn && (
-        <Button
-          style="TRANSPARENT"
-          title={t('sign-out')}
-          onClick={handleLogout}
-        />
+        <Button style="TRANSPARENT" title="Выйти" onClick={handleLogout} />
       )}
       {userRole &&
         Array.isArray(userRole) &&

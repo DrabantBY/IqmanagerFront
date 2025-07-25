@@ -1,7 +1,7 @@
 import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/solid';
 import clsx from 'clsx';
 import { useField, useFormikContext } from 'formik';
-import { useTranslation } from 'next-i18next';
+
 import { useRouter } from 'next/router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
@@ -21,7 +21,6 @@ import { HourMinuteButton } from './components/HourMinuteButton';
 import { getDayInfo } from '../../util/helpers';
 
 const TimeSelectionForm = () => {
-  const { t } = useTranslation('modals');
   const [date, , dateHelpers] = useField('date');
   const stepMinutes = 15;
   const locale = useRouter().locale;
@@ -317,25 +316,25 @@ const TimeSelectionForm = () => {
       <div className="mb-6">
         {todayCalendarData.length > 0 && (
           <FancyTable
-            tableHeader={t('performer-calendar')}
+            tableHeader="Календарь исполнителя"
             data={todayCalendarData.map((item) => {
               return {
                 title: (() => {
                   switch (item.status) {
                     case CalendarStatusEnum.BUSY:
-                      return t('performer-busy');
+                      return 'Исполнитель занят';
                     case CalendarStatusEnum.DAY_OFF:
-                      return t('performer-busy');
+                      return 'Исполнитель занят';
                     case CalendarStatusEnum.NOT_FULLY_OCCUPIED:
-                      return t('performer-busy');
+                      return 'Исполнитель занят';
                     case CalendarStatusEnum.CONSIDERATION_OF_ORDER:
                       return 'Исполнитель возможно будет занят';
                     case CalendarStatusEnum.PRICE_UP:
-                      return t('price-up') + ` (${item.changePrice}%)`;
+                      return `Цена повышена (${item.changePrice}%)`;
                     case CalendarStatusEnum.PRICE_DOWN:
-                      return t('price-down') + ` (${item.changePrice}%)`;
+                      return `Цена снижена (${item.changePrice}%)`;
                     case CalendarStatusEnum.PRICE_DOWN_FOR_AGENT:
-                      return t('price-down-agent') + ` (${item.changePrice}%)`;
+                      return `Для агента цена снижена (${item.changePrice}%)`;
                     default:
                       return '';
                   }
@@ -363,7 +362,7 @@ const TimeSelectionForm = () => {
             type="button"
             className="btn-transparent p-2"
           >
-            {t('reset')}
+            Сброс
           </button>
           <div className="flex space-x-4 items-center">
             <ArrowLeftIcon
@@ -418,7 +417,7 @@ const TimeSelectionForm = () => {
           <FancyTable
             data={[
               {
-                title: t('start-time'),
+                title: 'Время начала',
                 values: [
                   formatTimestamp(
                     new Date(time.value.startStamp),
@@ -427,7 +426,7 @@ const TimeSelectionForm = () => {
                 ],
               },
               {
-                title: t('end-time'),
+                title: 'Время окончания',
                 values: [
                   formatTimestamp(
                     new Date(time.value.endStamp),

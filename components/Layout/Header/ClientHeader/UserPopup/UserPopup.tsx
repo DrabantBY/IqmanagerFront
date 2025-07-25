@@ -1,5 +1,5 @@
 import { Popover, Transition } from '@headlessui/react';
-import { useTranslation } from 'next-i18next';
+
 import Link from 'next/link';
 import { Role } from '../../../../../store/HeaderData/headerSlice';
 
@@ -8,8 +8,6 @@ interface Props {
   userRole?: Role;
 }
 const UserPopup = ({ userName }: Props) => {
-  const { t } = useTranslation('common');
-
   return (
     <Popover className="relative z-10">
       <Popover.Button
@@ -35,7 +33,7 @@ const UserPopup = ({ userName }: Props) => {
                 onClick={() => close()}
                 className="py-3 px-5 w-full text-sm transition-colors text-slate-900 hover:text-orange-500 rounded-lg font-medium"
               >
-                {t('client-office')}
+                Личный кабинет
               </button>
             </Link>
           )}

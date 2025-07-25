@@ -1,4 +1,3 @@
-import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 import {
   IndividualPost,
@@ -14,27 +13,26 @@ interface Props {
 }
 
 const PricingContainer = ({ post }: Props) => {
-  const { t } = useTranslation('singlepost');
   const locale = useRouter().locale;
   const formatData = () => {
     const data: ITableEntry[] = [];
     data.push({
-      title: t('price'),
+      title: 'Стоимость',
       values: [
         post.paymentType === PaymentTypes.FIX
           ? `${formatPrice(post.price, post.currency, locale as LocalesEnum)}`
           : post.paymentType === PaymentTypes.PEOPLE
-            ? `${t('from')} ${formatPrice(
+            ? `от ${formatPrice(
                 post.price,
                 post.currency,
                 locale as LocalesEnum,
-              )} ${t('per-person')}`
+              )} за чел.`
             : post.paymentType === PaymentTypes.HOURS
               ? `${formatPrice(
                   post.price,
                   post.currency,
                   locale as LocalesEnum,
-                )}/${t('hour')}`
+                )}/час`
               : post.paymentType === PaymentTypes.HOURS_AND_FIX
                 ? `${formatPrice(post.price, post.currency, locale as LocalesEnum)}`
                 : '',
@@ -42,13 +40,13 @@ const PricingContainer = ({ post }: Props) => {
     });
     if (post.paymentType === PaymentTypes.HOURS_AND_FIX) {
       data.push({
-        title: t('additional-price'),
+        title: 'Доплата',
         values: [
           `${formatPrice(
             post.conditions?.additionalPrice ?? 0,
             post.currency,
             locale as LocalesEnum,
-          )}/${t('hour')}`,
+          )}/час`,
         ],
       });
     }
@@ -65,30 +63,24 @@ const PricingContainer = ({ post }: Props) => {
 
     if (post.conditions?.minPerson || post.conditions?.maxPerson) {
       data.push({
-        title: t('num-people'),
+        title: 'Количество человек',
         values: [
           `${
-            post.conditions?.minPerson
-              ? `${t('from')} ${post.conditions?.minPerson} `
-              : ''
+            post.conditions?.minPerson ? `от ${post.conditions?.minPerson}` : ''
           }${
-            post.conditions?.maxPerson
-              ? `${t('to')} ${post.conditions?.maxPerson}`
-              : ''
+            post.conditions?.maxPerson ? `до ${post.conditions?.maxPerson}` : ''
           }`,
         ],
       });
     }
     if (post.conditions?.minTime || post.conditions?.maxTime) {
       data.push({
-        title: t('time'),
+        title: 'Количество часов',
         values: [
           `${
-            post.conditions?.minTime &&
-            `${t('from')} ${post.conditions?.minTime}`.trim()
+            post.conditions?.minTime && `от ${post.conditions?.minTime}`.trim()
           } ${
-            post.conditions.maxTime &&
-            `${t('to')} ${post.conditions?.maxTime}`.trim()
+            post.conditions.maxTime && `до ${post.conditions?.maxTime}`.trim()
           }`,
         ],
       });
@@ -102,7 +94,7 @@ const PricingContainer = ({ post }: Props) => {
       disablePaddingX={true}
       noBold={true}
       data={formatData()}
-      tableHeader={t('pricing')}
+      tableHeader="Расценки"
       rowTitleStyle="DIM"
       tableStyle="mb-3"
     />

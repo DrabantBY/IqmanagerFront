@@ -1,5 +1,4 @@
 import { EmojiSadIcon, SearchIcon } from '@heroicons/react/outline';
-import { useTranslation } from 'next-i18next';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import React, { ChangeEvent, useEffect, useRef, useState } from 'react';
@@ -28,7 +27,6 @@ const SearchForm = (props: SearchFormProps) => {
   const { searchHistory, handleAddToHistory, handleClearHistory } =
     useSearchHistory();
 
-  const { t } = useTranslation('modals');
   const inputFieldRef = useRef<HTMLInputElement>(null);
   const [input, setInput] = useState('');
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -122,7 +120,7 @@ const SearchForm = (props: SearchFormProps) => {
 
   return (
     <div className="w-full h-auto  px-6 py-[6px]">
-      <h3 className="w-full text-left boldText">{t('site-search')}</h3>
+      <h3 className="w-full text-left boldText">Поиск по сайту</h3>
       <div
         className={clsx(
           'w-full h-10 p-[10px] bg-[#f5f2f2] border-2 border-transparent my-6 rounded-iqM flex items-center',
@@ -143,16 +141,14 @@ const SearchForm = (props: SearchFormProps) => {
           id="SEARCH_INPUT"
           onChange={handleInputChange}
           value={input}
-          placeholder={t('start-searching')}
+          placeholder="Начните искать"
           ref={inputFieldRef}
           className="w-full placeholder:text-sm text-sm h-full placeholder:text-iqGray  text-iqDarkGray bg-[#f5f2f2]  outline-none pr-2"
         />
       </div>
       {data && !isFetching && !searchDelay && (
         <div className="animate-fadein">
-          <div className="w-full text-left text-sm text-slate-500/80">{`${t(
-            'found-search-results',
-          )}: ${data.numPosts}`}</div>
+          <div className="w-full text-left text-sm text-slate-500/80">{`Результатов найдено: ${data.numPosts}`}</div>
           <div className="animate-fadein relative rounded-lg py-6 h-auto w-full my-0 grid grid-cols-1">
             {showPostersLink ? (
               <>
@@ -200,7 +196,7 @@ const SearchForm = (props: SearchFormProps) => {
             onClick={handleShowAll}
             type="button"
             style="FANCY"
-            title={t('show-all-search-results')}
+            title="Показать все"
           />
         </div>
       )}
@@ -212,7 +208,7 @@ const SearchForm = (props: SearchFormProps) => {
       {error && !isFetching && !searchDelay && (
         <div className="animate-fadein bg-slate-50 text-slate-500 rounded-lg p-6 h-32 w-full my-6 flex space-y-2 flex-col items-center justify-center">
           <EmojiSadIcon className="h-6 w-6 block " />
-          <div className="text-sm">{t('error')}</div>
+          <div className="text-sm">Ошибка</div>
         </div>
       )}
       <SearchHistory

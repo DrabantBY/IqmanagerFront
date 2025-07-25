@@ -1,5 +1,5 @@
 // import { PlusIcon } from "@heroicons/react/outline";
-// import { useTranslation } from "next-i18next";
+
 // import React from "react";
 // import {
 //   IndividualPost,
@@ -15,7 +15,7 @@
 
 // const AddressInputForm = ({ postData, disabled, address }: Props) => {
 //   // const selectedEvent = useSelector((state: AppState) => state.selectedEvent);
-//   const { t } = useTranslation("modals");
+
 //   // const [numFields, setNumFields] = useState(() => {
 //   //   return Math.max(1, selectedEvent.address.length);
 //   // });

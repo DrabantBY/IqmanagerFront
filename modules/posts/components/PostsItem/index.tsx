@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 import { CLIENT_SERVER_BASE } from 'consts/url';
 import { IMAGE_BLUR_DATA } from '@common/const';
-import { formatCurrency } from '@common/utils';
+import { divideTextList, formatCurrency } from '@common/utils';
 
 import LikeSvg from 'public/assets/redesigned/categories/like.svg';
 import PercentSvg from 'public/assets/redesigned/categories/persent.svg';
@@ -47,27 +47,39 @@ export const PostsItem = ({ post }: PostsItemPropsType) => {
           {Array.from({ length: 5 }, (_, i) => (
             <StarSvg
               key={i}
-              fill={
-                !post.stars && post.stars >= i + 1 ? 'currentColor' : 'none'
-              }
+              fill={post.stars && post.stars >= i + 1 ? 'currentColor' : 'none'}
             />
           ))}
         </div>
 
-        <span className={styles.postItemTooltips}>
-          <span
-            className={styles.postItemTooltip}
-            data-tooltip="IQM рекомендует"
-          >
-            <LikeSvg />
+        {post.like || post.lowPrice ? (
+          <span className={styles.postItemTooltips}>
+            {post.like ? (
+              <span
+                className={styles.postItemTooltip}
+                data-tooltip="IQM рекомендует"
+              >
+                <LikeSvg />
+              </span>
+            ) : null}
+
+            {post.lowPrice ? (
+              <span
+                className={styles.postItemTooltip}
+                data-tooltip="Низкая цена"
+              >
+                <PercentSvg />
+              </span>
+            ) : null}
           </span>
-          <span className={styles.postItemTooltip} data-tooltip="Низкая цена">
-            <PercentSvg />
-          </span>
-        </span>
+        ) : null}
       </div>
 
-      <p className={styles.postItemText}>{post.title}</p>
+      <ul className={styles.postItemText}>
+        {divideTextList(post.title).map((chunk, i) => (
+          <li key={i}>{chunk}</li>
+        ))}
+      </ul>
 
       <Link className={styles.postItemLink} href={`/post/${post.id}`}>
         подробнее

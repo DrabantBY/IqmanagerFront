@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { CLIENT_SERVER_BASE } from 'consts/url';
 
 import { IMAGE_BLUR_DATA } from '@common/const';
-import { formatCurrency } from '@common/utils';
+import { formatCurrency, divideTextList } from '@common/utils';
 
 import PercentSvg from 'public/assets/redesigned/categories/persent.svg';
 import LikeSvg from 'public/assets/redesigned/categories/like.svg';
@@ -43,26 +43,30 @@ export const PopularCategory = ({ category }: PopularCategoryPropsType) => {
           <span className={styles.popularItemPrice}>
             {formatCurrency(category.price, category.currency)}
           </span>
+          {category.like ? (
+            <span
+              className={styles.popularItemTooltip}
+              data-tooltip="IQM рекомендует"
+            >
+              <LikeSvg />
+            </span>
+          ) : null}
 
-          <span
-            className={styles.popularItemTooltip}
-            data-tooltip="IQM рекомендует"
-          >
-            <LikeSvg />
-          </span>
-          <span
-            className={styles.popularItemTooltip}
-            data-tooltip="Низкая цена"
-          >
-            <PercentSvg />
-          </span>
+          {category.lowPrice ? (
+            <span
+              className={styles.popularItemTooltip}
+              data-tooltip="Низкая цена"
+            >
+              <PercentSvg />
+            </span>
+          ) : null}
 
           <span className={styles.popularItemRating}>
             {Array.from({ length: 5 }, (_, i) => (
               <StarSvg
                 key={i}
                 fill={
-                  !category.stars && category.stars >= i + 1
+                  category.stars && category.stars >= i + 1
                     ? 'currentColor'
                     : 'none'
                 }
@@ -71,7 +75,11 @@ export const PopularCategory = ({ category }: PopularCategoryPropsType) => {
           </span>
         </div>
 
-        <p className={styles.popularItemText}>{category.title}</p>
+        <ul className={styles.popularItemText}>
+          {divideTextList(category.title).map((chunk, i) => (
+            <li key={i}>{chunk}</li>
+          ))}
+        </ul>
 
         <Link className={styles.popularItemLink} href={`/post/${category.id}`}>
           подробнее

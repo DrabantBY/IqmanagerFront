@@ -61,7 +61,7 @@ const ContractTemplate = (props: {
 
 export default ContractTemplate;
 
-export const getStaticProps = async ({ locale }) => {
+export const getStaticProps = async ({ locale = 'ru' }) => {
   let markdownAgent;
   let markdownRent;
 

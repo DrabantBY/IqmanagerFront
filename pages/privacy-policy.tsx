@@ -59,7 +59,7 @@ const PrivacyPolicy = (props: { markdown: string }) => {
 
 export default PrivacyPolicy;
 
-export const getStaticProps = async ({ locale }: { locale: string }) => {
+export const getStaticProps = async ({ locale = 'ru' }: { locale: string }) => {
   let markdown;
   try {
     markdown = fs.readFileSync(

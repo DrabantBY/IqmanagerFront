@@ -94,7 +94,7 @@ const Contacts = (props: { contactsMarkdown: string | null }) => {
 
 export default Contacts;
 
-export const getStaticProps = async ({ locale }: { locale: string }) => {
+export const getStaticProps = async ({ locale = 'ru' }: { locale: string }) => {
   let contactsMarkdown: string | null = null;
 
   try {

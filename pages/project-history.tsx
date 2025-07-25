@@ -5,7 +5,7 @@ import PageHeader from '../components/UI/PageHeader';
 import Head from 'next/head';
 import clsx from 'clsx';
 
-export const getStaticProps = async ({ locale }: { locale: string }) => {
+export const getStaticProps = async ({ locale = 'ru' }: { locale: string }) => {
   let markdown;
   try {
     markdown = fs.readFileSync(

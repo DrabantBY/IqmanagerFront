@@ -1,5 +1,4 @@
 import { Field, useField } from 'formik';
-import { useTranslation } from 'next-i18next';
 import { ChangeEvent, useState } from 'react';
 import CustomFormikInputField from './CustomFormikInputField';
 import { useFormikContext } from 'formik';
@@ -19,7 +18,7 @@ const FormikAreaSelectionField = (props: {
     props.countryFieldName,
   );
   const [region, regionMeta, regionHelpers] = useField(props.regionFieldName);
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
   const [city, _, cityHelpers] = useField(props.cityFieldName);
 
   const debounceValue = 250;
@@ -71,8 +70,7 @@ const FormikAreaSelectionField = (props: {
     }
     setCityVerified(false);
 
-    const errorMessage = t('city-not-found');
-    return errorMessage;
+    return 'Мы не нашли такой город';
   };
 
   const validateRegion = async (value: string) => {
@@ -85,8 +83,7 @@ const FormikAreaSelectionField = (props: {
     }
     setRegionVerified(false);
 
-    const errorMessage = t('region-not-found');
-    return errorMessage;
+    return 'Мы не нашли такой регион';
   };
   const validateCountry = async (value: string) => {
     if (countriesData && countriesData.data && countriesData.data.length > 0) {
@@ -97,8 +94,8 @@ const FormikAreaSelectionField = (props: {
       }
     }
     setCountryVerified(false);
-    const errorMessage = t('country-not-found');
-    return errorMessage;
+
+    return 'Мы не нашли такую страну';
   };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -132,15 +129,13 @@ const FormikAreaSelectionField = (props: {
     cityHelpers.setValue(value);
   };
 
-  const { t } = useTranslation('modals');
-
   return (
     <>
       <div className="w-full relative flex flex-col items-start mb-3">
         <Field
           component={CustomFormikInputField}
           name={props.countryFieldName}
-          label={t('country')}
+          label="Страна"
           onChange={handleChange}
           showIndicator={true}
           tabIndex={1}
@@ -161,7 +156,7 @@ const FormikAreaSelectionField = (props: {
           <Field
             component={CustomFormikInputField}
             name={props.regionFieldName}
-            label={t('region')}
+            label="Регион"
             onChange={handleChange}
             showIndicator={true}
             tabIndex={1}
@@ -183,7 +178,7 @@ const FormikAreaSelectionField = (props: {
           <Field
             component={CustomFormikInputField}
             name={props.cityFieldName}
-            label={t('city')}
+            label="Город"
             onChange={handleChange}
             showIndicator={true}
             tabIndex={1}

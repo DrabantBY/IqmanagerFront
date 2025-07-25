@@ -1,31 +1,24 @@
-// pages/contacts.tsx
-
 import Markdown from 'markdown-to-jsx';
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import fs from 'fs';
 import Head from 'next/head';
 import PageHeader from '../components/UI/PageHeader';
 import { YandexMap } from '../components/YandexMap/YandexMap';
 
-const officeCoords = {
-  latitude: 55.71417118613715,
-  longitude: 37.66921307205599,
-};
-
-const officceAddress = '1-я улица Машиностроения, 4к1';
-
 const Contacts = (props: { contactsMarkdown: string | null }) => {
-  const { t } = useTranslation('contacts');
-
   return (
     <>
       <Head>
-        <title>{t('seoTitle')}</title>
-        <meta name="description" content={t('seoDesc')} />
+        <title>
+          Контакты компании IQmanager: адрес офиса в Москве, карта, телефон для
+          связи
+        </title>
+        <meta
+          name="description"
+          content="Подробная контактная информация компании IQmanager. Адрес офиса в Москве с картой, режим работы. Телефоны служб для клиентов, e-mail, факс."
+        />
       </Head>
       <div className="animate-fadein">
-        <PageHeader title={t('contacts-header')} />
+        <PageHeader title="Контакты" />
         <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
           <div className="contacts__container">
             {props.contactsMarkdown ? (
@@ -37,8 +30,11 @@ const Contacts = (props: { contactsMarkdown: string | null }) => {
                       component: YandexMap,
                       props: {
                         mode: 'POINT',
-                        origin: officceAddress,
-                        defaultCoords: officeCoords,
+                        origin: '1-я улица Машиностроения, 4к1',
+                        defaultCoords: {
+                          latitude: 55.71417118613715,
+                          longitude: 37.66921307205599,
+                        },
                       },
                     },
                     table: {
@@ -98,7 +94,7 @@ const Contacts = (props: { contactsMarkdown: string | null }) => {
 
 export default Contacts;
 
-export const getStaticProps = async ({ locale }: { locale: string }) => {
+export const getStaticProps = async ({ locale = 'ru' }: { locale: string }) => {
   let contactsMarkdown: string | null = null;
 
   try {
@@ -110,14 +106,6 @@ export const getStaticProps = async ({ locale }: { locale: string }) => {
 
   return {
     props: {
-      ...(await serverSideTranslations(locale, [
-        'common',
-        'header',
-        'footer',
-        'sidebar',
-        'modals',
-        'contacts',
-      ])),
       contactsMarkdown,
     },
   };

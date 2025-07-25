@@ -1,27 +1,25 @@
 import { StarIcon } from '@heroicons/react/solid';
 import clsx from 'clsx';
-import { useTranslation } from 'next-i18next';
-import { useState } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 
 interface Props {
-  setMinStars: React.Dispatch<React.SetStateAction<number>>;
+  setMinStars: Dispatch<SetStateAction<number>>;
   minStars: number;
 }
 
 const RatingSection = ({ minStars, setMinStars }: Props) => {
   const [hoveredStar, setHoveredStar] = useState(0);
-  const { t } = useTranslation('postspage');
 
   return (
     <div className="flex py-2 px-6 gap-x-2 items-center w-full bg-white rounded-iqM min-h-[60px] max-w-[241px]">
       <div className="xl:text-lg md:text-base sm:text-[13px] font-bold text-iqPurple">
-        {t('rating')}
+        Рейтинг
         <span className="ml-[2px] xl:text-lg md:text-base sm:text-[13px] font-bold text-iqPurple">
-          {t('from')}:
+          от:
         </span>
       </div>
       <div className="flex items-center">
-        {Array.from(Array(5)).map((item, index) => (
+        {Array.from(Array(5)).map((_, index) => (
           <div
             key={`ratingStar-selection-${index}`}
             className="cursor-pointer hover:scale-110 transition-transform"

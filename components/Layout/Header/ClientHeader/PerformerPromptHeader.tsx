@@ -1,5 +1,5 @@
 import { UserIcon, XIcon } from '@heroicons/react/outline';
-import { useTranslation } from 'next-i18next';
+
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -9,7 +9,7 @@ import React from 'react';
 const PerformerPromptHeader = () => {
   const router = useRouter();
   const [showPerformerPrompt, setShowPerformerPrompt] = useState(true);
-  const { t } = useTranslation('common');
+
   const dispatch = useDispatch();
 
   const currentURL = router.asPath;
@@ -63,7 +63,7 @@ const PerformerPromptHeader = () => {
             }}
             className="font-medium  justify-between flex py-[6px] px-3 transition-colors hover:bg-neutral-700 rounded shadow-white text-sm cursor-pointer mr-6 hover:text-white text-white"
           >
-            <div>{t('performer-entry')}</div>
+            <div>Вход для исполнителя</div>
             <UserIcon className="ml-2 h-5 w-5 text-white" />
           </div>
           {/* </Link> */}

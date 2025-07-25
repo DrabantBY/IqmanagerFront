@@ -1,5 +1,4 @@
 import { useFormikContext } from 'formik';
-import { useTranslation } from 'next-i18next';
 import React from 'react';
 import { useDispatch } from 'react-redux';
 import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
@@ -13,7 +12,6 @@ const ResetPasswordModalFooter = ({
 }: {
   showFooter?: boolean;
 }) => {
-  const { t } = useTranslation('modals');
   const dispatch = useDispatch();
   const { isSubmitting, isValid } = useFormikContext();
 
@@ -40,7 +38,7 @@ const ResetPasswordModalFooter = ({
     <ModalFooter>
       <Button
         style="FANCY"
-        title={t('confirm')}
+        title="Подтвердить"
         disabled={!isValid}
         type="submit"
         isLoading={isSubmitting}

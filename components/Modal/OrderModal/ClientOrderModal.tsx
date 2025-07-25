@@ -7,7 +7,7 @@ import {
 import { useRouter } from 'next/router';
 import { OrderFormValuesType } from './Forms/ConfirmationForm/ConfirmationForm';
 import { useSelector } from 'react-redux';
-import { useTranslation } from 'next-i18next';
+
 import { useGetOrderFormSteps } from './useGetOrderFormSteps';
 import { OrderElement, useAddOrder } from './useAddOrder';
 import { AppState } from '../../../store/store';
@@ -19,15 +19,13 @@ const emailRE =
   /[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?/g;
 
 const phoneRE =
-  /(7|8)[-.!?() _@#%^&*]*\(?[- _]*(\d{3}[- _]*\)?([- _]*\d){7}|\d\d[- _]*\d\d[- _]*\)?([- _]*\d){6})/g;
-
+  /([78])[-.!?() _@#%^&*]*\(?[- _]*(\d{3}[- _]*\)?([- _]*\d){7}|\d\d[- _]*\d\d[- _]*\)?([- _]*\d){6})/g;
 
 interface ClientOrderModalProps {
   fullWidth?: boolean;
 }
 
 const ClientOrderModal = ({ fullWidth = false }: ClientOrderModalProps) => {
-  const { t } = useTranslation('modals');
   const { addOrderElement } = useAddOrder();
 
   const locale = useRouter().locale;
@@ -38,7 +36,7 @@ const ClientOrderModal = ({ fullWidth = false }: ClientOrderModalProps) => {
   const distance = useSelector(
     (state: AppState) => state.geolocationSlice.routeDistance,
   );
-  
+
   const { data: calendarData, isLoading } = useGetCalendarDataByIdQuery(
     selectedEventId ?? 0,
     {
@@ -46,7 +44,7 @@ const ClientOrderModal = ({ fullWidth = false }: ClientOrderModalProps) => {
       skip: !selectedEventId,
     },
   );
-  
+
   const {
     data: postData,
     isLoading: postDataLoading,
@@ -107,23 +105,17 @@ const ClientOrderModal = ({ fullWidth = false }: ClientOrderModalProps) => {
     }
   };
 
-
-  const steps = useGetOrderFormSteps(
-    postData,
-    calendarData,
-    {
-      address: 'Данные об адресе',
-      comments: t('order-comment'),
-      confirmation: t('order-confirmation'),
-      date: t('date'),
-      extras: 'Выберите услуги и тариф',
-      items: t('number'),
-      people: t('number-people'),
-      postId: '',
-      time: t('time'),
-    },
-    t,
-  );
+  const steps = useGetOrderFormSteps(postData, calendarData, {
+    address: 'Данные об адресе',
+    comments: 'Комментарий к заказу',
+    confirmation: 'Подтверждение заказа',
+    date: 'Дата',
+    extras: 'Выберите услуги и тариф',
+    items: 'Количество',
+    people: 'Количество человек',
+    postId: '',
+    time: 'Время',
+  });
 
   if (isLoading || postDataLoading || !postData || !calendarData) {
     return <LoaderSmall />;
@@ -141,8 +133,7 @@ const ClientOrderModal = ({ fullWidth = false }: ClientOrderModalProps) => {
   );
 };
 
-
-export default function ClientOrderModalWrapper () {
+export default function ClientOrderModalWrapper() {
   const modalContent = useSelector((state: AppState) => state.modal.content);
 
   if (!modalContent) {
@@ -155,4 +146,3 @@ export default function ClientOrderModalWrapper () {
     </ModalWrapper>
   );
 }
-

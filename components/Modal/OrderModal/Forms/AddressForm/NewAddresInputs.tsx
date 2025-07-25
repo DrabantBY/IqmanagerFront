@@ -1,5 +1,4 @@
-import { useTranslation } from 'next-i18next';
-import React, { useState } from 'react';
+import { useState } from 'react';
 // import { useDispatch } from 'react-redux';
 // import { DEFAULT_ADDRESS } from '../../../../../consts/ymaps';
 // import { addNotification } from '../../../../../store/Notifications/notificationsSlice';
@@ -19,7 +18,7 @@ const NewAddresInputs = ({
   type: 'ROUTE' | 'POINT';
 }) => {
   // const dispatch = useDispatch();
-  const { t } = useTranslation('modals');
+
   const [newAddress, setNewAddress] = useState('');
 
   const handleAddAddress = async () => {
@@ -86,7 +85,7 @@ const NewAddresInputs = ({
   };
 
   const points = type === 'POINT' ? [''] : [...addresses, ''];
-  // console.log(points);
+
   return (
     <>
       {points.map((item, index) => (
@@ -104,10 +103,9 @@ const NewAddresInputs = ({
                 className="w-full h-10 border p-2 bg-slate-50/80 rounded"
               />
               <Button
-                title={t('delete')}
+                title="Удалить"
                 style="GHOST"
                 type="button"
-                // overwriteBtnStyle="w-fit"
                 onClick={() => handleRemoveAddress(index)}
               />
             </>
@@ -120,7 +118,7 @@ const NewAddresInputs = ({
                 className="w-full h-10 border p-2 bg-iqBg rounded focus-within:outline-none focus-within:border-iqDarkGradientColor focus-within:ring-1 focus-within:ring-iqDarkGradientColor"
               />
               <Button
-                title={t('add')}
+                title="Добавить"
                 style="GHOST"
                 type="button"
                 onClick={handleAddAddress}

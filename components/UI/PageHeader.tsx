@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { useTranslation } from 'next-i18next';
+
 import React, { ReactNode } from 'react';
 import { BreadcrumbEntry } from '../../store/Categories/categoriesByIdSlice';
 import { formatData } from '../PAGES/Categories/Breadcrumb';
@@ -20,14 +20,12 @@ const PageHeader = ({
   className,
   bannerClassName = '',
   categoryTree,
-  categoryTitle = ''
+  categoryTitle = '',
 }: Props) => {
-  const { t } = useTranslation('common');
-
   let mainCategory: string | undefined = undefined;
 
   if (categoryTree) {
-    mainCategory = formatData(t('categories'), categoryTree)[1][0];
+    mainCategory = formatData('Категории', categoryTree)[1][0];
   }
 
   return (

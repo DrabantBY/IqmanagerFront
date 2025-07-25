@@ -17,7 +17,6 @@ interface Props {
   width?: number | string;
 }
 const PhotosContainer = ({ photos, videos }: Props) => {
-
   const [currentPhoto, setCurrentPhoto] = useState(0);
   const [selectedVideo, setSelectedVideo] = useState<VideoType>(
     () => videos[0] || { id: 0, path: '' },
@@ -90,9 +89,8 @@ const PhotosContainer = ({ photos, videos }: Props) => {
                 >
                   <Image
                     alt="current post image"
-                    objectFit="cover"
-                    layout="fill"
-                    objectPosition="top"
+                    style={{ objectFit: 'cover', objectPosition: 'top' }}
+                    fill
                     key={`${img.path}`}
                     src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${img.path}`}
                     className="pointer-events-none"

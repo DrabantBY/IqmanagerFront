@@ -1,5 +1,5 @@
 import { useFormikContext } from 'formik';
-import { useTranslation } from 'next-i18next';
+
 import React from 'react';
 import { useDispatch } from 'react-redux';
 import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
@@ -9,7 +9,6 @@ import Button from '../../../UI/Buttons/Button';
 import ModalFooter from '../../Components/ModalFooter';
 
 const RegistrationModalFooter = () => {
-  const { t } = useTranslation('modals');
   const dispatch = useDispatch();
   const { isSubmitting, isValid } = useFormikContext();
 
@@ -31,7 +30,7 @@ const RegistrationModalFooter = () => {
         </span>
         <Button
           style="FANCY"
-          title={t('register')}
+          title="Зарегистрироваться"
           disabled={!isValid}
           type="submit"
           isLoading={isSubmitting}

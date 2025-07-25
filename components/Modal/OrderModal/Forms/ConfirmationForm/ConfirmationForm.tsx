@@ -1,5 +1,5 @@
 import { useFormikContext } from 'formik';
-import { useTranslation } from 'next-i18next';
+
 import { useRouter } from 'next/router';
 import { useSelector } from 'react-redux';
 import { useGetPostByIdQuery } from '../../../../../store/api/iqmApi';
@@ -20,7 +20,6 @@ import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
 import { formatTimestamp } from '../TimeSelectionForm/TimeSelectionForm';
 
 const ConfirmationForm = () => {
-  const { t } = useTranslation('modals');
   const { values: formValues } = useFormikContext<OrderFormValuesType>();
   const selectedEvent = useSelector((state: AppState) => state.selectedEvent);
   const distance = useSelector(
@@ -50,18 +49,18 @@ const ConfirmationForm = () => {
   const formatData = () => {
     const data: ITableEntry[] = [];
     data.push({
-      title: t('selected-service'),
+      title: 'Выбранная услуга',
       values: [postData.name],
     });
     if (formValues.comments && formValues.comments.eventName) {
       data.push({
-        title: t('order-name'),
+        title: 'Название заказа',
         values: [formValues.comments.eventName],
       });
     }
     if (formValues.time && formValues.time.startStamp) {
       data.push({
-        title: t('start-time'),
+        title: 'Время начала',
         values: [
           formatTimestamp(
             new Date(formValues.time.startStamp),
@@ -72,7 +71,7 @@ const ConfirmationForm = () => {
     }
     if (formValues.time && formValues.time.endStamp) {
       data.push({
-        title: t('end-time'),
+        title: 'Время окончания',
         values: [
           formatTimestamp(
             new Date(formValues.time.endStamp),
@@ -83,13 +82,13 @@ const ConfirmationForm = () => {
     }
     if (formValues.people && formValues.people.numPeople) {
       data.push({
-        title: t('number-people'),
+        title: 'Количество человек',
         values: [formValues.people.numPeople.toString()],
       });
     }
     if (formValues.items && formValues.items.numItems) {
       data.push({
-        title: t('number'),
+        title: 'Количество',
         values: [formValues.items.numItems.toString()],
       });
     }
@@ -112,22 +111,22 @@ const ConfirmationForm = () => {
 
       if (tariff) {
         data.push({
-          title: t('rate'),
+          title: 'Тариф',
           values: [tariff as string],
         });
       }
       if (services && services.length > 0) {
         data.push({
-          title: t('services'),
+          title: 'Услуги',
           values: services,
         });
       }
     }
 
-    // //todo
-    // // !!! FIX :: add points for transport
+    //todo
+    // !!! FIX :: add points for transport
     data.push({
-      title: t('address'),
+      title: 'Адрес',
       values: [
         postData.deliveryType === DeliveryTypes.NO_DELIVERY
           ? (postData.address ?? '')
@@ -137,13 +136,13 @@ const ConfirmationForm = () => {
 
     if (formValues.comments && formValues.comments.comment) {
       data.push({
-        title: t('comment'),
+        title: 'Комментарий',
         values: [truncateString(formValues.comments.comment, 180)],
       });
     }
 
     data.push({
-      title: t('price'),
+      title: 'Стоимость',
       values: [
         `${formatPrice(
           calculatedPrice,
@@ -154,10 +153,7 @@ const ConfirmationForm = () => {
     });
     if (selectedEvent.priceDelivery) {
       data.push({
-        title:
-          postData.postType === PostTypes.PRODUCT
-            ? t('delivery')
-            : t('transportation'),
+        title: postData.postType === PostTypes.PRODUCT ? 'Доставка' : 'Выезд',
         values: [
           `${formatPrice(
             selectedEvent.priceDelivery,
@@ -174,7 +170,7 @@ const ConfirmationForm = () => {
     <>
       <FancyTable data={formatData()} />
       <div className="w-full flex justify-between border-t  items-center mt-6 pt-4">
-        <div className="text-base font-medium">{t('order-price')}</div>
+        <div className="text-base font-medium">Сумма заказа</div>
         <div className="text-base font-medium">
           {/* {formatPrice(
             calculatedPrice +
@@ -191,7 +187,7 @@ const ConfirmationForm = () => {
         </div>
       </div>
       <div className="w-full mt-2 mb-16 flex justify-between items-center text-sm text-slate-500/80">
-        *{t('final-price-in-basket')}
+        *Окончательная сумма заказа будет отображена в корзине
       </div>
     </>
   );

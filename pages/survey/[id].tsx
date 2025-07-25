@@ -2,7 +2,6 @@ import { GetServerSideProps } from 'next';
 import { useRouter } from 'next/router';
 import React from 'react';
 import Head from 'next/head';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { Survey } from '../../components/PAGES/CMS/Sections/ServeysSection/model/types';
 import { LoaderMain } from '../../components/UI/Loaders/LoaderMain';
 import PageHeader from '../../components/UI/PageHeader';
@@ -33,22 +32,11 @@ const SurveyPage = ({ survey }: { survey: Survey | null }) => {
 
 export default SurveyPage;
 
-export const getServerSideProps: GetServerSideProps = async ({
-  params,
-  locale,
-}) => {
+export const getServerSideProps: GetServerSideProps = async ({ params }) => {
   const { id } = params || {};
 
   try {
     const survey = await getSurveyById(Number(id));
-    const translations = await serverSideTranslations(locale as string, [
-      'common',
-      'header',
-      'footer',
-      'sidebar',
-      'modals',
-      'contacts',
-    ]);
 
     if (!survey) {
       return { notFound: true };
@@ -57,7 +45,6 @@ export const getServerSideProps: GetServerSideProps = async ({
     return {
       props: {
         survey,
-        ...translations,
       },
     };
   } catch (error) {
@@ -65,14 +52,6 @@ export const getServerSideProps: GetServerSideProps = async ({
     return {
       props: {
         survey: null,
-        ...(await serverSideTranslations(locale as string, [
-          'common',
-          'header',
-          'footer',
-          'sidebar',
-          'modals',
-          'contacts',
-        ])),
       },
     };
   }

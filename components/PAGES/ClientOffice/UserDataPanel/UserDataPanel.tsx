@@ -1,4 +1,3 @@
-import { useTranslation } from 'next-i18next';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
@@ -11,7 +10,6 @@ import FancyTable, { ITableEntry } from '../../../UI/FancyTable/FancyTable';
 import LoaderAbsolute from '../../../UI/Loaders/LoaderAbsolute';
 
 const UserDataPanel = () => {
-  const { t } = useTranslation('clientoffice');
   const [refetchToggle, setRefetchToggle] = useState(false);
 
   const { data, isLoading, error } = useGetUserDataQuery(refetchToggle, {
@@ -32,31 +30,31 @@ const UserDataPanel = () => {
     values = [
       {
         values: [data.name],
-        title: t('name'),
+        title: 'Имя',
       },
       {
         values: [data.lastName],
-        title: t('surname'),
+        title: 'Фамилия',
       },
       {
         values: [data.email],
-        title: t('email'),
+        title: 'Адрес электронной почты',
       },
       {
         values: [data.web],
-        title: t('social-net'),
+        title: 'Социальная сеть',
       },
       {
         values: [data.country],
-        title: t('country'),
+        title: 'Страна',
       },
       {
         values: [data.region],
-        title: t('region'),
+        title: 'Регион',
       },
       {
         values: [data.city],
-        title: t('city'),
+        title: 'Город',
       },
     ];
 
@@ -83,7 +81,7 @@ const UserDataPanel = () => {
     <>
       {data && (
         <div className="animate-fadein flex flex-col items-left">
-          <h3 className="mb-12 boldText">{t('your-data')}</h3>
+          <h3 className="mb-12 boldText">Ваши данные"</h3>
           <FancyTable
             data={formattedData}
             tableStyle="md:w-1/2 sm:w-full rounded-iqXS bg-iqBg"
@@ -91,7 +89,7 @@ const UserDataPanel = () => {
 
           <Button
             type="button"
-            title={t('change')}
+            title="Изменить"
             style="FANCY"
             onClick={toggleChangeModal}
             overwriteBtnStyle="my-3  w-fit"
@@ -105,7 +103,7 @@ const UserDataPanel = () => {
       )}
       {error && (
         <div className="mx-auto flex items-center justify-center relative animate-fadein min-w-[320px] min-h-[400px]  w-full max-w-lg py-6">
-          {t('failed-to-load-data')}
+          Не удалось загрузить данные
         </div>
       )}
     </>

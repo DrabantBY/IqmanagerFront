@@ -1,58 +1,49 @@
-// TRANSLATION DONE
 import {
   PostsPageOptionsType,
   SortingOptions,
 } from '../../../../pages/posts/[pid]/[page]';
-// import Link from 'next/link';
+
 import { useRouter } from 'next/router';
-import { useTranslation } from 'next-i18next';
-// import LocationSelectionBar from './LocationSelectionBar';
-import { Fragment } from 'react';
+
+import { Dispatch, SetStateAction, Fragment } from 'react';
 import { Listbox, Transition } from '@headlessui/react';
 
-// import clsx from 'clsx';
 import { ChevronDownIcon } from '@heroicons/react/outline';
 
 interface Props {
-  setShowMobileMenu: React.Dispatch<React.SetStateAction<boolean>>;
+  setShowMobileMenu: Dispatch<SetStateAction<boolean>>;
   sorting: SortingOptions | 'none';
   linkForSorting: string;
   pageOptions?: PostsPageOptionsType;
 }
-export interface LinkType {
-  type: SortingOptions;
-  title: string;
-  link: string;
-}
 
-const Parameters = ({
-  // setShowMobileMenu,
-  sorting,
-  linkForSorting,
-  // pageOptions,
-}: Props) => {
-  const { t } = useTranslation('postspage');
+// export interface LinkType {
+//   type: SortingOptions;
+//   title: string;
+//   link: string;
+// }
 
+const Parameters = ({ sorting, linkForSorting }: Props) => {
   const links = (() => {
     return [
       {
         type: 'price,asc',
-        title: t('cheap-first'),
+        title: 'Цена: (по возрастанию)',
         link: `${linkForSorting}&order=${encodeURIComponent('price,asc')}`,
       },
       {
         type: 'price,desc',
-        title: t('expensive-first'),
+        title: 'Цена: (по убыванию)',
         link: `${linkForSorting}&order=${encodeURIComponent('price,desc')}`,
       },
       {
         type: 'stars,asc',
-        title: t('rating-up'),
+        title: 'Рейтинг: (по возрастанию)',
         link: `${linkForSorting}&order=${encodeURIComponent('stars,asc')}`,
       },
       {
         type: 'stars,desc',
-        title: t('rating-down'),
+        title: 'Рейтинг: (по убыванию)',
         link: `${linkForSorting}&order=${encodeURIComponent('stars,desc')}`,
       },
       {

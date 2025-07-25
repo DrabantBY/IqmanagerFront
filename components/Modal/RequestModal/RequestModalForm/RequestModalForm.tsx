@@ -1,5 +1,5 @@
 import { Field } from 'formik';
-import { useTranslation } from 'next-i18next';
+
 import CustomFormikInputField from '../../Formik/Fields/CustomFormikInputField';
 import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
 import CustomFormikTextArea from '../../Formik/Fields/CustomFormikTextArea';
@@ -8,24 +8,14 @@ import FormikSingleImageUploadField from '../../Formik/Fields/FormikSingleImageU
 import AgreementCheckbox from '../../Formik/Fields/CustomFormikCheckbox';
 
 const RequestModalForm = () => {
-  const { t } = useTranslation('modals');
   return (
     <>
-      {/* {JSON.stringify(values)} */}
-      <Field
-        component={CustomFormikInputField}
-        name={'name'}
-        label={t('name')}
-      />
-      <Field
-        component={CustomFormikPhoneField}
-        name={'phone'}
-        label={t('phone')}
-      />
+      <Field component={CustomFormikInputField} name="name" label="Имя" />
+      <Field component={CustomFormikPhoneField} name="phone" label="Фамилия" />
       <Field
         component={CustomFormikTextArea}
-        name={'requestText'}
-        label={t('request-txt')}
+        name="requestText"
+        label="Текст заявки"
       />
       <FormikSingleImageUploadField name={'image'} />
       <AgreementCheckbox
@@ -33,14 +23,9 @@ const RequestModalForm = () => {
         label="Ознакомлен(а) с"
         linkHref="/privacy-policy"
         linkText="Политикой конфиденциальности"
-         afterLink="и согласен(на) на обработку персональных данных"
+        afterLink="и согласен(на) на обработку персональных данных"
       />
-      {/* <Field
-        component={CustomFormikCheckbox}
-        label={`Я ознакомился(ась) с `}
-        name={'policy'}
-        href="/privacy-policy"
-      /> */}
+
       <FormikCaptchaComponent name={'captchaOk'} />
     </>
   );

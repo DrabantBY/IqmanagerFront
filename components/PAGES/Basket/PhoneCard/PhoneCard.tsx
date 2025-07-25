@@ -1,4 +1,3 @@
-import { useTranslation } from 'next-i18next';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
@@ -12,7 +11,6 @@ import { Like } from '../../../UI/Like/Like';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 
 const PhoneCard = ({ item }: { item: PurchasedPhoneType }) => {
-  const { t } = useTranslation('basket');
   const favoritesIds = useSelector(
     (state: AppState) => state.header.data.favoritesIds,
   );
@@ -47,9 +45,7 @@ const PhoneCard = ({ item }: { item: PurchasedPhoneType }) => {
             {item.postName}
           </Link>
 
-          <div className="smallText">
-            {t('performer-name')}: {item.performerName}
-          </div>
+          <div className="smallText">Имя исполнителя: {item.performerName}</div>
 
           <div className="smallText">
             <a className="textGradient" href={`tel:${item.phone}`}>

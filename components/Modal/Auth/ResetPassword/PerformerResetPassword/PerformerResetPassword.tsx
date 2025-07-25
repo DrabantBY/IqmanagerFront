@@ -1,5 +1,5 @@
 import { Formik, Form, Field, FormikValues } from 'formik';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { toggleModalOn } from '../../../../../store/Modal/modalSlice';
 import { addNotification } from '../../../../../store/Notifications/notificationsSlice';
 import ModalHeader from '../../../Components/ModalHeader';
@@ -8,7 +8,7 @@ import CustomFormikPasswordField from '../../../Formik/Fields/CustomFormikPasswo
 import CustomFormikPhoneField from '../../../Formik/Fields/CustomFormikPhoneField';
 import ResetPasswordModalFooter from './PerformerResetPasswordModalFooter';
 import * as Yup from 'yup';
-import { useTranslation } from 'next-i18next';
+
 import { phoneRegExp } from '../../../../../consts/regex';
 import { useDeviceDetect } from '../../../../../hooks/useDeviceDetect';
 import { useAvatarDrawerActions } from '../../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
@@ -28,7 +28,7 @@ const PerformerResetPassword = ({
   showCloseIcon?: boolean;
 }) => {
   const dispatch = useAppDispatch();
-  const { t } = useTranslation('modals');
+
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const { handleCancel } = useCancelFormAction();
@@ -77,7 +77,7 @@ const PerformerResetPassword = ({
         setIsDrawerOpen(false);
         dispatch(
           addNotification({
-            message: t('pass-reset-fail'),
+            message: 'Не удалось сбросить пароль',
             styles: 'ERROR',
           }),
         );
@@ -98,7 +98,7 @@ const PerformerResetPassword = ({
           color="#CCCCCC"
         />
       )}
-      {showHeader && <ModalHeader title={t('RESET-PASSWORD')}></ModalHeader>}
+      {showHeader && <ModalHeader title="Восстановление пароля" />}
       <div className="w-full">
         <Formik
           initialValues={initialValues}
@@ -108,16 +108,18 @@ const PerformerResetPassword = ({
               .matches(phoneRegExp, 'Некорректный номер телефона')
               .required('Поле Телефон обязательно для заполнения'),
             password: Yup.string()
-              .min(8, t('register-password-min'))
+              .min(8, 'Минимальная длина пароля - 8 символов')
               .required('Поле Пароль обязательно для заполнения'),
             repeatPassword: Yup.string()
               .min(8, '')
               .required('Поле Пароль обязательно для заполнения')
-              .oneOf([Yup.ref('password'), ''], t('passwords-not-same')),
+              .oneOf([Yup.ref('password'), ''], 'Пароли должны совпадать'),
             verificationCode: Yup.string().required(
               'Поле Код обязательно для заполнения',
             ),
-            codeSent: Yup.bool().required(t('field-required')).isTrue(),
+            codeSent: Yup.bool()
+              .required('Поле обязательно к заполнению')
+              .isTrue(),
             passwordHidden: Yup.bool(),
           })}
         >
@@ -128,7 +130,7 @@ const PerformerResetPassword = ({
                   <Field
                     component={CustomFormikPhoneField}
                     name={'phone'}
-                    label={t('phone')}
+                    label="Телефон"
                     disabled={values.codeSent}
                   />
                   {values.phone && (
@@ -143,16 +145,16 @@ const PerformerResetPassword = ({
                         component={CustomFormikPasswordField}
                         showPasswordFieldName={'showPassword'}
                         showIndicator={true}
-                        name={'password'}
-                        label={t('password')}
+                        name="password"
+                        label="Пароль"
                       />
                       <Field
                         component={CustomFormikPasswordField}
                         showPasswordFieldName={'showPassword'}
                         hideControls={true}
                         showIndicator={true}
-                        name={'repeatPassword'}
-                        label={t('repeat-password')}
+                        name="repeatPassword"
+                        label="Повторите пароль"
                       />
                     </>
                   )}

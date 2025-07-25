@@ -3,16 +3,16 @@ import { AppState } from '../../../store/store';
 import FavoritesMenu from './Components/FavoritesMenu';
 import FavoriteCardsGrid from './Components/FavoriteCardsGrid';
 import PageHeader from '../../UI/PageHeader';
-import { useTranslation } from 'next-i18next';
+
 import SearchbarCategoriesContainer from '../../UI/SearchbarCategoriesContainer/SearchbarCategoriesContainer';
 
 const FavoritesPageContainer = () => {
   const header = useSelector((state: AppState) => state.header);
-  const { t } = useTranslation('favorites');
+
   return (
     <>
       <div className="animate-fadein w-full relative h-auto min-h-screen box-border flex flex-col items-center lg:mx-auto mb-32 max-w-8xl ">
-        <PageHeader title={t('favorites-header')} />
+        <PageHeader title="Избранное" />
         {/* {header.data.favoritesCount > 0 && (
             <span className="md:ml-4 text-sm text-slate-500/80">
               {t('quantity')}: {header.data.favoritesCount}

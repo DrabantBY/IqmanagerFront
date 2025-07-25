@@ -1,5 +1,5 @@
 import { Field } from 'formik';
-// import { useTranslation } from 'next-i18next';
+
 import Link from 'next/link';
 import * as Yup from 'yup';
 import { phoneRegExp } from '../../../../consts/regex';
@@ -17,8 +17,6 @@ interface Props {
 }
 
 const GeneralDataForm = ({ debug = false }: Props) => {
-  // const { t } = useTranslation('modal');
-
   const component = (
     <>
       <Field component={CustomFormikInputField} label={'Имя'} name={'name'} />
@@ -54,7 +52,7 @@ const GeneralDataForm = ({ debug = false }: Props) => {
         label="Ознакомлен(а) с"
         linkHref="/privacy-policy"
         linkText="Политикой конфиденциальности"
-         afterLink="и согласен(на) на обработку персональных данных"
+        afterLink="и согласен(на) на обработку персональных данных"
       />
       {/* <Field
         component={CustomFormikCheckbox}

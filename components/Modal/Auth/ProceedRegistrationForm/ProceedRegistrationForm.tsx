@@ -1,5 +1,4 @@
-import { useTranslation } from 'next-i18next';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import * as Yup from 'yup';
 import { fetchHeaderData } from '../../../../store/HeaderData/headerSlice';
 import { toggleModalOn } from '../../../../store/Modal/modalSlice';
@@ -46,8 +45,6 @@ const ProceedRegistrationForm = () => {
   enum StepsEnum {
     personal_data = 'personal_data',
   }
-  const { t } = useTranslation('modals');
-  // const userData = useSelector((state: AppState) => state.header.data);
 
   const steps: FormStepsType = [
     {
@@ -91,7 +88,7 @@ const ProceedRegistrationForm = () => {
           color="#CCCCCC"
         />
       )}
-      <ModalHeader title={t('personal-data')} />
+      <ModalHeader title="Личные данные" />
       <FormikStepper
         initialValues={initialValues}
         enableReinitialize={true}
@@ -128,7 +125,7 @@ const ProceedRegistrationForm = () => {
             dispatch(
               addNotification({
                 styles: 'ERROR',
-                message: t('error'),
+                message: 'Ошибка',
               }),
             );
           }

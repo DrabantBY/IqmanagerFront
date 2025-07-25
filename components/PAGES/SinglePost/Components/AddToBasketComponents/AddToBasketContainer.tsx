@@ -1,5 +1,3 @@
-// TRANSLATION DONE
-import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
@@ -28,7 +26,6 @@ interface Props {
 }
 
 const AddToBasketContainer = ({ post }: Props) => {
-  const { t } = useTranslation('singlepost');
   const locale = useRouter().locale;
   const dispatch = useAppDispatch();
 
@@ -41,15 +38,6 @@ const AddToBasketContainer = ({ post }: Props) => {
     }
     dispatch(setSelectedEventId(post.id));
   }, [selectedEvent, dispatch, post.id]);
-
-  // const handleToggleOrderModal = () => {
-  //   if (post.id !== selectedEvent.id) {
-  //     dispatch(selectedEventSlice.actions.reset());
-  //   }
-  //   dispatch(setSelectedEventId(post.id));
-  //   dispatch(toggleModalOn('ORDER'));
-  // };
-  // const { handleLikeClick } = useLikeButton();
 
   const handleShowPhoneNumber = () => {
     dispatch(toggleModalOn('GET_PERFORMER_PHONE'));
@@ -68,54 +56,40 @@ const AddToBasketContainer = ({ post }: Props) => {
         (item) => item.type === ExtraTypesEnum.SELECT_SINGLE,
       ).length > 0
     ) {
-      const selectedTariffPrice = selectedEvent.extras.filter(
+      basePrice = selectedEvent.extras.filter(
         (item) => item.type === ExtraTypesEnum.SELECT_SINGLE,
       )[0].ratesAndServices[0]?.price;
 
-      basePrice = selectedTariffPrice;
-      return `${formatPrice(
-        basePrice,
-        // selectedTariffPrice,
-        post.currency,
-        locale as LocalesEnum,
-      )}${
+      return `${formatPrice(basePrice, post.currency, locale as LocalesEnum)}${
         post.paymentType === PaymentTypes.HOURS ||
         post.paymentType === PaymentTypes.HOURS_AND_FIX
-          ? `/${t('hour')}`
+          ? `/час`
           : ''
       } `;
     }
     if (post.paymentType === PaymentTypes.FIX) {
-      return `${formatPrice(
-        basePrice,
-        // post.price,
-        post.currency,
-        locale as LocalesEnum,
-      )}`;
+      return `${formatPrice(basePrice, post.currency, locale as LocalesEnum)}`;
     }
     if (post.paymentType === PaymentTypes.HOURS_AND_FIX) {
       return `${formatPrice(
         basePrice,
-        // post.price,
         post.currency,
         locale as LocalesEnum,
-      )}/${t('hour')}`;
+      )}/час`;
     }
     if (post.paymentType === PaymentTypes.PEOPLE) {
       return `${formatPrice(
         basePrice,
-        // post.price,
         post.currency,
         locale as LocalesEnum,
-      )} ${t('per-person')}`;
+      )} за чел.`;
     }
     if (post.paymentType === PaymentTypes.HOURS) {
       return `${formatPrice(
         basePrice,
-        // post.price,
         post.currency,
         locale as LocalesEnum,
-      )}/${t('hour')}`;
+      )}/час`;
     }
   };
 
@@ -169,13 +143,13 @@ const AddToBasketContainer = ({ post }: Props) => {
     const data: ITableEntry[] = [];
     if (tarifName?.length > 0) {
       data.push({
-        title: t('rate'),
+        title: 'Тариф',
         values: [tarifName],
       });
     }
     if (extraNames.length > 0) {
       data.push({
-        title: t('services'),
+        title: 'Услуги',
         values: extraNames,
       });
     }
@@ -186,7 +160,7 @@ const AddToBasketContainer = ({ post }: Props) => {
   return (
     <div id="ADD_TO_BASKET" className="flex flex-col gap-y-6">
       <div className="flex flex-col shrink-0 gap-y-1">
-        <div className="text-lg font-medium text-iqPurple">{t('price')}</div>
+        <div className="text-lg font-medium text-iqPurple">Стоимость</div>
         <div className="text-lg font-medium bg-clip-text text-transparent bg-iqGradient">
           <span>Базовая стоимость:</span>{' '}
           <span className="text">{returnBasePriceString()}</span>
@@ -222,7 +196,7 @@ const AddToBasketContainer = ({ post }: Props) => {
             <Button
               onClick={handleShowPhoneNumber}
               style="TRANSPARENT"
-              title={t('get-performer-phone')}
+              title="Узнать номер телефона"
               overwriteBtnStyle="w-fit"
             />
           </div>

@@ -1,6 +1,5 @@
-import { useTranslation } from 'next-i18next';
 import { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+
 import { addNotification } from '../../store/Notifications/notificationsSlice';
 import { getGeocodeURL } from '../../utils/getGeocodeURL';
 import { useAppDispatch } from '../../store/store';
@@ -65,7 +64,7 @@ export const useFetchPointCoords = (
     lat: number;
     lng: number;
   } | null>(null);
-  const { t } = useTranslation('common');
+
   const [isLoading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const dispatch = useAppDispatch();
@@ -95,7 +94,7 @@ export const useFetchPointCoords = (
       } catch (error) {
         dispatch(
           addNotification({
-            message: t('map-fail-load'),
+            message: 'Не удалось загрузить карту',
             styles: 'ERROR',
           }),
         );
@@ -107,6 +106,6 @@ export const useFetchPointCoords = (
     fetchGeodata().catch((e) => {
       console.log(e);
     });
-  }, [dispatch, mode, placeName, t]);
+  }, [dispatch, mode, placeName]);
   return [originCoords, isLoading, error] as const;
 };

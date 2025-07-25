@@ -1,4 +1,3 @@
-import { useTranslation } from 'next-i18next';
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
@@ -18,8 +17,6 @@ const FavoritesMenu = () => {
   const favoritesCount = useSelector(
     (state: AppState) => state.header.data.favoritesCount,
   );
-
-  const { t } = useTranslation('favorites');
 
   const handleDeleteAll = async () => {
     if (!isLoggedIn) {
@@ -41,7 +38,7 @@ const FavoritesMenu = () => {
         }
         setShowDeleteConfirmation(false);
       } catch (error) {
-        dispatch(addNotification({ message: t('error'), styles: 'ERROR' }));
+        dispatch(addNotification({ message: 'Ошибка', styles: 'ERROR' }));
       }
     }
   };

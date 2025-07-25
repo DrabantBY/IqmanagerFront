@@ -1,6 +1,5 @@
 import { HandIcon } from '@heroicons/react/outline';
 import { useFormikContext } from 'formik';
-import { useTranslation } from 'next-i18next';
 import Image from 'next/image';
 import React, { ChangeEvent, ReactNode, useRef, useState } from 'react';
 import LoaderAbsolute from '../../../UI/Loaders/LoaderAbsolute';
@@ -19,7 +18,7 @@ export const isFileImage = (
 
 const FormikSingleImageUploadField = ({
   name,
-  label = '',
+  label = 'Загрузить фото',
   children,
   description = '',
 }: {
@@ -28,9 +27,6 @@ const FormikSingleImageUploadField = ({
   description?: string;
   children?: ReactNode;
 }) => {
-  const { t } = useTranslation('modals');
-  if (label === '') label = t('upload-photo');
-
   const { setFieldValue, setErrors } = useFormikContext();
   const [image, setImage] = useState('');
   const [isHovered, setIsHovered] = useState(false);
@@ -164,11 +160,11 @@ const FormikSingleImageUploadField = ({
                 <div className="absolute pointer-events-none inset-2 border-slate-400/80 animate-fadein border-dashed border-[3px] h-auto w-auto" />
               )}
               <div className="text-sm animate-fadein pointer-events-none absolute w-full space-y-2 h-full flex flex-col items-center justify-center top-0 left-0 text-slate-500/80 group-hover:hidden">
-                <span>{t('drag-img-here')}</span>
+                <span>Перетащите изображение сюда</span>
                 <HandIcon className="h-5 w-5 text-slate-500/80" />
               </div>
               <span className="text-sm animate-fadein pointer-events-none absolute w-full h-full hidden items-center justify-center top-0 left-0 text-slate-500/80 group-hover:flex">
-                {t('select-file')}...
+                Выбрать файл...
               </span>
             </>
           )}
@@ -191,7 +187,7 @@ const FormikSingleImageUploadField = ({
               type="button"
               className="btn-transparent"
             >
-              {t('delete')}
+              Удалить
             </button>
           </div>
         </>

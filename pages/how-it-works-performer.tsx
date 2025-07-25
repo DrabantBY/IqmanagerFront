@@ -1,8 +1,3 @@
-//loc ok
-//seo ok
-
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Head from 'next/head';
 import React from 'react';
 import Button from '../components/UI/Buttons/Button';
@@ -47,15 +42,17 @@ const presents = [
 ];
 
 const HowItWorksPerformer = () => {
-  const { t } = useTranslation('how-it-works-performer');
   return (
     <>
       <Head>
-        <title>{t('seoTitle')}</title>
-        <meta name="description" content={t('seoDesc')} />
+        <title>Инструкции для исполнителя компании IQmanager</title>
+        <meta
+          name="description"
+          content="Подробные инструкции по созданию объявлений на портале IQmanager. Информация для исполнителей, образцы райдеров для скачивания."
+        />
       </Head>
       <div className="animate-fadein">
-        <PageHeader title={t('how-it-works-performer-header')}></PageHeader>
+        <PageHeader title="Инструкция для исполнителя" />
         <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
           <div className="how-it-works__container">
             <div className="flex gap-x-6 gap-y-6 sm:flex-col md:flex-row justify-center flex-wrap xl:mb-[100px] md:mb-[80px] sm:mb-[48px]">
@@ -160,16 +157,3 @@ const HowItWorksPerformer = () => {
 };
 
 export default HowItWorksPerformer;
-
-export const getStaticProps = async ({ locale }) => ({
-  props: {
-    ...(await serverSideTranslations(locale as string, [
-      'common',
-      'header',
-      'footer',
-      'sidebar',
-      'modals',
-      'how-it-works-performer',
-    ])),
-  },
-});

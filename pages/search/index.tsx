@@ -1,9 +1,4 @@
-//loca ok ?
-//seo ok
-
 import { EmojiSadIcon } from '@heroicons/react/outline';
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -51,14 +46,10 @@ const SearchPage = () => {
     },
   );
 
-  const { t } = useTranslation('postspage');
-
   return (
     <>
       <Head>
-        <title>
-          {t('search') + (data ? `: ${data.searchValue}` : '')} | IQManager
-        </title>
+        <title>{`Поиск: ${data?.searchValue ?? ''}`} | IQManager</title>
         <meta
           name="description"
           content="Organization of holidays and events in Moscow and the region. You can collect and book the event yourself. We provide constantly updated database of artists and services, the opportunity to place an ad for the service for free."
@@ -67,7 +58,7 @@ const SearchPage = () => {
       {isLoading && <LoaderMain />}
       {data && <SearchPageContainer data={data} pageOptions={pageOptions} />}
       {error && (
-        <ErrorContainer title={'Произошла ошибка'} icon={<EmojiSadIcon />} />
+        <ErrorContainer title="Произошла ошибка" icon={<EmojiSadIcon />} />
       )}
     </>
   );
@@ -147,7 +138,7 @@ const useSearchPageOptions = () => {
         'views,desc',
       ];
       const value = parseURLQuery(router.query.order);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
       return sortingOptions.includes(value) ? (value as any) : 'price,asc';
     });
     setMinPrice(parseInt(parseURLQuery(router.query.minPrice)));
@@ -165,20 +156,5 @@ const useSearchPageOptions = () => {
     minStars,
     maxPrice,
     date,
-  };
-};
-
-export const getStaticProps = async ({ locale }) => {
-  return {
-    props: {
-      ...(await serverSideTranslations(locale, [
-        'common',
-        'header',
-        'footer',
-        'sidebar',
-        'modals',
-        'postspage',
-      ])),
-    },
   };
 };

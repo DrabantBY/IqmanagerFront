@@ -1,4 +1,3 @@
-// import { useTranslation } from 'next-i18next';
 // import { FC, memo, useEffect, useState } from 'react';
 // import { useDispatch, useSelector } from 'react-redux';
 // import { addNotification } from '../../store/Notifications/notificationsSlice';
@@ -10,7 +9,7 @@
 // };
 
 // const Directions: FC<DirectionsType> = (options) => {
-//   const { t } = useTranslation('common');
+
 //   const [directionsService, _] = useState(
 //     () => new google.maps.DirectionsService(),
 //   );

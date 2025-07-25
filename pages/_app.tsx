@@ -1,10 +1,9 @@
 import '../styles/global.css';
 import 'tailwindcss/tailwind.css';
 import { Provider } from 'react-redux';
-import { appWithTranslation } from 'next-i18next';
 import type { AppProps } from 'next/app';
 import { wrapper } from '../store/store';
-import React, { Component, useEffect } from 'react';
+import { ReactNode, Component, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { YMaps } from '@pbe/react-yandex-maps';
 import ErrorContainer from '../components/UI/Errors/ErrorContainer';
@@ -18,14 +17,6 @@ const App = ({ Component, ...rest }: AppProps) => {
   const { store, props } = wrapper.useWrappedStore(rest);
   const { asPath } = useRouter();
   const isCMSPage = asPath.includes('/cmspage');
-
-  // useEffect(() => {
-  //   setReady(true);
-  // }, []);
-  // `ready` check is necessary for empty query cases where
-  // !router.isReady on BE and
-  // router.isReady immediately on FE
-  // if a route has params (e.g. in search page), the page gets renderd twice. we need to avoid this
 
   useEffect(() => {
     if (sessionStorage.getItem('redirectAfterLogin')) {
@@ -110,7 +101,7 @@ const App = ({ Component, ...rest }: AppProps) => {
   );
 };
 
-export default appWithTranslation(App);
+export default App;
 
 const ErrorFallback = () => {
   const router = useRouter();
@@ -132,8 +123,8 @@ const ErrorFallback = () => {
   );
 };
 
-class ErrorBoundary extends React.Component<
-  { FallbackComponent: JSX.Element; children: React.ReactNode },
+class ErrorBoundary extends Component<
+  { FallbackComponent: JSX.Element; children: ReactNode },
   { hasError: boolean }
 > {
   constructor(props) {

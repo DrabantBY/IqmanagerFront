@@ -1,11 +1,10 @@
-import { useTranslation } from 'next-i18next';
-import React, { useRef } from 'react';
+import { ChangeEvent, Dispatch, SetStateAction, useRef } from 'react';
 
 interface Props {
   minPrice: number;
   maxPrice: number;
-  setMinPrice: React.Dispatch<React.SetStateAction<number>>;
-  setMaxPrice: React.Dispatch<React.SetStateAction<number>>;
+  setMinPrice: Dispatch<SetStateAction<number>>;
+  setMaxPrice: Dispatch<SetStateAction<number>>;
 }
 
 const PriceRangeSection = ({
@@ -14,11 +13,9 @@ const PriceRangeSection = ({
   maxPrice,
   setMaxPrice,
 }: Props) => {
-  const { t } = useTranslation('postspage');
-
   const handlePriceChange = (
-    e: React.ChangeEvent<HTMLInputElement>,
-    setPrice: React.Dispatch<React.SetStateAction<number>>,
+    e: ChangeEvent<HTMLInputElement>,
+    setPrice: Dispatch<SetStateAction<number>>,
   ) => {
     const value = parseInt(e.target.value) || 0;
     setPrice(value);
@@ -26,15 +23,15 @@ const PriceRangeSection = ({
 
   return (
     <div className="flex py-2 px-6 gap-x-2 w-full items-center bg-white rounded-iqM min-h-[60px] md:w-[320px]">
-      <div className="text-lg font-bold text-iqPurple">{t('price')}:</div>
+      <div className="text-lg font-bold text-iqPurple">Цена:</div>
       <div className="flex items-center gap-x-2">
         <PriceInputField
-          label={t('from')}
+          label="от"
           value={minPrice}
           onChange={(e) => handlePriceChange(e, setMinPrice)}
         />
         <PriceInputField
-          label={t('to')}
+          label="до"
           value={maxPrice}
           onChange={(e) => handlePriceChange(e, setMaxPrice)}
         />
@@ -46,7 +43,7 @@ const PriceRangeSection = ({
 interface PriceInputFieldProps {
   label: string;
   value: number;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
 }
 
 const PriceInputField = ({ label, value, onChange }: PriceInputFieldProps) => {
@@ -83,7 +80,6 @@ export default PriceRangeSection;
 //   maxPrice,
 //   setMaxPrice,
 // }: Props) {
-//   const { t } = useTranslation('postspage');
 
 //   // eslint-disable-next-line @typescript-eslint/no-unused-vars
 //   const [value, setValue] = useState<number[]>([20, 37]);

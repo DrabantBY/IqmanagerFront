@@ -7,7 +7,7 @@ import PostsMenu from './Components/PostsMenu/PostsMenu';
 import Pagination from './Components/Pagination';
 import ErrorContainer from '../../UI/Errors/ErrorContainer';
 import { SearchIcon } from '@heroicons/react/outline';
-import { useTranslation } from 'next-i18next';
+
 import PageHeader from '../../UI/PageHeader';
 import { SortingOptions } from '../../../pages/posts/[pid]/[page]';
 
@@ -33,7 +33,6 @@ interface Props {
 }
 
 const SearchPageContainer = ({ data, pageOptions }: Props) => {
-  const { t } = useTranslation('postspage');
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   // width is needed to automatically disable menu on mobile size
   const { width } = useWindowSize();
@@ -85,8 +84,7 @@ const SearchPageContainer = ({ data, pageOptions }: Props) => {
     pageOptions.searchValue,
   ])();
   const linkForReset = useCallback(() => {
-    const url = `/search?value=${pageOptions.searchValue}&order=price,asc&q=10&p=0`;
-    return url;
+    return `/search?value=${pageOptions.searchValue}&order=price,asc&q=10&p=0`;
   }, [pageOptions.searchValue])();
 
   return (
@@ -100,8 +98,8 @@ const SearchPageContainer = ({ data, pageOptions }: Props) => {
       )} */}
       {/* PAGE HEADER */}
       <PageHeader
-        title={`${t('search')}: ${data.searchValue}`}
-        subtitle={`${t('results')}: ${data.numPosts}`}
+        title={`Поиск: ${data.searchValue}`}
+        subtitle={`Результаты: ${data.numPosts}`}
       />
       {/* <div className="md:ml-4 text-slate-500/80 text-sm">
           {t('results')}: {data.numPosts}
@@ -131,7 +129,10 @@ const SearchPageContainer = ({ data, pageOptions }: Props) => {
               posts={{ postsList: data.data, postsNumber: data.numPosts }}
             />
           ) : (
-            <ErrorContainer title={t('no-results-found')} icon={<SearchIcon />}>
+            <ErrorContainer
+              title="По вашему запросу ничего не найдено"
+              icon={<SearchIcon />}
+            >
               <h2 className="title">Попробуйте изменить параметры поиска</h2>
               {/* <div className="w-full mt-16">
                 <SearchBar />

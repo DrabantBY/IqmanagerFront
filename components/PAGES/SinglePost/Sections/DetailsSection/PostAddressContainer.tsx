@@ -1,6 +1,3 @@
-// TRANLATION DONE
-
-import { useTranslation } from 'next-i18next';
 import FancyTable, { ITableEntry } from '../../../../UI/FancyTable/FancyTable';
 
 interface Props {
@@ -10,7 +7,6 @@ interface Props {
   address: string | null;
 }
 const PostAddressContainer = ({ country, region, city, address }: Props) => {
-  const { t } = useTranslation('singlepost');
   const formatWhereabouts = () => {
     const c = country ? country : '';
     const r = region ? region : '';
@@ -21,12 +17,12 @@ const PostAddressContainer = ({ country, region, city, address }: Props) => {
     const data: ITableEntry[] = [];
     if (address) {
       data.push({
-        title: t('address'),
+        title: 'Адрес',
         values: [address],
       });
     }
     data.push({
-      title: t('region'),
+      title: 'Регион',
       values: [formatWhereabouts()],
     });
     return data;
@@ -38,7 +34,7 @@ const PostAddressContainer = ({ country, region, city, address }: Props) => {
       disablePaddingX={true}
       noBold={true}
       data={formatData()}
-      tableHeader={t('location')}
+      tableHeader="Расположение"
       rowTitleStyle="DIM"
       tableStyle="mb-3"
     />

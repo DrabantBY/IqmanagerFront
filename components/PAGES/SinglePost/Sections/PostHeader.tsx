@@ -1,8 +1,6 @@
-// TRANSLATION DONE
-
 import { ThumbUpIcon } from '@heroicons/react/outline';
 import clsx from 'clsx';
-import { useTranslation } from 'next-i18next';
+
 import { useRouter } from 'next/router';
 import { IndividualPost } from '../../../../store/Posts/postByIdSlice';
 import { formatNumReviews } from '../../../../utils/formatNumReviews';
@@ -18,7 +16,6 @@ interface Props {
   post: IndividualPost;
 }
 const PostHeader = ({ post }: Props) => {
-  const { t } = useTranslation('singlepost');
   const router = useRouter();
   const currentLocale = router.locale;
   return (
@@ -33,12 +30,10 @@ const PostHeader = ({ post }: Props) => {
           <span className="smallText">
             {currentLocale === 'ru'
               ? formatViews(post.views)
-              : `${t('views')}: ${post.views}`}
+              : `Просмотры: ${post.views}`}
           </span>
           {/* POST NUMBER */}
-          <span className="smallText">
-            {t('post-number')}: {post.id}
-          </span>
+          <span className="smallText">Номер объявления: {post.id}</span>
         </div>
         <div className="smallText text-iqDarkGray">{post.address}</div>
         <div className="flex justify-between  gap-2 w-full">
@@ -75,7 +70,7 @@ const PostHeader = ({ post }: Props) => {
               >
                 {currentLocale === 'ru'
                   ? formatNumReviews(post.comments?.length)
-                  : `${t('reviews')}: ${post.comments?.length}`}
+                  : `Отзывы: ${post.comments?.length}`}
               </a>
             </div>
           </div>

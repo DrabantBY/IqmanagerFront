@@ -1,9 +1,4 @@
-// loc ok
-// seo ok
-
 import { EmojiSadIcon } from '@heroicons/react/outline';
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Head from 'next/head';
 import Image from 'next/image';
 import { useState } from 'react';
@@ -18,7 +13,6 @@ import fallbackBase64Img from '../utils/fallbackBase64Img';
 import { CLIENT_SERVER_BASE } from '../consts/url';
 
 const OurEvents = () => {
-  const { t } = useTranslation('our-events');
   const { data, error, isLoading } = useGetPhotoReportsQuery(null);
   const [showImagesModal, setShowImagesModal] = useState(false);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -33,8 +27,11 @@ const OurEvents = () => {
   return (
     <>
       <Head>
-        <title>{t('our-events-header')} | IQManager</title>
-        <meta name="description" content={t('seoDesc')} />
+        <title>Фотоотчеты | IQManager</title>
+        <meta
+          name="description"
+          content="Организация праздников и мероприятий в Москве с регионах. Вы можете сами собрать и организовать мероприятие. Мы предоставляем постоянно обновляющуюся базу артистов и услуг, а также возможность бесплатно разместить свое объявление"
+        />
       </Head>
       {data && (
         <div className="animate-fadein">
@@ -44,7 +41,7 @@ const OurEvents = () => {
             images={images}
             selectedImage={selectedImage}
           />
-          <PageHeader title={t('our-events-header')}></PageHeader>
+          <PageHeader title="Фотоотчеты" />
           <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
             <div className="our-events__container">
               <div
@@ -72,7 +69,7 @@ const OurEvents = () => {
                         blurDataURL={fallbackBase64Img}
                         objectFit="cover"
                         objectPosition="top"
-                        alt={`${t('image-alt')} ${item.name}`}
+                        alt={`Фотоотчет фото ${item.name}`}
                       />
                     </AspectImage>
                   </div>
@@ -85,7 +82,7 @@ const OurEvents = () => {
       {isLoading && <LoaderMain />}
       {error && (
         <ErrorContainer
-          title={t('error-text')}
+          title="Не удалось загрузить фото"
           icon={<EmojiSadIcon />}
         ></ErrorContainer>
       )}
@@ -94,18 +91,3 @@ const OurEvents = () => {
 };
 
 export default OurEvents;
-
-export const getStaticProps = async ({ locale }) => {
-  return {
-    props: {
-      ...(await serverSideTranslations(locale as string, [
-        'common',
-        'header',
-        'footer',
-        'sidebar',
-        'modals',
-        'our-events',
-      ])),
-    },
-  };
-};

@@ -1,4 +1,3 @@
-import { useTranslation } from 'next-i18next';
 import React, { Dispatch, SetStateAction } from 'react';
 import { useSelector } from 'react-redux';
 import { CLIENT_SERVER_BASE } from '../../../../../consts/url';
@@ -16,7 +15,7 @@ import { useDeleteOrderElementMutation } from 'store/api/adminBasketApi';
 const DeleteConfirmation = ({
   basketItem,
   setShowDeleteConfirmation,
-  refetch
+  refetch,
 }: {
   basketItem: IBasketItem;
   setShowDeleteConfirmation: Dispatch<SetStateAction<boolean>>;
@@ -26,11 +25,11 @@ const DeleteConfirmation = ({
   const role = useSelector((state: AppState) => state.header.data.role);
   const isAdmin = isAdminForBasketRole(role);
   const [deleteOrderElement] = useDeleteOrderElementMutation();
-  
+
   const basketIds = useSelector(
     (state: AppState) => state.header.data.basketIds,
   );
-  const { t } = useTranslation('basket');
+
   const dispatch = useAppDispatch();
   const handleDeleteOrder = async () => {
     const deleteLoggedInOrderElement = async () => {
@@ -41,7 +40,6 @@ const DeleteConfirmation = ({
             throw new Error();
           }
           dispatch(incrementBasketToggle());
-          
         } else {
           const res = await fetch(`${CLIENT_SERVER_BASE}/api/delElOr`, {
             method: 'DELETE',
@@ -51,7 +49,7 @@ const DeleteConfirmation = ({
               'Content-Type': 'application/json',
             },
           });
-  
+
           if (res.ok) {
             dispatch(incrementBasketToggle());
           } else {
@@ -62,40 +60,40 @@ const DeleteConfirmation = ({
         dispatch(
           addNotification({
             styles: 'ERROR',
-            message: t('delete-order-fail'),
-          })
+            message: 'Не удалось удалить заказ',
+          }),
         );
       } finally {
         refetch?.();
       }
     };
-  
+
     const deleteOfflineOrderElement = async () => {
       dispatch(setBasketIds(basketIds.filter((id) => id !== basketItem.id)));
     };
-  
+
     if (isLoggedIn) {
       await deleteLoggedInOrderElement();
     } else {
       deleteOfflineOrderElement();
     }
-  
+
     setShowDeleteConfirmation(false);
   };
   return (
     <div className="absolute animate-fadein top-0 left-0 bottom-0 z-20 w-full h-full bg-white flex flex-col items-center justify-center">
-      <div className="mb-4 text-sm">{t('are-you-sure-delete')}</div>
+      <div className="mb-4 text-sm">Вы уверены, что хотите удалить заказ?</div>
       <div className="flex gap-x-4">
         <Button
           onClick={handleDeleteOrder}
-          title={t('yes')}
+          title="Да"
           type="submit"
           style="FANCY"
           overwriteBtnStyle="w-[80px]"
         />
         <Button
           onClick={() => setShowDeleteConfirmation(false)}
-          title={t('no')}
+          title="Нет"
           type="button"
           style="FANCY"
           overwriteBtnStyle="w-[80px]"

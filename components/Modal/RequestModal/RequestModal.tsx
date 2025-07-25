@@ -6,7 +6,7 @@ import RequestModalForm from './RequestModalForm/RequestModalForm';
 import * as Yup from 'yup';
 import ModalHeader from '../Components/ModalHeader';
 import { addNotification } from '../../../store/Notifications/notificationsSlice';
-import { useTranslation } from 'next-i18next';
+
 import { toggleModalOff } from '../../../store/Modal/modalSlice';
 import { CLIENT_SERVER_BASE } from '../../../consts/url';
 import { useDeviceDetect } from '../../../hooks/useDeviceDetect';
@@ -25,7 +25,6 @@ enum StepsEnum {
 //        2. Need to make sure form is only submitted when captcha is verified
 //
 const Request = () => {
-  const { t } = useTranslation('modals');
   const initialValues = {
     name: '',
     phone: '',
@@ -40,14 +39,18 @@ const Request = () => {
       header: '',
       step: StepsEnum.request_form,
       validationSchema: Yup.object().shape({
-        name: Yup.string().required(t('field-required')),
+        name: Yup.string().required('Поле обязательно к заполнению'),
         phone: Yup.string()
-          .min(6, t('phone-error'))
-          .required(t('field-required')),
-        requestText: Yup.string().required(t('field-required')),
+          .min(6, 'Формат номера неверен')
+          .required('Поле обязательно к заполнению'),
+        requestText: Yup.string().required('Поле обязательно к заполнению'),
         image: Yup.mixed(),
-        policy: Yup.bool().isTrue('Поле обязательно для заполнения').required(t('field-required')),
-        captchaOk: Yup.bool().isTrue('Поле обязательно для заполнения').required(t('field-required')),
+        policy: Yup.bool()
+          .isTrue('Поле обязательно для заполнения')
+          .required('Поле обязательно к заполнению'),
+        captchaOk: Yup.bool()
+          .isTrue('Поле обязательно для заполнения')
+          .required('Поле обязательно к заполнению'),
       }),
     },
   ];
@@ -68,7 +71,7 @@ const Request = () => {
           color="#CCCCCC"
         />
       )}
-      <ModalHeader title={t('REQUEST')}></ModalHeader>
+      <ModalHeader title="Оставить заявку" />
       <FormikStepper
         initialValues={initialValues}
         enableReinitialize={true}
@@ -119,7 +122,7 @@ const Request = () => {
             dispatch(
               addNotification({
                 styles: 'ERROR',
-                message: t('error'),
+                message: 'Ошибка',
               }),
             );
           }

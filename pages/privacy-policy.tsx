@@ -1,24 +1,20 @@
-//seo ok
-//loc ok
-
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Markdown from 'markdown-to-jsx';
 import fs from 'fs';
 import PageHeader from '../components/UI/PageHeader';
 import Head from 'next/head';
 
 const PrivacyPolicy = (props: { markdown: string }) => {
-  const { t } = useTranslation('privacy-policy');
-
   return (
     <>
       <Head>
-        <title>{t('privacy-policy-header')} | IQManager</title>
-        <meta name="description" content={t('seoDesc')} />
+        <title>Политика конфиденциальности | IQManager</title>
+        <meta
+          name="description"
+          content="Политика конфиденциальности IQmanager. Актуальная информация для клиентов."
+        />
       </Head>
       <div className="animate-fadein">
-        <PageHeader title={t('privacy-policy-header')}></PageHeader>
+        <PageHeader title="Политика конфиденциальности"></PageHeader>
         <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
           <div className="privacy-policy__container">
             <Markdown
@@ -63,7 +59,7 @@ const PrivacyPolicy = (props: { markdown: string }) => {
 
 export default PrivacyPolicy;
 
-export const getStaticProps = async ({ locale }: { locale: string }) => {
+export const getStaticProps = async ({ locale = 'ru' }: { locale: string }) => {
   let markdown;
   try {
     markdown = fs.readFileSync(
@@ -76,14 +72,6 @@ export const getStaticProps = async ({ locale }: { locale: string }) => {
 
   return {
     props: {
-      ...(await serverSideTranslations(locale, [
-        'common',
-        'header',
-        'footer',
-        'sidebar',
-        'modals',
-        'privacy-policy',
-      ])),
       markdown: JSON.stringify(markdown),
     },
   };

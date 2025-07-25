@@ -8,7 +8,6 @@ import PostsMenu from './Components/PostsMenu/PostsMenu';
 import Pagination from './Components/Pagination';
 import ErrorContainer from '../../UI/Errors/ErrorContainer';
 import { EmojiSadIcon, SearchIcon } from '@heroicons/react/outline';
-import { useTranslation } from 'next-i18next';
 import Breadcrumb from '../Categories/Breadcrumb';
 import PageHeader from '../../UI/PageHeader';
 import { PostsPageOptionsType } from '../../../pages/posts/[pid]/[page]';
@@ -43,8 +42,7 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
   )();
 
   const linkForSubmit = useCallback(() => {
-    const url = `/posts/${pageOptions.id}/0?order=${encodeURIComponent(pageOptions.sorting ?? '')}&perPage=${pageOptions.postsPerPage}${linkRegion}`;
-    return url;
+    return `/posts/${pageOptions.id}/0?order=${encodeURIComponent(pageOptions.sorting ?? '')}&perPage=${pageOptions.postsPerPage}${linkRegion}`;
   }, [
     linkRegion,
     pageOptions.id,
@@ -53,13 +51,11 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
   ])();
 
   const linkForSorting = useCallback(() => {
-    const url = `/posts/${pageOptions.id}/0?perPage=${pageOptions.postsPerPage}${linkPriceRating}`;
-    return url;
+    return `/posts/${pageOptions.id}/0?perPage=${pageOptions.postsPerPage}${linkPriceRating}`;
   }, [linkPriceRating, pageOptions.id, pageOptions.postsPerPage])();
 
   const linkForPagination = useCallback(() => {
-    const url = `/posts/${pageOptions.id}/page?perPage=${pageOptions.postsPerPage}&order=${encodeURIComponent(pageOptions.sorting ?? '')}${linkPriceRating}${linkRegion}`;
-    return url;
+    return `/posts/${pageOptions.id}/page?perPage=${pageOptions.postsPerPage}&order=${encodeURIComponent(pageOptions.sorting ?? '')}${linkPriceRating}${linkRegion}`;
   }, [
     linkPriceRating,
     linkRegion,
@@ -69,7 +65,7 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
   ])();
 
   const linkForReset = useCallback(() => {
-    const url = `/posts/${pageOptions.id}/0?order=${encodeURIComponent('price,asc')}${
+    return `/posts/${pageOptions.id}/0?order=${encodeURIComponent('price,asc')}${
       userLocation && userLocation.country
         ? `&country=${encodeURIComponent(userLocation.country)}`
         : ''
@@ -78,7 +74,6 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
         ? `&city=${encodeURIComponent(userLocation.city)}`
         : ''
     }`;
-    return url;
   }, [pageOptions.id, userLocation]);
 
   useEffect(() => {
@@ -88,7 +83,7 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
 
   // ===============================================================
   const posts = useSelector((state: AppState) => state.posts[id]);
-  const { t } = useTranslation('postspage');
+
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const { width } = useWindowSize();
 
@@ -103,7 +98,10 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
   }
   if (posts.error) {
     return (
-      <ErrorContainer title={t('page-not-exists')} icon={<EmojiSadIcon />} />
+      <ErrorContainer
+        title="Такой страницы не существует"
+        icon={<EmojiSadIcon />}
+      />
     );
   }
 
@@ -149,7 +147,7 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
                 pageOptions={pageOptions}
               />
               <div className="text-sm flex items-center text-iqPurple sm:pl-2 2xl:pl-0">
-                {`${t('results-plural')}: ${pageOptions.quantity}`}
+                {`Результатов: ${pageOptions.quantity}`}
               </div>
             </div>
           </div>
@@ -165,7 +163,7 @@ const PostsPageContainer = ({ id, pageOptions }: Props) => {
             )}
             {posts.postsList && posts.postsList.length === 0 && (
               <ErrorContainer
-                title={t('no-results-found')}
+                title="По вашему запросу ничего не найдено"
                 icon={<SearchIcon />}
               >
                 <h2 className="title">Попробуйте изменить параметры поиска</h2>

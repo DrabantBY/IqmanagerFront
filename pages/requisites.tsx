@@ -1,14 +1,9 @@
-//loc ok
-//seo ok
-
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
-import { useTranslation } from 'next-i18next';
 import Markdown from 'markdown-to-jsx';
 import fs from 'fs';
 import PageHeader from '../components/UI/PageHeader';
 import Head from 'next/head';
 
-export const getStaticProps = async ({ locale }: { locale: string }) => {
+export const getStaticProps = async ({ locale = 'ru' }: { locale: string }) => {
   let markdown;
   try {
     markdown = fs.readFileSync(
@@ -21,27 +16,22 @@ export const getStaticProps = async ({ locale }: { locale: string }) => {
 
   return {
     props: {
-      ...(await serverSideTranslations(locale, [
-        'common',
-        'header',
-        'footer',
-        'sidebar',
-        'modals',
-        'requisites',
-      ])),
       markdown: JSON.stringify(markdown),
     },
   };
 };
 
 const Requisites = (props: { markdown: string }) => {
-  const { t } = useTranslation('requisites');
-
   return (
     <>
       <Head>
-        <title>{t('seoTitle')}</title>
-        <meta name="description" content={t('seoDesc')} />
+        <title>
+          Реквизиты IQManager – все для праздников и мероприятий в одном сайте
+        </title>
+        <meta
+          name="description"
+          content="Портал для организации и проведения праздников и мероприятий IQMANAGER.ORG - г. Москва, 1-я улица Машиностроения, 4 корпус 1 (вход со стороны улицы). Тел.: 8-495-783-48-50"
+        />
       </Head>
       <div className="animate-fadein">
         <PageHeader title="Реквизиты компании"></PageHeader>

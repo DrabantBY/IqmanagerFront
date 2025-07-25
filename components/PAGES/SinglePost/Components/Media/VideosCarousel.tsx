@@ -35,7 +35,7 @@ const VideosCarousel = ({
   const userRole = useSelector((state: AppState) => state.header.data.role);
   const baseUrl =
     userRole === 'ROLE_PERFORMER' ? PERFORMER_SERVER_BASE : CLIENT_SERVER_BASE;
-  
+
   const THUMB_WIDTH = 70;
   const GAP = 8;
   const WINDOW = 4;
@@ -49,7 +49,6 @@ const VideosCarousel = ({
       increment === videos.length - 1 ? videos.length - 1 : increment + 1,
     );
   };
-  
 
   // get video id to get a preview from https://img.youtube.com/vi/### ID ###/0.jpg
 
@@ -78,11 +77,12 @@ const VideosCarousel = ({
   };
 
   const rawOffset =
-    (THUMB_WIDTH + GAP) *
-    Math.max(increment - Math.floor(WINDOW / 2), 0);
+    (THUMB_WIDTH + GAP) * Math.max(increment - Math.floor(WINDOW / 2), 0);
 
-  const maxOffset = videos.length <= WINDOW ? 0
-    : (videos.length - WINDOW) * (THUMB_WIDTH + GAP);
+  const maxOffset =
+    videos.length <= WINDOW
+      ? 0
+      : (videos.length - WINDOW) * (THUMB_WIDTH + GAP);
 
   const offset = Math.min(rawOffset, maxOffset);
 
@@ -104,91 +104,90 @@ const VideosCarousel = ({
         />
       </div>
       <div className="relative w-[300px] h-[70px] overflow-hidden">
-          <div
-            className="absolute flex h-full flex-row gap-x-2 items-center"
-            style={{
-              transform: `translateX(-${offset}px)`,
-              transition: '0.3s ease',
-            }}
-          >
-            {videos.map((video, index) => {
-              const { id, service } = getVideoId(video.path);
-              const thumbnailUrl =
-                service === 'youtube'
-                  ? `https://img.youtube.com/vi/${id}/0.jpg`
-                  : service === 'rutube'
-                    ? `https://rutube.ru/api/video/${id}/thumbnail/?redirect=1`
-                    : !service && video?.preview && video.preview.previewKey
-                      ? `${CLIENT_SERVER_BASE}/api/downloadImage?key=${video.preview.previewKey}`
-                      : fallbackBase64Img;
-              return (
-                <div
-                  onClick={() => {
-                    setSelectedVideo(video);
-                    setShowVideoModal(true);
-                    setIncrement(index);
-                  }}
-                  key={`video-carousel-video-${video.path}-${index}`}
-                  className={clsx(
-                    {
-                      'border-2 border-iqPurple':
-                        (increment || increment === 0) && increment === index,
-                    },
-                    'transition-all relative w-[70px] h-[53px] cursor-pointer rounded-[10px] flex items-center justify-center',
-                  )}
-                >
-                  <div className="relative w-full h-full overflow-hidden">
-                    <Image
-                      blurDataURL={fallbackBase64Img}
-                      placeholder="blur"
-                      className={clsx(
-                        {
-                          'scale-[1.05]':
-                            (increment || increment === 0) && increment === index,
-                        },
-                        'rounded-[10px] transition-transform duration-300',
-                      )}
-                      alt="video preview"
-                      objectFit="cover"
-                      objectPosition="top"
-                      layout="fill"
-                      src={thumbnailUrl}
-                      unoptimized
-                    />
-                    <PlayIcon className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 h-8 w-8 text-sky-900 stroke-1 stroke-white z-10 transition-opacity duration-300 group-hover:opacity-0" />
-                  </div>
-                  {isEditable && onDeleteVideo && (
-                    <div
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onDeleteVideo(video.path, video.id);
-                      }}
-                      className="absolute -top-3 -right-3 bg-white rounded-full p-1 shadow-lg hover:bg-gray-200 z-50"
-                    >
-                      <CloseIcon
-                        width={13}
-                        height={13}
-                        className=" text-iqGray hover:fill-iqDarkGray h-[13px] w-[13px]"
-                      />
-                    </div>
-                  )}
-                  <div
+        <div
+          className="absolute flex h-full flex-row gap-x-2 items-center"
+          style={{
+            transform: `translateX(-${offset}px)`,
+            transition: '0.3s ease',
+          }}
+        >
+          {videos.map((video, index) => {
+            const { id, service } = getVideoId(video.path);
+            const thumbnailUrl =
+              service === 'youtube'
+                ? `https://img.youtube.com/vi/${id}/0.jpg`
+                : service === 'rutube'
+                  ? `https://rutube.ru/api/video/${id}/thumbnail/?redirect=1`
+                  : !service && video?.preview && video.preview.previewKey
+                    ? `${CLIENT_SERVER_BASE}/api/downloadImage?key=${video.preview.previewKey}`
+                    : fallbackBase64Img;
+            return (
+              <div
+                onClick={() => {
+                  setSelectedVideo(video);
+                  setShowVideoModal(true);
+                  setIncrement(index);
+                }}
+                key={`video-carousel-video-${video.path}-${index}`}
+                className={clsx(
+                  {
+                    'border-2 border-iqPurple':
+                      (increment || increment === 0) && increment === index,
+                  },
+                  'transition-all relative w-[70px] h-[53px] cursor-pointer rounded-[10px] flex items-center justify-center',
+                )}
+              >
+                <div className="relative w-full h-full overflow-hidden">
+                  <Image
+                    blurDataURL={fallbackBase64Img}
+                    placeholder="blur"
                     className={clsx(
                       {
-                        'bg-transparent':
-                          (increment || increment === 0) && index === increment,
-                        'bg-white/40': !(
-                          (increment || increment === 0) &&
-                          index === increment
-                        ),
+                        'scale-[1.05]':
+                          (increment || increment === 0) && increment === index,
                       },
-                      'transition-all animate-fadein duration-300 absolute w-full h-full flex items-center justify-center rounded-[10px] hover:bg-transparent fill-indigo-800',
+                      'rounded-[10px] transition-transform duration-300',
                     )}
-                  ></div>
+                    alt="video preview"
+                    style={{ objectFit: 'cover', objectPosition: 'top' }}
+                    fill
+                    src={thumbnailUrl}
+                    unoptimized
+                  />
+                  <PlayIcon className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 h-8 w-8 text-sky-900 stroke-1 stroke-white z-10 transition-opacity duration-300 group-hover:opacity-0" />
                 </div>
-              );
-            })}
-          </div>
+                {isEditable && onDeleteVideo && (
+                  <div
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onDeleteVideo(video.path, video.id);
+                    }}
+                    className="absolute -top-3 -right-3 bg-white rounded-full p-1 shadow-lg hover:bg-gray-200 z-50"
+                  >
+                    <CloseIcon
+                      width={13}
+                      height={13}
+                      className=" text-iqGray hover:fill-iqDarkGray h-[13px] w-[13px]"
+                    />
+                  </div>
+                )}
+                <div
+                  className={clsx(
+                    {
+                      'bg-transparent':
+                        (increment || increment === 0) && index === increment,
+                      'bg-white/40': !(
+                        (increment || increment === 0) &&
+                        index === increment
+                      ),
+                    },
+                    'transition-all animate-fadein duration-300 absolute w-full h-full flex items-center justify-center rounded-[10px] hover:bg-transparent fill-indigo-800',
+                  )}
+                ></div>
+              </div>
+            );
+          })}
+        </div>
       </div>
       <div
         className={clsx(
@@ -199,7 +198,6 @@ const VideosCarousel = ({
           'flex justify-center items-center w-[30px] h-[30px] rounded-full bg-iqBg hover:bg-iqGray transition-colors ml-3',
         )}
         onClick={incrementCurrentIndex}
-
       >
         <ArrowRightIcon
           strokeWidth={4}

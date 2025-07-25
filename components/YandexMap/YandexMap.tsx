@@ -1,5 +1,5 @@
 import { Map, Placemark } from '@pbe/react-yandex-maps';
-import { useTranslation } from 'next-i18next';
+
 import { useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { setRouteDistance } from '../../store/Geolocation/geolocationSlice';
@@ -24,7 +24,6 @@ export const YandexMap = ({
   mode,
 }: YandexMapProps) => {
   const [ymaps, setYmaps] = useState<any>(null);
-  const { t } = useTranslation('common');
 
   const map = useRef<any>(null);
 
@@ -71,7 +70,7 @@ export const YandexMap = ({
         dispatch(
           addNotification({
             styles: 'ERROR',
-            message: t('map-fail-add-waypoint'),
+            message: 'Не удалось добавить точку',
           }),
         );
         if (selectedRoute && selectedRoute.length > 0) {

@@ -38,12 +38,10 @@ const PhotosCarousel = ({
   };
 
   const rawOffset =
-  (THUMB_WIDTH + GAP) * Math.max(safeIndex - Math.floor(WINDOW / 2), 0);
+    (THUMB_WIDTH + GAP) * Math.max(safeIndex - Math.floor(WINDOW / 2), 0);
 
   const maxOffset =
-    media.length <= WINDOW
-      ? 0
-      : (media.length - WINDOW) * (THUMB_WIDTH + GAP);
+    media.length <= WINDOW ? 0 : (media.length - WINDOW) * (THUMB_WIDTH + GAP);
 
   const offset = Math.min(rawOffset, maxOffset);
 
@@ -107,9 +105,8 @@ const PhotosCarousel = ({
                 )}
                 blurDataURL={fallbackBase64Img}
                 placeholder="blur"
-                objectFit="cover"
-                objectPosition="top"
-                layout="fill"
+                style={{ objectFit: 'cover', objectPosition: 'top' }}
+                fill
                 src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${item.path}`}
                 alt="photo carousel preview"
               />

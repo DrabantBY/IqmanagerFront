@@ -1,5 +1,5 @@
 import SocialMedia from './Sections/SocialMedia';
-import { useTranslation } from 'next-i18next';
+
 import Link from 'next/link';
 import FirstColumn from './Sections/FirstColumn';
 import Logo from '../../../public/assets/redesigned/logo/logo.svg';
@@ -8,16 +8,14 @@ import styles from './Footer.module.css';
 import clsx from 'clsx';
 
 const Footer = () => {
-  const { t } = useTranslation<'footer'>('footer');
-
   return (
     <footer
       className={clsx(
         `w-full px-[20px] bg-iqBlueColor font-interTight font-semibold text-[20px] rounded-tl-iqL rounded-tr-iqL bg-no-repeat bg-cover bg-top`,
         styles.footerBg,
-        )}
+      )}
     >
-      <SocialMedia title={t('social-media')} />
+      <SocialMedia title="Социальные сети" />
       <div className="footer__container flex flex-col-reverse md:flex-row flex-wrap items-center gap-[15px] md:gap-[70px] xl:gap-[240px] pb-[10vh] mt-[10vh]">
         <Link
           href="/"

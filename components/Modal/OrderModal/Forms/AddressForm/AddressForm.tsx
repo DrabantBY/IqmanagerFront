@@ -1,12 +1,11 @@
 import { useFormikContext } from 'formik';
-import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { DEFAULT_ADDRESS } from '../../../../../consts/ymaps';
 import { useGetPostByIdQuery } from '../../../../../store/api/iqmApi';
 import { setRouteDistance } from '../../../../../store/Geolocation/geolocationSlice';
-// import { addNotification } from '../../../../../store/Notifications/notificationsSlice';
+
 import { DeliveryTypes } from '../../../../../store/Posts/postByIdSlice';
 import { AppState, useAppDispatch } from '../../../../../store/store';
 // import { getGeoCoordsByAdress } from '../../../../../utils/getGeoCoordsByAdress/getGeoCoordsByAdress';
@@ -20,7 +19,7 @@ import { OrderFormValuesType } from '../ConfirmationForm/ConfirmationForm';
 
 const AddressForm = () => {
   const locale = useRouter().locale;
-  const { t } = useTranslation('modals');
+
   const dispatch = useAppDispatch();
 
   const selectedEventID = useSelector(
@@ -118,7 +117,7 @@ const AddressForm = () => {
             {postData.deliveryType === DeliveryTypes.NO_DELIVERY && (
               <div className="my-3">
                 <div className="w-full text-left mb-2 text">
-                  {t('service-on-place')}
+                  Услуга оказывается по адресу, обозначенному маркером:
                 </div>
                 <div className="w-full text-justify text">
                   {postData.address}
@@ -128,9 +127,7 @@ const AddressForm = () => {
             {postData.deliveryType !== DeliveryTypes.NO_DELIVERY &&
               postData.address && (
                 <div className="my-3 flex w-full">
-                  <div className="smallText w-1/4 shrink-0">
-                    {t('delivery-starting-point')}:
-                  </div>
+                  <div className="smallText w-1/4 shrink-0">Выезд из:</div>
                   <div className="w-full text-right smallText">
                     {postData.address}
                   </div>
@@ -139,7 +136,7 @@ const AddressForm = () => {
           </div>
           {postData.conditions?.askForTheAddress && (
             <div className="w-full flex flex-col items-start">
-              <div className="text mb-3">{t('your-address')}:</div>
+              <div className="text mb-3">Ваш адрес:</div>
               <NewAddresInputs
                 setAddresses={setAddresses}
                 addresses={addresses}

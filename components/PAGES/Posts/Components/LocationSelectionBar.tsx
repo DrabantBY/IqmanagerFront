@@ -1,5 +1,5 @@
 import { PencilAltIcon } from '@heroicons/react/outline';
-// import { useTranslation } from 'next-i18next';
+
 import { useRouter } from 'next/router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -17,7 +17,6 @@ const LocationSelectionBar = ({
   linkForSorting: string;
   pageOptions: PostsPageOptionsType;
 }) => {
-  // const { t } = useTranslation('postspage');
   const dispatch = useDispatch();
 
   // fetch location and language data from LocalStorate

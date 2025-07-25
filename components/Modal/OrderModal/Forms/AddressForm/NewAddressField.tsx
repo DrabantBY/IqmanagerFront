@@ -1,8 +1,8 @@
 import { TrashIcon } from '@heroicons/react/outline';
 import clsx from 'clsx';
-import { useTranslation } from 'next-i18next';
+
 import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { setSelectedEventAddress } from '../../../../../store/SelectedEvent/selectedEventSlice';
 import { AppState, useAppDispatch } from '../../../../../store/store';
 import Button from '../../../../UI/Buttons/Button';
@@ -12,7 +12,6 @@ interface Props {
   index: number;
 }
 const NewAddressField = ({ added, index }: Props) => {
-  const { t } = useTranslation('modals');
   const [userInput, setUserInput] = useState('');
   const dispatch = useAppDispatch();
   const selectedEventAddress = useSelector(
@@ -31,13 +30,10 @@ const NewAddressField = ({ added, index }: Props) => {
   const handleDelete = () => {
     dispatch(
       setSelectedEventAddress(
-        selectedEventAddress.filter((item, idx) => index !== idx),
+        selectedEventAddress.filter((_, idx) => index !== idx),
       ),
     );
     setUserInput('');
-    if (index >= 1) {
-      // setNumFields((prevValue) => prevValue - 1);
-    }
   };
 
   // Set input value to "" on reset
@@ -76,7 +72,7 @@ const NewAddressField = ({ added, index }: Props) => {
         {!added && (
           <>
             <Button
-              title={t('confirm')}
+              title="Подтвердить"
               type="button"
               style="GHOST"
               onClick={handleSubmit}
@@ -85,7 +81,7 @@ const NewAddressField = ({ added, index }: Props) => {
             {index > 0 && (
               <Button
                 type="button"
-                title={''}
+                title=""
                 style="GHOST"
                 overwriteBtnStyle="w-auto h-full p-0 px-2 py-2"
               >
@@ -97,7 +93,7 @@ const NewAddressField = ({ added, index }: Props) => {
         {added && (
           <Button
             type="button"
-            title={t('delete')}
+            title="Удалить"
             onClick={handleDelete}
             style="TRANSPARENT"
             overwriteBtnStyle=" w-auto h-full"

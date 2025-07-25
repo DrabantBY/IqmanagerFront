@@ -4,7 +4,6 @@ import { Category } from '../../../store/Categories/categoriesSlice';
 import { LocalesEnum } from '../../Modal/LanguageAndLocation/LanguageSelection';
 import Link from 'next/link';
 import { LoaderSmall } from '../Loaders/LoaderSmall';
-import { useTranslation } from 'next-i18next';
 import { useWindowSize } from '../../../hooks/useWindowSize';
 import { useGetAllCategoriesQuery } from '../../../store/api/categoriesApi';
 import clsx from 'clsx';
@@ -23,7 +22,7 @@ const CategoriesGrid = ({
   const { data, isLoading, error } = useGetAllCategoriesQuery({
     lg: router.locale as LocalesEnum,
   });
-  const { t } = useTranslation('common');
+
   const { width } = useWindowSize();
 
   type CategoriesByParent = {
@@ -112,7 +111,7 @@ const CategoriesGrid = ({
                           <span>{item.parent.categoryNames}</span>
                           {item.children.length > 0 && (
                             <span className="ml-4 group-hover:text-orange-600 transition-colors text-xs text-slate-500/80 min-w-fit">
-                              {t('categories')}: {item.children.length}
+                              Категории: {item.children.length}
                             </span>
                           )}
                         </Link>
@@ -138,7 +137,7 @@ const CategoriesGrid = ({
                               href={`/categories/${item.parent.id}`}
                               className="p-3 mb-2 text-slate-500 rounded-md transition-colors hover:bg-slate-100/80 cursor-pointer"
                             >
-                              {t('other')}
+                              Остальное
                             </Link>
                           )}
                         </div>

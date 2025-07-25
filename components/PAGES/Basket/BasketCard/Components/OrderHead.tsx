@@ -1,4 +1,3 @@
-import { useTranslation } from 'next-i18next';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
@@ -16,7 +15,7 @@ const OrderHead = ({ basketItem }: { basketItem: IBasketItem }) => {
   const favoritesIds = useSelector(
     (state: AppState) => state.header.data.favoritesIds,
   );
-  const { t } = useTranslation('basket');
+
   const postInFavorites = favoritesIds.includes(basketItem.id_post);
 
   return (
@@ -46,9 +45,7 @@ const OrderHead = ({ basketItem }: { basketItem: IBasketItem }) => {
           {basketItem.name}
         </Link>
 
-        <div className="smallText">
-          {t('order-id')}: {basketItem.id}
-        </div>
+        <div className="smallText">Номер заказа: {basketItem.id}</div>
       </div>
 
       <Like

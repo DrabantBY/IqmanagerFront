@@ -8,7 +8,6 @@ import PageHeader from '../../components/UI/PageHeader';
 import { Box, IconButton } from '@mui/material';
 import Download from '@mui/icons-material/Download';
 import { addNotification } from '../../store/Notifications/notificationsSlice';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { useAppDispatch } from '../../store/store';
 
 const PromoPage: React.FC<PromoPageProps> = ({ promo }) => {
@@ -155,14 +154,6 @@ export const getServerSideProps: GetServerSideProps = async ({
 
   try {
     const promo = await getPromoById(Number(id));
-    const translations = await serverSideTranslations(locale as string, [
-      'common',
-      'header',
-      'footer',
-      'sidebar',
-      'modals',
-      'basket',
-    ]);
 
     if (!promo) {
       return { notFound: true };
@@ -171,7 +162,6 @@ export const getServerSideProps: GetServerSideProps = async ({
     return {
       props: {
         promo,
-        ...translations,
       },
     };
   } catch (error) {
@@ -179,14 +169,6 @@ export const getServerSideProps: GetServerSideProps = async ({
     return {
       props: {
         promo: null,
-        ...(await serverSideTranslations(locale as string, [
-          'common',
-          'header',
-          'footer',
-          'sidebar',
-          'modals',
-          'basket',
-        ])),
       },
     };
   }

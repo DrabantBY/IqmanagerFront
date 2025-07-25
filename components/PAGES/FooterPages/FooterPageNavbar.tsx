@@ -1,6 +1,6 @@
 import { ChevronDownIcon } from '@heroicons/react/outline';
 import clsx from 'clsx';
-import { useTranslation } from 'next-i18next';
+
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React from 'react';
@@ -8,16 +8,16 @@ import React from 'react';
 const FooterPageNavbar = () => {
   const router = useRouter();
   const url = router.asPath;
-  const { t } = useTranslation('footer');
+
   const aboutUsPages = [
-    { name: t('about-project'), url: `/project-history` },
-    { name: t('our-partners'), url: `/partners` },
-    { name: t('our-clients'), url: `/clients` },
-    { name: t('contacts'), url: `/contacts` },
-    { name: t('bank-details'), url: `/requisites` },
-    { name: t('privacy-policy'), url: `/privacy-policy` },
-    { name: t('posters'), url: `/posters` },
-    { name: t('our-events-short'), url: `/our-events` },
+    { name: 'О проекте', url: `/project-history` },
+    { name: 'Наши партнеры', url: `/partners` },
+    { name: 'Наши клиенты', url: `/clients` },
+    { name: 'Контакты', url: `/contacts` },
+    { name: 'Реквизиты', url: `/requisites` },
+    { name: 'Политика конфиденциальности', url: `/privacy-policy` },
+    { name: 'Афиша', url: `/posters` },
+    { name: 'Фотоотчеты', url: `/our-events` },
   ];
 
   return (

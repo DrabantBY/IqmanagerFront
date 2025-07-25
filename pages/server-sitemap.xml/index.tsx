@@ -53,7 +53,7 @@ const fetchAllCats = async () => {
 
 const getCategoriesWithCatsWithin = async (cats: Category[]) => {
   const parentalCatsIds = cats
-    .filter((cat) => cat.itsEnd === false)
+    .filter((cat) => !cat.itsEnd)
     .map((item) => item.id);
   return parentalCatsIds.map(
     (id) => `${process.env.NEXT_PUBLIC_SITE_URL}/categories/${id}?lg=ru`,
@@ -62,7 +62,7 @@ const getCategoriesWithCatsWithin = async (cats: Category[]) => {
 
 const getPostsLists = async (cats: Category[]) => {
   const parentalCatsIds = cats
-    .filter((cat) => cat.itsEnd === true)
+    .filter((cat) => cat.itsEnd)
     .map((item) => item.id);
   const set = new Set<string>();
   const getLinks = async () => {

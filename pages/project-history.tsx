@@ -1,8 +1,3 @@
-//loc ok
-//seo ok
-
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Markdown from 'markdown-to-jsx';
 import AspectImage from '../components/UI/Images/AspectImage';
 import fs from 'fs';
@@ -10,7 +5,7 @@ import PageHeader from '../components/UI/PageHeader';
 import Head from 'next/head';
 import clsx from 'clsx';
 
-export const getStaticProps = async ({ locale }: { locale: string }) => {
+export const getStaticProps = async ({ locale = 'ru' }: { locale: string }) => {
   let markdown;
   try {
     markdown = fs.readFileSync(
@@ -22,29 +17,25 @@ export const getStaticProps = async ({ locale }: { locale: string }) => {
   }
   return {
     props: {
-      ...(await serverSideTranslations(locale, [
-        'common',
-        'header',
-        'footer',
-        'sidebar',
-        'modals',
-        'project-history',
-      ])),
       markdown: JSON.stringify(markdown),
     },
   };
 };
 
 const AboutUs = (props: { markdown: string }) => {
-  const { t } = useTranslation('project-history');
   return (
     <>
       <Head>
-        <title>{t('seoTitle')}</title>
-        <meta name="description" content={t('seoDesc')} />        
+        <title>
+          О компании IQmanager: подробно о нашем проекте, история, видео
+        </title>
+        <meta
+          name="description"
+          content="На странице вы сможете почитать подробно компании IQmanager по организации праздников под ключ в Москве. Короткое видео о нас, история, описание проекта"
+        />
       </Head>
       <div className="animate-fadein">
-        <PageHeader title={t('project-history-header')}></PageHeader>
+        <PageHeader title="История проекта"></PageHeader>
         <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
           <div className="history__container">
             <div className="flex items-center justify-center">
@@ -55,7 +46,6 @@ const AboutUs = (props: { markdown: string }) => {
                       'w-full h-full bg-slate-100  overflow-hidden rounded-iqXL',
                     )}
                     src="https://www.youtube.com/embed/cfiZyG8SNEI"
-                    frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                   />

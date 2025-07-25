@@ -1,5 +1,3 @@
-// TRANSLATION DONE
-import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 import { useSelector } from 'react-redux';
 import { Category } from '../../../store/Categories/categoriesSlice';
@@ -16,13 +14,12 @@ interface Props {
 }
 
 const CategoriesPageContainer = ({ categoriesList }: Props) => {
-  const { t } = useTranslation('categories');
   const data = useSelector((state: AppState) => state.categoriesById);
   const router = useRouter();
   return (
     <div className="animate-fadein">
       <PageHeader
-        title={data.categoryName ? data.categoryName : t('categories')}
+        title={data.categoryName ? data.categoryName : 'Категории'}
         breadcrumb={
           // categoriesList &&
           // categoriesList.length > 0 &&
@@ -62,10 +59,10 @@ const CategoriesPageContainer = ({ categoriesList }: Props) => {
         <section>
           <div className="categories__container">
             <ErrorContainer
-              title={t('nothing-added-yet')}
+              title="Тут пока ничего нет"
               button={
                 <Button
-                  title={t('go-back')}
+                  title="Вернуться назад"
                   onClick={() => {
                     router.back();
                   }}

@@ -1,21 +1,20 @@
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Markdown from 'markdown-to-jsx';
 import fs from 'fs';
 import PageHeader from '../components/UI/PageHeader';
 import Head from 'next/head';
 
 const Contract = (props: { markdown: string }) => {
-  const { t } = useTranslation('contract-template');
-
   return (
     <>
       <Head>
-        <title>{'Агентский договор с заказчиком'} | IQManager</title>
-        <meta name="description" content={t('seoDesc')} />
+        <title>Агентский договор с заказчиком | IQManager</title>
+        <meta
+          name="description"
+          content="Договор с заказчиком компании IQmanager. Подробные условия с приложениями для заказчиков."
+        />
       </Head>
       <div className="animate-fadein">
-        <PageHeader title={'Агентский договор'}></PageHeader>
+        <PageHeader title="Агентский договор" />
         <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
           <div className="contract__container">
             <Markdown
@@ -73,14 +72,6 @@ export const getStaticProps = async ({ locale }: { locale: string }) => {
 
   return {
     props: {
-      ...(await serverSideTranslations(locale, [
-        'common',
-        'header',
-        'footer',
-        'sidebar',
-        'modals',
-        'privacy-policy',
-      ])),
       markdown: JSON.stringify(markdown),
     },
   };

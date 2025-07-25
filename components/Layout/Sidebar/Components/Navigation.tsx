@@ -6,7 +6,7 @@ import {
   ViewGridIcon,
 } from '@heroicons/react/outline';
 import clsx from 'clsx';
-import { useTranslation } from 'next-i18next';
+
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React from 'react';
@@ -16,25 +16,25 @@ import { toggleSidebarOff } from '../../../../store/SidebarStore/sidebarSlice';
 
 const Navigation = () => {
   const router = useRouter();
-  const { t } = useTranslation('common');
+
   const links: { title: string; url: string; icon: JSX.Element }[] = [
     {
-      title: t('main-page'),
+      title: 'Главная',
       icon: <HomeIcon className="h-6 w-6" />,
       url: `/`,
     },
     {
-      title: t('orders'),
+      title: 'Заказы',
       icon: <ShoppingBagIcon className="h-6 w-6" />,
       url: `/basket`,
     },
     {
-      title: t('favorites'),
+      title: 'Избранное',
       icon: <HeartIcon className="h-6 w-6" />,
       url: `/favorites`,
     },
     {
-      title: t('categories'),
+      title: 'Категории',
       icon: <ViewGridIcon className="h-6 w-6" />,
       url: `/categories`,
     },
@@ -75,7 +75,7 @@ const Navigation = () => {
         >
           <div className="flex  text-base items-center space-x-3">
             <SearchIcon className="h-6 w-6" />
-            <span>{t('search')}</span>
+            <span>Поиск</span>
           </div>
         </li>
       </ul>

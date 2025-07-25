@@ -1,10 +1,6 @@
-// import LoginIcon from "@heroicons/react/24/outline/LoginIcon";
 import clsx from 'clsx';
 import { useFormikContext, Field, Formik, Form, FormikValues } from 'formik';
-import { useTranslation } from 'next-i18next';
-// import Link from 'next/link';
 import { useState } from 'react';
-import { useDispatch } from 'react-redux';
 import * as Yup from 'yup';
 import {
   CLIENT_SERVER_BASE,
@@ -48,7 +44,7 @@ export const FormikPhoneVerificationField = ({
   isPasswordReset = false,
 }: RegistrationFormProps) => {
   const { values, setFieldValue } = useFormikContext<RegistrationFormValues>();
-  const { t } = useTranslation('modals');
+
   const dispatch = useAppDispatch();
   const codeSent = values['codeSent'];
   const phone = values['phone'];
@@ -74,7 +70,7 @@ export const FormikPhoneVerificationField = ({
         } else {
           dispatch(
             addNotification({
-              message: t('error'),
+              message: 'Ошибка',
               styles: 'ERROR',
             }),
           );
@@ -83,7 +79,7 @@ export const FormikPhoneVerificationField = ({
     } catch (error) {
       dispatch(
         addNotification({
-          message: t('error'),
+          message: 'Ошибка',
           styles: 'ERROR',
         }),
       );
@@ -93,7 +89,7 @@ export const FormikPhoneVerificationField = ({
   return (
     <div className="animate-fadein inputWrapper mb-[18px]">
       <label className="inputLabel w-max">
-        {codeSent ? t('enter-sms-code') : t('confirm-phone')}
+        {codeSent ? 'Введите код из смс' : 'Подтвердите номер телефона'}
       </label>
       {codeSent && (
         <Field
@@ -109,7 +105,7 @@ export const FormikPhoneVerificationField = ({
           fullwidth
           disabled={codeSent}
           onClick={requestCode}
-          title={t('request-sms')}
+          title="Запросить SMS"
         />
       )}
       {/* </div> */}
@@ -135,9 +131,6 @@ const RegistrationFormGeneral = () => {
     policy: false,
     contract: false,
   };
-  
-
-  const { t } = useTranslation('modals');
 
   const [registerError, setRegisterError] = useState('');
 
@@ -175,11 +168,11 @@ const RegistrationFormGeneral = () => {
         if (isMobile) {
           setIsDrawerOpen(false);
         }
-        setRegisterError(t('registration-fail'));
+        setRegisterError('Не удалось зарегистрироваться');
         dispatch(
           addNotification({
             styles: 'ERROR',
-            message: t('registration-fail'),
+            message: 'Не удалось зарегистрироваться',
           }),
         );
       }
@@ -190,10 +183,10 @@ const RegistrationFormGeneral = () => {
       dispatch(
         addNotification({
           styles: 'ERROR',
-          message: t('connection-error'),
+          message: 'Ошибка подключения',
         }),
       );
-      setRegisterError(t('connection-error'));
+      setRegisterError('Ошибка подключения');
     }
   };
 
@@ -214,24 +207,26 @@ const RegistrationFormGeneral = () => {
         onSubmit={handleSubmit}
         validationSchema={Yup.object().shape({
           phone: Yup.string()
-            .required(t('field-required'))
-            .min(6, t('phone-error')),
+            .required('Поле обязательно к заполнению')
+            .min(6, 'Формат номера неверен'),
           password: Yup.string()
-            .min(8, t('register-password-min'))
-            // .matches(/[a-zA-Z]/, "")
-            .required(t('field-required')),
+            .min(8, 'Минимальная длина пароля - 8 символов')
+            .required('Поле обязательно к заполнению'),
           repeatPassword: Yup.string()
             .min(8, '')
-            // .matches(/[a-zA-Z]/)
-            .required(t('field-required'))
-            .oneOf([Yup.ref('password'), ''], t('passwords-not-same')),
-          verificationCode: Yup.string().required(t('field-required')),
-          codeSent: Yup.bool().required(t('field-required')).isTrue(),
+            .required('Поле обязательно к заполнению')
+            .oneOf([Yup.ref('password'), ''], 'Пароли должны совпадать'),
+          verificationCode: Yup.string().required(
+            'Поле обязательно к заполнению',
+          ),
+          codeSent: Yup.bool()
+            .required('Поле обязательно к заполнению')
+            .isTrue(),
           passwordHidden: Yup.bool(),
           policy: Yup.boolean()
             .oneOf([true], 'Политика обязательна для заполнения')
             .required('Политика обязательна для заполнения'),
-            contract:
+          contract:
             selectedRole === 'ROLE_USER'
               ? Yup.boolean()
                   .oneOf([true], 'Необходимо принять договор-оферту')
@@ -283,19 +278,19 @@ const RegistrationFormGeneral = () => {
                 />
                 <Field
                   component={CustomFormikPasswordField}
-                  showPasswordFieldName={'showPassword'}
+                  showPasswordFieldName="showPassword"
                   showIndicator={false}
-                  name={'password'}
-                  label={t('password')}
+                  name="password"
+                  label="Пароль"
                   disabled={values.codeSent}
                 />
                 <Field
                   component={CustomFormikPasswordField}
-                  showPasswordFieldName={'showPassword'}
+                  showPasswordFieldName="showPassword"
                   hideControls={true}
                   showIndicator={false}
-                  name={'repeatPassword'}
-                  label={t('repeat-password')}
+                  name="repeatPassword"
+                  label="Повторите пароль"
                   disabled={values.codeSent}
                 />
                 {values.password &&

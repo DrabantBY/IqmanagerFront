@@ -1,10 +1,7 @@
-//loc todo ?
-//seo todo
 import { AppState, wrapper } from '../../../store/store';
 import { connect } from 'react-redux';
 import { fetchPosts } from '../../../store/Posts/postsSlice';
 import PostsPageContainer from '../../../components/PAGES/Posts/PostsPageContainer';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { LocalesEnum } from '../../../components/Modal/LanguageAndLocation/LanguageSelection';
 import { useSelectUserLocation } from '../../../hooks/useSelectUserLocation';
 import Head from 'next/head';
@@ -166,14 +163,6 @@ export const getServerSideProps = wrapper.getServerSideProps(
 
       return {
         props: {
-          ...(await serverSideTranslations(locale ?? 'ru', [
-            'common',
-            'header',
-            'footer',
-            'modals',
-            'sidebar',
-            'postspage',
-          ])),
           pid: id,
           page: page,
           sorting,

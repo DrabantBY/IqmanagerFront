@@ -2,29 +2,28 @@ import { Field, Formik } from 'formik';
 import React from 'react';
 import CustomFormikInputField from '../../../../../Modal/Formik/Fields/CustomFormikInputField';
 import * as Yup from 'yup';
-import { useTranslation } from 'next-i18next';
+
 import Button from '../../../../../UI/Buttons/Button';
 
 const SetPasswordForm = () => {
-  const { t } = useTranslation('modals');
   const validation = Yup.object().shape({
     oldPassword: Yup.string()
       .min(8)
       // .matches(/[a-zA-Z]/)
-      .required(t('field-required')),
+      .required('Поле обязательно к заполнению'),
     newPassword: Yup.string()
-      .min(8, t('register-password-min'))
+      .min(8, 'Минимальная длина пароля - 8 символов')
       // .matches(/[a-zA-Z]/)
-      .required(t('field-required')),
+      .required('Поле обязательно к заполнению'),
     repeatNewPassword: Yup.string()
       .min(8)
-      .required(t('field-required'))
+      .required('Поле обязательно к заполнению')
       // .matches(/[a-zA-Z]/)
-      .oneOf([Yup.ref('newPassword'), ''], t('passwords-not-same')),
+      .oneOf([Yup.ref('newPassword'), ''], 'Пароли должны совпадать'),
   });
   return (
     <>
-      <h3 className="text-lg font-medium mb-4">{t('PASSWORD-CHANGE')}</h3>
+      <h3 className="text-lg font-medium mb-4">Изменение пароля</h3>
       <Formik
         validationSchema={validation}
         initialValues={{
@@ -41,23 +40,23 @@ const SetPasswordForm = () => {
             <Field
               component={CustomFormikInputField}
               name="oldPassword"
-              label={t('old-password')}
+              label="Старый пароль"
             />
             <Field
               component={CustomFormikInputField}
               name="newPassword"
-              label={t('password')}
+              label="Пароль"
             />
             <Field
               component={CustomFormikInputField}
               name="repeatNewPassword"
-              label={t('repeat-password')}
+              label="Повторите пароль"
             />
             <div className="w-full">
               <div className="w-fit ml-auto">
                 <Button
                   style="PRIMARY"
-                  title={t('confirm')}
+                  title="Подтвердить"
                   type="submit"
                   isLoading={props.isSubmitting}
                 />

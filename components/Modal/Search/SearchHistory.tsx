@@ -1,4 +1,3 @@
-import { useTranslation } from 'next-i18next';
 import Link from 'next/link';
 
 interface SearchHistoryProps {
@@ -12,8 +11,6 @@ export const SearchHistory = ({
   clear,
   onClose,
 }: SearchHistoryProps) => {
-  const { t } = useTranslation('modals');
-
   if (items.length === 0) return null;
 
   const handleLinkClick = () => onClose?.();
@@ -21,12 +18,12 @@ export const SearchHistory = ({
   return (
     <>
       <div className="text-sm text-slate-500/80 py-4 mt-2 border-t flex justify-between">
-        <span>{t('history')}:</span>
+        <span>История:</span>
         <button
           onClick={clear}
           className="border-b transition-colors border-transparent hover:border-slate-300"
         >
-          {t('clear-history')}
+          Очистить историю
         </button>
       </div>
 

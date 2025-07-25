@@ -7,7 +7,6 @@ import TranslatableDescription from './Sections/TranslatableDescription';
 import PDFContainer from './Sections/PDFContainer';
 import DetailsSection from './Sections/DetailsSection/DetailsSection';
 import { useEffect, useMemo } from 'react';
-import { useDispatch } from 'react-redux';
 import {
   selectedEventSlice,
   setSelectedEventId,

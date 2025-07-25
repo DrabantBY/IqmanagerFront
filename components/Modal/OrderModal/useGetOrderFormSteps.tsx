@@ -18,9 +18,8 @@ export const useGetOrderFormSteps = (
   stepNames?: {
     [key in OrderStepsEnum]: string;
   },
-  t?: (key: string, opts?: any) => string,
 ) => {
-  if (!postData || !calendarData || !stepNames || !t) return [];
+  if (!postData || !calendarData || !stepNames) return [];
 
   const neededSteps: OrderStepsEnum[] = (() => {
     const steps: OrderStepsEnum[] = [];
@@ -43,7 +42,7 @@ export const useGetOrderFormSteps = (
     return steps;
   })();
 
-  const validationSchemas = getValidationSchemas(postData, t);
+  const validationSchemas = getValidationSchemas(postData);
 
   return [
     {
@@ -106,10 +105,7 @@ enum OrderStepsEnum {
   confirmation = 'confirmation',
 }
 
-const getValidationSchemas = (
-  postData: IndividualPost,
-  t: (key: string, opts?: any) => string,
-) => {
+const getValidationSchemas = (postData: IndividualPost) => {
   const res: {
     [key in OrderStepsEnum]: Yup.AnySchema;
   } = {
@@ -121,32 +117,32 @@ const getValidationSchemas = (
     postId: Yup.number(),
     date: Yup.object().shape({
       date: Yup.object().shape({
-        year: Yup.string().required(t('field-required')),
-        month: Yup.string().required(t('field-required')),
-        date: Yup.string().required(t('field-required')),
+        year: Yup.string().required('Поле обязательно к заполнению'),
+        month: Yup.string().required('Поле обязательно к заполнению'),
+        date: Yup.string().required('Поле обязательно к заполнению'),
       }),
     }),
     time: Yup.object().shape({
       time: Yup.object().shape({
         startStamp: Yup.number()
-          .required(t('field-required'))
+          .required('Поле обязательно к заполнению')
           .min(Number(new Date())),
         endStamp: Yup.number()
-          .required(t('field-required'))
+          .required('Поле обязательно к заполнению')
           .min(Yup.ref('startStamp')),
       }),
     }),
     people: Yup.object().shape({
       people: Yup.object().shape({
         numPeople: Yup.number()
-          .required(t('field-required'))
+          .required('Поле обязательно к заполнению')
           .min(
             postData
               ? postData?.conditions?.minPerson
                 ? postData?.conditions?.minPerson
                 : 0
               : 0,
-            t('min-number-one'),
+            'Минимальное значание - 1',
           )
           .max(
             postData
@@ -160,8 +156,8 @@ const getValidationSchemas = (
     items: Yup.object().shape({
       items: Yup.object().shape({
         numItems: Yup.number()
-          .required(t('field-required'))
-          .min(1, t('min-number-one')),
+          .required('Поле обязательно к заполнению')
+          .min(1, 'Минимальное значание - 1'),
       }),
     }),
     extras: Yup.array(),

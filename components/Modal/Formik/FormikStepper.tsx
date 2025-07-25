@@ -29,7 +29,7 @@ export function FormikStepper({
   return (
     <Formik
       {...props}
-      validationSchema={currentChild.props.validationSchema}
+      validationSchema={currentChild?.props.validationSchema}
       onSubmit={async (values, helpers) => {
         if (isLastStep()) {
           setCompleted(true);
@@ -66,7 +66,7 @@ export function FormikStepper({
                 numSteps={childrenArray.length}
               />
             )}
-            {currentChild.props.stepHeader && (
+            {currentChild?.props.stepHeader && (
               <h2 className="mb-6 boldText text-center">
                 {currentChild.props.stepHeader}
               </h2>

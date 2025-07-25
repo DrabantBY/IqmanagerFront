@@ -16,14 +16,27 @@ type CategoriesPagePropsType = {
 };
 
 export const getServerSideProps = (async () => {
-  const [menu, popular] = await CategoriesService.loadCategoriesPageData();
 
-  return {
-    props: {
-      menu,
-      popular,
-    },
-  };
+ try {
+   const [menu, popular] = await CategoriesService.loadCategoriesPageData();
+   return {
+     props: {
+       menu,
+       popular,
+     },
+   };
+ } catch  {
+   console.log("серверная ошибка получения данных на странице категорий");
+   return {
+     props: {
+       menu: [],
+       popular: [],
+     },
+   };
+ }
+
+
+
 }) satisfies GetServerSideProps<CategoriesPagePropsType>;
 
 const CategoriesPage = ({

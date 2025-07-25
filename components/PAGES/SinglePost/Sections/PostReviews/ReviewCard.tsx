@@ -8,7 +8,7 @@ interface Props {
   comment: CommentType;
 }
 const ReviewCard = ({ comment }: Props) => {
-  const locale = useRouter().locale;
+  const { locale } = useRouter();
 
   return (
     <div className="w-full bg-white md:rounded-iqL sm:rounded-iqM p-6 flex flex-col gap-y-2">
@@ -22,7 +22,7 @@ const ReviewCard = ({ comment }: Props) => {
           <div className="smallText text-iqGray">
             {formatEventDate({
               dateEvent: comment.date,
-              locale: locale as LocalesEnum,
+              locale: (locale ?? 'ru') as LocalesEnum,
               needTime: false,
             })}
           </div>

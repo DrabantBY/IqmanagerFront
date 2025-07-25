@@ -48,7 +48,7 @@ export const getServerSideProps = wrapper.getServerSideProps(
 
       const id = parseInt(slug[0]);
 
-      await store.dispatch(fetchPostById(id, (locale ?? 'ru') as LocalesEnum));
+      await store.dispatch(fetchPostById(id, 'ru' as LocalesEnum));
 
       return {
         props: {},

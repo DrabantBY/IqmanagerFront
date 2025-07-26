@@ -87,13 +87,15 @@
 
 .postItemId {
   display: none;
+  align-self: start;
+  justify-self: end;
+  align-content: center;
   padding-inline: 4px;
   font-size: 9px;
   font-weight: 500;
+  line-height: 1;
   border: 1px solid currentColor;
   border-radius: 10px;
-  align-self: start;
-  justify-self: end;
 
   @media screen and (min-width: vars.$xl) {
     display: block;

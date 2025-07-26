@@ -1,25 +1,27 @@
 import { useRouter } from 'next/router';
 import { useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
-import { toggleModalOn } from '../../../../../store/Modal/modalSlice';
+
 import {
   ExtraTypesEnum,
   IndividualPost,
   PaymentTypes,
-} from '../../../../../store/Posts/postByIdSlice';
+} from 'store/Posts/postByIdSlice';
 import {
   selectedEventSlice,
   setSelectedEventId,
-} from '../../../../../store/SelectedEvent/selectedEventSlice';
-import { AppState, useAppDispatch } from '../../../../../store/store';
-import { formatPrice } from '../../../../../utils/strings/formatPrice';
+} from 'store/SelectedEvent/selectedEventSlice';
+import { AppState, useAppDispatch } from 'store/store';
+
+import ClientOrderModal from 'components/Modal/OrderModal/ClientOrderModal';
+import AdminOrderModal from 'components/Modal/OrderModal/AdminOrderModal';
+
+import { formatPrice } from 'utils/strings/formatPrice';
+import { isAdminForBasketRole } from 'utils/isAdminForBasketRole';
+
 import { LocalesEnum } from '../../../../Modal/LanguageAndLocation/LanguageSelection';
 import { mapPaymentType } from '../../../../NewPostForm/api/newPostFormApi';
-import Button from '../../../../UI/Buttons/Button';
 import FancyTable, { ITableEntry } from '../../../../UI/FancyTable/FancyTable';
-import ClientOrderModal from 'components/Modal/OrderModal/ClientOrderModal';
-import { isAdminForBasketRole } from 'utils/isAdminForBasketRole';
-import AdminOrderModal from 'components/Modal/OrderModal/AdminOrderModal';
 
 interface Props {
   post: IndividualPost;
@@ -38,10 +40,6 @@ const AddToBasketContainer = ({ post }: Props) => {
     }
     dispatch(setSelectedEventId(post.id));
   }, [selectedEvent, dispatch, post.id]);
-
-  const handleShowPhoneNumber = () => {
-    dispatch(toggleModalOn('GET_PERFORMER_PHONE'));
-  };
 
   const services = useMemo(() => {
     return selectedEvent.extras.filter(
@@ -186,27 +184,11 @@ const AddToBasketContainer = ({ post }: Props) => {
           noBold
         />
       )}
-      {/* SEPARATION */}
+
       <div className="w-full border-b border-slate-200" />
-      {/* SEPARATION */}
-      {role === 'ROLE_USER' && (
-        <>
-          <ClientOrderModal />
-          <div className="w-full flex justify-center">
-            <Button
-              onClick={handleShowPhoneNumber}
-              style="TRANSPARENT"
-              title="Узнать номер телефона"
-              overwriteBtnStyle="w-fit"
-            />
-          </div>
-        </>
-      )}
-      {isAdminForBasketRole(role) && (
-        <>
-          <AdminOrderModal />
-        </>
-      )}
+
+      {role === 'ROLE_USER' ? <ClientOrderModal /> : null}
+      {isAdminForBasketRole(role) ? <AdminOrderModal /> : null}
     </div>
   );
 };

@@ -1,9 +1,9 @@
 import { getServerSideSitemapLegacy, ISitemapField } from 'next-sitemap';
-import { Category } from '../../store/Categories/categoriesSlice';
+import type { CategoriesType } from '@categories/types';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
 
 export const getServerSideProps = async (ctx) => {
-  const allCategories: Category[] = await fetchAllCats();
+  const allCategories: CategoriesType.Menu[] = await fetchAllCats();
   const catUrls = await getCategoriesWithCatsWithin(allCategories);
   const postsListUrls = await getPostsLists(allCategories);
   const individualPosts: string[] = await getSinglePostsList();
@@ -41,7 +41,7 @@ const getSinglePostsList = async () => {
 
 const fetchAllCats = async () => {
   const res = await fetch(`${CLIENT_SERVER_BASE}/api/allCategory?lg=ru`);
-  let parsedRes: Category[] = [];
+  let parsedRes: CategoriesType.Menu[] = [];
   try {
     parsedRes = await res.json();
   } catch (error) {
@@ -51,7 +51,7 @@ const fetchAllCats = async () => {
   return parsedRes;
 };
 
-const getCategoriesWithCatsWithin = async (cats: Category[]) => {
+const getCategoriesWithCatsWithin = async (cats: CategoriesType.Menu[]) => {
   const parentalCatsIds = cats
     .filter((cat) => !cat.itsEnd)
     .map((item) => item.id);
@@ -60,7 +60,7 @@ const getCategoriesWithCatsWithin = async (cats: Category[]) => {
   );
 };
 
-const getPostsLists = async (cats: Category[]) => {
+const getPostsLists = async (cats: CategoriesType.Menu[]) => {
   const parentalCatsIds = cats
     .filter((cat) => cat.itsEnd)
     .map((item) => item.id);

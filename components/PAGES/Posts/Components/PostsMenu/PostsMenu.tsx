@@ -1,23 +1,15 @@
-// TRANSLATION DONE
-
 import clsx from 'clsx';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { useWindowSize } from '../../../../../hooks/useWindowSize';
-import { SortingOptions } from '../../../../../pages/posts/[pid]/[page]';
+
 import ControlButtons from './ControlButtons';
 import DatePicker from './DatePicker';
 import PriceRangeSection from './PriceRangeSection';
 import RatingSection from './RatingSection';
 
-// export interface UserLocationType {
-//   country: string;
-//   region: string;
-//   city: string;
-// }
-
 interface Props {
   pageOptions: {
-    sorting?: SortingOptions | 'none';
+    sorting?: string;
     currentPage: number;
     postsPerPage: number;
     searchValue?: string;

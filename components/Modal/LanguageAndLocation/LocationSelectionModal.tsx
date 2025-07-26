@@ -6,12 +6,25 @@ import FormikStepComponent from '../Formik/FormikStepComponent';
 import FormikAreaSelectionField from '../Formik/Fields/FormikAreaSelectionField';
 import { toggleModalOff, toggleModalOn } from '../../../store/Modal/modalSlice';
 import { useDispatch } from 'react-redux';
-import { useLSLocation } from '../../PAGES/Categories/CategoryCard';
 import ModalHeader from '../Components/ModalHeader';
 import { FormStepType } from '../PerformerData/model/types/performerDataTypes';
 import { geolocationSlice } from '../../../store/Geolocation/geolocationSlice';
-
 import { FormStepsType } from '../OrderModal/OrderFormBase/OrderFormBase';
+import useLocalStorage from '../../../hooks/useLocalStorage';
+
+const useLSLocation = () => {
+  const [data, setData] = useLocalStorage<LocationType>('lsLocation', {
+    country: '',
+    region: '',
+    city: '',
+  });
+  return [data, setData] as const;
+};
+export interface LocationType {
+  country: string;
+  region: string;
+  city: string;
+}
 
 enum StepsEnum {
   location = 'location',

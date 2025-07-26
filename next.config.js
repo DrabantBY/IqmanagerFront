@@ -9,14 +9,35 @@ const withMDX = require('@next/mdx')({
 module.exports = withMDX({
   output: 'standalone',
   images: {
-    domains: [
-      'img.youtube.com',
-      'iqmanager.org',
-      'www.iqmanager.org',
-      'localhost',
-      '87.242.107.81',
-      'rutube.ru',
-      '91.197.98.105',
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'img.youtube.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'iqmanager.org',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.iqmanager.org',
+      },
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+      },
+      {
+        protocol: 'http',
+        hostname: '87.242.107.81',
+      },
+      {
+        protocol: 'https',
+        hostname: 'rutube.ru',
+      },
+      {
+        protocol: 'http',
+        hostname: '91.197.98.105',
+      },
     ],
   },
   pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],

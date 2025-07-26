@@ -3,7 +3,7 @@ import { HYDRATE } from 'next-redux-wrapper';
 import type { AnyAction } from 'redux';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
 import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
-import { Category } from '../Categories/categoriesSlice';
+import type { CategoriesType } from '@categories/types';
 
 export const categoriesApi = createApi({
   reducerPath: 'categoriesApi',
@@ -20,11 +20,16 @@ export const categoriesApi = createApi({
   },
 
   endpoints: (builder) => ({
-    getAllCategories: builder.query<Category[], { lg: LocalesEnum }>({
-      query: ({ lg }) => `/api/allCategory?lg=${lg}`,
-    }),
+    getAllCategories: builder.query<CategoriesType.Menu[], { lg: LocalesEnum }>(
+      {
+        query: ({ lg }) => `/api/allCategory?lg=${lg}`,
+      },
+    ),
 
-    getHomeCategories: builder.query<Category[], { lg: LocalesEnum }>({
+    getHomeCategories: builder.query<
+      CategoriesType.Menu[],
+      { lg: LocalesEnum }
+    >({
       query: ({ lg }) => ({ url: `/api/?lg=${lg ?? 'ru'}` }),
     }),
   }),

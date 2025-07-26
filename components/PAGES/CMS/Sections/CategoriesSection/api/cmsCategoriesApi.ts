@@ -1,5 +1,5 @@
-import { cmsApi } from '../../../../../../store/api/cmsApi';
-import { Category } from '../../../../../../store/Categories/categoriesSlice';
+import { cmsApi } from 'store/api/cmsApi';
+import type { CategoriesType } from '@categories/types';
 import {
   NewCategoryI,
   Template,
@@ -8,7 +8,10 @@ import {
 
 const CMSCategoriesApi = cmsApi.injectEndpoints({
   endpoints: (builder) => ({
-    getAllCmsCategories: builder.query<Category[], { parentId?: number }>({
+    getAllCmsCategories: builder.query<
+      CategoriesType.Menu[],
+      { parentId?: number }
+    >({
       query: (args) =>
         `/api/getCategory?${args.parentId ? `parentId=${args.parentId}` : `parentId=0`}`,
       providesTags: ['Categories'],
@@ -24,13 +27,13 @@ const CMSCategoriesApi = cmsApi.injectEndpoints({
           label: item.name,
         })),
     }),
-    getNotFinalsCategory: builder.query<Category[][], void>({
+    getNotFinalsCategory: builder.query<CategoriesType.Menu[][], void>({
       query: () => ({
         url: `/api/notFinalsCategory`,
       }),
     }),
 
-    updateCategory: builder.mutation<string, Category>({
+    updateCategory: builder.mutation<string, CategoriesType.Menu>({
       query(arg) {
         return {
           url: `/api/updateCategory`,

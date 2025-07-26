@@ -1,21 +1,26 @@
-import { IndividualPost } from '../../../store/Posts/postByIdSlice';
+import { useEffect, useMemo } from 'react';
+
+import clsx from 'clsx';
+
+import { useAppDispatch } from 'store/store';
+import { IndividualPost } from 'store/Posts/postByIdSlice';
+import {
+  selectedEventSlice,
+  setSelectedEventId,
+} from 'store/SelectedEvent/selectedEventSlice';
+
 import AddToBasketContainer from './Components/AddToBasketComponents/AddToBasketContainer';
 import PhotosContainer from './Components/Media/PhotosContainer';
+import Breadcrumb from './Components/Breadcrumb';
+
 import PostHeader from './Sections/PostHeader';
 import ExtrasContainer from './Sections/ExtrasContainer';
 import TranslatableDescription from './Sections/TranslatableDescription';
 import PDFContainer from './Sections/PDFContainer';
 import DetailsSection from './Sections/DetailsSection/DetailsSection';
-import { useEffect, useMemo } from 'react';
-import {
-  selectedEventSlice,
-  setSelectedEventId,
-} from '../../../store/SelectedEvent/selectedEventSlice';
 import PostReviews from './Sections/PostReviews/PostReviews';
-import Breadcrumb from '../Categories/Breadcrumb';
-import clsx from 'clsx';
+
 import TabsContainer, { Panel } from '../../UI/TabsContainer/TabsContainer';
-import { useAppDispatch } from '../../../store/store';
 
 interface Props {
   post: IndividualPost;

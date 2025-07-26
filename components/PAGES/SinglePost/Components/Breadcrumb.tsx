@@ -5,10 +5,9 @@ import clsx from 'clsx';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { Fragment } from 'react';
-import { BreadcrumbEntry } from '../../../store/Categories/categoriesByIdSlice';
 
 interface Props {
-  data: BreadcrumbEntry[];
+  data: [string, number][];
   currentId?: number | null;
   origin: 'POST_PAGE' | 'CATEGORIES_PAGE';
 }
@@ -60,21 +59,14 @@ export default Breadcrumb;
 
 export const formatData = (
   categoriesString: string,
-  data: BreadcrumbEntry[],
+  data: [string, number][],
 ) => {
   const trimmedData = data.filter((item) => {
-    // gets gid of [null,null] entries
     return item[0] && item[1] && item[0] !== 'root';
   });
-  const dataWithMainCategory: BreadcrumbEntry[] = [
+  const dataWithMainCategory: [string, number][] = [
     [categoriesString, 0],
     ...trimmedData.reverse(),
   ];
   return dataWithMainCategory;
-  // .concat(
-  // dataWithMainCategory
-  // dataWithMainCategory,
-  // dataWithMainCategory,
-  // dataWithMainCategory
-  // );
 };

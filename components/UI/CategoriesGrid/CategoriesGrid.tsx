@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router';
 import React, { useEffect, useRef, useState } from 'react';
-import { Category } from '../../../store/Categories/categoriesSlice';
+import type { CategoriesType } from '@categories/types';
 import { LocalesEnum } from '../../Modal/LanguageAndLocation/LanguageSelection';
 import Link from 'next/link';
 import { LoaderSmall } from '../Loaders/LoaderSmall';
@@ -26,8 +26,8 @@ const CategoriesGrid = ({
   const { width } = useWindowSize();
 
   type CategoriesByParent = {
-    parent: Category;
-    children: Category[];
+    parent: CategoriesType.Menu;
+    children: CategoriesType.Menu[];
   }[];
 
   const formatCategories = (() => {

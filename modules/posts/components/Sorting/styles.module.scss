@@ -1,6 +1,7 @@
 @use 'styles/variables' as vars;
 
 .sortingList {
+  inline-size: 200px;
   display: flex;
   flex-direction: column;
   row-gap: 12px;
@@ -9,6 +10,7 @@
   color: var(--clr-blue);
 
   @media screen and (min-width: vars.$md) {
+    inline-size: auto;
     margin-inline-start: 18px;
     flex-direction: initial;
     align-items: center;

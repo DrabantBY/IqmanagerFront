@@ -6,7 +6,6 @@ import { CLIENT_SERVER_BASE } from '../../consts/url';
 import { DEFAULT_ADDRESS } from '../../consts/ymaps';
 import { CurrencyEnum } from '../../utils/currency/getCurrencyIcon';
 import { getGeocodeURL } from '../../utils/getGeocodeURL';
-import { BreadcrumbEntry } from '../Categories/categoriesByIdSlice';
 import { AppThunk } from '../store';
 
 export interface Post {
@@ -47,7 +46,7 @@ type PostsByCategoryIdType = {
   postsNumber?: number | null;
   loading: boolean;
   error: string | null;
-  breadcrumbData: BreadcrumbEntry[];
+  breadcrumbData: [string, number][];
   currentId: number;
 };
 
@@ -149,7 +148,9 @@ export const clearPosts =
           postsList: [],
           postsNumber: prevState ? prevState.postsNumber : null,
           currentCategoryName: prevState ? prevState.currentCategoryName : null,
-          currentCategoryTitle: prevState ? prevState.currentCategoryTitle : null,
+          currentCategoryTitle: prevState
+            ? prevState.currentCategoryTitle
+            : null,
           breadcrumbData: [],
           currentId: id,
         },
@@ -334,21 +335,20 @@ export const fetchGeoCoords = (): AppThunk => async (dispatch) => {
   try {
     const res = await fetch(getGeocodeURL(DEFAULT_ADDRESS));
     const data = await res.json();
-    if (res.ok) {
-      const coords = data.response.GeoObjectCollection.featureMember.map(
-        (res) => {
-          return {
-            lat: res.GeoObject.Point.pos.split(' ')[1],
-            lng: res.GeoObject.Point.pos.split(' ')[0],
-          };
-        },
-      )[0];
-      dispatch(postsSlice.actions.setOriginCoordinates(coords));
-      return coords;
-    } else {
-      throw new Error('Fail fetch coords');
-    }
-  } catch (error) {
-    console.log(error);
+
+    const coords = data.response.GeoObjectCollection.featureMember.map(
+      (res) => {
+        return {
+          lat: res.GeoObject.Point.pos.split(' ')[1],
+          lng: res.GeoObject.Point.pos.split(' ')[0],
+        };
+      },
+    )[0];
+
+    dispatch(postsSlice.actions.setOriginCoordinates(coords));
+
+    return coords;
+  } catch {
+    console.log('Fail fetch coords');
   }
 };

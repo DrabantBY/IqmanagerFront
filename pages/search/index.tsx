@@ -6,7 +6,6 @@ import SearchPageContainer from '../../components/PAGES/Posts/SearchPageContaine
 import ErrorContainer from '../../components/UI/Errors/ErrorContainer';
 import { LoaderMain } from '../../components/UI/Loaders/LoaderMain';
 import { useSearchPostsQuery } from '../../store/api/iqmApi';
-import { SortingOptions } from '../posts/[pid]/[page]';
 
 const SearchPage = () => {
   const {
@@ -87,7 +86,7 @@ const useSearchPageOptions = () => {
       ? parseInt(parseURLQuery(router.query.perPage))
       : 10;
   });
-  const [sorting, setSorting] = useState<SortingOptions>(() => {
+  const [sorting, setSorting] = useState<string>(() => {
     const sortingOptions = [
       'price,asc',
       'price,desc',
@@ -97,8 +96,8 @@ const useSearchPageOptions = () => {
       'views,desc',
     ];
     const value = parseURLQuery(router.query.order);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    return sortingOptions.includes(value) ? (value as any) : 'price,asc';
+
+    return sortingOptions.includes(value) ? value : 'price,asc';
   });
   const [minPrice, setMinPrice] = useState<number>(() => {
     const value = parseURLQuery(router.query.minPrice);

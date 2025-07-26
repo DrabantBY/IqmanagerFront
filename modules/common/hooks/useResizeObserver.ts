@@ -1,16 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 
 import { MOBILE_SIZE } from '@common/const';
 
 export const useResizeObserver = () => {
-  const [isMobile, setIsMobile] = useState<boolean>(false);
+  const [mobile, setMobile] = useState<boolean>(false);
 
-  useEffect(() => {
-    if(typeof window === 'undefined') return;
+  const getClientSideSnapshot = () => mobile;
 
+  const getServerSideSnapshot = () => false;
+
+  const subscribe = (callback: Function) => {
     const resizeObserver = new ResizeObserver((entries) => {
-      for (const { target } of entries) {
-        setIsMobile(target.clientWidth < MOBILE_SIZE);
+      if (entries[0]) {
+        setMobile(entries[0].target.clientWidth < MOBILE_SIZE);
+        callback();
       }
     });
 
@@ -19,7 +22,11 @@ export const useResizeObserver = () => {
     return () => {
       resizeObserver.disconnect();
     };
-  }, []);
+  };
 
-  return isMobile;
+  return useSyncExternalStore(
+    subscribe,
+    getClientSideSnapshot,
+    getServerSideSnapshot,
+  );
 };

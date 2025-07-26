@@ -1,8 +1,6 @@
 import { configureStore, ThunkAction } from '@reduxjs/toolkit';
 import { Action } from 'redux';
-import { categoriesSlice } from './Categories/categoriesSlice';
 import { headerSlice } from './HeaderData/headerSlice';
-import { categoriesByIdSlice } from './Categories/categoriesByIdSlice';
 import { postsSlice } from './Posts/postsSlice';
 import { selectedEventSlice } from './SelectedEvent/selectedEventSlice';
 import { notificationsSlice } from './Notifications/notificationsSlice';
@@ -28,7 +26,7 @@ import {
   categoriesApi,
   footerApi,
   paymentApi,
-  adminBasketApi
+  adminBasketApi,
 } from './api';
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
 import { createWrapper } from 'next-redux-wrapper';
@@ -48,10 +46,10 @@ export const makeStore = () =>
       [paymentApi.reducerPath]: paymentApi.reducer,
       [notificationsSlice.name]: notificationsSlice.reducer,
       [selectedEventSlice.name]: selectedEventSlice.reducer,
-      [categoriesSlice.name]: categoriesSlice.reducer,
+
       [postsSlice.name]: postsSlice.reducer,
       [headerSlice.name]: headerSlice.reducer,
-      [categoriesByIdSlice.name]: categoriesByIdSlice.reducer,
+
       [postByIdSlice.name]: postByIdSlice.reducer,
       [modalSlice.name]: modalSlice.reducer,
       [geolocationSlice.name]: geolocationSlice.reducer,
@@ -77,7 +75,7 @@ export const makeStore = () =>
         cmsApi.middleware,
         paymentApi.middleware,
         landingApi.middleware,
-        adminBasketApi.middleware
+        adminBasketApi.middleware,
       ),
     devTools: process.env.NEXT_PUBLIC_MODE === 'dev',
   });

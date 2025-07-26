@@ -5,7 +5,6 @@ interface Props {
 }
 
 const TranslatableDescription = ({ description }: Props) => {
-  console.log(divideTextList(description));
   return (
     <div className="flex self-start w-full h-auto flex-col gap-y-6">
       <div className="relative w-fit h-auto flex items-baseline">

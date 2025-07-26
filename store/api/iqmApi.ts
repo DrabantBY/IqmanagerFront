@@ -3,7 +3,6 @@ import { HYDRATE } from 'next-redux-wrapper';
 import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
 import { CalendarDataType } from '../../components/Modal/OrderModal/Forms/TimeSelectionForm/TimeSelectionForm';
 import {
-  PaymentCallBackStatus,
   PaymentNotification,
   PaymentNotificationResponse,
 } from '../../components/Modal/PurchaseModal/model/types/payments';
@@ -13,10 +12,9 @@ import {
 } from '../../components/PAGES/Basket/BasketPageContainer';
 import { CardContentDataInterface } from '../../components/UI/PostCard/components/CardContent';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
-import { SortingOptions } from '../../pages/posts/[pid]/[page]';
 
 import { CurrencyEnum } from '../../utils/currency/getCurrencyIcon';
-import { Category } from '../Categories/categoriesSlice';
+import type { CategoriesType } from '@categories/types';
 import { IndividualPost } from '../Posts/postByIdSlice';
 import { Post } from '../Posts/postsSlice';
 import type { AnyAction } from 'redux';
@@ -127,7 +125,7 @@ export const iqmanagerApi = createApi({
       // providesTags: ['BasketOrders'],
     }),
     getPurchasedPhones: builder.query<PurchasedPhoneType[], string>({
-      query: (country) => {
+      query: () => {
         return {
           url: `/api/getPurchasedPhone`,
           credentials: 'include',
@@ -158,9 +156,11 @@ export const iqmanagerApi = createApi({
     getCalendarDataById: builder.query<CalendarDataType[], number>({
       query: (postId) => `/api/getCalendar?idPost=${postId}`,
     }),
-    getAllCategories: builder.query<Category[], { lg: LocalesEnum }>({
-      query: (args) => `/api/allCategory?lg=${args.lg}`,
-    }),
+    getAllCategories: builder.query<CategoriesType.Menu[], { lg: LocalesEnum }>(
+      {
+        query: (args) => `/api/allCategory?lg=${args.lg}`,
+      },
+    ),
 
     searchPosts: builder.query<
       { data: Post[]; numPosts: number; searchValue: string },
@@ -168,7 +168,7 @@ export const iqmanagerApi = createApi({
         searchEntry: string;
         page: number;
         quantity: number;
-        sortingType?: SortingOptions;
+        sortingType?: string;
         minPrice?: number;
         maxPrice?: number;
         minStars?: number;

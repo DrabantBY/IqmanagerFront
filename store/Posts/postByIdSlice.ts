@@ -3,7 +3,6 @@ import { HYDRATE } from 'next-redux-wrapper';
 import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
 import { CurrencyEnum } from '../../utils/currency/getCurrencyIcon';
-import { BreadcrumbEntry } from '../Categories/categoriesByIdSlice';
 import { AppThunk } from '../store';
 
 const initialState: PostByIdState = {
@@ -191,7 +190,7 @@ export interface IndividualPost {
   extra: ExtraType[];
   comments: CommentType[];
   conditions?: ConditionsType;
-  history?: BreadcrumbEntry[];
+  history?: [string, number][];
 }
 
 interface PostByIdState {

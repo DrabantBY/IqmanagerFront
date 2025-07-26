@@ -1,8 +1,8 @@
 import clsx from 'clsx';
 
-import React, { ReactNode } from 'react';
-import { BreadcrumbEntry } from '../../store/Categories/categoriesByIdSlice';
-import { formatData } from '../PAGES/Categories/Breadcrumb';
+import type { ReactNode } from 'react';
+
+import { formatData } from '../PAGES/SinglePost/Components/Breadcrumb';
 
 interface Props {
   breadcrumb?: ReactNode;
@@ -10,7 +10,7 @@ interface Props {
   subtitle?: string;
   bannerClassName?: string;
   className?: string;
-  categoryTree?: BreadcrumbEntry[];
+  categoryTree?: [string, number][];
   categoryTitle?: string;
 }
 const PageHeader = ({

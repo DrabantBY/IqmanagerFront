@@ -1,8 +1,3 @@
-import {
-  PostsPageOptionsType,
-  SortingOptions,
-} from '../../../../pages/posts/[pid]/[page]';
-
 import { useRouter } from 'next/router';
 
 import { Dispatch, SetStateAction, Fragment } from 'react';
@@ -12,9 +7,9 @@ import { ChevronDownIcon } from '@heroicons/react/outline';
 
 interface Props {
   setShowMobileMenu: Dispatch<SetStateAction<boolean>>;
-  sorting: SortingOptions | 'none';
+  sorting: string;
   linkForSorting: string;
-  pageOptions?: PostsPageOptionsType;
+  pageOptions?: Record<string, string | number>;
 }
 
 // export interface LinkType {
@@ -66,9 +61,7 @@ const Parameters = ({ sorting, linkForSorting }: Props) => {
       <Listbox
         value={sorting}
         onChange={(e) => {
-          const foundLink = links.find(
-            (link) => link.type === (e as SortingOptions),
-          );
+          const foundLink = links.find((link) => link.type === e);
           if (foundLink) {
             router.push(foundLink.link);
           }

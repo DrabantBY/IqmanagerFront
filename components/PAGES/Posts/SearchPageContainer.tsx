@@ -9,7 +9,6 @@ import ErrorContainer from '../../UI/Errors/ErrorContainer';
 import { SearchIcon } from '@heroicons/react/outline';
 
 import PageHeader from '../../UI/PageHeader';
-import { SortingOptions } from '../../../pages/posts/[pid]/[page]';
 
 export interface PostsState {
   postsList?: Post[];
@@ -17,7 +16,7 @@ export interface PostsState {
 }
 interface Props {
   pageOptions: {
-    sorting: SortingOptions | 'none';
+    sorting: string;
     currentPage: number;
     postsPerPage: number;
     searchValue: string;
@@ -44,8 +43,7 @@ const SearchPageContainer = ({ data, pageOptions }: Props) => {
   // ================================
 
   const linkForSubmit = useCallback(() => {
-    const url = `/search?value=${pageOptions.searchValue}&order=${pageOptions.sorting}&q=${pageOptions.postsPerPage}&p=0`;
-    return url;
+    return `/search?value=${pageOptions.searchValue}&order=${pageOptions.sorting}&q=${pageOptions.postsPerPage}&p=0`;
   }, [
     pageOptions.postsPerPage,
     pageOptions.searchValue,
@@ -53,14 +51,13 @@ const SearchPageContainer = ({ data, pageOptions }: Props) => {
   ])();
 
   const linkForPagination = useCallback(() => {
-    const url = `/search?value=${pageOptions.searchValue}&order=${
+    return `/search?value=${pageOptions.searchValue}&order=${
       pageOptions.sorting
     }&q=${pageOptions.postsPerPage}&p=page${
       pageOptions.minPrice ? `&minPrice=${pageOptions.minPrice}` : ''
     }${pageOptions.maxPrice ? `&maxPrice=${pageOptions.maxPrice}` : ''}${
       pageOptions.minStars ? `&minRating=${pageOptions.minStars}` : ''
     }`;
-    return url;
   }, [
     pageOptions.maxPrice,
     pageOptions.minPrice,
@@ -70,12 +67,11 @@ const SearchPageContainer = ({ data, pageOptions }: Props) => {
     pageOptions.sorting,
   ])();
   const linkForSorting = useCallback(() => {
-    const url = `/search?value=${pageOptions.searchValue}&q=${
+    return `/search?value=${pageOptions.searchValue}&q=${
       pageOptions.postsPerPage
     }&p=0${pageOptions.minPrice ? `&min=${pageOptions.minPrice}` : ''}${
       pageOptions.maxPrice ? `&max=${pageOptions.maxPrice}` : ''
     }${pageOptions.minStars ? `&stars=${pageOptions.minStars}` : ''}`;
-    return url;
   }, [
     pageOptions.maxPrice,
     pageOptions.minPrice,

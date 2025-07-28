@@ -73,7 +73,7 @@ export const FormikPhoneVerificationField = ({
 
       {values['codeSent'] ? null : (
         <SmsBtn
-          phone={values['phone']}
+          phone={encodeURIComponent(values['phone'])}
           callback={callback}
           isReset={isPasswordReset}
           isPerformer={isPerformer}
@@ -178,7 +178,7 @@ const RegistrationFormGeneral = () => {
         validationSchema={Yup.object().shape({
           phone: Yup.string()
             .required('Поле обязательно к заполнению')
-            .min(12, 'Формат номера России неверен'),
+            .length(12, 'Формат номера телефона неверен'),
           password: Yup.string()
             .min(8, 'Минимальная длина пароля - 8 символов')
             .required('Поле обязательно к заполнению'),

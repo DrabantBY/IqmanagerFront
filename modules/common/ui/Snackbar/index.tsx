@@ -22,11 +22,12 @@ export const Snackbar = ({
   const dialogRef = useRef<HTMLDialogElement | null>(null);
 
   useEffect(() => {
-    if (!destroy || !dialogRef.current) return;
+    if (!destroy) return;
 
-    dialogRef.current.showModal();
+    dialogRef.current?.showModal();
 
     const timer = setTimeout(() => {
+      dialogRef.current?.close();
       destroy();
     }, delay);
 

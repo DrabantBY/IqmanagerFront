@@ -7,3 +7,26 @@ export namespace BreadcrumbsType {
     links: { label: string; href: string }[];
   };
 }
+
+export namespace CommonType {
+  type InputMode =
+    | 'search'
+    | 'text'
+    | 'url'
+    | 'none'
+    | 'email'
+    | 'tel'
+    | 'numeric'
+    | 'decimal';
+
+  namespace Snackbar {
+    type Types = 'INFO' | 'WARNING' | 'ERROR' | 'SUCCESS';
+
+    type Props = {
+      message: string;
+      destroy?: () => void;
+      type?: Types;
+      delay?: number;
+    };
+  }
+}

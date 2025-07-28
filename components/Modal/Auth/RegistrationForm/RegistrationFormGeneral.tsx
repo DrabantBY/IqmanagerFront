@@ -1,27 +1,34 @@
-import clsx from 'clsx';
+import { useState, useCallback } from 'react';
+
 import { useFormikContext, Field, Formik, Form, FormikValues } from 'formik';
-import { useState } from 'react';
 import * as Yup from 'yup';
-import {
-  CLIENT_SERVER_BASE,
-  PERFORMER_SERVER_BASE,
-} from '../../../../consts/url';
-import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
-import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
-import { UserRole } from '../../../../store/HeaderData/headerSlice';
-import { toggleModalOn } from '../../../../store/Modal/modalSlice';
-import { addNotification } from '../../../../store/Notifications/notificationsSlice';
-import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
-import Button from '../../../UI/Buttons/Button';
-import { CloseIcon } from '../../../UI/Icons';
-import ModalHeader from '../../Components/ModalHeader';
-import ModalWrapper from '../../Components/ModalWrapper';
-import CustomFormikPasswordField from '../../Formik/Fields/CustomFormikPasswordField';
-import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
+
+import clsx from 'clsx';
+
+import { CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from 'consts/url';
+
+import { SmsBtn } from '@auth/components';
+
+import { useCancelFormAction } from 'hooks/useCancelAvatarDrawer';
+import { useDeviceDetect } from 'hooks/useDeviceDetect';
+
+import { useAppDispatch } from 'store/store';
+import { UserRole } from 'store/HeaderData/headerSlice';
+import { toggleModalOn } from 'store/Modal/modalSlice';
+import { addNotification } from 'store/Notifications/notificationsSlice';
+
 import PerformerRegistrationModalFooter from './PerformerRegistrationModalFooter';
 import RegistrationModalFooter from './RegistrationModalFooter';
-import { useAppDispatch } from '../../../../store/store';
+
+import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
+
+import CustomFormikPasswordField from '../../Formik/Fields/CustomFormikPasswordField';
+import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
 import AgreementCheckbox from '../../Formik/Fields/CustomFormikCheckbox';
+
+import ModalHeader from '../../Components/ModalHeader';
+import ModalWrapper from '../../Components/ModalWrapper';
+import { CloseIcon } from '../../../UI/Icons';
 
 interface RegistrationFormProps {
   isPerformer?: boolean;
@@ -45,70 +52,33 @@ export const FormikPhoneVerificationField = ({
 }: RegistrationFormProps) => {
   const { values, setFieldValue } = useFormikContext<RegistrationFormValues>();
 
-  const dispatch = useAppDispatch();
-  const codeSent = values['codeSent'];
-  const phone = values['phone'];
-
-  const BASE_URL = isPerformer ? PERFORMER_SERVER_BASE : CLIENT_SERVER_BASE;
-  const requestCode = async () => {
-    try {
-      const url = isPasswordReset
-        ? `${BASE_URL}/api/pswdResetCode?p=${encodeURIComponent(phone)}`
-        : `${BASE_URL}/api/getCode?p=${encodeURIComponent(phone)}`;
-
-      const res = await fetch(url);
-      if (res.ok) {
-        setFieldValue('codeSent', true);
-      } else {
-        if (res.status === 409) {
-          dispatch(
-            addNotification({
-              styles: 'ERROR',
-              message: 'Аккаунт с таким номером уже существует.',
-            }),
-          );
-        } else {
-          dispatch(
-            addNotification({
-              message: 'Ошибка',
-              styles: 'ERROR',
-            }),
-          );
-        }
-      }
-    } catch (error) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка',
-          styles: 'ERROR',
-        }),
-      );
-    }
-  };
+  const callback = useCallback(() => {
+    setFieldValue('codeSent', true);
+  }, []);
 
   return (
     <div className="animate-fadein inputWrapper mb-[18px]">
       <label className="inputLabel w-max">
-        {codeSent ? 'Введите код из смс' : 'Подтвердите номер телефона'}
+        {values['codeSent']
+          ? 'Введите код из смс'
+          : 'Подтвердите номер телефона'}
       </label>
-      {codeSent && (
+      {values['codeSent'] && (
         <Field
           type="text"
           name="verificationCode"
           className={clsx('inputModal', 'inputContainer', 'px-2 outline-none')}
         />
       )}
-      {!codeSent && (
-        <Button
-          style="FANCY"
-          type="button"
-          fullwidth
-          disabled={codeSent}
-          onClick={requestCode}
-          title="Запросить SMS"
+
+      {values['codeSent'] ? null : (
+        <SmsBtn
+          phone={values['phone']}
+          callback={callback}
+          isReset={isPasswordReset}
+          isPerformer={isPerformer}
         />
       )}
-      {/* </div> */}
     </div>
   );
 };
@@ -208,7 +178,7 @@ const RegistrationFormGeneral = () => {
         validationSchema={Yup.object().shape({
           phone: Yup.string()
             .required('Поле обязательно к заполнению')
-            .min(6, 'Формат номера неверен'),
+            .min(12, 'Формат номера России неверен'),
           password: Yup.string()
             .min(8, 'Минимальная длина пароля - 8 символов')
             .required('Поле обязательно к заполнению'),
@@ -301,12 +271,6 @@ const RegistrationFormGeneral = () => {
                       isPerformer={selectedRole === 'ROLE_PERFORMER'}
                     />
                   )}
-                {/* <Field
-                  component={CustomFormikCheckbox}
-                  label={`Я ознакомился(ась) с `}
-                  name={'policy'}
-                  href="/privacy-policy"
-                /> */}
                 <AgreementCheckbox
                   name="policy"
                   label="Ознакомлен(а) с"

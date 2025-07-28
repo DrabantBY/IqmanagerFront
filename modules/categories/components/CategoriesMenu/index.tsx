@@ -7,7 +7,6 @@ import { Fragment } from 'react';
 import { SideMenuShell } from '@common/ui';
 
 import ArrowDownSvg from '/public/assets/redesigned/categories/arrow-down.svg';
-import SidebarSvg from '/public/assets/redesigned/categories/sidebar.svg';
 
 import styles from './styles.module.scss';
 
@@ -32,7 +31,7 @@ export const CategoriesMenu = ({
             type="button"
             onClick={openMenu}
           >
-            <SidebarSvg width={25} height={25} />
+            Категории
           </button>
         )}
       >

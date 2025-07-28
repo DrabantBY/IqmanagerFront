@@ -46,10 +46,8 @@ export const makeStore = () =>
       [paymentApi.reducerPath]: paymentApi.reducer,
       [notificationsSlice.name]: notificationsSlice.reducer,
       [selectedEventSlice.name]: selectedEventSlice.reducer,
-
       [postsSlice.name]: postsSlice.reducer,
       [headerSlice.name]: headerSlice.reducer,
-
       [postByIdSlice.name]: postByIdSlice.reducer,
       [modalSlice.name]: modalSlice.reducer,
       [geolocationSlice.name]: geolocationSlice.reducer,
@@ -80,8 +78,6 @@ export const makeStore = () =>
     devTools: process.env.NEXT_PUBLIC_MODE === 'dev',
   });
 
-// Types
-// store.ts
 export type AppStore = ReturnType<typeof makeStore>;
 export type AppState = ReturnType<AppStore['getState']>;
 export type AppDispatch = AppStore['dispatch'];

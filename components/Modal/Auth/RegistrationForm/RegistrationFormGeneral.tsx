@@ -178,7 +178,7 @@ const RegistrationFormGeneral = () => {
         validationSchema={Yup.object().shape({
           phone: Yup.string()
             .required('Поле обязательно к заполнению')
-            .min(6, 'Формат номера неверен'),
+            .min(12, 'Формат номера России неверен'),
           password: Yup.string()
             .min(8, 'Минимальная длина пароля - 8 символов')
             .required('Поле обязательно к заполнению'),

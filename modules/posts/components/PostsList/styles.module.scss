@@ -1,12 +1,14 @@
 @use 'styles/variables' as vars;
 
 .postsList {
+  grid-column: 1 / -1;
   display: grid;
+  justify-items: center;
   gap: 10px;
   color: var(--clr-violet);
-  grid-column: 1 / -1;
 
   @media screen and (min-width: vars.$sm) {
+    justify-items: initial;
     grid-template-columns: repeat(2, 1fr);
 
     @media screen and (min-width: vars.$md) {

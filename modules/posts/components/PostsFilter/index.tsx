@@ -44,7 +44,7 @@ export const PostsFilter = ({
             <fieldset>
               <InputField
                 type="search"
-                inputmode="search"
+                inputMode="search"
                 name="search"
                 placeholder="Найти"
                 value={formValue.search}
@@ -88,7 +88,7 @@ export const PostsFilter = ({
 
               <InputField
                 type="number"
-                inputmode="number"
+                inputMode="numeric"
                 name="min"
                 placeholder="От"
                 value={formValue.min}
@@ -99,7 +99,7 @@ export const PostsFilter = ({
 
               <InputField
                 type="number"
-                inputmode="number"
+                inputMode="numeric"
                 name="max"
                 placeholder="До"
                 value={formValue.max}
@@ -130,7 +130,7 @@ export const PostsFilter = ({
         <fieldset>
           <InputField
             type="search"
-            inputmode="search"
+            inputMode="search"
             name="search"
             placeholder="Найти"
             value={formValue.search}
@@ -174,7 +174,7 @@ export const PostsFilter = ({
 
           <InputField
             type="number"
-            inputmode="number"
+            inputMode="numeric"
             name="min"
             placeholder="От"
             value={formValue.min}
@@ -185,7 +185,7 @@ export const PostsFilter = ({
 
           <InputField
             type="number"
-            inputmode="number"
+            inputMode="numeric"
             name="max"
             placeholder="До"
             value={formValue.max}

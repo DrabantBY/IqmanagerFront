@@ -372,12 +372,17 @@ select[multiple] option:hover {
   box-sizing: border-box;
   scrollbar-gutter: stable;
 
+  --clr-black: #000000;
   --clr-white: #ffffff;
   --clr-green: #b6e01e;
   --clr-blue: #0f18a7;
   --clr-violet: #92a2ff;
   --clr-cyan: #b2bdff;
   --clr-dark: #ebefff;
+
+  --clr-success: #27d6ab;
+  --clr-warning: #ffc107;
+  --clr-error: #f44336;
 }
 
 

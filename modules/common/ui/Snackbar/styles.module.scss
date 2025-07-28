@@ -1,0 +1,56 @@
+.snackbarDialog {
+  inset-inline-start: 100%;
+  inset-block-start: 100%;
+  transform: translate(0, 0);
+
+  background-color: transparent;
+
+  transition:
+    transform 0.2s,
+    display 0.2s,
+    overlay 0.2s;
+  transition-behavior: allow-discrete;
+
+  &[open] {
+    transform: translate(-110%, -120%);
+
+    @starting-style {
+      transform: translate(0, 0);
+    }
+  }
+
+  &::backdrop {
+    background-color: transparent;
+  }
+}
+
+.snackbarError,
+.snackbarSuccess,
+.snackbarWarning,
+.snackbarInfo {
+  inline-size: 320px;
+  font-size: 16px;
+  font-weight: 600;
+  padding-block: 32px;
+  padding-inline: 32px;
+  text-align: center;
+  text-wrap: balance;
+  border-radius: 6px;
+}
+
+.snackbarError {
+  background-color: var(--clr-error);
+}
+
+.snackbarSuccess {
+  background-color: var(--clr-success);
+}
+
+.snackbarWarning {
+  background-color: var(--clr-warning);
+}
+
+.snackbarInfo {
+  color: var(--clr-white);
+  background-color: var(--clr-black);
+}

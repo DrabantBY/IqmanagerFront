@@ -26,11 +26,8 @@ export const categoriesApi = createApi({
       },
     ),
 
-    getHomeCategories: builder.query<
-      CategoriesType.Menu[],
-      { lg: LocalesEnum }
-    >({
-      query: ({ lg }) => ({ url: `/api/?lg=${lg ?? 'ru'}` }),
+    getHomeCategories: builder.query<CategoriesType.Menu[], void>({
+      query: () => ({ url: `/api/` }),
     }),
   }),
 });

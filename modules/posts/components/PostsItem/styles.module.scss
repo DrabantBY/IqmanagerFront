@@ -48,18 +48,19 @@
 .postItemFigure {
   position: relative;
   inline-size: 100%;
-  block-size: 200px;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: 20px;
 
   @media screen and (min-width: vars.$xl) {
+    aspect-ratio: 3 / 2;
     grid-row: 1 / 6;
   }
 }
 
 .postItemImage {
   object-fit: cover;
-  object-position: center;
+  object-position: center top;
 }
 
 .postItemTitle {

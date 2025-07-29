@@ -1,8 +1,8 @@
 import type { CategoriesType } from '@categories/types';
 
-import Link from 'next/link';
+import { Fragment } from 'react';
 
-import { sortWords } from '@common/utils';
+import Link from 'next/link';
 
 import styles from './styles.module.scss';
 
@@ -26,19 +26,20 @@ export const CategoriesSubmenu = ({
       </h2>
 
       <ul className={styles.submenuList}>
-        {submenu
-          .toSorted((a, b) => sortWords(a.categoryNames, b.categoryNames))
-          .map(({ id, categoryNames, itsEnd }) => {
-            const href = itsEnd
-              ? { pathname: '/posts', query: { id } }
-              : `/categories${path}/${id}`;
+        {submenu.map(({ id, categoryNames, itsEnd }, index) => {
+          const href = itsEnd
+            ? { pathname: '/posts', query: { id }, hash: '#breadcrumbs' }
+            : `/categories${path}/${id}#breadcrumbs`;
 
-            return (
-              <li key={id}>
+          return (
+            <Fragment key={id}>
+              <li>
                 <Link href={href}>{categoryNames}</Link>
               </li>
-            );
-          })}
+              {index !== submenu.length - 1 ? <hr /> : null}
+            </Fragment>
+          );
+        })}
       </ul>
     </section>
   );

@@ -6,6 +6,7 @@ export interface FilterModerationPostsParams {
   performer?: string;
   region?: string;
   status?: boolean;
+  phone?: string;
   page: number;
   size: number;
 }

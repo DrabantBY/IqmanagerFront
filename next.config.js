@@ -12,10 +12,6 @@ module.exports = withMDX({
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'img.youtube.com',
-      },
-      {
-        protocol: 'https',
         hostname: 'iqmanager.org',
       },
       {
@@ -23,20 +19,16 @@ module.exports = withMDX({
         hostname: 'www.iqmanager.org',
       },
       {
-        protocol: 'http',
-        hostname: 'localhost',
-      },
-      {
-        protocol: 'http',
-        hostname: '87.242.107.81',
-      },
-      {
         protocol: 'https',
         hostname: 'rutube.ru',
       },
       {
+        protocol: 'https',
+        hostname: 'img.youtube.com',
+      },
+      {
         protocol: 'http',
-        hostname: '91.197.98.105',
+        hostname: 'localhost',
       },
     ],
   },

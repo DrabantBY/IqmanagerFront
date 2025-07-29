@@ -33,7 +33,7 @@
 
 .popularItemImage {
   object-fit: cover;
-  object-position: center;
+  object-position: center top;
 }
 
 .popularItemInfo {
@@ -160,8 +160,8 @@
   }
 
   @media screen and (min-width: vars.$lg) {
-    block-size: 22px;
     margin-block-start: 0;
+    padding-inline: 30px;
     align-self: start;
   }
 }

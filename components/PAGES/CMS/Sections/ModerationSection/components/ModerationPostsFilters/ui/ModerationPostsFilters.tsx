@@ -65,6 +65,8 @@ function ModerationPostsFilters({ page, rowsPerPage }: Props) {
         { value: false, label: 'Не заблокирован' },
       ],
     },
+
+    { id: 9, name: 'phone', label: 'Номер телефона', type: 'text' },
   ];
 
   const [filterValues, setFilterValues] = useState({
@@ -76,6 +78,7 @@ function ModerationPostsFilters({ page, rowsPerPage }: Props) {
     region: '',
     status: '',
     blocked: '',
+    phone: '',
   });
 
   const validationSchema = {
@@ -87,6 +90,7 @@ function ModerationPostsFilters({ page, rowsPerPage }: Props) {
     region: Yup.string(),
     status: Yup.string(),
     blocked: Yup.boolean(),
+    phone: Yup.string(),
   };
 
   const loadFilteredUsers = useCallback(
@@ -125,6 +129,7 @@ function ModerationPostsFilters({ page, rowsPerPage }: Props) {
       region: '',
       status: '',
       blocked: '',
+      phone: '',
     });
   }, [dispatch, setFilterValues]);
 

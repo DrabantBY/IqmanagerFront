@@ -53,7 +53,7 @@ const SubcategoriesPage = ({
       </Head>
 
       <div className={`${styles.categoryShell} __container`}>
-        <CategoriesMenu menu={menu} activeId={activeId} mobile={isMobile} />
+        <CategoriesMenu menu={menu} activeId={activeId} />
         <div>
           <div className={styles.categoryHeader}>
             <Breadcrumbs links={breadcrumbs.links} mobile={isMobile} />

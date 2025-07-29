@@ -1,10 +1,15 @@
 @use 'styles/variables' as vars;
 
 .menuSection {
+  display: none;
   font-weight: 500;
   margin-inline-start: -45px;
   inline-size: 270px;
   color: var(--clr-blue);
+
+  @media screen and (min-width: vars.$md) {
+    display: block;
+  }
 }
 
 .menuTitle {
@@ -51,16 +56,5 @@
 
   svg {
     transform: rotate(-90deg);
-  }
-}
-
-.menuOpenBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--clr-blue);
-
-  &:hover {
-    color: var(--clr-violet);
   }
 }

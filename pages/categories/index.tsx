@@ -3,8 +3,6 @@ import type { CategoriesType } from '@categories/types';
 
 import Head from 'next/head';
 
-import { useResizeObserver } from '@common/hooks';
-
 import { CategoriesMenu, PopularCategories } from '@categories/components';
 import { CategoriesService } from '@categories/services';
 
@@ -30,8 +28,6 @@ const CategoriesPage = ({
   menu,
   popular,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const isMobile = useResizeObserver();
-
   return (
     <>
       <Head>
@@ -39,7 +35,7 @@ const CategoriesPage = ({
       </Head>
 
       <div className={`${styles.categoryShell} __container`}>
-        <CategoriesMenu menu={menu} mobile={isMobile} />
+        <CategoriesMenu menu={menu} />
         <PopularCategories categories={popular} />
       </div>
     </>

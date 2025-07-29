@@ -1,3 +1,7 @@
+import type { CategoriesType } from '@categories/types';
+
+import { Fragment } from 'react';
+
 import Link from 'next/link';
 
 import { SideMenuShell } from '@common/ui';
@@ -8,9 +12,10 @@ import styles from './styles.module.scss';
 
 type MobileMenuPropsType = {
   handler: () => void;
+  menu: CategoriesType.Menu[];
 };
 
-export const MobileMenu = ({ handler }: MobileMenuPropsType) => {
+export const MobileMenu = ({ handler, menu }: MobileMenuPropsType) => {
   return (
     <SideMenuShell
       title="Меню"
@@ -25,10 +30,20 @@ export const MobileMenu = ({ handler }: MobileMenuPropsType) => {
           <nav>
             <ul className={styles.menuList}>
               <li onClick={closeMenu}>
-                <Link href="/categories">Каталог</Link>
+                <Link href="/categories">Популярно сейчас</Link>
               </li>
-
               <hr />
+              {menu.map(({ id, categoryNames }) => (
+                <Fragment key={id}>
+                  <li onClick={closeMenu}>
+                    <Link href={`/categories/${id}#breadcrumbs`}>
+                      {categoryNames}
+                    </Link>
+                  </li>
+                  <hr />
+                </Fragment>
+              ))}
+
               <li onClick={closeMenu}>
                 <Link href="/project-history">О нас</Link>
               </li>

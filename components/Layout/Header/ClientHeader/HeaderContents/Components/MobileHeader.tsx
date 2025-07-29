@@ -1,5 +1,3 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
@@ -7,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { useAvatarDrawerActions } from '../../../../AvatarDropdown/model/slice/avatarDrawerSlice';
 
 import { MobileMenu } from '@common/ui';
+import { useGetHomeCategoriesQuery } from 'store/api/categoriesApi';
 
 const DynamicRightMenuButtons = dynamic(() => import('./RightMenuButtons'), {
   ssr: false,
@@ -15,6 +14,8 @@ const DynamicRightMenuButtons = dynamic(() => import('./RightMenuButtons'), {
 const MobileHeader = () => {
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
+  const { data } = useGetHomeCategoriesQuery();
+
   const handleRequest = () => {
     setDrawerChildren('REQUEST');
     setIsDrawerOpen(true);
@@ -22,7 +23,7 @@ const MobileHeader = () => {
 
   return (
     <div className="flex gap-[20px] justify-between items-start w-full h-full md:hidden bg-white z-50 pt-[20px] font-semibold font-interTight">
-      <MobileMenu handler={handleRequest} />
+      <MobileMenu handler={handleRequest} menu={data ?? []} />
 
       <Link
         href="/"

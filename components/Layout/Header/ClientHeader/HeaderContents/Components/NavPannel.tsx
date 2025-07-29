@@ -10,6 +10,7 @@ import { toggleModalOn } from '../../../../../../store/Modal/modalSlice';
 import OrganizationPhone from './OrganizationPhone';
 import dynamic from 'next/dynamic';
 import { adminRoles } from '../../../../../../consts/adminRoles';
+import type { MouseEvent } from 'react';
 
 const DynamicRightMenuButtons = dynamic(() => import('./RightMenuButtons'), {
   ssr: false,
@@ -26,7 +27,7 @@ const NavPannel = () => {
     Array.isArray(userRole) &&
     userRole.some((role) => adminRoles.includes(role));
 
-  const handleRequest = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleRequest = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     if (isMobile) {
       setDrawerChildren('REQUEST');
@@ -48,7 +49,7 @@ const NavPannel = () => {
           'cursor-pointer transition-all duration-200 hover:text-iqAccentColor',
         )}
       >
-        Каталог
+        Катeгории
       </Link>
 
       <Link

@@ -1,5 +1,7 @@
 import type { CategoriesType } from '@categories/types';
 
+import { Fragment } from 'react';
+
 import Link from 'next/link';
 
 import styles from './styles.module.scss';
@@ -30,12 +32,12 @@ export const CategoriesSubmenu = ({
             : `/categories${path}/${id}#breadcrumbs`;
 
           return (
-            <>
-              <li key={id}>
+            <Fragment key={id}>
+              <li>
                 <Link href={href}>{categoryNames}</Link>
               </li>
               {index !== submenu.length - 1 ? <hr /> : null}
-            </>
+            </Fragment>
           );
         })}
       </ul>

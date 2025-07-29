@@ -53,7 +53,9 @@ export const CategoriesMenu = ({
               return (
                 <Fragment key={id}>
                   <li className={className} onClick={closeMenu}>
-                    <Link href={`/categories/${id}`}>{categoryNames}</Link>
+                    <Link href={`/categories/${id}#breadcrumbs`}>
+                      {categoryNames}
+                    </Link>
                   </li>
                   {index === menu.length - 1 ? null : <hr />}
                 </Fragment>
@@ -85,7 +87,7 @@ export const CategoriesMenu = ({
           return (
             <Fragment key={id}>
               <li className={className}>
-                <Link href={`/categories/${id}`}>
+                <Link href={`/categories/${id}#breadcrumbs`}>
                   {categoryNames} <ArrowDownSvg />
                 </Link>
               </li>

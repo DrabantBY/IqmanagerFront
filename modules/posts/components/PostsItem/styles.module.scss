@@ -48,7 +48,7 @@
 .postItemFigure {
   position: relative;
   inline-size: 100%;
-  block-size: 200px;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: 20px;
 
@@ -59,7 +59,7 @@
 
 .postItemImage {
   object-fit: cover;
-  object-position: center;
+  object-position: center top;
 }
 
 .postItemTitle {

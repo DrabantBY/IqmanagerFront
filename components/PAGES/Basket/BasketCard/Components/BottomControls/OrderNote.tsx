@@ -1,7 +1,7 @@
 import React from 'react';
 import { PostTypes } from '../../../../../../store/Posts/postByIdSlice';
 import { IBasketItem, OrderStatusEnum } from '../../../BasketPageContainer';
-import CountdownTimer from './CountdownTimer';
+import { Clock } from './Clock';
 
 const OrderNote = ({ basketItem }: { basketItem: IBasketItem }) => {
   switch (basketItem.status) {
@@ -64,7 +64,7 @@ const OrderNote = ({ basketItem }: { basketItem: IBasketItem }) => {
             <>
               <div className="mt-3 smallText">До отмены заказа осталось:</div>
               <div className="w-fit mx-auto">
-                <CountdownTimer basketItem={basketItem} />
+                <Clock id={basketItem.id} status={basketItem.status} />
               </div>
             </>
           )}
@@ -78,7 +78,7 @@ const OrderNote = ({ basketItem }: { basketItem: IBasketItem }) => {
             <>
               <div className="mt-3">До отмены заказа осталось:</div>
               <div className="w-fit mx-auto">
-                <CountdownTimer basketItem={basketItem} />
+                <Clock id={basketItem.id} status={basketItem.status} />
               </div>
             </>
           )}
@@ -92,7 +92,7 @@ const OrderNote = ({ basketItem }: { basketItem: IBasketItem }) => {
             <>
               <div className="mt-3">До отмены заказа осталось:</div>
               <div className="w-fit mx-auto">
-                <CountdownTimer basketItem={basketItem} />
+                <Clock id={basketItem.id} status={basketItem.status} />
               </div>
             </>
           )}

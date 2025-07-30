@@ -1,7 +1,7 @@
 import { CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from 'consts/url';
 
 export class AuthApiService {
-  static async fetchSmsSignCode(
+  static getSmsSignCode(
     phone: string | number,
     isPerformer: boolean,
   ): Promise<Response> {
@@ -10,7 +10,7 @@ export class AuthApiService {
     return fetch(`${baseUrl}/api/getCode?p=${phone}`);
   }
 
-  static async fetchSmsResetCode(
+  static getSmsResetCode(
     phone: string | number,
     isPerformer: boolean,
   ): Promise<Response> {

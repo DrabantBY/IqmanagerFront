@@ -22,7 +22,8 @@
       "@common/*": ["./modules/common/*"],
       "@categories/*": ["./modules/categories/*"],
       "@posts/*": ["./modules/posts/*"],
-      "@auth/*": ["./modules/auth/*"]
+      "@auth/*": ["./modules/auth/*"],
+      "@orders/*": ["./modules/orders/*"]
     }
   },
 

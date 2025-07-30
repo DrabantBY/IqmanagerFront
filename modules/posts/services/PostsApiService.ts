@@ -3,10 +3,9 @@ import type { PostsType } from '@posts/types';
 import { CLIENT_SERVER_BASE } from 'consts/url';
 
 import { QUANTITY, CITY, COUNTRY, REGION } from '@common/const';
-import { BreadcrumbsApiService } from '@common/services';
 
-export class PostsApiService extends BreadcrumbsApiService {
-  static async fetchPosts(
+export class PostsApiService {
+  static async getPosts(
     params: PostsType.QueryParams,
   ): Promise<PostsType.List> {
     const queryParams = { ...params };

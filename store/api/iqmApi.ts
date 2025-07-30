@@ -244,19 +244,6 @@ export const iqmanagerApi = createApi({
         body: data,
       }),
     }),
-    deleteOrderByBasketItemId: builder.mutation<
-      string,
-      { data: number[]; autoReject?: boolean }
-    >({
-      query: ({ data, autoReject }) => ({
-        url: '/api/delElOr',
-        method: 'DELETE',
-        params: autoReject ? { autoReject } : undefined,
-        body: data,
-        responseHandler: (res) => res.text(),
-      }),
-      // invalidatesTags: ['BasketOrders'],
-    }),
   }),
 });
 
@@ -274,9 +261,7 @@ export const {
   useGetUserDataQuery,
   useGetPurchasedPhonesQuery,
   useGetOrderByTransactionIdQuery,
-  // useRequestRefundQuery,
   useAddPaymentMutation,
-  useDeleteOrderByBasketItemIdMutation,
 } = iqmanagerApi;
 
 export type CountryType = {

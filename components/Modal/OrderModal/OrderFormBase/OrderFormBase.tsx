@@ -1,11 +1,6 @@
-import {
-  FC,
-  useEffect,
-  useState,
-  useMemo,
-} from 'react'; 
+import { FC, useMemo } from 'react';
 import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
-import { SerializedError }    from '@reduxjs/toolkit';
+import { SerializedError } from '@reduxjs/toolkit';
 import ErrorContainer from 'components/UI/Errors/ErrorContainer';
 import { LoaderSmall } from 'components/UI/Loaders/LoaderSmall';
 import FormikStepComponent from 'components/Modal/Formik/FormikStepComponent';
@@ -33,14 +28,6 @@ export const OrderFormBase: FC<OrderFormBaseProps> = ({
   fullWidth = false,
   postError,
 }) => {
-  const [wait, setWait] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setWait(false), 400);
-    return () => clearTimeout(timer);
-  }, []);
-
-
   const initialValues = useMemo<OrderFormValuesType>(
     () => ({
       postId: postData.id,
@@ -52,30 +39,34 @@ export const OrderFormBase: FC<OrderFormBaseProps> = ({
   if (postError)
     return <ErrorContainer title="Не удалось загрузить информацию о событии" />;
 
-  if (!postData || !calendarData || wait)
-    return <LoaderSmall />;
+  if (!postData || !calendarData) return <LoaderSmall />;
 
   return (
-    <div className={clsx({ 'w-full': fullWidth }, 'flex flex-col gap-y-2 items-center')}>
+    <div
+      className={clsx(
+        { 'w-full': fullWidth },
+        'flex flex-col gap-y-2 items-center',
+      )}
+    >
       <div className="boldText mb-6">{postData.name}</div>
 
-      <FormikStepper 
-        initialValues={initialValues} 
-        onSubmit={onSubmit} 
+      <FormikStepper
+        initialValues={initialValues}
+        onSubmit={onSubmit}
         enableReinitialize={true}
       >
         {steps.map((step) => (
           <FormikStepComponent
-          component={step.component}
-          stepHeader={step.header}
-          validationSchema={step.validationSchema}
-          key={`orderModal-step-${step.step}`}
-        />
+            component={step.component}
+            stepHeader={step.header}
+            validationSchema={step.validationSchema}
+            key={`orderModal-step-${step.step}`}
+          />
         ))}
       </FormikStepper>
     </div>
   );
-}
+};
 
 const initialFields = {
   date: {
@@ -117,4 +108,4 @@ export type FormStepsType = (
       component: JSX.Element;
       validationSchema?: undefined;
     }
-)[]
+)[];

@@ -1,12 +1,16 @@
 import { memo, useEffect, useState } from 'react';
 
-import { formatClock } from '@common/utils';
+import { CLOCK_TIME } from '@common/const';
 import { OrdersService } from '@orders/services';
+import { useCallbackRef } from '@common/hooks';
+import { formatClock } from '@common/utils';
 
 import { useAppDispatch } from 'store/store';
 import { incrementBasketToggle } from 'store/HeaderData/headerSlice';
 
 import { OrderStatusEnum } from '../../../BasketPageContainer';
+
+import styles from './styles.module.scss';
 
 export const Clock = memo(
   ({ id, status }: { id: number; status: OrderStatusEnum }) => {
@@ -16,19 +20,20 @@ export const Clock = memo(
       status === OrderStatusEnum.WAITING_PERFORMER ||
         status === OrderStatusEnum.WAITING_PAYMENT ||
         status === OrderStatusEnum.ADVANCE_PAID
-        ? 60000
+        ? CLOCK_TIME
         : 0,
     );
 
-    const deleteOrder = async () => {
+    const deleteOrder = useCallbackRef(async () => {
       const res = await OrdersService.deleteList([id]);
 
       if (res.ok) {
         dispatch(incrementBasketToggle());
+        return;
       }
 
       console.error(res.status, res.statusText);
-    };
+    });
 
     useEffect(() => {
       const timer = setInterval(() => {
@@ -43,10 +48,13 @@ export const Clock = memo(
     useEffect(() => {
       if (time === 0) {
         deleteOrder();
-        return;
       }
     }, [deleteOrder, time]);
 
-    return <p>{time === 0 ? 'Время истекло' : formatClock(new Date(time))}</p>;
+    return (
+      <p className={styles.clock}>
+        {time === 0 ? 'Время истекло' : formatClock(new Date(time))}
+      </p>
+    );
   },
 );

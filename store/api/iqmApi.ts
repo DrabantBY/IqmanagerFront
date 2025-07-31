@@ -96,7 +96,7 @@ export const iqmanagerApi = createApi({
       query: (args) => {
         const { ids, orderStatuses, page = 0, size = 10 } = args;
 
-        const url = `/api/basket?page=${page}&size=${size}${
+        const url = `/api/basket?$idArr=${ids}&page=${page}&size=${size}${
           orderStatuses && orderStatuses.length > 0
             ? `&filter=${orderStatuses.join(',')}`
             : ''
@@ -106,7 +106,7 @@ export const iqmanagerApi = createApi({
           return {
             url,
             credentials: 'include',
-            body: ids,
+            // body: ids,
             method: 'GET',
             headers: {
               'Content-Type': 'application/json',

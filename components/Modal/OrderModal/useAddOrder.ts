@@ -85,7 +85,6 @@ export const useAddOrder = () => {
       }
 
       if (idToAdd !== null) {
-        console.log('idToAdd', idToAdd);
         dispatch(addBasketId(idToAdd));
         if (saveToLS) addLSOrderElement(idToAdd);
         handleSuccessUI();

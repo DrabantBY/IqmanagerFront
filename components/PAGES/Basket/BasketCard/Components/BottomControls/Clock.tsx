@@ -12,49 +12,54 @@ import { OrderStatusEnum } from '../../../BasketPageContainer';
 
 import styles from './styles.module.scss';
 
-export const Clock = memo(
-  ({ id, status }: { id: number; status: OrderStatusEnum }) => {
-    const dispatch = useAppDispatch();
+type ClockPropsType = {
+  id: number;
+  status: OrderStatusEnum;
+  dateReject?: number;
+};
 
-    const [time, setTime] = useState(
-      status === OrderStatusEnum.WAITING_PERFORMER ||
-        status === OrderStatusEnum.WAITING_PAYMENT ||
-        status === OrderStatusEnum.ADVANCE_PAID
-        ? CLOCK_TIME
-        : 0,
-    );
+export const Clock = memo(({ id, status, dateReject }: ClockPropsType) => {
+  const dispatch = useAppDispatch();
+  const duration = dateReject ? dateReject - Date.now() : CLOCK_TIME;
 
-    const deleteOrder = useCallbackRef(async () => {
-      const res = await OrdersService.deleteList([id]);
+  const [time, setTime] = useState(
+    status === OrderStatusEnum.WAITING_PERFORMER ||
+      status === OrderStatusEnum.WAITING_PAYMENT ||
+      status === OrderStatusEnum.ADVANCE_PAID
+      ? Math.max(0, duration)
+      : 0,
+  );
 
-      if (res.ok) {
-        dispatch(incrementBasketToggle());
-        return;
-      }
+  const deleteOrder = useCallbackRef(async () => {
+    const res = await OrdersService.deleteList([id]);
 
-      console.error(res.status, res.statusText);
-    });
+    if (res.ok) {
+      dispatch(incrementBasketToggle());
+      return;
+    }
 
-    useEffect(() => {
-      const timer = setInterval(() => {
-        setTime((prevTime) => prevTime - 1000);
-      }, 1000);
+    console.error(res.status, res.statusText);
+  });
 
-      return () => {
-        clearInterval(timer);
-      };
-    }, []);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTime((prevTime) => prevTime - 1000);
+    }, 1000);
 
-    useEffect(() => {
-      if (time === 0) {
-        deleteOrder();
-      }
-    }, [deleteOrder, time]);
+    return () => {
+      clearInterval(timer);
+    };
+  }, []);
 
-    return (
-      <p className={styles.clock}>
-        {time === 0 ? 'Время истекло' : formatClock(new Date(time))}
-      </p>
-    );
-  },
-);
+  useEffect(() => {
+    if (time === 0) {
+      deleteOrder();
+    }
+  }, [deleteOrder, time]);
+
+  return (
+    <p className={styles.clock}>
+      {time === 0 ? 'Время истекло' : formatClock(new Date(time))}
+    </p>
+  );
+});

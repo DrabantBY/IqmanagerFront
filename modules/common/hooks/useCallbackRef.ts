@@ -1,9 +1,9 @@
 import { useRef, useInsertionEffect, useCallback } from 'react';
 
-export const useCallbackRef = <T extends (...args: unknown[]) => any>(
+export const useCallbackRef = <T extends (...args: unknown[]) => unknown>(
   fn: T,
 ) => {
-  const fnRef = useRef(fn);
+  const fnRef = useRef<T>(fn);
 
   useInsertionEffect(() => {
     fnRef.current = fn;

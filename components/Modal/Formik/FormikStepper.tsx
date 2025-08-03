@@ -1,13 +1,17 @@
 import clsx from 'clsx';
 import { Children, ReactElement, useCallback, useState } from 'react';
 import { Form, Formik, FormikConfig, FormikValues } from 'formik';
+
+import { Snackbar } from '@common/ui';
+import { useResizeObserver } from '@common/hooks';
+
 import Button from '../../UI/Buttons/Button';
 import ModalFooter from '../Components/ModalFooter';
 import FormProgressBar from './FormProgressBar';
 import { AppState, useAppDispatch, useAppSelector } from 'store/store';
 import { toggleModalOn } from 'store/Modal/modalSlice';
 
-import { Snackbar } from '@common/ui';
+import { useAvatarDrawerActions } from '../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 
 type FormikStepperProps = FormikConfig<FormikValues> & {
   resetToFirstStep?: boolean;
@@ -19,20 +23,28 @@ export function FormikStepper({
   resetToFirstStep,
   ...props
 }: FormikStepperProps) {
+  const dispatch = useAppDispatch();
   const isLoggedIn = useAppSelector(
     (state: AppState) => state.header.isLoggedIn,
   );
+  const mobile = useResizeObserver();
 
-  const dispatch = useAppDispatch();
+  const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
   const [step, setStep] = useState(0);
 
   const [isSnackbarOpen, setIsSnackbarOpen] = useState(false);
 
   const snackbarCallback = useCallback(() => {
-    dispatch(toggleModalOn('REGISTER'));
+    if (mobile) {
+      setIsDrawerOpen(true);
+      setDrawerChildren('REGISTER');
+    } else {
+      dispatch(toggleModalOn('REGISTER'));
+    }
+
     setIsSnackbarOpen(false);
-  }, []);
+  }, [mobile]);
 
   const childrenArray = Children.toArray(children) as ReactElement[];
   const currentChild = childrenArray[step];

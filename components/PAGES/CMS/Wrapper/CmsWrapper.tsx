@@ -62,64 +62,49 @@ const ServeysSection = dynamic(
   () => import('../Sections/ServeysSection/SurveysSection'),
 );
 
+const PopularAdminSection = dynamic(
+  () => import('@admin/components/PopularAdminSection'),
+);
+
+const Sections = {
+  [CmsSectionsEnum.CATEGORIES]: <CMSCategoriesContainer />,
+  [CmsSectionsEnum.TEMPLATES]: <TemplatesSection />,
+  [CmsSectionsEnum.REQUESTS]: <RequestsSection />,
+  [CmsSectionsEnum.CONTRACTS]: <ContractsSection />,
+  [CmsSectionsEnum.USERS_LIST]: <UsersSection />,
+  [CmsSectionsEnum.PROMOS]: <PromoSection />,
+  [CmsSectionsEnum.BANNERS]: <BannersSection />,
+  [CmsSectionsEnum.CLIENT_PAYMENTS]: <ClientPaymentsSection />,
+  [CmsSectionsEnum.PAYMENTS_TO_PERFORMERS]: <PerformerPaymentsSection />,
+  [CmsSectionsEnum.ORDERS]: <OrdersSection />,
+  [CmsSectionsEnum.RIGHTS_MANAGEMENT]: <AdminRulesSection />,
+  [CmsSectionsEnum.MODERATION]: <ModerationSection />,
+  [CmsSectionsEnum.REGIONS]: <RegionsSection />,
+  [CmsSectionsEnum.POSTS_SEO]: <SEOSection />,
+  [CmsSectionsEnum.SURVEYS]: <ServeysSection />,
+  [CmsSectionsEnum.POPULAR]: <PopularAdminSection />,
+};
+
 const CmsWrapper = () => {
   const theme = useTheme();
-  const cmsCurrentSection = useSelector(
-    (state: AppState) => state.CMS.currentSection,
+  const { currentSection, drawerOpen } = useSelector(
+    (state: AppState) => state.CMS,
   );
-  const open = useSelector((state: AppState) => state.CMS.drawerOpen);
 
   const dispatch = useDispatch();
 
   const toggleDrawer = () => {
-    if (open) {
+    if (drawerOpen) {
       dispatch(closeDrawer());
     } else {
       dispatch(openDrawer());
     }
   };
 
-  const currentSection = (() => {
-    switch (cmsCurrentSection) {
-      case CmsSectionsEnum.CATEGORIES:
-        return <CMSCategoriesContainer />;
-      case CmsSectionsEnum.TEMPLATES:
-        return <TemplatesSection />;
-      case CmsSectionsEnum.REQUESTS:
-        return <RequestsSection />;
-      case CmsSectionsEnum.CONTRACTS:
-        return <ContractsSection />;
-      case CmsSectionsEnum.USERS_LIST:
-        return <UsersSection />;
-      case CmsSectionsEnum.PROMOS:
-        return <PromoSection />;
-      case CmsSectionsEnum.BANNERS:
-        return <BannersSection />;
-      case CmsSectionsEnum.CLIENT_PAYMENTS:
-        return <ClientPaymentsSection />;
-      case CmsSectionsEnum.PAYMENTS_TO_PERFORMERS:
-        return <PerformerPaymentsSection />;
-      case CmsSectionsEnum.ORDERS:
-        return <OrdersSection />;
-      case CmsSectionsEnum.RIGHTS_MANAGEMENT:
-        return <AdminRulesSection />;
-      case CmsSectionsEnum.MODERATION:
-        return <ModerationSection />;
-      case CmsSectionsEnum.REGIONS:
-        return <RegionsSection />;
-      case CmsSectionsEnum.POSTS_SEO:
-        return <SEOSection />;
-      case CmsSectionsEnum.SURVEYS:
-        return <ServeysSection />;
-      default:
-        return <></>;
-    }
-  })();
-
   return (
     <Box sx={{ display: 'flex', width: '100%' }}>
       <CssBaseline />
-      <AppBar position="fixed" open={open}>
+      <AppBar position="fixed" open={drawerOpen}>
         <Toolbar color="white" sx={{ justifyContent: 'space-between' }}>
           <Box sx={{ display: 'flex', alignItems: 'center' }}>
             <IconButton
@@ -127,12 +112,12 @@ const CmsWrapper = () => {
               onClick={toggleDrawer}
               color="inherit"
               edge="start"
-              sx={{ mr: 2, ...(open && { display: 'none' }) }}
+              sx={{ mr: 2, display: drawerOpen ? 'none' : 'initial' }}
             >
               <MenuIcon />
             </IconButton>
             <Typography variant="h6" noWrap component="div">
-              {cmsCurrentSection}
+              {currentSection}
             </Typography>
           </Box>
           <AvatarDropdown />
@@ -140,9 +125,9 @@ const CmsWrapper = () => {
       </AppBar>
       <CmsDrawer theme={theme} drawerWidth={drawerWidth} />
 
-      <Main open={open} style={{ height: '100%', width: '100%' }}>
+      <Main open={drawerOpen} style={{ height: '100%', width: '100%' }}>
         <DrawerHeader />
-        {currentSection}
+        {currentSection ? Sections[currentSection] : null}
       </Main>
     </Box>
   );

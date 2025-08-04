@@ -23,6 +23,7 @@
       "@categories/*": ["./modules/categories/*"],
       "@posts/*": ["./modules/posts/*"],
       "@auth/*": ["./modules/auth/*"],
+      "@admin/*": ["./modules/admin/*"],
       "@orders/*": ["./modules/orders/*"]
     }
   },

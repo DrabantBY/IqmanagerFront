@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import Drawer from '@mui/material/Drawer';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
@@ -9,11 +9,10 @@ import {
   setCurrentCMSSection,
 } from '../../../../store/CMS/cmsSlice';
 import { useDispatch, useSelector } from 'react-redux';
-import { useRouter } from 'next/router';
 import List from '@mui/material/List';
 import Divider from '@mui/material/Divider';
 import { CmsSectionsEnum } from '../../../../store/CMS/cmsSectionsEnum';
-import { IconButton, ListItemButton, Theme } from '@mui/material';
+import { IconButton, ListItem, ListItemButton, Theme } from '@mui/material';
 import DrawerHeader from './DrawerHeader';
 import { AppState } from '../../../../store/store';
 import { mapRoleToAdminSections } from './utils/mapAdminRole';
@@ -27,11 +26,13 @@ const CmsDrawer = ({ drawerWidth, theme }: Props) => {
   // const theme = useTheme();
 
   const dispatch = useDispatch();
-  const router = useRouter();
-  const cmsState = useSelector((state: AppState) => state.CMS);
-  const open = cmsState.drawerOpen;
+
+  const { currentSection, drawerOpen } = useSelector(
+    (state: AppState) => state.CMS,
+  );
 
   const adminRoles = useSelector((state: AppState) => state.header.data.role);
+
   const availableSections = useMemo(
     () => mapRoleToAdminSections(adminRoles as AdminRoles[]),
     [adminRoles],
@@ -57,7 +58,7 @@ const CmsDrawer = ({ drawerWidth, theme }: Props) => {
       }}
       variant="persistent"
       anchor="left"
-      open={open}
+      open={drawerOpen}
     >
       <DrawerHeader>
         <IconButton onClick={handleDrawerClose}>
@@ -72,25 +73,18 @@ const CmsDrawer = ({ drawerWidth, theme }: Props) => {
       <List>
         {availableSections.map((section: CmsSectionsEnum) => (
           <ListItemButton
-            selected={cmsState.currentSection === section}
+            selected={currentSection === section}
             key={section}
             onClick={() => {
-              dispatch(setCurrentCMSSection({ section: section }));
+              dispatch(setCurrentCMSSection({ section }));
             }}
           >
             <ListItemText primary={section} />
           </ListItemButton>
         ))}
-      </List>
-      <Divider />
-      <List>
-        <ListItemButton
-          onClick={() => {
-            router.push('/');
-          }}
-          sx={{ backgroundColor: '#0f0f0f', color: '#fff' }}
-        >
-          <ListItemText primary={'Главная'} />
+
+        <ListItemButton component="a" href="/">
+          На главную
         </ListItemButton>
       </List>
     </Drawer>

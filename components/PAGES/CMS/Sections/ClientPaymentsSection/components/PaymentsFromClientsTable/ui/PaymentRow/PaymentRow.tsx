@@ -16,6 +16,7 @@ function PaymentRow({ payment }: ClientPaymentRowPropsI) {
   return (
     <>
       <TableCell>{payment.orderId ?? ''}</TableCell>
+      <TableCell>{payment.transactionId ?? ''}</TableCell>
       <TableCell>{payment.orderName ?? ''}</TableCell>
       <TableCell>{payment.fullNameClient ?? ''}</TableCell>
       <TableCell>{payment.emailClient ?? ''}</TableCell>

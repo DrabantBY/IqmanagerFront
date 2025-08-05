@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import LogosGrid from 'components/UI/LogosGrid/LogosGrid';
+import { LogosGrid } from 'components/UI/LogosGrid/LogosGrid';
 import { CLIENTS } from 'consts/clients';
 
 const Clients = () => {

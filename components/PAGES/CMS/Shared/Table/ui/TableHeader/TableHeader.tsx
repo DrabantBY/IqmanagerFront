@@ -13,7 +13,7 @@ const TableHeaderCustomComponent: React.FC<
         {headers.map((header, index) => (
           <TableCell
             className="font-bold"
-            key={header.id}
+            key={index}
             align={index > 1 ? 'center' : 'left'}
           >
             {header.name}

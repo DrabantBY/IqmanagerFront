@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import { PARTNERS } from 'consts/partners';
-import LogosGrid from 'components/UI/LogosGrid/LogosGrid';
+import { LogosGrid } from 'components/UI/LogosGrid/LogosGrid';
 
 const Partners = () => {
   return (

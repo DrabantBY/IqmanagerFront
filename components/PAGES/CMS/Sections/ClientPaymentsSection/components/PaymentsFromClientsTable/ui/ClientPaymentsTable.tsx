@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useSelector } from 'react-redux';
-import { AppState } from '../../../../../../../../store/store';
+import { AppState } from 'store/store';
 import { LoaderSmall } from '../../../../../../../UI/Loaders/LoaderSmall';
 import UniversalTable from '../../../../../Shared/Table/ui/UniversalTable';
 import PaymentsFromClientsFilters from '../../PaymentsFromClientsFilters/ui/PaymentsFromClientsFilters';
@@ -11,10 +11,8 @@ import PaymentRow from './PaymentRow/PaymentRow';
 const ClientPaymentsTable: React.FC = () => {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
-  const cmsState = useSelector((state: AppState) => state.CMS);
-  const filteredPaymentsFromClient = cmsState.filteredPaymentsFromClient;
-  const isPaymentsFromClientFilteresApplied =
-    cmsState.isPaymentsFromClientFilteresApplied;
+  const { filteredPaymentsFromClient, isPaymentsFromClientFilteresApplied } =
+    useSelector((state: AppState) => state.CMS);
 
   const { data: serverClientsPaymentsResponse, isFetching } =
     useGetAllClientsPaymentsQuery(

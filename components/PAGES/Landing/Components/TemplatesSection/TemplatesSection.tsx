@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { StepCard } from '../../../../UI/StepCard/StepCard';
 import Image from 'next/image';
 import clsx from 'clsx';
 

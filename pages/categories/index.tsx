@@ -15,7 +15,6 @@ type CategoriesPagePropsType = {
 
 export const getServerSideProps = (async () => {
   const [menu, popular] = await CategoriesService.loadCategoriesPageData();
-
   return {
     props: {
       menu,

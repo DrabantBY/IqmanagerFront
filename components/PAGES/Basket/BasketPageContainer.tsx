@@ -200,6 +200,7 @@ export interface IBasketItem {
   leftToPay: number;
   dateEvent: number;
   dateOrder: number;
+  dateReject: number;
   duration: number;
   people: number;
   quantity: number;

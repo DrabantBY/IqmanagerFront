@@ -187,8 +187,7 @@ const AddToBasketContainer = ({ post }: Props) => {
 
       <div className="w-full border-b border-slate-200" />
 
-      {role === 'ROLE_USER' ? <ClientOrderModal /> : null}
-      {isAdminForBasketRole(role) ? <AdminOrderModal /> : null}
+      {isAdminForBasketRole(role) ? <AdminOrderModal /> : <ClientOrderModal />}
     </div>
   );
 };

@@ -17,6 +17,7 @@ const roleToSectionMap = {
     CmsSectionsEnum.PROMOS,
     CmsSectionsEnum.BANNERS,
     CmsSectionsEnum.SURVEYS,
+    CmsSectionsEnum.POPULAR,
   ],
   CATALOG: [
     CmsSectionsEnum.BANNERS,

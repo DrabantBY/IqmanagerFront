@@ -375,6 +375,7 @@ select[multiple] option:hover {
   --clr-black: #000000;
   --clr-white: #ffffff;
   --clr-green: #b6e01e;
+  --clr-gray: #cccccc;
   --clr-blue: #0f18a7;
   --clr-violet: #92a2ff;
   --clr-cyan: #b2bdff;
@@ -382,7 +383,7 @@ select[multiple] option:hover {
 
   --clr-success: #27d6ab;
   --clr-warning: #ffc107;
-  --clr-error: #f44336;
+  --clr-error: #ef4444 ;
 }
 
 

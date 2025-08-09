@@ -1,8 +1,11 @@
-import { Field } from 'formik';
-
 import Link from 'next/link';
 import * as Yup from 'yup';
-import { phoneRegExp } from '../../../../consts/regex';
+
+import { Field } from 'formik';
+import { ConfirmCheckbox } from '@common/ui';
+
+import { phoneRegExp } from 'consts/regex';
+
 import CustomFormikInputField from '../../Formik/Fields/CustomFormikInputField';
 import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
 import FormikAreaSelectionField from '../../Formik/Fields/FormikAreaSelectionField';
@@ -10,7 +13,6 @@ import {
   FormStepType,
   PerformerDataFormsEnum,
 } from '../model/types/performerDataTypes';
-import AgreementCheckbox from '../../Formik/Fields/CustomFormikCheckbox';
 
 interface Props {
   debug?: boolean;
@@ -19,58 +21,43 @@ interface Props {
 const GeneralDataForm = ({ debug = false }: Props) => {
   const component = (
     <>
-      <Field component={CustomFormikInputField} label={'Имя'} name={'name'} />
+      <Field component={CustomFormikInputField} label="Имя" name="name" />
       <Field
         component={CustomFormikInputField}
-        label={'Фамилия'}
-        name={'lastName'}
+        label="Фамилия"
+        name="lastName"
       />
       <Field
         component={CustomFormikInputField}
-        label={'Отчество'}
-        name={'patronymic'}
+        label="Отчество"
+        name="patronymic"
       />
       <Field
         component={CustomFormikInputField}
-        label={'Адрес электронной почты'}
-        name={'mail'}
-        type={'email'}
+        label="Адрес электронной почты"
+        name="mail"
+        type="email"
       />
       <Field
         component={CustomFormikPhoneField}
-        name={'phone'}
-        label={'Номер телефона'}
-        type={'tel'}
+        name="phone"
+        label="Номер телефона"
+        type="tel"
       />
       <FormikAreaSelectionField
-        cityFieldName={'city'}
-        countryFieldName={'country'}
-        regionFieldName={'region'}
+        cityFieldName="city"
+        countryFieldName="country"
+        regionFieldName="region"
       />
-      <AgreementCheckbox
-        name="policy"
-        label="Ознакомлен(а) с"
-        linkHref="/privacy-policy"
-        linkText="Политикой конфиденциальности"
-        afterLink="и согласен(на) на обработку персональных данных"
-      />
-      {/* <Field
-        component={CustomFormikCheckbox}
-        label={'Согласен на обработку персональных данных'}
-        name={'policy'}
-      /> */}
-      <div className="w-full flex items-start">
-        <h3 className="text-sm text-justify">
-          Ставя галочку &ldquo;Согласен&ldquo; я подверждаю, что я ознакомился
-          с&nbsp;
-          <Link href={'/privacy-policy'} className="text-iqBlue font-bold">
-            Политикой конфиденциальности
-          </Link>
-          &nbsp;и даю согласие на обработку моих персональных данных и получение
-          информации по каналам связи (смс рассылка и рассылка по адресам
-          электронной почты)
-        </h3>
-      </div>
+
+      <ConfirmCheckbox name="policy">
+        Ознакомлен(а) с&nbsp;
+        <Link href="/privacy-policy" target="_blank">
+          Политикой конфиденциальности
+        </Link>
+        &nbsp;и даю согласие на обработку моих персональных данных и получение
+        информации через смс и на мою электронную почту
+      </ConfirmCheckbox>
     </>
   );
 
@@ -91,12 +78,15 @@ const GeneralDataForm = ({ debug = false }: Props) => {
     region: Yup.string().required('Поле Область обязательно для заполнения'),
     country: Yup.string().required('Поле Страна обязательно для заполнения'),
     policy: Yup.boolean()
+      .required(
+        'Поставьте галочку "Ознакомлен(а)" с Политикой конфиденциальности',
+      )
       .oneOf(
         [true],
-        'Поставьте галочку "Согласен" с Политикой конфиденциальности',
-      )
-      .required('Поставьте галочку "Согласен" с Политикой конфиденциальности'),
+        'Поставьте галочку "Ознакомлен(а)" с Политикой конфиденциальности',
+      ),
   });
+
   const DebugSchema = Yup.object().shape({
     name: Yup.string(),
     lastName: Yup.string(),

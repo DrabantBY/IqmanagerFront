@@ -1,5 +1,9 @@
 import { FormikValues } from 'formik';
-import { addNotification } from '../../../../../../store/Notifications/notificationsSlice';
+
+import { useAppDispatch } from 'store/store';
+import { addNotification } from 'store/Notifications/notificationsSlice';
+
+import BankForm from './Forms/BankForm';
 import FormikStepComponent from '../../../../../Modal/Formik/FormikStepComponent';
 import { FormikStepper } from '../../../../../Modal/Formik/FormikStepper';
 import GeneralDataForm from '../../../../../Modal/PerformerData/Forms/GeneralDataForm';
@@ -9,12 +13,10 @@ import { FormStepType } from '../../../../../Modal/PerformerData/model/types/per
 import { transformFormikValues } from '../../../../../Modal/PerformerData/model/utils/transformFormikValues';
 import ErrorContainer from '../../../../../UI/Errors/ErrorContainer';
 import { LoaderMain } from '../../../../../UI/Loaders/LoaderMain';
-import BankForm from './Forms/BankForm';
 import {
   useGetPersonalPerformerDataQuery,
   useSendPersonalPerformerFormMutation,
 } from './model/api/personalPerformerFormApi';
-import { useAppDispatch } from '../../../../../../store/store';
 
 const PersonalPerformerForm = () => {
   const debug = false;
@@ -63,9 +65,8 @@ const PersonalPerformerForm = () => {
     settlementAccount: performerData?.settlementAccount || '',
     fullNameOfCardOwner: performerData?.fullNameOfCardOwner || '',
     bankAddress: performerData?.bankAddress || '',
-    // cardNumber: performerData?.cardNumber || '',
     address: performerData?.address || '',
-    policy: '',
+    policy: false,
   };
 
   const steps: FormStepType[] = [

@@ -1,0 +1,54 @@
+.checkboxShell {
+  display: flex;
+  flex-direction: column;
+  row-gap: 6px;
+  margin-block-end: 12px;
+}
+
+.checkboxLabel {
+  display: flex;
+  column-gap: 8px;
+  align-items: start;
+  cursor: pointer;
+  text-align: initial;
+}
+
+.checkboxChild {
+  flex-grow: 1;
+  text-wrap: pretty;
+
+  a {
+    font-weight: 600;
+    color: var(--clr-violet);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.checkboxInput {
+  margin-block-start: 2px;
+  appearance: none;
+  flex-shrink: 0;
+  block-size: 16px;
+  inline-size: 16px;
+  border: 4px solid var(--clr-gray);
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:checked {
+    border-color: var(--clr-violet);
+    border-top-width: 5px;
+    border-left-width: 5px;
+    border-right-width: 3px;
+    border-bottom-width: 3px;
+  }
+}
+
+.checkboxMessage {
+  text-align: initial;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--clr-error);
+}

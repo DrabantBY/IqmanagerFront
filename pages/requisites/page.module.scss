@@ -1,0 +1,45 @@
+@use 'styles/variables' as vars;
+
+.requisiteShell {
+  margin-block: 70px;
+}
+
+.requisiteTitle {
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  margin-block-end: 16px;
+
+  @media screen and (min-width: vars.$md) {
+    font-size: 36px;
+    margin-block-end: 48px;
+  }
+}
+
+.requisiteList {
+  font-size: 14px;
+  text-wrap: pretty;
+
+  @media screen and (min-width: vars.$md) {
+    max-inline-size: 75%;
+    margin-inline: auto;
+    font-size: 18px;
+  }
+}
+
+.requisiteItem {
+  display: grid;
+  row-gap: 6px;
+
+  & + & {
+    margin-block-start: 24px;
+  }
+
+  @media screen and (min-width: vars.$md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.requisiteSubtitle {
+  font-weight: 700;
+}

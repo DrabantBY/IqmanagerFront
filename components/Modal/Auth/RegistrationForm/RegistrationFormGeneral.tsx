@@ -1,7 +1,11 @@
+import Link from 'next/link';
 import { useState, useCallback } from 'react';
 
-import { useFormikContext, Field, Formik, Form, FormikValues } from 'formik';
 import * as Yup from 'yup';
+
+import { useFormikContext, Field, Formik, Form, FormikValues } from 'formik';
+
+import { ConfirmCheckbox } from '@common/ui';
 
 import clsx from 'clsx';
 
@@ -24,7 +28,6 @@ import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/sli
 
 import CustomFormikPasswordField from '../../Formik/Fields/CustomFormikPasswordField';
 import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
-import AgreementCheckbox from '../../Formik/Fields/CustomFormikCheckbox';
 
 import ModalHeader from '../../Components/ModalHeader';
 import ModalWrapper from '../../Components/ModalWrapper';
@@ -194,20 +197,27 @@ const RegistrationFormGeneral = () => {
             .isTrue(),
           passwordHidden: Yup.bool(),
           policy: Yup.boolean()
-            .oneOf([true], 'Политика обязательна для заполнения')
-            .required('Политика обязательна для заполнения'),
+            .oneOf(
+              [true],
+              'Необходимо ознакомиться с политикой конфиденциальности',
+            )
+            .required('Необходимо ознакомиться с политикой конфиденциальности'),
           contract:
             selectedRole === 'ROLE_USER'
               ? Yup.boolean()
-                  .oneOf([true], 'Необходимо принять договор-оферту')
-                  .required()
+                  .oneOf(
+                    [true],
+                    'Необходимо принять условия публичного договора-оферты',
+                  )
+                  .required(
+                    'Необходимо принять условия публичного договора-оферты',
+                  )
               : Yup.boolean(),
         })}
       >
         {({ values }) => {
           return (
             <>
-              {/* {JSON.stringify(values, null, 2)} */}
               {registerError && (
                 <div className="w-full h-auto p-4 bg-red-500/80 mb-4 rounded flex items-center justify-center">
                   <div className="text-white font-medium">{registerError}</div>
@@ -271,21 +281,21 @@ const RegistrationFormGeneral = () => {
                       isPerformer={selectedRole === 'ROLE_PERFORMER'}
                     />
                   )}
-                <AgreementCheckbox
-                  name="policy"
-                  label="Ознакомлен(а) с"
-                  linkHref="/privacy-policy"
-                  linkText="Политикой конфиденциальности"
-                  afterLink="и согласен(на) на обработку персональных данных"
-                />
-                {isClient && (
-                  <AgreementCheckbox
-                    name="contract"
-                    label="Я принимаю"
-                    linkHref="/contract"
-                    linkText="условия публичного договора-оферты"
-                  />
-                )}
+                <ConfirmCheckbox name="policy">
+                  Ознакомлен(а) с&nbsp;
+                  <Link href="/privacy-policy" target="_blank">
+                    Политикой конфиденциальности
+                  </Link>
+                  &nbsp;и даю согласие на обработку моих персональных данных
+                </ConfirmCheckbox>
+                {isClient ? (
+                  <ConfirmCheckbox name="contract">
+                    Принимаю условия&nbsp;
+                    <Link href="/contract" target="_blank">
+                      Публичного договора-оферты
+                    </Link>
+                  </ConfirmCheckbox>
+                ) : null}
                 {selectedRole === 'ROLE_USER' ? (
                   <RegistrationModalFooter />
                 ) : (

@@ -323,7 +323,7 @@ export const fetchHeaderData =
           },
           error: null,
           loading: false,
-          isLoggedIn: !!data.name,
+          isLoggedIn: data.name !== null,
           // triedToFetch: true,
           refetchBasketToggle: 0,
         }),

@@ -1,4 +1,5 @@
 import type { BreadcrumbsType } from '@common/types';
+
 import { BreadcrumbsApiService } from '@common/services';
 
 export class BreadcrumbsService {

@@ -1,15 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
 
 import { useAvatarDrawerActions } from '../../../../AvatarDropdown/model/slice/avatarDrawerSlice';
 
 import { MobileMenu } from '@common/ui';
+import RightMenuButtons from './RightMenuButtons';
 import { useGetHomeCategoriesQuery } from 'store/api/categoriesApi';
-
-const DynamicRightMenuButtons = dynamic(() => import('./RightMenuButtons'), {
-  ssr: false,
-});
 
 const MobileHeader = () => {
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
@@ -22,7 +18,7 @@ const MobileHeader = () => {
   };
 
   return (
-    <div className="flex gap-[20px] justify-between items-start w-full h-full md:hidden bg-white z-50 pt-[20px] font-semibold font-interTight">
+    <div className="grid grid-cols-[1fr_auto_1fr] items-start w-full h-full md:hidden bg-white z-50 pt-[20px] font-semibold font-interTight">
       <MobileMenu handler={handleRequest} menu={data ?? []} />
 
       <Link
@@ -38,9 +34,7 @@ const MobileHeader = () => {
         />
       </Link>
 
-      <div className="flex">
-        <DynamicRightMenuButtons />
-      </div>
+      <RightMenuButtons />
     </div>
   );
 };

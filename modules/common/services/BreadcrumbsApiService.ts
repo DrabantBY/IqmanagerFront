@@ -1,5 +1,7 @@
 import type { BreadcrumbsType } from '@common/types';
+
 import { parseBreadcrumbs } from '@common/utils';
+
 import { CLIENT_SERVER_BASE } from 'consts/url';
 
 export class BreadcrumbsApiService {

@@ -1,31 +1,33 @@
-import Button from 'components/UI/Buttons/Button';
-import { IBasketItem } from 'components/PAGES/Basket/BasketPageContainer';
-import SberPayButton from './SberPayBtn';
 import { nanoid } from '@reduxjs/toolkit';
 import { useRouter } from 'next/router';
-import React from 'react';
-import {
-  useCreatePaymentMutation,
-} from '../api/paymentsApi';
+
+import { TbankBtn } from '@tbank/components/TbankBtn';
+import { SberBtn } from './SberBtn';
+
+import { IBasketItem } from 'components/PAGES/Basket/BasketPageContainer';
+import { useCreatePaymentMutation } from '../api/paymentsApi';
 import { usePaymentActions } from '../model/slice/paymentSlice';
 import { useAppDispatch } from 'store/store';
 import { addNotification } from 'store/Notifications/notificationsSlice';
-import { useRegisterOrderMutation, useUpdatePaymentOrderMutation } from '../api/sberApi';
+import {
+  useRegisterOrderMutation,
+  useUpdatePaymentOrderMutation,
+} from '../api/sberApi';
 import { savePaymentProvider } from 'lib/storage';
 import { getSberWidget } from 'lib/sberpay';
-
 
 const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
   const { locale, push } = useRouter();
   const dispatch = useAppDispatch();
   const paymentActions = usePaymentActions();
 
-  const [createPayment,      { isLoading: loadingYoo }] = useCreatePaymentMutation();
-  const [createSberPayment,  { isLoading: loadingSber }] = useRegisterOrderMutation();
+  const [createPayment, { isLoading: loadingYoo }] = useCreatePaymentMutation();
+  const [createSberPayment, { isLoading: loadingSber }] =
+    useRegisterOrderMutation();
   const [updatePayment] = useUpdatePaymentOrderMutation();
 
   const handlePaymentYookassa = async () => {
-    savePaymentProvider('yookassa'); 
+    savePaymentProvider('yookassa');
     const key = nanoid();
     try {
       const result = await createPayment({
@@ -61,16 +63,15 @@ const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
     try {
       const reg = await createSberPayment({
         amount: Math.round(basketItem.leftToPay * 100), // SberPay expects amount in kopecks not rubles
-        orderNumber: String(basketItem.id), 
+        orderNumber: String(basketItem.id),
         returnUrl,
         features: 'FORCE_SSL',
       }).unwrap();
-  
+
       if (reg.errorCode !== 0) {
         throw new Error(reg.errorMessage || 'Ошибка регистрации заказа');
       }
       openWidgetAndSave(reg.orderId);
-      
     } catch (err: any) {
       const raw =
         err?.data?.errorMessage ||
@@ -78,16 +79,19 @@ const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
         'Не удалось зарегистрировать заказ';
       dispatch(addNotification({ styles: 'ERROR', message: raw }));
     }
-  
+
     async function openWidgetAndSave(orderId: string) {
       const widget = await getSberWidget();
       if (!widget) {
         dispatch(
-          addNotification({ styles: 'ERROR', message: 'Не удалось открыть виджет SberPay' }),
+          addNotification({
+            styles: 'ERROR',
+            message: 'Не удалось открыть виджет SberPay',
+          }),
         );
         return;
       }
-  
+
       widget.open({
         bankInvoiceId: orderId,
         backUrl: returnUrl,
@@ -97,18 +101,8 @@ const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
 
   return (
     <div className="flex flex-col gap-4 mt-4">
-      {/* <Button
-        title="Оплатить"
-        style="FANCY"
-        onClick={handlePaymentYookassa}
-        disabled={loadingYoo}
-        className="h-[50px] w-[250px]"
-      /> */}
-      <SberPayButton
-        loading={loadingSber}
-        onClick={handlePaymentSber}
-        disabled={loadingSber}
-      />
+      <SberBtn onClick={handlePaymentSber} disabled={loadingSber} />
+      <TbankBtn orderId={basketItem.id} />
     </div>
   );
 };

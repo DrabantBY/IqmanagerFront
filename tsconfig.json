@@ -24,7 +24,8 @@
       "@posts/*": ["./modules/posts/*"],
       "@auth/*": ["./modules/auth/*"],
       "@admin/*": ["./modules/admin/*"],
-      "@orders/*": ["./modules/orders/*"]
+      "@orders/*": ["./modules/orders/*"],
+      "@tbank/*": ["./modules/tbank/*"]
     }
   },
 

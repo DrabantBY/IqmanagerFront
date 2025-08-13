@@ -1,19 +1,24 @@
 import { useRouter } from 'next/router';
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useEffect } from 'react';
+import { useSelector } from 'react-redux';
+
 import {
   modalSlice,
   toggleModalOff,
   toggleModalOn,
-} from '../../../store/Modal/modalSlice';
+} from 'store/Modal/modalSlice';
+
 import {
   DeliveryTypes,
   ExtraType,
   ExtraTypesEnum,
   PostTypes,
-} from '../../../store/Posts/postByIdSlice';
-import { AppState, useAppDispatch } from '../../../store/store';
-import { formatPrice } from '../../../utils/strings/formatPrice';
+} from 'store/Posts/postByIdSlice';
+
+import { AppState, useAppDispatch } from 'store/store';
+import { formatPrice } from 'utils/strings/formatPrice';
+import { toValidDateInOrder } from 'utils/validateDateInOrder';
+
 import {
   IBasketItem,
   OrderStatusEnum,
@@ -22,7 +27,6 @@ import Button from '../../UI/Buttons/Button';
 import FancyTable, { ITableEntry } from '../../UI/FancyTable/FancyTable';
 import { LocalesEnum } from '../LanguageAndLocation/LanguageSelection';
 import PaymentContainer from './Components/PaymentContainer';
-import { toValidDateInOrder } from 'utils/validateDateInOrder';
 
 interface PurchaseModalProps {
   basketItemData: IBasketItem;
@@ -68,7 +72,6 @@ const PurchaseModal = ({ basketItemData }: PurchaseModalProps) => {
   }, [basketItemData.dateEvent, basketItemData.postType, dispatch]);
 
   return (
-    // <ModalWrapper extraYPadding max isCanGrow>
     <div className="w-full flex flex-auto flex-col-reverse lg:flex-row lg:space-x-6">
       <div className="w-full bg-slate-50 p-2 rounded-lg">
         <FancyTable
@@ -80,19 +83,8 @@ const PurchaseModal = ({ basketItemData }: PurchaseModalProps) => {
         />
       </div>
       <div className="w-full mt-2 mb-2 lg:mb-0 lg:mt-0 lg:w-1/2 h-full flex flex-col justify-between">
-        {/* <div className="px-4 mb-6">
-            <OrderHead basketItem={basketItemData} />
-          </div> */}
         <FancyTable data={priceTableData} compact={true} />
-        {isLoggedIn ? (
-          <>
-            {/* <PaymentContainer basketItem={basketItemData} /> */}
-            {(basketItemData.status === OrderStatusEnum.WAITING_PAYMENT ||
-              basketItemData.status === OrderStatusEnum.ADVANCE_PAID) && (
-              <PaymentContainer basketItem={basketItemData} />
-            )}
-          </>
-        ) : (
+        {!isLoggedIn ? (
           <div className="w-full bg-slate-100 h-full flex my-4 rounded-md flex-col items-center justify-center p-4">
             <div className="mb-3">
               Для продолжения необходимо авторизироваться
@@ -104,11 +96,12 @@ const PurchaseModal = ({ basketItemData }: PurchaseModalProps) => {
               overwriteBtnStyle="w-fit"
             />
           </div>
-        )}
-        {/* <OrderNote basketItem={basketItemData} /> */}
+        ) : basketItemData.status === OrderStatusEnum.WAITING_PAYMENT ||
+          basketItemData.status === OrderStatusEnum.ADVANCE_PAID ? (
+          <PaymentContainer basketItem={basketItemData} />
+        ) : null}
       </div>
     </div>
-    // </ModalWrapper>
   );
 };
 
@@ -144,7 +137,7 @@ const formatData = (basketItem: IBasketItem, locale: LocalesEnum) => {
       values: [startDate.toLocaleString()],
     });
   }
-  
+
   if (startDate && basketItem.duration) {
     const endDate = new Date(startDate);
     endDate.setHours(endDate.getHours() + basketItem.duration);

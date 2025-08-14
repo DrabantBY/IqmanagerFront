@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { memo } from 'react';
 import { useRouter } from 'next/router';
 import { TbankService } from '@tbank/services';
@@ -26,13 +25,7 @@ export const TbankBtn = memo(
         onClick={onClick}
         disabled={disabled}
       >
-        <Image
-          className={styles.tbankImage}
-          src="/assets/redesigned/tbank/tbank_btn.svg"
-          alt="tbank payment picture"
-          fill
-          sizes="250px"
-        />
+        Оплатить картой
       </button>
     );
   },

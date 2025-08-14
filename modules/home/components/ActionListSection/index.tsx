@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+
 import styles from './styles.module.scss';
 
 const steps = [
@@ -19,25 +20,25 @@ const steps = [
   },
 ];
 
-export const HowItWorksSection = () => {
+export const ActionListSection = () => {
   return (
-    <div className={`${styles.sectionShell} __container`}>
-      <h2 className={styles.sectionTitle}>Как это работает?</h2>
+    <section id="action-list">
+      <div className={`${styles.sectionShell} __container`}>
+        <h2 className={styles.sectionTitle}>Как это работает?</h2>
 
-      <ul className={styles.sectionList}>
-        {steps.map(({ title, description }, index) => (
-          <Fragment key={index}>
-            <li className={styles.sectionItem}>
-              <span className={styles.sectionIndex}>{index + 1}</span>
-              <span className={styles.sectionSubtitle}>{title}</span>
-              <span className={styles.sectionText}>{description}</span>
-              <span className={styles.sectionI}>i</span>
-            </li>
+        <ul className={styles.sectionList}>
+          {steps.map(({ title, description }, index) => (
+            <Fragment key={index}>
+              <li className={styles.sectionItem}>
+                <span className={styles.sectionSubtitle}>{title}</span>
+                <span className={styles.sectionText}>{description}</span>
+              </li>
 
-            {index === steps.length - 1 ? null : <hr />}
-          </Fragment>
-        ))}
-      </ul>
-    </div>
+              {index === steps.length - 1 ? null : <hr />}
+            </Fragment>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 };

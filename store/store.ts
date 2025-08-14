@@ -30,7 +30,6 @@ import {
 } from './api';
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
 import { createWrapper } from 'next-redux-wrapper';
-import { landingApi } from './api/landingApi';
 
 export const makeStore = () =>
   configureStore({
@@ -59,7 +58,7 @@ export const makeStore = () =>
       [orderDrawerSlice.name]: orderDrawerSlice.reducer,
       [paymentSlice.name]: paymentSlice.reducer,
       [ordersSlice.name]: ordersSlice.reducer,
-      [landingApi.reducerPath]: landingApi.reducer,
+
       [adminBasketApi.reducerPath]: adminBasketApi.reducer,
     },
     middleware: (getDefaultMiddleware) =>
@@ -72,7 +71,6 @@ export const makeStore = () =>
         imagesApi.middleware,
         cmsApi.middleware,
         paymentApi.middleware,
-        landingApi.middleware,
         adminBasketApi.middleware,
       ),
     devTools: process.env.NEXT_PUBLIC_MODE === 'dev',

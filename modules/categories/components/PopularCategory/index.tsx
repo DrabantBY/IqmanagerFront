@@ -15,7 +15,7 @@ import StarSvg from 'public/assets/redesigned/categories/star.svg';
 import styles from './styles.module.scss';
 
 type PopularCategoryPropsType = {
-  category: CategoriesType.Popular;
+  category: CategoriesType.PopularPost;
 };
 
 export const PopularCategory = ({ category }: PopularCategoryPropsType) => {

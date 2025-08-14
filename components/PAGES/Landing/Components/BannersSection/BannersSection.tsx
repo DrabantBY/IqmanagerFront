@@ -53,7 +53,7 @@ export const BannersSection = () => {
 
   return (
     <section>
-      <div className="banners__container animate-fadein mt-[40px]">
+      <div className="banners__container animate-fadein">
         {banners?.length > 0 ? (
           <div className="relative flex flex-col items-center font-interTight">
             <div

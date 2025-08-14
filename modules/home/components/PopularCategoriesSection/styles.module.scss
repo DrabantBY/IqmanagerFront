@@ -1,0 +1,126 @@
+@use 'styles/variables' as vars;
+
+.popularSection {
+  line-height: 1;
+  color: var(--clr-blue);
+}
+
+.popularSectionTitle {
+  font-size: 24px;
+  font-weight: 700;
+  margin-block-end: 24px;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 16px;
+
+    &:hover {
+      color: var(--clr-violet);
+    }
+
+    &::after {
+      content: '\276F';
+    }
+  }
+
+  @media screen and (min-width: vars.$md) {
+    font-size: 48px;
+
+    a {
+      display: initial;
+
+      &::after {
+        display: none;
+      }
+    }
+
+    svg {
+      display: none;
+    }
+  }
+}
+
+.popularSectionList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 32px;
+}
+
+.popularSectionItemLink {
+  block-size: 100%;
+  display: block;
+  padding-block-end: 32px;
+  background-color: var(--clr-dark);
+  border-radius: 40px;
+
+  &:hover {
+    background-color: var(--clr-violet);
+  }
+}
+
+.popularSectionSubtitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 16px;
+  font-size: 24px;
+  font-weight: 600;
+  text-wrap: balance;
+
+  &::after {
+    flex-shrink: 0;
+    font-size: 24px;
+    content: '\27F6';
+    display: block;
+    padding-inline: 12px;
+    color: var(--clr-violet);
+    background-color: #d9e0ff;
+    border-radius: 40px;
+    padding-block-end: 2px;
+  }
+
+  @media screen and (min-width: vars.$md) {
+    font-size: 28px;
+  }
+}
+
+.popularSectionFigure {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 40px;
+  margin-block-end: 12px;
+}
+
+.popularSectionImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.popularSectionLink {
+  display: none;
+  inline-size: 170px;
+  block-size: 40px;
+  padding-inline: 10px;
+  margin-block-start: 20px;
+  align-content: center;
+  text-align: center;
+  line-height: 1;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--clr-white);
+  background-color: var(--clr-blue);
+  border-radius: 20px;
+
+  &:hover {
+    background-color: var(--clr-violet);
+  }
+
+  @media screen and (min-width: vars.$md) {
+    display: inline-block;
+  }
+}

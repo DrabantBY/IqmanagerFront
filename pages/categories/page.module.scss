@@ -1,8 +1,6 @@
 @use 'styles/variables' as vars;
 
 .categoryShell {
-  margin-block: 70px;
-
   @media screen and (min-width: vars.$md) {
     display: grid;
     grid-template-columns: auto 1fr;

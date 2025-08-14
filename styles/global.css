@@ -97,10 +97,6 @@
     @apply flex justify-between gap-3 w-full mb-2 items-center;
   }
 
-  /* .inputLabel {
-    @apply flex max-w-[30%] gap-[2px] items-start justify-start text-left text-sm font-medium text-iqPurple before:content-['*'] before:basis-1 before:w-1;
-  } */
-
   .inputLabel {
     @apply flex max-w-[30%] gap-[2px] items-start justify-start text-left text-sm font-medium text-iqPurple  before:basis-1 before:w-1;
   }
@@ -172,13 +168,19 @@ input::-webkit-inner-spin-button {
   min-height: 100%;
   display: flex;
   flex-direction: column;
+  gap: 60px;
   overflow: clip;
-  /* background: url('../public/assets/redesigned/brush_bg.png') center bottom /
-    contain no-repeat; */
 }
 
 #__next > main {
   flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  @media screen and (min-width: 750px) {
+      gap: 120px;
+  }
 }
 
 [class*='__container'] {
@@ -222,7 +224,6 @@ input::-webkit-inner-spin-button {
   transition: all 0.3s ease;
   background: linear-gradient(180deg, #a18bff 0%, #7a58fb 100%);
   border-radius: 30px;
-  /* z-index: 50; */
 }
 
 .btn-secondary:hover .btnOverlay {
@@ -380,9 +381,8 @@ select[multiple] option:hover {
   --clr-violet: #92a2ff;
   --clr-cyan: #b2bdff;
   --clr-dark: #ebefff;
-
   --clr-success: #27d6ab;
-  --clr-warning: #ffc107;
+  --clr-warning: #ffdd2d;
   --clr-error: #ef4444 ;
 }
 
@@ -410,13 +410,10 @@ body {
 
 body {
   scroll-behavior: smooth;
-
 }
-
 
 body:has(dialog[open]) {
   overflow: hidden;
-
 }
 
 div[class*='__container'] {

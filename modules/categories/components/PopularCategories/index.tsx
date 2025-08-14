@@ -5,7 +5,7 @@ import { PopularCategory } from '@categories/components';
 import styles from './styles.module.scss';
 
 interface PopularCategoriesPropsType {
-  categories: CategoriesType.Popular[];
+  categories: CategoriesType.PopularPost[];
 }
 
 export const PopularCategories = ({

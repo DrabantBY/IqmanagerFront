@@ -39,7 +39,7 @@ const Requisites = () => {
           content="Портал для организации и проведения праздников и мероприятий IQMANAGER.ORG - г. Москва, 1-я улица Машиностроения, 4 корпус 1 (вход со стороны улицы). Тел.: 8-495-783-48-50"
         />
       </Head>
-      <div className={`${styles.requisiteShell} __container`}>
+      <div className="__container">
         <h2 className={styles.requisiteTitle}>Реквизиты компании</h2>
         <ul className={styles.requisiteList}>
           {requisites.map(({ title, text }, i) => (

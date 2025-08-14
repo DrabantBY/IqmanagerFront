@@ -12,7 +12,7 @@ export namespace CategoriesType {
     title: string | null;
   };
 
-  type Popular = {
+  type PopularPost = {
     id: number;
     name: string;
     title: string;

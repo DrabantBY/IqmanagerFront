@@ -36,7 +36,7 @@ export const LogosGrid = ({
   return (
     <section
       ref={ref}
-      className="max-w-[1000px] mx-auto py-[36px] px-[20px] mb-[40px] md:mb-[120px] text-white bg-iqLightBlueColor rounded-iqL"
+      className="max-w-[1000px] mx-auto py-[36px] px-[20px] text-white bg-iqLightBlueColor rounded-iqL"
     >
       <h2 className="font-bold text-[30px] md:text-[50px] text-center mb-[20px]">
         {title}

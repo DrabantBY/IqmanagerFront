@@ -10,7 +10,7 @@ import styles from './page.module.scss';
 
 type CategoriesPagePropsType = {
   menu: CategoriesType.Menu[];
-  popular: CategoriesType.Popular[];
+  popular: CategoriesType.PopularPost[];
 };
 
 export const getServerSideProps = (async () => {

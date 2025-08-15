@@ -3,6 +3,7 @@ import { CLIENT_SERVER_BASE } from 'consts/url';
 type PaymentDataType = {
   paymentId: string;
   paymentUrl: string;
+  errorCode?: string;
 };
 
 type PaymentStateType = {

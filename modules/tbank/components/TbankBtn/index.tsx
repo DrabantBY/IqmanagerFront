@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { memo } from 'react';
 import { TbankService } from '@tbank/services';
@@ -12,22 +11,22 @@ type TbankBtnPropsType = {
 
 export const TbankBtn = memo(
   ({ orderId, disabled = false }: TbankBtnPropsType) => {
-    const paymentLink = localStorage.getItem(`${orderId}`);
-
-    if (paymentLink) {
-      return (
-        <Link className={styles.tbankBtn} href={paymentLink}>
-          Оплатить картой
-        </Link>
-      );
-    }
-
     const router = useRouter();
 
     const onClick = async () => {
-      const { paymentUrl } = await TbankService.openPayment(orderId);
-      localStorage.setItem(`${orderId}`, paymentUrl);
-      router.push(paymentUrl);
+      const { paymentUrl, errorCode } = await TbankService.openPayment(orderId);
+
+      if (paymentUrl) {
+        localStorage.setItem(`${orderId}`, paymentUrl);
+        router.push(paymentUrl);
+        return;
+      }
+
+      const paymentLink = localStorage.getItem(`${orderId}`);
+
+      if (errorCode === '8' && paymentLink) {
+        router.push(paymentLink);
+      }
     };
 
     return (

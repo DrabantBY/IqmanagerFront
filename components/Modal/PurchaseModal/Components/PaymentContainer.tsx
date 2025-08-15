@@ -1,63 +1,23 @@
-import { nanoid } from '@reduxjs/toolkit';
-import { useRouter } from 'next/router';
-
 import { TbankBtn } from '@tbank/components/TbankBtn';
 import { SberBtn } from './SberBtn';
 
 import { IBasketItem } from 'components/PAGES/Basket/BasketPageContainer';
-import { useCreatePaymentMutation } from '../api/paymentsApi';
-import { usePaymentActions } from '../model/slice/paymentSlice';
+
 import { useAppDispatch } from 'store/store';
 import { addNotification } from 'store/Notifications/notificationsSlice';
-import {
-  useRegisterOrderMutation,
-  useUpdatePaymentOrderMutation,
-} from '../api/sberApi';
+import { useRegisterOrderMutation } from '../api/sberApi';
 import { savePaymentProvider } from 'lib/storage';
 import { getSberWidget } from 'lib/sberpay';
 
 const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
-  const { locale, push } = useRouter();
   const dispatch = useAppDispatch();
-  const paymentActions = usePaymentActions();
 
-  const [createPayment, { isLoading: loadingYoo }] = useCreatePaymentMutation();
   const [createSberPayment, { isLoading: loadingSber }] =
     useRegisterOrderMutation();
-  const [updatePayment] = useUpdatePaymentOrderMutation();
-
-  const handlePaymentYookassa = async () => {
-    savePaymentProvider('yookassa');
-    const key = nanoid();
-    try {
-      const result = await createPayment({
-        amount: {
-          value: basketItem.leftToPay,
-          currency: basketItem.currency,
-        },
-        description: `${basketItem.name}+${basketItem.id_post}`,
-        idempotenceKey: key,
-        orderId: basketItem.id,
-      }).unwrap();
-      if (
-        result.confirmation.type === 'redirect' &&
-        result.status === 'pending'
-      ) {
-        await paymentActions.setField({
-          key: 'transactionId',
-          value: result.id,
-        });
-        localStorage.setItem('transactionId', result.id);
-        push(result.confirmation.confirmation_url);
-      }
-    } catch (error) {
-      console.error('Ошибка при создании платежа:', error);
-    }
-  };
 
   const handlePaymentSber = async () => {
     savePaymentProvider('sber');
-    const orderNumber = String(basketItem.id);
+
     const returnUrl = `${location.origin}/basket?section=PAID&order_id=${basketItem.id}`;
 
     try {

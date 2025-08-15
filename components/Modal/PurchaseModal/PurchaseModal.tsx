@@ -50,6 +50,14 @@ const PurchaseModal = ({ basketItemData }: PurchaseModalProps) => {
     },
   ];
 
+  const canPay =
+    basketItemData.status === OrderStatusEnum.WAITING_PAYMENT ||
+    basketItemData.status === OrderStatusEnum.ADVANCE_PAID;
+
+  if (!canPay) {
+    localStorage.removeItem(`${basketItemData.id}`);
+  }
+
   const handleLoginBtn = () => {
     dispatch(modalSlice.actions.setOrderData({ data: null }));
     dispatch(toggleModalOn('LOGIN'));
@@ -96,8 +104,7 @@ const PurchaseModal = ({ basketItemData }: PurchaseModalProps) => {
               overwriteBtnStyle="w-fit"
             />
           </div>
-        ) : basketItemData.status === OrderStatusEnum.WAITING_PAYMENT ||
-          basketItemData.status === OrderStatusEnum.ADVANCE_PAID ? (
+        ) : canPay ? (
           <PaymentContainer basketItem={basketItemData} />
         ) : null}
       </div>

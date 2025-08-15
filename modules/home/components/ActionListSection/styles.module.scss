@@ -49,18 +49,20 @@
   column-gap: 20px;
   row-gap: 6px;
   counter-increment: item;
+  font-size: 16px;
+
+  & > span {
+    font-size: 14px;
+    font-weight: 400;
+    text-wrap: pretty;
+    line-height: 1.1;
+  }
 
   &::before {
     content: counter(item);
     block-size: 30px;
     inline-size: 30px;
     font-size: 20px;
-
-    @media screen and (min-width: vars.$md) {
-      block-size: 90px;
-      inline-size: 90px;
-      font-size: 55px;
-    }
   }
 
   &::after {
@@ -68,10 +70,7 @@
     block-size: 24px;
     inline-size: 24px;
     grid-column: -2 / -1;
-
-    @media screen and (min-width: vars.$md) {
-      column-gap: 30px;
-    }
+    font-size: 16px;
   }
 
   &::before,
@@ -86,23 +85,22 @@
     color: var(--clr-blue);
     background-color: var(--clr-violet);
   }
-}
-
-.sectionSubtitle {
-  font-size: 16px;
 
   @media screen and (min-width: vars.$md) {
     font-size: 35px;
-  }
-}
 
-.sectionText {
-  font-size: 14px;
-  font-weight: 400;
-  text-wrap: pretty;
-  line-height: 1.1;
+    & > span {
+      font-size: 32px;
+    }
 
-  @media screen and (min-width: vars.$md) {
-    font-size: 32px;
+    &::before {
+      block-size: 90px;
+      inline-size: 90px;
+      font-size: 55px;
+    }
+
+    &::after {
+      column-gap: 30px;
+    }
   }
 }

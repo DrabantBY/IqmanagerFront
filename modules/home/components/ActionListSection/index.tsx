@@ -30,8 +30,8 @@ export const ActionListSection = () => {
           {steps.map(({ title, description }, index) => (
             <Fragment key={index}>
               <li className={styles.sectionItem}>
-                <span className={styles.sectionSubtitle}>{title}</span>
-                <span className={styles.sectionText}>{description}</span>
+                {title}
+                <span>{description}</span>
               </li>
 
               {index === steps.length - 1 ? null : <hr />}

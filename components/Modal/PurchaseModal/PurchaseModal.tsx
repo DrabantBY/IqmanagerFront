@@ -105,7 +105,7 @@ const PurchaseModal = ({ basketItemData }: PurchaseModalProps) => {
               overwriteBtnStyle="w-fit"
             />
           </div>
-        ) : canPay ? (
+        ) : !canPay ? (
           <PaymentContainer basketItem={basketItemData} />
         ) : null}
       </div>

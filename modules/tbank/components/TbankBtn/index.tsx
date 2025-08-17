@@ -14,7 +14,7 @@ export const TbankBtn = memo(
     const router = useRouter();
 
     const onClick = async () => {
-      const { paymentUrl, errorCode } = await TbankService.openPayment(orderId);
+      const { paymentUrl } = await TbankService.openPayment(orderId);
 
       if (paymentUrl) {
         localStorage.setItem(`${orderId}`, paymentUrl);
@@ -24,7 +24,7 @@ export const TbankBtn = memo(
 
       const paymentLink = localStorage.getItem(`${orderId}`);
 
-      if (errorCode === '8' && paymentLink) {
+      if (paymentLink) {
         router.push(paymentLink);
       }
     };

@@ -52,8 +52,7 @@ const PurchaseModal = ({ basketItemData }: PurchaseModalProps) => {
 
   const canPay =
     basketItemData.status === OrderStatusEnum.WAITING_PAYMENT ||
-    basketItemData.status === OrderStatusEnum.ADVANCE_PAID ||
-    basketItemData.status === OrderStatusEnum.CANCELLED_NOT_PAID;
+    basketItemData.status === OrderStatusEnum.ADVANCE_PAID;
 
   if (!canPay) {
     localStorage.removeItem(`${basketItemData.id}`);

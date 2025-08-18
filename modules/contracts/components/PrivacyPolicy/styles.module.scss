@@ -8,7 +8,7 @@
   text-wrap: pretty;
 
   @media screen and (min-width: vars.$md) {
-    font-size: 36px;
+    font-size: 24px;
     margin-block-end: 48px;
   }
 }
@@ -29,7 +29,6 @@
   }
 
   & > li > ol {
-    font-size: 12px;
     counter-reset: count;
     list-style-type: none;
     list-style-position: inside;
@@ -62,9 +61,5 @@
 
   @media screen and (min-width: vars.$md) {
     font-size: 16px;
-
-    & > li > ol {
-      font-size: 14px;
-    }
   }
 }

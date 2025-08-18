@@ -1,15 +1,12 @@
 import TabsContainer, { Panel } from '../../UI/TabsContainer/TabsContainer';
-import AgentContract from './AgentContract/AgentContract';
 import RentContract from './RentContract/RentContract';
+import { PublicOffer } from '@contracts/components';
 
-const ClientContractsContainer = (props: {
-  markdownAgent: string;
-  markdownRent: string;
-}) => {
+const ClientContractsContainer = (props: { markdownRent: string }) => {
   const panels: Panel[] = [
     {
       title: 'Агентский договор',
-      component: <AgentContract markdownAgent={props.markdownAgent} />,
+      component: <PublicOffer />,
       query: 'agent',
     },
     {

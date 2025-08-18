@@ -68,7 +68,3 @@ export default function CookieBanner() {
     </div>
   );
 }
-
-function enableOptionalScripts() {
-  //place for further analitics and other optional scripts
-}

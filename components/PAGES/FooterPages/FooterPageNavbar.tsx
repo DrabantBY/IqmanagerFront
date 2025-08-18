@@ -15,7 +15,7 @@ const FooterPageNavbar = () => {
     { name: 'Наши клиенты', url: `/clients` },
     { name: 'Контакты', url: `/contacts` },
     { name: 'Реквизиты', url: `/requisites` },
-    { name: 'Политика конфиденциальности', url: `/privacy-policy` },
+    { name: 'Политика конфиденциальности', url: `/policy` },
     { name: 'Афиша', url: `/posters` },
     { name: 'Фотоотчеты', url: `/our-events` },
   ];

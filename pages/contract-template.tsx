@@ -11,12 +11,12 @@ const ContractTemplate = (props: {
 }) => {
   const documents = [
     {
-      name: 'Договор аренды',
-      link: '/assets/documentsWebsite/Агентский_Договор_пуб_аферта.doc',
+      name: 'Агентский договор',
+      link: '/assets/docs/Агентский_договор_пуб_оферта.doc',
     },
     {
-      name: 'Агентский договор',
-      link: '/assets/documentsWebsite/Договор_аренды_недвижимости_iqmanager.docx',
+      name: 'Договор аренды',
+      link: '/assets/docs/Договор_аренды_недвижимости_iqmanager.docx',
     },
   ];
   return (
@@ -32,10 +32,7 @@ const ContractTemplate = (props: {
         <PageHeader title="Договор с заказчиком" />
         <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
           <div className="contract-template__container">
-            <ClientContractsContainer
-              markdownAgent={props.markdownAgent}
-              markdownRent={props.markdownRent}
-            />
+            <ClientContractsContainer markdownRent={props.markdownRent} />
             <div className="mt-6 py-4 p-2 flex gap-x-10 flex-wrap">
               {documents.map((doc, index) => (
                 <a
@@ -62,25 +59,18 @@ const ContractTemplate = (props: {
 export default ContractTemplate;
 
 export const getStaticProps = async ({ locale = 'ru' }) => {
-  let markdownAgent;
   let markdownRent;
 
   try {
-    markdownAgent = fs.readFileSync(
-      `${process.cwd()}/public/locales/${locale}/markdown/contract-template/contract-template-agent.mdx`,
-      'utf-8',
-    );
     markdownRent = fs.readFileSync(
       `${process.cwd()}/public/locales/${locale}/markdown/contract-template/contract-template-rent.mdx`,
       'utf-8',
     );
   } catch (error) {
-    markdownAgent = '';
     markdownRent = '';
   }
   return {
     props: {
-      markdownAgent: JSON.stringify(markdownAgent),
       markdownRent: JSON.stringify(markdownRent),
     },
   };

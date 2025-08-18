@@ -26,6 +26,7 @@
       "@admin/*": ["./modules/admin/*"],
       "@orders/*": ["./modules/orders/*"],
       "@home/*": ["./modules/home/*"],
+      "@contracts/*": ["./modules/contracts/*"],
       "@tbank/*": ["./modules/tbank/*"]
     }
   },

@@ -1,0 +1,171 @@
+@use 'styles/variables' as vars;
+
+.offerShell {
+  font-size: 14px;
+  text-wrap: pretty;
+
+  @media screen and (min-width: vars.$md) {
+    font-size: 16px;
+  }
+
+  & > p {
+    margin-block: 32px;
+  }
+
+  & > table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    border: 1px solid var(--clr-black);
+    margin-block-end: 48px;
+
+    th,
+    td {
+      border: 1px solid var(--clr-black);
+    }
+  }
+}
+
+.offerTitle {
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  margin-block-end: 16px;
+  text-wrap: pretty;
+
+  @media screen and (min-width: vars.$md) {
+    font-size: 24px;
+    margin-block-end: 48px;
+  }
+}
+
+.offerHead {
+  & > span {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  hr {
+    margin-block-start: 24px;
+    border: 0;
+    border-top: 1px solid;
+    color: var(--clr-black);
+  }
+}
+
+.offerList {
+  margin-block-end: 48px;
+  counter-reset: index;
+  list-style-type: decimal;
+  list-style-position: inside;
+
+  & > li {
+    counter-increment: index;
+    text-align: center;
+    margin-block-start: 24px;
+
+    & > div {
+      margin-block-start: 24px;
+      display: grid;
+      gap: 16px;
+      text-align: initial;
+
+      & > ul:first-child {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      & > ul:last-child {
+        li + li {
+          margin-block-start: 8px;
+        }
+
+        @media screen and (min-width: vars.$md) {
+          max-inline-size: 350px;
+        }
+      }
+
+      & > ul > li:first-child {
+        text-align: center;
+      }
+
+      @media screen and (min-width: vars.$sm) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
+
+  & > li > ol {
+    counter-reset: count;
+    list-style-type: none;
+    list-style-position: inside;
+    margin-block-start: 24px;
+
+    text-align: initial;
+
+    & > li {
+      counter-increment: count;
+
+      &::marker {
+        content: counter(index) '.' counter(count) '. ';
+      }
+    }
+
+    li + li {
+      margin-block-start: 8px;
+    }
+
+    & > li > ol {
+      counter-reset: subcount;
+      list-style-type: disc;
+      list-style-position: inside;
+      margin-block-start: 8px;
+      margin-inline-start: 24px;
+
+      & > li {
+        counter-increment: subcount;
+
+        &::marker {
+          content: counter(index) '.' counter(count) '.' counter(subcount) '. ';
+        }
+      }
+
+      li + li {
+        margin-block-start: 8px;
+      }
+    }
+  }
+}
+
+.offerSubtitle {
+  text-align: right;
+}
+
+.offerRestrictions {
+  list-style-type: decimal;
+  list-style-position: inside;
+  margin-block-end: 32px;
+
+  & > li + li {
+    margin-block-start: 8px;
+  }
+
+  & > li > ul {
+    list-style-type: disc;
+    list-style-position: inside;
+  }
+}
+
+.offerFee {
+  ol {
+    list-style-type: upper-roman;
+    list-style-position: inside;
+  }
+
+  li {
+    margin-block-start: 4px;
+  }
+}

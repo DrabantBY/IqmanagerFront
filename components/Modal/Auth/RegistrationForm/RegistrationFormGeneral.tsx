@@ -283,7 +283,7 @@ const RegistrationFormGeneral = () => {
                   )}
                 <ConfirmCheckbox name="policy">
                   Ознакомлен(а) с&nbsp;
-                  <Link href="/privacy-policy" target="_blank">
+                  <Link href="/policy" target="_blank">
                     Политикой конфиденциальности
                   </Link>
                   &nbsp;и даю согласие на обработку моих персональных данных

@@ -23,8 +23,8 @@ const RequestModalForm = () => {
 
       <ConfirmCheckbox name="policy">
         Ознакомлен(а) с&nbsp;
-        <Link href="/privacy-policy">Политикой конфиденциальности</Link>&nbsp;и
-        даю согласие на обработку моих персональных данных
+        <Link href="/policy">Политикой конфиденциальности</Link>&nbsp;и даю
+        согласие на обработку моих персональных данных
       </ConfirmCheckbox>
 
       <FormikCaptchaComponent name="captchaOk" />

@@ -12,11 +12,11 @@ const ContractTemplate = (props: {
   const documents = [
     {
       name: 'Договор аренды',
-      link: '/assets/documentsWebsite/Агентский_Договор_пуб_аферта.doc',
+      link: '/assets/docs/Агентский_договор_пуб_оферта.docx',
     },
     {
       name: 'Агентский договор',
-      link: '/assets/documentsWebsite/Договор_аренды_недвижимости_iqmanager.docx',
+      link: '/assets/docs/Договор_аренды_недвижимости_iqmanager.docx',
     },
   ];
   return (

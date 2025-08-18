@@ -11,7 +11,7 @@ const links: LinkItem[] = [
   { path: '/partners', title: 'Партнеры' },
   { path: '/clients', title: 'Клиенты' },
   { path: '/requisites', title: 'Реквизиты' },
-  { path: '/privacy-policy', title: 'Политика конфиденциальности' },
+  { path: '/policy', title: 'Политика конфиденциальности' },
   { path: '/contract-template/', title: 'Договор с заказчиком' },
 ];
 

@@ -7,37 +7,37 @@ import { VideoComponent } from '../components/UI/VideoComponent/VideoComponent';
 const documents = [
   {
     name: 'Бытовой райдер для Ведущего',
-    link: '/assets/documentsWebsite/Райдер_ведущего.docx',
+    link: '/assets/docs/Райдер_ведущего.docx',
   },
   {
     name: 'Технический райдер для Ведущего',
-    link: '/assets/documentsWebsite/технический_райдер_ведущего.docx',
+    link: '/assets/docs/технический_райдер_ведущего.docx',
   },
   {
     name: 'Бытовой райдер для Звезды',
-    link: '/assets/documentsWebsite/райдер_звезды.docx',
+    link: '/assets/docs/райдер_звезды.docx',
   },
   {
     name: 'Технический райдер для Звезды',
-    link: '/assets/documentsWebsite/технический_райдер_звезды.docx',
+    link: '/assets/docs/технический_райдер_звезды.docx',
   },
   {
     name: 'Райдер для номера',
-    link: '/assets/documentsWebsite/райдер_номера.docx',
+    link: '/assets/docs/райдер_номера.docx',
   },
 ];
 const presents = [
   {
     name: 'Для площадок',
-    link: '/assets/documentsWebsite/ploshyadki.pdf',
+    link: '/assets/docs/ploshyadki.pdf',
   },
   {
     name: 'Для владельцев автопарка',
-    link: '/assets/documentsWebsite/avtopark.pdf',
+    link: '/assets/docs/avtopark.pdf',
   },
   {
     name: 'Для артистов',
-    link: '/assets/documentsWebsite/artist.pdf',
+    link: '/assets/docs/artist.pdf',
   },
 ];
 

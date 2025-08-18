@@ -1,0 +1,70 @@
+@use 'styles/variables' as vars;
+
+.policyTitle {
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  margin-block-end: 16px;
+  text-wrap: pretty;
+
+  @media screen and (min-width: vars.$md) {
+    font-size: 36px;
+    margin-block-end: 48px;
+  }
+}
+
+.policyList {
+  counter-reset: index;
+  list-style-type: decimal;
+  list-style-position: inside;
+  font-size: 14px;
+  font-weight: 700;
+
+  & > li {
+    counter-increment: index;
+  }
+
+  & > li + li {
+    margin-block-start: 12px;
+  }
+
+  & > li > ol {
+    font-size: 12px;
+    counter-reset: count;
+    list-style-type: none;
+    list-style-position: inside;
+    margin-block-start: 12px;
+    margin-inline-start: 20px;
+    font-weight: initial;
+
+    & > li {
+      counter-increment: count;
+      &::marker {
+        content: counter(index) '.' counter(count) '. ';
+      }
+    }
+
+    li + li {
+      margin-block-start: 8px;
+    }
+
+    & > li > ul {
+      list-style-type: disc;
+      list-style-position: inside;
+      margin-inline-start: 4px;
+      margin-block-start: 8px;
+
+      li + li {
+        margin-block-start: 8px;
+      }
+    }
+  }
+
+  @media screen and (min-width: vars.$md) {
+    font-size: 16px;
+
+    & > li > ol {
+      font-size: 14px;
+    }
+  }
+}

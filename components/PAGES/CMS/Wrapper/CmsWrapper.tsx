@@ -62,9 +62,7 @@ const ServeysSection = dynamic(
   () => import('../Sections/ServeysSection/SurveysSection'),
 );
 
-const PopularAdminSection = dynamic(
-  () => import('@admin/components/PopularAdminSection'),
-);
+import { PopularAdminSection } from '@admin/components';
 
 const Sections = {
   [CmsSectionsEnum.CATEGORIES]: <CMSCategoriesContainer />,

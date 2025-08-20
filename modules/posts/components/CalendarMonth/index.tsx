@@ -6,8 +6,8 @@ import { formatDate } from '@common/utils';
 
 import { CalendarDay } from '@posts/components';
 
-import ArrowPrev from 'public/assets/redesigned/categories/arrow-prev.svg';
-import ArrowNext from 'public/assets/redesigned/categories/arrow-next.svg';
+import ArrowPrev from 'public/assets/svg/arrow-prev.svg';
+import ArrowNext from 'public/assets/svg/arrow-next.svg';
 
 import styles from './styles.module.scss';
 

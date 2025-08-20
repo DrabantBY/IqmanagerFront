@@ -3,8 +3,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 import { CLIENT_SERVER_BASE } from 'consts/url';
-
 import { IMAGE_BLUR_DATA } from '@common/const';
+
+import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
 
 import styles from './styles.module.scss';
 
@@ -19,7 +20,9 @@ export const PopularStarsSection = ({
     <section className={styles.starsSection}>
       <div className="__container">
         <h2 className={styles.starsSectionTitle}>
-          <Link href="/categories">Популярные звезды</Link>
+          <Link href="/categories">
+            Популярные звезды <ArrowNextIcon />
+          </Link>
         </h2>
 
         <ul className={styles.starsSectionList}>
@@ -41,7 +44,15 @@ export const PopularStarsSection = ({
                   />
                 </figure>
 
-                <h3 className={styles.starsSectionSubtitle}>{name}</h3>
+                <h3 className={styles.starsSectionSubtitle}>
+                  {name}
+                  <Image
+                    src="/assets/svg/arrow-button.svg"
+                    alt={name}
+                    width={61}
+                    height={31}
+                  />
+                </h3>
               </Link>
             </li>
           ))}

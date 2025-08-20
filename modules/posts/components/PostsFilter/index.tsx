@@ -10,7 +10,7 @@ import { SideMenuShell } from '@common/ui';
 import { RangeInput, CalendarMonth, InputField } from '@posts/components';
 import { usePostsFilter } from '@posts/hooks';
 
-import FilterSvg from 'public/assets/redesigned/categories/filter.svg';
+import FilterSvg from 'public/assets/svg/filter.svg';
 
 import styles from './styles.module.scss';
 

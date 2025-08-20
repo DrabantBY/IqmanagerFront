@@ -7,14 +7,14 @@ import { CLIENTS } from 'consts/clients';
 
 import { HomeService } from '@home/services';
 import {
+  BannerSection,
   PopularCategoriesSection,
   PopularStarsSection,
   ShowcaseSection,
   ActionListSection,
 } from '@home/components';
 
-import { BannersSection } from '../components/PAGES/Landing/Components/BannersSection/BannersSection';
-import { LogosGrid } from '../components/UI/LogosGrid/LogosGrid';
+import { LogosGrid } from 'components/UI/LogosGrid/LogosGrid';
 
 type HomePagePropsType = {
   categories: HomeTypes.PopularCategory[];
@@ -47,7 +47,7 @@ const HomePage = ({ categories, stars }: HomePagePropsType) => {
         />
       </Head>
 
-      <BannersSection />
+      <BannerSection />
 
       <ShowcaseSection />
 

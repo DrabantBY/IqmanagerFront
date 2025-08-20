@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 import { Fragment } from 'react';
 
-import ArrowDownSvg from '/public/assets/redesigned/categories/arrow-down.svg';
+import ArrowDownSvg from 'public/assets/svg/arrow-down.svg';
 
 import styles from './styles.module.scss';
 

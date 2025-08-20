@@ -1,0 +1,171 @@
+@use 'styles/variables' as vars;
+
+.bannerSwiper {
+  :global(.swiper-button-prev),
+  :global(.swiper-button-next) {
+    display: none;
+    color: var(--clr-white);
+
+    svg {
+      height: 18px;
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+
+  :global(.swiper-pagination) {
+    inset-block-end: 24px;
+  }
+
+  :global(.swiper-pagination-bullet) {
+    margin-inline: 2px !important;
+    opacity: initial;
+    background-color: var(--clr-white);
+  }
+
+  :global(.swiper-pagination-bullet-active) {
+    background-color: var(--clr-blue);
+
+    &:nth-child(3n + 3) {
+      background-color: var(--clr-green);
+    }
+  }
+
+  @media screen and (min-width: vars.$md) {
+    :global(.swiper-pagination) {
+      display: none;
+    }
+
+    :global(.swiper-button-prev),
+    :global(.swiper-button-next) {
+      display: block;
+    }
+  }
+}
+
+.bannerItem {
+  min-block-size: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: space-between;
+  padding-inline: 30px;
+  padding-block-start: 30px;
+  padding-block-end: 52px;
+  border-radius: 40px;
+  background-image: url('/assets/banners/tape_mobile.svg');
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  text-wrap: pretty;
+
+  &:nth-child(3n + 1) {
+    & > .bannerTitle {
+      color: var(--clr-blue);
+    }
+
+    & > .bannerText {
+      color: var(--clr-white);
+    }
+
+    & > .bannerLink {
+      color: var(--clr-white);
+      background-color: var(--clr-blue);
+
+      &:hover {
+        color: var(--clr-blue);
+        background-color: var(--clr-green);
+      }
+    }
+
+    background-color: var(--clr-violet);
+  }
+
+  &:nth-child(3n + 2) {
+    & > .bannerTitle,
+    & > .bannerText {
+      color: var(--clr-blue);
+    }
+
+    & > .bannerLink {
+      color: var(--clr-white);
+      background-color: var(--clr-blue);
+
+      &:hover {
+        background-color: var(--clr-violet);
+      }
+    }
+
+    background-color: var(--clr-green);
+  }
+
+  &:nth-child(3n + 3) {
+    & > .bannerTitle,
+    & > .bannerText {
+      color: var(--clr-white);
+    }
+
+    & > .bannerLink {
+      color: var(--clr-blue);
+      background-color: var(--clr-green);
+
+      &:hover {
+        color: var(--clr-blue);
+        background-color: var(--clr-violet);
+      }
+    }
+
+    background-color: var(--clr-blue);
+  }
+
+  @media screen and (min-width: vars.$md) {
+    gap: 0;
+    padding-inline: 48px;
+    padding-block: 26px;
+    background-image: url('/assets/banners/tape.svg');
+  }
+}
+
+.bannerTitle {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+
+  @media screen and (min-width: vars.$lg) {
+    font-size: 64px;
+  }
+}
+
+.bannerText {
+  max-inline-size: 140px;
+  flex-grow: 1;
+  font-size: 16px;
+  font-weight: 500;
+
+  @media screen and (min-width: vars.$md) {
+    flex-grow: 0;
+    max-inline-size: initial;
+    font-size: 24px;
+  }
+}
+
+.bannerLink {
+  align-self: center;
+  display: block;
+  block-size: 26px;
+  inline-size: fit-content;
+  padding-inline: 20px;
+  align-content: center;
+  text-align: center;
+  line-height: 1;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 20px;
+
+  @media screen and (min-width: vars.$md) {
+    block-size: 40px;
+    align-self: initial;
+    font-size: 20px;
+  }
+}

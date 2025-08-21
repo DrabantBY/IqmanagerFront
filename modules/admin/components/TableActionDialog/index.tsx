@@ -87,7 +87,12 @@ export const TableActionDialog = memo(
             </Box>
           </DialogContent>
           <DialogActions>
-            <Button type="submit" variant="contained" form="addPopularPost">
+            <Button
+              type="submit"
+              variant="contained"
+              form="addPopularPost"
+              size="small"
+            >
               {btnTitle}
             </Button>
           </DialogActions>

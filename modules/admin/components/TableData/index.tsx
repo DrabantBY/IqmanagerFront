@@ -16,6 +16,7 @@ type TableDataPropsType = {
   tableTitle: string;
   headers: string[];
   rows: { id: number; values: Array<string | number> }[];
+  hasActions?: boolean;
 };
 
 export const TableData = ({
@@ -23,6 +24,7 @@ export const TableData = ({
   tableTitle,
   headers,
   rows,
+  hasActions = false,
 }: TableDataPropsType) => {
   return (
     <Paper>
@@ -37,7 +39,8 @@ export const TableData = ({
               {headers.map((header) => (
                 <TableCell key={header}>{header}</TableCell>
               ))}
-              <TableCell>Actions</TableCell>
+
+              {hasActions ? <TableCell>Actions</TableCell> : null}
             </TableRow>
           </TableHead>
           <TableBody>
@@ -46,7 +49,10 @@ export const TableData = ({
                 {values.map((value) => (
                   <TableCell key={value}>{value}</TableCell>
                 ))}
-                <TableCell sx={{ display: 'flex' }}>{children(id)}</TableCell>
+
+                {hasActions ? (
+                  <TableCell sx={{ display: 'flex' }}>{children(id)}</TableCell>
+                ) : null}
               </TableRow>
             ))}
           </TableBody>

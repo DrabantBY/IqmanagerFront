@@ -6,7 +6,7 @@ import { PopularAdminService } from '@admin/services';
 import { transformTableRowData } from '@admin/utils';
 
 import Divider from '@mui/material/Divider';
-
+import Button from '@mui/material/Button';
 import AddIcon from '@mui/icons-material/Add';
 import IconButton from '@mui/material/IconButton';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -49,9 +49,14 @@ export const PopularAdminSection = () => {
       <TableActionDialog
         title="Добавить пост в популярные"
         openBtn={(openDialog) => (
-          <IconButton color="primary" onClick={openDialog}>
-            <AddIcon />
-          </IconButton>
+          <Button
+            size="small"
+            variant="outlined"
+            startIcon={<AddIcon />}
+            onClick={openDialog}
+          >
+            Добавить
+          </Button>
         )}
         btnTitle="Добавить"
         callback={addRow}
@@ -64,6 +69,7 @@ export const PopularAdminSection = () => {
           tableTitle="Популярные посты"
           headers={Object.keys(state[0])}
           rows={transformTableRowData(state)}
+          hasActions
         >
           {(id: string | number) => {
             return (

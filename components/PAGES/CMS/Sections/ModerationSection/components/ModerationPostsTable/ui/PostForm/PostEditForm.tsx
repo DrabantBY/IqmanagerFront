@@ -68,7 +68,7 @@ import {
 } from '../../../../../../../../../store/Posts/postByIdSlice';
 import { CalendarType } from '../../../../../../../../NewPostForm/model/types/post';
 import SubcategoryComponentAdmin from './components/SubcategoryComponentAdmin';
-import { ModerationAdminService } from '@admin/services/ModerationAdminService';
+import { ModerationAdminService } from '@admin/services';
 
 const PostSchema = Yup.object().shape({
   id: Yup.number().required('ID поста обязателен'),

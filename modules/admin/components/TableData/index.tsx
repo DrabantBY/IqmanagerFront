@@ -12,7 +12,7 @@ import Toolbar from '@mui/material/Toolbar';
 import Divider from '@mui/material/Divider';
 
 type TableDataPropsType = {
-  children: (id: string | number) => ReactNode;
+  children?: (id: string | number) => ReactNode;
   tableTitle: string;
   headers: string[];
   rows: { id: number; values: Array<string | number> }[];
@@ -50,7 +50,7 @@ export const TableData = ({
                   <TableCell key={value}>{value}</TableCell>
                 ))}
 
-                {hasActions ? (
+                {hasActions && children ? (
                   <TableCell sx={{ display: 'flex' }}>{children(id)}</TableCell>
                 ) : null}
               </TableRow>

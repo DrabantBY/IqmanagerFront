@@ -6,8 +6,29 @@ export namespace AdminTypes {
     price: number;
     imageKey: string;
   };
+
   type PopularPostBody = {
     postId: number | string;
     serialNumber: number | string;
+  };
+
+  type Post = {
+    id: number;
+    name: string;
+    performer: string;
+    phone: string;
+    region: string;
+    country: string;
+    category: string;
+    hasContract: boolean;
+    status: string;
+    blocked: boolean;
+    dateCreation: string;
+    dateEdit: string;
+  };
+
+  type PostResponse = {
+    post: Post[];
+    size: number;
   };
 }

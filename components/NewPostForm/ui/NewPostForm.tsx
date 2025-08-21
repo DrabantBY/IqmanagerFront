@@ -265,7 +265,6 @@ export const NewPostForm = (props: NewPostFormProps) => {
           deleteImageFromPost({
             postId: id,
             imageId: image.imageId,
-            keyImage: image.keyImage,
           }).catch((err) => {
             console.log(err);
           }),
@@ -532,19 +531,6 @@ export const NewPostForm = (props: NewPostFormProps) => {
       formFields.imagesSet?.filter((image) => image.id !== imageId) ?? [];
     newPostActions.setField({ key: 'imagesSet', value: filteredImages });
   };
-
-  // const onRemoveImage = (postId: number, imageId: number, keyImage: string) => {
-  //   deleteImageFromPost({ postId, imageId, keyImage })
-  //     .unwrap()
-  //     .then((res) => {
-  //       refetchPost();
-  //       return res;
-  //     })
-  //     .catch((err) => {
-  //       console.log(err);
-  //       refetchPost();
-  //     });
-  // };
 
   const onRemoveMainImage = () => {
     setMainImage(null);

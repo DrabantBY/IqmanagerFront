@@ -31,4 +31,9 @@ export const headers = [
     id: 8,
     name: 'Статус',
   },
+
+  {
+    id: 9,
+    name: 'Телефон исполнителя',
+  },
 ];

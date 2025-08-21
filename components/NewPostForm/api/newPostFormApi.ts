@@ -139,11 +139,11 @@ const newPostFormApi = performerApi.injectEndpoints({
     }),
     deleteImageFromPost: build.mutation<
       void,
-      { postId: number; imageId: number; keyImage: string }
+      { postId: number; imageId: number }
     >({
-      query({ postId, imageId, keyImage }) {
+      query({ postId, imageId }) {
         return {
-          url: `/api/deleteImageFromPost?postId=${postId}&imageId=${imageId}&keyImage=${keyImage}`,
+          url: `/api/deleteImageFromPost?postId=${postId}&imageId=${imageId}`,
           method: 'DELETE',
         };
       },

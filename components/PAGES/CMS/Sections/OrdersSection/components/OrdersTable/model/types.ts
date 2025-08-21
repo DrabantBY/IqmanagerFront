@@ -17,6 +17,7 @@ export interface OrderI {
   orderPrice: string;
   dateOrder: string;
   statusOrder: string;
+  performerPhone: string;
 }
 
 export enum OrderStatusEnum {

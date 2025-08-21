@@ -1,6 +1,4 @@
-import type { FormEvent } from 'react';
-
-import { TableActionDialog } from '@admin/components';
+import type { ReactNode } from 'react';
 
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -9,70 +7,57 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-import IconButton from '@mui/material/IconButton';
-import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
+import Typography from '@mui/material/Typography';
+import Toolbar from '@mui/material/Toolbar';
+import Divider from '@mui/material/Divider';
 
 type TableDataPropsType = {
+  children: (id: string | number) => ReactNode;
+  tableTitle: string;
   headers: string[];
   rows: { id: number; values: Array<string | number> }[];
-  deleteAction: (id: number | string) => void;
-  upsertAction: (e: FormEvent<HTMLFormElement>) => void;
+  hasActions?: boolean;
 };
 
 export const TableData = ({
+  children,
+  tableTitle,
   headers,
   rows,
-  deleteAction,
-  upsertAction,
+  hasActions = false,
 }: TableDataPropsType) => {
   return (
-    <TableContainer component={Paper}>
-      <Table size="small">
-        <TableHead>
-          <TableRow>
-            {headers.map((header) => (
-              <TableCell key={header}>{header}</TableCell>
-            ))}
-            <TableCell>Actions</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {rows.map(({ id, values }) => (
-            <TableRow key={id}>
-              {values.map((value) => (
-                <TableCell key={value}>{value}</TableCell>
+    <Paper>
+      <Toolbar variant="regular">
+        <Typography variant="h6">{tableTitle}</Typography>
+      </Toolbar>
+      <Divider />
+      <TableContainer>
+        <Table size="small">
+          <TableHead>
+            <TableRow>
+              {headers.map((header) => (
+                <TableCell key={header}>{header}</TableCell>
               ))}
-              <TableCell sx={{ display: 'flex' }}>
-                <TableActionDialog
-                  openBtn={(openDialog) => (
-                    <IconButton
-                      aria-label="edit"
-                      color="secondary"
-                      onClick={openDialog}
-                    >
-                      <EditIcon />
-                    </IconButton>
-                  )}
-                  btnTitle="Редактировать"
-                  callback={upsertAction}
-                  postId={id}
-                />
 
-                <IconButton
-                  aria-label="delete"
-                  color="error"
-                  onClick={() => {
-                    deleteAction(id);
-                  }}
-                >
-                  <DeleteIcon />
-                </IconButton>
-              </TableCell>
+              {hasActions ? <TableCell>Actions</TableCell> : null}
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
+          </TableHead>
+          <TableBody>
+            {rows.map(({ id, values }) => (
+              <TableRow key={id}>
+                {values.map((value) => (
+                  <TableCell key={value}>{value}</TableCell>
+                ))}
+
+                {hasActions ? (
+                  <TableCell sx={{ display: 'flex' }}>{children(id)}</TableCell>
+                ) : null}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+    </Paper>
   );
 };

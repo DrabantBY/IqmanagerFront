@@ -59,13 +59,14 @@
 
 .showcaseLinkList {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 16px;
   font-size: 16px;
   line-height: 1;
   text-align: center;
 
   @media screen and (min-width: vars.$md) {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     font-size: 32px;
   }
 }

@@ -7,9 +7,9 @@ import { CLIENT_SERVER_BASE } from 'consts/url';
 import { IMAGE_BLUR_DATA } from '@common/const';
 import { divideTextList, formatCurrency } from '@common/utils';
 
-import LikeSvg from 'public/assets/redesigned/categories/like.svg';
-import PercentSvg from 'public/assets/redesigned/categories/persent.svg';
-import StarSvg from 'public/assets/redesigned/categories/star.svg';
+import LikeSvg from 'public/assets/svg/like.svg';
+import PercentSvg from 'public/assets/svg/persent.svg';
+import StarSvg from 'public/assets/svg/star.svg';
 
 import styles from './styles.module.scss';
 

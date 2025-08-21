@@ -6,6 +6,8 @@ import Image from 'next/image';
 import { CLIENT_SERVER_BASE } from 'consts/url';
 import { IMAGE_BLUR_DATA } from '@common/const';
 
+import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
+
 import styles from './styles.module.scss';
 
 type PopularCategoriesSectionPropsType = {
@@ -19,7 +21,9 @@ export const PopularCategoriesSection = ({
     <section className={styles.popularSection}>
       <div className="__container">
         <h2 className={styles.popularSectionTitle}>
-          <Link href="/categories">Популярные категории</Link>
+          <Link href="/categories">
+            Популярные категории <ArrowNextIcon />
+          </Link>
         </h2>
 
         <ul className={styles.popularSectionList}>
@@ -46,7 +50,13 @@ export const PopularCategoriesSection = ({
                 </figure>
 
                 <h3 className={styles.popularSectionSubtitle}>
-                  {categoryNames}
+                  {categoryNames}{' '}
+                  <Image
+                    src="/assets/svg/arrow-button.svg"
+                    alt={categoryNames}
+                    width={61}
+                    height={31}
+                  />
                 </h3>
               </Link>
             </li>

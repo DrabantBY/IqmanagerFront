@@ -21,6 +21,7 @@ function OrderRow({ order }: Props) {
       <TableCell>
         {OrderStatusEnum[order.statusOrder] ?? order.statusOrder ?? ''}
       </TableCell>
+      <TableCell>{order.performerPhone ?? ''}</TableCell>
     </>
   );
 }

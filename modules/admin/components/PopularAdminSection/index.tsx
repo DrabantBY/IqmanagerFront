@@ -4,11 +4,15 @@ import { useState, useEffect, useCallback, type FormEvent } from 'react';
 import { TableData, TableActionDialog } from '@admin/components';
 import { PopularAdminService } from '@admin/services';
 import { transformTableRowData } from '@admin/utils';
-import Divider from '@mui/material/Divider';
-import IconButton from '@mui/material/IconButton';
-import AddIcon from '@mui/icons-material/Add';
 
-const PopularAdminSection = () => {
+import Divider from '@mui/material/Divider';
+import Button from '@mui/material/Button';
+import AddIcon from '@mui/icons-material/Add';
+import IconButton from '@mui/material/IconButton';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
+
+export const PopularAdminSection = () => {
   const [state, setState] = useState<AdminTypes.PopularPost[]>([]);
 
   useEffect(() => {
@@ -43,10 +47,16 @@ const PopularAdminSection = () => {
   return (
     <>
       <TableActionDialog
+        title="Добавить пост в популярные"
         openBtn={(openDialog) => (
-          <IconButton color="primary" onClick={openDialog}>
-            <AddIcon />
-          </IconButton>
+          <Button
+            size="small"
+            variant="outlined"
+            startIcon={<AddIcon />}
+            onClick={openDialog}
+          >
+            Добавить
+          </Button>
         )}
         btnTitle="Добавить"
         callback={addRow}
@@ -56,14 +66,43 @@ const PopularAdminSection = () => {
 
       {state.length > 0 ? (
         <TableData
+          tableTitle="Популярные посты"
           headers={Object.keys(state[0])}
           rows={transformTableRowData(state)}
-          deleteAction={deleteRow}
-          upsertAction={upsertRow}
-        />
+          hasActions
+        >
+          {(id: string | number) => {
+            return (
+              <>
+                <TableActionDialog
+                  title="Редактировать популярность"
+                  openBtn={(openDialog) => (
+                    <IconButton
+                      aria-label="edit"
+                      color="secondary"
+                      onClick={openDialog}
+                    >
+                      <EditIcon />
+                    </IconButton>
+                  )}
+                  btnTitle="Редактировать"
+                  callback={upsertRow}
+                  postId={id}
+                />
+                <IconButton
+                  aria-label="delete"
+                  color="error"
+                  onClick={() => {
+                    deleteRow(id);
+                  }}
+                >
+                  <DeleteIcon />
+                </IconButton>
+              </>
+            );
+          }}
+        </TableData>
       ) : null}
     </>
   );
 };
-
-export default PopularAdminSection;

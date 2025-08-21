@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 import { SideMenuShell } from '@common/ui';
 
-import MenuSvg from 'public/assets/redesigned/categories/menu.svg';
+import MenuSvg from 'public/assets/svg/menu.svg';
 
 import styles from './styles.module.scss';
 

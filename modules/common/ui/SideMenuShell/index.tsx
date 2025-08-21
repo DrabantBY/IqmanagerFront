@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { useRef } from 'react';
 
-import CloseSvg from 'public/assets/redesigned/categories/close.svg';
+import CloseSvg from 'public/assets/svg/close.svg';
 
 import styles from './styles.module.scss';
 

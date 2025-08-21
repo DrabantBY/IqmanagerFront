@@ -3,9 +3,9 @@ import Link from 'next/link';
 import { SORTING_DATA } from '@common/const';
 import { SideMenuShell } from '@common/ui';
 
-import ArrowUpSvg from 'public/assets/redesigned/categories/long-arrow-up.svg';
-import ArrowDownSvg from 'public/assets/redesigned/categories/long-arrow-down.svg';
-import SortingSvg from 'public/assets/redesigned/categories/sorting.svg';
+import ArrowUpSvg from 'public/assets/svg/long-arrow-up.svg';
+import ArrowDownSvg from 'public/assets/svg/long-arrow-down.svg';
+import SortingSvg from 'public/assets/svg/sorting.svg';
 
 import styles from './styles.module.scss';
 

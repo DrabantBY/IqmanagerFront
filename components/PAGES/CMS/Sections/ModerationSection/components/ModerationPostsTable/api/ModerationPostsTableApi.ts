@@ -1,5 +1,5 @@
 import { PerformerI } from 'components/PAGES/CMS/Sections/UsersSection/components/PerformersTable/model/types';
-import { cmsApi } from '../../../../../../../../store/api/cmsApi';
+import { cmsApi } from 'store/api/cmsApi';
 import {
   DeliveryTypeResponse,
   mapDeliveryType,
@@ -133,14 +133,7 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
         };
       },
     }),
-    deleteImageSet: build.mutation<string, number>({
-      query: (id) => {
-        return {
-          url: `/api/deleteImageSet?id=${id}`,
-          method: 'DELETE',
-        };
-      },
-    }),
+
     deleteVideoSet: build.mutation<string, number>({
       query: (id) => {
         return {
@@ -177,18 +170,7 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
         };
       },
     }),
-    deleteImageFromPost: build.mutation<
-      string,
-      { imageId: number; keyImage: string; postId: number }
-    >({
-      query: (params) => {
-        return {
-          url: `/api/deleteImageFromPost`,
-          method: 'DELETE',
-          params,
-        };
-      },
-    }),
+
     deletePdfFromSet: build.mutation<string, { pdfId: number; postId: number }>(
       {
         query: (params) => {
@@ -341,24 +323,30 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
         };
       },
     }),
-    changePostOwner: build.mutation<string, { performerId: number, postId: number }>({
+    changePostOwner: build.mutation<
+      string,
+      { performerId: number; postId: number }
+    >({
       query: ({ performerId, postId }) => {
         return {
           url: `/api/changePostOwner`,
           method: 'POST',
-          params: {  performerId, postId  },
+          params: { performerId, postId },
           responseHandler: (res) => res.text(),
         };
       },
     }),
-    searchPerf: build.query<PerformerI[], { fullName?: string; id?: number; phone?: string }>({
+    searchPerf: build.query<
+      PerformerI[],
+      { fullName?: string; id?: number; phone?: string }
+    >({
       query: (params) => ({
         url: `/api/searchPerf`,
         method: 'POST',
         params,
       }),
     }),
-    
+
     getPostSideInfo: build.query<PostSideInfo[], { postId: number }>({
       query: ({ postId }) => ({
         url: '/api/postSideInfo',
@@ -425,12 +413,10 @@ export const {
   useEditPostMutation,
   useAddImageToSetMutation,
   useAddVideoToSetMutation,
-  useDeleteImageSetMutation,
   useDeleteVideoSetMutation,
   useGetTemplatesListQuery,
   useAddPdfToSetMutation,
   useDeleteCategoryFromPostMutation,
-  useDeleteImageFromPostMutation,
   useDeletePdfFromSetMutation,
   useDeleteRatesMutation,
   useUpdateCategoryToPostMutation,

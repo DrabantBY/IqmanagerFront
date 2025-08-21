@@ -15,12 +15,11 @@ import {
 import RestoreIcon from '@mui/icons-material/Restore';
 import CloseIcon from '@mui/icons-material/Close';
 import { useSelector } from 'react-redux';
-import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
+import { addNotification } from 'store/Notifications/notificationsSlice';
 import FormicInputImage from '../../../../../../Shared/Formic/FormicInputImage';
 import FormicTextField from '../../../../../../Shared/Formic/FormicTextField';
 import {
   useAddImageToSetMutation,
-  useDeleteImageSetMutation,
   useEditPostMutation,
   useGetPostToUpdateQuery,
   useLazyUpdatePostStatusQuery,
@@ -69,6 +68,7 @@ import {
 } from '../../../../../../../../../store/Posts/postByIdSlice';
 import { CalendarType } from '../../../../../../../../NewPostForm/model/types/post';
 import SubcategoryComponentAdmin from './components/SubcategoryComponentAdmin';
+import { ModerationAdminService } from '@admin/services/ModerationAdminService';
 
 const PostSchema = Yup.object().shape({
   id: Yup.number().required('ID поста обязателен'),
@@ -103,7 +103,9 @@ const PostEditForm = ({
     cmsState.isPostsOnModerationFiltersApplied;
 
   const [deletedMainImage, setDeletedMainImage] = useState<string | null>(null);
-  const [deletedImages, setDeletedImages] = useState<number[]>([]);
+  const [deletedImages, setDeletedImages] = useState<
+    Array<{ postId: string; imageId: string }>
+  >([]);
   const [deletedVideos, setDeletedVideos] = useState<number[]>([]);
   const [deletedPdfs, setDeletedPdfs] = useState<string[]>([]);
   const [deletedRates, setDeletedRates] = useState<number[]>([]);
@@ -115,6 +117,7 @@ const PostEditForm = ({
     isLoading,
     refetch: refetchPost,
   } = useGetPostToUpdateQuery({ id: String(postId) });
+
   const { data: templates, isLoading: isLoadingTemplates } =
     useGetTemplatesListQuery();
   const { data: postTypes, isLoading: isLoadingPostTypes } =
@@ -130,7 +133,6 @@ const PostEditForm = ({
     );
 
   const [editPost] = useEditPostMutation();
-  const [deleteImage] = useDeleteImageSetMutation();
   const [deleteVideo] = useDeleteVideoSetMutation();
   const [addImageToSet] = useAddImageToSetMutation();
   const [addVideoToSet] = useAddVideoToSetMutation();
@@ -154,53 +156,50 @@ const PostEditForm = ({
     { label: CalendarType.POST_SINGLE, value: 'POST_SINGLE' },
   ];
 
-  const initialValues = useMemo(
-    () => ({
-      id: postId,
-      name: post?.name ?? '',
-      title: post?.title ?? '',
-      status: post?.status ?? '',
-      like: post?.like ?? false,
-      lowPrice: post?.lowPrice ?? false,
-      star: post?.star ?? false,
-      extra: post?.extra ?? [],
-      postType: post?.postType ?? '',
-      country: post?.country ?? '',
-      region: post?.region ?? '',
-      city: post?.city ?? '',
-      address: post?.address ?? '',
-      paymentType: post?.paymentType ?? '',
-      deliveryType: post?.deliveryType ?? '',
-      priceForDeliveryFix: post?.priceForDeliveryFix ?? '',
-      priceForDeliveryKm: post?.priceForDeliveryKm ?? '',
-      currency: post?.currency ?? 'RUB',
-      conditions: post?.conditions ?? {
-        id: 0,
-        minTime: 0,
-        maxTime: 0,
-        radius: 0,
-        minPerson: 0,
-        maxPerson: 0,
-        additionalPrice: 0,
-        askForTheAddress: false,
-        askTheNumberOfPeople: false,
-        askTheDuration: false,
-      },
-      price: post?.price ?? '',
-      image: post?.image ?? null,
-      imageFile: null,
-      imagesSet: post?.imagesSet ?? null,
-      images: null,
-      videoSet: post?.videoSet ?? null,
-      video: '',
-      pdfSet: post?.pdfSet ?? [],
-      pdfFiles: null,
-      template: post?.template ?? '',
-      subcategory: post?.subcategory ?? [],
-      calendarType: post?.calendarType ?? '',
-    }),
-    [post, postId],
-  );
+  const initialValues = {
+    id: postId,
+    name: post?.name ?? '',
+    title: post?.title ?? '',
+    status: post?.status ?? '',
+    like: post?.like ?? false,
+    lowPrice: post?.lowPrice ?? false,
+    star: post?.star ?? false,
+    extra: post?.extra ?? [],
+    postType: post?.postType ?? '',
+    country: post?.country ?? '',
+    region: post?.region ?? '',
+    city: post?.city ?? '',
+    address: post?.address ?? '',
+    paymentType: post?.paymentType ?? '',
+    deliveryType: post?.deliveryType ?? '',
+    priceForDeliveryFix: post?.priceForDeliveryFix ?? '',
+    priceForDeliveryKm: post?.priceForDeliveryKm ?? '',
+    currency: post?.currency ?? 'RUB',
+    conditions: post?.conditions ?? {
+      id: 0,
+      minTime: 0,
+      maxTime: 0,
+      radius: 0,
+      minPerson: 0,
+      maxPerson: 0,
+      additionalPrice: 0,
+      askForTheAddress: false,
+      askTheNumberOfPeople: false,
+      askTheDuration: false,
+    },
+    price: post?.price ?? '',
+    image: post?.image ?? null,
+    imageFile: null,
+    imagesSet: post?.imagesSet ?? null,
+    images: null,
+    videoSet: post?.videoSet ?? null,
+    video: '',
+    pdfSet: post?.pdfSet ?? [],
+    pdfFiles: null,
+    template: post?.template ?? '',
+    subcategory: post?.subcategory ?? [],
+    calendarType: post?.calendarType ?? '',
+  };
 
   const templateOptions = useMemo(() => {
     if (templates) {
@@ -212,12 +211,12 @@ const PostEditForm = ({
     return [];
   }, [templates]);
 
-  const handleRemoveImage = (id: number) => {
-    setDeletedImages((prev) => [...prev, id]);
+  const moveToDelete = (imageId: string) => {
+    setDeletedImages((prev) => [...prev, { postId: `${postId}`, imageId }]);
   };
 
-  const handleRestoreImage = (id: number) => {
-    setDeletedImages((prev) => prev.filter((imageId) => imageId !== id));
+  const moveFromDelete = (id: string) => {
+    setDeletedImages((prev) => prev.filter(({ imageId }) => imageId !== id));
   };
 
   const handleRemoveVideo = (id: number) => {
@@ -472,8 +471,11 @@ const PostEditForm = ({
       }
 
       if (isImageDeleted) {
-        const deletionRequests = deletedImages.map((id) => deleteImage(id));
-        await Promise.all([...deletionRequests]);
+        await Promise.all(
+          deletedImages.map((image) =>
+            ModerationAdminService.deletePostImage(image),
+          ),
+        );
       }
 
       if (isVideoDeleted) {
@@ -646,6 +648,8 @@ const PostEditForm = ({
       })),
     [post?.status, hasContract],
   );
+
+  console.log(initialValues.imagesSet);
 
   return isLoading ? (
     <LoaderMain />
@@ -901,7 +905,9 @@ const PostEditForm = ({
                           <Box
                             position="relative"
                             style={{
-                              filter: deletedImages.includes(image.id)
+                              filter: deletedImages.some(
+                                ({ imageId }) => Number(imageId) === image.id,
+                              )
                                 ? 'grayscale(100%)'
                                 : 'none',
                             }}
@@ -911,11 +917,13 @@ const PostEditForm = ({
                               alt={`preview-${image.path}`}
                               className="rounded-md w-[300px]"
                             />
-                            {!deletedImages.includes(image.id) ? (
+                            {!deletedImages.some(
+                              ({ imageId }) => Number(imageId) === image.id,
+                            ) ? (
                               <Tooltip title="Удалить изображение">
                                 <IconButton
                                   size="small"
-                                  onClick={() => handleRemoveImage(image.id)}
+                                  onClick={() => moveToDelete(`${image.id}`)}
                                   style={{
                                     position: 'absolute',
                                     top: 0,
@@ -930,7 +938,7 @@ const PostEditForm = ({
                               <Tooltip title="Восстановить изображение">
                                 <IconButton
                                   size="small"
-                                  onClick={() => handleRestoreImage(image.id)}
+                                  onClick={() => moveFromDelete(`${image.id}`)}
                                   style={{
                                     position: 'absolute',
                                     top: 0,

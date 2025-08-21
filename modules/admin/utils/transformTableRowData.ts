@@ -1,9 +1,20 @@
-import type { AdminTypes } from '@admin/types';
+interface TableRow {
+  id:  number;
+  [key: string]: string | number | boolean;
+}
 
-export const transformTableRowData = (data: AdminTypes.PopularPost[]) => {
-  return data.reduce<Array<{ id: number; values: (string | number)[] }>>(
+interface TransformedRow {
+  id:  number;
+  values: (string | number)[];
+}
+
+export const transformTableRowData = (data: TableRow[]): TransformedRow[] => {
+  return data.reduce<TransformedRow[]>(
     (acc, item) => {
-      acc.push({ id: item.id, values: Object.values(item) });
+      acc.push({
+        id: item.id,
+        values: Object.values(item).map(val => typeof val === 'boolean' ? (val ? 'yes' : 'no') : val)
+      });
       return acc;
     },
     [],

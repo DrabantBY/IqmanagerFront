@@ -1,4 +1,5 @@
 import type { FormEvent } from 'react';
+import type { AdminTypes } from '@admin/types';
 
 import { memo, useId } from 'react';
 
@@ -12,11 +13,16 @@ type PopularAdminFormProps = {
   submitForm: (e: FormEvent<HTMLFormElement>) => void;
   closeDialog: () => void;
   submitLabel: string;
-  postId?: string | number;
+  initialValues?: AdminTypes.PopularPost;
 };
 
 export const PopularAdminForm = memo(
-  ({ submitForm, postId, submitLabel, closeDialog }: PopularAdminFormProps) => {
+  ({
+    submitForm,
+    submitLabel,
+    closeDialog,
+    initialValues,
+  }: PopularAdminFormProps) => {
     const id = useId();
 
     return (
@@ -41,20 +47,21 @@ export const PopularAdminForm = memo(
               inputMode="numeric"
               label="postId"
               name="postId"
-              value={postId}
+              defaultValue={initialValues?.id ?? ''}
               required
               fullWidth
               size="small"
               variant="outlined"
-              focused={!postId}
-              slotProps={{ input: { readOnly: Boolean(postId) } }}
+              focused={!initialValues?.id}
+              slotProps={{ input: { readOnly: Boolean(initialValues?.id) } }}
             />
 
             <TextField
               type="number"
               inputMode="numeric"
-              label="serialNumber"
+              label="порядковый номер"
               name="serialNumber"
+              defaultValue={initialValues?.serialNumber ?? ''}
               required
               fullWidth
               size="small"

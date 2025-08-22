@@ -2,7 +2,7 @@ import type { AdminTypes } from '@admin/types';
 import type { FormEvent } from 'react';
 
 import { useCallback, useEffect, useState } from 'react';
-import { BannersAdminService, PopularAdminService } from '@admin/services';
+import { BannersAdminService } from '@admin/services';
 
 export const useBannerAdminState = () => {
   const [state, setState] = useState<AdminTypes.Banner[]>([]);

@@ -11,9 +11,16 @@ export const usePopularAdminState = () => {
     PopularAdminService.getList().then(setState).catch(console.error);
   }, []);
 
-  const deleteRow = useCallback(async (rowId: string | number) => {
-    await PopularAdminService.deleOne(rowId);
-    setState((prevState) => prevState.filter(({ id }) => id !== rowId));
+  const addRow = useCallback(async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+
+    const row = await PopularAdminService.addOne(
+      Object.fromEntries(formData.entries()) as AdminTypes.PopularPostBody,
+    );
+
+    setState((prevState) => [row, ...prevState]);
   }, []);
 
   const upsertRow = useCallback(async (e: FormEvent<HTMLFormElement>) => {
@@ -25,16 +32,9 @@ export const usePopularAdminState = () => {
     );
   }, []);
 
-  const addRow = useCallback(async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    const formData = new FormData(e.currentTarget);
-
-    const row = await PopularAdminService.addOne(
-      Object.fromEntries(formData.entries()) as AdminTypes.PopularPostBody,
-    );
-
-    setState((prevState) => [row, ...prevState]);
+  const deleteRow = useCallback(async (rowId: string | number) => {
+    await PopularAdminService.deleOne(rowId);
+    setState((prevState) => prevState.filter(({ id }) => id !== rowId));
   }, []);
 
   return { state, addRow, upsertRow, deleteRow };

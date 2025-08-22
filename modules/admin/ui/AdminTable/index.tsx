@@ -7,55 +7,45 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-import Typography from '@mui/material/Typography';
-import Toolbar from '@mui/material/Toolbar';
-import Divider from '@mui/material/Divider';
+import Stack from '@mui/material/Stack';
 
 type TableDataPropsType = {
   children?: (id: string | number) => ReactNode;
-  tableTitle: string;
   headers: string[];
   rows: { id: number; values: Array<string | number> }[];
 };
 
-export const AdminTable = ({
-  children,
-  tableTitle,
-  headers,
-  rows,
-}: TableDataPropsType) => {
+export const AdminTable = ({ children, headers, rows }: TableDataPropsType) => {
   return (
-    <Paper>
-      <Toolbar variant="regular">
-        <Typography variant="h6">{tableTitle}</Typography>
-      </Toolbar>
-      <Divider />
-      <TableContainer>
-        <Table size="small">
-          <TableHead>
-            <TableRow>
-              {headers.map((header) => (
-                <TableCell key={header}>{header}</TableCell>
+    <TableContainer component={Paper} sx={{ marginBlockStart: '12px' }}>
+      <Table size="small">
+        <TableHead>
+          <TableRow selected>
+            {headers.map((header) => (
+              <TableCell align="center" key={header}>
+                {header}
+              </TableCell>
+            ))}
+
+            {children ? <TableCell>действия</TableCell> : null}
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {rows.map(({ id, values }) => (
+            <TableRow key={id}>
+              {values.map((value, index) => (
+                <TableCell key={index}>{value}</TableCell>
               ))}
 
-              {children ? <TableCell>Actions</TableCell> : null}
+              {children ? (
+                <TableCell>
+                  <Stack direction="row">{children(id)}</Stack>
+                </TableCell>
+              ) : null}
             </TableRow>
-          </TableHead>
-          <TableBody>
-            {rows.map(({ id, values }) => (
-              <TableRow key={id}>
-                {values.map((value) => (
-                  <TableCell key={value}>{value}</TableCell>
-                ))}
-
-                {children ? (
-                  <TableCell sx={{ display: 'flex' }}>{children(id)}</TableCell>
-                ) : null}
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-    </Paper>
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
   );
 };

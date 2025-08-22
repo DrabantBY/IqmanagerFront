@@ -4,6 +4,7 @@ export namespace AdminTypes {
     name: string;
     stars: number;
     price: number;
+    serialNumber: number;
     imageKey: string;
   };
 
@@ -30,5 +31,17 @@ export namespace AdminTypes {
   type PostResponse = {
     post: Post[];
     size: number;
+  };
+
+  type Banner = {
+    id: number;
+    bannerVisible: boolean;
+    title: string | null;
+    tagline: string | null;
+    linkPresence: boolean;
+    linkAddress: string | null;
+    linkInscription: string | null;
+    serialNumber: number;
+    bannerBackgroundImage: string | null;
   };
 }

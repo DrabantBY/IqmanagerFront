@@ -1,2 +1,2 @@
 export * from './PopularAdminSection';
-export * from './ModerationAdminSection';
+export * from './BannerAdminSection';

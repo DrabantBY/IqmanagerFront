@@ -1,6 +1,6 @@
 type RawRow = {
   id: number;
-  [key: string]: string | number | boolean;
+  [key: string]: string | number | boolean | null;
 };
 
 type NormalRow = {
@@ -8,13 +8,41 @@ type NormalRow = {
   values: (string | number)[];
 };
 
-export const transformTableRowData = (data: RawRow[]) => {
+type Dictionary = Readonly<object>;
+
+const normalizeRow = (row: RawRow, dictionary: Dictionary) => {
+  return Object.entries(row).reduce<(string | number)[]>((acc, [key, val]) => {
+    if (dictionary[key] && val === null) {
+      acc.push('null');
+      return acc;
+    }
+
+    if (dictionary[key] && typeof val === 'boolean' && val) {
+      acc.push('да');
+      return acc;
+    }
+
+    if (dictionary[key] && typeof val === 'boolean' && !val) {
+      acc.push('нет');
+      return acc;
+    }
+
+    if (dictionary[key]) {
+      acc.push(val as string | number);
+    }
+
+    return acc;
+  }, []);
+};
+
+export const transformTableRowData = (
+  data: RawRow[],
+  dictionary: Dictionary,
+) => {
   return data.reduce<NormalRow[]>((acc, item) => {
     acc.push({
       id: item.id,
-      values: Object.values(item).map((val) =>
-        typeof val === 'boolean' ? (val ? 'yes' : 'no') : val,
-      ),
+      values: normalizeRow(item, dictionary),
     });
     return acc;
   }, []);

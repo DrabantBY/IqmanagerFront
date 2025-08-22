@@ -9,7 +9,7 @@ type EditButtonProps = {
 
 export const EditButton = memo((props: EditButtonProps) => {
   return (
-    <IconButton aria-label="edit" color="secondary" {...props}>
+    <IconButton {...props} aria-label="edit" color="secondary">
       <EditIcon />
     </IconButton>
   );

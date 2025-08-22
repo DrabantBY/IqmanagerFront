@@ -10,6 +10,7 @@ import { transformTableRowData } from '@admin/utils';
 
 import { PopularAdminForm } from './PopularAdminForm';
 import { usePopularAdminState } from './usePopularAdminState';
+import { POPULAR_COLS_DICTIONARY } from './popularCols';
 
 export const PopularAdminSection = () => {
   const { state, addRow, upsertRow, deleteRow } = usePopularAdminState();
@@ -31,9 +32,8 @@ export const PopularAdminSection = () => {
 
       {state.length > 0 ? (
         <AdminTable
-          tableTitle="Популярные посты"
-          headers={Object.keys(state[0])}
-          rows={transformTableRowData(state)}
+          headers={Object.values(POPULAR_COLS_DICTIONARY)}
+          rows={transformTableRowData(state, POPULAR_COLS_DICTIONARY)}
         >
           {(id: string | number) => {
             return (
@@ -47,7 +47,7 @@ export const PopularAdminSection = () => {
                       submitLabel="Редактировать"
                       submitForm={upsertRow}
                       closeDialog={closeDialog}
-                      postId={id}
+                      initialValues={state.find((item) => item.id === id)}
                     />
                   )}
                 </AdminDialog>

@@ -8,7 +8,7 @@ type DeleteButtonProps = {
 
 export const DeleteButton = memo((props: DeleteButtonProps) => {
   return (
-    <IconButton aria-label="delete" color="error" {...props}>
+    <IconButton {...props} aria-label="delete" color="error">
       <DeleteIcon />
     </IconButton>
   );

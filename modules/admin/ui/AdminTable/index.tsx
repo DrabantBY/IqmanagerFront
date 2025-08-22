@@ -16,15 +16,13 @@ type TableDataPropsType = {
   tableTitle: string;
   headers: string[];
   rows: { id: number; values: Array<string | number> }[];
-  hasActions?: boolean;
 };
 
-export const TableData = ({
+export const AdminTable = ({
   children,
   tableTitle,
   headers,
   rows,
-  hasActions = false,
 }: TableDataPropsType) => {
   return (
     <Paper>
@@ -40,7 +38,7 @@ export const TableData = ({
                 <TableCell key={header}>{header}</TableCell>
               ))}
 
-              {hasActions ? <TableCell>Actions</TableCell> : null}
+              {children ? <TableCell>Actions</TableCell> : null}
             </TableRow>
           </TableHead>
           <TableBody>
@@ -50,7 +48,7 @@ export const TableData = ({
                   <TableCell key={value}>{value}</TableCell>
                 ))}
 
-                {hasActions && children ? (
+                {children ? (
                   <TableCell sx={{ display: 'flex' }}>{children(id)}</TableCell>
                 ) : null}
               </TableRow>

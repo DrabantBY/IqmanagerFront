@@ -19,20 +19,22 @@ import { LogosGrid } from 'components/UI/LogosGrid/LogosGrid';
 type HomePagePropsType = {
   categories: HomeTypes.PopularCategory[];
   stars: HomeTypes.PopularStar[];
+  banners: HomeTypes.Banner[];
 };
 
 export const getServerSideProps = (async () => {
-  const [categories, stars] = await HomeService.loadHomePageData();
+  const [categories, stars, banners] = await HomeService.loadHomePageData();
 
   return {
     props: {
       categories,
       stars,
+      banners,
     },
   };
 }) satisfies GetServerSideProps<HomePagePropsType>;
 
-const HomePage = ({ categories, stars }: HomePagePropsType) => {
+const HomePage = ({ categories, stars, banners }: HomePagePropsType) => {
   return (
     <>
       <Head>
@@ -47,7 +49,7 @@ const HomePage = ({ categories, stars }: HomePagePropsType) => {
         />
       </Head>
 
-      <BannerSection />
+      <BannerSection banners={banners} />
 
       <ShowcaseSection />
 

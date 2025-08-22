@@ -1,8 +1,12 @@
+import type { HomeTypes } from '@home/types';
+
 import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 
 import { useResizeObserver } from '@common/hooks';
+import { divideTextList } from '@common/utils';
+
 import { toggleModalOn } from 'store/Modal/modalSlice';
 import { useAppDispatch } from 'store/store';
 import { useAvatarDrawerActions } from 'components/Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
@@ -13,8 +17,8 @@ import ArrowPrevIcon from 'public/assets/svg/arrow-prev.svg';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
+
 import styles from './styles.module.scss';
-import { divideTextList } from '@common/utils';
 
 const BANNERS_DATA = [
   {
@@ -59,7 +63,11 @@ const BANNERS_DATA = [
   },
 ];
 
-export const BannerSection = () => {
+type BannerSectionProps = {
+  banners: HomeTypes.Banner[];
+};
+
+export const BannerSection = ({ banners }: BannerSectionProps) => {
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const mobile = useResizeObserver();
   const dispatch = useAppDispatch();

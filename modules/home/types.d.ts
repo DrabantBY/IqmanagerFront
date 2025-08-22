@@ -30,4 +30,15 @@ export namespace HomeTypes {
     paymentType: string;
     status: string;
   };
+
+  type Banner = {
+    id: number;
+    title: string | null;
+    tagline: string | null;
+    linkPresence: boolean;
+    linkAddress: string | null;
+    linkInscription: string | null;
+    serialNumber: number;
+    bannerBackgroundImage: string;
+  };
 }

@@ -7,17 +7,9 @@
   gap: 10px;
   color: var(--clr-violet);
 
-  li {
-    inline-size: 75%;
-  }
-
   @media screen and (min-width: vars.$sm) {
     justify-items: initial;
     grid-template-columns: repeat(2, 1fr);
-
-    li {
-      inline-size: initial;
-    }
 
     @media screen and (min-width: vars.$md) {
       grid-column: -2 / -1;

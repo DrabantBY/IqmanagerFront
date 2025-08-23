@@ -16,7 +16,10 @@
   }
 
   :global(.swiper-pagination) {
-    inset-block-end: 24px;
+    inset-block-end: 20px;
+    inline-size: fit-content;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
   }
 
   :global(.swiper-pagination-bullet) {
@@ -35,7 +38,13 @@
 
   @media screen and (min-width: vars.$md) {
     :global(.swiper-pagination) {
-      display: none;
+      inset-block-end: 28px;
+    }
+
+    :global(.swiper-pagination-bullet) {
+      inline-size: 14px;
+      block-size: 14px;
+      margin-inline: 4px !important;
     }
 
     :global(.swiper-button-prev),

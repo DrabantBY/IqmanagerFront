@@ -52,4 +52,25 @@ export class BannersAdminApiService {
       method: 'DELETE',
     });
   }
+
+  static async addImage(id: string | number, body: FormData) {
+    await fetch(`${ADMIN_SERVER_BASE}/api/addImageToBanner/${id}`, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+      method: 'POST',
+      credentials: 'include',
+      body,
+    });
+  }
+
+  static async deleteImage(id: string | number) {
+    await fetch(`${ADMIN_SERVER_BASE}/api/deleteImageFromBanner/${id}`, {
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      method: 'DELETE',
+      credentials: 'include',
+    });
+  }
 }

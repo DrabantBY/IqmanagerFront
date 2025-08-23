@@ -1,7 +1,7 @@
 import { memo } from 'react';
 
 import Button from '@mui/material/Button';
-import AddIcon from '@mui/icons-material/Add';
+import AddIcon from '@mui/icons-material/AddBox';
 
 type AddButtonProps = {
   onClick: () => void;

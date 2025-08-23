@@ -5,6 +5,7 @@ import {
   AdminTable,
   DeleteButton,
   EditButton,
+  ImageButton,
 } from '@admin/ui';
 
 import { transformTableRowData } from '@admin/utils';
@@ -12,7 +13,8 @@ import { BANNER_COLS_DICTIONARY } from './bannerCols';
 import { BannerAdminForm } from './BannerAdminForm';
 
 export const BannerAdminSection = () => {
-  const { state, addRow, upsertRow, deleteRow } = useBannerAdminState();
+  const { state, addRow, upsertRow, deleteRow, changeImage, deleteImage } =
+    useBannerAdminState();
 
   return (
     <>
@@ -33,10 +35,17 @@ export const BannerAdminSection = () => {
         <AdminTable
           headers={Object.values(BANNER_COLS_DICTIONARY)}
           rows={transformTableRowData(state, BANNER_COLS_DICTIONARY)}
+          deleteImage={deleteImage}
         >
           {(id: string | number) => {
             return (
               <>
+                <ImageButton
+                  onChange={(e) => {
+                    changeImage(e, id);
+                  }}
+                />
+
                 <AdminDialog
                   title="Редактировать баннер"
                   openBtn={(openDialog) => <EditButton onClick={openDialog} />}

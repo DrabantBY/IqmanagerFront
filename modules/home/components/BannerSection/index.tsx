@@ -93,7 +93,7 @@ export const BannerSection = ({ banners }: BannerSectionProps) => {
             delay: 5000,
           }}
           autoHeight
-          pagination
+          pagination={{ clickable: true }}
           navigation={{
             nextEl: '.swiper-button-next',
             prevEl: '.swiper-button-prev',

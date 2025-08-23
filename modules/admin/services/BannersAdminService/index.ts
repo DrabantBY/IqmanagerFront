@@ -17,4 +17,12 @@ export class BannersAdminService {
   static deleOne(id: string | number) {
     return BannersAdminApiService.deleteBanner(id);
   }
+
+  static addImage(id: string | number, body: FormData) {
+    return BannersAdminApiService.addImage(id, body);
+  }
+
+  static deleteImage(id: string | number) {
+    return BannersAdminApiService.deleteImage(id);
+  }
 }

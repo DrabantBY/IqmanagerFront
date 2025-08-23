@@ -1,5 +1,5 @@
 import type { AdminTypes } from '@admin/types';
-import type { FormEvent } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
 
 import { useCallback, useEffect, useState } from 'react';
 import { BannersAdminService } from '@admin/services';
@@ -54,5 +54,35 @@ export const useBannerAdminState = () => {
     setState((prevState) => prevState.filter(({ id }) => id !== rowId));
   }, []);
 
-  return { state, addRow, upsertRow, deleteRow };
+  const changeImage = useCallback(
+    async (e: ChangeEvent<HTMLInputElement>, id: string | number) => {
+      if (e.target.files && e.target.files.length > 0) {
+        const formData = new FormData();
+        formData.set('image', e.target.files[0]);
+
+        await BannersAdminService.addImage(id, formData);
+
+        const { name } = e.target.files[0];
+
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === id ? { ...item, bannerBackgroundImage: name } : item,
+          ),
+        );
+      }
+    },
+    [],
+  );
+
+  const deleteImage = useCallback(async (id: string | number) => {
+    await BannersAdminService.deleteImage(id);
+
+    setState((prevState) =>
+      prevState.map((item) =>
+        item.id === id ? { ...item, bannerBackgroundImage: null } : item,
+      ),
+    );
+  }, []);
+
+  return { state, addRow, upsertRow, deleteRow, changeImage, deleteImage };
 };

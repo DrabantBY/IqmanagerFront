@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
 
+import { ImageCell } from '@admin/ui';
+import { checkImageExt } from '@admin/utils';
+
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -13,9 +16,15 @@ type TableDataPropsType = {
   children?: (id: string | number) => ReactNode;
   headers: string[];
   rows: { id: number; values: Array<string | number> }[];
+  deleteImage?: (id: string | number) => void;
 };
 
-export const AdminTable = ({ children, headers, rows }: TableDataPropsType) => {
+export const AdminTable = ({
+  children,
+  headers,
+  rows,
+  deleteImage,
+}: TableDataPropsType) => {
   return (
     <TableContainer component={Paper} sx={{ marginBlockStart: '12px' }}>
       <Table size="small">
@@ -34,7 +43,17 @@ export const AdminTable = ({ children, headers, rows }: TableDataPropsType) => {
           {rows.map(({ id, values }) => (
             <TableRow key={id}>
               {values.map((value, index) => (
-                <TableCell key={index}>{value}</TableCell>
+                <TableCell key={index}>
+                  {checkImageExt(value) && deleteImage ? (
+                    <ImageCell
+                      imageId={id}
+                      deleteImage={deleteImage}
+                      imageName={value as string}
+                    />
+                  ) : (
+                    value
+                  )}
+                </TableCell>
               ))}
 
               {children ? (

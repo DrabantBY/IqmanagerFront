@@ -54,7 +54,7 @@
   }
 }
 
-.bannerItem {
+.bannerSlide {
   min-block-size: 350px;
   display: flex;
   flex-direction: column;
@@ -64,9 +64,11 @@
   padding-block-start: 30px;
   padding-block-end: 52px;
   border-radius: 40px;
-  background-image: url('/assets/banners/tape_mobile.svg');
-  background-repeat: no-repeat;
-  background-position: left bottom;
+  background-repeat: no-repeat, no-repeat;
+  background-position:
+    left bottom,
+    top right;
+  background-size: auto, 178px;
   text-wrap: pretty;
 
   &:nth-child(3n + 1) {
@@ -74,7 +76,7 @@
       color: var(--clr-blue);
     }
 
-    & > .bannerText {
+    & > .bannerTagline {
       color: var(--clr-white);
     }
 
@@ -93,7 +95,7 @@
 
   &:nth-child(3n + 2) {
     & > .bannerTitle,
-    & > .bannerText {
+    & > .bannerTagline {
       color: var(--clr-blue);
     }
 
@@ -111,7 +113,7 @@
 
   &:nth-child(3n + 3) {
     & > .bannerTitle,
-    & > .bannerText {
+    & > .bannerTagline {
       color: var(--clr-white);
     }
 
@@ -132,7 +134,7 @@
     gap: 0;
     padding-inline: 48px;
     padding-block: 26px;
-    background-image: url('/assets/banners/tape.svg');
+    background-size: auto, cover;
   }
 }
 
@@ -146,7 +148,7 @@
   }
 }
 
-.bannerText {
+.bannerTagline {
   max-inline-size: 140px;
   flex-grow: 1;
   font-size: 16px;

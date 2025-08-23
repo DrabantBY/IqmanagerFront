@@ -1,7 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { IBasketItem } from '../../components/PAGES/Basket/BasketPageContainer';
 import { AdminI } from '../../components/PAGES/CMS/Sections/AdminRulesSection/components/AdminsTable/model/types';
-import { BannerI } from '../../components/PAGES/CMS/Sections/BannersSection/components/BannersTable/model/types';
 import { ServerPaymentsFromClientsResponse } from '../../components/PAGES/CMS/Sections/ClientPaymentsSection/components/PaymentsFromClientsTable/model/types';
 import {
   AllContracts,
@@ -33,7 +32,6 @@ export interface ModalState {
   promoFormStatus: 'create' | 'update' | null;
   selectedPromo: PromoI | null;
   bannerFormStatus: 'create' | 'update' | null;
-  selectedBanner: BannerI | null;
   openContractId: null | number;
   openTransactionId: null | string;
   isPerformerFiltersApplied: boolean;
@@ -70,7 +68,6 @@ const initialState: ModalState = {
   promoFormStatus: null,
   selectedPromo: null,
   bannerFormStatus: null,
-  selectedBanner: null,
   openContractId: null,
   openTransactionId: null,
   isPerformerFiltersApplied: false,
@@ -159,14 +156,7 @@ export const cmsSlice = createSlice({
     ) => {
       state.bannerFormStatus = action.payload;
     },
-    setSelectedBanner: (
-      state,
-      action: {
-        payload: BannerI | null;
-      },
-    ) => {
-      state.selectedBanner = action.payload;
-    },
+
     setOpenContractId: (
       state,
       action: {
@@ -387,7 +377,6 @@ export const {
   setPromoFormStatus,
   setSelectedPromo,
   setBannerFormStatus,
-  setSelectedBanner,
   setOpenContractId,
   setOpenTransactionId,
   setIsPerformerFiltersApplied,

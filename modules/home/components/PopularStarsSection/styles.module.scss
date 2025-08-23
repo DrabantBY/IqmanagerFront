@@ -53,7 +53,10 @@
   border-radius: 40px;
 
   &:hover {
-    background-color: var(--clr-violet);
+    .starsSectionSubtitle > span {
+      color: var(--clr-blue);
+      background-color: var(--clr-violet);
+    }
   }
 }
 
@@ -65,6 +68,22 @@
   font-size: 24px;
   font-weight: 500;
   text-wrap: balance;
+
+  span {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    block-size: 31px;
+    inline-size: 61px;
+    color: var(--clr-violet);
+    background-color: #d9e0ff;
+    border-radius: 20px;
+
+    svg {
+      width: 34px;
+    }
+  }
 
   @media screen and (min-width: vars.$md) {
     font-size: 28px;

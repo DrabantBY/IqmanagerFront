@@ -7,6 +7,7 @@ import { CLIENT_SERVER_BASE } from 'consts/url';
 import { IMAGE_BLUR_DATA } from '@common/const';
 
 import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
+import LongArrowNextIcon from 'public/assets/svg/long-arrow-next.svg';
 
 import styles from './styles.module.scss';
 
@@ -50,13 +51,11 @@ export const PopularCategoriesSection = ({
                 </figure>
 
                 <h3 className={styles.popularSectionSubtitle}>
-                  {categoryNames}{' '}
-                  <Image
-                    src="/assets/svg/arrow-button.svg"
-                    alt={categoryNames}
-                    width={61}
-                    height={31}
-                  />
+                  {categoryNames}
+
+                  <span>
+                    <LongArrowNextIcon />
+                  </span>
                 </h3>
               </Link>
             </li>

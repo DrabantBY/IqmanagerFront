@@ -60,7 +60,7 @@
   flex-direction: column;
   gap: 18px;
   justify-content: space-between;
-  padding-inline: 30px;
+  padding-inline: 20px;
   padding-block-start: 30px;
   padding-block-end: 52px;
   border-radius: 40px;
@@ -142,6 +142,7 @@
 }
 
 .bannerTitle {
+  max-inline-size: 880px;
   font-size: 32px;
   font-weight: 600;
   line-height: 1;

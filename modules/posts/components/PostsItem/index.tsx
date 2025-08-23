@@ -10,6 +10,7 @@ import { divideTextList, formatCurrency } from '@common/utils';
 import LikeSvg from 'public/assets/svg/like.svg';
 import PercentSvg from 'public/assets/svg/persent.svg';
 import StarSvg from 'public/assets/svg/star.svg';
+import ReviewSvg from 'public/assets/svg/review.svg';
 
 import styles from './styles.module.scss';
 
@@ -33,60 +34,59 @@ export const PostsItem = ({ post }: PostsItemPropsType) => {
           />
         </figure>
 
-        <h3 className={styles.postItemTitle}>{post.name}</h3>
+        <h3 className={styles.postItemTitle}>
+          {post.name}
 
-        <p className={styles.postItemSubtitle}>{post.address}</p>
+          <span className={styles.postItemSubtitle}>{post.address}</span>
+        </h3>
 
-        <span className={styles.postItemId}>{post.id}</span>
+        <hr />
 
-        <span className={styles.postItemPrice}>
-          {formatCurrency(post.price, post.currency)}
-        </span>
-
-        <div className={styles.postItemRating}>
-          <div className={styles.postItemStars}>
-            {Array.from({ length: 5 }, (_, i) => (
-              <StarSvg
-                key={i}
-                fill={
-                  post.stars && post.stars >= i + 1 ? 'currentColor' : 'none'
-                }
-              />
-            ))}
-          </div>
-
-          {post.like || post.lowPrice ? (
-            <span className={styles.postItemTooltips}>
-              {post.like ? (
-                <span
-                  className={styles.postItemTooltip}
-                  data-tooltip="IQM рекомендует"
-                >
-                  <LikeSvg />
-                </span>
-              ) : null}
-
-              {post.lowPrice ? (
-                <span
-                  className={styles.postItemTooltip}
-                  data-tooltip="Низкая цена"
-                >
-                  <PercentSvg />
-                </span>
-              ) : null}
-            </span>
-          ) : null}
-        </div>
-
-        <ul className={styles.postItemText}>
+        <ul className={styles.postItemDesktopText}>
           {divideTextList(post.title).map((chunk, i) => (
             <li key={i}>{chunk}</li>
           ))}
         </ul>
 
-        <button type="button" className={styles.postItemLink}>
-          подробнее
-        </button>
+        <div className={styles.postItemSide}>
+          <span className={styles.postItemId}>{post.id}</span>
+
+          <div className={styles.postItemLabel}>
+            {post.like ? (
+              <span>
+                <LikeSvg /> IQ&nbsp;рекомендует
+              </span>
+            ) : null}
+
+            {post.lowPrice ? (
+              <span>
+                <PercentSvg /> Выгодно
+              </span>
+            ) : null}
+          </div>
+
+          <div className={styles.postItemRating}>
+            <span>
+              <StarSvg /> {post.stars}
+            </span>
+
+            <span>
+              <ReviewSvg /> {post.views} отзывов
+            </span>
+          </div>
+
+          <ul className={styles.postItemMobileText}>
+            {divideTextList(post.title).map((chunk, i) => (
+              <li key={i}>{chunk}</li>
+            ))}
+          </ul>
+
+          <span className={styles.postItemPrice}>
+            {formatCurrency(post.price, post.currency)}
+          </span>
+
+          <span className={styles.postItemLink}>Подробнее</span>
+        </div>
       </Link>
     </li>
   );

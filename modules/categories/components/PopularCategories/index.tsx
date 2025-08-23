@@ -17,7 +17,7 @@ export const PopularCategories = ({
 
       <ul className={styles.popularList}>
         {categories.map((category) => (
-          <PopularCategory key={category.id} category={category} />
+          <PopularCategory key={category.id} post={category} />
         ))}
       </ul>
     </section>

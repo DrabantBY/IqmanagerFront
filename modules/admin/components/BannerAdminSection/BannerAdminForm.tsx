@@ -120,8 +120,8 @@ export const BannerAdminForm = memo(
             </Stack>
 
             <TextField
-              type="url"
-              inputMode="url"
+              type="text"
+              inputMode="text"
               label="адрес ссылки"
               name="linkAddress"
               fullWidth

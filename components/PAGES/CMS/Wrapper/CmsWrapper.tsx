@@ -31,9 +31,9 @@ const PromoSection = dynamic(
 const CMSCategoriesContainer = dynamic(
   () => import('../Sections/CategoriesSection/ui/CMSCategoriesContainer'),
 );
-const BannersSection = dynamic(
-  () => import('../Sections/BannersSection/BannersSection'),
-);
+// const BannersSection = dynamic(
+//   () => import('../Sections/BannersSection/BannersSection'),
+// );
 const TemplatesSection = dynamic(
   () => import('../Sections/TemplatesSection/TemplatesSection'),
 );
@@ -62,7 +62,7 @@ const ServeysSection = dynamic(
   () => import('../Sections/ServeysSection/SurveysSection'),
 );
 
-import { PopularAdminSection } from '@admin/components';
+import { PopularAdminSection, BannerAdminSection } from '@admin/components';
 
 const Sections = {
   [CmsSectionsEnum.CATEGORIES]: <CMSCategoriesContainer />,
@@ -71,7 +71,8 @@ const Sections = {
   [CmsSectionsEnum.CONTRACTS]: <ContractsSection />,
   [CmsSectionsEnum.USERS_LIST]: <UsersSection />,
   [CmsSectionsEnum.PROMOS]: <PromoSection />,
-  [CmsSectionsEnum.BANNERS]: <BannersSection />,
+  // [CmsSectionsEnum.BANNERS]: <BannersSection />,
+  [CmsSectionsEnum.BANNERS]: <BannerAdminSection />,
   [CmsSectionsEnum.CLIENT_PAYMENTS]: <ClientPaymentsSection />,
   [CmsSectionsEnum.PAYMENTS_TO_PERFORMERS]: <PerformerPaymentsSection />,
   [CmsSectionsEnum.ORDERS]: <OrdersSection />,

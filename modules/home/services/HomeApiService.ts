@@ -12,4 +12,9 @@ export class HomeApiService {
     const response = await fetch(`${CLIENT_SERVER_BASE}/api/stars`);
     return (await response.json()) as HomeTypes.PopularStar[];
   }
+
+  static async getBanners() {
+    const response = await fetch(`${CLIENT_SERVER_BASE}/api/getAllBanners`);
+    return (await response.json()) as HomeTypes.Banner[];
+  }
 }

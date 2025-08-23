@@ -1,0 +1,26 @@
+.imageCellFigure {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 10px;
+
+  &:hover {
+    & > button {
+      visibility: initial;
+    }
+  }
+}
+
+.imageCellPicture {
+  object-fit: cover;
+  object-position: center;
+}
+
+.imageCellDelete {
+  position: absolute;
+  visibility: hidden;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+}

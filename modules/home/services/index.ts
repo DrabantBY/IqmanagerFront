@@ -5,6 +5,7 @@ export class HomeService {
     return Promise.all([
       HomeApiService.getPopularCategories(),
       HomeApiService.getPopularStars(),
+      HomeApiService.getBanners(),
     ]);
   }
 }

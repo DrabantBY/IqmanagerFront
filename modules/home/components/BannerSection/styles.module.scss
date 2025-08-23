@@ -134,7 +134,10 @@
     gap: 0;
     padding-inline: 48px;
     padding-block: 26px;
-    background-size: auto, cover;
+    background-position:
+      left bottom,
+      center right;
+    background-size: auto, contain;
   }
 }
 

@@ -3,6 +3,7 @@ import type { HomeTypes } from '@home/types';
 import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
+import { CLIENT_SERVER_BASE } from 'consts/url';
 
 import { useResizeObserver } from '@common/hooks';
 import { divideTextList } from '@common/utils';
@@ -20,49 +21,6 @@ import 'swiper/css/navigation';
 
 import styles from './styles.module.scss';
 
-const BANNERS_DATA = [
-  {
-    text: 'Берем на себя все заботы :)',
-    title: 'Все для организации\nпраздника мечты',
-    label: 'Смотреть категории',
-    href: '/categories',
-  },
-
-  {
-    text: 'Сделаем праздник незабываемым!',
-    title: 'Детский праздник\nЛучшая цена 2025 года!',
-    label: 'Смотреть категории',
-    href: '/categories',
-  },
-
-  {
-    text: 'Ваш праздник — ваши правила',
-    title: 'Соберите праздник сами!\nВыгодно с гарантией\nкачества!',
-    label: 'Смотреть категории',
-    href: '/categories',
-  },
-
-  {
-    text: 'Мы ценим ваше время',
-    title: '1.Выберите услугу.\n2.Оформите заказ.\n3.Оплатите онлайн.',
-    label: 'Смотреть категории',
-    href: '/categories',
-  },
-
-  {
-    text: 'Берем на себя все заботы :)',
-    title:
-      'Нет свободного времени?\nЗвоните 8-495-783-48-50\nили оставьте заявку',
-    label: 'Оставить заявку',
-  },
-
-  {
-    text: 'Праздник там, где вы!',
-    title: 'Заказы из регионов РФ\nи других стран —\nчерез заявку',
-    label: 'Оставить заявку',
-  },
-];
-
 type BannerSectionProps = {
   banners: HomeTypes.Banner[];
 };
@@ -71,6 +29,7 @@ export const BannerSection = ({ banners }: BannerSectionProps) => {
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const mobile = useResizeObserver();
   const dispatch = useAppDispatch();
+  const backgroundImageSrc = `/assets/banners/tape${mobile ? '_mobile' : ''}.svg`;
 
   const onClick = () => {
     if (mobile) {
@@ -99,31 +58,47 @@ export const BannerSection = ({ banners }: BannerSectionProps) => {
             prevEl: '.swiper-button-prev',
           }}
         >
-          {BANNERS_DATA.map(({ text, title, label, href }, index) => (
-            <SwiperSlide key={index} className={styles.bannerItem}>
-              <p className={styles.bannerText}>{text}</p>
+          {banners.map(
+            ({
+              id,
+              title,
+              tagline,
+              linkPresence,
+              linkAddress,
+              linkInscription,
+              bannerBackgroundImage,
+            }) => (
+              <SwiperSlide
+                key={id}
+                className={styles.bannerSlide}
+                style={{
+                  backgroundImage: `url(${backgroundImageSrc}), url(${CLIENT_SERVER_BASE}/api/downloadImage?key=${bannerBackgroundImage})`,
+                }}
+              >
+                <p className={styles.bannerTagline}>{tagline}</p>
 
-              <ul className={styles.bannerTitle}>
-                {divideTextList(title).map((chunk, index) => (
-                  <li key={index}>{chunk}</li>
-                ))}
-              </ul>
-
-              {href ? (
-                <Link className={styles.bannerLink} href={href}>
-                  {label}
-                </Link>
-              ) : (
-                <button
-                  className={styles.bannerLink}
-                  type="button"
-                  onClick={onClick}
-                >
-                  {label}
-                </button>
-              )}
-            </SwiperSlide>
-          ))}
+                <ul className={styles.bannerTitle}>
+                  {divideTextList(title ?? '').map((chunk, index) => (
+                    <li key={index}>{chunk}</li>
+                  ))}
+                </ul>
+                <div>{id}</div>
+                {linkPresence ? (
+                  <Link className={styles.bannerLink} href={linkAddress || '#'}>
+                    {linkInscription}
+                  </Link>
+                ) : (
+                  <button
+                    className={styles.bannerLink}
+                    type="button"
+                    onClick={onClick}
+                  >
+                    {linkInscription}
+                  </button>
+                )}
+              </SwiperSlide>
+            ),
+          )}
 
           <button type="button" className="swiper-button-next">
             <ArrowNextIcon />

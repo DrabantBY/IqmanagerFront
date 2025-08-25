@@ -7,6 +7,7 @@ export namespace PostsType {
     blurImage: string;
     address: string;
     views: number;
+    comments: number;
     like: boolean;
     stars: number;
     star: boolean;
@@ -34,5 +35,8 @@ export namespace PostsType {
     max?: string;
     order?: string;
     date?: string;
+    minTime?: string;
+    maxTime?: string;
+    search?: string;
   };
 }

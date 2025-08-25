@@ -55,7 +55,10 @@ const PostsPage = ({
           {breadcrumbs.links.at(-1)?.label}
         </h2>
 
-        <PostsFilter query={query} mobile={isMobile} />
+        <PostsFilter
+          initialValues={query as PostsType.QueryParams}
+          mobile={isMobile}
+        />
 
         {list.posts.length > 0 ? (
           <>

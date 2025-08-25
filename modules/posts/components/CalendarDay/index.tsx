@@ -1,5 +1,3 @@
-import type { ChangeEvent } from 'react';
-
 import { memo } from 'react';
 
 import styles from './styles.module.scss';
@@ -8,8 +6,7 @@ type CalendarDayPropsType = {
   label: number;
   name: string;
   value: string;
-  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  checked: boolean;
+  defaultChecked: boolean;
 };
 
 export const CalendarDay = memo(({ label, ...other }: CalendarDayPropsType) => {

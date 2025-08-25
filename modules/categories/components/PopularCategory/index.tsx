@@ -71,7 +71,7 @@ export const PopularCategory = ({ post }: PopularCategoryProps) => {
             </span>
 
             <span>
-              <ReviewSvg /> {post.views} отзывов
+              <ReviewSvg /> {post.comments} отзывов
             </span>
           </div>
 

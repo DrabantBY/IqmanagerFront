@@ -55,9 +55,6 @@ export class BannersAdminApiService {
 
   static async addImage(id: string | number, body: FormData) {
     await fetch(`${ADMIN_SERVER_BASE}/api/addImageToBanner/${id}`, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
       method: 'POST',
       credentials: 'include',
       body,

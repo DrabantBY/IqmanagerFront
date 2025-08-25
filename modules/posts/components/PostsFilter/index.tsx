@@ -1,3 +1,7 @@
+import type { PostsType } from '@posts/types';
+
+import { useRouter } from 'next/navigation';
+
 import {
   MIN_PRICE,
   MAX_PRICE,
@@ -8,22 +12,41 @@ import {
 import { SideMenuShell } from '@common/ui';
 
 import { RangeInput, CalendarMonth, InputField } from '@posts/components';
-import { usePostsFilter } from '@posts/hooks';
 
 import FilterSvg from 'public/assets/svg/filter.svg';
 
 import styles from './styles.module.scss';
+import { FormEvent } from 'react';
 
-type PostsFilterPropsType = {
-  query: Record<string, string | string[] | undefined>;
+type PostsFilterProps = {
+  initialValues: PostsType.QueryParams;
   mobile?: boolean;
 };
 
 export const PostsFilter = ({
-  query,
+  initialValues,
   mobile = false,
-}: PostsFilterPropsType) => {
-  const { formValue, setFormValue, submitFormValue } = usePostsFilter(query);
+}: PostsFilterProps) => {
+  const { push } = useRouter();
+
+  const submitForm = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+    const searchParams = new URLSearchParams(initialValues);
+
+    searchParams.set('p', '0');
+
+    for (const [key, value] of formData.entries()) {
+      if (value) {
+        searchParams.set(key, value as string);
+      } else {
+        searchParams.delete(key);
+      }
+    }
+
+    push(`/posts?${searchParams}`);
+  };
 
   if (mobile) {
     return (
@@ -40,15 +63,14 @@ export const PostsFilter = ({
         )}
       >
         {(closeMenu) => (
-          <form className={styles.filterForm} onSubmit={submitFormValue}>
+          <form className={styles.filterForm} onSubmit={submitForm}>
             <fieldset>
               <InputField
                 type="search"
                 inputMode="search"
                 name="search"
                 placeholder="Найти"
-                value={formValue.search}
-                onInput={setFormValue}
+                defaultValue={initialValues.search ?? ''}
               />
             </fieldset>
 
@@ -58,8 +80,9 @@ export const PostsFilter = ({
               <CalendarMonth
                 header
                 name="date"
-                date={formValue.date ? new Date(formValue.date) : new Date()}
-                onChange={setFormValue}
+                date={
+                  initialValues.date ? new Date(initialValues.date) : new Date()
+                }
               />
             </fieldset>
 
@@ -74,9 +97,8 @@ export const PostsFilter = ({
                 step={STEP_TIME}
                 nameMin="minTime"
                 nameMax="maxTime"
-                minValue={formValue.minTime as number}
-                maxValue={formValue.maxTime as number}
-                onInput={setFormValue}
+                minValue={Number(initialValues.minTime ?? MIN_TIME)}
+                maxValue={Number(initialValues.maxTime ?? MAX_TIME)}
                 timeFormat
               />
             </fieldset>
@@ -91,10 +113,9 @@ export const PostsFilter = ({
                 inputMode="numeric"
                 name="min"
                 placeholder="От"
-                value={formValue.min}
-                onInput={setFormValue}
                 min={MIN_PRICE}
                 max={MAX_PRICE}
+                defaultValue={initialValues?.min}
               />
 
               <InputField
@@ -102,10 +123,9 @@ export const PostsFilter = ({
                 inputMode="numeric"
                 name="max"
                 placeholder="До"
-                value={formValue.max}
-                onInput={setFormValue}
                 min={MIN_PRICE}
                 max={MAX_PRICE}
+                defaultValue={initialValues?.max}
               />
             </fieldset>
 
@@ -126,15 +146,13 @@ export const PostsFilter = ({
     <section className={styles.filterSection}>
       <h2 className={styles.filterTitle}>Фильтры</h2>
 
-      <form className={styles.filterForm} onSubmit={submitFormValue}>
+      <form className={styles.filterForm} onSubmit={submitForm}>
         <fieldset>
           <InputField
             type="search"
             inputMode="search"
             name="search"
             placeholder="Найти"
-            value={formValue.search}
-            onInput={setFormValue}
           />
         </fieldset>
 
@@ -144,8 +162,9 @@ export const PostsFilter = ({
           <CalendarMonth
             header
             name="date"
-            date={formValue.date ? new Date(formValue.date) : new Date()}
-            onChange={setFormValue}
+            date={
+              initialValues.date ? new Date(initialValues.date) : new Date()
+            }
           />
         </fieldset>
 
@@ -160,9 +179,8 @@ export const PostsFilter = ({
             step={STEP_TIME}
             nameMin="minTime"
             nameMax="maxTime"
-            minValue={formValue.minTime as number}
-            maxValue={formValue.maxTime as number}
-            onInput={setFormValue}
+            minValue={Number(initialValues.minTime ?? MIN_TIME)}
+            maxValue={Number(initialValues.maxTime ?? MAX_TIME)}
             timeFormat
           />
         </fieldset>
@@ -177,10 +195,9 @@ export const PostsFilter = ({
             inputMode="numeric"
             name="min"
             placeholder="От"
-            value={formValue.min}
-            onInput={setFormValue}
             min={MIN_PRICE}
             max={MAX_PRICE}
+            defaultValue={initialValues?.min}
           />
 
           <InputField
@@ -188,10 +205,9 @@ export const PostsFilter = ({
             inputMode="numeric"
             name="max"
             placeholder="До"
-            value={formValue.max}
-            onInput={setFormValue}
             min={MIN_PRICE}
             max={MAX_PRICE}
+            defaultValue={initialValues?.max}
           />
         </fieldset>
 

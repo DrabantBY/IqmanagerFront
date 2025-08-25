@@ -5,17 +5,18 @@ import { memo } from 'react';
 
 import styles from './styles.module.scss';
 
-type InputFieldPropsType = {
+type InputFieldProps = {
   type: string;
   name: string;
-  value: string | number;
-  onInput: (e: ChangeEvent<HTMLInputElement>) => void;
+  value?: string | number;
+  defaultValue?: string | number;
+  onInput?: (e: ChangeEvent<HTMLInputElement>) => void;
   placeholder?: string;
   inputMode?: CommonType.InputMode;
   min?: number;
   max?: number;
 };
 
-export const InputField = memo((props: InputFieldPropsType) => {
+export const InputField = memo((props: InputFieldProps) => {
   return <input className={styles.textInput} {...props} />;
 });

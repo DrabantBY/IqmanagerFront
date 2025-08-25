@@ -1,18 +1,17 @@
 import type { ChangeEvent } from 'react';
 
-import { memo, useEffect, useRef } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 
 import { formatNumber, formatTime } from '@common/utils';
 
 import styles from './styles.module.scss';
 
-type RangeInputPropsType = {
+type RangeInputProps = {
   min: number;
   max: number;
   step: number;
   nameMin: string;
   nameMax: string;
-  onInput: (e: ChangeEvent<HTMLInputElement>) => void;
   minValue?: number;
   maxValue?: number;
   timeFormat?: boolean;
@@ -25,34 +24,45 @@ export const RangeInput = memo(
     step,
     nameMin,
     nameMax,
-    onInput,
     minValue = min,
     maxValue = max,
     timeFormat = false,
-  }: RangeInputPropsType) => {
+  }: RangeInputProps) => {
     const rangeRef = useRef<null | HTMLInputElement>(null);
+
+    const [state, setState] = useState({
+      [nameMin]: minValue,
+      [nameMax]: maxValue,
+    });
+
+    const onInput = (e: ChangeEvent<HTMLInputElement>) => {
+      setState((prevState) => ({
+        ...prevState,
+        [e.target.name]: e.target.valueAsNumber,
+      }));
+    };
 
     useEffect(() => {
       if (rangeRef.current) {
-        const minRange = `${(minValue / max) * 100}%`;
-        const maxRange = `${(maxValue / max) * 100}%`;
+        const minRange = `${(Math.min(state[nameMin], state[nameMax]) / max) * 100}%`;
+        const maxRange = `${(Math.max(state[nameMin], state[nameMax]) / max) * 100}%`;
 
         rangeRef.current.style.setProperty('--min-range', minRange);
         rangeRef.current.style.setProperty('--max-range', maxRange);
       }
-    }, [minValue, maxValue, max]);
+    }, [state, nameMin, nameMax, max]);
 
     return (
       <div className={styles.rangeShell}>
         <span className={styles.rangeMinLabel}>
           {timeFormat
-            ? formatTime(Math.min(minValue, maxValue))
-            : formatNumber(Math.min(minValue, maxValue))}
+            ? formatTime(Math.min(state[nameMin], state[nameMax]))
+            : formatNumber(Math.min(state[nameMin], state[nameMax]))}
         </span>
         <span className={styles.rangeMaxLabel}>
           {timeFormat
-            ? formatTime(Math.max(minValue, maxValue))
-            : formatNumber(Math.max(minValue, maxValue))}
+            ? formatTime(Math.max(state[nameMin], state[nameMax]))
+            : formatNumber(Math.max(state[nameMin], state[nameMax]))}
         </span>
 
         <input
@@ -60,7 +70,7 @@ export const RangeInput = memo(
           className={styles.rangeItem}
           name={nameMin}
           type="range"
-          value={minValue}
+          value={state[nameMin]}
           onInput={onInput}
           min={min}
           max={max}
@@ -71,7 +81,7 @@ export const RangeInput = memo(
           className={styles.rangeItem}
           name={nameMax}
           type="range"
-          value={maxValue}
+          value={state[nameMax]}
           onInput={onInput}
           min={min}
           max={max}

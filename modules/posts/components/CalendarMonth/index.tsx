@@ -1,4 +1,3 @@
-import type { ChangeEvent } from 'react';
 import { memo, useState } from 'react';
 
 import { WEEK_DAYS } from '@common/const';
@@ -14,12 +13,11 @@ import styles from './styles.module.scss';
 type CalendarMonthPropsType = {
   name: string;
   date: Date;
-  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
   header?: boolean;
 };
 
 export const CalendarMonth = memo(
-  ({ name, date, onChange, header = false }: CalendarMonthPropsType) => {
+  ({ name, date, header = false }: CalendarMonthPropsType) => {
     const [currentDate, setCurrentDate] = useState<Date>(date);
 
     const setPrevMonth = () => {
@@ -115,8 +113,7 @@ export const CalendarMonth = memo(
                 label={i + 1}
                 name={name}
                 value={value}
-                onChange={onChange}
-                checked={value === current}
+                defaultChecked={value === current}
               />
             );
           })}

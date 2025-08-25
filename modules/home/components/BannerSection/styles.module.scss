@@ -131,24 +131,26 @@
   }
 
   @media screen and (min-width: vars.$md) {
+    min-block-size: 370px;
     gap: 0;
     padding-inline: 48px;
     padding-block: 26px;
-    background-position:
-      left bottom,
-      center right;
-    background-size: auto, contain;
+    background-size: auto, 33.333%;
   }
 }
 
 .bannerTitle {
-  max-inline-size: 880px;
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 600;
   line-height: 1;
 
-  @media screen and (min-width: vars.$lg) {
-    font-size: 64px;
+  @media screen and (min-width: vars.$md) {
+    max-inline-size: 66.666%;
+    font-size: 32px;
+
+    @media screen and (min-width: vars.$lg) {
+      font-size: 52px;
+    }
   }
 }
 
@@ -156,7 +158,6 @@
   max-inline-size: 140px;
   flex-grow: 1;
   font-size: 16px;
-  font-weight: 500;
 
   @media screen and (min-width: vars.$md) {
     flex-grow: 0;

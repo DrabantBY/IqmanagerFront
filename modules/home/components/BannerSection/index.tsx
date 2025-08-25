@@ -82,7 +82,7 @@ export const BannerSection = ({ banners }: BannerSectionProps) => {
                     <li key={index}>{chunk}</li>
                   ))}
                 </ul>
-                <div>{id}</div>
+
                 {linkPresence ? (
                   <Link className={styles.bannerLink} href={linkAddress || '#'}>
                     {linkInscription}

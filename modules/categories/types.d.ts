@@ -20,6 +20,7 @@ export namespace CategoriesType {
     blurImage: null | string;
     address: string;
     views: number;
+    comments: number;
     like: boolean;
     stars: number;
     star: boolean;

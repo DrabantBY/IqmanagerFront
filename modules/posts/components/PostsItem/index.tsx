@@ -71,7 +71,7 @@ export const PostsItem = ({ post }: PostsItemPropsType) => {
             </span>
 
             <span>
-              <ReviewSvg /> {post.views} отзывов
+              <ReviewSvg /> {post.comments} отзывов
             </span>
           </div>
 

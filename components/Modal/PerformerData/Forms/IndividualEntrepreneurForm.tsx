@@ -13,88 +13,83 @@ const IndividualEntrepreneurForm = ({ debug = false }: Props) => {
   const component = (
     <>
       <Field
+        type="string"
+        inputMode="string"
         component={CustomFormikInputField}
         label="Наименование ИП"
         name="IPName"
       />
       <Field
+        type="string"
+        inputMode="numeric"
         component={CustomFormikInputField}
         label="ОГРН"
         name="OGRN"
-        type="number"
       />
       <Field
+        type="string"
+        inputMode="numeric"
         component={CustomFormikInputField}
         label="ИНН"
         name="inn"
-        type="number"
       />
       <Field
+        type="string"
+        inputMode="string"
         component={CustomFormikInputField}
         label="Адрес местонахождения"
         name="address"
       />
       <Field
+        type="string"
+        inputMode="string"
         component={CustomFormikInputField}
         label="Наименование банка"
         name="bank"
       />
       <Field
+        type="string"
+        inputMode="string"
         component={CustomFormikInputField}
         label="Расчетный счет"
         name="settlementAccount"
-        type="number"
       />
       <Field
+        type="string"
+        inputMode="string"
         component={CustomFormikInputField}
         label="Корреспондентский счет"
         name="correspondentAccount"
-        type="number"
       />
       <Field
+        type="string"
+        inputMode="string"
         component={CustomFormikInputField}
         label="БИК"
         name="bik"
-        type="number"
       />
     </>
   );
 
   const normalSchema = Yup.object().shape({
     IPName: Yup.string().required('Обязательное поле'),
-    OGRN: Yup.number()
-      .test(
-        'len',
-        'Должен содержать 15 цифр',
-        (val) => !!val && val.toString().length === 15,
-      )
-      .required('Обязательное поле'),
+    OGRN: Yup.string()
+      .required('Обязательное поле')
+      .matches(/^\d{15}$/, 'Должен содержать 15 цифр'),
     inn: Yup.string()
-      .matches(/^\d{10,12}$/, 'ИНН должен состоять из 10 или 12 цифр')
-      .required('Обязательное поле'),
+      .required('Обязательное поле')
+      .matches(/^\d{10,12}$/, 'Должен содержать 10 или 12 цифр'),
     address: Yup.string().required('Обязательное поле'),
     bank: Yup.string().required('Обязательное поле'),
-    settlementAccount: Yup.number()
-      .test(
-        'len',
-        'Должен содержать 20 цифр',
-        (val) => !!val && val.toString().length === 20,
-      )
-      .required('Обязательное поле'),
-    correspondentAccount: Yup.number()
-      .test(
-        'len',
-        'Должен содержать 20 цифр',
-        (val) => !!val && val.toString().length === 20,
-      )
-      .required('Обязательное поле'),
-    bik: Yup.number()
-      .test(
-        'len',
-        'Должен содержать 9 цифр',
-        (val) => !!val && val.toString().length === 9,
-      )
-      .required('Обязательное поле'),
+    settlementAccount: Yup.string()
+      .required('Обязательное поле')
+      .matches(/^\d{20}$/, 'Должен содержать 20 цифр'),
+    correspondentAccount: Yup.string()
+      .required('Обязательное поле')
+      .matches(/^\d{20}$/, 'Должен содержать 20 цифр'),
+    bik: Yup.string()
+      .required('Обязательное поле')
+      .matches(/^\d{9}$/, 'Должен содержать 9 цифр'),
   });
   const debugSchema = Yup.object().shape({
     IPName: Yup.string(),

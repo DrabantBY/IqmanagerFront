@@ -10,7 +10,7 @@ const FooterPageNavbar = () => {
   const url = router.asPath;
 
   const aboutUsPages = [
-    { name: 'О проекте', url: `/project-history` },
+    { name: 'О проекте', url: `/about` },
     { name: 'Наши партнеры', url: `/partners` },
     { name: 'Наши клиенты', url: `/clients` },
     { name: 'Контакты', url: `/contacts` },

@@ -1,0 +1,128 @@
+@use 'styles/variables' as vars;
+
+.ourHistoryTitle {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  margin-block-end: 24px;
+  color: var(--clr-blue);
+
+  @media screen and (min-width: vars.$md) {
+    margin-block-end: 40px;
+    font-size: 52px;
+  }
+}
+
+.ourHistoryList {
+  display: grid;
+  row-gap: 18px;
+  text-wrap: pretty;
+
+  @media screen and (min-width: vars.$md) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+
+    @media screen and (min-width: vars.$lg) {
+      grid-template-columns: 35% 1fr 1fr 35%;
+    }
+  }
+
+  & > li {
+    align-content: center;
+    border-radius: 40px;
+    background-repeat: no-repeat, no-repeat;
+    background-position:
+      left top,
+      right bottom;
+
+    &:nth-child(odd) {
+      min-inline-size: 350px;
+      aspect-ratio: 492 / 331;
+      text-align: center;
+      font-size: 92px;
+
+      @media screen and (min-width: vars.$sm) {
+        min-inline-size: initial;
+        aspect-ratio: initial;
+
+        @media screen and (min-width: vars.$xl) {
+          font-size: 128px;
+        }
+      }
+    }
+
+    &:nth-child(even) {
+      padding-block: 22px;
+      padding-inline: 28px;
+      font-size: 18px;
+
+      @media screen and (min-width: vars.$md) {
+        grid-column: -3 / -1;
+
+        @media screen and (min-width: vars.$lg) {
+          grid-column: -4 / -1;
+          padding-block: 45px;
+          padding-inline: 80px;
+          line-height: 2;
+
+          @media screen and (min-width: vars.$xl) {
+            font-size: 26px;
+          }
+        }
+      }
+    }
+
+    &:nth-child(7n + 1),
+    &:nth-child(7n + 2) {
+      color: var(--clr-white);
+      background-color: var(--clr-blue);
+    }
+
+    &:nth-child(7n + 1) {
+      background-image:
+        url('/assets/about/2008_1.svg'), url('/assets/about/2008_2.svg');
+    }
+
+    &:nth-child(7n + 3),
+    &:nth-child(7n + 4) {
+      color: var(--clr-blue);
+      background-color: var(--clr-violet);
+    }
+
+    &:nth-child(7n + 3) {
+      background-image:
+        url('/assets/about/2018_1.svg'), url('/assets/about/2018_2.svg');
+
+      @media screen and (min-width: vars.$md) {
+        grid-column: -2 / -1;
+        grid-row: 2 / 3;
+
+        @media screen and (min-width: vars.$lg) {
+          grid-column: -2 / -1;
+        }
+      }
+    }
+
+    &:nth-child(7n + 4) {
+      @media screen and (min-width: vars.$md) {
+        grid-column: 1 / 3;
+        grid-row: 2 / 3;
+
+        @media screen and (min-width: vars.$lg) {
+          grid-column: 1 / 4;
+        }
+      }
+    }
+
+    &:nth-child(7n + 5),
+    &:nth-child(7n + 6) {
+      color: var(--clr-blue);
+      background-color: var(--clr-green);
+    }
+
+    &:nth-child(7n + 5) {
+      background-image:
+        url('/assets/about/current_1.svg'), url('/assets/about/current_2.svg');
+    }
+  }
+}

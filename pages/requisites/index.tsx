@@ -27,7 +27,7 @@ const requisites = [
   { title: 'Корреспондентский счет:', text: '30101 810 4 0000 0000225' },
 ];
 
-const Requisites = () => {
+const RequisitesPage = () => {
   return (
     <>
       <Head>
@@ -54,4 +54,4 @@ const Requisites = () => {
   );
 };
 
-export default Requisites;
+export default RequisitesPage;

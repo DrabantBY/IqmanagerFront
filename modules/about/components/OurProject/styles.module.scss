@@ -1,0 +1,48 @@
+@use 'styles/variables' as vars;
+
+.ourProjectShell {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-inline: 30px;
+  padding-block-start: 40px;
+  padding-block-end: 120px;
+  border-radius: 40px;
+  text-wrap: pretty;
+  color: var(--clr-blue);
+  background-color: var(--clr-dark);
+  background-image:
+    url('/assets/about/tape_our_mob.svg'), url('/assets/about/loop_our_mob.svg');
+  background-repeat: no-repeat, no-repeat;
+  background-position:
+    left bottom,
+    top right;
+
+  @media screen and (min-width: vars.$md) {
+    padding-inline: 80px;
+    padding-block-end: 70px;
+    background-image:
+      url('/assets/about/loop_our.svg'), url('/assets/about/tape_our.svg');
+    background-position:
+      bottom right,
+      top right;
+  }
+}
+
+.ourProjectTitle {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+
+  @media screen and (min-width: vars.$md) {
+    font-size: 52px;
+  }
+}
+
+.ourProjectText {
+  font-size: 18px;
+
+  @media screen and (min-width: vars.$md) {
+    font-size: 32px;
+  }
+}

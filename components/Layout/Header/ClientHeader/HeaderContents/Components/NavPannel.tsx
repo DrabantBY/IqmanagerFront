@@ -53,11 +53,11 @@ const NavPannel = () => {
       </Link>
 
       <Link
-        href="/project-history"
+        href="/about"
         className={clsx(
           {
-            'border-opacity-100': router.asPath === '/project-history',
-            'border-opacity-0': router.asPath !== '/project-history',
+            'border-opacity-100': router.asPath === '/about',
+            'border-opacity-0': router.asPath !== '/about',
           },
           'cursor-pointer transition-all duration-200  hover:text-iqAccentColor',
         )}

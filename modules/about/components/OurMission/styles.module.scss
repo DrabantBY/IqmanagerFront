@@ -1,0 +1,49 @@
+@use 'styles/variables' as vars;
+
+.ourMissionContent {
+  padding-inline: 28px;
+  padding-block-start: 28px;
+  padding-block-end: 128px;
+  border-radius: 40px;
+  text-wrap: pretty;
+  color: var(--clr-white);
+  background-color: var(--clr-blue);
+  background-image: url('/assets/about/our_mission1.svg');
+  background-repeat: no-repeat;
+  background-position: bottom right;
+
+  @media screen and (min-width: vars.$lg) {
+    padding-inline: 80px;
+    padding-block: 60px;
+    background-image: url('/assets/about/our_mission2.svg');
+    background-position: right;
+    background-size: contain;
+  }
+}
+
+.ourMissionTitle {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  margin-block-end: 24px;
+
+  @media screen and (min-width: vars.$md) {
+    font-size: 52px;
+  }
+}
+
+.ourMissionText {
+  font-size: 18px;
+
+  & + & {
+    margin-block-start: 18px;
+  }
+
+  @media screen and (min-width: vars.$md) {
+    font-size: 32px;
+
+    & + & {
+      margin-block-start: initial;
+    }
+  }
+}

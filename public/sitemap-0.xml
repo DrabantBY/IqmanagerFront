@@ -13,7 +13,7 @@
 <url><loc>http://localhost:3000/payment-description</loc><changefreq>daily</changefreq><priority>0.7</priority><lastmod>2022-06-03T11:07:43.418Z</lastmod></url>
 <url><loc>http://localhost:3000/posters</loc><changefreq>daily</changefreq><priority>0.7</priority><lastmod>2022-06-03T11:07:43.418Z</lastmod></url>
 <url><loc>http://localhost:3000/policy</loc><changefreq>daily</changefreq><priority>0.7</priority><lastmod>2022-06-03T11:07:43.418Z</lastmod></url>
-<url><loc>http://localhost:3000/project-history</loc><changefreq>daily</changefreq><priority>0.7</priority><lastmod>2022-06-03T11:07:43.418Z</lastmod></url>
+<url><loc>http://localhost:3000/about</loc><changefreq>daily</changefreq><priority>0.7</priority><lastmod>2022-06-03T11:07:43.418Z</lastmod></url>
 <url><loc>http://localhost:3000/requisites</loc><changefreq>daily</changefreq><priority>0.7</priority><lastmod>2022-06-03T11:07:43.418Z</lastmod></url>
 <url><loc>http://localhost:3000/tstUI</loc><changefreq>daily</changefreq><priority>0.7</priority><lastmod>2022-06-03T11:07:43.418Z</lastmod></url>
 <url><loc>http://localhost:3000/tstform</loc><changefreq>daily</changefreq><priority>0.7</priority><lastmod>2022-06-03T11:07:43.418Z</lastmod></url>

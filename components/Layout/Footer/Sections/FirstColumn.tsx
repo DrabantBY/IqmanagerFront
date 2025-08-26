@@ -7,7 +7,7 @@ interface LinkItem {
 
 const links: LinkItem[] = [
   { path: '/categories', title: 'Каталог' },
-  { path: '/project-history', title: 'О нас' },
+  { path: '/about', title: 'О нас' },
   { path: '/partners', title: 'Партнеры' },
   { path: '/clients', title: 'Клиенты' },
   { path: '/requisites', title: 'Реквизиты' },

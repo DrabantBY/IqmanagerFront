@@ -1,0 +1,135 @@
+@use 'styles/variables' as vars;
+
+.forClientsShell {
+  display: grid;
+  row-gap: 18px;
+  font-size: 18px;
+  text-wrap: pretty;
+
+  @media screen and (min-width: vars.$sm) {
+    grid-template-columns: 2fr 3fr;
+    gap: 20px;
+
+    & + & {
+      .forClientsFigure {
+        grid-column: -2 / -1;
+        grid-row: 2 / 3;
+      }
+      grid-template-columns: 3fr 2fr;
+    }
+
+    @media screen and (min-width: vars.$xl) {
+      grid-template-columns: 490px 1fr;
+
+      & + & {
+        grid-template-columns: 1fr 490px;
+      }
+    }
+  }
+}
+
+.forClientsTitle {
+  margin-block-end: 8px;
+  font-weight: bold;
+  line-height: 1;
+  font-size: 32px;
+  color: var(--clr-blue);
+
+  @media screen and (min-width: vars.$sm) {
+    margin-block-end: 20px;
+    grid-column: 1 / -1;
+
+    @media screen and (min-width: vars.$md) {
+      font-size: 52px;
+    }
+  }
+}
+
+.forClientsFigure {
+  position: relative;
+  inline-size: 100%;
+  border-radius: 40px;
+  overflow: hidden;
+  aspect-ratio: 350 / 486;
+
+  @media screen and (min-width: vars.$sm) {
+    aspect-ratio: initial;
+  }
+}
+
+.forClientsImage {
+  position: absolute;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.forClientsList {
+  counter-reset: item;
+
+  li + li {
+    margin-block-start: 18px;
+  }
+
+  & > li {
+    counter-increment: item;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    place-items: center;
+    column-gap: 28px;
+    padding-inline: 24px;
+    padding-block: 24px;
+    border-radius: 30px;
+    background-repeat: no-repeat;
+    background-position: top right;
+
+    &:nth-child(3n + 1) {
+      color: var(--clr-white);
+      background-color: var(--clr-blue);
+    }
+
+    &:nth-child(3n + 2) {
+      color: var(--clr-blue);
+      background-color: var(--clr-violet);
+    }
+
+    &:nth-child(3n + 3) {
+      color: var(--clr-blue);
+      background-color: var(--clr-green);
+    }
+
+    &::before {
+      content: counter(item);
+      font-size: 80px;
+      line-height: 1;
+    }
+
+    @media screen and (min-width: vars.$lg) {
+      padding-inline: 60px;
+      padding-block: 60px;
+
+      &:nth-child(3n + 1) {
+        background-image: url('/assets/about/client1.svg');
+      }
+
+      &:nth-child(3n + 2) {
+        background-image: url('/assets/about/client2.svg');
+      }
+
+      &:nth-child(3n + 3) {
+        background-image: url('/assets/about/client3.svg');
+      }
+
+      &::before {
+        font-size: 100px;
+      }
+    }
+  }
+
+  @media screen and (min-width: vars.$lg) {
+    font-size: 28px;
+
+    @media screen and (min-width: vars.$xl) {
+      font-size: 32px;
+    }
+  }
+}

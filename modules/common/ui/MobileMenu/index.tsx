@@ -45,7 +45,7 @@ export const MobileMenu = ({ handler, menu }: MobileMenuPropsType) => {
               ))}
 
               <li onClick={closeMenu}>
-                <Link href="/project-history">О нас</Link>
+                <Link href="/about">О нас</Link>
               </li>
 
               <hr />

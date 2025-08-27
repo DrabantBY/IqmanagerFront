@@ -46,7 +46,7 @@ module.exports = withMDX({
       },
     ];
   },
-  webpack(config, { isServer }) {
+  webpack(config) {
     config.module.rules.push({
       test: /\.svg$/,
       issuer: /\.(js|ts)x?$/,

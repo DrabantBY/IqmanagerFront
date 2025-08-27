@@ -1,6 +1,12 @@
 import clsx from 'clsx';
 import Link from 'next/link';
-import { OKIcon, TiktokIcon, VKIcon, YoutubeIcon,InstagramIcon, TelegramIcon } from '../../../UI/Icons';
+import {
+  OKIcon,
+  TiktokIcon,
+  VKIcon,
+  YoutubeIcon,
+  TelegramIcon,
+} from '../../../UI/Icons';
 
 interface Props {
   title: string;
@@ -15,44 +21,27 @@ interface SocialLink {
 
 const SOCIAL_LINKS: SocialLink[] = [
   {
-    icon: (
-      <YoutubeIcon className="w-[28px] md:w-[72px] xl:w-[144px] h-auto" />
-    ),
+    icon: <YoutubeIcon className="w-[28px] md:w-[72px] xl:w-[144px] h-auto" />,
     title: 'youtube',
     href: 'https://youtube.com/@iq_manager_org?si=JCuI6FirjfljjnWf',
   },
   {
-    icon: (
-      <VKIcon className="w-[28px] md:w-[56px] xl:w-[112px] h-auto" />
-    ),
+    icon: <VKIcon className="w-[28px] md:w-[56px] xl:w-[112px] h-auto" />,
     title: 'vk',
     href: 'https://vk.com/iq_manager_org?from=groups',
   },
   {
-    icon: (
-      <OKIcon className="w-[28px] md:w-[58px] xl:w-[116px] h-auto" />
-    ),
+    icon: <OKIcon className="w-[28px] md:w-[58px] xl:w-[116px] h-auto" />,
     title: 'ok',
     href: 'https://ok.ru/group/70000036951570',
   },
   {
-    icon: (
-      <TiktokIcon className="w-[28px] md:w-[58px] xl:w-[116px] h-auto" />
-    ),
+    icon: <TiktokIcon className="w-[28px] md:w-[58px] xl:w-[116px] h-auto" />,
     title: 'tiktok',
     href: 'https://www.tiktok.com/@iqmanager',
   },
   {
-    icon: (
-      <InstagramIcon className="w-[28px] md:w-[58px] xl:w-[116px] h-auto" />
-    ),
-    title: 'instagram',
-    href: 'https://www.instagram.com/iqmanager/',
-  },
-  {
-    icon: (
-      <TelegramIcon className="w-[28px] md:w-[58px] xl:w-[116px] h-auto" />
-    ),
+    icon: <TelegramIcon className="w-[28px] md:w-[58px] xl:w-[116px] h-auto" />,
     title: 'telegram',
     href: 'https://t.me/iqmanager_org',
   },
@@ -70,7 +59,7 @@ const SocialMedia = (props: Props) => {
           props.className,
         )}
       >
-        {SOCIAL_LINKS.map(({icon,title, href}) => (
+        {SOCIAL_LINKS.map(({ icon, title, href }) => (
           <Link
             key={title}
             href={href}

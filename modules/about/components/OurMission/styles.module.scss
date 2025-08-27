@@ -8,14 +8,14 @@
   text-wrap: pretty;
   color: var(--clr-white);
   background-color: var(--clr-blue);
-  background-image: url('/assets/about/our_mission1.svg');
+  background-image: url('/assets/about/our_mission_bg_mobile.svg');
   background-repeat: no-repeat;
   background-position: bottom right;
 
   @media screen and (min-width: vars.$lg) {
     padding-inline: 80px;
     padding-block: 60px;
-    background-image: url('/assets/about/our_mission2.svg');
+    background-image: url('/assets/about/our_mission_bg.svg');
     background-position: right;
     background-size: contain;
   }

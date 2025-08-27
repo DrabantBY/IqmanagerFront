@@ -20,8 +20,8 @@
   border-radius: 40px;
   background-image: url('/assets/redesigned/templates/patterns.svg');
   background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
+  background-position: center;
+  background-size: 101%;
 
   @media screen and (min-width: vars.$lg) {
     display: block;

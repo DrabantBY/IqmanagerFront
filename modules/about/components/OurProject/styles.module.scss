@@ -1,9 +1,6 @@
 @use 'styles/variables' as vars;
 
 .ourProjectShell {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
   padding-inline: 30px;
   padding-block-start: 40px;
   padding-block-end: 120px;
@@ -12,20 +9,20 @@
   color: var(--clr-blue);
   background-color: var(--clr-dark);
   background-image:
-    url('/assets/about/tape_our_mob.svg'), url('/assets/about/loop_our_mob.svg');
+    url('/assets/about/our_project_bg_top.svg'),
+    url('/assets/about/our_project_bg_bottom.svg');
   background-repeat: no-repeat, no-repeat;
   background-position:
-    left bottom,
-    top right;
+    right top,
+    left bottom;
 
   @media screen and (min-width: vars.$md) {
     padding-inline: 80px;
     padding-block-end: 70px;
-    background-image:
-      url('/assets/about/loop_our.svg'), url('/assets/about/tape_our.svg');
-    background-position:
-      bottom right,
-      top right;
+    background-image: url('/assets/about/our_project_bg.svg');
+    background-repeat: no-repeat;
+    background-position: right top;
+    background-size: contain;
   }
 }
 
@@ -33,16 +30,26 @@
   font-size: 32px;
   font-weight: 700;
   line-height: 1;
+  margin-block-end: 24px;
 
   @media screen and (min-width: vars.$md) {
     font-size: 52px;
+    margin-block-end: 40px;
   }
 }
 
 .ourProjectText {
   font-size: 18px;
 
+  & + & {
+    margin-block-start: 24px;
+  }
+
   @media screen and (min-width: vars.$md) {
     font-size: 32px;
+
+    & + & {
+      margin-block-start: 60px;
+    }
   }
 }

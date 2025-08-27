@@ -1,0 +1,52 @@
+@use 'styles/variables' as vars;
+
+.ourPartnerContent {
+  padding-inline: 28px;
+  padding-block: 80px;
+  border-radius: 40px;
+  text-wrap: balance;
+  color: var(--clr-white);
+  background-color: var(--clr-blue);
+  background-repeat: no-repeat no-repeat;
+  background-position: top, bottom;
+  background-size: contain, contain;
+  background-image:
+    url('/assets/about/our_partner_top.svg'),
+    url('/assets/about/our_partner_bottom.svg');
+
+  @media screen and (min-width: vars.$lg) {
+    padding-inline: 80px;
+    padding-block: 60px;
+    background-image: url('/assets/about/our_partner_side.svg');
+    background-position: right;
+    background-size: contain;
+  }
+}
+
+.ourPartnerTitle {
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 700;
+  margin-block-end: 18px;
+
+  @media screen and (min-width: vars.$md) {
+    font-size: 52px;
+    margin-block-end: 28px;
+  }
+}
+
+.ourPartnerText {
+  font-size: 18px;
+
+  & + & {
+    margin-block-start: 18px;
+  }
+
+  @media screen and (min-width: vars.$md) {
+    font-size: 32px;
+
+    & + & {
+      margin-block-start: initial;
+    }
+  }
+}

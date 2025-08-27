@@ -6,6 +6,9 @@ import {
   ForClients,
   OurMission,
   OurHistory,
+  OurPartner,
+  SelectUs,
+  OurPrinciples,
 } from '@about/components';
 
 const clientSectionData = [
@@ -50,6 +53,9 @@ const AboutPage = () => {
 
       <OurMission />
       <OurHistory />
+      <OurPartner />
+      <SelectUs />
+      <OurPrinciples />
     </>
   );
 };

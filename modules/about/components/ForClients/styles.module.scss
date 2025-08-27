@@ -80,11 +80,12 @@
     padding-block: 24px;
     border-radius: 30px;
     background-repeat: no-repeat;
-    background-position: top right;
+    background-position: right top;
 
     &:nth-child(3n + 1) {
       color: var(--clr-white);
       background-color: var(--clr-blue);
+      background-position: right bottom;
     }
 
     &:nth-child(3n + 2) {
@@ -108,15 +109,15 @@
       padding-block: 60px;
 
       &:nth-child(3n + 1) {
-        background-image: url('/assets/about/client1.svg');
+        background-image: url('/assets/about/tape.svg');
       }
 
       &:nth-child(3n + 2) {
-        background-image: url('/assets/about/client2.svg');
+        background-image: url('/assets/about/loop.svg');
       }
 
       &:nth-child(3n + 3) {
-        background-image: url('/assets/about/client3.svg');
+        background-image: url('/assets/about/alfa.svg');
       }
 
       &::before {

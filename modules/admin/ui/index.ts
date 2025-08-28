@@ -4,5 +4,5 @@ export * from './AdminDialog';
 export * from './AdminTable';
 export * from './DeleteButton';
 export * from './ImageButton';
-export * from './CloseButton';
+export * from './RemoveImageButton';
 export * from './ImageCell';

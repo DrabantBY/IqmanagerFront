@@ -1,4 +1,4 @@
-import { CmsSectionsEnum } from '../../../../../store/CMS/cmsSectionsEnum';
+import { CmsSectionsEnum } from 'store/CMS/cmsSectionsEnum';
 
 const roleToSectionMap = {
   SUPER_ADMIN: [

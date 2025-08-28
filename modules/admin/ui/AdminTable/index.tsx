@@ -58,7 +58,7 @@ export const AdminTable = ({
 
               {children ? (
                 <TableCell>
-                  <Stack direction="row">{children(id)}</Stack>
+                  <Stack direction="row" spacing={0.5} >{children(id)}</Stack>
                 </TableCell>
               ) : null}
             </TableRow>

@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { CLIENT_SERVER_BASE } from 'consts/url';
 
 import { IMAGE_BLUR_DATA } from '@common/const';
-import { CloseButton } from '@admin/ui';
+import { RemoveImageButton } from '@admin/ui';
 
 import styles from './styles.module.scss';
 
@@ -32,7 +32,7 @@ export const ImageCell = memo(
           sizes="160px"
         />
 
-        <CloseButton className={styles.imageCellDelete} onClick={onClick} />
+        <RemoveImageButton className={styles.imageCellDelete} onClick={onClick} />
       </figure>
     );
   },

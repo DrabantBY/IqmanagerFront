@@ -1,0 +1,97 @@
+@use 'styles/variables' as vars;
+
+.aboutFormShell {
+  display: grid;
+  row-gap: 18px;
+
+  @media screen and (min-width: vars.$sm) {
+    grid-template-columns: 3fr 2fr;
+    gap: 20px;
+
+    @media screen and (min-width: vars.$md) {
+      grid-template-columns: repeat(2, 1fr);
+
+      @media screen and (min-width: vars.$lg) {
+        grid-template-columns: 1fr 490px;
+      }
+    }
+  }
+}
+
+.aboutFormContainer {
+  padding-block: 24px;
+  padding-inline: 28px;
+  background-color: var(--clr-blue);
+  border-radius: 40px;
+
+  @media screen and (min-width: vars.$sm) {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+
+    @media screen and (min-width: vars.$xl) {
+      padding-block: 60px;
+      padding-inline: 80px;
+    }
+  }
+}
+
+.aboutFormTitle {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-block-end: 24px;
+  color: var(--clr-white);
+
+  @media screen and (min-width: vars.$xl) {
+    font-size: 52px;
+    margin-block-end: 40px;
+  }
+}
+
+.aboutFormBody {
+  display: flex;
+  flex-direction: column;
+  row-gap: 14px;
+  color: var(--clr-blue);
+  font-size: 16px;
+
+  @media screen and (min-width: vars.$xl) {
+    font-size: 32px;
+  }
+}
+
+.aboutFormInput {
+  inline-size: 100%;
+  block-size: 42px;
+  padding-inline: 16px;
+  border-radius: 40px;
+  background-color: var(--clr-white);
+
+  @media screen and (min-width: vars.$xl) {
+    block-size: 76px;
+    font-size: 32px;
+    padding-inline: 32px;
+  }
+}
+
+.aboutFormSubmit {
+  display: block;
+  block-size: 30px;
+  padding-inline: 18px;
+  align-self: center;
+  line-height: 1;
+  align-content: center;
+  text-align: center;
+  background-color: var(--clr-green);
+  border-radius: 40px;
+
+  &:hover {
+    background-color: var(--clr-violet);
+  }
+
+  @media screen and (min-width: vars.$xl) {
+    block-size: 62px;
+    padding-inline: 24px;
+    align-self: flex-start;
+  }
+}

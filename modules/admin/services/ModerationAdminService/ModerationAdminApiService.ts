@@ -19,11 +19,7 @@ export class ModerationAdminApiService {
     return (await response.json()) as AdminTypes.PostResponse;
   }
 
-  static async deletePostImage(
-    params: { imageId: string; postId: string } ,
-  ) {
-
-
+  static async deletePostImage(params: { imageId: string; postId: string }) {
     await fetch(
       `${ADMIN_SERVER_BASE}/api/deleteImageFromPost?${new URLSearchParams(params)}`,
       {
@@ -34,6 +30,18 @@ export class ModerationAdminApiService {
         credentials: 'include',
       },
     );
+  }
 
+  static async deletePostVideo(params: { id: string }) {
+    await fetch(
+      `${ADMIN_SERVER_BASE}/api/deleteVideoFromPost?${new URLSearchParams(params)}`,
+      {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+      },
+    );
   }
 }

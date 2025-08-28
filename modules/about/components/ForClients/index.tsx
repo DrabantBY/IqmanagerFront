@@ -1,27 +1,19 @@
-import Image from 'next/image';
+import { AboutImage } from '@about/components';
 
 import styles from './styles.module.scss';
 
 type ForClientsProps = {
   title: string;
   list: string[];
-  src: string;
+  srcImage: string;
 };
 
-export const ForClients = ({ title, list, src }: ForClientsProps) => {
+export const ForClients = ({ title, list, srcImage }: ForClientsProps) => {
   return (
     <div className={`${styles.forClientsShell} __container`}>
       <h2 className={styles.forClientsTitle}>{title}</h2>
 
-      <figure className={styles.forClientsFigure}>
-        <Image
-          className={styles.forClientsImage}
-          src={src}
-          alt="section picture"
-          fill
-          sizes="350px"
-        />
-      </figure>
+      <AboutImage srcImage={srcImage} />
 
       <ul className={styles.forClientsList}>
         {list.map((item, index) => (

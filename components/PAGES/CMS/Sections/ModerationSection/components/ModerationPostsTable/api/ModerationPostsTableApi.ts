@@ -134,14 +134,6 @@ const ModerationPostsTableApi = cmsApi.injectEndpoints({
       },
     }),
 
-    deleteVideoSet: build.mutation<string, number>({
-      query: (id) => {
-        return {
-          url: `/api/deleteVideoSet?id=${id}`,
-          method: 'DELETE',
-        };
-      },
-    }),
     getTemplatesList: build.query<Template[], void>({
       query: () => ({
         url: `/api/getTemplates`,
@@ -413,7 +405,6 @@ export const {
   useEditPostMutation,
   useAddImageToSetMutation,
   useAddVideoToSetMutation,
-  useDeleteVideoSetMutation,
   useGetTemplatesListQuery,
   useAddPdfToSetMutation,
   useDeleteCategoryFromPostMutation,

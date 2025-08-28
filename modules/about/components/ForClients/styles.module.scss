@@ -10,20 +10,8 @@
     grid-template-columns: 2fr 3fr;
     gap: 20px;
 
-    & + & {
-      .forClientsFigure {
-        grid-column: -2 / -1;
-        grid-row: 2 / 3;
-      }
-      grid-template-columns: 3fr 2fr;
-    }
-
     @media screen and (min-width: vars.$xl) {
       grid-template-columns: 490px 1fr;
-
-      & + & {
-        grid-template-columns: 1fr 490px;
-      }
     }
   }
 }
@@ -43,24 +31,6 @@
       font-size: 52px;
     }
   }
-}
-
-.forClientsFigure {
-  position: relative;
-  inline-size: 100%;
-  border-radius: 40px;
-  overflow: hidden;
-  aspect-ratio: 350 / 486;
-
-  @media screen and (min-width: vars.$sm) {
-    aspect-ratio: initial;
-  }
-}
-
-.forClientsImage {
-  position: absolute;
-  object-fit: cover;
-  object-position: center top;
 }
 
 .forClientsList {

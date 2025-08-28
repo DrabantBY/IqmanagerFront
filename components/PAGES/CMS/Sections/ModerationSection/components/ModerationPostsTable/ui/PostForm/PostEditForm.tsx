@@ -23,7 +23,6 @@ import {
   useEditPostMutation,
   useGetPostToUpdateQuery,
   useLazyUpdatePostStatusQuery,
-  useDeleteVideoSetMutation,
   useAddVideoToSetMutation,
   useGetTemplatesListQuery,
   useUpdateMainImageMutation,
@@ -106,7 +105,7 @@ const PostEditForm = ({
   const [deletedImages, setDeletedImages] = useState<
     Array<{ postId: string; imageId: string }>
   >([]);
-  const [deletedVideos, setDeletedVideos] = useState<number[]>([]);
+  const [deletedVideos, setDeletedVideos] = useState<Array<{ id: string }>>([]);
   const [deletedPdfs, setDeletedPdfs] = useState<string[]>([]);
   const [deletedRates, setDeletedRates] = useState<number[]>([]);
   const [deletedRatesImages, setDeletedRatesImages] = useState<number[]>([]);
@@ -133,7 +132,6 @@ const PostEditForm = ({
     );
 
   const [editPost] = useEditPostMutation();
-  const [deleteVideo] = useDeleteVideoSetMutation();
   const [addImageToSet] = useAddImageToSetMutation();
   const [addVideoToSet] = useAddVideoToSetMutation();
   const [updatePostStatus] = useLazyUpdatePostStatusQuery();
@@ -211,20 +209,20 @@ const PostEditForm = ({
     return [];
   }, [templates]);
 
-  const moveToDelete = (imageId: string) => {
+  const moveImageToDelete = (imageId: string) => {
     setDeletedImages((prev) => [...prev, { postId: `${postId}`, imageId }]);
   };
 
-  const moveFromDelete = (id: string) => {
+  const moveImageFromDelete = (id: string) => {
     setDeletedImages((prev) => prev.filter(({ imageId }) => imageId !== id));
   };
 
-  const handleRemoveVideo = (id: number) => {
-    setDeletedVideos((prev) => [...prev, id]);
+  const moveVideoToDelete = (id: string) => {
+    setDeletedVideos((prev) => [...prev, { id }]);
   };
 
-  const handleRestoreVideo = (id: number) => {
-    setDeletedVideos((prev) => prev.filter((videoId) => videoId !== id));
+  const moveVideoFromDelete = (id: string) => {
+    setDeletedVideos((prev) => prev.filter((item) => item.id !== id));
   };
 
   const handleRemovePdf = (id: string) => {
@@ -479,10 +477,11 @@ const PostEditForm = ({
       }
 
       if (isVideoDeleted) {
-        const videoDeletionRequests = deletedVideos.map((id) =>
-          deleteVideo(id),
+        await Promise.all(
+          deletedVideos.map((video) =>
+            ModerationAdminService.deletePostVideo(video),
+          ),
         );
-        await Promise.all([...videoDeletionRequests]);
       }
 
       if (isStatusChanged) {
@@ -607,37 +606,26 @@ const PostEditForm = ({
     }
   };
 
-  const needToFixDeliveryPrice = (deliveryType: string, postType: string) => {
-    if (deliveryType === 'FIXED' && postType !== 'RENT') return true;
-    if (deliveryType === 'FIXED_AND_PER_KILOMETER' && postType !== 'RENT')
-      return true;
-    if (deliveryType === 'FIXED_PLUS_FIXED' && postType !== 'RENT') return true;
-    if (deliveryType === 'FREE_LIMITED_FIXED' && postType !== 'RENT')
-      return true;
-
-    return false;
-  };
+  const needToFixDeliveryPrice = (deliveryType: string, postType: string) =>
+    (deliveryType === 'FIXED' ||
+      deliveryType === 'FIXED_AND_PER_KILOMETER' ||
+      deliveryType === 'FIXED_PLUS_FIXED' ||
+      deliveryType === 'FREE_LIMITED_FIXED') &&
+    postType !== 'RENT';
 
   const needForKilometerDeliveryPrice = (
     deliveryType: string,
     postType: string,
-  ) => {
-    if (deliveryType === 'FIXED_AND_PER_KILOMETER' && postType !== 'RENT')
-      return true;
-    if (deliveryType === 'FREE_LIMITED_KILOMETER' && postType !== 'RENT')
-      return true;
-    if (deliveryType === 'PER_KILOMETER' && postType !== 'RENT') return true;
+  ) =>
+    (deliveryType === 'FIXED_AND_PER_KILOMETER' ||
+      deliveryType === 'FREE_LIMITED_KILOMETER' ||
+      deliveryType === 'PER_KILOMETER') &&
+    postType !== 'RENT';
 
-    return false;
-  };
-
-  const needRadius = (deliveryType: string) => {
-    if (deliveryType === 'FIXED_PLUS_FIXED') return true;
-    if (deliveryType === 'FREE_LIMITED_KILOMETER') return true;
-    if (deliveryType === 'FREE_LIMITED_FIXED') return true;
-
-    return false;
-  };
+  const needRadius = (deliveryType: string) =>
+    deliveryType === 'FIXED_PLUS_FIXED' ||
+    deliveryType === 'FREE_LIMITED_KILOMETER' ||
+    deliveryType === 'FREE_LIMITED_FIXED';
 
   const statusOptions = useMemo(
     () =>
@@ -923,7 +911,9 @@ const PostEditForm = ({
                               <Tooltip title="Удалить изображение">
                                 <IconButton
                                   size="small"
-                                  onClick={() => moveToDelete(`${image.id}`)}
+                                  onClick={() =>
+                                    moveImageToDelete(`${image.id}`)
+                                  }
                                   style={{
                                     position: 'absolute',
                                     top: 0,
@@ -938,7 +928,9 @@ const PostEditForm = ({
                               <Tooltip title="Восстановить изображение">
                                 <IconButton
                                   size="small"
-                                  onClick={() => moveFromDelete(`${image.id}`)}
+                                  onClick={() =>
+                                    moveImageFromDelete(`${image.id}`)
+                                  }
                                   style={{
                                     position: 'absolute',
                                     top: 0,
@@ -1056,16 +1048,20 @@ const PostEditForm = ({
                           flexDirection="column"
                           gap={1}
                           style={{
-                            backgroundColor: deletedVideos.includes(video.id)
+                            backgroundColor: deletedVideos.some(
+                              ({ id }) => id === `${video.id}`,
+                            )
                               ? 'gray'
                               : 'white',
                           }}
                         >
-                          {!deletedVideos.includes(video.id) ? (
+                          {!deletedVideos.some(
+                            ({ id }) => id === `${video.id}`,
+                          ) ? (
                             <Tooltip title="Удалить видео">
                               <IconButton
                                 size="small"
-                                onClick={() => handleRemoveVideo(video.id)}
+                                onClick={() => moveVideoToDelete(`${video.id}`)}
                                 style={{
                                   position: 'absolute',
                                   top: 8,
@@ -1081,7 +1077,9 @@ const PostEditForm = ({
                             <Tooltip title="Восстановить видео">
                               <IconButton
                                 size="small"
-                                onClick={() => handleRestoreVideo(video.id)}
+                                onClick={() =>
+                                  moveVideoFromDelete(`${video.id}`)
+                                }
                                 style={{
                                   position: 'absolute',
                                   top: 8,

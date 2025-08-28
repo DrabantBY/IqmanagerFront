@@ -1,19 +1,27 @@
+import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
+
+import { PopularAdminSection, BannerAdminSection } from '@admin/components';
+
 import dynamic from 'next/dynamic';
-import { styled, useTheme } from '@mui/material/styles';
-import Box from '@mui/material/Box';
 import CssBaseline from '@mui/material/CssBaseline';
-import MuiAppBar, { AppBarProps as MuiAppBarProps } from '@mui/material/AppBar';
+import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
+import Container from '@mui/material/Container';
+import Drawer from '@mui/material/Drawer';
+import List from '@mui/material/List';
+import ListItemButton from '@mui/material/ListItemButton';
+
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
-import CmsDrawer from './CmsDrawer';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppState } from '../../../../store/store';
-import { closeDrawer, openDrawer } from '../../../../store/CMS/cmsSlice';
-import DrawerHeader from './DrawerHeader';
-import { CmsSectionsEnum } from '../../../../store/CMS/cmsSectionsEnum';
-import { AvatarDropdown } from '../../../Layout/AvatarDropdown/AvatarDropdown';
+
+import { AppState, useAppDispatch } from 'store/store';
+import { CmsSectionsEnum } from 'store/CMS/cmsSectionsEnum';
+import { setCurrentCMSSection } from 'store/CMS/cmsSlice';
+import { AdminRoles } from 'store/HeaderData/headerSlice';
+
+import { mapRoleToAdminSections } from './utils/mapAdminRole';
 
 // Dynamic imports for CMS sections
 const RequestsSection = dynamic(
@@ -60,116 +68,95 @@ const ServeysSection = dynamic(
   () => import('../Sections/ServeysSection/SurveysSection'),
 );
 
-import { PopularAdminSection, BannerAdminSection } from '@admin/components';
-
 const Sections = {
   [CmsSectionsEnum.CATEGORIES]: <CMSCategoriesContainer />,
   [CmsSectionsEnum.TEMPLATES]: <TemplatesSection />,
+  [CmsSectionsEnum.POPULAR]: <PopularAdminSection />,
+  [CmsSectionsEnum.BANNERS]: <BannerAdminSection />,
+  [CmsSectionsEnum.MODERATION]: <ModerationSection />,
   [CmsSectionsEnum.REQUESTS]: <RequestsSection />,
   [CmsSectionsEnum.CONTRACTS]: <ContractsSection />,
   [CmsSectionsEnum.USERS_LIST]: <UsersSection />,
   [CmsSectionsEnum.PROMOS]: <PromoSection />,
-  [CmsSectionsEnum.BANNERS]: <BannerAdminSection />,
   [CmsSectionsEnum.CLIENT_PAYMENTS]: <ClientPaymentsSection />,
   [CmsSectionsEnum.PAYMENTS_TO_PERFORMERS]: <PerformerPaymentsSection />,
   [CmsSectionsEnum.ORDERS]: <OrdersSection />,
   [CmsSectionsEnum.RIGHTS_MANAGEMENT]: <AdminRulesSection />,
-  [CmsSectionsEnum.MODERATION]: <ModerationSection />,
   [CmsSectionsEnum.REGIONS]: <RegionsSection />,
   [CmsSectionsEnum.POSTS_SEO]: <SEOSection />,
   [CmsSectionsEnum.SURVEYS]: <ServeysSection />,
-  [CmsSectionsEnum.POPULAR]: <PopularAdminSection />,
 };
 
-const CmsWrapper = () => {
-  const theme = useTheme();
-  const { currentSection, drawerOpen } = useSelector(
-    (state: AppState) => state.CMS,
+export const CmsWrapper = () => {
+  const adminRoles = useSelector((state: AppState) => state.header.data.role);
+
+  const availableSections = mapRoleToAdminSections(adminRoles as AdminRoles[]);
+
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    dispatch(setCurrentCMSSection({ section: availableSections[0] ?? null }));
+  }, [availableSections]);
+
+  const [open, setOpen] = useState(false);
+
+  const currentSection = useSelector(
+    (state: AppState) => state.CMS.currentSection,
   );
-
-  const dispatch = useDispatch();
-
-  const toggleDrawer = () => {
-    if (drawerOpen) {
-      dispatch(closeDrawer());
-    } else {
-      dispatch(openDrawer());
-    }
-  };
 
   return (
-    <Box sx={{ display: 'flex', width: '100%' }}>
+    <>
       <CssBaseline />
-      <AppBar position="fixed" open={drawerOpen}>
-        <Toolbar color="white" sx={{ justifyContent: 'space-between' }}>
-          <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            <IconButton
-              aria-label="open drawer"
-              onClick={toggleDrawer}
-              color="inherit"
-              edge="start"
-              sx={{ mr: 2, display: drawerOpen ? 'none' : 'initial' }}
-            >
-              <MenuIcon />
-            </IconButton>
-            <Typography variant="h6" noWrap component="div">
-              {currentSection}
-            </Typography>
-          </Box>
-          <AvatarDropdown />
+      <AppBar color="default" position="static">
+        <Toolbar variant="dense">
+          <IconButton
+            edge="start"
+            color="inherit"
+            aria-label="menu"
+            sx={{ mr: 2 }}
+            onClick={() => {
+              setOpen(true);
+            }}
+          >
+            <MenuIcon />
+          </IconButton>
+          <Typography variant="h6" component="h2">
+            {currentSection}
+          </Typography>
         </Toolbar>
       </AppBar>
-      <CmsDrawer theme={theme} drawerWidth={drawerWidth} />
 
-      <Main open={drawerOpen} style={{ height: '100%', width: '100%' }}>
-        <DrawerHeader />
+      <Drawer
+        open={open}
+        onClose={() => {
+          setOpen(false);
+        }}
+      >
+        <List sx={{ px: 2 }}>
+          <ListItemButton divider component="a" href="/" dense>
+            Вернуться на главную
+          </ListItemButton>
+
+          {availableSections.map((section) => (
+            <ListItemButton
+              divider
+              dense
+              key={section}
+              selected={currentSection === section}
+              onClick={() => {
+                dispatch(setCurrentCMSSection({ section }));
+                setOpen(false);
+              }}
+            >
+              {section}
+            </ListItemButton>
+          ))}
+        </List>
+      </Drawer>
+
+      <Container maxWidth="xl" sx={{ mx: 'auto' }}>
         {currentSection ? Sections[currentSection] : null}
-      </Main>
-    </Box>
+      </Container>
+    </>
   );
 };
-
-export default CmsWrapper;
-
-const drawerWidth = 240;
-
-const Main = styled('main', { shouldForwardProp: (prop) => prop !== 'open' })<{
-  open?: boolean;
-}>(({ theme, open }) => ({
-  flexGrow: 1,
-  padding: theme.spacing(3),
-  transition: theme.transitions.create('margin', {
-    easing: theme.transitions.easing.sharp,
-    duration: theme.transitions.duration.leavingScreen,
-  }),
-  marginLeft: `-${drawerWidth}px`,
-  ...(open && {
-    transition: theme.transitions.create('margin', {
-      easing: theme.transitions.easing.easeOut,
-      duration: theme.transitions.duration.enteringScreen,
-    }),
-    marginLeft: 0,
-  }),
-}));
-
-interface AppBarProps extends MuiAppBarProps {
-  open?: boolean;
-}
-
-const AppBar = styled(MuiAppBar, {
-  shouldForwardProp: (prop) => prop !== 'open',
-})<AppBarProps>(({ theme, open }) => ({
-  backgroundColor: '#353535',
-  transition: theme.transitions.create(['margin', 'width'], {
-    easing: theme.transitions.easing.sharp,
-    duration: theme.transitions.duration.leavingScreen,
-  }),
-  ...(open && {
-    width: `calc(100% - ${drawerWidth}px)`,
-    marginLeft: `${drawerWidth}px`,
-    transition: theme.transitions.create(['margin', 'width'], {
-      easing: theme.transitions.easing.easeOut,
-      duration: theme.transitions.duration.enteringScreen,
-    }),
-  }),
-}));

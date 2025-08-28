@@ -1,7 +1,7 @@
 import { memo } from 'react';
 
-import Button from '@mui/material/Button';
-import AddIcon from '@mui/icons-material/AddBox';
+import Fab from '@mui/material/Fab';
+import AddIcon from '@mui/icons-material/Add';
 
 type AddButtonProps = {
   onClick: () => void;
@@ -9,8 +9,9 @@ type AddButtonProps = {
 
 export const AddButton = memo((props: AddButtonProps) => {
   return (
-    <Button size="small" variant="outlined" startIcon={<AddIcon />} {...props}>
+    <Fab variant="extended" color="primary" {...props}>
+      <AddIcon sx={{ mr: 1 }} />
       Добавить
-    </Button>
+    </Fab>
   );
 });

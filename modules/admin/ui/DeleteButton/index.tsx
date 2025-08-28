@@ -1,5 +1,6 @@
 import { memo } from 'react';
-import IconButton from '@mui/material/IconButton';
+
+import Fab from '@mui/material/Fab';
 import DeleteIcon from '@mui/icons-material/Delete';
 
 type DeleteButtonProps = {
@@ -8,8 +9,8 @@ type DeleteButtonProps = {
 
 export const DeleteButton = memo((props: DeleteButtonProps) => {
   return (
-    <IconButton {...props} aria-label="delete" color="error">
+    <Fab size="small" color="error" aria-label="delete" {...props}>
       <DeleteIcon />
-    </IconButton>
+    </Fab>
   );
 });

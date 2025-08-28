@@ -41,37 +41,33 @@ const PassportDataForm = ({ debug = false }: Props) => {
 
   const component = (
     <>
+      <Field name="fullName" label="ФИО" component={CustomFormikInputField} />
       <Field
-        name={'fullName'}
-        label={'ФИО'}
+        name="series"
+        label="Серия"
+        component={CustomFormikInputField}
+        type="number"
+      />
+      <Field
+        name="number"
+        label="Номер"
+        component={CustomFormikInputField}
+        type="number"
+      />
+      <Field
+        name="whoIssued"
+        label="Кем выдан"
         component={CustomFormikInputField}
       />
       <Field
-        name={'series'}
-        label={'Серия'}
-        component={CustomFormikInputField}
-        type={'number'}
-      />
-      <Field
-        name={'number'}
-        label={'Номер'}
-        component={CustomFormikInputField}
-        type={'number'}
-      />
-      <Field
-        name={'whoIssued'}
-        label={'Кем выдан'}
-        component={CustomFormikInputField}
-      />
-      <Field
-        name={'whenIssued'}
-        label={'Дата выдачи'}
+        name="whenIssued"
+        label="Дата выдачи"
         component={CustomFormikDatePicker}
-        type={'date'}
+        type="date"
       />
       <Field
-        name={'unitCode'}
-        label={'Код подразделения'}
+        name="unitCode"
+        label="Код подразделения"
         component={CustomFormikInputField}
       />
     </>

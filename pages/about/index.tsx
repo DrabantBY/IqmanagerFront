@@ -10,6 +10,8 @@ import {
   SelectUs,
   OurPrinciples,
   AboutForm,
+  OurTrust,
+  OurEvents,
 } from '@about/components';
 
 const clientSectionData = [
@@ -75,6 +77,9 @@ const AboutPage = () => {
       <OurPartner />
       <SelectUs />
       <OurPrinciples />
+      <OurTrust />
+
+      <OurEvents />
     </>
   );
 };

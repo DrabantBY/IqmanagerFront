@@ -8,3 +8,5 @@ export * from './SelectUs';
 export * from './OurPrinciples';
 export * from './AboutForm';
 export * from './AboutImage';
+export * from './OurTrust';
+export * from './OurEvents';

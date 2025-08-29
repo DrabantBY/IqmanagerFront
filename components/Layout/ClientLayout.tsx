@@ -2,7 +2,8 @@ import { MainWrapper } from './MainWrapper';
 import NotificationContainer from '../UI/Notifications/NotificationContainer';
 import dynamic from 'next/dynamic';
 
-const DynamicFooter = dynamic(() => import('./Footer/Footer'));
+import { Footer } from '@common/ui/Footer';
+
 const DynamicModal = dynamic(() => import('../Modal/Modal'));
 const Header = dynamic(() => import('./Header/ClientHeader/Header'), {
   ssr: false,
@@ -19,7 +20,7 @@ export const ClientLayout = ({ children }: ILayoutProps) => {
       <DynamicModal />
       <MainWrapper>{children}</MainWrapper>
       <NotificationContainer />
-      <DynamicFooter />
+      <Footer />
     </>
   );
 };

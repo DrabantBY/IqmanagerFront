@@ -19,7 +19,8 @@
   text-wrap: pretty;
 
   @media screen and (min-width: vars.$md) {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-flow: dense;
     gap: 20px;
 
     @media screen and (min-width: vars.$lg) {
@@ -28,6 +29,7 @@
   }
 
   & > li {
+    min-block-size: 250px;
     align-content: center;
     border-radius: 40px;
     background-repeat: no-repeat, no-repeat;
@@ -36,38 +38,36 @@
       right bottom;
 
     &:nth-child(odd) {
-      min-inline-size: 350px;
-      aspect-ratio: 492 / 331;
       text-align: center;
-      font-size: 92px;
+      font-size: 82px;
+      line-height: 1;
 
-      @media screen and (min-width: vars.$sm) {
-        min-inline-size: initial;
-        aspect-ratio: initial;
+      @media screen and (min-width: vars.$md) {
+        grid-column: 1 / 3;
 
-        @media screen and (min-width: vars.$xl) {
-          font-size: 128px;
+        @media screen and (min-width: vars.$lg) {
+          grid-column: 1 / 2;
+
+          @media screen and (min-width: vars.$xl) {
+            font-size: 128px;
+          }
         }
       }
     }
 
     &:nth-child(even) {
-      padding-block: 22px;
+      padding-block: 24px;
       padding-inline: 28px;
       font-size: 18px;
 
       @media screen and (min-width: vars.$md) {
-        grid-column: -3 / -1;
+        grid-column: -4 / -1;
+        padding-block: 45px;
+        padding-inline: 80px;
+        line-height: 2;
 
-        @media screen and (min-width: vars.$lg) {
-          grid-column: -4 / -1;
-          padding-block: 45px;
-          padding-inline: 80px;
-          line-height: 2;
-
-          @media screen and (min-width: vars.$xl) {
-            font-size: 26px;
-          }
+        @media screen and (min-width: vars.$xl) {
+          font-size: 26px;
         }
       }
     }
@@ -78,15 +78,15 @@
       background-color: var(--clr-blue);
     }
 
-    &:nth-child(7n + 1) {
-      background-image:
-        url('/assets/about/2008_1.svg'), url('/assets/about/2008_2.svg');
-    }
-
     &:nth-child(7n + 3),
     &:nth-child(7n + 4) {
       color: var(--clr-blue);
       background-color: var(--clr-violet);
+    }
+
+    &:nth-child(7n + 1) {
+      background-image:
+        url('/assets/about/2008_1.svg'), url('/assets/about/2008_2.svg');
     }
 
     &:nth-child(7n + 3) {
@@ -94,8 +94,7 @@
         url('/assets/about/2018_1.svg'), url('/assets/about/2018_2.svg');
 
       @media screen and (min-width: vars.$md) {
-        grid-column: -2 / -1;
-        grid-row: 2 / 3;
+        grid-column: -3 / -1;
 
         @media screen and (min-width: vars.$lg) {
           grid-column: -2 / -1;
@@ -105,12 +104,7 @@
 
     &:nth-child(7n + 4) {
       @media screen and (min-width: vars.$md) {
-        grid-column: 1 / 3;
-        grid-row: 2 / 3;
-
-        @media screen and (min-width: vars.$lg) {
-          grid-column: 1 / 4;
-        }
+        grid-column: 1 / 4;
       }
     }
 

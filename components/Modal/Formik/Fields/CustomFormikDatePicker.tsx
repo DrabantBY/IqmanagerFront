@@ -12,9 +12,9 @@ const CustomFormikDatePicker:
   const touchedCheck = getMapValueByString(touched, field.name);
   const errorCheck = getMapValueByString(errors, field.name);
   return (
-    <div className="formField">
-      <div className="inputWrapper justify-normal">
-        <label className="inputLabel w-[40%]">{label}</label>
+    <div>
+      <div>
+        <label>{label}</label>
         <input
           // style={{ backgroundColor: '#2E1D50' }}
           id="CALENDAR"

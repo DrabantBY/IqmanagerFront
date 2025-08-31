@@ -1,8 +1,7 @@
 import { Field } from 'formik';
 import CustomFormikInputField from '../../Formik/Fields/CustomFormikInputField';
 import * as Yup from 'yup';
-import CustomFormikDatePicker from '../../Formik/Fields/CustomFormikDatePicker';
-import { passportOrgCode } from '../../../../consts/regex';
+import { passportOrgCode } from 'consts/regex';
 import {
   FormStepType,
   PerformerDataFormsEnum,
@@ -62,7 +61,7 @@ const PassportDataForm = ({ debug = false }: Props) => {
       <Field
         name="whenIssued"
         label="Дата выдачи"
-        component={CustomFormikDatePicker}
+        component={CustomFormikInputField}
         type="date"
       />
       <Field

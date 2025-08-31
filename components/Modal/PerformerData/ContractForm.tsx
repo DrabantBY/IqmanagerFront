@@ -1,6 +1,5 @@
 import { FormikValues } from 'formik';
 import { useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { addNotification } from '../../../store/Notifications/notificationsSlice';
 import { useGetPersonalPerformerDataQuery } from '../../PAGES/Backoffice/Sections/PersonalSection/PersonalPerformerForm/model/api/personalPerformerFormApi';
 import Button from '../../UI/Buttons/Button';
@@ -163,7 +162,7 @@ const PerformerContractForm = ({
   if (isSendContractLoading) {
     return <LoaderSmall />;
   }
-
+  console.log(initialValues);
   return (
     <div className="p-6 flex flex-col items-center lg:w-1/2 md:w-3/4 sm:w-full bg-white rounded-iqXS">
       <h3 className="subtitle font-bold mb-6 text-iqPurple">
@@ -181,33 +180,16 @@ const PerformerContractForm = ({
           .filter((step) => {
             switch (legalStatus) {
               case LegalStatusEnum.INDIVIDUAL_ENTREPRENEUR:
-                if (IPForms.includes(step.step)) {
-                  return true;
-                } else {
-                  return false;
-                }
-              case LegalStatusEnum.LEGAL_PERSON:
-                if (LegalEntityForms.includes(step.step)) {
-                  return true;
-                } else {
-                  return false;
-                }
-              case LegalStatusEnum.NATURAL_PERSON:
-                if (NaturalPersonForms.includes(step.step)) {
-                  return true;
-                } else {
-                  return false;
-                }
-              case LegalStatusEnum.SELF_EMPLOYED:
-                if (SelfemployedForms.includes(step.step)) {
-                  return true;
-                } else {
-                  return false;
-                }
-                break;
+                return IPForms.includes(step.step);
 
-              default:
-                break;
+              case LegalStatusEnum.LEGAL_PERSON:
+                return LegalEntityForms.includes(step.step);
+
+              case LegalStatusEnum.NATURAL_PERSON:
+                return NaturalPersonForms.includes(step.step);
+
+              case LegalStatusEnum.SELF_EMPLOYED:
+                return SelfemployedForms.includes(step.step);
             }
           })
           .map((step) => (

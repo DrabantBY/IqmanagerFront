@@ -28,7 +28,8 @@
       "@home/*": ["./modules/home/*"],
       "@contracts/*": ["./modules/contracts/*"],
       "@about/*": ["./modules/about/*"],
-      "@tbank/*": ["./modules/tbank/*"]
+      "@tbank/*": ["./modules/tbank/*"],
+      "@mailru/*": ["./modules/mailru/*"]
     }
   },
 

@@ -12,6 +12,7 @@ import { ClientLayout } from '../components/Layout/ClientLayout';
 import Head from 'next/head';
 import { AdminLayout } from '../components/Layout/AdminLayout';
 import CookieBanner from 'components/CookieBanner/CookieBanner';
+import { MailRuScript } from '@mailru/MailRuScript';
 
 const App = ({ Component, ...rest }: AppProps) => {
   const { store, props } = wrapper.useWrappedStore(rest);
@@ -32,11 +33,15 @@ const App = ({ Component, ...rest }: AppProps) => {
       <Provider store={store}>
         <Head>
           <meta charSet="UTF-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1" />
           <meta name="web_author" content="IQmanager" />
+          <meta name="mobile-web-app-capable" content="yes" />
+          <meta name="msapplication-TileColor" content="#FFFFFF" />
+          <meta name="msapplication-config" content="/browserconfig.xml" />
+          <meta name="msapplication-TileImage" content="/favicon-144.png" />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
 
           <link rel="apple-touch-icon" href="/web-app-manifest-192x192.png" />
-
+          <link rel="icon" href="/favicon-new.ico?v=2" type="image/x-icon" />
           <link
             rel="icon"
             type="image/png"
@@ -49,12 +54,6 @@ const App = ({ Component, ...rest }: AppProps) => {
             sizes="16x16"
             href="/favicon-16-new.png?v=2"
           />
-          <link rel="icon" href="/favicon-new.ico?v=2" type="image/x-icon" />
-
-          <meta name="msapplication-TileColor" content="#FFFFFF" />
-          <meta name="msapplication-TileImage" content="/favicon-144.png" />
-          <meta name="msapplication-config" content="/browserconfig.xml" />
-
           <link
             rel="icon"
             type="image/png"
@@ -72,10 +71,8 @@ const App = ({ Component, ...rest }: AppProps) => {
             href="/favicon-new.ico?v=2"
             type="image/x-icon"
           />
-
-          <meta name="mobile-web-app-capable" content="yes" />
         </Head>
-
+        <MailRuScript />
         <YMaps
           query={{
             load: 'package.full',

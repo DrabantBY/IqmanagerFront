@@ -44,5 +44,5 @@
     ".next/types/**/*.ts"
   ],
 
-  "exclude": ["node_modules", "cypress", "coverage"]
+  "exclude": ["node_modules"]
 }

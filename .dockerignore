@@ -1,6 +1,7 @@
 # Node module directories
 node_modules
 .next
+.idea
 
 # Logs
 npm-debug.log

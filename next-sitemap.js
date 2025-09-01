@@ -40,7 +40,7 @@ const langs = [
 const exclude = langs.flatMap((lang) => [`/${lang}`, `/${lang}/*`]);
 
 module.exports = {
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.iqmanager.org',
+  siteUrl: process.env.NEXT_PUBLIC_BASE_URL,
   generateRobotsTxt: true,
   exclude: [
     ...exclude,
@@ -60,7 +60,7 @@ module.exports = {
       },
     ],
     additionalSitemaps: [
-      `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.iqmanager.org'}/server-sitemap.xml`,
+      `${process.env.NEXT_PUBLIC_BASE_URL}/server-sitemap.xml`,
     ],
   },
 };

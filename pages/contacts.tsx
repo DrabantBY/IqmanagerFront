@@ -3,7 +3,7 @@ import fs from 'fs';
 import Head from 'next/head';
 import PageHeader from '../components/UI/PageHeader';
 
-import { GoogleMaps } from '@googlemaps/GoogleMaps';
+import { OurMapLocation } from '@googlemaps/OurMapLocation';
 
 const Contacts = (props: { contactsMarkdown: string | null }) => {
   return (
@@ -28,7 +28,7 @@ const Contacts = (props: { contactsMarkdown: string | null }) => {
                 options={{
                   overrides: {
                     GoogleMap: {
-                      component: GoogleMaps,
+                      component: OurMapLocation,
                     },
                     table: {
                       props: {

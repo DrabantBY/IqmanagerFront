@@ -1,11 +1,11 @@
 import Link from 'next/link';
 
+import LogoIcon from 'public/assets/svg/logo.svg';
 import VkIcon from 'public/assets/footer/vk.svg';
 import TelegramIcon from 'public/assets/footer/telegram.svg';
 import TiktokIcon from 'public/assets/footer/tiktok.svg';
 import YoutubeIcon from 'public/assets/footer/youtube.svg';
 import OkIcon from 'public/assets/footer/ok.svg';
-import LogoIcon from 'public/assets/footer/logo.svg';
 
 import styles from './styles.module.scss';
 

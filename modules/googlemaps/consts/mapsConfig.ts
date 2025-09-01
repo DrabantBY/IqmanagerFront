@@ -1,5 +1,5 @@
 export const LOAD_CONFIG = {
-  googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY,
+  googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY!,
   language: 'ru',
   region: 'RU',
 };

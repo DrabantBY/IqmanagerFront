@@ -73,22 +73,22 @@ const AddressForm = () => {
       {postData && (
         <>
           <div className="w-full min-h-[400px] rounded-md overflow-hidden">
-            {defaultCoords && (
-              <YandexMap
-                defaultCoords={defaultCoords}
-                origin={postData.address ? postData.address : DEFAULT_ADDRESS}
-                addresses={[
-                  postData.address ? postData.address : DEFAULT_ADDRESS,
-                  ...addresses,
-                ]}
-                mode={
-                  postData.address &&
-                  postData.deliveryType === DeliveryTypes.NO_DELIVERY
-                    ? 'POINT'
-                    : 'ROUTE'
-                }
-              />
-            )}
+            {/*{defaultCoords && (*/}
+            {/*  <YandexMap*/}
+            {/*    defaultCoords={defaultCoords}*/}
+            {/*    origin={postData.address ? postData.address : DEFAULT_ADDRESS}*/}
+            {/*    addresses={[*/}
+            {/*      postData.address ? postData.address : DEFAULT_ADDRESS,*/}
+            {/*      ...addresses,*/}
+            {/*    ]}*/}
+            {/*    mode={*/}
+            {/*      postData.address &&*/}
+            {/*      postData.deliveryType === DeliveryTypes.NO_DELIVERY*/}
+            {/*        ? 'POINT'*/}
+            {/*        : 'ROUTE'*/}
+            {/*    }*/}
+            {/*  />*/}
+            {/*)}*/}
             {/* <GoogleMap
               origin={postData.address ? postData.address : defaultAddress}
               addresses={[

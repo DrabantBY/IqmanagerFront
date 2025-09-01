@@ -29,7 +29,8 @@
       "@contracts/*": ["./modules/contracts/*"],
       "@about/*": ["./modules/about/*"],
       "@tbank/*": ["./modules/tbank/*"],
-      "@mailru/*": ["./modules/mailru/*"]
+      "@mailru/*": ["./modules/mailru/*"],
+      "@googlemaps/*": ["./modules/googlemaps/*"]
     }
   },
 
@@ -44,5 +45,5 @@
     ".next/types/**/*.ts"
   ],
 
-  "exclude": ["node_modules", "cypress", "coverage"]
+  "exclude": ["node_modules"]
 }

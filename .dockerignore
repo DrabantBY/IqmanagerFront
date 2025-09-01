@@ -1,11 +1,9 @@
 # Node module directories
 node_modules
-dist
 .next
 
 # Logs
 npm-debug.log
-yarn-error.log
 pnpm-debug.log
 
 # Local environment files
@@ -19,12 +17,8 @@ pnpm-debug.log
 
 # Tests and reports
 coverage
-test/
 cypress/
-**/*.spec.ts
 
 Dockerfile
 .dockerignore
-node_modules
-npm-debug.log
 README.md

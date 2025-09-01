@@ -70,7 +70,7 @@ export const makeStore = () =>
         paymentApi.middleware,
         adminBasketApi.middleware,
       ),
-    devTools: process.env.NEXT_PUBLIC_MODE === 'dev',
+    devTools: process.env.NODE_ENV === 'development',
   });
 
 export type AppStore = ReturnType<typeof makeStore>;

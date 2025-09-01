@@ -2,7 +2,8 @@ import Markdown from 'markdown-to-jsx';
 import fs from 'fs';
 import Head from 'next/head';
 import PageHeader from '../components/UI/PageHeader';
-import { YandexMap } from '../components/YandexMap/YandexMap';
+
+import { GoogleMaps } from '@googlemaps/GoogleMaps';
 
 const Contacts = (props: { contactsMarkdown: string | null }) => {
   return (
@@ -26,16 +27,8 @@ const Contacts = (props: { contactsMarkdown: string | null }) => {
                 className="grid sm:grid-cols-1 md:grid-cols-2 gap-y-5 sm:gap-x-0 md:gap-x-5"
                 options={{
                   overrides: {
-                    YandexMap: {
-                      component: YandexMap,
-                      props: {
-                        mode: 'POINT',
-                        origin: '1-я улица Машиностроения, 4к1',
-                        defaultCoords: {
-                          latitude: 55.71417118613715,
-                          longitude: 37.66921307205599,
-                        },
-                      },
+                    GoogleMap: {
+                      component: GoogleMaps,
                     },
                     table: {
                       props: {

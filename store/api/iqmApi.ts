@@ -60,25 +60,14 @@ export const iqmanagerApi = createApi({
       { favoritesArray?: number[] }
     >({
       query: (args) => {
-        if (args.favoritesArray && args.favoritesArray.length > 0) {
-          return {
-            url: `/api/favorites`,
-            body: args.favoritesArray,
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            credentials: 'include',
-          };
-        }
         return {
           url: `/api/favorites`,
           method: 'POST',
-          body: null,
-          credentials: 'include',
           headers: {
             'Content-Type': 'application/json',
           },
+          credentials: 'include',
+          body: args.favoritesArray ?? [],
         };
       },
     }),

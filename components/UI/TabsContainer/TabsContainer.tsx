@@ -1,7 +1,7 @@
 'use client';
 import { ChevronDownIcon } from '@heroicons/react/outline';
 import clsx from 'clsx';
-import { useEffect, useState } from 'react';
+import { JSX, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import useEmblaCarousel from 'embla-carousel-react';
 

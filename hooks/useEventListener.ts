@@ -32,7 +32,7 @@ function useEventListener<
 ) {
   // Create a ref that stores handler
 
-  const savedHandler = useRef<typeof handler>();
+  const savedHandler = useRef<typeof handler | null>(null);
 
   useEffect(() => {
     // Define the listening target

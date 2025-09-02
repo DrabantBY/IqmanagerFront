@@ -47,12 +47,16 @@ export function FormikStepper({
   }, [mobile]);
 
   const childrenArray = Children.toArray(children) as ReactElement[];
-  const currentChild = childrenArray[step];
+  const currentChild = childrenArray[step] as ReactElement<{
+    stepHeader?: string;
+    validationSchema: any;
+  }>;
 
   function isLastStep() {
     return step === childrenArray.length - 1;
   }
 
+  // @ts-ignore
   return (
     <>
       {isSnackbarOpen ? (
@@ -94,6 +98,7 @@ export function FormikStepper({
                   numSteps={childrenArray.length}
                 />
               )}
+
               {currentChild?.props.stepHeader && (
                 <h2 className="mb-6 boldText text-center">
                   {currentChild.props.stepHeader}

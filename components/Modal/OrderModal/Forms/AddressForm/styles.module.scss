@@ -1,0 +1,7 @@
+.mapLocation {
+  inline-size: 100%;
+
+  & > div {
+    min-block-size: 400px;
+  }
+}

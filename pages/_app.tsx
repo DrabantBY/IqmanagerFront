@@ -1,18 +1,25 @@
-import '../styles/global.css';
-import 'tailwindcss/tailwind.css';
-import { Provider } from 'react-redux';
 import type { AppProps } from 'next/app';
-import { wrapper } from '../store/store';
-import { ReactNode, Component, useEffect } from 'react';
-import { useRouter } from 'next/router';
-import { YMaps } from '@pbe/react-yandex-maps';
-import ErrorContainer from '../components/UI/Errors/ErrorContainer';
-import { EmojiSadIcon } from '@heroicons/react/outline';
-import { ClientLayout } from '../components/Layout/ClientLayout';
+import type { ReactNode, JSX } from 'react';
+
 import Head from 'next/head';
-import { AdminLayout } from '../components/Layout/AdminLayout';
+
+import { useRouter } from 'next/router';
+import { useEffect, Component } from 'react';
+import { Provider } from 'react-redux';
+
+import { EmojiSadIcon } from '@heroicons/react/outline';
+
+import { wrapper } from 'store/store';
+
+import ErrorContainer from 'components/UI/Errors/ErrorContainer';
 import CookieBanner from 'components/CookieBanner/CookieBanner';
+
+import { ClientLayout } from 'components/Layout/ClientLayout';
+import { AdminLayout } from 'components/Layout/AdminLayout';
 import { MailRuScript } from '@mailru/MailRuScript';
+
+import 'styles/global.css';
+import 'tailwindcss/tailwind.css';
 
 const App = ({ Component, ...rest }: AppProps) => {
   const { store, props } = wrapper.useWrappedStore(rest);
@@ -73,26 +80,20 @@ const App = ({ Component, ...rest }: AppProps) => {
           />
         </Head>
         <MailRuScript />
-        <YMaps
-          query={{
-            load: 'package.full',
-            apikey: process.env.NEXT_PUBLIC_YANDEX_MAP_API_KEY,
-          }}
-        >
-          <ErrorBoundary FallbackComponent={<ErrorFallback />}>
-            {isCMSPage ? (
-              <AdminLayout>
-                <Component {...props.pageProps} />
-                <CookieBanner />
-              </AdminLayout>
-            ) : (
-              <ClientLayout>
-                <Component {...props.pageProps} />
-                <CookieBanner />
-              </ClientLayout>
-            )}
-          </ErrorBoundary>
-        </YMaps>
+
+        <ErrorBoundary FallbackComponent={<ErrorFallback />}>
+          {isCMSPage ? (
+            <AdminLayout>
+              <Component {...props.pageProps} />
+              <CookieBanner />
+            </AdminLayout>
+          ) : (
+            <ClientLayout>
+              <Component {...props.pageProps} />
+              <CookieBanner />
+            </ClientLayout>
+          )}
+        </ErrorBoundary>
       </Provider>
     </>
   );

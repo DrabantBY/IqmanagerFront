@@ -19,7 +19,6 @@
     "@mui/icons-material": "^7.0.2",
     "@mui/material": "^7.0.2",
     "@next/mdx": "^15.3.1",
-    "@pbe/react-yandex-maps": "^1.2.5",
     "@reduxjs/toolkit": "^2.1.5",
     "@sber-ecom-core/sberpay-widget": "file:lib/sberpay-widget-0.3.5.tgz",
     "@vis.gl/react-google-maps": "^1.5.5",

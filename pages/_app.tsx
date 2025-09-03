@@ -19,11 +19,12 @@ import CookieBanner from 'components/CookieBanner/CookieBanner';
 
 import { ClientLayout } from 'components/Layout/ClientLayout';
 import { AdminLayout } from 'components/Layout/AdminLayout';
-import { MailRuScript } from '@mailru/MailRuScript';
 
 import 'styles/global.css';
 import 'tailwindcss/tailwind.css';
 import dynamic from 'next/dynamic';
+import { MailRuMetric } from 'scripts/MailRuMetric';
+import { YandexMetric } from 'scripts/YandexMetric';
 
 const App = ({ Component, ...rest }: AppProps) => {
   const { store, props } = wrapper.useWrappedStore(rest);
@@ -83,7 +84,8 @@ const App = ({ Component, ...rest }: AppProps) => {
             type="image/x-icon"
           />
         </Head>
-        <MailRuScript />
+        <MailRuMetric />
+        <YandexMetric />
 
         <ErrorBoundary FallbackComponent={<ErrorFallback />}>
           <Alert />

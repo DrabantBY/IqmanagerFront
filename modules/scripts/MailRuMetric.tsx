@@ -10,22 +10,17 @@ const __html = `var _tmr = window._tmr || (window._tmr = []);
             if (w.opera == "[object Opera]") { d.addEventListener("DOMContentLoaded", f, false); } else { f(); }
           })(document, window, "tmr-code");`;
 
-export const MailRuScript = () => (
+export const MailRuMetric = () => (
   <>
     <Script id="mailruscript" strategy="afterInteractive">
       {__html}
     </Script>
-    {/*<Script*/}
-    {/*  id="mailruscript"*/}
-    {/*  strategy="afterInteractive"*/}
-    {/*  dangerouslySetInnerHTML={{ __html }}*/}
-    {/*/>*/}
 
     <noscript>
       <img
         src="https://top-fwz1.mail.ru/counter?id=3685877;js=na"
         style={{ position: 'absolute', left: '-9999px' }}
-        alt="Top.Mail.Ru"
+        alt=""
       />
     </noscript>
   </>

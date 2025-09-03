@@ -1,5 +1,7 @@
 import { configureStore, ThunkAction } from '@reduxjs/toolkit';
 import { Action } from 'redux';
+import { alertReducer } from '@common/redux';
+
 import { headerSlice } from './HeaderData/headerSlice';
 import { postsSlice } from './Posts/postsSlice';
 import { selectedEventSlice } from './SelectedEvent/selectedEventSlice';
@@ -16,7 +18,6 @@ import { orderDrawerSlice } from '../components/PAGES/Posts/model/slice/orderDra
 import { extraPostSlice } from '../components/NewPostForm/model/slice/newPostExtraSlice';
 import { paymentSlice } from '../components/Modal/PurchaseModal/model/slice/paymentSlice';
 import { ordersSlice } from './Orders/ordersSlice';
-
 import {
   iqmanagerApi,
   cmsApi,
@@ -33,6 +34,7 @@ import { createWrapper } from 'next-redux-wrapper';
 export const makeStore = () =>
   configureStore({
     reducer: {
+      alert: alertReducer,
       [cmsSlice.name]: cmsSlice.reducer,
       [iqmanagerApi.reducerPath]: iqmanagerApi.reducer,
       [cmsApi.reducerPath]: cmsApi.reducer,

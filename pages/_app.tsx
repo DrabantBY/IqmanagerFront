@@ -7,6 +7,8 @@ import { useRouter } from 'next/router';
 import { useEffect, Component } from 'react';
 import { Provider } from 'react-redux';
 
+import { Alert } from '@common/ui';
+
 import { EmojiSadIcon } from '@heroicons/react/outline';
 
 import { wrapper } from 'store/store';
@@ -82,6 +84,7 @@ const App = ({ Component, ...rest }: AppProps) => {
         <MailRuScript />
 
         <ErrorBoundary FallbackComponent={<ErrorFallback />}>
+          <Alert />
           {isCMSPage ? (
             <AdminLayout>
               <Component {...props.pageProps} />

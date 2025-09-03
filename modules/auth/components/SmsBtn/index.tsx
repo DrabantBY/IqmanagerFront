@@ -1,17 +1,9 @@
-import type { CommonType } from '@common/types';
+import { memo } from 'react';
 
-import { memo, useState } from 'react';
-
-import { Snackbar } from '@common/ui';
-
+import { useShowAlert } from '@common/hooks';
 import { AuthService } from '@auth/services';
 
 import styles from './styles.module.scss';
-
-const SMS_STATES: Record<string, CommonType.Snackbar.Props> = {
-  ERROR: { type: 'ERROR', message: 'Произошла ошибка получения SMS-кода.' },
-  INFO: { type: 'INFO', message: 'Аккаунт с таким номером уже существует.' },
-};
 
 type SmsBtnPropsType = {
   phone: number | string;
@@ -27,28 +19,7 @@ export const SmsBtn = memo(
     isPerformer = false,
     isReset = false,
   }: SmsBtnPropsType) => {
-    const [smsState, setSmsState] = useState<CommonType.Snackbar.Props | null>(
-      null,
-    );
-
-    const [disabled, setDisabled] = useState<boolean>(false);
-
-    const destroy = () => {
-      setDisabled(false);
-    };
-
-    const handleDone = () => {
-      setSmsState(null);
-      callback();
-    };
-
-    const handleFail = (key: CommonType.Snackbar.Types) => {
-      setDisabled(true);
-
-      setSmsState((prevState: CommonType.Snackbar.Props | null) =>
-        prevState ? { ...prevState, ...SMS_STATES[key] } : SMS_STATES[key],
-      );
-    };
+    const showAlert = useShowAlert();
 
     const onClick = async () => {
       const response = await AuthService.fetchSmsCode(
@@ -58,28 +29,31 @@ export const SmsBtn = memo(
       );
 
       if (response.ok) {
-        handleDone();
-      } else if (response.status === 409) {
-        handleFail('INFO');
-      } else {
-        handleFail('ERROR');
+        callback();
+        return;
       }
+
+      if (response.status === 409) {
+        showAlert({
+          type: 'WARNING',
+          message: 'Аккаунт с таким номером уже существует.',
+          delay: 8000,
+        });
+
+        return;
+      }
+
+      showAlert({
+        type: 'ERROR',
+        message: 'Произошла ошибка получения SMS-кода.',
+        delay: 8000,
+      });
     };
 
     return (
-      <>
-        <button
-          className={styles.smsButton}
-          type="button"
-          onClick={onClick}
-          disabled={disabled}
-        >
-          Запросить SMS
-        </button>
-        {disabled && smsState ? (
-          <Snackbar {...smsState} destroy={destroy} />
-        ) : null}
-      </>
+      <button className={styles.smsButton} type="button" onClick={onClick}>
+        Запросить SMS
+      </button>
     );
   },
 );

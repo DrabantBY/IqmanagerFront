@@ -53,3 +53,14 @@
   color: var(--clr-white);
   background-color: var(--clr-black);
 }
+
+.alertClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(25%, 125%);
+
+  &:hover {
+    opacity: 0.6;
+  }
+}

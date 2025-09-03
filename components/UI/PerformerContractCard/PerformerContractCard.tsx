@@ -1,18 +1,19 @@
 import { useCallback } from 'react';
 import { PERFORMER_SERVER_BASE } from '../../../consts/url';
-import { addNotification } from '../../../store/Notifications/notificationsSlice';
+
 import { SignedContract } from '../../Modal/PerformerData/model/types/ContractFormSchema';
 import { dateParser } from '../../Modal/PerformerData/model/utils/dateParser';
 import { BackOficceDataCard } from '../BackOfficeDataCard/BackOficceDataCard';
 import Button from '../Buttons/Button';
-import { useAppDispatch } from '../../../store/store';
+
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   contract: SignedContract;
 }
 
 const PerformerContractCard = ({ contract }: Props) => {
-  const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
 
   const onDownloadPDF = useCallback(async () => {
     try {
@@ -42,17 +43,20 @@ const PerformerContractCard = ({ contract }: Props) => {
           window.URL.revokeObjectURL(url);
         }, 100);
       } else {
-        throw new Error('Invalid response data');
+        showAlert({
+          message: 'Ошибка загрузки контракта',
+          type: 'ERROR',
+          delay: 8000,
+        });
       }
     } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка загрузки контракта',
-          styles: 'ERROR',
-        }),
-      );
+      showAlert({
+        message: 'Ошибка загрузки контракта',
+        type: 'ERROR',
+        delay: 8000,
+      });
     }
-  }, [contract, dispatch]);
+  }, [contract, showAlert]);
 
   const contractData = [
     // {

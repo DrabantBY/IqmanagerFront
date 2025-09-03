@@ -1,16 +1,17 @@
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
-import { addNotification } from '../../../../store/Notifications/notificationsSlice';
+
 import { PDFType } from '../../../../store/Posts/postByIdSlice';
 import DownloadIcon from '@mui/icons-material/Download';
 import IconButton from '@mui/material/IconButton';
-import { useAppDispatch } from '../../../../store/store';
+
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   pdfSet: PDFType[];
 }
 
 const PDFContainer = ({ pdfSet }: Props) => {
-  const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
 
   const handleDownloadClick = async (path: string, name: string) => {
     try {
@@ -35,9 +36,11 @@ const PDFContainer = ({ pdfSet }: Props) => {
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
     } catch (e) {
-      dispatch(
-        addNotification({ message: 'Ошибка загрузки файла', styles: 'ERROR' }),
-      );
+      showAlert({
+        message: 'Ошибка загрузки файла',
+        type: 'ERROR',
+        delay: 8000,
+      });
     }
   };
 

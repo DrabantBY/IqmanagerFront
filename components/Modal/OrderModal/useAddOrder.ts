@@ -1,16 +1,16 @@
 import { useState } from 'react';
 
-import { useSelector } from 'react-redux';
 import { ADMIN_SERVER_BASE, CLIENT_SERVER_BASE } from 'consts/url';
 import { useDeviceDetect } from 'hooks/useDeviceDetect';
 import { addBasketId } from 'store/HeaderData/headerSlice';
 import { toggleModalOn } from 'store/Modal/modalSlice';
-import { addNotification } from 'store/Notifications/notificationsSlice';
-import { AppState, useAppDispatch } from 'store/store';
+
+import { useAppDispatch } from 'store/store';
 import { useOrderDrawerActions } from 'components/PAGES/Posts/model/slice/orderDrawerSlice';
 import { addLSOrderElement } from 'hooks/lsBasket/LSBasket';
 import { fetchOrder } from 'utils/fetchOrder';
 import { ExtraTypesEnum } from 'store/Posts/postByIdSlice';
+import { useShowAlert } from '@common/hooks';
 
 interface AddOrderOptions {
   distance?: number | null;
@@ -20,7 +20,7 @@ interface AddOrderOptions {
 export const useAddOrder = () => {
   const [isLoading, setIsLoading] = useState(false);
 
-  const header = useSelector((s: AppState) => s.header);
+  const showAlert = useShowAlert();
   const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const { setIsOrderDrawerOpen, setOrderDrawerChildren } =
@@ -53,12 +53,11 @@ export const useAddOrder = () => {
 
   const handleErrorUI = () => {
     if (isMobile) setIsOrderDrawerOpen(false);
-    dispatch(
-      addNotification({
-        styles: 'ERROR',
-        message: 'Ошибка',
-      }),
-    );
+    showAlert({
+      type: 'ERROR',
+      message: 'Ошибка',
+      delay: 8000,
+    });
   };
 
   const addOrderElement = async (
@@ -81,7 +80,11 @@ export const useAddOrder = () => {
         idToAdd = +data;
         saveToLS = true;
       } else {
-        throw new Error('Ошибка при добавлении заказа');
+        showAlert({
+          message: 'Ошибка при добавлении заказа',
+          type: 'ERROR',
+          delay: 8000,
+        });
       }
 
       if (idToAdd !== null) {

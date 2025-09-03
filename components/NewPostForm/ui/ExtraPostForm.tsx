@@ -1,7 +1,7 @@
 import { nanoid } from '@reduxjs/toolkit';
 import Image from 'next/image';
 import { ChangeEvent, useEffect, useState } from 'react';
-import { addNotification } from '../../../store/Notifications/notificationsSlice';
+
 import { ExtraTypesEnum } from '../../../store/Posts/postByIdSlice';
 import fallbackBase64Img from '../../../utils/fallbackBase64Img';
 import Button from '../../UI/Buttons/Button';
@@ -31,7 +31,7 @@ import {
   PostType,
 } from '../model/types/post';
 import { CLIENT_SERVER_BASE } from '../../../consts/url';
-import { useAppDispatch } from '../../../store/store';
+import { useShowAlert } from '@common/hooks';
 
 const mapExtraType: Record<ExtraTypesEnum, string> = {
   SELECT_SINGLE: 'Возможно выбрать один из вариантов',
@@ -72,7 +72,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
     postPrice,
   } = props;
 
-  const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
 
   const formFields = useExtraPostFields();
   const extraPostActions = useExtraPostActions();
@@ -203,12 +203,13 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
         console.log('Тариф успешно удален с сервера', response);
       } catch (error) {
         console.error('Ошибка при удалении тарифа с сервера:', error);
-        dispatch(
-          addNotification({
-            message: 'Не удалось удалить тариф',
-            styles: 'ERROR',
-          }),
-        );
+
+        showAlert({
+          message: 'Не удалось удалить тариф',
+          type: 'ERROR',
+          delay: 8000,
+        });
+
         return;
       }
     }
@@ -269,12 +270,13 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
   const onExtraCreated = async () => {
     if (postId === undefined) {
       console.error('postId is undefined');
-      dispatch(
-        addNotification({
-          message: 'Ошибка',
-          styles: 'ERROR',
-        }),
-      );
+
+      showAlert({
+        message: 'Ошибка',
+        type: 'ERROR',
+        delay: 8000,
+      });
+
       return;
     }
     const { updatedRates } = prepareRatesAndServices();
@@ -324,19 +326,17 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
 
       if (updateRates.length === 0) {
         if (actionVariant === 'edit') {
-          dispatch(
-            addNotification({
-              message: 'Дополнительные условия отредактированы',
-              styles: 'SUCCESS',
-            }),
-          );
+          showAlert({
+            message: 'Дополнительные условия отредактированы',
+            type: 'SUCCESS',
+            delay: 8000,
+          });
         } else {
-          dispatch(
-            addNotification({
-              message: 'Дополнительные условия добавлены',
-              styles: 'SUCCESS',
-            }),
-          );
+          showAlert({
+            message: 'Дополнительные условия добавлены',
+            type: 'SUCCESS',
+            delay: 8000,
+          });
         }
         extraPostActions.clearForm();
         newPostActions.clearForm();
@@ -361,19 +361,17 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
             extraPostActions.clearForm();
             newPostActions.clearForm();
             if (actionVariant === 'edit') {
-              dispatch(
-                addNotification({
-                  message: 'Дополнительные условия отредактированы',
-                  styles: 'SUCCESS',
-                }),
-              );
+              showAlert({
+                message: 'Дополнительные условия отредактированы',
+                type: 'SUCCESS',
+                delay: 8000,
+              });
             } else {
-              dispatch(
-                addNotification({
-                  message: 'Дополнительные условия добавлены',
-                  styles: 'SUCCESS',
-                }),
-              );
+              showAlert({
+                message: 'Дополнительные условия добавлены',
+                type: 'SUCCESS',
+                delay: 8000,
+              });
             }
             onSuccess();
             return res;
@@ -384,38 +382,34 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
               extraPostActions.clearForm();
               newPostActions.clearForm();
               if (actionVariant === 'edit') {
-                dispatch(
-                  addNotification({
-                    message: 'Дополнительные условия отредактированы',
-                    styles: 'SUCCESS',
-                  }),
-                );
+                showAlert({
+                  message: 'Дополнительные условия отредактированы',
+                  type: 'SUCCESS',
+                  delay: 8000,
+                });
               } else {
-                dispatch(
-                  addNotification({
-                    message: 'Дополнительные условия добавлены',
-                    styles: 'SUCCESS',
-                  }),
-                );
+                showAlert({
+                  message: 'Дополнительные условия добавлены',
+                  type: 'SUCCESS',
+                  delay: 8000,
+                });
               }
               onSuccess();
             }
           });
       } else {
         if (actionVariant === 'edit') {
-          dispatch(
-            addNotification({
-              message: 'Дополнительные условия отредактированы',
-              styles: 'SUCCESS',
-            }),
-          );
+          showAlert({
+            message: 'Дополнительные условия отредактированы',
+            type: 'SUCCESS',
+            delay: 8000,
+          });
         } else {
-          dispatch(
-            addNotification({
-              message: 'Дополнительные условия добавлены',
-              styles: 'SUCCESS',
-            }),
-          );
+          showAlert({
+            message: 'Дополнительные условия добавлены',
+            type: 'SUCCESS',
+            delay: 8000,
+          });
         }
         extraPostActions.clearForm();
         newPostActions.clearForm();
@@ -425,19 +419,17 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
       extraPostActions.clearForm();
       newPostActions.clearForm();
       if (actionVariant === 'edit') {
-        dispatch(
-          addNotification({
-            message: 'Не удалось отредактировать дополнительные условия',
-            styles: 'ERROR',
-          }),
-        );
+        showAlert({
+          message: 'Не удалось отредактировать дополнительные условия',
+          type: 'ERROR',
+          delay: 8000,
+        });
       } else {
-        dispatch(
-          addNotification({
-            message: 'Не удалось добавить дополнительные условия',
-            styles: 'ERROR',
-          }),
-        );
+        showAlert({
+          message: 'Не удалось добавить дополнительные условия',
+          type: 'ERROR',
+          delay: 8000,
+        });
       }
       onSuccess();
     }
@@ -446,7 +438,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (typeof postId !== 'number') {
-      dispatch(addNotification({ message: 'Ошибка', styles: 'ERROR' }));
+      showAlert({ message: 'Ошибка', type: 'ERROR', delay: 8000 });
       return;
     }
     const conditions: PerformerConditionsType = {
@@ -481,12 +473,13 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
         } else {
           extraPostActions.clearForm();
           newPostActions.clearForm();
-          dispatch(
-            addNotification({
-              message: 'Не удалось добавить дополнительные условия',
-              styles: 'ERROR',
-            }),
-          );
+
+          showAlert({
+            message: 'Не удалось добавить дополнительные условия',
+            type: 'ERROR',
+            delay: 8000,
+          });
+
           onSuccess();
         }
       });
@@ -496,23 +489,24 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
     if (updatedRates.length === 0) {
       extraPostActions.clearForm();
       newPostActions.clearForm();
-      dispatch(
-        addNotification({
-          message: 'Дополнительные условия добавлены',
-          styles: 'SUCCESS',
-        }),
-      );
+
+      showAlert({
+        message: 'Дополнительные условия добавлены',
+        type: 'SUCCESS',
+        delay: 8000,
+      });
+
       onSuccess();
       return;
     } else {
       if (actionVariant === 'edit' && extraId) {
         if (typeof extraId !== 'number') {
-          dispatch(
-            addNotification({
-              message: 'Ошибка: не указан ID доп. условий',
-              styles: 'ERROR',
-            }),
-          );
+          showAlert({
+            message: 'Ошибка: не указан ID доп. условий',
+            type: 'ERROR',
+            delay: 8000,
+          });
+
           return;
         }
 
@@ -537,12 +531,12 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
             } else {
               extraPostActions.clearForm();
               newPostActions.clearForm();
-              dispatch(
-                addNotification({
-                  message: 'Не удалось добавить дополнительные условия',
-                  styles: 'ERROR',
-                }),
-              );
+
+              showAlert({
+                message: 'Не удалось добавить дополнительные условия',
+                type: 'ERROR',
+                delay: 8000,
+              });
             }
           });
       } else {
@@ -560,12 +554,13 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
             } else {
               extraPostActions.clearForm();
               newPostActions.clearForm();
-              dispatch(
-                addNotification({
-                  message: 'Не удалось добавить дополнительные условия',
-                  styles: 'ERROR',
-                }),
-              );
+
+              showAlert({
+                message: 'Не удалось добавить дополнительные условия',
+                type: 'ERROR',
+                delay: 8000,
+              });
+
               onSuccess();
             }
           });

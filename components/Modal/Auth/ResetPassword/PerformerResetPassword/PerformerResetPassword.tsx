@@ -1,7 +1,7 @@
 import { Formik, Form, Field, FormikValues } from 'formik';
 import { useSelector } from 'react-redux';
 import { toggleModalOn } from '../../../../../store/Modal/modalSlice';
-import { addNotification } from '../../../../../store/Notifications/notificationsSlice';
+
 import ModalHeader from '../../../Components/ModalHeader';
 import ModalWrapper from '../../../Components/ModalWrapper';
 import CustomFormikPasswordField from '../../../Formik/Fields/CustomFormikPasswordField';
@@ -17,6 +17,7 @@ import { AppState, useAppDispatch } from '../../../../../store/store';
 import { useCancelFormAction } from '../../../../../hooks/useCancelAvatarDrawer';
 import { CloseIcon } from '../../../../UI/Icons';
 import { FormikPhoneVerificationField } from '../../RegistrationForm/RegistrationFormGeneral';
+import { useShowAlert } from '@common/hooks';
 
 const PerformerResetPassword = ({
   showFooter = true,
@@ -28,7 +29,7 @@ const PerformerResetPassword = ({
   showCloseIcon?: boolean;
 }) => {
   const dispatch = useAppDispatch();
-
+  const showAlert = useShowAlert();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const { handleCancel } = useCancelFormAction();
@@ -66,21 +67,21 @@ const PerformerResetPassword = ({
           setIsDrawerOpen(true);
           setDrawerChildren('LOGIN');
         }
-        dispatch(
-          addNotification({
-            message: 'Пароль успешно изменен',
-            styles: 'SUCCESS',
-          }),
-        );
+        showAlert({
+          message: 'Пароль успешно изменен',
+          type: 'SUCCESS',
+          delay: 8000,
+        });
+
         resetForm();
       } else {
         setIsDrawerOpen(false);
-        dispatch(
-          addNotification({
-            message: 'Не удалось сбросить пароль',
-            styles: 'ERROR',
-          }),
-        );
+        showAlert({
+          message: 'Не удалось сбросить пароль',
+          type: 'ERROR',
+          delay: 8000,
+        });
+
         resetForm();
       }
     } catch (error) {

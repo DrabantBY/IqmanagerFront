@@ -5,12 +5,13 @@ import {
   incrementBasketToggle,
   setBasketIds,
 } from '../../../../../store/HeaderData/headerSlice';
-import { addNotification } from '../../../../../store/Notifications/notificationsSlice';
+
 import { AppState, useAppDispatch } from '../../../../../store/store';
 import Button from '../../../../UI/Buttons/Button';
 import { IBasketItem } from '../../BasketPageContainer';
 import { isAdminForBasketRole } from 'utils/isAdminForBasketRole';
 import { useDeleteOrderElementMutation } from 'store/api/adminBasketApi';
+import { useShowAlert } from '@common/hooks';
 
 const DeleteConfirmation = ({
   basketItem,
@@ -31,6 +32,7 @@ const DeleteConfirmation = ({
   );
 
   const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
   const handleDeleteOrder = async () => {
     const deleteLoggedInOrderElement = async () => {
       try {
@@ -57,12 +59,11 @@ const DeleteConfirmation = ({
           }
         }
       } catch (error) {
-        dispatch(
-          addNotification({
-            styles: 'ERROR',
-            message: 'Не удалось удалить заказ',
-          }),
-        );
+        showAlert({
+          type: 'ERROR',
+          message: 'Не удалось удалить заказ',
+          delay: 8000,
+        });
       } finally {
         refetch?.();
       }

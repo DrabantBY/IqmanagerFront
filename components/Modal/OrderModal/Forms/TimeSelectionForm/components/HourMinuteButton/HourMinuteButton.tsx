@@ -2,9 +2,9 @@ import { useField } from 'formik';
 
 import { useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
-import { ConditionsType } from '../../../../../../../store/Posts/postByIdSlice';
-import { AppState, useAppDispatch } from '../../../../../../../store/store';
+
+import { ConditionsType } from 'store/Posts/postByIdSlice';
+import { AppState } from 'store/store';
 import {
   CalendarDataType,
   CalendarStatusEnum,
@@ -14,6 +14,7 @@ import {
 import CalendarNoteIndicator from './CalendarNoteIndicator';
 import CalendarNotePopup from './CalendarNotePopup';
 import IntervalStartIndicator from './IntervalStartIndicator';
+import { useShowAlert } from '@common/hooks';
 
 export const HourMinuteButton = ({
   interval,
@@ -29,9 +30,9 @@ export const HourMinuteButton = ({
   isDisabled?: boolean;
 }) => {
   const [time, _, helpers] = useField('time');
-  const dispatch = useAppDispatch();
-  const allStatuses = interval.status.map((item) => item.status);
 
+  const allStatuses = interval.status.map((item) => item.status);
+  const showAlert = useShowAlert();
   const busyStatuses = [
     CalendarStatusEnum.BUSY,
     CalendarStatusEnum.DAY_OFF,
@@ -85,12 +86,12 @@ export const HourMinuteButton = ({
     const selectedDuration = (Number(end) - Number(start)) / 1000 / 60 / 60;
     if (conditions.maxTime && selectedDuration > conditions.maxTime) {
       isOk = false;
-      dispatch(
-        addNotification({
-          styles: 'ERROR',
-          message: `Максимальная длительность: ${conditions.maxTime}`,
-        }),
-      );
+      showAlert({
+        type: 'ERROR',
+        message: `Максимальная длительность: ${conditions.maxTime}`,
+        delay: 8000,
+      });
+
       return isOk;
     }
     if (
@@ -99,22 +100,21 @@ export const HourMinuteButton = ({
       selectedDuration !== 0
     ) {
       isOk = false;
-      dispatch(
-        addNotification({
-          styles: 'ERROR',
-          message: `Минимальная длительность: ${conditions.minTime}`,
-        }),
-      );
+      showAlert({
+        type: 'ERROR',
+        message: `Минимальная длительность: ${conditions.minTime}`,
+        delay: 8000,
+      });
+
       return isOk;
     }
 
     if (!isOk) {
-      dispatch(
-        addNotification({
-          styles: 'ERROR',
-          message: 'Промежуток времени уже занят',
-        }),
-      );
+      showAlert({
+        type: 'ERROR',
+        message: 'Промежуток времени уже занят',
+        delay: 8000,
+      });
     }
     return isOk;
   };

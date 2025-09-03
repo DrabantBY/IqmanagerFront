@@ -7,14 +7,15 @@ import {
 import Button from '../../../../../UI/Buttons/Button';
 import { useState } from 'react';
 import { DeletePostForm } from '../../../../../NewPostForm/ui/DeletePostForm';
-import { addNotification } from '../../../../../../store/Notifications/notificationsSlice';
+
 import { TogglePublishStatusPostForm } from '../../../../../NewPostForm/ui/TogglePublishPostForm';
 import Pagination from '../../../../../UI/Pagination/Pagination';
 import { LoaderSmall } from '../../../../../UI/Loaders/LoaderSmall';
 import { PostsList } from './PostsList/PostsList';
 import { ActionsVariant } from '../model/types/post';
 import ErrorContainer from '../../../../../UI/Errors/ErrorContainer';
-import { useAppDispatch } from '../../../../../../store/store';
+
+import { useShowAlert } from '@common/hooks';
 
 const PostsSection = () => {
   const [currentPostId, setCurrentPostId] = useState<number | null>(null);
@@ -25,7 +26,7 @@ const PostsSection = () => {
   const [togglePublishPost, { isLoading: switchingLoading }] =
     useSwitchToHiddenPostMutation();
 
-  const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
   const [currentPage, setCurrentPage] = useState(0);
   const [postsPerPage, _] = useState(10);
   const {
@@ -58,9 +59,12 @@ const PostsSection = () => {
     deletePost(currentPostId)
       .unwrap()
       .then(() => {
-        dispatch(
-          addNotification({ message: 'Объявление удалено', styles: 'SUCCESS' }),
-        );
+        showAlert({
+          message: 'Объявление удалено',
+          type: 'SUCCESS',
+          delay: 8000,
+        });
+
         onSuccess();
       });
 
@@ -72,19 +76,17 @@ const PostsSection = () => {
       .unwrap()
       .then(() => {
         if (action === 'hide') {
-          dispatch(
-            addNotification({
-              message: 'Объявление снято с публикации',
-              styles: 'SUCCESS',
-            }),
-          );
+          showAlert({
+            message: 'Объявление снято с публикации',
+            type: 'SUCCESS',
+            delay: 8000,
+          });
         } else {
-          dispatch(
-            addNotification({
-              message: 'Объявление опубликовано',
-              styles: 'SUCCESS',
-            }),
-          );
+          showAlert({
+            message: 'Объявление опубликовано',
+            type: 'SUCCESS',
+            delay: 8000,
+          });
         }
         onSuccess();
       });

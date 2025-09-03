@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
+import { useState } from 'react';
+
 import { LoaderMain } from '../../../../../../../UI/Loaders/LoaderMain';
 import {
   useGetAllAdminsQuery,
@@ -10,16 +10,17 @@ import TextField from '@mui/material/TextField';
 import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Box from '@mui/material/Box';
-import { ADMIN_SERVER_BASE } from '../../../../../../../../consts/url';
+import { ADMIN_SERVER_BASE } from 'consts/url';
 import { AdminRoleEnum } from '../../AdminsTable/model/types';
-import { useAppDispatch } from '../../../../../../../../store/store';
+
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   handleDialogClose: () => void;
 }
 
 function CreateAdmin({ handleDialogClose }: Props) {
-  const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
   const { data: allRoles } = useGetAllRolesQuery();
   const { refetch } = useGetAllAdminsQuery();
 
@@ -42,13 +43,12 @@ function CreateAdmin({ handleDialogClose }: Props) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!username || !password || selectedRoles.length === 0) {
-      dispatch(
-        addNotification({
-          message:
-            'Пожалуйста, заполните все поля и выберите хотя бы одну роль.',
-          styles: 'ERROR',
-        }),
-      );
+      showAlert({
+        message: 'Пожалуйста, заполните все поля и выберите хотя бы одну роль.',
+        type: 'ERROR',
+        delay: 8000,
+      });
+
       return;
     }
 
@@ -94,12 +94,13 @@ function CreateAdmin({ handleDialogClose }: Props) {
       if (res.ok && resAddData.ok) {
         refetch();
         handleDialogClose();
-        dispatch(
-          addNotification({
-            message: 'Администратор успешно создан',
-            styles: 'SUCCESS',
-          }),
-        );
+
+        showAlert({
+          message: 'Администратор успешно создан',
+          type: 'SUCCESS',
+          delay: 8000,
+        });
+
         setUsername('');
         setPassword('');
         setName('');
@@ -109,12 +110,11 @@ function CreateAdmin({ handleDialogClose }: Props) {
         throw new Error('Ошибка при создании администратора');
       }
     } catch (err) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка создания администратора',
-          styles: 'ERROR',
-        }),
-      );
+      showAlert({
+        message: 'Ошибка создания администратора',
+        type: 'ERROR',
+        delay: 8000,
+      });
     } finally {
       setIsLoading(false);
     }

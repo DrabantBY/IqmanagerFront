@@ -2,8 +2,7 @@ import clsx from 'clsx';
 import { Children, ReactElement, useCallback, useState } from 'react';
 import { Form, Formik, FormikConfig, FormikValues } from 'formik';
 
-import { Snackbar } from '@common/ui';
-import { useResizeObserver } from '@common/hooks';
+import { useResizeObserver, useShowAlert } from '@common/hooks';
 
 import Button from '../../UI/Buttons/Button';
 import ModalFooter from '../Components/ModalFooter';
@@ -24,6 +23,7 @@ export function FormikStepper({
   ...props
 }: FormikStepperProps) {
   const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
   const isLoggedIn = useAppSelector(
     (state: AppState) => state.header.isLoggedIn,
   );
@@ -33,18 +33,20 @@ export function FormikStepper({
 
   const [step, setStep] = useState(0);
 
-  const [isSnackbarOpen, setIsSnackbarOpen] = useState(false);
+  const alertIsNoLogged = useCallback(() => {
+    showAlert({
+      type: 'WARNING',
+      message: 'Для начала Вам необходимо авторизоваться',
+      delay: 8000,
+    });
 
-  const snackbarCallback = useCallback(() => {
     if (mobile) {
       setIsDrawerOpen(true);
       setDrawerChildren('REGISTER');
     } else {
       dispatch(toggleModalOn('REGISTER'));
     }
-
-    setIsSnackbarOpen(false);
-  }, [mobile]);
+  }, [mobile, showAlert]);
 
   const childrenArray = Children.toArray(children) as ReactElement[];
   const currentChild = childrenArray[step] as ReactElement<{
@@ -59,19 +61,12 @@ export function FormikStepper({
   // @ts-ignore
   return (
     <>
-      {isSnackbarOpen ? (
-        <Snackbar
-          type="INFO"
-          message="Для начала Вам необходимо войти либо пройти регистрацию"
-          destroy={snackbarCallback}
-        />
-      ) : null}
       <Formik
         {...props}
         validationSchema={currentChild?.props.validationSchema}
         onSubmit={async (values, helpers) => {
           if (!isLoggedIn) {
-            setIsSnackbarOpen(true);
+            alertIsNoLogged();
             return;
           }
 

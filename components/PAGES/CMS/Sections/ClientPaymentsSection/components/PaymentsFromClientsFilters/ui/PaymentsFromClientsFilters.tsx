@@ -5,10 +5,11 @@ import {
   setFilteredPaymentsFromClient,
   setIsPaymentsFromClientFilteresApplied,
 } from '../../../../../../../../store/CMS/cmsSlice';
-import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
+
 import { AppState, useAppDispatch } from '../../../../../../../../store/store';
 import FilterForm from '../../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterPaymentsFromClientsMutation } from '../api/PaymentsFromClientsFiltersApi';
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   page: number;
@@ -17,6 +18,7 @@ interface Props {
 
 function PaymentsFromClientsFilters({ page, rowsPerPage }: Props) {
   const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
   const [triggerFilter] = useFilterPaymentsFromClientsMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
@@ -80,12 +82,11 @@ function PaymentsFromClientsFilters({ page, rowsPerPage }: Props) {
         dispatch(setFilteredPaymentsFromClient(result));
         dispatch(setIsPaymentsFromClientFilteresApplied(true));
       } catch (err) {
-        dispatch(
-          addNotification({
-            message: 'Не удалось отфильтровать платежи',
-            styles: 'ERROR',
-          }),
-        );
+        showAlert({
+          message: 'Не удалось отфильтровать платежи',
+          type: 'ERROR',
+          delay: 8000,
+        });
       }
     },
     [dispatch, page, rowsPerPage, triggerFilter],

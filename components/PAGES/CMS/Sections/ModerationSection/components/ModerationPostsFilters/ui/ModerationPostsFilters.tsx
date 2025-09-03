@@ -6,10 +6,11 @@ import {
   setIsPostsOnModerationFiltersApplied,
   setIsPostStatusUpdatedWithFiltersApplied,
 } from '../../../../../../../../store/CMS/cmsSlice';
-import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
+
 import { AppState, useAppDispatch } from '../../../../../../../../store/store';
 import FilterForm from '../../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterPostsMutation } from '../api/ModerationPostsFiltersApi';
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   page: number;
@@ -18,6 +19,7 @@ interface Props {
 
 function ModerationPostsFilters({ page, rowsPerPage }: Props) {
   const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
   const [triggerFilter] = useFilterPostsMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
@@ -105,12 +107,11 @@ function ModerationPostsFilters({ page, rowsPerPage }: Props) {
         dispatch(setFilteredPostsOnModeration(result));
         dispatch(setIsPostsOnModerationFiltersApplied(true));
       } catch (err) {
-        dispatch(
-          addNotification({
-            message: 'Не удалось отфильтровать посты',
-            styles: 'ERROR',
-          }),
-        );
+        showAlert({
+          message: 'Не удалось отфильтровать посты',
+          type: 'ERROR',
+          delay: 8000,
+        });
       }
     },
     [dispatch, page, rowsPerPage, triggerFilter],

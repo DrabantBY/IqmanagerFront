@@ -7,12 +7,12 @@ import Head from 'next/head';
 import PageHeader from '../../components/UI/PageHeader';
 import { Box, IconButton } from '@mui/material';
 import Download from '@mui/icons-material/Download';
-import { addNotification } from '../../store/Notifications/notificationsSlice';
-import { useAppDispatch } from '../../store/store';
+
+import { useShowAlert } from '@common/hooks';
 
 const PromoPage: React.FC<PromoPageProps> = ({ promo }) => {
   const router = useRouter();
-  const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
 
   const formatDate = useCallback((dateString: string) => {
     if (!dateString) return '';
@@ -32,7 +32,14 @@ const PromoPage: React.FC<PromoPageProps> = ({ promo }) => {
         },
       );
 
-      if (!response.ok) throw new Error('Failed to download');
+      if (!response.ok) {
+        showAlert({
+          message: 'Ошибка загрузки правил акции',
+          type: 'ERROR',
+          delay: 8000,
+        });
+        return;
+      }
 
       const res = await response.blob();
       const url = window.URL.createObjectURL(res);
@@ -43,15 +50,14 @@ const PromoPage: React.FC<PromoPageProps> = ({ promo }) => {
       link.click();
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
-    } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка загрузки правил акции',
-          styles: 'ERROR',
-        }),
-      );
+    } catch {
+      showAlert({
+        message: 'Ошибка загрузки правил акции',
+        type: 'ERROR',
+        delay: 8000,
+      });
     }
-  }, [promo, dispatch]);
+  }, [showAlert, promo]);
 
   if (router.isFallback || !promo) {
     return <LoaderMain />;

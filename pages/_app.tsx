@@ -8,6 +8,7 @@ import { useEffect, Component } from 'react';
 import { Provider } from 'react-redux';
 
 import { Alert } from '@common/ui';
+const DynamicModal = dynamic(() => import('../components/Modal/Modal'));
 
 import { EmojiSadIcon } from '@heroicons/react/outline';
 
@@ -22,6 +23,7 @@ import { MailRuScript } from '@mailru/MailRuScript';
 
 import 'styles/global.css';
 import 'tailwindcss/tailwind.css';
+import dynamic from 'next/dynamic';
 
 const App = ({ Component, ...rest }: AppProps) => {
   const { store, props } = wrapper.useWrappedStore(rest);
@@ -85,6 +87,8 @@ const App = ({ Component, ...rest }: AppProps) => {
 
         <ErrorBoundary FallbackComponent={<ErrorFallback />}>
           <Alert />
+          <DynamicModal />
+
           {isCMSPage ? (
             <AdminLayout>
               <Component {...props.pageProps} />

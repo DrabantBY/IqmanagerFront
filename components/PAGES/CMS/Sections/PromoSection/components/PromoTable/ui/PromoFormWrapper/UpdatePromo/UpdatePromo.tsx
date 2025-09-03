@@ -14,10 +14,11 @@ import {
   useGetPromoByIdQuery,
   useUpdatePromoByIdMutation,
 } from '../../../api/PromoTableApi';
-import { addNotification } from '../../../../../../../../../../store/Notifications/notificationsSlice';
+
 import { LoaderMain } from '../../../../../../../../../UI/Loaders/LoaderMain';
 import { FormikValues } from 'formik';
 import { useAppDispatch } from '../../../../../../../../../../store/store';
+import { useShowAlert } from '@common/hooks';
 
 interface UpdatePromoProps {
   promoId: number;
@@ -26,6 +27,7 @@ interface UpdatePromoProps {
 
 function UpdatePromo({ promoId, handleDialogClose }: UpdatePromoProps) {
   const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
 
   const [deletedImages, setDeletedImages] = useState<number[]>([]);
   const [deletedRulesId, setDeletedRulesId] = useState<number | null>(null);
@@ -44,42 +46,38 @@ function UpdatePromo({ promoId, handleDialogClose }: UpdatePromoProps) {
 
   const handleRemoveImage = (id: number) => {
     setDeletedImages((prev) => [...prev, id]);
-    dispatch(
-      addNotification({
-        message: 'Изображение успешно удалено',
-        styles: 'SUCCESS',
-      }),
-    );
+    showAlert({
+      message: 'Изображение успешно удалено',
+      type: 'SUCCESS',
+      delay: 8000,
+    });
   };
 
   const handleRestoreImage = (id: number) => {
     setDeletedImages((prev) => prev.filter((imageId) => imageId !== id));
-    dispatch(
-      addNotification({
-        message: 'Изображение успешно восстановлено',
-        styles: 'SUCCESS',
-      }),
-    );
+    showAlert({
+      message: 'Изображение успешно восстановлено',
+      type: 'SUCCESS',
+      delay: 8000,
+    });
   };
 
   const handleRemoveRules = (id: number) => {
     setDeletedRulesId(id);
-    dispatch(
-      addNotification({
-        message: 'Правила акции успешно удалены',
-        styles: 'SUCCESS',
-      }),
-    );
+    showAlert({
+      message: 'Правила акции успешно удалены',
+      type: 'SUCCESS',
+      delay: 8000,
+    });
   };
 
   const handleRestoreRules = () => {
     setDeletedRulesId(null);
-    dispatch(
-      addNotification({
-        message: 'Правила акции успешно восстановлены',
-        styles: 'SUCCESS',
-      }),
-    );
+    showAlert({
+      message: 'Правила акции успешно восстановлены',
+      type: 'SUCCESS',
+      delay: 8000,
+    });
   };
 
   const handleSubmitForm = async (values: FormikValues) => {
@@ -132,19 +130,17 @@ function UpdatePromo({ promoId, handleDialogClose }: UpdatePromoProps) {
         rulesFormData.append('rules', values.rules[0]);
         await addRulesToPromo({ id: promo.id, rules: rulesFormData }).unwrap();
       }
-      dispatch(
-        addNotification({
-          message: 'Промоакция успешно изменена',
-          styles: 'SUCCESS',
-        }),
-      );
-    } catch (err) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка изменения промо акции',
-          styles: 'ERROR',
-        }),
-      );
+      showAlert({
+        message: 'Промоакция успешно изменена',
+        type: 'SUCCESS',
+        delay: 8000,
+      });
+    } catch {
+      showAlert({
+        message: 'Ошибка изменения промо акции',
+        type: 'ERROR',
+        delay: 8000,
+      });
     }
     refetchPromoById();
     refetch();

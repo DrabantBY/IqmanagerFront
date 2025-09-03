@@ -9,8 +9,8 @@ import {
   useDeletePromoMutation,
   useGetAllPromoQuery,
 } from '../../../api/PromoTableApi';
-import { addNotification } from '../../../../../../../../../../store/Notifications/notificationsSlice';
-import { useAppDispatch } from '../../../../../../../../../../store/store';
+
+import { useShowAlert } from '@common/hooks';
 
 interface PromoListRowProps {
   promo: PromoI;
@@ -18,10 +18,9 @@ interface PromoListRowProps {
 }
 
 const PromoListRow: React.FC<PromoListRowProps> = ({ promo, onClick }) => {
-  const dispatch = useAppDispatch();
   const [deletePromo] = useDeletePromoMutation();
   const { refetch } = useGetAllPromoQuery();
-
+  const showAlert = useShowAlert();
   const handleClick = () => {
     onClick(promo);
   };
@@ -32,29 +31,26 @@ const PromoListRow: React.FC<PromoListRowProps> = ({ promo, onClick }) => {
         .unwrap()
         .then(() => {
           refetch();
-          dispatch(
-            addNotification({
-              message: 'Промоакция успешно удалена',
-              styles: 'SUCCESS',
-            }),
-          );
+          showAlert({
+            message: 'Промоакция успешно удалена',
+            type: 'SUCCESS',
+            delay: 8000,
+          });
         })
         .catch(() => {
-          dispatch(
-            addNotification({
-              message: 'Ошибка удаления промо акции',
-              styles: 'ERROR',
-            }),
-          );
+          showAlert({
+            message: 'Ошибка удаления промо акции',
+            type: 'ERROR',
+            delay: 8000,
+          });
         });
       return res;
-    } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка удаления промо акции',
-          styles: 'ERROR',
-        }),
-      );
+    } catch {
+      showAlert({
+        message: 'Ошибка удаления промо акции',
+        type: 'ERROR',
+        delay: 8000,
+      });
     }
   };
 

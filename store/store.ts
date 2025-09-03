@@ -5,7 +5,7 @@ import { alertReducer } from '@common/redux';
 import { headerSlice } from './HeaderData/headerSlice';
 import { postsSlice } from './Posts/postsSlice';
 import { selectedEventSlice } from './SelectedEvent/selectedEventSlice';
-import { notificationsSlice } from './Notifications/notificationsSlice';
+
 import { modalSlice } from './Modal/modalSlice';
 import { sidebarSlice } from './SidebarStore/sidebarSlice';
 import { postByIdSlice } from './Posts/postByIdSlice';
@@ -43,7 +43,6 @@ export const makeStore = () =>
       [categoriesApi.reducerPath]: categoriesApi.reducer,
       [footerApi.reducerPath]: footerApi.reducer,
       [paymentApi.reducerPath]: paymentApi.reducer,
-      [notificationsSlice.name]: notificationsSlice.reducer,
       [selectedEventSlice.name]: selectedEventSlice.reducer,
       [postsSlice.name]: postsSlice.reducer,
       [headerSlice.name]: headerSlice.reducer,

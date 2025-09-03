@@ -1,7 +1,6 @@
 import { Form, Formik, FormikBag, FormikValues } from 'formik';
 import { useMemo, useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { addNotification } from '../../../../../store/Notifications/notificationsSlice';
+
 import PerformerCalendar from '../../../../PAGES/Backoffice/Sections/CalendarSection/Components/Calendar/PerformerCalendar';
 import { CalendarEventsGrid } from '../../../../PAGES/Backoffice/Sections/CalendarSection/Components/CalendarEventsGrid/CalendarEventsGrid';
 import { PriceChange } from '../../../../PAGES/Backoffice/Sections/CalendarSection/Components/PriceChange/PriceChange';
@@ -16,7 +15,8 @@ import {
   useAddNewPostCalendarEventMutation,
   useGetPostCalendarQuery,
 } from '../api/PostCalendarApi';
-import { useAppDispatch } from '../../../../../store/store';
+
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   postId: number;
@@ -28,7 +28,7 @@ const PostCalendar = ({ postId, setIsCalendarCreated }: Props) => {
   const [eventsPerPage, _] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
   const [sendNewEventData] = useAddNewPostCalendarEventMutation();
   const { events, totalEvents, refetch, isLoading, error } =
     useGetPostCalendarQuery(
@@ -70,12 +70,12 @@ const PostCalendar = ({ postId, setIsCalendarCreated }: Props) => {
   ) => {
     const newEventData = await getSubmitData(values);
     if (!newEventData || !Array.isArray(newEventData)) {
-      dispatch(
-        addNotification({
-          message: 'Не удалось получить данные события',
-          styles: 'ERROR',
-        }),
-      );
+      showAlert({
+        message: 'Не удалось получить данные события',
+        type: 'ERROR',
+        delay: 8000,
+      });
+
       return;
     }
 
@@ -87,12 +87,13 @@ const PostCalendar = ({ postId, setIsCalendarCreated }: Props) => {
 
       if (!isValid) {
         console.error(conflictMessage);
-        dispatch(
-          addNotification({
-            message: conflictMessage ?? 'Ошибка',
-            styles: 'ERROR',
-          }),
-        );
+
+        showAlert({
+          message: conflictMessage ?? 'Ошибка',
+          type: 'ERROR',
+          delay: 8000,
+        });
+
         return;
       }
 
@@ -107,22 +108,21 @@ const PostCalendar = ({ postId, setIsCalendarCreated }: Props) => {
       if (res !== 'Successfully add new calendar event') {
         throw new Error('Не удалось добавить событие в календарь');
       } else {
-        dispatch(
-          addNotification({
-            message: 'Событие успешно добавлено в календарь',
-            styles: 'SUCCESS',
-          }),
-        );
+        showAlert({
+          message: 'Событие успешно добавлено в календарь',
+          type: 'SUCCESS',
+          delay: 8000,
+        });
       }
       actions.resetForm();
       refetch();
     } catch (error) {
-      dispatch(
-        addNotification({
-          message: error.message,
-          styles: 'ERROR',
-        }),
-      );
+      showAlert({
+        message: error.message,
+        type: 'ERROR',
+        delay: 8000,
+      });
+
       refetch();
     }
   };

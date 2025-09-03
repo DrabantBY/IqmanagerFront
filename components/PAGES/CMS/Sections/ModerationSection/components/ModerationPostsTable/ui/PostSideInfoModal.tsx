@@ -2,7 +2,6 @@ import {
   Dialog,
   DialogTitle,
   DialogContent,
-  DialogActions,
   Button,
   IconButton,
   TextField,
@@ -16,12 +15,15 @@ import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import React, { useState } from 'react';
 import ConfirmDialog from 'components/PAGES/CMS/Shared/ConfirmDialog/ConfirmDialog';
-import { useAppDispatch } from 'store/store';
-import { addNotification } from 'store/Notifications/notificationsSlice';
 import { PostSideInfo } from '../model/types';
 import { LoaderSmall } from 'components/UI/Loaders/LoaderSmall';
-import { useCreatePostSideInfoMutation, useDeletePostSideInfoMutation, useGetPostSideInfoQuery, useUpdatePostSideInfoMutation } from '../api/ModerationPostsTableApi';
-
+import {
+  useCreatePostSideInfoMutation,
+  useDeletePostSideInfoMutation,
+  useGetPostSideInfoQuery,
+  useUpdatePostSideInfoMutation,
+} from '../api/ModerationPostsTableApi';
+import { useShowAlert } from '@common/hooks';
 
 interface PostSideInfoModalProps {
   postId: number;
@@ -32,7 +34,7 @@ export default function PostSideInfoModal({
   postId,
   onClose,
 }: PostSideInfoModalProps) {
-  const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
   const { data = [], refetch, isLoading } = useGetPostSideInfoQuery({ postId });
   const [createSideInfo] = useCreatePostSideInfoMutation();
   const [updateSideInfo] = useUpdatePostSideInfoMutation();
@@ -55,25 +57,23 @@ export default function PostSideInfoModal({
     setSideInfoToDelete(id);
     setConfirmOpen(true);
   };
-  
+
   const handleDeleteConfirmed = async () => {
     if (sideInfoToDelete == null) return;
     try {
       await deleteSideInfo({ postId, sideInfoId: sideInfoToDelete });
       refetch();
     } catch {
-      dispatch(
-        addNotification({
-          message: 'Не удалось удалить информацию. Обратитесь в службу поддержки',
-          styles: 'ERROR',
-        }),
-      );
+      showAlert({
+        message: 'Не удалось удалить информацию. Обратитесь в службу поддержки',
+        type: 'ERROR',
+        delay: 8000,
+      });
     } finally {
       setConfirmOpen(false);
       setSideInfoToDelete(null);
     }
   };
-  
 
   const handleSubmit = async () => {
     try {
@@ -83,33 +83,46 @@ export default function PostSideInfoModal({
           sideInfoId: editModeId,
           postSideInfoDto: { label, value },
         });
-        dispatch(addNotification({ message: 'Изменения сохранены', styles: 'SUCCESS' }));
+
+        showAlert({
+          message: 'Изменения сохранены',
+          type: 'SUCCESS',
+          delay: 8000,
+        });
       } else {
         await createSideInfo({
           postId,
           postSideInfoDto: { label, value },
         });
-        dispatch(addNotification({ message: 'Информация добавлена', styles: 'SUCCESS' }));
+
+        showAlert({
+          message: 'Информация добавлена',
+          type: 'SUCCESS',
+          delay: 8000,
+        });
       }
-  
+
       setEditModeId(null);
       setLabel('');
       setValue('');
       refetch();
     } catch {
-      dispatch(
-        addNotification({
-          message: 'Ошибка при сохранении. Обратитесь в службу поддержки.',
-          styles: 'ERROR',
-        })
-      );
+      showAlert({
+        message: 'Ошибка при сохранении. Обратитесь в службу поддержки.',
+        type: 'ERROR',
+        delay: 8000,
+      });
     }
   };
-  
+
   return (
     <Dialog open onClose={onClose} fullWidth maxWidth="sm">
       <DialogTitle
-        sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}
       >
         Дополнительная информация о посте
         <IconButton onClick={onClose}>
@@ -129,7 +142,13 @@ export default function PostSideInfoModal({
               gap={1}
               my={1}
             >
-              <Box sx={{ flex: 1, overflowWrap: 'break-word', wordBreak: 'break-word' }}>
+              <Box
+                sx={{
+                  flex: 1,
+                  overflowWrap: 'break-word',
+                  wordBreak: 'break-word',
+                }}
+              >
                 <p className="break-all whitespace-pre-wrap">
                   <strong>{item.label}:</strong> {item.value}
                 </p>
@@ -185,7 +204,7 @@ export default function PostSideInfoModal({
           </Button>
         </Box>
       </DialogContent>
-    
+
       <ConfirmDialog
         open={confirmOpen}
         title="Удаление информации"
@@ -196,7 +215,6 @@ export default function PostSideInfoModal({
           setSideInfoToDelete(null);
         }}
       />
-
     </Dialog>
   );
 }

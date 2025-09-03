@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 
-import { addNotification } from '../../store/Notifications/notificationsSlice';
 import { getGeocodeURL } from '../../utils/getGeocodeURL';
 import { useAppDispatch } from '../../store/store';
+import { useShowAlert } from '@common/hooks';
 
 // GEOCODER TYPES
 export interface AddressComponent {
@@ -68,6 +68,7 @@ export const useFetchPointCoords = (
   const [isLoading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
   useEffect(() => {
     const fetchGeodata = async () => {
       try {
@@ -92,12 +93,11 @@ export const useFetchPointCoords = (
 
         setLoading(true);
       } catch (error) {
-        dispatch(
-          addNotification({
-            message: 'Не удалось загрузить карту',
-            styles: 'ERROR',
-          }),
-        );
+        showAlert({
+          message: 'Не удалось загрузить карту',
+          type: 'ERROR',
+          delay: 8000,
+        });
       }
     };
     if (mode !== 'POINT' || !placeName) {

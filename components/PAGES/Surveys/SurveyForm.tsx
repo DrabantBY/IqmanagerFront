@@ -2,23 +2,25 @@
 
 import { FC, useState } from 'react';
 import { Survey } from '../CMS/Sections/ServeysSection/model/types';
-import { useAppDispatch } from '../../../store/store';
 import { CLIENT_SERVER_BASE } from '../../../consts/url';
-import { addNotification } from '../../../store/Notifications/notificationsSlice';
+
 import { Input } from '../../UI/Input/Input';
 import Button from '../../UI/Buttons/Button';
 import ErrorMessages from './ErrorMessage';
 import Image from 'next/image';
+import { useShowAlert } from '@common/hooks';
 
 interface SurveyFormProps {
   survey: Survey;
 }
 
 const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
-  const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
   const [name, setName] = useState('');
   const [customerComment, setCustomerComment] = useState('');
-  const [customAnswers, setCustomAnswers] = useState<Record<number, string>>({});
+  const [customAnswers, setCustomAnswers] = useState<Record<number, string>>(
+    {},
+  );
   const [phone, setPhone] = useState('');
   const [answers, setAnswers] = useState<Record<number, number[]>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -64,7 +66,8 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
         question.isRequired &&
         (!answers[question.id] || answers[question.id].length === 0)
       ) {
-        newErrors[`question-${question.id}`] = `Выберите ответ на вопрос: "${question.questionText}"`;
+        newErrors[`question-${question.id}`] =
+          `Выберите ответ на вопрос: "${question.questionText}"`;
       }
     });
 
@@ -106,9 +109,11 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
 
       if (!res.ok) throw new Error('Ошибка при отправке опроса');
 
-      dispatch(
-        addNotification({ message: 'Опрос успешно отправлен!', styles: 'SUCCESS' })
-      );
+      showAlert({
+        message: 'Опрос успешно отправлен!',
+        type: 'SUCCESS',
+        delay: 8000,
+      });
       setName('');
       setPhone('');
       setAnswers({});
@@ -117,9 +122,11 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
       setCustomAnswers({});
     } catch (error) {
       console.error(error);
-      dispatch(
-        addNotification({ message: 'Не удалось отправить опрос', styles: 'ERROR' })
-      );
+      showAlert({
+        message: 'Не удалось отправить опрос',
+        type: 'ERROR',
+        delay: 8000,
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -160,7 +167,9 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
           <div key={question.id}>
             <h3 className="boldText mb-2">
               {question.questionText}
-              {question.isRequired && <span className="text-red-500 ml-1">*</span>}
+              {question.isRequired && (
+                <span className="text-red-500 ml-1">*</span>
+              )}
             </h3>
             <div className="flex flex-col gap-2">
               {question.answers.map((answer) => (

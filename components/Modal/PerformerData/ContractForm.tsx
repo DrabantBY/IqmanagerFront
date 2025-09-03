@@ -1,6 +1,6 @@
 import { FormikValues } from 'formik';
 import { useState } from 'react';
-import { addNotification } from '../../../store/Notifications/notificationsSlice';
+
 import { useGetPersonalPerformerDataQuery } from '../../PAGES/Backoffice/Sections/PersonalSection/PersonalPerformerForm/model/api/personalPerformerFormApi';
 import Button from '../../UI/Buttons/Button';
 import ErrorContainer from '../../UI/Errors/ErrorContainer';
@@ -31,7 +31,8 @@ import {
 } from './model/types/performerDataTypes';
 import { mapFormDataToLegalStatusKey } from './model/utils/mapDataToLegalStatusKey';
 import { transformFormikValues } from './model/utils/transformFormikValues';
-import { useAppDispatch } from '../../../store/store';
+
+import { useShowAlert } from '@common/hooks';
 
 interface PerformerDataModalProps {
   setIsVisibleContractForm?: React.Dispatch<React.SetStateAction<boolean>>;
@@ -45,7 +46,7 @@ const PerformerContractForm = ({
     LegalStatusEnum.SELF_EMPLOYED,
   );
 
-  const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
 
   const [sendFormData, { isLoading: isSendContractLoading }] =
     useSendContractFormMutation();
@@ -140,22 +141,21 @@ const PerformerContractForm = ({
       if (res !== 'Successfully send data for first Stage Contract') {
         throw new Error('Не удалось отправить данные для контракта');
       }
-      dispatch(
-        addNotification({
-          message: 'Данные для контракта отправлены',
-          styles: 'SUCCESS',
-        }),
-      );
+      showAlert({
+        message: 'Данные для контракта отправлены',
+        type: 'SUCCESS',
+        delay: 8000,
+      });
+
       if (setIsVisibleContractForm) {
         setIsVisibleContractForm(false);
       }
     } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Не удалось отправить данные для контракта',
-          styles: 'ERROR',
-        }),
-      );
+      showAlert({
+        message: 'Не удалось отправить данные для контракта',
+        type: 'ERROR',
+        delay: 8000,
+      });
     }
   };
 

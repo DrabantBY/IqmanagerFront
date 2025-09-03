@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
+
 import { LoaderMain } from '../../../../../../../UI/Loaders/LoaderMain';
 import {
   useChangeAdminRoleMutation,
@@ -13,7 +13,8 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import { AdminI, AdminRoleEnum } from '../../AdminsTable/model/types';
 import { TextField } from '@mui/material';
 import { ADMIN_SERVER_BASE } from '../../../../../../../../consts/url';
-import { useAppDispatch } from '../../../../../../../../store/store';
+
+import { useShowAlert } from '@common/hooks';
 
 interface UpdateAdminProps {
   admin: AdminI;
@@ -22,7 +23,7 @@ interface UpdateAdminProps {
 }
 
 function UpdateAdmin({ admin, adminId, handleDialogClose }: UpdateAdminProps) {
-  const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
 
   const {
     data: rolesAdmin,
@@ -77,41 +78,39 @@ function UpdateAdmin({ admin, adminId, handleDialogClose }: UpdateAdminProps) {
         .then(() => {
           refetch();
           refetchAdminRolesById();
-          dispatch(
-            addNotification({
-              message: 'Администратор успешно изменен',
-              styles: 'SUCCESS',
-            }),
-          );
+          showAlert({
+            message: 'Администратор успешно изменен',
+            type: 'SUCCESS',
+            delay: 8000,
+          });
+
           handleDialogClose();
         })
         .catch((err) => {
           if (err.data === 'Successfully changed role') {
             refetch();
             refetchAdminRolesById();
-            dispatch(
-              addNotification({
-                message: 'Администратор успешно изменен',
-                styles: 'SUCCESS',
-              }),
-            );
+            showAlert({
+              message: 'Администратор успешно изменен',
+              type: 'SUCCESS',
+              delay: 8000,
+            });
+
             handleDialogClose();
           } else {
-            dispatch(
-              addNotification({
-                message: 'Ошибка изменения администратора',
-                styles: 'ERROR',
-              }),
-            );
+            showAlert({
+              message: 'Ошибка изменения администратора',
+              type: 'ERROR',
+              delay: 8000,
+            });
           }
         });
     } catch (err) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка изменения администратора',
-          styles: 'ERROR',
-        }),
-      );
+      showAlert({
+        message: 'Ошибка изменения администратора',
+        type: 'ERROR',
+        delay: 8000,
+      });
     }
   };
 

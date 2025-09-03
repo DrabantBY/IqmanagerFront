@@ -4,22 +4,21 @@ import * as Yup from 'yup';
 import { Button } from '@mui/material';
 import {
   useCreateCategoryMutation,
-  useGetAllCmsCategoriesQuery,
   useGetNotFinalsCategoryQuery,
   useGetTemplatesQuery,
   useSetCategoryRelationShipMutation,
   useSetCategoryTemplateMutation,
   useUpdateCategoryImageMutation,
 } from '../../api/cmsCategoriesApi';
-import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
 import FormicTextField from '../../../../Shared/Formic/FormicTextField';
 import FormicInputImage from '../../../../Shared/Formic/FormicInputImage';
 import FormikCheckBoxField from '../../../../Shared/Formic/FormikCheckboxField';
 import FormikSelectField from '../../../../Shared/Formic/FormikSelectField';
 import { LoaderSmall } from '../../../../../../UI/Loaders/LoaderSmall';
 import { Category, NewCategoryI } from '../../model/types/Category';
-import { useAppDispatch } from '../../../../../../../store/store';
+
 import FormicNumberField from 'components/PAGES/CMS/Shared/Formic/FormicNumberField';
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   setSelectedCategory: (arg: null | Category) => void;
@@ -61,7 +60,7 @@ const CategoryValidationSchema = Yup.object().shape({
 });
 
 const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
-  const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
   const [createCategory] = useCreateCategoryMutation();
   const [updateCategoryImage] = useUpdateCategoryImageMutation();
   const [setCategoryTemplate] = useSetCategoryTemplateMutation();
@@ -113,9 +112,11 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
     try {
       const res = await createCategory(categoryValues).unwrap();
       if (res) {
-        dispatch(
-          addNotification({ message: 'Категория создана', styles: 'SUCCESS' }),
-        );
+        showAlert({
+          message: 'Категория создана',
+          type: 'SUCCESS',
+          delay: 8000,
+        });
       }
 
       if (values.itsEnd && typeof values.template === 'number') {
@@ -144,12 +145,11 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
             );
           }
         } catch (error) {
-          dispatch(
-            addNotification({
-              message: 'Ошибка при обновлении изображения',
-              styles: 'ERROR',
-            }),
-          );
+          showAlert({
+            message: 'Ошибка при обновлении изображения',
+            type: 'ERROR',
+            delay: 8000,
+          });
         }
       }
 
@@ -159,12 +159,11 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
       setResetPreview(true);
       setSelectedCategory(null);
     } catch (error) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка при создании категории',
-          styles: 'ERROR',
-        }),
-      );
+      showAlert({
+        message: 'Ошибка при создании категории',
+        type: 'ERROR',
+        delay: 8000,
+      });
     }
   };
 
@@ -195,7 +194,11 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
             </div>
             <div className="flex gap-x-2 justify-start">
               <h5 className="w-2/5 shrink-0">Подзаголовок</h5>
-              <FormicTextField name="title" multiline={true} label="Подзаголовок (необязательно)" />
+              <FormicTextField
+                name="title"
+                multiline={true}
+                label="Подзаголовок (необязательно)"
+              />
             </div>
             <div className="flex gap-x-2 justify-start">
               <h5 className="w-2/5 shrink-0">Фото</h5>

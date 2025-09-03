@@ -6,10 +6,10 @@ import IconButton from '@mui/material/IconButton';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import { Edit } from '@mui/icons-material';
-import { useAppDispatch } from 'store/store';
-import { addNotification } from 'store/Notifications/notificationsSlice';
+
 import { useDeleteSurveyMutation } from '../../api/serveyApi';
 import ConfirmDialog from 'components/PAGES/CMS/Shared/ConfirmDialog/ConfirmDialog';
+import { useShowAlert } from '@common/hooks';
 
 interface SurveyRowProps {
   survey: Survey;
@@ -18,7 +18,7 @@ interface SurveyRowProps {
 }
 
 const SurveyRow: FC<SurveyRowProps> = ({ survey, onViewSurvey, refetch }) => {
-  const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
   const [deleteSurvey] = useDeleteSurveyMutation();
   const [confirmOpen, setConfirmOpen] = useState(false);
 
@@ -26,9 +26,17 @@ const SurveyRow: FC<SurveyRowProps> = ({ survey, onViewSurvey, refetch }) => {
     try {
       await deleteSurvey({ id: survey.id }).unwrap();
       refetch?.();
-      dispatch(addNotification({ message: 'Опрос успешно удален', styles: 'SUCCESS' }));
+      showAlert({
+        message: 'Опрос успешно удален',
+        type: 'SUCCESS',
+        delay: 8000,
+      });
     } catch {
-      dispatch(addNotification({ message: 'Ошибка удаления опроса', styles: 'ERROR' }));
+      showAlert({
+        message: 'Ошибка удаления опроса',
+        type: 'ERROR',
+        delay: 8000,
+      });
     } finally {
       setConfirmOpen(false);
     }
@@ -38,19 +46,17 @@ const SurveyRow: FC<SurveyRowProps> = ({ survey, onViewSurvey, refetch }) => {
     const link = `${window.location.origin}/survey/${survey.id}`;
     try {
       await navigator.clipboard.writeText(link);
-      dispatch(
-        addNotification({
-          message: 'Ссылка скопирована в буфер обмена',
-          styles: 'SUCCESS',
-        }),
-      );
+      showAlert({
+        message: 'Ссылка скопирована в буфер обмена',
+        type: 'SUCCESS',
+        delay: 8000,
+      });
     } catch {
-      dispatch(
-        addNotification({
-          message: 'Не удалось скопировать ссылку',
-          styles: 'ERROR',
-        }),
-      );
+      showAlert({
+        message: 'Не удалось скопировать ссылку',
+        type: 'ERROR',
+        delay: 8000,
+      });
     }
   };
 
@@ -60,7 +66,11 @@ const SurveyRow: FC<SurveyRowProps> = ({ survey, onViewSurvey, refetch }) => {
       <TableCell>{survey.eventType}</TableCell>
       <TableCell>
         <Tooltip title="Копировать ссылку">
-          <IconButton onClick={handleCopyLink} size="small" aria-label="copy-link">
+          <IconButton
+            onClick={handleCopyLink}
+            size="small"
+            aria-label="copy-link"
+          >
             <ContentCopyIcon fontSize="inherit" />
           </IconButton>
         </Tooltip>

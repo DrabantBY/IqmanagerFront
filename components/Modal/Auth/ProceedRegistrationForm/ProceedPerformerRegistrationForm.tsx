@@ -1,7 +1,7 @@
 import * as Yup from 'yup';
 import { fetchHeaderData } from '../../../../store/HeaderData/headerSlice';
 import { toggleModalOn } from '../../../../store/Modal/modalSlice';
-import { addNotification } from '../../../../store/Notifications/notificationsSlice';
+
 import ModalHeader from '../../Components/ModalHeader';
 import ModalWrapper from '../../Components/ModalWrapper';
 import FormikStepComponent from '../../Formik/FormikStepComponent';
@@ -14,6 +14,7 @@ import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
 import { CloseIcon } from '../../../UI/Icons';
 import { useAppDispatch } from '../../../../store/store';
 import { FormStepsType } from 'components/Modal/OrderModal/OrderFormBase/OrderFormBase';
+import { useShowAlert } from '@common/hooks';
 
 const ProceedPerformerRegistrationForm = () => {
   const initialValues = {
@@ -50,6 +51,7 @@ const ProceedPerformerRegistrationForm = () => {
   const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
+  const showAlert = useShowAlert();
 
   return (
     <ModalWrapper shouldBeWide={false} styles="bg-white">
@@ -97,12 +99,11 @@ const ProceedPerformerRegistrationForm = () => {
             if (isMobile) {
               setIsDrawerOpen(false);
             }
-            dispatch(
-              addNotification({
-                styles: 'ERROR',
-                message: 'Ошибка',
-              }),
-            );
+            showAlert({
+              message: 'Ошибка',
+              type: 'ERROR',
+              delay: 8000,
+            });
           }
         }}
       >

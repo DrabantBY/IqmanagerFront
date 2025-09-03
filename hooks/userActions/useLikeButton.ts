@@ -5,14 +5,15 @@ import {
   addFavoriteId,
   removeFavoriteId,
 } from '../../store/HeaderData/headerSlice';
-import { addNotification } from '../../store/Notifications/notificationsSlice';
+
 import { AppState, useAppDispatch } from '../../store/store';
 import { useLSFavorites } from '../lsFavorites/LSFavorites';
 import { checkLocalStorage } from '../useCheckLocalStorage';
+import { useShowAlert } from '@common/hooks';
 
 export const useLikeButton = () => {
   const [isFetching, setIsFetching] = useState(false);
-
+  const showAlert = useShowAlert();
   checkLocalStorage();
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
   const favoritesIds = useSelector(
@@ -35,12 +36,11 @@ export const useLikeButton = () => {
       if (res.ok) {
         dispatch(addFavoriteId(id));
       } else {
-        dispatch(
-          addNotification({
-            message: 'Не удалось добавить в избранное',
-            styles: 'ERROR',
-          }),
-        );
+        showAlert({
+          message: 'Не удалось добавить в избранное',
+          type: 'ERROR',
+          delay: 8000,
+        });
       }
       setIsFetching(false);
     };
@@ -64,12 +64,11 @@ export const useLikeButton = () => {
       if (res.ok) {
         dispatch(removeFavoriteId(id));
       } else {
-        dispatch(
-          addNotification({
-            message: 'Не удалось удалить из избранного',
-            styles: 'ERROR',
-          }),
-        );
+        showAlert({
+          message: 'Не удалось удалить из избранного',
+          type: 'ERROR',
+          delay: 8000,
+        });
       }
       setIsFetching(false);
     };

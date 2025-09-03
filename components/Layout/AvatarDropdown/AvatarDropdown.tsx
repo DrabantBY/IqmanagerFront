@@ -12,7 +12,7 @@ import {
 import { useDeviceDetect } from '../../../hooks/useDeviceDetect';
 import { headerSlice } from '../../../store/HeaderData/headerSlice';
 import { toggleModalOn } from '../../../store/Modal/modalSlice';
-import { addNotification } from '../../../store/Notifications/notificationsSlice';
+
 import { AppState, useAppDispatch } from '../../../store/store';
 import Drawer, { Anchor } from '../../UI/Drawer/Drawer';
 import { Dropdown } from '../../UI/Dropdown/Dropdown';
@@ -27,6 +27,7 @@ import {
 import { getDrawerChildren } from './model/libs/getDrawerChildren';
 import { useAvatarDrawerState } from './model/selectors/avatarDrawerselectors';
 import { useAvatarDrawerActions } from './model/slice/avatarDrawerSlice';
+import { useShowAlert } from '@common/hooks';
 
 const directions: Anchor[] = ['bottom'];
 
@@ -38,6 +39,7 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
   const { className } = props;
 
   const dispatch = useAppDispatch();
+  const showAlert = useShowAlert();
   const isMobile = useDeviceDetect();
   const { push } = useRouter();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
@@ -110,7 +112,7 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
         document.cookie = 'userRole=; path=/; max-age=0';
       }
     } catch (error) {
-      dispatch(addNotification({ message: 'Ошибка', styles: 'ERROR' }));
+      showAlert({ message: 'Ошибка', type: 'ERROR', delay: 8000 });
     }
   }, [dispatch, isUserClient, isUserPerformer, push]);
 

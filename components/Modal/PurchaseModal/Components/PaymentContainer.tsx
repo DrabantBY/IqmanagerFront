@@ -3,21 +3,18 @@ import { SberBtn } from './SberBtn';
 
 import { IBasketItem } from 'components/PAGES/Basket/BasketPageContainer';
 
-import { useAppDispatch } from 'store/store';
-import { addNotification } from 'store/Notifications/notificationsSlice';
 import { useRegisterOrderMutation } from '../api/sberApi';
 import { savePaymentProvider } from 'lib/storage';
 import { getSberWidget } from 'lib/sberpay';
+import { useShowAlert } from '@common/hooks';
 
 const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
-  const dispatch = useAppDispatch();
-
   const [createSberPayment, { isLoading: loadingSber }] =
     useRegisterOrderMutation();
 
   const handlePaymentSber = async () => {
     savePaymentProvider('sber');
-
+    const showAlert = useShowAlert();
     const returnUrl = `${location.origin}/basket?section=PAID&order_id=${basketItem.id}`;
 
     try {
@@ -37,18 +34,18 @@ const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
         err?.data?.errorMessage ||
         err?.message ||
         'Не удалось зарегистрировать заказ';
-      dispatch(addNotification({ styles: 'ERROR', message: raw }));
+      showAlert({ type: 'ERROR', message: raw, delay: 8000 });
     }
 
     async function openWidgetAndSave(orderId: string) {
       const widget = await getSberWidget();
       if (!widget) {
-        dispatch(
-          addNotification({
-            styles: 'ERROR',
-            message: 'Не удалось открыть виджет SberPay',
-          }),
-        );
+        showAlert({
+          type: 'ERROR',
+          message: 'Не удалось открыть виджет SberPay',
+          delay: 8000,
+        });
+
         return;
       }
 

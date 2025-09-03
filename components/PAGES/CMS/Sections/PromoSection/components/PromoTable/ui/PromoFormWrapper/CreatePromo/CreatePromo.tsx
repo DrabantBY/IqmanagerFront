@@ -22,7 +22,7 @@ const initialFormState = {
 
 function CreatePromo({ handleDialogClose }) {
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [addPromo] = useAddPromoMutation();
   const [addImageToPromo] = useAddImageToPromoMutation();
   const [addRulesToPromo] = useAddRulesToPromoMutation();
@@ -51,17 +51,9 @@ function CreatePromo({ handleDialogClose }) {
       refetch();
       dispatch(setPromoFormStatus(null));
       handleDialogClose();
-      showAlert({
-        message: 'Промоакция успешно добавлена',
-        type: 'SUCCESS',
-        delay: 8000,
-      });
+      showAlertSuccess('Промоакция успешно добавлена');
     } catch (err) {
-      showAlert({
-        message: 'Ошибка загрузки промо акции',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка загрузки промо акции');
     }
   };
 

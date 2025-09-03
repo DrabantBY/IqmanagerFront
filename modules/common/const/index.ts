@@ -6,3 +6,4 @@ export * from './points';
 export * from './sorting';
 export * from './image';
 export * from './time';
+export * from './messages';

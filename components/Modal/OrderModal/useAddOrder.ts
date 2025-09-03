@@ -20,7 +20,7 @@ interface AddOrderOptions {
 export const useAddOrder = () => {
   const [isLoading, setIsLoading] = useState(false);
 
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
   const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const { setIsOrderDrawerOpen, setOrderDrawerChildren } =
@@ -53,11 +53,7 @@ export const useAddOrder = () => {
 
   const handleErrorUI = () => {
     if (isMobile) setIsOrderDrawerOpen(false);
-    showAlert({
-      type: 'ERROR',
-      message: 'Ошибка',
-      delay: 8000,
-    });
+    showAlertError('Ошибка');
   };
 
   const addOrderElement = async (
@@ -80,11 +76,7 @@ export const useAddOrder = () => {
         idToAdd = +data;
         saveToLS = true;
       } else {
-        showAlert({
-          message: 'Ошибка при добавлении заказа',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Ошибка при добавлении заказа');
       }
 
       if (idToAdd !== null) {

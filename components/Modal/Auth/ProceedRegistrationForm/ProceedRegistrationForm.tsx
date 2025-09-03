@@ -70,7 +70,7 @@ const ProceedRegistrationForm = () => {
       }),
     },
   ];
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
   const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
@@ -122,11 +122,7 @@ const ProceedRegistrationForm = () => {
             if (isMobile) {
               setIsDrawerOpen(false);
             }
-            showAlert({
-              type: 'ERROR',
-              message: 'Ошибка',
-              delay: 8000,
-            });
+            showAlertError('Ошибка');
           }
         }}
       >

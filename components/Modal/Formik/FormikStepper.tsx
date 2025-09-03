@@ -23,7 +23,7 @@ export function FormikStepper({
   ...props
 }: FormikStepperProps) {
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertWarning } = useShowAlert();
   const isLoggedIn = useAppSelector(
     (state: AppState) => state.header.isLoggedIn,
   );
@@ -34,11 +34,7 @@ export function FormikStepper({
   const [step, setStep] = useState(0);
 
   const alertIsNoLogged = useCallback(() => {
-    showAlert({
-      type: 'WARNING',
-      message: 'Для начала Вам необходимо авторизоваться',
-      delay: 8000,
-    });
+    showAlertWarning('Для начала Вам необходимо авторизоваться');
 
     if (mobile) {
       setIsDrawerOpen(true);
@@ -46,7 +42,7 @@ export function FormikStepper({
     } else {
       dispatch(toggleModalOn('REGISTER'));
     }
-  }, [mobile, showAlert]);
+  }, [mobile, showAlertWarning]);
 
   const childrenArray = Children.toArray(children) as ReactElement[];
   const currentChild = childrenArray[step] as ReactElement<{

@@ -32,7 +32,7 @@ const validationSchema = Yup.object({
 
 function UpdateSEOPost({ id, handleDialogClose }: UpdateSEOPostProps) {
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const {
     data: seoPost,
     isLoading,
@@ -54,11 +54,7 @@ function UpdateSEOPost({ id, handleDialogClose }: UpdateSEOPostProps) {
           uploadStatus,
         },
       }).unwrap();
-      showAlert({
-        message: 'SEO-пост успешно изменен',
-        type: 'SUCCESS',
-        delay: 8000,
-      });
+      showAlertSuccess('SEO-пост успешно изменен');
 
       refetchSeoPost();
       dispatch(setSEOFormStatus(null));
@@ -67,11 +63,7 @@ function UpdateSEOPost({ id, handleDialogClose }: UpdateSEOPostProps) {
       resetForm();
     } catch (err) {
       if (err.data === 'Successfully') {
-        showAlert({
-          message: 'SEO-пост успешно изменен',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('SEO-пост успешно изменен');
 
         refetchSeoPost();
         dispatch(setSEOFormStatus(null));
@@ -79,11 +71,7 @@ function UpdateSEOPost({ id, handleDialogClose }: UpdateSEOPostProps) {
         handleDialogClose();
         resetForm();
       } else {
-        showAlert({
-          message: 'Ошибка изменения SEO-поста',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Ошибка изменения SEO-поста');
       }
     }
   };

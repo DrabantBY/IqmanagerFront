@@ -34,7 +34,7 @@ export default function PostSideInfoModal({
   postId,
   onClose,
 }: PostSideInfoModalProps) {
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const { data = [], refetch, isLoading } = useGetPostSideInfoQuery({ postId });
   const [createSideInfo] = useCreatePostSideInfoMutation();
   const [updateSideInfo] = useUpdatePostSideInfoMutation();
@@ -64,11 +64,9 @@ export default function PostSideInfoModal({
       await deleteSideInfo({ postId, sideInfoId: sideInfoToDelete });
       refetch();
     } catch {
-      showAlert({
-        message: 'Не удалось удалить информацию. Обратитесь в службу поддержки',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError(
+        'Не удалось удалить информацию. Обратитесь в службу поддержки',
+      );
     } finally {
       setConfirmOpen(false);
       setSideInfoToDelete(null);
@@ -84,22 +82,14 @@ export default function PostSideInfoModal({
           postSideInfoDto: { label, value },
         });
 
-        showAlert({
-          message: 'Изменения сохранены',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('Изменения сохранены');
       } else {
         await createSideInfo({
           postId,
           postSideInfoDto: { label, value },
         });
 
-        showAlert({
-          message: 'Информация добавлена',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('Информация добавлена');
       }
 
       setEditModeId(null);
@@ -107,11 +97,7 @@ export default function PostSideInfoModal({
       setValue('');
       refetch();
     } catch {
-      showAlert({
-        message: 'Ошибка при сохранении. Обратитесь в службу поддержки.',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка при сохранении. Обратитесь в службу поддержки.');
     }
   };
 

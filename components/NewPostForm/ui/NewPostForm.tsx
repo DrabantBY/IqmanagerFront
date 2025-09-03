@@ -65,7 +65,7 @@ interface NewPostFormProps {
 export const NewPostForm = (props: NewPostFormProps) => {
   const { onSuccess, action = 'create', postId } = props;
 
-  const showAlert = useShowAlert();
+  const { showAlertError, showAlertInfo } = useShowAlert();
 
   const formFields = useNewPostFields();
   const newPostActions = useNewPostActions();
@@ -200,19 +200,13 @@ export const NewPostForm = (props: NewPostFormProps) => {
     price: number,
   ) => {
     if (action === 'edit') {
-      showAlert({
-        message:
-          'Объявление отредактировано, вы можете отредактировать дополнительные условия',
-        type: 'INFO',
-        delay: 8000,
-      });
+      showAlertInfo(
+        'Объявление отредактировано, вы можете отредактировать дополнительные условия',
+      );
     } else {
-      showAlert({
-        message:
-          'Новое объявление добавлено, необходимо добавить дополнительные условия',
-        type: 'INFO',
-        delay: 8000,
-      });
+      showAlertInfo(
+        'Новое объявление добавлено, необходимо добавить дополнительные условия',
+      );
     }
 
     setIsPostCreated(true);
@@ -222,16 +216,6 @@ export const NewPostForm = (props: NewPostFormProps) => {
     setResultPaymentType(paymentType);
     setResultPrice(price);
     return;
-  };
-
-  const onErrorFinalActions = (message: string) => {
-    console.log(message);
-
-    showAlert({
-      message: message,
-      type: 'ERROR',
-      delay: 8000,
-    });
   };
 
   const onPostCreated = async (
@@ -246,7 +230,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
         if (success) {
           onSuccessFinalActions(id, postType, deliveryType, paymentType, price);
         } else {
-          onErrorFinalActions(message);
+          showAlertError(message);
         }
       };
 
@@ -380,13 +364,11 @@ export const NewPostForm = (props: NewPostFormProps) => {
     } catch (error) {
       console.error('Ошибка в процессе создания поста:', error);
       if (action === 'edit') {
-        onErrorFinalActions(
+        showAlertError(
           'Не удалось отредактировать объявление, попробуйте еще раз',
         );
       } else {
-        onErrorFinalActions(
-          'Не удалось добавить объявление, попробуйте еще раз',
-        );
+        showAlertError('Не удалось добавить объявление, попробуйте еще раз');
       }
     } finally {
       setIsLoadingPost(false);
@@ -575,11 +557,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
         throw new Error('Invalid response data');
       }
     } catch (e) {
-      showAlert({
-        message: 'Ошибка загрузки файла',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка загрузки файла');
     }
   };
 
@@ -631,11 +609,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
           console.log(err);
           newPostActions.clearForm();
 
-          showAlert({
-            message: 'Не удалось отредактировать объявление',
-            type: 'ERROR',
-            delay: 8000,
-          });
+          showAlertError('Не удалось отредактировать объявление');
         });
     }
 

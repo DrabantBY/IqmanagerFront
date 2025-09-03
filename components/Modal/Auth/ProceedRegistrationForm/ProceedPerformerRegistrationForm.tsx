@@ -51,7 +51,7 @@ const ProceedPerformerRegistrationForm = () => {
   const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
 
   return (
     <ModalWrapper shouldBeWide={false} styles="bg-white">
@@ -99,11 +99,7 @@ const ProceedPerformerRegistrationForm = () => {
             if (isMobile) {
               setIsDrawerOpen(false);
             }
-            showAlert({
-              message: 'Ошибка',
-              type: 'ERROR',
-              delay: 8000,
-            });
+            showAlertError('Ошибка');
           }
         }}
       >

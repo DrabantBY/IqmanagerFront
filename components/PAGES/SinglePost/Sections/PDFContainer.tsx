@@ -11,7 +11,7 @@ interface Props {
 }
 
 const PDFContainer = ({ pdfSet }: Props) => {
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
 
   const handleDownloadClick = async (path: string, name: string) => {
     try {
@@ -36,11 +36,7 @@ const PDFContainer = ({ pdfSet }: Props) => {
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
     } catch (e) {
-      showAlert({
-        message: 'Ошибка загрузки файла',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка загрузки файла');
     }
   };
 

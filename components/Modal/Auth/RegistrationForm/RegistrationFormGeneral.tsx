@@ -104,7 +104,7 @@ const RegistrationFormGeneral = () => {
     policy: false,
     contract: false,
   };
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
   const [registerError, setRegisterError] = useState('');
 
   const handleSubmit = async (values: FormikValues) => {
@@ -142,21 +142,13 @@ const RegistrationFormGeneral = () => {
           setIsDrawerOpen(false);
         }
         setRegisterError('Не удалось зарегистрироваться');
-        showAlert({
-          type: 'ERROR',
-          message: 'Не удалось зарегистрироваться',
-          delay: 8000,
-        });
+        showAlertError('Не удалось зарегистрироваться');
       }
     } catch (error) {
       if (isMobile) {
         setIsDrawerOpen(false);
       }
-      showAlert({
-        type: 'ERROR',
-        message: 'Ошибка подключения',
-        delay: 8000,
-      });
+      showAlertError('Ошибка подключения');
 
       setRegisterError('Ошибка подключения');
     }

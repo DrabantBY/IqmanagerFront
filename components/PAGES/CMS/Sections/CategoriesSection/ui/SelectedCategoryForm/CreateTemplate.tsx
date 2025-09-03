@@ -22,7 +22,7 @@ interface Props {
 }
 
 const CreateTemplate = ({ setCreateTemplateMode }: Props) => {
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [createTemplate] = useCreateTemplateMutation();
   const { refetch } = useGetTemplatesQuery();
 
@@ -41,14 +41,10 @@ const CreateTemplate = ({ setCreateTemplateMode }: Props) => {
       if (res === 'Successfully') {
         refetch();
         setCreateTemplateMode(false);
-        showAlert({ message: 'Шаблон создан', type: 'SUCCESS', delay: 8000 });
+        showAlertSuccess('Шаблон создан');
       }
     } catch (error) {
-      showAlert({
-        message: 'Ошибка при создании шаблона',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка при создании шаблона');
     }
   };
 

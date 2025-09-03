@@ -24,7 +24,7 @@ function PostRow({ post, refetch }: Props) {
   const cmsState = useSelector((state: AppState) => state.CMS);
   const SEOFormStatus = cmsState.SEOFormStatus;
   const [deleteSEO] = useDeleteSeoPostByIdMutation();
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const handleClick = () => {
     if (SEOFormStatus !== 'update') {
@@ -43,11 +43,7 @@ function PostRow({ post, refetch }: Props) {
           if (res.ok) {
             refetch();
 
-            showAlert({
-              message: 'SEO Пост успешно удален',
-              type: 'SUCCESS',
-              delay: 8000,
-            });
+            showAlertSuccess('SEO Пост успешно удален');
           }
         });
       return res;
@@ -55,17 +51,9 @@ function PostRow({ post, refetch }: Props) {
       if (e.data === 'Successfully') {
         refetch();
 
-        showAlert({
-          message: 'SEO Пост успешно удален',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('SEO Пост успешно удален');
       } else {
-        showAlert({
-          message: 'Ошибка удаления промо акции',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Ошибка удаления промо акции');
       }
     }
   };

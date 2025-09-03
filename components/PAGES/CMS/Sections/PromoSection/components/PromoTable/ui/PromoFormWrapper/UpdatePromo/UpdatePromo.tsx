@@ -27,7 +27,7 @@ interface UpdatePromoProps {
 
 function UpdatePromo({ promoId, handleDialogClose }: UpdatePromoProps) {
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const [deletedImages, setDeletedImages] = useState<number[]>([]);
   const [deletedRulesId, setDeletedRulesId] = useState<number | null>(null);
@@ -46,38 +46,22 @@ function UpdatePromo({ promoId, handleDialogClose }: UpdatePromoProps) {
 
   const handleRemoveImage = (id: number) => {
     setDeletedImages((prev) => [...prev, id]);
-    showAlert({
-      message: 'Изображение успешно удалено',
-      type: 'SUCCESS',
-      delay: 8000,
-    });
+    showAlertSuccess('Изображение успешно удалено');
   };
 
   const handleRestoreImage = (id: number) => {
     setDeletedImages((prev) => prev.filter((imageId) => imageId !== id));
-    showAlert({
-      message: 'Изображение успешно восстановлено',
-      type: 'SUCCESS',
-      delay: 8000,
-    });
+    showAlertSuccess('Изображение успешно восстановлено');
   };
 
   const handleRemoveRules = (id: number) => {
     setDeletedRulesId(id);
-    showAlert({
-      message: 'Правила акции успешно удалены',
-      type: 'SUCCESS',
-      delay: 8000,
-    });
+    showAlertSuccess('Правила акции успешно удалены');
   };
 
   const handleRestoreRules = () => {
     setDeletedRulesId(null);
-    showAlert({
-      message: 'Правила акции успешно восстановлены',
-      type: 'SUCCESS',
-      delay: 8000,
-    });
+    showAlertSuccess('Правила акции успешно восстановлены');
   };
 
   const handleSubmitForm = async (values: FormikValues) => {
@@ -130,17 +114,9 @@ function UpdatePromo({ promoId, handleDialogClose }: UpdatePromoProps) {
         rulesFormData.append('rules', values.rules[0]);
         await addRulesToPromo({ id: promo.id, rules: rulesFormData }).unwrap();
       }
-      showAlert({
-        message: 'Промоакция успешно изменена',
-        type: 'SUCCESS',
-        delay: 8000,
-      });
+      showAlertSuccess('Промоакция успешно изменена');
     } catch {
-      showAlert({
-        message: 'Ошибка изменения промо акции',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка изменения промо акции');
     }
     refetchPromoById();
     refetch();

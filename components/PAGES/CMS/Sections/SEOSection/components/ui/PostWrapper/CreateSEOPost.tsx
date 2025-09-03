@@ -24,7 +24,7 @@ const validationSchema = Yup.object({
 function CreateSEOPost({ handleDialogClose }) {
   const dispatch = useAppDispatch();
   const [addSeoPost] = useCreateSeoPostMutation();
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const handleSubmitForm = async (values, { resetForm }) => {
     try {
@@ -33,11 +33,7 @@ function CreateSEOPost({ handleDialogClose }) {
       dispatch(setSEOFormStatus(null));
       handleDialogClose();
 
-      showAlert({
-        message: 'SEO-пост успешно добавлен',
-        type: 'SUCCESS',
-        delay: 8000,
-      });
+      showAlertSuccess('SEO-пост успешно добавлен');
 
       resetForm();
     } catch (err) {
@@ -45,19 +41,11 @@ function CreateSEOPost({ handleDialogClose }) {
         dispatch(setSEOFormStatus(null));
         handleDialogClose();
 
-        showAlert({
-          message: 'SEO-пост успешно добавлен',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('SEO-пост успешно добавлен');
 
         resetForm();
       } else {
-        showAlert({
-          message: 'Ошибка добавления SEO-поста',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Ошибка добавления SEO-поста');
       }
     }
   };

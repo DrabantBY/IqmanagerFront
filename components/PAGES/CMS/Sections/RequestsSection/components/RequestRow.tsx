@@ -40,7 +40,7 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
   const [comment, setComment] = useState(request.commentFromAdmin ?? '');
   const [setCommentRequest, { isLoading: savingComment }] =
     useSetCommentMutation();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
 
   const saveComment = async () => {
     try {
@@ -48,11 +48,7 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
       setIsEditingComment(false);
       refetch();
     } catch {
-      showAlert({
-        message: 'Ошибка сохранения комментария',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка сохранения комментария');
     }
   };
 
@@ -79,11 +75,7 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
             }
           });
       } catch {
-        showAlert({
-          message: 'Ошибка выбора администратора',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Ошибка выбора администратора');
       }
     }
   };

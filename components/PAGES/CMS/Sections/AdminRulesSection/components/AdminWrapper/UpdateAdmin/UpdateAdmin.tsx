@@ -23,7 +23,7 @@ interface UpdateAdminProps {
 }
 
 function UpdateAdmin({ admin, adminId, handleDialogClose }: UpdateAdminProps) {
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const {
     data: rolesAdmin,
@@ -78,11 +78,7 @@ function UpdateAdmin({ admin, adminId, handleDialogClose }: UpdateAdminProps) {
         .then(() => {
           refetch();
           refetchAdminRolesById();
-          showAlert({
-            message: 'Администратор успешно изменен',
-            type: 'SUCCESS',
-            delay: 8000,
-          });
+          showAlertSuccess('Администратор успешно изменен');
 
           handleDialogClose();
         })
@@ -90,27 +86,15 @@ function UpdateAdmin({ admin, adminId, handleDialogClose }: UpdateAdminProps) {
           if (err.data === 'Successfully changed role') {
             refetch();
             refetchAdminRolesById();
-            showAlert({
-              message: 'Администратор успешно изменен',
-              type: 'SUCCESS',
-              delay: 8000,
-            });
+            showAlertSuccess('Администратор успешно изменен');
 
             handleDialogClose();
           } else {
-            showAlert({
-              message: 'Ошибка изменения администратора',
-              type: 'ERROR',
-              delay: 8000,
-            });
+            showAlertError('Ошибка изменения администратора');
           }
         });
     } catch (err) {
-      showAlert({
-        message: 'Ошибка изменения администратора',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка изменения администратора');
     }
   };
 

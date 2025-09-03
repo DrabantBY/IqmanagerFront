@@ -19,7 +19,7 @@ interface Props {
 
 function ModerationPostsFilters({ page, rowsPerPage }: Props) {
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
   const [triggerFilter] = useFilterPostsMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
@@ -107,11 +107,7 @@ function ModerationPostsFilters({ page, rowsPerPage }: Props) {
         dispatch(setFilteredPostsOnModeration(result));
         dispatch(setIsPostsOnModerationFiltersApplied(true));
       } catch (err) {
-        showAlert({
-          message: 'Не удалось отфильтровать посты',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Не удалось отфильтровать посты');
       }
     },
     [dispatch, page, rowsPerPage, triggerFilter],

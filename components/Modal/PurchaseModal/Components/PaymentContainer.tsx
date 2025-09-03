@@ -14,7 +14,7 @@ const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
 
   const handlePaymentSber = async () => {
     savePaymentProvider('sber');
-    const showAlert = useShowAlert();
+    const { showAlertError } = useShowAlert();
     const returnUrl = `${location.origin}/basket?section=PAID&order_id=${basketItem.id}`;
 
     try {
@@ -34,17 +34,13 @@ const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
         err?.data?.errorMessage ||
         err?.message ||
         'Не удалось зарегистрировать заказ';
-      showAlert({ type: 'ERROR', message: raw, delay: 8000 });
+      showAlertError(raw);
     }
 
     async function openWidgetAndSave(orderId: string) {
       const widget = await getSberWidget();
       if (!widget) {
-        showAlert({
-          type: 'ERROR',
-          message: 'Не удалось открыть виджет SberPay',
-          delay: 8000,
-        });
+        showAlertError('Не удалось открыть виджет SberPay');
 
         return;
       }

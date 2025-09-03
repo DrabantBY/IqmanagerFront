@@ -16,7 +16,7 @@ const PerformerTransportAnnexForm = (
   props: PerformerTransportAnnexFormProps,
 ) => {
   const { setIsTransportAnnexFormVisible } = props;
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [sendTransportData, { isLoading: isSendAnnexLoading }] =
     useSendTransportAnnexMutation();
 
@@ -36,21 +36,13 @@ const PerformerTransportAnnexForm = (
       if (res !== 'Successfully added annex') {
         throw new Error('Failed to send  transport data');
       } else {
-        showAlert({
-          type: 'SUCCESS',
-          message: 'Данные для доп. соглашения успешно отправлены',
-          delay: 8000,
-        });
+        showAlertSuccess('Данные для доп. соглашения успешно отправлены');
 
         resetForm();
         setIsTransportAnnexFormVisible(false);
       }
     } catch (error) {
-      showAlert({
-        type: 'ERROR',
-        message: 'Не удалось отправить данные для доп. соглашения',
-        delay: 8000,
-      });
+      showAlertError('Не удалось отправить данные для доп. соглашения');
     }
   };
 

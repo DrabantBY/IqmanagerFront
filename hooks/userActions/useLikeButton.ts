@@ -13,7 +13,7 @@ import { useShowAlert } from '@common/hooks';
 
 export const useLikeButton = () => {
   const [isFetching, setIsFetching] = useState(false);
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
   checkLocalStorage();
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
   const favoritesIds = useSelector(
@@ -36,11 +36,7 @@ export const useLikeButton = () => {
       if (res.ok) {
         dispatch(addFavoriteId(id));
       } else {
-        showAlert({
-          message: 'Не удалось добавить в избранное',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Не удалось добавить в избранное');
       }
       setIsFetching(false);
     };
@@ -64,11 +60,7 @@ export const useLikeButton = () => {
       if (res.ok) {
         dispatch(removeFavoriteId(id));
       } else {
-        showAlert({
-          message: 'Не удалось удалить из избранного',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Не удалось удалить из избранного');
       }
       setIsFetching(false);
     };

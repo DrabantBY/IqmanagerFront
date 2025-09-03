@@ -20,7 +20,7 @@ interface Props {
 }
 
 function CreateAdmin({ handleDialogClose }: Props) {
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const { data: allRoles } = useGetAllRolesQuery();
   const { refetch } = useGetAllAdminsQuery();
 
@@ -43,11 +43,9 @@ function CreateAdmin({ handleDialogClose }: Props) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!username || !password || selectedRoles.length === 0) {
-      showAlert({
-        message: 'Пожалуйста, заполните все поля и выберите хотя бы одну роль.',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError(
+        'Пожалуйста, заполните все поля и выберите хотя бы одну роль.',
+      );
 
       return;
     }
@@ -95,11 +93,7 @@ function CreateAdmin({ handleDialogClose }: Props) {
         refetch();
         handleDialogClose();
 
-        showAlert({
-          message: 'Администратор успешно создан',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('Администратор успешно создан');
 
         setUsername('');
         setPassword('');
@@ -110,11 +104,7 @@ function CreateAdmin({ handleDialogClose }: Props) {
         throw new Error('Ошибка при создании администратора');
       }
     } catch (err) {
-      showAlert({
-        message: 'Ошибка создания администратора',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка создания администратора');
     } finally {
       setIsLoading(false);
     }

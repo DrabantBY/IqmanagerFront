@@ -18,7 +18,7 @@ interface Props {
 
 function PerformerPaymentsFilter({ page, rowsPerPage }: Props) {
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
   const [triggerFilter] = useFilterPerformerPaymentsMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
@@ -59,11 +59,7 @@ function PerformerPaymentsFilter({ page, rowsPerPage }: Props) {
         dispatch(setFilteredPerformerPayments(result));
         dispatch(setIsPerformerPaymentsFiltersApplied(true));
       } catch (err) {
-        showAlert({
-          message: 'Не удалось отфильтровать платежи',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Не удалось отфильтровать платежи');
       }
     },
     [dispatch, page, rowsPerPage, triggerFilter],

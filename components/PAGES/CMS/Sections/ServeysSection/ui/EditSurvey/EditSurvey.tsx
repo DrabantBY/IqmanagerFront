@@ -35,7 +35,7 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({
   } = useGetSurveyByIdQuery(surveyId, { skip: !open });
   const [updateSurvey] = useUpdateSurveyMutation();
 
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [uploadSurveyImage] = useUploadSurveyImageMutation();
   const [uploadAnswerImage] = useUploadAnswerImageMutation();
   const [deleteAnswerImage] = useDeleteAnswerImageMutation();
@@ -123,19 +123,11 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({
 
       await Promise.all(promises);
       refetch();
-      showAlert({
-        message: 'Опрос успешно обновлён',
-        type: 'SUCCESS',
-        delay: 8000,
-      });
+      showAlertSuccess('Опрос успешно обновлён');
 
       onClose();
     } catch {
-      showAlert({
-        message: 'Возникла ошибка при обновлении опроса',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Возникла ошибка при обновлении опроса');
     }
   };
 

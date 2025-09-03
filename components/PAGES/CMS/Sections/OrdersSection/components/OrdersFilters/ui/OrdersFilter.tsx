@@ -18,7 +18,7 @@ interface Props {
 
 function OrdersFilter({ page, rowsPerPage }: Props) {
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
   const [triggerFilter] = useFilterOrdersMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
@@ -86,11 +86,7 @@ function OrdersFilter({ page, rowsPerPage }: Props) {
         dispatch(setFilteredOrders(result));
         dispatch(setIsOrdersFiltersApplied(true));
       } catch (err) {
-        showAlert({
-          message: 'Не удалось отфильтровать заказы',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Не удалось отфильтровать заказы');
       }
     },
     [dispatch, page, rowsPerPage, triggerFilter],

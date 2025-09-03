@@ -20,7 +20,7 @@ interface PromoListRowProps {
 const PromoListRow: React.FC<PromoListRowProps> = ({ promo, onClick }) => {
   const [deletePromo] = useDeletePromoMutation();
   const { refetch } = useGetAllPromoQuery();
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const handleClick = () => {
     onClick(promo);
   };
@@ -31,26 +31,14 @@ const PromoListRow: React.FC<PromoListRowProps> = ({ promo, onClick }) => {
         .unwrap()
         .then(() => {
           refetch();
-          showAlert({
-            message: 'Промоакция успешно удалена',
-            type: 'SUCCESS',
-            delay: 8000,
-          });
+          showAlertSuccess('Промоакция успешно удалена');
         })
         .catch(() => {
-          showAlert({
-            message: 'Ошибка удаления промо акции',
-            type: 'ERROR',
-            delay: 8000,
-          });
+          showAlertError('Ошибка удаления промо акции');
         });
       return res;
     } catch {
-      showAlert({
-        message: 'Ошибка удаления промо акции',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка удаления промо акции');
     }
   };
 

@@ -22,7 +22,7 @@ interface ContractRowProps {
 
 const ContractRow: React.FC<ContractRowProps> = ({ contract }) => {
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [uploadPDFFile] = useUploadPDFFileMutation();
   const [isContractExisted, setIsContractExisted] = useState<boolean>(
@@ -79,11 +79,7 @@ const ContractRow: React.FC<ContractRowProps> = ({ contract }) => {
         throw new Error('Invalid response data');
       }
     } catch (e) {
-      showAlert({
-        message: 'Ошибка загрузки контракта',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка загрузки контракта');
     }
   }, [contract, dispatch]);
 
@@ -94,20 +90,12 @@ const ContractRow: React.FC<ContractRowProps> = ({ contract }) => {
 
       uploadPDFFile({ document: formData, id: contract.id })
         .then(() => {
-          showAlert({
-            message: 'Файл успешно загружен',
-            type: 'SUCCESS',
-            delay: 8000,
-          });
+          showAlertSuccess('Файл успешно загружен');
 
           setIsContractExisted(true);
         })
         .catch(() => {
-          showAlert({
-            message: 'Ошибка загрузки файла',
-            type: 'ERROR',
-            delay: 8000,
-          });
+          showAlertError('Ошибка загрузки файла');
         });
     }
     setSelectedFile(null);

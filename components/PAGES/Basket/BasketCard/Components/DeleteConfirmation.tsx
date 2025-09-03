@@ -32,7 +32,7 @@ const DeleteConfirmation = ({
   );
 
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
   const handleDeleteOrder = async () => {
     const deleteLoggedInOrderElement = async () => {
       try {
@@ -59,11 +59,7 @@ const DeleteConfirmation = ({
           }
         }
       } catch (error) {
-        showAlert({
-          type: 'ERROR',
-          message: 'Не удалось удалить заказ',
-          delay: 8000,
-        });
+        showAlertError('Не удалось удалить заказ');
       } finally {
         refetch?.();
       }

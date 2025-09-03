@@ -29,7 +29,7 @@ const PerformerResetPassword = ({
   showCloseIcon?: boolean;
 }) => {
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const { handleCancel } = useCancelFormAction();
@@ -67,20 +67,12 @@ const PerformerResetPassword = ({
           setIsDrawerOpen(true);
           setDrawerChildren('LOGIN');
         }
-        showAlert({
-          message: 'Пароль успешно изменен',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('Пароль успешно изменен');
 
         resetForm();
       } else {
         setIsDrawerOpen(false);
-        showAlert({
-          message: 'Не удалось сбросить пароль',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Не удалось сбросить пароль');
 
         resetForm();
       }

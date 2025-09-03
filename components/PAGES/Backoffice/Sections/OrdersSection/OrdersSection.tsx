@@ -24,7 +24,7 @@ const OrdersSection = () => {
 
   const [takeOrder, { isLoading: isTakeOrderLoading }] = useTakeOrderMutation();
 
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   if (isLoading) {
     return <LoaderMain />;
@@ -48,11 +48,7 @@ const OrdersSection = () => {
           throw new Error('Не удалось обработать заказ');
         }
       } else {
-        showAlert({
-          message: 'Заказ успешно обработан',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('Заказ успешно обработан');
 
         refetch();
       }
@@ -62,11 +58,7 @@ const OrdersSection = () => {
           ? options.errorMessage
           : (e.message ?? 'Ошибка');
 
-      showAlert({
-        message: errorMessage,
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError(errorMessage);
     }
   };
 

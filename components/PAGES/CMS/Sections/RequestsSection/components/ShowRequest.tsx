@@ -26,7 +26,7 @@ import { useShowAlert } from '@common/hooks';
 
 const ShowRequest = () => {
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
   const cmsState = useSelector((state: AppState) => state.CMS);
   const openRequestId = cmsState.openRequestId;
   const [getRequestById, { data, isLoading, error }] =
@@ -81,14 +81,10 @@ const ShowRequest = () => {
       } else {
         throw new Error('Invalid response data');
       }
-    } catch (e) {
-      showAlert({
-        message: 'Ошибка загрузки файла',
-        type: 'ERROR',
-        delay: 8000,
-      });
+    } catch {
+      showAlertError('Ошибка загрузки файла');
     }
-  }, [data, showAlert]);
+  }, [data, showAlertError]);
 
   useEffect(() => {
     if (openRequestId) {

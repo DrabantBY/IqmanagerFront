@@ -46,7 +46,7 @@ const PerformerContractForm = ({
     LegalStatusEnum.SELF_EMPLOYED,
   );
 
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const [sendFormData, { isLoading: isSendContractLoading }] =
     useSendContractFormMutation();
@@ -141,21 +141,13 @@ const PerformerContractForm = ({
       if (res !== 'Successfully send data for first Stage Contract') {
         throw new Error('Не удалось отправить данные для контракта');
       }
-      showAlert({
-        message: 'Данные для контракта отправлены',
-        type: 'SUCCESS',
-        delay: 8000,
-      });
+      showAlertSuccess('Данные для контракта отправлены');
 
       if (setIsVisibleContractForm) {
         setIsVisibleContractForm(false);
       }
     } catch (e) {
-      showAlert({
-        message: 'Не удалось отправить данные для контракта',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Не удалось отправить данные для контракта');
     }
   };
 

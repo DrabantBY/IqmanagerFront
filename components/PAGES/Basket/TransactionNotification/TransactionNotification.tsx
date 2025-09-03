@@ -17,7 +17,7 @@ const TransactionNotification: FC<Props> = ({
   const transactionId = localStorage.getItem('transactionId');
   const [hasCompleted, setHasCompleted] = useState(false);
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError, showAlertInfo } = useShowAlert();
 
   const {
     data: transaction,
@@ -29,32 +29,20 @@ const TransactionNotification: FC<Props> = ({
 
   useEffect(() => {
     if (transactionError) {
-      showAlert({
-        message: 'Не удалось получить статус транзакции',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Не удалось получить статус транзакции');
 
       setHasCompleted(true);
       localStorage.removeItem('transactionId');
     }
     if (transaction) {
       if (transaction.paymentStatus === 'canceled') {
-        showAlert({
-          message: 'Оплата не прошла, попробуйте ещё раз',
-          type: 'INFO',
-          delay: 8000,
-        });
+        showAlertInfo('Оплата не прошла, попробуйте ещё раз');
 
         setHasCompleted(true);
         localStorage.removeItem('transactionId');
       }
       if (transaction.paymentStatus === 'succeeded' && !hasCompleted) {
-        showAlert({
-          message: 'Оплата прошла успешно и передана исполнителю',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('Оплата прошла успешно и передана исполнителю');
 
         localStorage.removeItem('transactionId');
         setHasCompleted(true);

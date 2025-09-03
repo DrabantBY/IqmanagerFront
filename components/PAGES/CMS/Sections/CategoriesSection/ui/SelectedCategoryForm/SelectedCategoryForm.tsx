@@ -55,7 +55,7 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
   const [updateTemplateInCategory] = useUpdateTemplateInCategoryMutation();
   const [deleteCategory] = useDeleteCategoryMutation();
   const [setCategoryRelationShip] = useSetCategoryRelationShipMutation();
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const parentCategoryOptions = useMemo(() => {
     if (!notFinalCategories) return [];
@@ -154,11 +154,9 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
             );
           }
         } catch (err) {
-          showAlert({
-            message: 'Произошла ошибка при обновлении изображения категории',
-            type: 'ERROR',
-            delay: 8000,
-          });
+          showAlertError(
+            'Произошла ошибка при обновлении изображения категории',
+          );
         }
       }
 
@@ -170,17 +168,9 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
       }
       refetch();
 
-      showAlert({
-        message: 'Категория обновлена',
-        type: 'SUCCESS',
-        delay: 8000,
-      });
+      showAlertSuccess('Категория обновлена');
     } catch (error) {
-      showAlert({
-        message: 'Произошла ошибка при обновлении категории',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Произошла ошибка при обновлении категории');
     }
   };
 
@@ -190,17 +180,9 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
       refetch();
       setSelectedCategory(null);
 
-      showAlert({
-        message: 'Категория удалена',
-        type: 'SUCCESS',
-        delay: 8000,
-      });
+      showAlertSuccess('Категория удалена');
     } catch {
-      showAlert({
-        message: 'Произошла ошибка при удалении категории',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Произошла ошибка при удалении категории');
     }
   };
 

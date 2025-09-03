@@ -22,7 +22,7 @@ const CreateSurvey = ({
 }: {
   handleDialogClose: () => void;
 }) => {
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [createSurvey] = useCreateSurveyMutation();
   const { refetch } = useGetSurveysListQuery();
   const [uploadSurveyImage] = useUploadSurveyImageMutation();
@@ -75,18 +75,9 @@ const CreateSurvey = ({
       await refetch();
       handleDialogClose();
 
-      showAlert({
-        message: 'Опрос успешно добавлен',
-        type: 'SUCCESS',
-        delay: 8000,
-      });
-    } catch (err) {
-      console.error(err);
-      showAlert({
-        message: 'Ошибка при создании опроса',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertSuccess('Опрос успешно добавлен');
+    } catch {
+      showAlertError('Ошибка при создании опроса');
     }
   };
 

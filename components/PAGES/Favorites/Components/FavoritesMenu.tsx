@@ -10,7 +10,7 @@ import { useShowAlert } from '@common/hooks';
 const FavoritesMenu = () => {
   const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
 
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
   const basketCount = useSelector(
@@ -40,7 +40,7 @@ const FavoritesMenu = () => {
         }
         setShowDeleteConfirmation(false);
       } catch (error) {
-        showAlert({ message: 'Ошибка', type: 'ERROR', delay: 8000 });
+        showAlertError('Ошибка');
       }
     }
   };

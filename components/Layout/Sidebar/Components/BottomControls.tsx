@@ -12,7 +12,7 @@ import { useShowAlert } from '@common/hooks';
 
 const BottomControls = () => {
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
   const headerData = useSelector((state: AppState) => state.header);
   const userRole = useSelector((state: AppState) => state.header.data.role);
   const router = useRouter();
@@ -29,7 +29,7 @@ const BottomControls = () => {
         dispatch(headerSlice.actions.clearHeader());
       }
     } catch (error) {
-      showAlert({ message: 'Ошибка', type: 'ERROR', delay: 8000 });
+      showAlertError('Ошибка');
     }
   };
 

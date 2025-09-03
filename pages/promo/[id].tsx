@@ -12,7 +12,7 @@ import { useShowAlert } from '@common/hooks';
 
 const PromoPage: React.FC<PromoPageProps> = ({ promo }) => {
   const router = useRouter();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
 
   const formatDate = useCallback((dateString: string) => {
     if (!dateString) return '';
@@ -33,11 +33,7 @@ const PromoPage: React.FC<PromoPageProps> = ({ promo }) => {
       );
 
       if (!response.ok) {
-        showAlert({
-          message: 'Ошибка загрузки правил акции',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Ошибка загрузки правил акции');
         return;
       }
 
@@ -51,13 +47,9 @@ const PromoPage: React.FC<PromoPageProps> = ({ promo }) => {
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
     } catch {
-      showAlert({
-        message: 'Ошибка загрузки правил акции',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка загрузки правил акции');
     }
-  }, [showAlert, promo]);
+  }, [showAlertError, promo]);
 
   if (router.isFallback || !promo) {
     return <LoaderMain />;

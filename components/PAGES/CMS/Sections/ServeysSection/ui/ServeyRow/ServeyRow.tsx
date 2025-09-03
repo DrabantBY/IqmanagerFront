@@ -18,7 +18,7 @@ interface SurveyRowProps {
 }
 
 const SurveyRow: FC<SurveyRowProps> = ({ survey, onViewSurvey, refetch }) => {
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [deleteSurvey] = useDeleteSurveyMutation();
   const [confirmOpen, setConfirmOpen] = useState(false);
 
@@ -26,17 +26,9 @@ const SurveyRow: FC<SurveyRowProps> = ({ survey, onViewSurvey, refetch }) => {
     try {
       await deleteSurvey({ id: survey.id }).unwrap();
       refetch?.();
-      showAlert({
-        message: 'Опрос успешно удален',
-        type: 'SUCCESS',
-        delay: 8000,
-      });
+      showAlertSuccess('Опрос успешно удален');
     } catch {
-      showAlert({
-        message: 'Ошибка удаления опроса',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка удаления опроса');
     } finally {
       setConfirmOpen(false);
     }
@@ -46,17 +38,9 @@ const SurveyRow: FC<SurveyRowProps> = ({ survey, onViewSurvey, refetch }) => {
     const link = `${window.location.origin}/survey/${survey.id}`;
     try {
       await navigator.clipboard.writeText(link);
-      showAlert({
-        message: 'Ссылка скопирована в буфер обмена',
-        type: 'SUCCESS',
-        delay: 8000,
-      });
+      showAlertSuccess('Ссылка скопирована в буфер обмена');
     } catch {
-      showAlert({
-        message: 'Не удалось скопировать ссылку',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Не удалось скопировать ссылку');
     }
   };
 

@@ -60,7 +60,7 @@ const CategoryValidationSchema = Yup.object().shape({
 });
 
 const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [createCategory] = useCreateCategoryMutation();
   const [updateCategoryImage] = useUpdateCategoryImageMutation();
   const [setCategoryTemplate] = useSetCategoryTemplateMutation();
@@ -112,11 +112,7 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
     try {
       const res = await createCategory(categoryValues).unwrap();
       if (res) {
-        showAlert({
-          message: 'Категория создана',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('Категория создана');
       }
 
       if (values.itsEnd && typeof values.template === 'number') {
@@ -145,11 +141,7 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
             );
           }
         } catch (error) {
-          showAlert({
-            message: 'Ошибка при обновлении изображения',
-            type: 'ERROR',
-            delay: 8000,
-          });
+          showAlertError('Ошибка при обновлении изображения');
         }
       }
 
@@ -159,11 +151,7 @@ const CreateCategory: React.FC<Props> = ({ setSelectedCategory }) => {
       setResetPreview(true);
       setSelectedCategory(null);
     } catch (error) {
-      showAlert({
-        message: 'Ошибка при создании категории',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка при создании категории');
     }
   };
 

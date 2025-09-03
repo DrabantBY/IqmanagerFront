@@ -19,7 +19,7 @@ import { useShowAlert } from '@common/hooks';
 const PersonalPerformerForm = () => {
   const debug = false;
 
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const [sendPersonalPerformerData, { isLoading: isSendLoading }] =
     useSendPersonalPerformerFormMutation();
@@ -82,21 +82,13 @@ const PersonalPerformerForm = () => {
       if (res !== 'Successful edited data') {
         throw new Error('Не удалось отправить ваши данные');
       } else {
-        showAlert({
-          message: 'Данные успешно обновлены',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('Данные успешно обновлены');
 
         refetch();
         resetForm();
       }
-    } catch (e) {
-      showAlert({
-        message: 'Не удалось отправить ваши данные',
-        type: 'ERROR',
-        delay: 8000,
-      });
+    } catch {
+      showAlertError('Не удалось отправить ваши данные');
     }
   };
 

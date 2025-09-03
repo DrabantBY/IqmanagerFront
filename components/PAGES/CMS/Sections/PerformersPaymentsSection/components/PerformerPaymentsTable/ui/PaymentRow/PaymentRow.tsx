@@ -32,7 +32,7 @@ enum PaymentStatus {
 
 function PaymentRow({ payment, refetch }: ClientPaymentRowPropsI) {
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [isLoading, setIsLoading] = useState(false);
   const [makePaidToPerf] = useMakePaidToPerfMutation();
   const [addPayToPerfPDF] = useAddPayToPerfPDFMutation();
@@ -52,11 +52,7 @@ function PaymentRow({ payment, refetch }: ClientPaymentRowPropsI) {
       refetch();
       setIsLoading(false);
     } catch (e) {
-      showAlert({
-        message: 'Ошибка изменения статуса платежа',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка изменения статуса платежа');
     } finally {
       setIsLoading(false);
     }
@@ -76,18 +72,10 @@ function PaymentRow({ payment, refetch }: ClientPaymentRowPropsI) {
 
       await addPayToPerfPDF(formData);
       refetch();
-      showAlert({
-        message: 'Чек успешно загружен',
-        type: 'SUCCESS',
-        delay: 8000,
-      });
+      showAlertSuccess('Чек успешно загружен');
       setIsLoading(false);
     } catch (e) {
-      showAlert({
-        message: 'Ошибка загрузки чека',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка загрузки чека');
     } finally {
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
@@ -129,11 +117,7 @@ function PaymentRow({ payment, refetch }: ClientPaymentRowPropsI) {
         throw new Error('Invalid response data');
       }
     } catch (e) {
-      showAlert({
-        message: 'Ошибка загрузки чека',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка загрузки чека');
     } finally {
       setIsLoading(false);
     }

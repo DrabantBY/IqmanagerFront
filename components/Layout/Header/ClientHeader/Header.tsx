@@ -39,7 +39,7 @@ const Header = () => {
   const router = useRouter();
   const currentURL = router.asPath;
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertError, showAlertInfo } = useShowAlert();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
@@ -74,7 +74,7 @@ const Header = () => {
           document.cookie = 'userRole=; path=/; max-age=0';
         }
       } catch (error) {
-        showAlert({ message: 'Ошибка', type: 'ERROR', delay: 8000 });
+        showAlertError('Ошибка');
       }
     },
     [dispatch, router],
@@ -89,11 +89,7 @@ const Header = () => {
           : `${ADMIN_SERVER_BASE}`;
 
     if (isBlocked) {
-      showAlert({
-        message: 'Вы заблокированы на этом сайте',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertInfo('Вы заблокированы на этом сайте');
 
       handleLogout(baseUrl);
       return;

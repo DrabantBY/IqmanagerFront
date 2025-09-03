@@ -26,7 +26,7 @@ const CalendarSection = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedCalendar, setSelectedCalendar] = useState<number | null>(null);
 
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [sendNewEventData] = useAddNewCalendarEventMutation();
 
   const { data: postCalendars, isLoading: isPostCalendarsLoading } =
@@ -67,11 +67,7 @@ const CalendarSection = () => {
       );
 
       if (!isValid) {
-        showAlert({
-          message: conflictMessage ?? 'Конфликт расписания',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('ERROR');
 
         return;
       }
@@ -89,21 +85,13 @@ const CalendarSection = () => {
       if (res !== 'Successfully add new calendar event') {
         throw new Error('Не удалось добавить событие в календарь');
       } else {
-        showAlert({
-          message: 'Событие успешно добавлено в календарь',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('Событие успешно добавлено в календарь');
       }
 
       actions.resetForm();
       refetch();
     } catch (error: any) {
-      showAlert({
-        message: error?.message ?? 'Неизвестная ошибка',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('ERROR');
     }
   };
 

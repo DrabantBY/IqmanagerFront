@@ -68,7 +68,7 @@ export const useFetchPointCoords = (
   const [isLoading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
   useEffect(() => {
     const fetchGeodata = async () => {
       try {
@@ -93,11 +93,7 @@ export const useFetchPointCoords = (
 
         setLoading(true);
       } catch (error) {
-        showAlert({
-          message: 'Не удалось загрузить карту',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Не удалось загрузить карту');
       }
     };
     if (mode !== 'POINT' || !placeName) {

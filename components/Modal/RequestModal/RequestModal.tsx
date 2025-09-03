@@ -54,7 +54,7 @@ const Request = () => {
       }),
     },
   ];
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
@@ -99,29 +99,21 @@ const Request = () => {
             if (isMobile) {
               setDrawerChildren(null);
               setIsDrawerOpen(false);
-              showAlert({
-                type: 'SUCCESS',
-                message: 'Заявка принята! Наш менеджер скоро свяжется с вами',
-                delay: 8000,
-              });
+              showAlertSuccess(
+                'Заявка принята! Наш менеджер скоро свяжется с вами',
+              );
             } else {
               dispatch(toggleModalOff());
-              showAlert({
-                type: 'SUCCESS',
-                message: 'Заявка принята! Наш менеджер скоро свяжется с вами',
-                delay: 8000,
-              });
+              showAlertSuccess(
+                'Заявка принята! Наш менеджер скоро свяжется с вами',
+              );
             }
           } else {
             if (isMobile) {
               setDrawerChildren(null);
               setIsDrawerOpen(false);
             }
-            showAlert({
-              type: 'ERROR',
-              message: 'Ошибка',
-              delay: 8000,
-            });
+            showAlertError('Ошибка');
           }
         }}
       >

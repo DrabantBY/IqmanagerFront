@@ -19,7 +19,7 @@ export const SmsBtn = memo(
     isPerformer = false,
     isReset = false,
   }: SmsBtnPropsType) => {
-    const showAlert = useShowAlert();
+    const { showAlertError, showAlertWarning } = useShowAlert();
 
     const onClick = async () => {
       const response = await AuthService.fetchSmsCode(
@@ -34,20 +34,12 @@ export const SmsBtn = memo(
       }
 
       if (response.status === 409) {
-        showAlert({
-          type: 'WARNING',
-          message: 'Аккаунт с таким номером уже существует.',
-          delay: 8000,
-        });
+        showAlertWarning('Аккаунт с таким номером уже существует');
 
         return;
       }
 
-      showAlert({
-        type: 'ERROR',
-        message: 'Произошла ошибка получения SMS-кода.',
-        delay: 8000,
-      });
+      showAlertError('Произошла ошибка получения SMS-кода.');
     };
 
     return (

@@ -39,7 +39,7 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
   const { className } = props;
 
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
   const isMobile = useDeviceDetect();
   const { push } = useRouter();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
@@ -112,7 +112,7 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
         document.cookie = 'userRole=; path=/; max-age=0';
       }
     } catch (error) {
-      showAlert({ message: 'Ошибка', type: 'ERROR', delay: 8000 });
+      showAlertError('Ошибка');
     }
   }, [dispatch, isUserClient, isUserPerformer, push]);
 

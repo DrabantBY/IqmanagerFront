@@ -13,7 +13,7 @@ interface Props {
 }
 
 const PerformerContractCard = ({ contract }: Props) => {
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
 
   const onDownloadPDF = useCallback(async () => {
     try {
@@ -43,20 +43,12 @@ const PerformerContractCard = ({ contract }: Props) => {
           window.URL.revokeObjectURL(url);
         }, 100);
       } else {
-        showAlert({
-          message: 'Ошибка загрузки контракта',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Ошибка загрузки контракта');
       }
     } catch (e) {
-      showAlert({
-        message: 'Ошибка загрузки контракта',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка загрузки контракта');
     }
-  }, [contract, showAlert]);
+  }, [contract, showAlertError]);
 
   const contractData = [
     // {

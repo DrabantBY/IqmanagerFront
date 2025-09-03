@@ -15,7 +15,7 @@ interface SurveyFormProps {
 }
 
 const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [name, setName] = useState('');
   const [customerComment, setCustomerComment] = useState('');
   const [customAnswers, setCustomAnswers] = useState<Record<number, string>>(
@@ -109,11 +109,7 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
 
       if (!res.ok) throw new Error('Ошибка при отправке опроса');
 
-      showAlert({
-        message: 'Опрос успешно отправлен!',
-        type: 'SUCCESS',
-        delay: 8000,
-      });
+      showAlertSuccess('Опрос успешно отправлен!');
       setName('');
       setPhone('');
       setAnswers({});
@@ -122,11 +118,7 @@ const SurveyForm: FC<SurveyFormProps> = ({ survey }) => {
       setCustomAnswers({});
     } catch (error) {
       console.error(error);
-      showAlert({
-        message: 'Не удалось отправить опрос',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Не удалось отправить опрос');
     } finally {
       setIsSubmitting(false);
     }

@@ -18,7 +18,7 @@ interface Props {
 
 function ContractsFilterForm({ page, rowsPerPage }: Props) {
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
   const [triggerFilter] = useFilterContractMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
@@ -82,11 +82,7 @@ function ContractsFilterForm({ page, rowsPerPage }: Props) {
         dispatch(setIsContractFiltersApplied(true));
         setFilterValues(filters);
       } catch (err) {
-        showAlert({
-          message: 'Не удалось отфильтровать договоры',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Не удалось отфильтровать договоры');
       }
     },
     [dispatch, page, rowsPerPage, triggerFilter],

@@ -18,7 +18,7 @@ interface Props {
 
 function RequestsFilterForm({ page, rowsPerPage, phones }: Props) {
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
   const [triggerFilter] = useFilterRequestsMutation();
 
   const isRequestsFiltersApplied = useSelector(
@@ -67,11 +67,7 @@ function RequestsFilterForm({ page, rowsPerPage, phones }: Props) {
         dispatch(setIsRequestsFiltersApplied(true));
         setFilterValues(filters);
       } catch (err) {
-        showAlert({
-          message: 'Не удалось отфильтровать заявки',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Не удалось отфильтровать заявки');
       }
     },
     [dispatch, page, rowsPerPage, triggerFilter],

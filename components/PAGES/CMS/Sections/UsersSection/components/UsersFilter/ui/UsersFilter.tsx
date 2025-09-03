@@ -15,7 +15,7 @@ interface Props {
 
 function UsersFilter({ page, rowsPerPage }: Props) {
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
   const [triggerFilter] = useFilterUserssMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
@@ -66,11 +66,7 @@ function UsersFilter({ page, rowsPerPage }: Props) {
         dispatch(setFilteredUsers(result));
         dispatch(setIsUserFiltersApplied(true));
       } catch {
-        showAlert({
-          message: 'Не удалось отфильтровать исполнителей',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Не удалось отфильтровать исполнителей');
       }
     },
     [dispatch, page, rowsPerPage, triggerFilter],

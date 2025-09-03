@@ -97,7 +97,7 @@ const PostEditForm = ({
   refetch,
   handleDialogClose,
 }: PostFormProps) => {
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const dispatch = useAppDispatch();
   const cmsState = useSelector((state: AppState) => state.CMS);
   const isPostsOnModerationFiltersApplied =
@@ -279,21 +279,13 @@ const PostEditForm = ({
             window.URL.revokeObjectURL(url);
           }, 100);
         } else {
-          showAlert({
-            message: 'Ошибка',
-            type: 'ERROR',
-            delay: 8000,
-          });
+          showAlertError('Ошибка');
         }
       } catch (e) {
-        showAlert({
-          message: 'Ошибка загрузки файла',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Ошибка загрузки файла');
       }
     },
-    [showAlert],
+    [showAlertError],
   );
 
   const handlePostDataChange = async (editPostData) => {
@@ -301,33 +293,17 @@ const PostEditForm = ({
       editPost(editPostData)
         .unwrap()
         .then(() => {
-          showAlert({
-            message: 'Пост успешно обновлен',
-            type: 'SUCCESS',
-            delay: 8000,
-          });
+          showAlertSuccess('Пост успешно обновлен');
         })
         .catch((err) => {
           if (err.data === 'Edited') {
-            showAlert({
-              message: 'Пост успешно обновлен',
-              type: 'SUCCESS',
-              delay: 8000,
-            });
+            showAlertSuccess('Пост успешно обновлен');
           } else {
-            showAlert({
-              message: 'Ошибка обновления поста',
-              type: 'ERROR',
-              delay: 8000,
-            });
+            showAlertError('Ошибка обновления поста');
           }
         });
     } catch {
-      showAlert({
-        message: 'Ошибка обновления поста',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка обновления поста');
     }
   };
 
@@ -604,13 +580,8 @@ const PostEditForm = ({
       }
 
       handleClose();
-    } catch (e) {
-      console.log(e);
-      showAlert({
-        message: 'Ошибка при сохранении поста. Попробуйте еще раз.',
-        type: 'ERROR',
-        delay: 8000,
-      });
+    } catch {
+      showAlertError('Ошибка при сохранении поста. Попробуйте еще раз.');
     } finally {
       setIsSubmitting(false);
     }

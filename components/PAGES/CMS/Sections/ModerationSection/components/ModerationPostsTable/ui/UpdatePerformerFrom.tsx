@@ -32,7 +32,7 @@ interface Props {
 }
 
 const UpdatePerformerForm: React.FC<Props> = ({ page, size }) => {
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const dispatch = useAppDispatch();
   const { selectedPostOnModeration: selectedPost, postOnModerationStatus } =
@@ -85,24 +85,12 @@ const UpdatePerformerForm: React.FC<Props> = ({ page, size }) => {
       }).unwrap();
       if (res === 'Owner changed') {
         refetch();
-        showAlert({
-          message: 'Исполнитель обновлён',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('Исполнитель обновлён');
       } else {
-        showAlert({
-          message: 'Ошибка обновления',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Ошибка обновления');
       }
     } catch {
-      showAlert({
-        message: 'Не удалось изменить исполнителя. Попробуйте позже.',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Не удалось изменить исполнителя. Попробуйте позже');
     } finally {
       close();
     }

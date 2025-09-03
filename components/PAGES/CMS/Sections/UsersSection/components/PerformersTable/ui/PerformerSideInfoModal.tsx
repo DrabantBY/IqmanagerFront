@@ -43,7 +43,7 @@ export default function PerformerSideInfoModal({
   const [createSideInfo] = useCreatePerformerSideInfoMutation();
   const [updateSideInfo] = useUpdatePerformerSideInfoMutation();
   const [deleteSideInfo] = useDeletePerformerSideInfoMutation();
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const [editModeId, setEditModeId] = useState<number | null>(null);
   const [label, setLabel] = useState('');
@@ -69,11 +69,9 @@ export default function PerformerSideInfoModal({
       await deleteSideInfo({ performerId, sideInfoId: sideInfoToDelete });
       refetch();
     } catch {
-      showAlert({
-        message: 'Не удалось удалить информацию. Обратитесь в службу поддержки',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError(
+        'Не удалось удалить информацию. Обратитесь в службу поддержки',
+      );
     } finally {
       setConfirmOpen(false);
       setSideInfoToDelete(null);
@@ -89,22 +87,14 @@ export default function PerformerSideInfoModal({
           performerSideInfoDTO: { label, value },
         });
 
-        showAlert({
-          message: 'Изменения сохранены',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('Изменения сохранены');
       } else {
         await createSideInfo({
           performerId,
           performerSideInfoDTO: { label, value },
         });
 
-        showAlert({
-          message: 'Информация добавлена',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('Информация добавлена');
       }
 
       setEditModeId(null);
@@ -112,11 +102,7 @@ export default function PerformerSideInfoModal({
       setValue('');
       refetch();
     } catch {
-      showAlert({
-        message: 'Ошибка при сохранении. Обратитесь в службу поддержки.',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка при сохранении. Обратитесь в службу поддержки.');
     }
   };
 

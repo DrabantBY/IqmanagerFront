@@ -23,27 +23,19 @@ function AdminRow({ admin, onEditRoles }: Props) {
   const [deleteAdmin] = useDeleteAdminMutation();
   const { refetch } = useGetAllAdminsQuery();
 
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const handleDelete = async () => {
     try {
       const res = await deleteAdmin(admin.id).unwrap();
       if (res === 'Successfully deleted admin') {
         refetch();
-        showAlert({
-          message: 'Администратор успешно удален',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('Администратор успешно удален');
       } else {
         throw new Error('Error with admin deletion');
       }
     } catch (e) {
-      showAlert({
-        message: 'Ошибка удаления администратора',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка удаления администратора');
     }
   };
 

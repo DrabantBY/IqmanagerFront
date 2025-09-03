@@ -32,7 +32,7 @@ export const HourMinuteButton = ({
   const [time, _, helpers] = useField('time');
 
   const allStatuses = interval.status.map((item) => item.status);
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
   const busyStatuses = [
     CalendarStatusEnum.BUSY,
     CalendarStatusEnum.DAY_OFF,
@@ -86,11 +86,7 @@ export const HourMinuteButton = ({
     const selectedDuration = (Number(end) - Number(start)) / 1000 / 60 / 60;
     if (conditions.maxTime && selectedDuration > conditions.maxTime) {
       isOk = false;
-      showAlert({
-        type: 'ERROR',
-        message: `Максимальная длительность: ${conditions.maxTime}`,
-        delay: 8000,
-      });
+      showAlertError(`Максимальная длительность: ${conditions.maxTime}`);
 
       return isOk;
     }
@@ -100,21 +96,13 @@ export const HourMinuteButton = ({
       selectedDuration !== 0
     ) {
       isOk = false;
-      showAlert({
-        type: 'ERROR',
-        message: `Минимальная длительность: ${conditions.minTime}`,
-        delay: 8000,
-      });
+      showAlertError(`Минимальная длительность: ${conditions.minTime}`);
 
       return isOk;
     }
 
     if (!isOk) {
-      showAlert({
-        type: 'ERROR',
-        message: 'Промежуток времени уже занят',
-        delay: 8000,
-      });
+      showAlertError('Промежуток времени уже занят');
     }
     return isOk;
   };

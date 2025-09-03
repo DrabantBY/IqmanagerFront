@@ -19,7 +19,7 @@ interface PerformerRowProps {
 
 const PerformerRow: React.FC<PerformerRowProps> = ({ performer, refetch }) => {
   const [switchPerformerBlockStatus] = useLazySwitchPerformerBlockStatusQuery();
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleBlockClick = async () => {
@@ -29,35 +29,19 @@ const PerformerRow: React.FC<PerformerRowProps> = ({ performer, refetch }) => {
         .then(() => {
           refetch();
 
-          showAlert({
-            message: 'Статус Исполнителя изменен',
-            type: 'SUCCESS',
-            delay: 8000,
-          });
+          showAlertSuccess('Статус Исполнителя изменен');
         })
         .catch((err) => {
           if (err.data === 'Performer block status switched') {
             refetch();
 
-            showAlert({
-              message: 'Статус Исполнителя изменен',
-              type: 'SUCCESS',
-              delay: 8000,
-            });
+            showAlertSuccess('Статус Исполнителя изменен');
           } else {
-            showAlert({
-              message: 'Произошла ошибка с изменением статуса Исполнителя',
-              type: 'ERROR',
-              delay: 8000,
-            });
+            showAlertError('Произошла ошибка с изменением статуса Исполнителя');
           }
         });
-    } catch (e) {
-      showAlert({
-        message: 'Произошла ошибка с изменением статуса Исполнителя',
-        type: 'ERROR',
-        delay: 8000,
-      });
+    } catch {
+      showAlertError('Произошла ошибка с изменением статуса Исполнителя');
     }
   };
 

@@ -32,7 +32,7 @@ const PostRow: React.FC<PostRowProps> = ({
 }) => {
   const [switchPostBlockStatus] = useLazySwitchPostBlockStatusQuery();
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const cmsState = useSelector((state: AppState) => state.CMS);
   const isPostsOnModerationFiltersApplied =
@@ -49,11 +49,7 @@ const PostRow: React.FC<PostRowProps> = ({
             refetch();
           }
 
-          showAlert({
-            message: 'Статус блокировки поста изменен',
-            type: 'SUCCESS',
-            delay: 8000,
-          });
+          showAlertSuccess('Статус блокировки поста изменен');
         })
         .catch((err) => {
           if (err.data === 'Post block status switched') {
@@ -63,25 +59,13 @@ const PostRow: React.FC<PostRowProps> = ({
               refetch();
             }
 
-            showAlert({
-              message: 'Статус блокировки поста изменен',
-              type: 'SUCCESS',
-              delay: 8000,
-            });
+            showAlertSuccess('Статус блокировки поста изменен');
           } else {
-            showAlert({
-              message: 'Произошла ошибка с блокировкой поста',
-              type: 'ERROR',
-              delay: 8000,
-            });
+            showAlertError('Произошла ошибка с блокировкой поста');
           }
         });
-    } catch (e) {
-      showAlert({
-        message: 'Произошла ошибка с блокировкой поста',
-        type: 'ERROR',
-        delay: 8000,
-      });
+    } catch {
+      showAlertError('Произошла ошибка с блокировкой поста');
     }
   };
 

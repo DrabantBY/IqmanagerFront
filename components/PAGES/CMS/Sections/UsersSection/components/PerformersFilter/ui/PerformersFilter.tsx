@@ -19,7 +19,7 @@ interface Props {
 function PerformerFilter({ page, rowsPerPage }: Props) {
   const dispatch = useAppDispatch();
   const [triggerFilter] = useFilterPerformersMutation();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
   const isPerformerFiltersApplied = cmsState.isPerformerFiltersApplied;
@@ -54,11 +54,7 @@ function PerformerFilter({ page, rowsPerPage }: Props) {
         dispatch(setFilteredPerformers(result));
         dispatch(setIsPerformerFiltersApplied(true));
       } catch (err) {
-        showAlert({
-          message: 'Не удалось отфильтровать исполнителей',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Не удалось отфильтровать исполнителей');
       }
     },
     [dispatch, page, rowsPerPage, triggerFilter],

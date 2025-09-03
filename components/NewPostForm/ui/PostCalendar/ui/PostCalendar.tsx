@@ -28,7 +28,7 @@ const PostCalendar = ({ postId, setIsCalendarCreated }: Props) => {
   const [eventsPerPage, _] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [sendNewEventData] = useAddNewPostCalendarEventMutation();
   const { events, totalEvents, refetch, isLoading, error } =
     useGetPostCalendarQuery(
@@ -70,11 +70,7 @@ const PostCalendar = ({ postId, setIsCalendarCreated }: Props) => {
   ) => {
     const newEventData = await getSubmitData(values);
     if (!newEventData || !Array.isArray(newEventData)) {
-      showAlert({
-        message: 'Не удалось получить данные события',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Не удалось получить данные события');
 
       return;
     }
@@ -88,11 +84,7 @@ const PostCalendar = ({ postId, setIsCalendarCreated }: Props) => {
       if (!isValid) {
         console.error(conflictMessage);
 
-        showAlert({
-          message: conflictMessage ?? 'Ошибка',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError(conflictMessage ?? 'Ошибка');
 
         return;
       }
@@ -108,20 +100,12 @@ const PostCalendar = ({ postId, setIsCalendarCreated }: Props) => {
       if (res !== 'Successfully add new calendar event') {
         throw new Error('Не удалось добавить событие в календарь');
       } else {
-        showAlert({
-          message: 'Событие успешно добавлено в календарь',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('Событие успешно добавлено в календарь');
       }
       actions.resetForm();
       refetch();
-    } catch (error) {
-      showAlert({
-        message: error.message,
-        type: 'ERROR',
-        delay: 8000,
-      });
+    } catch ({ message }) {
+      showAlertError(message);
 
       refetch();
     }

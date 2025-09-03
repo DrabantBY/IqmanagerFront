@@ -26,7 +26,7 @@ const PostsSection = () => {
   const [togglePublishPost, { isLoading: switchingLoading }] =
     useSwitchToHiddenPostMutation();
 
-  const showAlert = useShowAlert();
+  const { showAlertSuccess } = useShowAlert();
   const [currentPage, setCurrentPage] = useState(0);
   const [postsPerPage, _] = useState(10);
   const {
@@ -59,11 +59,7 @@ const PostsSection = () => {
     deletePost(currentPostId)
       .unwrap()
       .then(() => {
-        showAlert({
-          message: 'Объявление удалено',
-          type: 'SUCCESS',
-          delay: 8000,
-        });
+        showAlertSuccess('Объявление удалено');
 
         onSuccess();
       });
@@ -76,17 +72,9 @@ const PostsSection = () => {
       .unwrap()
       .then(() => {
         if (action === 'hide') {
-          showAlert({
-            message: 'Объявление снято с публикации',
-            type: 'SUCCESS',
-            delay: 8000,
-          });
+          showAlertSuccess('Объявление снято с публикации');
         } else {
-          showAlert({
-            message: 'Объявление опубликовано',
-            type: 'SUCCESS',
-            delay: 8000,
-          });
+          showAlertSuccess('Объявление опубликовано');
         }
         onSuccess();
       });

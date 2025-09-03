@@ -19,7 +19,7 @@ interface Props {
 function SEOFilter({ page, rowsPerPage }: Props) {
   const dispatch = useAppDispatch();
   const [triggerFilter] = useFilterSeoPostMutation();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
   const isSEOFiltersApplied = cmsState.isSEOFiltersApplied;
@@ -60,14 +60,10 @@ function SEOFilter({ page, rowsPerPage }: Props) {
         dispatch(setFilteredSEOPosts(result));
         dispatch(setIsSEOFiltersApplied(true));
       } catch (err) {
-        showAlert({
-          message: 'Не удалось отфильтровать посты',
-          type: 'ERROR',
-          delay: 8000,
-        });
+        showAlertError('Не удалось отфильтровать посты');
       }
     },
-    [dispatch, page, rowsPerPage, triggerFilter],
+    [dispatch, page, rowsPerPage, triggerFilter, showAlertError],
   );
 
   useEffect(() => {

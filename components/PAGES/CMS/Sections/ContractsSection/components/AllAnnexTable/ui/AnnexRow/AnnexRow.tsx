@@ -19,7 +19,7 @@ interface UserRowProps {
 
 const AnnexRow: React.FC<UserRowProps> = ({ annex }) => {
   const dispatch = useAppDispatch();
-  const showAlert = useShowAlert();
+  const { showAlertError } = useShowAlert();
 
   const handleDownloadClick = useCallback(async () => {
     try {
@@ -55,11 +55,7 @@ const AnnexRow: React.FC<UserRowProps> = ({ annex }) => {
         throw new Error('Invalid response data');
       }
     } catch {
-      showAlert({
-        message: 'Ошибка загрузки приложения',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Ошибка загрузки приложения');
     }
   }, [annex, dispatch]);
 

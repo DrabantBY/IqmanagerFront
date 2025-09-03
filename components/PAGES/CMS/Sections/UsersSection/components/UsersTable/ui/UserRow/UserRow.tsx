@@ -17,7 +17,7 @@ interface UserRowProps {
 
 const UserRow: React.FC<UserRowProps> = ({ user, refetch }) => {
   const [switchUserBlockStatus] = useLazySwitchUserBlockStatusQuery();
-  const showAlert = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const handleBlockClick = async () => {
     try {
@@ -26,35 +26,19 @@ const UserRow: React.FC<UserRowProps> = ({ user, refetch }) => {
         .then(() => {
           refetch();
 
-          showAlert({
-            message: 'Статус Заказчика изменен',
-            type: 'SUCCESS',
-            delay: 8000,
-          });
+          showAlertSuccess('Статус Заказчика изменен');
         })
         .catch((err) => {
           if (err.data === 'User block status switched') {
             refetch();
 
-            showAlert({
-              message: 'Статус Заказчика изменен',
-              type: 'SUCCESS',
-              delay: 8000,
-            });
+            showAlertSuccess('Статус Заказчика изменен');
           } else {
-            showAlert({
-              message: 'Произошла ошибка с изменением статуса Заказчика',
-              type: 'ERROR',
-              delay: 8000,
-            });
+            showAlertError('Произошла ошибка с изменением статуса Заказчика');
           }
         });
     } catch {
-      showAlert({
-        message: 'Произошла ошибка с изменением статуса Заказчика',
-        type: 'ERROR',
-        delay: 8000,
-      });
+      showAlertError('Произошла ошибка с изменением статуса Заказчика');
     }
   };
 

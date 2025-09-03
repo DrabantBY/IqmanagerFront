@@ -19,7 +19,6 @@ import { useDeviceDetect } from 'hooks/useDeviceDetect';
 import { useAppDispatch } from 'store/store';
 import { UserRole } from 'store/HeaderData/headerSlice';
 import { toggleModalOn } from 'store/Modal/modalSlice';
-import { addNotification } from 'store/Notifications/notificationsSlice';
 
 import PerformerRegistrationModalFooter from './PerformerRegistrationModalFooter';
 import RegistrationModalFooter from './RegistrationModalFooter';
@@ -32,6 +31,7 @@ import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
 import ModalHeader from '../../Components/ModalHeader';
 import ModalWrapper from '../../Components/ModalWrapper';
 import { CloseIcon } from '../../../UI/Icons';
+import { useShowAlert } from '@common/hooks';
 
 interface RegistrationFormProps {
   isPerformer?: boolean;
@@ -104,7 +104,7 @@ const RegistrationFormGeneral = () => {
     policy: false,
     contract: false,
   };
-
+  const { showAlertError } = useShowAlert();
   const [registerError, setRegisterError] = useState('');
 
   const handleSubmit = async (values: FormikValues) => {
@@ -142,23 +142,14 @@ const RegistrationFormGeneral = () => {
           setIsDrawerOpen(false);
         }
         setRegisterError('Не удалось зарегистрироваться');
-        dispatch(
-          addNotification({
-            styles: 'ERROR',
-            message: 'Не удалось зарегистрироваться',
-          }),
-        );
+        showAlertError('Не удалось зарегистрироваться');
       }
     } catch (error) {
       if (isMobile) {
         setIsDrawerOpen(false);
       }
-      dispatch(
-        addNotification({
-          styles: 'ERROR',
-          message: 'Ошибка подключения',
-        }),
-      );
+      showAlertError('Ошибка подключения');
+
       setRegisterError('Ошибка подключения');
     }
   };

@@ -1,6 +1,6 @@
 // import { FC, memo, useEffect, useState } from 'react';
 // import { useDispatch, useSelector } from 'react-redux';
-// import { addNotification } from '../../store/Notifications/notificationsSlice';
+
 // import { setSelectedEventAddress } from '../../store/SelectedEvent/selectedEventSlice';
 // import { AppState } from '../../store/store';
 
@@ -43,8 +43,7 @@
 //           directionsRenderer.setDirections(res);
 //         })
 //         .catch((e) => {
-//           dispatch(
-//             addNotification({
+//          showAlert({
 //               styles: 'ERROR',
 //               message: t('map-fail-add-waypoint'),
 //             }),

@@ -5,7 +5,6 @@ import FormikStepComponent from '../Formik/FormikStepComponent';
 import RequestModalForm from './RequestModalForm/RequestModalForm';
 import * as Yup from 'yup';
 import ModalHeader from '../Components/ModalHeader';
-import { addNotification } from '../../../store/Notifications/notificationsSlice';
 
 import { toggleModalOff } from '../../../store/Modal/modalSlice';
 import { CLIENT_SERVER_BASE } from '../../../consts/url';
@@ -15,6 +14,7 @@ import { CloseIcon } from '../../UI/Icons';
 import { useCancelFormAction } from '../../../hooks/useCancelAvatarDrawer';
 import { useAppDispatch } from '../../../store/store';
 import { FormStepsType } from '../OrderModal/OrderFormBase/OrderFormBase';
+import { useShowAlert } from '@common/hooks';
 
 enum StepsEnum {
   request_form,
@@ -54,7 +54,7 @@ const Request = () => {
       }),
     },
   ];
-
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
@@ -99,19 +99,13 @@ const Request = () => {
             if (isMobile) {
               setDrawerChildren(null);
               setIsDrawerOpen(false);
-              dispatch(
-                addNotification({
-                  styles: 'SUCCESS',
-                  message: 'Заявка принята! Наш менеджер скоро свяжется с вами',
-                }),
+              showAlertSuccess(
+                'Заявка принята! Наш менеджер скоро свяжется с вами',
               );
             } else {
               dispatch(toggleModalOff());
-              dispatch(
-                addNotification({
-                  styles: 'SUCCESS',
-                  message: 'Заявка принята! Наш менеджер скоро свяжется с вами',
-                }),
+              showAlertSuccess(
+                'Заявка принята! Наш менеджер скоро свяжется с вами',
               );
             }
           } else {
@@ -119,12 +113,7 @@ const Request = () => {
               setDrawerChildren(null);
               setIsDrawerOpen(false);
             }
-            dispatch(
-              addNotification({
-                styles: 'ERROR',
-                message: 'Ошибка',
-              }),
-            );
+            showAlertError('Ошибка');
           }
         }}
       >

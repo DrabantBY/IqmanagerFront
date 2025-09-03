@@ -5,14 +5,14 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import React from 'react';
 import { SEOPost } from '../../model/types';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { AppState, useAppDispatch } from '../../../../../../../../store/store';
 import {
   setSelectedSEOPost,
   setSEOFormStatus,
 } from '../../../../../../../../store/CMS/cmsSlice';
 import { useDeleteSeoPostByIdMutation } from '../../api/SEOTableApi';
-import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   post: SEOPost;
@@ -24,6 +24,7 @@ function PostRow({ post, refetch }: Props) {
   const cmsState = useSelector((state: AppState) => state.CMS);
   const SEOFormStatus = cmsState.SEOFormStatus;
   const [deleteSEO] = useDeleteSeoPostByIdMutation();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const handleClick = () => {
     if (SEOFormStatus !== 'update') {
@@ -41,31 +42,18 @@ function PostRow({ post, refetch }: Props) {
         .then((res) => {
           if (res.ok) {
             refetch();
-            dispatch(
-              addNotification({
-                message: 'SEO Пост успешно удален',
-                styles: 'SUCCESS',
-              }),
-            );
+
+            showAlertSuccess('SEO Пост успешно удален');
           }
         });
       return res;
     } catch (e) {
       if (e.data === 'Successfully') {
         refetch();
-        dispatch(
-          addNotification({
-            message: 'SEO Пост успешно удален',
-            styles: 'SUCCESS',
-          }),
-        );
+
+        showAlertSuccess('SEO Пост успешно удален');
       } else {
-        dispatch(
-          addNotification({
-            message: 'Ошибка удаления промо акции',
-            styles: 'ERROR',
-          }),
-        );
+        showAlertError('Ошибка удаления промо акции');
       }
     }
   };

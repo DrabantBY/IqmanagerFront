@@ -4,11 +4,12 @@ import { useSelector } from 'react-redux';
 import { AppState, useAppDispatch } from '../../../../../../../store/store';
 import FilterForm from '../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterSeoPostMutation } from '../api/SEOTableApi';
-import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
+
 import {
   setFilteredSEOPosts,
   setIsSEOFiltersApplied,
 } from '../../../../../../../store/CMS/cmsSlice';
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   page: number;
@@ -18,6 +19,7 @@ interface Props {
 function SEOFilter({ page, rowsPerPage }: Props) {
   const dispatch = useAppDispatch();
   const [triggerFilter] = useFilterSeoPostMutation();
+  const { showAlertError } = useShowAlert();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
   const isSEOFiltersApplied = cmsState.isSEOFiltersApplied;
@@ -58,15 +60,10 @@ function SEOFilter({ page, rowsPerPage }: Props) {
         dispatch(setFilteredSEOPosts(result));
         dispatch(setIsSEOFiltersApplied(true));
       } catch (err) {
-        dispatch(
-          addNotification({
-            message: 'Не удалось отфильтровать посты',
-            styles: 'ERROR',
-          }),
-        );
+        showAlertError('Не удалось отфильтровать посты');
       }
     },
-    [dispatch, page, rowsPerPage, triggerFilter],
+    [dispatch, page, rowsPerPage, triggerFilter, showAlertError],
   );
 
   useEffect(() => {

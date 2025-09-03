@@ -5,10 +5,11 @@ import {
   setFilteredPerformers,
   setIsPerformerFiltersApplied,
 } from '../../../../../../../../store/CMS/cmsSlice';
-import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
+
 import { AppState, useAppDispatch } from '../../../../../../../../store/store';
 import FilterForm from '../../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterPerformersMutation } from '../api/PerformerFilterApi';
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   page: number;
@@ -18,6 +19,7 @@ interface Props {
 function PerformerFilter({ page, rowsPerPage }: Props) {
   const dispatch = useAppDispatch();
   const [triggerFilter] = useFilterPerformersMutation();
+  const { showAlertError } = useShowAlert();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
   const isPerformerFiltersApplied = cmsState.isPerformerFiltersApplied;
@@ -52,12 +54,7 @@ function PerformerFilter({ page, rowsPerPage }: Props) {
         dispatch(setFilteredPerformers(result));
         dispatch(setIsPerformerFiltersApplied(true));
       } catch (err) {
-        dispatch(
-          addNotification({
-            message: 'Не удалось отфильтровать исполнителей',
-            styles: 'ERROR',
-          }),
-        );
+        showAlertError('Не удалось отфильтровать исполнителей');
       }
     },
     [dispatch, page, rowsPerPage, triggerFilter],

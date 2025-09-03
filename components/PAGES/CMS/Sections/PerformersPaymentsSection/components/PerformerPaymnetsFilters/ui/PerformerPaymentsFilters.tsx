@@ -4,11 +4,12 @@ import * as Yup from 'yup';
 import {
   setFilteredPerformerPayments,
   setIsPerformerPaymentsFiltersApplied,
-} from '../../../../../../../../store/CMS/cmsSlice';
-import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
-import { AppState, useAppDispatch } from '../../../../../../../../store/store';
+} from 'store/CMS/cmsSlice';
+
+import { AppState, useAppDispatch } from 'store/store';
 import FilterForm from '../../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterPerformerPaymentsMutation } from '../api/PerformerPaymentsFiltersApi';
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   page: number;
@@ -17,6 +18,7 @@ interface Props {
 
 function PerformerPaymentsFilter({ page, rowsPerPage }: Props) {
   const dispatch = useAppDispatch();
+  const { showAlertError } = useShowAlert();
   const [triggerFilter] = useFilterPerformerPaymentsMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
@@ -57,12 +59,7 @@ function PerformerPaymentsFilter({ page, rowsPerPage }: Props) {
         dispatch(setFilteredPerformerPayments(result));
         dispatch(setIsPerformerPaymentsFiltersApplied(true));
       } catch (err) {
-        dispatch(
-          addNotification({
-            message: 'Не удалось отфильтровать платежи',
-            styles: 'ERROR',
-          }),
-        );
+        showAlertError('Не удалось отфильтровать платежи');
       }
     },
     [dispatch, page, rowsPerPage, triggerFilter],

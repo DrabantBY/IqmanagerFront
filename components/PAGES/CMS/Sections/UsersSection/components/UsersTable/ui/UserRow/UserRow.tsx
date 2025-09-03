@@ -7,8 +7,8 @@ import LockIcon from '@mui/icons-material/Lock';
 import LockOpenIcon from '@mui/icons-material/LockOpen';
 import { UserI } from '../../model/types';
 import { useLazySwitchUserBlockStatusQuery } from '../../api/UsersTableApi';
-import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
-import { useAppDispatch } from '../../../../../../../../../store/store';
+
+import { useShowAlert } from '@common/hooks';
 
 interface UserRowProps {
   user: UserI;
@@ -17,7 +17,7 @@ interface UserRowProps {
 
 const UserRow: React.FC<UserRowProps> = ({ user, refetch }) => {
   const [switchUserBlockStatus] = useLazySwitchUserBlockStatusQuery();
-  const dispatch = useAppDispatch();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const handleBlockClick = async () => {
     try {
@@ -25,46 +25,26 @@ const UserRow: React.FC<UserRowProps> = ({ user, refetch }) => {
         .unwrap()
         .then(() => {
           refetch();
-          dispatch(
-            addNotification({
-              message: 'Статус Заказчика изменен',
-              styles: 'SUCCESS',
-            }),
-          );
+
+          showAlertSuccess('Статус Заказчика изменен');
         })
         .catch((err) => {
           if (err.data === 'User block status switched') {
             refetch();
-            dispatch(
-              addNotification({
-                message: 'Статус Заказчика изменен',
-                styles: 'SUCCESS',
-              }),
-            );
+
+            showAlertSuccess('Статус Заказчика изменен');
           } else {
-            dispatch(
-              addNotification({
-                message: 'Произошла ошибка с изменением статуса Заказчика',
-                styles: 'ERROR',
-              }),
-            );
+            showAlertError('Произошла ошибка с изменением статуса Заказчика');
           }
         });
-    } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Произошла ошибка с изменением статуса Заказчика',
-          styles: 'ERROR',
-        }),
-      );
+    } catch {
+      showAlertError('Произошла ошибка с изменением статуса Заказчика');
     }
   };
 
   return (
     <>
-      <TableCell>
-        {user.id ?? ''}
-      </TableCell>
+      <TableCell>{user.id ?? ''}</TableCell>
       <TableCell>{(user.name ?? '') + ' ' + (user.lastName ?? '')}</TableCell>
       <TableCell>{user.phone ?? ''}</TableCell>
       <TableCell>{user.email ?? ''}</TableCell>

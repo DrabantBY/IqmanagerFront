@@ -1,5 +1,5 @@
 import { ChangeEvent, useEffect, useState, useMemo } from 'react';
-import { addNotification } from '../../../store/Notifications/notificationsSlice';
+
 import Button from '../../UI/Buttons/Button';
 import { Input } from '../../UI/Input/Input';
 import { LoaderMain } from '../../UI/Loaders/LoaderMain';
@@ -53,7 +53,8 @@ import InputImages from '../../UI/InputImages/InputImages';
 import ImagePreview from '../../UI/ImagePreview/ImagePreview';
 import InputPDF from '../../UI/InputPDF/InputPDF';
 import PDFPreview from '../../UI/PDFPreview/PDFPreview';
-import { useAppDispatch } from '../../../store/store';
+
+import { useShowAlert } from '@common/hooks';
 
 interface NewPostFormProps {
   onSuccess: () => void;
@@ -64,7 +65,7 @@ interface NewPostFormProps {
 export const NewPostForm = (props: NewPostFormProps) => {
   const { onSuccess, action = 'create', postId } = props;
 
-  const dispatch = useAppDispatch();
+  const { showAlertError, showAlertInfo } = useShowAlert();
 
   const formFields = useNewPostFields();
   const newPostActions = useNewPostActions();
@@ -199,20 +200,12 @@ export const NewPostForm = (props: NewPostFormProps) => {
     price: number,
   ) => {
     if (action === 'edit') {
-      dispatch(
-        addNotification({
-          message:
-            'Объявление отредактировано, вы можете отредактировать дополнительные условия',
-          styles: 'INFO',
-        }),
+      showAlertInfo(
+        'Объявление отредактировано, вы можете отредактировать дополнительные условия',
       );
     } else {
-      dispatch(
-        addNotification({
-          message:
-            'Новое объявление добавлено, необходимо добавить дополнительные условия',
-          styles: 'INFO',
-        }),
+      showAlertInfo(
+        'Новое объявление добавлено, необходимо добавить дополнительные условия',
       );
     }
 
@@ -223,16 +216,6 @@ export const NewPostForm = (props: NewPostFormProps) => {
     setResultPaymentType(paymentType);
     setResultPrice(price);
     return;
-  };
-
-  const onErrorFinalActions = (message: string) => {
-    console.log(message);
-    dispatch(
-      addNotification({
-        message: message,
-        styles: 'ERROR',
-      }),
-    );
   };
 
   const onPostCreated = async (
@@ -247,7 +230,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
         if (success) {
           onSuccessFinalActions(id, postType, deliveryType, paymentType, price);
         } else {
-          onErrorFinalActions(message);
+          showAlertError(message);
         }
       };
 
@@ -381,13 +364,11 @@ export const NewPostForm = (props: NewPostFormProps) => {
     } catch (error) {
       console.error('Ошибка в процессе создания поста:', error);
       if (action === 'edit') {
-        onErrorFinalActions(
+        showAlertError(
           'Не удалось отредактировать объявление, попробуйте еще раз',
         );
       } else {
-        onErrorFinalActions(
-          'Не удалось добавить объявление, попробуйте еще раз',
-        );
+        showAlertError('Не удалось добавить объявление, попробуйте еще раз');
       }
     } finally {
       setIsLoadingPost(false);
@@ -576,12 +557,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
         throw new Error('Invalid response data');
       }
     } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка загрузки файла',
-          styles: 'ERROR',
-        }),
-      );
+      showAlertError('Ошибка загрузки файла');
     }
   };
 
@@ -632,12 +608,8 @@ export const NewPostForm = (props: NewPostFormProps) => {
         .catch((err) => {
           console.log(err);
           newPostActions.clearForm();
-          dispatch(
-            addNotification({
-              message: 'Не удалось отредактировать объявление',
-              styles: 'ERROR',
-            }),
-          );
+
+          showAlertError('Не удалось отредактировать объявление');
         });
     }
 

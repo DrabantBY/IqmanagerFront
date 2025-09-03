@@ -15,7 +15,7 @@ import {
 import RestoreIcon from '@mui/icons-material/Restore';
 import CloseIcon from '@mui/icons-material/Close';
 import { useSelector } from 'react-redux';
-import { addNotification } from 'store/Notifications/notificationsSlice';
+
 import FormicInputImage from '../../../../../../Shared/Formic/FormicInputImage';
 import FormicTextField from '../../../../../../Shared/Formic/FormicTextField';
 import {
@@ -68,6 +68,7 @@ import {
 import { CalendarType } from '../../../../../../../../NewPostForm/model/types/post';
 import SubcategoryComponentAdmin from './components/SubcategoryComponentAdmin';
 import { ModerationAdminService } from '@admin/services';
+import { useShowAlert } from '@common/hooks';
 
 const PostSchema = Yup.object().shape({
   id: Yup.number().required('ID поста обязателен'),
@@ -96,6 +97,7 @@ const PostEditForm = ({
   refetch,
   handleDialogClose,
 }: PostFormProps) => {
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const dispatch = useAppDispatch();
   const cmsState = useSelector((state: AppState) => state.CMS);
   const isPostsOnModerationFiltersApplied =
@@ -277,18 +279,13 @@ const PostEditForm = ({
             window.URL.revokeObjectURL(url);
           }, 100);
         } else {
-          throw new Error('Invalid response data');
+          showAlertError('Ошибка');
         }
       } catch (e) {
-        dispatch(
-          addNotification({
-            message: 'Ошибка загрузки файла',
-            styles: 'ERROR',
-          }),
-        );
+        showAlertError('Ошибка загрузки файла');
       }
     },
-    [dispatch],
+    [showAlertError],
   );
 
   const handlePostDataChange = async (editPostData) => {
@@ -296,27 +293,17 @@ const PostEditForm = ({
       editPost(editPostData)
         .unwrap()
         .then(() => {
-          dispatch(
-            addNotification({
-              message: 'Пост успешно обновлен',
-              styles: 'SUCCESS',
-            }),
-          );
+          showAlertSuccess('Пост успешно обновлен');
         })
         .catch((err) => {
           if (err.data === 'Edited') {
-            dispatch(
-              addNotification({
-                message: 'Пост успешно обновлен',
-                styles: 'SUCCESS',
-              }),
-            );
+            showAlertSuccess('Пост успешно обновлен');
           } else {
-            throw new Error('Error with post data editing');
+            showAlertError('Ошибка обновления поста');
           }
         });
-    } catch (e) {
-      throw new Error('Error with post data editing');
+    } catch {
+      showAlertError('Ошибка обновления поста');
     }
   };
 
@@ -593,14 +580,8 @@ const PostEditForm = ({
       }
 
       handleClose();
-    } catch (e) {
-      console.log(e);
-      dispatch(
-        addNotification({
-          message: 'Ошибка при сохранении поста. Попробуйте еще раз.',
-          styles: 'ERROR',
-        }),
-      );
+    } catch {
+      showAlertError('Ошибка при сохранении поста. Попробуйте еще раз.');
     } finally {
       setIsSubmitting(false);
     }

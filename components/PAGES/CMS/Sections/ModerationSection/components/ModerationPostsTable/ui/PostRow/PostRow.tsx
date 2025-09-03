@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import TableCell from '@mui/material/TableCell';
 import Checkbox from '@mui/material/Checkbox';
 import IconButton from '@mui/material/IconButton';
@@ -8,16 +8,14 @@ import LockOpenIcon from '@mui/icons-material/LockOpen';
 import EditIcon from '@mui/icons-material/Edit';
 import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import { useSelector } from 'react-redux';
-import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
+
 import { PostI, StatusEnum } from '../../model/types';
 import { useLazySwitchPostBlockStatusQuery } from '../../api/ModerationPostsTableApi';
-import { setIsPostStatusUpdatedWithFiltersApplied } from '../../../../../../../../../store/CMS/cmsSlice';
-import {
-  AppState,
-  useAppDispatch,
-} from '../../../../../../../../../store/store';
+import { setIsPostStatusUpdatedWithFiltersApplied } from 'store/CMS/cmsSlice';
+import { AppState, useAppDispatch } from 'store/store';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import PostSideInfoModal from '../PostSideInfoModal';
+import { useShowAlert } from '@common/hooks';
 
 interface PostRowProps {
   post: PostI;
@@ -26,9 +24,15 @@ interface PostRowProps {
   onPerformerChange: (post: PostI) => void;
 }
 
-const PostRow: React.FC<PostRowProps> = ({ post, refetch, onClick, onPerformerChange }) => {
+const PostRow: React.FC<PostRowProps> = ({
+  post,
+  refetch,
+  onClick,
+  onPerformerChange,
+}) => {
   const [switchPostBlockStatus] = useLazySwitchPostBlockStatusQuery();
   const dispatch = useAppDispatch();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const cmsState = useSelector((state: AppState) => state.CMS);
   const isPostsOnModerationFiltersApplied =
@@ -44,12 +48,8 @@ const PostRow: React.FC<PostRowProps> = ({ post, refetch, onClick, onPerformerCh
           } else {
             refetch();
           }
-          dispatch(
-            addNotification({
-              message: 'Статус блокировки поста изменен',
-              styles: 'SUCCESS',
-            }),
-          );
+
+          showAlertSuccess('Статус блокировки поста изменен');
         })
         .catch((err) => {
           if (err.data === 'Post block status switched') {
@@ -58,28 +58,14 @@ const PostRow: React.FC<PostRowProps> = ({ post, refetch, onClick, onPerformerCh
             } else {
               refetch();
             }
-            dispatch(
-              addNotification({
-                message: 'Статус блокировки поста изменен',
-                styles: 'SUCCESS',
-              }),
-            );
+
+            showAlertSuccess('Статус блокировки поста изменен');
           } else {
-            dispatch(
-              addNotification({
-                message: 'Произошла ошибка с блокировкой поста',
-                styles: 'ERROR',
-              }),
-            );
+            showAlertError('Произошла ошибка с блокировкой поста');
           }
         });
-    } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Произошла ошибка с блокировкой поста',
-          styles: 'ERROR',
-        }),
-      );
+    } catch {
+      showAlertError('Произошла ошибка с блокировкой поста');
     }
   };
 
@@ -153,10 +139,7 @@ const PostRow: React.FC<PostRowProps> = ({ post, refetch, onClick, onPerformerCh
         </Tooltip>
       </TableCell>
       {isModalOpen && (
-        <PostSideInfoModal
-          postId={post.id}
-          onClose={handleCloseModal}
-        />
+        <PostSideInfoModal postId={post.id} onClose={handleCloseModal} />
       )}
     </>
   );

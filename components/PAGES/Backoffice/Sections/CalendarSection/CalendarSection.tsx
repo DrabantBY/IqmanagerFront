@@ -1,11 +1,10 @@
 import { Form, Formik, FormikBag, FormikValues } from 'formik';
 import { useMemo, useState } from 'react';
-import { addNotification } from '../../../../../store/Notifications/notificationsSlice';
+
 import Button from '../../../../UI/Buttons/Button';
 import ErrorContainer from '../../../../UI/Errors/ErrorContainer';
 import { LoaderSmall } from '../../../../UI/Loaders/LoaderSmall';
 import ClientPagination from '../../../../UI/Pagination/ClientPagination';
-import Pagination from '../../../../UI/Pagination/Pagination';
 import { Select } from '../../../../UI/Select/Select';
 import PerformerCalendar from './Components/Calendar/PerformerCalendar';
 import { CalendarEventsGrid } from './Components/CalendarEventsGrid/CalendarEventsGrid';
@@ -18,7 +17,8 @@ import {
 } from './model/api/calendarEventApi';
 import { getSubmitData } from './model/utils/getSubmitForm';
 import { validateNewEventTime } from './model/utils/validateNewEventTime';
-import { useAppDispatch } from '../../../../../store/store';
+
+import { useShowAlert } from '@common/hooks';
 
 const CalendarSection = () => {
   const now = new Date();
@@ -26,7 +26,7 @@ const CalendarSection = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedCalendar, setSelectedCalendar] = useState<number | null>(null);
 
-  const dispatch = useAppDispatch();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [sendNewEventData] = useAddNewCalendarEventMutation();
 
   const { data: postCalendars, isLoading: isPostCalendarsLoading } =
@@ -67,12 +67,8 @@ const CalendarSection = () => {
       );
 
       if (!isValid) {
-        dispatch(
-          addNotification({
-            message: conflictMessage ?? 'Конфликт расписания',
-            styles: 'ERROR',
-          }),
-        );
+        showAlertError('ERROR');
+
         return;
       }
 
@@ -89,23 +85,13 @@ const CalendarSection = () => {
       if (res !== 'Successfully add new calendar event') {
         throw new Error('Не удалось добавить событие в календарь');
       } else {
-        dispatch(
-          addNotification({
-            message: 'Событие успешно добавлено в календарь',
-            styles: 'SUCCESS',
-          }),
-        );
+        showAlertSuccess('Событие успешно добавлено в календарь');
       }
 
       actions.resetForm();
       refetch();
     } catch (error: any) {
-      dispatch(
-        addNotification({
-          message: error?.message ?? 'Неизвестная ошибка',
-          styles: 'ERROR',
-        }),
-      );
+      showAlertError('ERROR');
     }
   };
 

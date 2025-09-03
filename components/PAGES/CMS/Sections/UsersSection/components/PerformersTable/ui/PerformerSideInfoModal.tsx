@@ -2,7 +2,6 @@ import {
   Dialog,
   DialogTitle,
   DialogContent,
-  DialogActions,
   Button,
   IconButton,
   TextField,
@@ -14,14 +13,18 @@ import CloseIcon from '@mui/icons-material/Close';
 import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
-import React, { useState } from 'react';
-import { useCreatePerformerSideInfoMutation, useDeletePerformerSideInfoMutation, useGetPerformerSideInfoQuery, useUpdatePerformerSideInfoMutation } from '../api/AppPerformersTableApi';
+import { useState } from 'react';
+import {
+  useCreatePerformerSideInfoMutation,
+  useDeletePerformerSideInfoMutation,
+  useGetPerformerSideInfoQuery,
+  useUpdatePerformerSideInfoMutation,
+} from '../api/AppPerformersTableApi';
 import ConfirmDialog from 'components/PAGES/CMS/Shared/ConfirmDialog/ConfirmDialog';
-import { useAppDispatch } from 'store/store';
-import { addNotification } from 'store/Notifications/notificationsSlice';
+
 import { PerformerSideInfo } from '../model/types';
 import { LoaderSmall } from 'components/UI/Loaders/LoaderSmall';
-
+import { useShowAlert } from '@common/hooks';
 
 interface PerformerSideInfoModalProps {
   performerId: number;
@@ -32,11 +35,15 @@ export default function PerformerSideInfoModal({
   performerId,
   onClose,
 }: PerformerSideInfoModalProps) {
-  const dispatch = useAppDispatch();
-  const { data = [], refetch, isLoading } = useGetPerformerSideInfoQuery({ performerId });
+  const {
+    data = [],
+    refetch,
+    isLoading,
+  } = useGetPerformerSideInfoQuery({ performerId });
   const [createSideInfo] = useCreatePerformerSideInfoMutation();
   const [updateSideInfo] = useUpdatePerformerSideInfoMutation();
   const [deleteSideInfo] = useDeletePerformerSideInfoMutation();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const [editModeId, setEditModeId] = useState<number | null>(null);
   const [label, setLabel] = useState('');
@@ -55,25 +62,21 @@ export default function PerformerSideInfoModal({
     setSideInfoToDelete(id);
     setConfirmOpen(true);
   };
-  
+
   const handleDeleteConfirmed = async () => {
     if (sideInfoToDelete == null) return;
     try {
       await deleteSideInfo({ performerId, sideInfoId: sideInfoToDelete });
       refetch();
     } catch {
-      dispatch(
-        addNotification({
-          message: 'Не удалось удалить информацию. Обратитесь в службу поддержки',
-          styles: 'ERROR',
-        }),
+      showAlertError(
+        'Не удалось удалить информацию. Обратитесь в службу поддержки',
       );
     } finally {
       setConfirmOpen(false);
       setSideInfoToDelete(null);
     }
   };
-  
 
   const handleSubmit = async () => {
     try {
@@ -83,34 +86,34 @@ export default function PerformerSideInfoModal({
           sideInfoId: editModeId,
           performerSideInfoDTO: { label, value },
         });
-        dispatch(addNotification({ message: 'Изменения сохранены', styles: 'SUCCESS' }));
+
+        showAlertSuccess('Изменения сохранены');
       } else {
         await createSideInfo({
           performerId,
           performerSideInfoDTO: { label, value },
         });
-        dispatch(addNotification({ message: 'Информация добавлена', styles: 'SUCCESS' }));
+
+        showAlertSuccess('Информация добавлена');
       }
-  
+
       setEditModeId(null);
       setLabel('');
       setValue('');
       refetch();
     } catch {
-      dispatch(
-        addNotification({
-          message: 'Ошибка при сохранении. Обратитесь в службу поддержки.',
-          styles: 'ERROR',
-        })
-      );
+      showAlertError('Ошибка при сохранении. Обратитесь в службу поддержки.');
     }
   };
-  
 
   return (
     <Dialog open onClose={onClose} fullWidth maxWidth="sm">
       <DialogTitle
-        sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}
       >
         Дополнительная информация об исполнителе
         <IconButton onClick={onClose}>
@@ -130,7 +133,13 @@ export default function PerformerSideInfoModal({
               gap={1}
               my={1}
             >
-              <Box sx={{ flex: 1, overflowWrap: 'break-word', wordBreak: 'break-word' }}>
+              <Box
+                sx={{
+                  flex: 1,
+                  overflowWrap: 'break-word',
+                  wordBreak: 'break-word',
+                }}
+              >
                 <p className="break-all whitespace-pre-wrap">
                   <strong>{item.label}:</strong> {item.value}
                 </p>
@@ -186,7 +195,7 @@ export default function PerformerSideInfoModal({
           </Button>
         </Box>
       </DialogContent>
-    
+
       <ConfirmDialog
         open={confirmOpen}
         title="Удаление информации"
@@ -197,7 +206,6 @@ export default function PerformerSideInfoModal({
           setSideInfoToDelete(null);
         }}
       />
-
     </Dialog>
   );
 }

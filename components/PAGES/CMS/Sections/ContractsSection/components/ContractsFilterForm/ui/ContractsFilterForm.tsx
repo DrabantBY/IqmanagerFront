@@ -1,14 +1,15 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useCallback, useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import * as Yup from 'yup';
 import {
   setFilteredContracts,
   setIsContractFiltersApplied,
 } from '../../../../../../../../store/CMS/cmsSlice';
-import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
+
 import { AppState, useAppDispatch } from '../../../../../../../../store/store';
 import FilterForm from '../../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterContractMutation } from '../api/ContractFilterFormApi';
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   page: number;
@@ -17,6 +18,7 @@ interface Props {
 
 function ContractsFilterForm({ page, rowsPerPage }: Props) {
   const dispatch = useAppDispatch();
+  const { showAlertError } = useShowAlert();
   const [triggerFilter] = useFilterContractMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
@@ -80,12 +82,7 @@ function ContractsFilterForm({ page, rowsPerPage }: Props) {
         dispatch(setIsContractFiltersApplied(true));
         setFilterValues(filters);
       } catch (err) {
-        dispatch(
-          addNotification({
-            message: 'Не удалось отфильтровать договоры',
-            styles: 'ERROR',
-          }),
-        );
+        showAlertError('Не удалось отфильтровать договоры');
       }
     },
     [dispatch, page, rowsPerPage, triggerFilter],

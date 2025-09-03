@@ -7,9 +7,8 @@ import {
   useCreateTemplateMutation,
   useGetTemplatesQuery,
 } from '../../api/cmsCategoriesApi';
-import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
-import { useAppDispatch } from '../../../../../../../store/store';
-import { setOriginalNode } from 'typescript';
+
+import { useShowAlert } from '@common/hooks';
 
 const TemplateValidationSchema = Yup.object().shape({
   categoryNames: Yup.string().required('Обязательное поле'),
@@ -23,7 +22,7 @@ interface Props {
 }
 
 const CreateTemplate = ({ setCreateTemplateMode }: Props) => {
-  const dispatch = useAppDispatch();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [createTemplate] = useCreateTemplateMutation();
   const { refetch } = useGetTemplatesQuery();
 
@@ -42,17 +41,10 @@ const CreateTemplate = ({ setCreateTemplateMode }: Props) => {
       if (res === 'Successfully') {
         refetch();
         setCreateTemplateMode(false);
-        dispatch(
-          addNotification({ message: 'Шаблон создан', styles: 'SUCCESS' }),
-        );
+        showAlertSuccess('Шаблон создан');
       }
     } catch (error) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка при создании шаблона',
-          styles: 'ERROR',
-        }),
-      );
+      showAlertError('Ошибка при создании шаблона');
     }
   };
 

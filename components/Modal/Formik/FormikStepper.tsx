@@ -2,8 +2,7 @@ import clsx from 'clsx';
 import { Children, ReactElement, useCallback, useState } from 'react';
 import { Form, Formik, FormikConfig, FormikValues } from 'formik';
 
-import { Snackbar } from '@common/ui';
-import { useResizeObserver } from '@common/hooks';
+import { useResizeObserver, useShowAlert } from '@common/hooks';
 
 import Button from '../../UI/Buttons/Button';
 import ModalFooter from '../Components/ModalFooter';
@@ -24,6 +23,7 @@ export function FormikStepper({
   ...props
 }: FormikStepperProps) {
   const dispatch = useAppDispatch();
+  const { showAlertWarning } = useShowAlert();
   const isLoggedIn = useAppSelector(
     (state: AppState) => state.header.isLoggedIn,
   );
@@ -33,41 +33,36 @@ export function FormikStepper({
 
   const [step, setStep] = useState(0);
 
-  const [isSnackbarOpen, setIsSnackbarOpen] = useState(false);
+  const alertIsNoLogged = useCallback(() => {
+    showAlertWarning('Для начала Вам необходимо авторизоваться');
 
-  const snackbarCallback = useCallback(() => {
     if (mobile) {
       setIsDrawerOpen(true);
       setDrawerChildren('REGISTER');
     } else {
       dispatch(toggleModalOn('REGISTER'));
     }
-
-    setIsSnackbarOpen(false);
-  }, [mobile]);
+  }, [mobile, showAlertWarning]);
 
   const childrenArray = Children.toArray(children) as ReactElement[];
-  const currentChild = childrenArray[step];
+  const currentChild = childrenArray[step] as ReactElement<{
+    stepHeader?: string;
+    validationSchema: any;
+  }>;
 
   function isLastStep() {
     return step === childrenArray.length - 1;
   }
 
+  // @ts-ignore
   return (
     <>
-      {isSnackbarOpen ? (
-        <Snackbar
-          type="INFO"
-          message="Для начала Вам необходимо войти либо пройти регистрацию"
-          destroy={snackbarCallback}
-        />
-      ) : null}
       <Formik
         {...props}
         validationSchema={currentChild?.props.validationSchema}
         onSubmit={async (values, helpers) => {
           if (!isLoggedIn) {
-            setIsSnackbarOpen(true);
+            alertIsNoLogged();
             return;
           }
 
@@ -94,6 +89,7 @@ export function FormikStepper({
                   numSteps={childrenArray.length}
                 />
               )}
+
               {currentChild?.props.stepHeader && (
                 <h2 className="mb-6 boldText text-center">
                   {currentChild.props.stepHeader}

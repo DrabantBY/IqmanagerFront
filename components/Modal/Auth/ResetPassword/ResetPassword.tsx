@@ -1,7 +1,7 @@
 import { Formik, Form, Field, FormikValues } from 'formik';
 import { useSelector } from 'react-redux';
 import { toggleModalOn } from '../../../../store/Modal/modalSlice';
-import { addNotification } from '../../../../store/Notifications/notificationsSlice';
+
 import ModalHeader from '../../Components/ModalHeader';
 import ModalWrapper from '../../Components/ModalWrapper';
 import CustomFormikPasswordField from '../../Formik/Fields/CustomFormikPasswordField';
@@ -17,6 +17,7 @@ import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
 import { CloseIcon } from '../../../UI/Icons';
 import { FormikPhoneVerificationField } from '../RegistrationForm/RegistrationFormGeneral';
+import { useShowAlert } from '@common/hooks';
 
 const ResetPassword = ({
   showFooter = true,
@@ -28,7 +29,7 @@ const ResetPassword = ({
   showCloseIcon?: boolean;
 }) => {
   const dispatch = useAppDispatch();
-
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const { handleCancel } = useCancelFormAction();
@@ -67,21 +68,12 @@ const ResetPassword = ({
           setIsDrawerOpen(true);
           setDrawerChildren('LOGIN');
         }
-        dispatch(
-          addNotification({
-            message: 'Пароль успешно изменен',
-            styles: 'SUCCESS',
-          }),
-        );
+        showAlertSuccess('Пароль успешно изменен');
+
         resetForm();
       } else {
         setIsDrawerOpen(false);
-        dispatch(
-          addNotification({
-            message: 'Не удалось сбросить пароль',
-            styles: 'ERROR',
-          }),
-        );
+        showAlertError('Не удалось сбросить пароль');
         resetForm();
       }
     } catch (error) {

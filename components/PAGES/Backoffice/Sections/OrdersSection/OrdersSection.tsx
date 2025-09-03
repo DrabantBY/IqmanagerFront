@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { addNotification } from '../../../../../store/Notifications/notificationsSlice';
+
 import ErrorContainer from '../../../../UI/Errors/ErrorContainer';
 import { LoaderMain } from '../../../../UI/Loaders/LoaderMain';
 import Pagination from '../../../../UI/Pagination/Pagination';
@@ -9,7 +8,8 @@ import {
   useGetPerformerOrdersQuery,
   useTakeOrderMutation,
 } from './model/api/backOfficePerformerOrders';
-import { useAppDispatch } from '../../../../../store/store';
+
+import { useShowAlert } from '@common/hooks';
 
 const OrdersSection = () => {
   const [currentPage, setCurrentPage] = useState(0);
@@ -23,7 +23,8 @@ const OrdersSection = () => {
   const totalOrders = data?.size ?? 0;
 
   const [takeOrder, { isLoading: isTakeOrderLoading }] = useTakeOrderMutation();
-  const dispatch = useAppDispatch();
+
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   if (isLoading) {
     return <LoaderMain />;
@@ -47,12 +48,8 @@ const OrdersSection = () => {
           throw new Error('Не удалось обработать заказ');
         }
       } else {
-        dispatch(
-          addNotification({
-            message: 'Заказ успешно обработан',
-            styles: 'SUCCESS',
-          }),
-        );
+        showAlertSuccess('Заказ успешно обработан');
+
         refetch();
       }
     } catch (e) {
@@ -61,12 +58,7 @@ const OrdersSection = () => {
           ? options.errorMessage
           : (e.message ?? 'Ошибка');
 
-      dispatch(
-        addNotification({
-          message: errorMessage,
-          styles: 'ERROR',
-        }),
-      );
+      showAlertError(errorMessage);
     }
   };
 

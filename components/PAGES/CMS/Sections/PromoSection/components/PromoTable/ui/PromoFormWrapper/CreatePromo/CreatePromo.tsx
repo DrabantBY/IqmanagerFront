@@ -7,9 +7,10 @@ import {
   useGetAllPromoQuery,
 } from '../../../api/PromoTableApi';
 import PromoForm from '../../PromoForm/PromoForm';
-import { addNotification } from '../../../../../../../../../../store/Notifications/notificationsSlice';
+
 import { FormikValues } from 'formik';
 import { useAppDispatch } from '../../../../../../../../../../store/store';
+import { useShowAlert } from '@common/hooks';
 
 const initialFormState = {
   name: '',
@@ -21,6 +22,7 @@ const initialFormState = {
 
 function CreatePromo({ handleDialogClose }) {
   const dispatch = useAppDispatch();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [addPromo] = useAddPromoMutation();
   const [addImageToPromo] = useAddImageToPromoMutation();
   const [addRulesToPromo] = useAddRulesToPromoMutation();
@@ -49,19 +51,9 @@ function CreatePromo({ handleDialogClose }) {
       refetch();
       dispatch(setPromoFormStatus(null));
       handleDialogClose();
-      dispatch(
-        addNotification({
-          message: 'Промоакция успешно добавлена',
-          styles: 'SUCCESS',
-        }),
-      );
+      showAlertSuccess('Промоакция успешно добавлена');
     } catch (err) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка загрузки промо акции',
-          styles: 'ERROR',
-        }),
-      );
+      showAlertError('Ошибка загрузки промо акции');
     }
   };
 

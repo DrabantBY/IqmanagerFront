@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import TableCell from '@mui/material/TableCell';
 import Checkbox from '@mui/material/Checkbox';
 import IconButton from '@mui/material/IconButton';
@@ -7,10 +7,10 @@ import LockIcon from '@mui/icons-material/Lock';
 import LockOpenIcon from '@mui/icons-material/LockOpen';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { PerformerI } from '../../model/types';
-import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
+
 import { useLazySwitchPerformerBlockStatusQuery } from '../../api/AppPerformersTableApi';
-import { useAppDispatch } from '../../../../../../../../../store/store';
 import PerformerSideInfoModal from '../PerformerSideInfoModal';
+import { useShowAlert } from '@common/hooks';
 
 interface PerformerRowProps {
   performer: PerformerI;
@@ -19,7 +19,7 @@ interface PerformerRowProps {
 
 const PerformerRow: React.FC<PerformerRowProps> = ({ performer, refetch }) => {
   const [switchPerformerBlockStatus] = useLazySwitchPerformerBlockStatusQuery();
-  const dispatch = useAppDispatch();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleBlockClick = async () => {
@@ -28,38 +28,20 @@ const PerformerRow: React.FC<PerformerRowProps> = ({ performer, refetch }) => {
         .unwrap()
         .then(() => {
           refetch();
-          dispatch(
-            addNotification({
-              message: 'Статус Исполнителя изменен',
-              styles: 'SUCCESS',
-            }),
-          );
+
+          showAlertSuccess('Статус Исполнителя изменен');
         })
         .catch((err) => {
           if (err.data === 'Performer block status switched') {
             refetch();
-            dispatch(
-              addNotification({
-                message: 'Статус Исполнителя изменен',
-                styles: 'SUCCESS',
-              }),
-            );
+
+            showAlertSuccess('Статус Исполнителя изменен');
           } else {
-            dispatch(
-              addNotification({
-                message: 'Произошла ошибка с изменением статуса Исполнителя',
-                styles: 'ERROR',
-              }),
-            );
+            showAlertError('Произошла ошибка с изменением статуса Исполнителя');
           }
         });
-    } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Произошла ошибка с изменением статуса Исполнителя',
-          styles: 'ERROR',
-        }),
-      );
+    } catch {
+      showAlertError('Произошла ошибка с изменением статуса Исполнителя');
     }
   };
 
@@ -68,9 +50,7 @@ const PerformerRow: React.FC<PerformerRowProps> = ({ performer, refetch }) => {
 
   return (
     <>
-      <TableCell>
-        {performer.id ?? ''}
-      </TableCell>
+      <TableCell>{performer.id ?? ''}</TableCell>
       <TableCell>
         {(performer.name ?? '') + ' ' + (performer.lastName ?? '')}
       </TableCell>

@@ -10,13 +10,14 @@ import { Checkbox, IconButton, Tooltip } from '@mui/material';
 import { PaymentPerformerI } from '../../model/types';
 import { useCallback, useRef, useState } from 'react';
 import { ADMIN_SERVER_BASE } from '../../../../../../../../../consts/url';
-import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
+
 import {
   useAddPayToPerfPDFMutation,
   useMakePaidToPerfMutation,
 } from '../../api/PerformerPaymentsApi';
 import { LoaderMain } from '../../../../../../../../UI/Loaders/LoaderMain';
 import { useAppDispatch } from '../../../../../../../../../store/store';
+import { useShowAlert } from '@common/hooks';
 
 interface ClientPaymentRowPropsI {
   payment: PaymentPerformerI;
@@ -31,6 +32,7 @@ enum PaymentStatus {
 
 function PaymentRow({ payment, refetch }: ClientPaymentRowPropsI) {
   const dispatch = useAppDispatch();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [isLoading, setIsLoading] = useState(false);
   const [makePaidToPerf] = useMakePaidToPerfMutation();
   const [addPayToPerfPDF] = useAddPayToPerfPDFMutation();
@@ -50,12 +52,7 @@ function PaymentRow({ payment, refetch }: ClientPaymentRowPropsI) {
       refetch();
       setIsLoading(false);
     } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка изменения статуса платежа',
-          styles: 'ERROR',
-        }),
-      );
+      showAlertError('Ошибка изменения статуса платежа');
     } finally {
       setIsLoading(false);
     }
@@ -75,20 +72,10 @@ function PaymentRow({ payment, refetch }: ClientPaymentRowPropsI) {
 
       await addPayToPerfPDF(formData);
       refetch();
-      dispatch(
-        addNotification({
-          message: 'Чек успешно загружен',
-          styles: 'SUCCESS',
-        }),
-      );
+      showAlertSuccess('Чек успешно загружен');
       setIsLoading(false);
     } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка загрузки чека',
-          styles: 'ERROR',
-        }),
-      );
+      showAlertError('Ошибка загрузки чека');
     } finally {
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
@@ -130,12 +117,7 @@ function PaymentRow({ payment, refetch }: ClientPaymentRowPropsI) {
         throw new Error('Invalid response data');
       }
     } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка загрузки чека',
-          styles: 'ERROR',
-        }),
-      );
+      showAlertError('Ошибка загрузки чека');
     } finally {
       setIsLoading(false);
     }

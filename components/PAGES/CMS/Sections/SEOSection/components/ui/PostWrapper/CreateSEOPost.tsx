@@ -1,13 +1,12 @@
-import React from 'react';
 import { Formik, Form } from 'formik';
 import * as Yup from 'yup';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import { useCreateSeoPostMutation } from '../../api/SEOTableApi';
 import { setSEOFormStatus } from '../../../../../../../../store/CMS/cmsSlice';
-import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
 import FormicTextField from '../../../../../Shared/Formic/FormicTextField';
 import { useAppDispatch } from '../../../../../../../../store/store';
+import { useShowAlert } from '@common/hooks';
 
 const initialValues = {
   postId: '',
@@ -25,6 +24,7 @@ const validationSchema = Yup.object({
 function CreateSEOPost({ handleDialogClose }) {
   const dispatch = useAppDispatch();
   const [addSeoPost] = useCreateSeoPostMutation();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const handleSubmitForm = async (values, { resetForm }) => {
     try {
@@ -32,31 +32,20 @@ function CreateSEOPost({ handleDialogClose }) {
       await addSeoPost({ id: postId, description }).unwrap();
       dispatch(setSEOFormStatus(null));
       handleDialogClose();
-      dispatch(
-        addNotification({
-          message: 'SEO-пост успешно добавлен',
-          styles: 'SUCCESS',
-        }),
-      );
+
+      showAlertSuccess('SEO-пост успешно добавлен');
+
       resetForm();
     } catch (err) {
       if (err.data === 'Successfully') {
         dispatch(setSEOFormStatus(null));
         handleDialogClose();
-        dispatch(
-          addNotification({
-            message: 'SEO-пост успешно добавлен',
-            styles: 'SUCCESS',
-          }),
-        );
+
+        showAlertSuccess('SEO-пост успешно добавлен');
+
         resetForm();
       } else {
-        dispatch(
-          addNotification({
-            message: 'Ошибка добавления SEO-поста',
-            styles: 'ERROR',
-          }),
-        );
+        showAlertError('Ошибка добавления SEO-поста');
       }
     }
   };

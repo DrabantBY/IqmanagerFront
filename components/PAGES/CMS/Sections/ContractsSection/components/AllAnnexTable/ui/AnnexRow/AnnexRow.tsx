@@ -5,9 +5,10 @@ import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import { AnnexI } from '../../model/types';
 import { TemplateEnum } from '../../../../../../Shared/types';
-import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
-import { ADMIN_SERVER_BASE } from '../../../../../../../../../consts/url';
-import { useAppDispatch } from '../../../../../../../../../store/store';
+
+import { ADMIN_SERVER_BASE } from 'consts/url';
+import { useAppDispatch } from 'store/store';
+import { useShowAlert } from '@common/hooks';
 
 interface UserRowProps {
   annex: AnnexI;
@@ -18,6 +19,7 @@ interface UserRowProps {
 
 const AnnexRow: React.FC<UserRowProps> = ({ annex }) => {
   const dispatch = useAppDispatch();
+  const { showAlertError } = useShowAlert();
 
   const handleDownloadClick = useCallback(async () => {
     try {
@@ -52,13 +54,8 @@ const AnnexRow: React.FC<UserRowProps> = ({ annex }) => {
       } else {
         throw new Error('Invalid response data');
       }
-    } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка загрузки приложения',
-          styles: 'ERROR',
-        }),
-      );
+    } catch {
+      showAlertError('Ошибка загрузки приложения');
     }
   }, [annex, dispatch]);
 

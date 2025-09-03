@@ -1,6 +1,12 @@
 import {
-  Dialog, DialogContent, DialogTitle, IconButton,
-  TextField, Autocomplete, Button, CircularProgress,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  IconButton,
+  TextField,
+  Autocomplete,
+  Button,
+  CircularProgress,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useState, useEffect, useMemo } from 'react';
@@ -16,32 +22,38 @@ import {
   useSearchPerfQuery,
 } from '../api/ModerationPostsTableApi';
 import { PerformerI } from 'components/PAGES/CMS/Sections/UsersSection/components/PerformersTable/model/types';
-import { addNotification } from 'store/Notifications/notificationsSlice';
 import { skipToken } from '@reduxjs/toolkit/query';
+import { useShowAlert } from '@common/hooks';
 import useDebounce from 'hooks/useDebounce';
 
-interface Props { page: number; size: number }
+interface Props {
+  page: number;
+  size: number;
+}
 
 const UpdatePerformerForm: React.FC<Props> = ({ page, size }) => {
+  const { showAlertSuccess, showAlertError } = useShowAlert();
+
   const dispatch = useAppDispatch();
   const { selectedPostOnModeration: selectedPost, postOnModerationStatus } =
     useSelector((s: AppState) => s.CMS);
 
   const [isDialogOpen, setDialogOpen] = useState(false);
-  const [selectedPerformer, setSelectedPerformer] = useState<PerformerI | null>(null);
+  const [selectedPerformer, setSelectedPerformer] = useState<PerformerI | null>(
+    null,
+  );
 
   const [inputValue, setInputValue] = useState('');
   const debouncedTerm = useDebounce(inputValue, 300);
-  
 
   const searchParams = useMemo(() => {
     const term = (debouncedTerm || '').trim();
-  
+
     if (term.length < 2) return skipToken;
-  
-    if (/^\d+$/.test(term))               return { id: +term };
+
+    if (/^\d+$/.test(term)) return { id: +term };
     if (/^\+?\d[\d\s()-]{5,}$/.test(term)) return { phone: term };
-  
+
     return { fullName: term };
   }, [debouncedTerm]);
 
@@ -51,8 +63,10 @@ const UpdatePerformerForm: React.FC<Props> = ({ page, size }) => {
   const { refetch } = useGetAllModerationPostsQuery({ page, size });
   const [changeOwner, { isLoading: isSaving }] = useChangePostOwnerMutation();
 
-  useEffect(() => setDialogOpen(postOnModerationStatus === 'change-performer'),
-    [postOnModerationStatus]);
+  useEffect(
+    () => setDialogOpen(postOnModerationStatus === 'change-performer'),
+    [postOnModerationStatus],
+  );
 
   const close = () => {
     setDialogOpen(false);
@@ -71,15 +85,12 @@ const UpdatePerformerForm: React.FC<Props> = ({ page, size }) => {
       }).unwrap();
       if (res === 'Owner changed') {
         refetch();
-        dispatch(addNotification({ message: 'Исполнитель обновлён', styles: 'SUCCESS' }));
+        showAlertSuccess('Исполнитель обновлён');
       } else {
-        throw new Error();
+        showAlertError('Ошибка обновления');
       }
     } catch {
-      dispatch(addNotification({
-        message: 'Не удалось изменить исполнителя. Попробуйте позже.',
-        styles: 'ERROR',
-      }));
+      showAlertError('Не удалось изменить исполнителя. Попробуйте позже');
     } finally {
       close();
     }
@@ -89,7 +100,10 @@ const UpdatePerformerForm: React.FC<Props> = ({ page, size }) => {
     <Dialog open={isDialogOpen} onClose={close} fullWidth maxWidth="sm">
       <DialogTitle>
         Изменить исполнителя поста
-        <IconButton sx={{ position: 'absolute', right: 8, top: 8 }} onClick={close}>
+        <IconButton
+          sx={{ position: 'absolute', right: 8, top: 8 }}
+          onClick={close}
+        >
           <CloseIcon />
         </IconButton>
       </DialogTitle>
@@ -102,9 +116,13 @@ const UpdatePerformerForm: React.FC<Props> = ({ page, size }) => {
           onChange={(_, v) => setSelectedPerformer(v)}
           inputValue={inputValue}
           onInputChange={(_, v) => setInputValue(v)}
-          getOptionLabel={(o) => `${o.name}${o.lastName ? ' ' + o.lastName : ''} (${o.phone})`}
+          getOptionLabel={(o) =>
+            `${o.name}${o.lastName ? ' ' + o.lastName : ''} (${o.phone})`
+          }
           noOptionsText={
-            debouncedTerm.length >= 2 ? 'Не найдено' : 'Введите минимум 2 символа'
+            debouncedTerm.length >= 2
+              ? 'Не найдено'
+              : 'Введите минимум 2 символа'
           }
           renderInput={(params) => (
             <TextField

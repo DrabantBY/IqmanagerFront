@@ -2,7 +2,6 @@ import { useSelector } from 'react-redux';
 import * as Yup from 'yup';
 import { fetchHeaderData } from '../../../../store/HeaderData/headerSlice';
 import { toggleModalOn } from '../../../../store/Modal/modalSlice';
-import { addNotification } from '../../../../store/Notifications/notificationsSlice';
 import ModalHeader from '../../Components/ModalHeader';
 import ModalWrapper from '../../Components/ModalWrapper';
 import FormikStepComponent from '../../Formik/FormikStepComponent';
@@ -17,6 +16,7 @@ import { useGetUserDataQuery } from '../../../../store/api/iqmApi';
 import { AppState, useAppDispatch } from '../../../../store/store';
 import { useEffect, useState } from 'react';
 import { FormStepsType } from 'components/Modal/OrderModal/OrderFormBase/OrderFormBase';
+import { useShowAlert } from '@common/hooks';
 
 const ProceedRegistrationForm = () => {
   const [refetchToggle, setRefetchToggle] = useState(false);
@@ -70,7 +70,7 @@ const ProceedRegistrationForm = () => {
       }),
     },
   ];
-
+  const { showAlertError } = useShowAlert();
   const dispatch = useAppDispatch();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
@@ -122,12 +122,7 @@ const ProceedRegistrationForm = () => {
             if (isMobile) {
               setIsDrawerOpen(false);
             }
-            dispatch(
-              addNotification({
-                styles: 'ERROR',
-                message: 'Ошибка',
-              }),
-            );
+            showAlertError('Ошибка');
           }
         }}
       >

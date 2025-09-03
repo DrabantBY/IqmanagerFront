@@ -9,7 +9,7 @@ import clsx from 'clsx';
 
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import React from 'react';
+import type { JSX } from 'react';
 import { useDispatch } from 'react-redux';
 import { toggleModalOn } from '../../../../store/Modal/modalSlice';
 import { toggleSidebarOff } from '../../../../store/SidebarStore/sidebarSlice';

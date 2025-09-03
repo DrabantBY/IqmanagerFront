@@ -1,8 +1,5 @@
 import { FormikValues } from 'formik';
 
-import { useAppDispatch } from 'store/store';
-import { addNotification } from 'store/Notifications/notificationsSlice';
-
 import BankForm from './Forms/BankForm';
 import FormikStepComponent from '../../../../../Modal/Formik/FormikStepComponent';
 import { FormikStepper } from '../../../../../Modal/Formik/FormikStepper';
@@ -17,10 +14,12 @@ import {
   useGetPersonalPerformerDataQuery,
   useSendPersonalPerformerFormMutation,
 } from './model/api/personalPerformerFormApi';
+import { useShowAlert } from '@common/hooks';
 
 const PersonalPerformerForm = () => {
   const debug = false;
-  const dispatch = useAppDispatch();
+
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const [sendPersonalPerformerData, { isLoading: isSendLoading }] =
     useSendPersonalPerformerFormMutation();
@@ -83,22 +82,13 @@ const PersonalPerformerForm = () => {
       if (res !== 'Successful edited data') {
         throw new Error('Не удалось отправить ваши данные');
       } else {
-        dispatch(
-          addNotification({
-            message: 'Данные успешно обновлены',
-            styles: 'SUCCESS',
-          }),
-        );
+        showAlertSuccess('Данные успешно обновлены');
+
         refetch();
         resetForm();
       }
-    } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Не удалось отправить ваши данные',
-          styles: 'ERROR',
-        }),
-      );
+    } catch {
+      showAlertError('Не удалось отправить ваши данные');
     }
   };
 

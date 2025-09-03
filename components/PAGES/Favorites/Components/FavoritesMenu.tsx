@@ -2,13 +2,15 @@ import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 import { setFavoritesIds } from '../../../../store/HeaderData/headerSlice';
-import { addNotification } from '../../../../store/Notifications/notificationsSlice';
+
 import { AppState, useAppDispatch } from '../../../../store/store';
 import Button from '../../../UI/Buttons/Button';
+import { useShowAlert } from '@common/hooks';
 
 const FavoritesMenu = () => {
   const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
   const dispatch = useAppDispatch();
+  const { showAlertError } = useShowAlert();
 
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
   const basketCount = useSelector(
@@ -38,7 +40,7 @@ const FavoritesMenu = () => {
         }
         setShowDeleteConfirmation(false);
       } catch (error) {
-        dispatch(addNotification({ message: 'Ошибка', styles: 'ERROR' }));
+        showAlertError('Ошибка');
       }
     }
   };

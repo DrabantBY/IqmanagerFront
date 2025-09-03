@@ -8,7 +8,7 @@ import {
 } from '../../../../../../store/CMS/cmsSlice';
 import * as Yup from 'yup';
 import { useCallback, useEffect, useState } from 'react';
-import { addNotification } from '../../../../../../store/Notifications/notificationsSlice';
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   page: number;
@@ -18,6 +18,7 @@ interface Props {
 
 function RequestsFilterForm({ page, rowsPerPage, phones }: Props) {
   const dispatch = useAppDispatch();
+  const { showAlertError } = useShowAlert();
   const [triggerFilter] = useFilterRequestsMutation();
 
   const isRequestsFiltersApplied = useSelector(
@@ -66,12 +67,7 @@ function RequestsFilterForm({ page, rowsPerPage, phones }: Props) {
         dispatch(setIsRequestsFiltersApplied(true));
         setFilterValues(filters);
       } catch (err) {
-        dispatch(
-          addNotification({
-            message: 'Не удалось отфильтровать заявки',
-            styles: 'ERROR',
-          }),
-        );
+        showAlertError('Не удалось отфильтровать заявки');
       }
     },
     [dispatch, page, rowsPerPage, triggerFilter],

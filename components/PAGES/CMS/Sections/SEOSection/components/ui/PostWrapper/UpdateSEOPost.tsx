@@ -1,4 +1,3 @@
-import React from 'react';
 import { Formik, Form } from 'formik';
 import * as Yup from 'yup';
 import Button from '@mui/material/Button';
@@ -8,7 +7,7 @@ import {
   useGetSeoPostByIdQuery,
   useUpdateSeoPostMutation,
 } from '../../api/SEOTableApi';
-import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
+
 import {
   setSelectedSEOPost,
   setSEOFormStatus,
@@ -16,6 +15,7 @@ import {
 import FormicTextField from '../../../../../Shared/Formic/FormicTextField';
 import { LoaderSmall } from '../../../../../../../UI/Loaders/LoaderSmall';
 import { useAppDispatch } from '../../../../../../../../store/store';
+import { useShowAlert } from '@common/hooks';
 
 interface UpdateSEOPostProps {
   id: number;
@@ -32,6 +32,7 @@ const validationSchema = Yup.object({
 
 function UpdateSEOPost({ id, handleDialogClose }: UpdateSEOPostProps) {
   const dispatch = useAppDispatch();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const {
     data: seoPost,
     isLoading,
@@ -53,12 +54,7 @@ function UpdateSEOPost({ id, handleDialogClose }: UpdateSEOPostProps) {
           uploadStatus,
         },
       }).unwrap();
-      dispatch(
-        addNotification({
-          message: 'SEO-пост успешно изменен',
-          styles: 'SUCCESS',
-        }),
-      );
+      showAlertSuccess('SEO-пост успешно изменен');
 
       refetchSeoPost();
       dispatch(setSEOFormStatus(null));
@@ -67,24 +63,15 @@ function UpdateSEOPost({ id, handleDialogClose }: UpdateSEOPostProps) {
       resetForm();
     } catch (err) {
       if (err.data === 'Successfully') {
-        dispatch(
-          addNotification({
-            message: 'SEO-пост успешно изменен',
-            styles: 'SUCCESS',
-          }),
-        );
+        showAlertSuccess('SEO-пост успешно изменен');
+
         refetchSeoPost();
         dispatch(setSEOFormStatus(null));
         dispatch(setSelectedSEOPost(null));
         handleDialogClose();
         resetForm();
       } else {
-        dispatch(
-          addNotification({
-            message: 'Ошибка изменения SEO-поста',
-            styles: 'ERROR',
-          }),
-        );
+        showAlertError('Ошибка изменения SEO-поста');
       }
     }
   };

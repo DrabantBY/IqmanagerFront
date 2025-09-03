@@ -1,8 +1,9 @@
 import { FC, useEffect, useState } from 'react';
 import { useGetOrderByTransactionIdQuery } from '../../../../store/api/iqmApi';
-import { addNotification } from '../../../../store/Notifications/notificationsSlice';
+
 import { LoaderMain } from '../../../UI/Loaders/LoaderMain';
 import { useAppDispatch } from '../../../../store/store';
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   hasPaymentAdded: boolean;
@@ -16,6 +17,7 @@ const TransactionNotification: FC<Props> = ({
   const transactionId = localStorage.getItem('transactionId');
   const [hasCompleted, setHasCompleted] = useState(false);
   const dispatch = useAppDispatch();
+  const { showAlertSuccess, showAlertError, showAlertInfo } = useShowAlert();
 
   const {
     data: transaction,
@@ -27,33 +29,21 @@ const TransactionNotification: FC<Props> = ({
 
   useEffect(() => {
     if (transactionError) {
-      dispatch(
-        addNotification({
-          message: 'Не удалось получить статус транзакции',
-          styles: 'ERROR',
-        }),
-      );
+      showAlertError('Не удалось получить статус транзакции');
+
       setHasCompleted(true);
       localStorage.removeItem('transactionId');
     }
     if (transaction) {
       if (transaction.paymentStatus === 'canceled') {
-        dispatch(
-          addNotification({
-            message: 'Оплата не прошла, попробуйте ещё раз',
-            styles: 'INFO',
-          }),
-        );
+        showAlertInfo('Оплата не прошла, попробуйте ещё раз');
+
         setHasCompleted(true);
         localStorage.removeItem('transactionId');
       }
       if (transaction.paymentStatus === 'succeeded' && !hasCompleted) {
-        dispatch(
-          addNotification({
-            message: 'Оплата прошла успешно и передана исполнителю',
-            styles: 'SUCCESS',
-          }),
-        );
+        showAlertSuccess('Оплата прошла успешно и передана исполнителю');
+
         localStorage.removeItem('transactionId');
         setHasCompleted(true);
         if (onComplete) {

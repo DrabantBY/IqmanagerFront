@@ -13,8 +13,8 @@ import SurveyForm from '../SurveyForm/SurveyForm';
 import { ErorrComponent } from 'components/UI/ErrorComponent/ErorrComponent';
 import { FC, useMemo, useState } from 'react';
 import { LoaderSmall } from 'components/UI/Loaders/LoaderSmall';
-import { addNotification } from 'store/Notifications/notificationsSlice';
-import { useAppDispatch } from 'store/store';
+
+import { useShowAlert } from '@common/hooks';
 
 interface EditSurveyModalProps {
   open: boolean;
@@ -34,7 +34,8 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({
     refetch,
   } = useGetSurveyByIdQuery(surveyId, { skip: !open });
   const [updateSurvey] = useUpdateSurveyMutation();
-  const dispatch = useAppDispatch();
+
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [uploadSurveyImage] = useUploadSurveyImageMutation();
   const [uploadAnswerImage] = useUploadAnswerImageMutation();
   const [deleteAnswerImage] = useDeleteAnswerImageMutation();
@@ -82,7 +83,6 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({
         })),
         questionsToDelete: values.questionsToDelete ?? [],
       };
-      
 
       const res = await updateSurvey({ id: values.id, dto }).unwrap();
 
@@ -96,9 +96,9 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({
         question.answers.forEach((answer) => {
           if (Array.isArray(answer.image)) {
             const updatedAnswerId = res.questions?.[qIndex]?.answers?.find(
-              (resAnswer) => resAnswer.answerText === answer.answerText
+              (resAnswer) => resAnswer.answerText === answer.answerText,
             )?.id;
-      
+
             if (updatedAnswerId) {
               promises.push(
                 uploadAnswerImage({
@@ -110,7 +110,6 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({
           }
         });
       });
-      
 
       if (deletedAnswerImages.length > 0) {
         deletedAnswerImages.forEach((imageId) => {
@@ -124,21 +123,11 @@ const EditSurveyModal: FC<EditSurveyModalProps> = ({
 
       await Promise.all(promises);
       refetch();
-      dispatch(
-        addNotification({
-          message: 'Опрос успешно обновлён',
-          styles: 'SUCCESS',
-        }),
-      );
+      showAlertSuccess('Опрос успешно обновлён');
+
       onClose();
-    } catch (e: any) {
-      console.error('Ошибка при обновлении опроса', e);
-      dispatch(
-        addNotification({
-          message: 'Возникла ошибка при обновлении опроса',
-          styles: 'ERROR',
-        }),
-      );
+    } catch {
+      showAlertError('Возникла ошибка при обновлении опроса');
     }
   };
 

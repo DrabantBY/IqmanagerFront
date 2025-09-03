@@ -7,7 +7,6 @@ import FormicInputImage from '../../../../Shared/Formic/FormicInputImage';
 import FormikCheckBoxField from '../../../../Shared/Formic/FormikCheckboxField';
 import {
   useDeleteCategoryMutation,
-  useGetAllCmsCategoriesQuery,
   useGetNotFinalsCategoryQuery,
   useGetTemplatesQuery,
   useSetCategoryRelationShipMutation,
@@ -16,12 +15,13 @@ import {
   useUpdateTemplateInCategoryMutation,
 } from '../../api/cmsCategoriesApi';
 import FormikSelectField from '../../../../Shared/Formic/FormikSelectField';
-import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
+
 import { LoaderSmall } from '../../../../../../UI/Loaders/LoaderSmall';
 import { ADMIN_SERVER_BASE } from '../../../../../../../consts/url';
 import { Category } from '../../model/types/Category';
-import { useAppDispatch } from '../../../../../../../store/store';
+
 import FormicNumberField from 'components/PAGES/CMS/Shared/Formic/FormicNumberField';
+import { useShowAlert } from '@common/hooks';
 
 interface SelectedCategoryFormProps {
   category: Category;
@@ -35,7 +35,6 @@ const CategoryValidationSchema = Yup.object().shape({
   itsEnd: Yup.boolean(),
   template: Yup.number().nullable(),
   title: Yup.string().nullable(),
-
 });
 
 const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
@@ -56,7 +55,7 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
   const [updateTemplateInCategory] = useUpdateTemplateInCategoryMutation();
   const [deleteCategory] = useDeleteCategoryMutation();
   const [setCategoryRelationShip] = useSetCategoryRelationShipMutation();
-  const dispatch = useAppDispatch();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const parentCategoryOptions = useMemo(() => {
     if (!notFinalCategories) return [];
@@ -155,11 +154,8 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
             );
           }
         } catch (err) {
-          dispatch(
-            addNotification({
-              message: 'Произошла ошибка при обновлении изображения категории',
-              styles: 'ERROR',
-            }),
+          showAlertError(
+            'Произошла ошибка при обновлении изображения категории',
           );
         }
       }
@@ -171,19 +167,10 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
         }).unwrap();
       }
       refetch();
-      dispatch(
-        addNotification({
-          message: 'Категория обновлена',
-          styles: 'SUCCESS',
-        }),
-      );
+
+      showAlertSuccess('Категория обновлена');
     } catch (error) {
-      dispatch(
-        addNotification({
-          message: 'Произошла ошибка при обновлении категории',
-          styles: 'ERROR',
-        }),
-      );
+      showAlertError('Произошла ошибка при обновлении категории');
     }
   };
 
@@ -192,19 +179,10 @@ const SelectedCategoryForm = (props: SelectedCategoryFormProps) => {
       await deleteCategory({ id: category.id }).unwrap();
       refetch();
       setSelectedCategory(null);
-      dispatch(
-        addNotification({
-          message: 'Категория удалена',
-          styles: 'SUCCESS',
-        }),
-      );
-    } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Произошла ошибка при удалении категории',
-          styles: 'ERROR',
-        }),
-      );
+
+      showAlertSuccess('Категория удалена');
+    } catch {
+      showAlertError('Произошла ошибка при удалении категории');
     }
   };
 

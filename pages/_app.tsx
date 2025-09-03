@@ -1,18 +1,30 @@
-import '../styles/global.css';
-import 'tailwindcss/tailwind.css';
-import { Provider } from 'react-redux';
 import type { AppProps } from 'next/app';
-import { wrapper } from '../store/store';
-import { ReactNode, Component, useEffect } from 'react';
-import { useRouter } from 'next/router';
-import { YMaps } from '@pbe/react-yandex-maps';
-import ErrorContainer from '../components/UI/Errors/ErrorContainer';
-import { EmojiSadIcon } from '@heroicons/react/outline';
-import { ClientLayout } from '../components/Layout/ClientLayout';
+import type { ReactNode, JSX } from 'react';
+
 import Head from 'next/head';
-import { AdminLayout } from '../components/Layout/AdminLayout';
+
+import { useRouter } from 'next/router';
+import { useEffect, Component } from 'react';
+import { Provider } from 'react-redux';
+
+import { Alert } from '@common/ui';
+const DynamicModal = dynamic(() => import('../components/Modal/Modal'));
+
+import { EmojiSadIcon } from '@heroicons/react/outline';
+
+import { wrapper } from 'store/store';
+
+import ErrorContainer from 'components/UI/Errors/ErrorContainer';
 import CookieBanner from 'components/CookieBanner/CookieBanner';
-import { MailRuScript } from '@mailru/MailRuScript';
+
+import { ClientLayout } from 'components/Layout/ClientLayout';
+import { AdminLayout } from 'components/Layout/AdminLayout';
+
+import 'styles/global.css';
+import 'tailwindcss/tailwind.css';
+import dynamic from 'next/dynamic';
+import { MailRuMetric } from 'scripts/MailRuMetric';
+import { YandexMetric } from 'scripts/YandexMetric';
 
 const App = ({ Component, ...rest }: AppProps) => {
   const { store, props } = wrapper.useWrappedStore(rest);
@@ -72,27 +84,25 @@ const App = ({ Component, ...rest }: AppProps) => {
             type="image/x-icon"
           />
         </Head>
-        <MailRuScript />
-        <YMaps
-          query={{
-            load: 'package.full',
-            apikey: process.env.NEXT_PUBLIC_YANDEX_MAP_API_KEY,
-          }}
-        >
-          <ErrorBoundary FallbackComponent={<ErrorFallback />}>
-            {isCMSPage ? (
-              <AdminLayout>
-                <Component {...props.pageProps} />
-                <CookieBanner />
-              </AdminLayout>
-            ) : (
-              <ClientLayout>
-                <Component {...props.pageProps} />
-                <CookieBanner />
-              </ClientLayout>
-            )}
-          </ErrorBoundary>
-        </YMaps>
+        <MailRuMetric />
+        <YandexMetric />
+
+        <ErrorBoundary FallbackComponent={<ErrorFallback />}>
+          <Alert />
+          <DynamicModal />
+
+          {isCMSPage ? (
+            <AdminLayout>
+              <Component {...props.pageProps} />
+              <CookieBanner />
+            </AdminLayout>
+          ) : (
+            <ClientLayout>
+              <Component {...props.pageProps} />
+              <CookieBanner />
+            </ClientLayout>
+          )}
+        </ErrorBoundary>
       </Provider>
     </>
   );

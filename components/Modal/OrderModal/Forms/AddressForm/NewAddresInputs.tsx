@@ -1,7 +1,7 @@
 import { useState } from 'react';
 // import { useDispatch } from 'react-redux';
 // import { DEFAULT_ADDRESS } from '../../../../../consts/ymaps';
-// import { addNotification } from '../../../../../store/Notifications/notificationsSlice';
+
 // import { getGeocodeURL } from '../../../../../utils/getGeocodeURL';
 // import { getGeoCoordsByAdress } from '../../../../../utils/getGeoCoordsByAdress/getGeoCoordsByAdress';
 // import { GeocoderData } from '../../../../GoogleMap/useFetchPointCoords';
@@ -60,16 +60,14 @@ const NewAddresInputs = ({
     //       setAddresses([...addresses, newAddress]);
     //       setNewAddress('');
     //     } else {
-    //       dispatch(
-    //         addNotification({
+    //       showAlert({
     //           message: t('add-address-fail'),
     //           styles: 'ERROR',
     //         }),
     //       );
     //     }
     // } catch (error) {
-    //   dispatch(
-    //     addNotification({
+    //   showAlert({
     //       message: t('add-address-fail'),
     //       styles: 'ERROR',
     //     }),

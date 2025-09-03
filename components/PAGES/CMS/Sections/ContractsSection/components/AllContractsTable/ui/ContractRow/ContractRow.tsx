@@ -8,13 +8,13 @@ import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 
-import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
 import { IContractAll } from '../../model/types';
 import { useUploadPDFFileMutation } from '../../api/AllContractsTableApi';
 import InputFile from '../InputFile/InputFile';
 import { ADMIN_SERVER_BASE } from '../../../../../../../../../consts/url';
 import { setOpenContractId } from '../../../../../../../../../store/CMS/cmsSlice';
 import { useAppDispatch } from '../../../../../../../../../store/store';
+import { useShowAlert } from '@common/hooks';
 
 interface ContractRowProps {
   contract: IContractAll;
@@ -22,6 +22,7 @@ interface ContractRowProps {
 
 const ContractRow: React.FC<ContractRowProps> = ({ contract }) => {
   const dispatch = useAppDispatch();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [uploadPDFFile] = useUploadPDFFileMutation();
   const [isContractExisted, setIsContractExisted] = useState<boolean>(
@@ -78,12 +79,7 @@ const ContractRow: React.FC<ContractRowProps> = ({ contract }) => {
         throw new Error('Invalid response data');
       }
     } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка загрузки контракта',
-          styles: 'ERROR',
-        }),
-      );
+      showAlertError('Ошибка загрузки контракта');
     }
   }, [contract, dispatch]);
 
@@ -94,21 +90,12 @@ const ContractRow: React.FC<ContractRowProps> = ({ contract }) => {
 
       uploadPDFFile({ document: formData, id: contract.id })
         .then(() => {
-          dispatch(
-            addNotification({
-              message: 'Файл успешно загружен',
-              styles: 'SUCCESS',
-            }),
-          );
+          showAlertSuccess('Файл успешно загружен');
+
           setIsContractExisted(true);
         })
         .catch(() => {
-          dispatch(
-            addNotification({
-              message: 'Ошибка загрузки файла',
-              styles: 'ERROR',
-            }),
-          );
+          showAlertError('Ошибка загрузки файла');
         });
     }
     setSelectedFile(null);

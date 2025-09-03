@@ -1,9 +1,11 @@
 import { configureStore, ThunkAction } from '@reduxjs/toolkit';
 import { Action } from 'redux';
+import { alertReducer } from '@common/redux';
+
 import { headerSlice } from './HeaderData/headerSlice';
 import { postsSlice } from './Posts/postsSlice';
 import { selectedEventSlice } from './SelectedEvent/selectedEventSlice';
-import { notificationsSlice } from './Notifications/notificationsSlice';
+
 import { modalSlice } from './Modal/modalSlice';
 import { sidebarSlice } from './SidebarStore/sidebarSlice';
 import { postByIdSlice } from './Posts/postByIdSlice';
@@ -16,7 +18,6 @@ import { orderDrawerSlice } from '../components/PAGES/Posts/model/slice/orderDra
 import { extraPostSlice } from '../components/NewPostForm/model/slice/newPostExtraSlice';
 import { paymentSlice } from '../components/Modal/PurchaseModal/model/slice/paymentSlice';
 import { ordersSlice } from './Orders/ordersSlice';
-
 import {
   iqmanagerApi,
   cmsApi,
@@ -33,6 +34,7 @@ import { createWrapper } from 'next-redux-wrapper';
 export const makeStore = () =>
   configureStore({
     reducer: {
+      alert: alertReducer,
       [cmsSlice.name]: cmsSlice.reducer,
       [iqmanagerApi.reducerPath]: iqmanagerApi.reducer,
       [cmsApi.reducerPath]: cmsApi.reducer,
@@ -41,7 +43,6 @@ export const makeStore = () =>
       [categoriesApi.reducerPath]: categoriesApi.reducer,
       [footerApi.reducerPath]: footerApi.reducer,
       [paymentApi.reducerPath]: paymentApi.reducer,
-      [notificationsSlice.name]: notificationsSlice.reducer,
       [selectedEventSlice.name]: selectedEventSlice.reducer,
       [postsSlice.name]: postsSlice.reducer,
       [headerSlice.name]: headerSlice.reducer,

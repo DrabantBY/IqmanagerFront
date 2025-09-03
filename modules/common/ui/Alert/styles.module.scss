@@ -1,0 +1,66 @@
+.alertDialog {
+  inset-inline-start: 100%;
+  inset-block-start: 100%;
+  transform: translate(0, 0);
+  font-size: 16px;
+  font-weight: 700;
+  background-color: transparent;
+
+  transition:
+    transform 0.2s,
+    display 0.2s,
+    overlay 0.2s;
+  transition-behavior: allow-discrete;
+
+  &[open] {
+    transform: translate(-110%, -120%);
+
+    @starting-style {
+      transform: translate(0, 0);
+    }
+  }
+
+  &::backdrop {
+    background-color: transparent;
+  }
+}
+
+.alertError,
+.alertSuccess,
+.alertWarning,
+.alertInfo {
+  inline-size: 320px;
+  padding-block: 32px;
+  padding-inline: 32px;
+  text-align: center;
+  text-wrap: balance;
+  border-radius: 6px;
+}
+
+.alertError {
+  background-color: var(--clr-error);
+}
+
+.alertSuccess {
+  background-color: var(--clr-success);
+}
+
+.alertWarning {
+  background-color: var(--clr-warning);
+}
+
+.alertInfo {
+  color: var(--clr-white);
+  background-color: var(--clr-black);
+}
+
+.alertClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(25%, 125%);
+
+  &:hover {
+    opacity: 0.6;
+  }
+}

@@ -1,14 +1,15 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import * as Yup from 'yup';
 import {
   setFilteredOrders,
   setIsOrdersFiltersApplied,
-} from '../../../../../../../../store/CMS/cmsSlice';
-import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
-import { AppState, useAppDispatch } from '../../../../../../../../store/store';
+} from 'store/CMS/cmsSlice';
+
+import { AppState, useAppDispatch } from 'store/store';
 import FilterForm from '../../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterOrdersMutation } from '../api/OrdersFilterApi';
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   page: number;
@@ -17,6 +18,7 @@ interface Props {
 
 function OrdersFilter({ page, rowsPerPage }: Props) {
   const dispatch = useAppDispatch();
+  const { showAlertError } = useShowAlert();
   const [triggerFilter] = useFilterOrdersMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
@@ -84,12 +86,7 @@ function OrdersFilter({ page, rowsPerPage }: Props) {
         dispatch(setFilteredOrders(result));
         dispatch(setIsOrdersFiltersApplied(true));
       } catch (err) {
-        dispatch(
-          addNotification({
-            message: 'Не удалось отфильтровать заказы',
-            styles: 'ERROR',
-          }),
-        );
+        showAlertError('Не удалось отфильтровать заказы');
       }
     },
     [dispatch, page, rowsPerPage, triggerFilter],

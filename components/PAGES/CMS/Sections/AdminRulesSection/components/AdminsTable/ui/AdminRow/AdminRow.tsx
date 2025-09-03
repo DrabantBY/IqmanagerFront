@@ -10,8 +10,8 @@ import {
 import { AdminI, AdminRoleEnum } from '../../model/types';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { addNotification } from '../../../../../../../../../store/Notifications/notificationsSlice';
-import { useAppDispatch } from '../../../../../../../../../store/store';
+
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   admin: AdminI;
@@ -22,29 +22,20 @@ function AdminRow({ admin, onEditRoles }: Props) {
   const { data: roles } = useGetAdminRolesQuery(admin.id);
   const [deleteAdmin] = useDeleteAdminMutation();
   const { refetch } = useGetAllAdminsQuery();
-  const dispatch = useAppDispatch();
+
+  const { showAlertSuccess, showAlertError } = useShowAlert();
 
   const handleDelete = async () => {
     try {
       const res = await deleteAdmin(admin.id).unwrap();
       if (res === 'Successfully deleted admin') {
         refetch();
-        dispatch(
-          addNotification({
-            message: 'Администратор успешно удален',
-            styles: 'SUCCESS',
-          }),
-        );
+        showAlertSuccess('Администратор успешно удален');
       } else {
         throw new Error('Error with admin deletion');
       }
     } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка удаления администратора',
-          styles: 'ERROR',
-        }),
-      );
+      showAlertError('Ошибка удаления администратора');
     }
   };
 

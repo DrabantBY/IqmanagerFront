@@ -29,4 +29,10 @@ export namespace CommonType {
       delay?: number;
     };
   }
+
+  type Alert = {
+    message: string;
+    type: 'INFO' | 'WARNING' | 'ERROR' | 'SUCCESS';
+    delay: number;
+  };
 }

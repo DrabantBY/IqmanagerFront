@@ -5,7 +5,7 @@ export {};
 // import { useDispatch, useSelector } from "react-redux";
 // import { headerSlice } from "../../../../store/HeaderData/headerSlice";
 // import { toggleModalOn } from "../../../../store/Modal/modalSlice";
-// import { addNotification } from "../../../../store/Notifications/notificationsSlice";
+
 // import { toggleSidebarOff } from "../../../../store/SidebarStore/sidebarSlice";
 // import { AppState } from "../../../../store/store";
 // import CustomButton from "../../Buttons/CustomButton";
@@ -30,7 +30,7 @@ export {};
 //           dispatch(headerSlice.actions.clearHeader());
 //         }
 //       } catch (error) {
-//         dispatch(addNotification({ message: t("error"), styles: "ERROR" }));
+//        showAlert({ message: t("error"), styles: "ERROR" }));
 //       }
 //     };
 // }

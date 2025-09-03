@@ -13,7 +13,7 @@ import IconButton from '@mui/material/IconButton';
 import SaveIcon from '@mui/icons-material/Save';
 import CircularProgress from '@mui/material/CircularProgress';
 import Tooltip from '@mui/material/Tooltip';
-import { addNotification } from '../../../../../../store/Notifications/notificationsSlice';
+
 import Visibility from '@mui/icons-material/Visibility';
 import { setOpenRequestId } from '../../../../../../store/CMS/cmsSlice';
 import { useAppDispatch } from '../../../../../../store/store';
@@ -22,6 +22,7 @@ import Box from '@mui/material/Box';
 import { Clear, Done, Edit } from '@mui/icons-material';
 import Typography from '@mui/material/Typography';
 import Collapse from '@mui/material/Collapse';
+import { useShowAlert } from '@common/hooks';
 
 interface RequestRowProps {
   request: Request;
@@ -37,10 +38,9 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
   const dispatch = useAppDispatch();
   const [isEditingComment, setIsEditingComment] = useState(false);
   const [comment, setComment] = useState(request.commentFromAdmin ?? '');
-  const [
-    setCommentRequest,
-    { isLoading: savingComment },
-  ] = useSetCommentMutation();
+  const [setCommentRequest, { isLoading: savingComment }] =
+    useSetCommentMutation();
+  const { showAlertError } = useShowAlert();
 
   const saveComment = async () => {
     try {
@@ -48,15 +48,14 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
       setIsEditingComment(false);
       refetch();
     } catch {
-      dispatch(addNotification({ message: 'Ошибка сохранения комментария', styles: 'ERROR' }));
+      showAlertError('Ошибка сохранения комментария');
     }
   };
-  
+
   const cancelEdit = () => {
     setIsEditingComment(false);
     setComment(request.commentFromAdmin ?? '');
   };
-  
 
   const handleSave = async () => {
     if (adminId && request.id) {
@@ -75,13 +74,8 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
               throw new Error('Error with adding admin to request');
             }
           });
-      } catch (error) {
-        dispatch(
-          addNotification({
-            message: 'Ошибка выбора администратора',
-            styles: 'ERROR',
-          }),
-        );
+      } catch {
+        showAlertError('Ошибка выбора администратора');
       }
     }
   };
@@ -97,7 +91,6 @@ const RequestRow: FC<RequestRowProps> = ({ request, refetch }) => {
   const rawComment = request.commentFromAdmin ?? '—';
   const preview =
     rawComment.length > 150 ? `${rawComment.slice(0, 150)}…` : rawComment;
-
 
   return (
     <>

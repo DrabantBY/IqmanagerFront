@@ -2,20 +2,22 @@ import { useFormikContext } from 'formik';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { DEFAULT_ADDRESS } from '../../../../../consts/ymaps';
 import { useGetPostByIdQuery } from '../../../../../store/api/iqmApi';
 import { setRouteDistance } from '../../../../../store/Geolocation/geolocationSlice';
 
 import { DeliveryTypes } from '../../../../../store/Posts/postByIdSlice';
 import { AppState, useAppDispatch } from '../../../../../store/store';
 // import { getGeoCoordsByAdress } from '../../../../../utils/getGeoCoordsByAdress/getGeoCoordsByAdress';
-// import GoogleMap from '../../../../GoogleMap/GoogleMap';
 // import { useFetchPointCoords } from '../../../../GoogleMap/useFetchPointCoords';
 import { useUserCoords } from '../../../../YandexMap/model/selectors/getUserCoords';
-import { YandexMap } from '../../../../YandexMap/YandexMap';
+
 import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
 import NewAddresInputs from './NewAddresInputs';
 import { OrderFormValuesType } from '../ConfirmationForm/ConfirmationForm';
+
+import { MapLocation } from '@googlemaps/MapLocation';
+
+import styles from './styles.module.scss';
 
 const AddressForm = () => {
   const locale = useRouter().locale;
@@ -72,47 +74,19 @@ const AddressForm = () => {
     <>
       {postData && (
         <>
-          <div className="w-full min-h-[400px] rounded-md overflow-hidden">
-            {defaultCoords && (
-              <YandexMap
-                defaultCoords={defaultCoords}
-                origin={postData.address ? postData.address : DEFAULT_ADDRESS}
-                addresses={[
-                  postData.address ? postData.address : DEFAULT_ADDRESS,
-                  ...addresses,
-                ]}
-                mode={
-                  postData.address &&
-                  postData.deliveryType === DeliveryTypes.NO_DELIVERY
-                    ? 'POINT'
-                    : 'ROUTE'
-                }
-              />
-            )}
-            {/* <GoogleMap
-              origin={postData.address ? postData.address : defaultAddress}
-              addresses={[
-                postData.address ? postData.address : defaultAddress,
-                ...addresses,
-              ]}
-              mode={
-                postData.address &&
-                postData.deliveryType === DeliveryTypes.NO_DELIVERY
-                  ? 'POINT'
-                  : 'ROUTE'
-              }
-            /> */}
-            {/* <YandexMap
-          origin={postData.address ? postData.address : defaultAddress}
-          route={selectedEvent.address}
-          mode={
-            postData.postType === PostTypes.TRANSPORT ||
-            postData.conditions.askForTheAddress
-              ? "ROUTE"
-              : "POINT"
-          }
-        /> */}
-          </div>
+          <MapLocation
+            className={styles.mapLocation}
+            defaultCenter={{
+              lat: defaultCoords.latitude,
+              lng: defaultCoords.longitude,
+            }}
+            markerPosition={{
+              lat: defaultCoords.latitude,
+              lng: defaultCoords.longitude,
+            }}
+            defaultZoom={14}
+          />
+
           <div className="w-full h-auto flex text-sm">
             {postData.deliveryType === DeliveryTypes.NO_DELIVERY && (
               <div className="my-3">

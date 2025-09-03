@@ -1,14 +1,15 @@
 import React from 'react';
 import { FormikValues } from 'formik';
-import { useAppDispatch } from '../../../../../../../store/store';
+
 import {
   useCreateSurveyMutation,
   useGetSurveysListQuery,
   useUploadAnswerImageMutation,
   useUploadSurveyImageMutation,
 } from '../../api/serveyApi';
-import { addNotification } from '../../../../../../../store/Notifications/notificationsSlice';
+
 import SurveyForm from '../SurveyForm/SurveyForm';
+import { useShowAlert } from '@common/hooks';
 
 const initialFormState = {
   eventType: '',
@@ -21,7 +22,7 @@ const CreateSurvey = ({
 }: {
   handleDialogClose: () => void;
 }) => {
-  const dispatch = useAppDispatch();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [createSurvey] = useCreateSurveyMutation();
   const { refetch } = useGetSurveysListQuery();
   const [uploadSurveyImage] = useUploadSurveyImageMutation();
@@ -40,9 +41,9 @@ const CreateSurvey = ({
           })),
         })),
       };
-  
+
       const res = await createSurvey(surveyPayload).unwrap();
-  
+
       const uploadPromises: Promise<any>[] = [];
 
       if (Array.isArray(values.image)) {
@@ -50,48 +51,35 @@ const CreateSurvey = ({
           uploadSurveyImage({ id: res.id, image: values.image[0] }),
         );
       }
-  
+
       values.questions.forEach((question, qIndex) => {
         question.answers.forEach((answer, aIndex) => {
           if (Array.isArray(answer.image) && answer.image[0]) {
             const updatedAnswerId = res.questions?.[qIndex]?.answers?.find(
-              (resAnswer) => resAnswer.answerText === answer.answerText
+              (resAnswer) => resAnswer.answerText === answer.answerText,
             )?.id;
-          
+
             if (updatedAnswerId) {
               uploadPromises.push(
                 uploadAnswerImage({
                   id: updatedAnswerId,
                   image: answer.image[0],
-                })
+                }),
               );
             }
           }
-          
         });
       });
 
       await Promise.all(uploadPromises);
       await refetch();
       handleDialogClose();
-  
-      dispatch(
-        addNotification({
-          message: 'Опрос успешно добавлен',
-          styles: 'SUCCESS',
-        }),
-      );
-    } catch (err) {
-      console.error(err);
-      dispatch(
-        addNotification({
-          message: 'Ошибка при создании опроса',
-          styles: 'ERROR',
-        }),
-      );
+
+      showAlertSuccess('Опрос успешно добавлен');
+    } catch {
+      showAlertError('Ошибка при создании опроса');
     }
   };
-  
 
   return (
     <article className="bg-white rounded-sm p-5">

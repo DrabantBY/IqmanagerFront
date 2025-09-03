@@ -22,10 +22,11 @@ import { setOpenRequestId } from '../../../../../../store/CMS/cmsSlice';
 import { LoaderMain } from '../../../../../UI/Loaders/LoaderMain';
 import Download from '@mui/icons-material/Download';
 import { ADMIN_SERVER_BASE } from '../../../../../../consts/url';
-import { addNotification } from '../../../../../../store/Notifications/notificationsSlice';
+import { useShowAlert } from '@common/hooks';
 
 const ShowRequest = () => {
   const dispatch = useAppDispatch();
+  const { showAlertError } = useShowAlert();
   const cmsState = useSelector((state: AppState) => state.CMS);
   const openRequestId = cmsState.openRequestId;
   const [getRequestById, { data, isLoading, error }] =
@@ -80,15 +81,10 @@ const ShowRequest = () => {
       } else {
         throw new Error('Invalid response data');
       }
-    } catch (e) {
-      dispatch(
-        addNotification({
-          message: 'Ошибка загрузки файла',
-          styles: 'ERROR',
-        }),
-      );
+    } catch {
+      showAlertError('Ошибка загрузки файла');
     }
-  }, [data, dispatch]);
+  }, [data, showAlertError]);
 
   useEffect(() => {
     if (openRequestId) {
@@ -187,16 +183,17 @@ const ShowRequest = () => {
 
                 <Grid container spacing={1}>
                   <Grid size={12}>
-                        <Typography
-                          variant="body1"
-                          sx={{
-                            whiteSpace: 'pre-wrap',
-                            wordBreak: 'break-word',
-                            mt: 2,
-                          }}
-                        >
-                          <strong>Комментарий администратора:</strong> {data.commentFromAdmin ?? 'Отсутствует'}
-                        </Typography>
+                    <Typography
+                      variant="body1"
+                      sx={{
+                        whiteSpace: 'pre-wrap',
+                        wordBreak: 'break-word',
+                        mt: 2,
+                      }}
+                    >
+                      <strong>Комментарий администратора:</strong>{' '}
+                      {data.commentFromAdmin ?? 'Отсутствует'}
+                    </Typography>
                   </Grid>
 
                   <Grid size={12}>

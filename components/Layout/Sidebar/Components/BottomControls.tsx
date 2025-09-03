@@ -1,17 +1,18 @@
 import { useRouter } from 'next/router';
-import React from 'react';
 import { useSelector } from 'react-redux';
-import { headerSlice } from '../../../../store/HeaderData/headerSlice';
-import { toggleModalOn } from '../../../../store/Modal/modalSlice';
-import { addNotification } from '../../../../store/Notifications/notificationsSlice';
-import { toggleSidebarOff } from '../../../../store/SidebarStore/sidebarSlice';
-import { AppState, useAppDispatch } from '../../../../store/store';
+import { headerSlice } from 'store/HeaderData/headerSlice';
+import { toggleModalOn } from 'store/Modal/modalSlice';
+
+import { toggleSidebarOff } from 'store/SidebarStore/sidebarSlice';
+import { AppState, useAppDispatch } from 'store/store';
 import Button from '../../../UI/Buttons/Button';
 import Link from 'next/link';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
+import { useShowAlert } from '@common/hooks';
 
 const BottomControls = () => {
   const dispatch = useAppDispatch();
+  const { showAlertError } = useShowAlert();
   const headerData = useSelector((state: AppState) => state.header);
   const userRole = useSelector((state: AppState) => state.header.data.role);
   const router = useRouter();
@@ -28,7 +29,7 @@ const BottomControls = () => {
         dispatch(headerSlice.actions.clearHeader());
       }
     } catch (error) {
-      dispatch(addNotification({ message: 'Ошибка', styles: 'ERROR' }));
+      showAlertError('Ошибка');
     }
   };
 

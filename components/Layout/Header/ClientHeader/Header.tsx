@@ -26,7 +26,7 @@ import {
   CLIENT_SERVER_BASE,
   PERFORMER_SERVER_BASE,
 } from '../../../../consts/url';
-import { addNotification } from '../../../../store/Notifications/notificationsSlice';
+import { useShowAlert } from '@common/hooks';
 
 export interface LocationType {
   country: string;
@@ -39,7 +39,7 @@ const Header = () => {
   const router = useRouter();
   const currentURL = router.asPath;
   const dispatch = useAppDispatch();
-
+  const { showAlertError, showAlertInfo } = useShowAlert();
   const isMobile = useDeviceDetect();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
@@ -74,7 +74,7 @@ const Header = () => {
           document.cookie = 'userRole=; path=/; max-age=0';
         }
       } catch (error) {
-        dispatch(addNotification({ message: 'Ошибка', styles: 'ERROR' }));
+        showAlertError('Ошибка');
       }
     },
     [dispatch, router],
@@ -89,12 +89,8 @@ const Header = () => {
           : `${ADMIN_SERVER_BASE}`;
 
     if (isBlocked) {
-      dispatch(
-        addNotification({
-          message: 'Вы заблокированы на этом сайте',
-          styles: 'ERROR',
-        }),
-      );
+      showAlertInfo('Вы заблокированы на этом сайте');
+
       handleLogout(baseUrl);
       return;
     }
@@ -111,7 +107,6 @@ const Header = () => {
       }
     }
     dispatch(fetchHeaderData(userRole as Role));
-    
   }, [dispatch]);
 
   useEffect(() => {

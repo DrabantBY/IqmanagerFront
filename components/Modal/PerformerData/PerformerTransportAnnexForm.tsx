@@ -1,13 +1,12 @@
 import { Field, Form, Formik } from 'formik';
 import * as Yup from 'yup';
-import { useDispatch } from 'react-redux';
-import { addNotification } from '../../../store/Notifications/notificationsSlice';
+
 import { useSendTransportAnnexMutation } from './model/api/contractFormApi';
 import { PerformerTranportAnnexFormData } from './model/types/ContractFormSchema';
 import CustomFormikInputField from '../Formik/Fields/CustomFormikInputField';
 import Button from '../../UI/Buttons/Button';
 import { LoaderSmall } from '../../UI/Loaders/LoaderSmall';
-import { useAppDispatch } from '../../../store/store';
+import { useShowAlert } from '@common/hooks';
 
 interface PerformerTransportAnnexFormProps {
   setIsTransportAnnexFormVisible: (arg: boolean) => void;
@@ -17,7 +16,7 @@ const PerformerTransportAnnexForm = (
   props: PerformerTransportAnnexFormProps,
 ) => {
   const { setIsTransportAnnexFormVisible } = props;
-  const dispatch = useAppDispatch();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const [sendTransportData, { isLoading: isSendAnnexLoading }] =
     useSendTransportAnnexMutation();
 
@@ -37,22 +36,13 @@ const PerformerTransportAnnexForm = (
       if (res !== 'Successfully added annex') {
         throw new Error('Failed to send  transport data');
       } else {
-        dispatch(
-          addNotification({
-            styles: 'SUCCESS',
-            message: 'Данные для доп. соглашения успешно отправлены',
-          }),
-        );
+        showAlertSuccess('Данные для доп. соглашения успешно отправлены');
+
         resetForm();
         setIsTransportAnnexFormVisible(false);
       }
     } catch (error) {
-      dispatch(
-        addNotification({
-          styles: 'ERROR',
-          message: 'Не удалось отправить данные для доп. соглашения',
-        }),
-      );
+      showAlertError('Не удалось отправить данные для доп. соглашения');
     }
   };
 

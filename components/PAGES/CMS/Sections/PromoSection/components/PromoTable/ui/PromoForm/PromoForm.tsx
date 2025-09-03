@@ -85,8 +85,7 @@ const PromoForm: React.FC<PromoFormProps> = ({
   //       throw new Error('Invalid response data');
   //     }
   //   } catch (e) {
-  //     dispatch(
-  //       addNotification({
+  //     showAlert({
   //         message: 'Ошибка загрузки правил акции',
   //         styles: 'ERROR',
   //       })

@@ -1,14 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import * as Yup from 'yup';
-import {
-  setFilteredUsers,
-  setIsUserFiltersApplied,
-} from '../../../../../../../../store/CMS/cmsSlice';
-import { addNotification } from '../../../../../../../../store/Notifications/notificationsSlice';
-import { AppState, useAppDispatch } from '../../../../../../../../store/store';
+import { setFilteredUsers, setIsUserFiltersApplied } from 'store/CMS/cmsSlice';
+
+import { AppState, useAppDispatch } from 'store/store';
 import FilterForm from '../../../../../Shared/FilterForm/ui/FilterForm';
 import { useFilterUserssMutation } from '../api/UsersFilterApi';
+import { useShowAlert } from '@common/hooks';
 
 interface Props {
   page: number;
@@ -17,6 +15,7 @@ interface Props {
 
 function UsersFilter({ page, rowsPerPage }: Props) {
   const dispatch = useAppDispatch();
+  const { showAlertError } = useShowAlert();
   const [triggerFilter] = useFilterUserssMutation();
 
   const cmsState = useSelector((state: AppState) => state.CMS);
@@ -66,13 +65,8 @@ function UsersFilter({ page, rowsPerPage }: Props) {
         const result = await triggerFilter(filterParams).unwrap();
         dispatch(setFilteredUsers(result));
         dispatch(setIsUserFiltersApplied(true));
-      } catch (err) {
-        dispatch(
-          addNotification({
-            message: 'Не удалось отфильтровать исполнителей',
-            styles: 'ERROR',
-          }),
-        );
+      } catch {
+        showAlertError('Не удалось отфильтровать исполнителей');
       }
     },
     [dispatch, page, rowsPerPage, triggerFilter],

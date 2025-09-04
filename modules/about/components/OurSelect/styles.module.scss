@@ -1,20 +1,12 @@
 @use 'styles/variables' as vars;
 
-.selectUsTitle {
-  margin-block-end: 24px;
-  font-size: 32px;
-  font-weight: 700;
+.ourSelectShell {
   color: var(--clr-blue);
-
-  @media screen and (min-width: vars.$md) {
-    font-size: 52px;
-    margin-block-end: 40px;
-  }
+  text-wrap: balance;
 }
 
-.selectUsList {
+.ourSelectList {
   font-size: 18px;
-  text-wrap: balance;
 
   li + li {
     margin-block-start: 20px;
@@ -32,7 +24,7 @@
     place-items: center start;
     padding-inline: 24px;
     padding-block: 20px;
-    border-radius: 40px;
+    border-radius: 30px;
     background-repeat: no-repeat;
     background-position-x: right;
 
@@ -42,29 +34,27 @@
       block-size: 55px;
       background-color: var(--clr-white);
       border-radius: 100%;
-      background-image: url('/assets/about/checked.svg');
+      background-image: url('/assets/svg/checked.svg');
       background-repeat: no-repeat;
       background-position: center center;
     }
 
     &:nth-child(3n + 1) {
-      color: var(--clr-blue);
       background-color: var(--clr-violet);
-      background-image: url('/assets/about/loop_mobile.svg');
+      background-image: url('/assets/about/common/loop_mobile.svg');
       background-position-y: top;
     }
 
     &:nth-child(3n + 2) {
-      color: var(--clr-blue);
       background-color: var(--clr-green);
-      background-image: url('/assets/about/alfa_mobile.svg');
+      background-image: url('/assets/about/common/alfa_mobile.svg');
       background-position-y: top;
     }
 
     &:nth-child(3n + 3) {
       color: var(--clr-white);
       background-color: var(--clr-blue);
-      background-image: url('/assets/about/tape_mobile.svg');
+      background-image: url('/assets/about/common/tape_mobile.svg');
       background-position-y: bottom;
     }
 
@@ -74,22 +64,22 @@
       column-gap: 70px;
 
       &:nth-child(3n + 1) {
-        background-image: url('/assets/about/loop.svg');
+        background-image: url('/assets/about/common/loop.svg');
       }
 
       &:nth-child(3n + 2) {
-        background-image: url('/assets/about/alfa.svg');
+        background-image: url('/assets/about/common/alfa.svg');
       }
 
       &:nth-child(3n + 3) {
-        background-image: url('/assets/about/tape.svg');
+        background-image: url('/assets/about/common/tape.svg');
       }
 
       &::before {
         content: '';
         inline-size: 170px;
         block-size: 170px;
-        background-size: 70px;
+        background-size: 80px;
       }
     }
   }

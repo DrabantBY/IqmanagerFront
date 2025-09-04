@@ -1,58 +1,37 @@
 @use 'styles/variables' as vars;
 
-.ourEventsTitle {
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1;
-  margin-block-end: 24px;
+.ourEventsShell {
   color: var(--clr-blue);
-
-  @media screen and (min-width: vars.$md) {
-    font-size: 52px;
-    margin-block-end: 40px;
-  }
+  text-wrap: balance;
 }
 
 .ourEventsList {
   display: grid;
   gap: 18px;
-  text-wrap: balance;
   font-size: 28px;
   line-height: 1;
   font-weight: 700;
 
   & > li {
     min-block-size: 180px;
-    padding-block: 24px;
-    padding-inline: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    border-radius: 40px;
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: cover;
+
+    figure {
+      block-size: 100%;
+    }
+
+    &:nth-child(even) {
+      padding-block: 28px;
+      padding-inline: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-radius: 30px;
+    }
 
     & > span {
       font-size: 18px;
       font-weight: initial;
       line-height: 1.5;
-    }
-
-    &:nth-child(6n + 1) {
-      background-image: url('/assets/about/event_bg_mob1.jpg');
-    }
-
-    &:nth-child(6n + 3) {
-      background-image: url('/assets/about/event_bg_mob2.jpg');
-    }
-
-    &:nth-child(6n + 5) {
-      background-image: url('/assets/about/event_bg_mob3.jpg');
-    }
-
-    &:nth-child(6n + 7) {
-      background-image: url('/assets/about/event_bg_mob4.jpg');
     }
 
     &:nth-child(6n + 2) {
@@ -61,12 +40,10 @@
     }
 
     &:nth-child(6n + 4) {
-      color: var(--clr-blue);
       background-color: var(--clr-green);
     }
 
     &:nth-child(6n + 6) {
-      color: var(--clr-blue);
       background-color: var(--clr-violet);
     }
   }
@@ -76,37 +53,22 @@
     grid-auto-flow: dense;
     gap: 20px;
 
-    & > li {
-      &:nth-child(6n + 1) {
-        background-image: url('/assets/about/event_bg1.jpg');
-      }
-
-      &:nth-child(6n + 3) {
-        background-image: url('/assets/about/event_bg2.jpg');
-      }
-
-      &:nth-child(6n + 5) {
-        background-image: url('/assets/about/event_bg3.jpg');
-      }
-
-      &:nth-child(6n + 7) {
-        background-image: url('/assets/about/event_bg4.jpg');
-      }
-
-      &:nth-child(4n + 1) {
-        grid-column: -2 / -1;
-      }
+    & > li:nth-child(4n + 1) {
+      grid-column: -2 / -1;
     }
 
     @media screen and (min-width: vars.$lg) {
-      font-size: 52px;
+      font-size: 48px;
 
       & > li {
         min-block-size: 340px;
-        padding-inline: 80px;
-        padding-block-start: 50px;
-        padding-block-end: 0;
-        gap: 28px;
+
+        &:nth-child(even) {
+          padding-inline: 80px;
+          padding-block-start: 50px;
+          padding-block-end: 0;
+          gap: 28px;
+        }
 
         & > span {
           font-size: 32px;

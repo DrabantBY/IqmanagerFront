@@ -1,0 +1,17 @@
+@use 'styles/variables' as vars;
+
+.aboutBlock {
+  padding-inline: 28px;
+  padding-block: 28px;
+  border-radius: 30px;
+  color: var(--clr-blue);
+  background-color: var(--clr-dark);
+  background-image: url('/assets/about/common/bg_vertical_loop.svg');
+  background-repeat: no-repeat;
+  background-position: right bottom;
+
+  @media screen and (min-width: vars.$md) {
+    padding-inline: 80px;
+    padding-block: 60px;
+  }
+}

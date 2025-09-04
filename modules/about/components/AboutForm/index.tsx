@@ -3,54 +3,59 @@ import { AboutImage } from '@about/components';
 import styles from './styles.module.scss';
 
 type AboutFormProps = {
+  id: string;
   title: string;
   srcImage: string;
   submitLabel: string;
 };
 
-export const AboutForm = ({ title, srcImage, submitLabel }: AboutFormProps) => {
+export const AboutForm = ({
+  id,
+  title,
+  srcImage,
+  submitLabel,
+}: AboutFormProps) => {
   return (
-    <div className={`${styles.aboutFormShell} __container`}>
-      <AboutImage srcImage={srcImage} />
+    <section id={id} className={styles.aboutFormShell}>
+      <div className="__container">
+        <AboutImage srcImage={srcImage} />
 
-      <div className={styles.aboutFormContainer}>
-        <h2 className={styles.aboutFormTitle}>{title}</h2>
-        <form className={styles.aboutFormBody}>
-          <label>
-            <input
-              className={styles.aboutFormInput}
-              type="text"
-              inputMode="text"
-              name="name"
-              placeholder="Имя"
-            />
-          </label>
+        <div className={styles.aboutFormContainer}>
+          <h2 className="aboutPageTitle">{title}</h2>
+          <form className={styles.aboutFormBody}>
+            <label className={styles.aboutFormField}>
+              <input
+                type="text"
+                inputMode="text"
+                name="name"
+                placeholder="Имя"
+              />
+            </label>
 
-          <label>
-            <input
-              className={styles.aboutFormInput}
-              type="email"
-              inputMode="email"
-              name="email"
-              placeholder="Email"
-            />
-          </label>
+            <label className={styles.aboutFormField}>
+              <input
+                type="email"
+                inputMode="email"
+                name="email"
+                placeholder="Email"
+              />
+            </label>
 
-          <label>
-            <input
-              className={styles.aboutFormInput}
-              type="text"
-              inputMode="text"
-              name="description"
-              placeholder="Описание"
-            />
-          </label>
+            <label className={styles.aboutFormField}>
+              <input
+                type="text"
+                inputMode="text"
+                name="comment"
+                placeholder="Комментарий"
+              />
+            </label>
 
-          <button className={styles.aboutFormSubmit} type="submit">
-            {submitLabel}
-          </button>
-        </form>
+            <button className="aboutPageLink" type="submit">
+              {submitLabel}
+            </button>
+          </form>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };

@@ -2,13 +2,25 @@
 
 .forClientsShell {
   display: grid;
-  row-gap: 18px;
   font-size: 18px;
   text-wrap: pretty;
+  color: var(--clr-blue);
+
+  & > figure {
+    block-size: 500px;
+  }
 
   @media screen and (min-width: vars.$sm) {
     grid-template-columns: 2fr 3fr;
-    gap: 20px;
+    column-gap: 20px;
+
+    & > h2 {
+      grid-column: 1 / -1;
+    }
+
+    & > figure {
+      block-size: initial;
+    }
 
     @media screen and (min-width: vars.$xl) {
       grid-template-columns: 490px 1fr;
@@ -16,35 +28,15 @@
   }
 }
 
-.forClientsTitle {
-  margin-block-end: 8px;
-  font-weight: bold;
-  line-height: 1;
-  font-size: 32px;
-  color: var(--clr-blue);
-
-  @media screen and (min-width: vars.$sm) {
-    margin-block-end: 20px;
-    grid-column: 1 / -1;
-
-    @media screen and (min-width: vars.$md) {
-      font-size: 52px;
-    }
-  }
-}
-
 .forClientsList {
   counter-reset: item;
 
-  li + li {
-    margin-block-start: 18px;
-  }
-
   & > li {
+    margin-block-start: 18px;
     counter-increment: item;
     display: grid;
     grid-template-columns: auto 1fr;
-    place-items: center;
+    align-items: center;
     column-gap: 28px;
     padding-inline: 24px;
     padding-block: 24px;
@@ -56,16 +48,17 @@
       color: var(--clr-white);
       background-color: var(--clr-blue);
       background-position: right bottom;
+      background-image: url('/assets/about/common/tape_mobile.svg');
     }
 
     &:nth-child(3n + 2) {
-      color: var(--clr-blue);
       background-color: var(--clr-violet);
+      background-image: url('/assets/about/common/loop_mobile.svg');
     }
 
     &:nth-child(3n + 3) {
-      color: var(--clr-blue);
       background-color: var(--clr-green);
+      background-image: url('/assets/about/common/alfa_mobile.svg');
     }
 
     &::before {
@@ -74,24 +67,30 @@
       line-height: 1;
     }
 
-    @media screen and (min-width: vars.$lg) {
-      padding-inline: 60px;
-      padding-block: 60px;
-
-      &:nth-child(3n + 1) {
-        background-image: url('/assets/about/tape.svg');
+    @media screen and (min-width: vars.$sm) {
+      &:first-child {
+        margin-block-start: initial;
       }
 
-      &:nth-child(3n + 2) {
-        background-image: url('/assets/about/loop.svg');
-      }
+      @media screen and (min-width: vars.$lg) {
+        padding-inline: 60px;
+        padding-block: 60px;
 
-      &:nth-child(3n + 3) {
-        background-image: url('/assets/about/alfa.svg');
-      }
+        &:nth-child(3n + 1) {
+          background-image: url('/assets/about/common/tape.svg');
+        }
 
-      &::before {
-        font-size: 100px;
+        &:nth-child(3n + 2) {
+          background-image: url('/assets/about/common/loop.svg');
+        }
+
+        &:nth-child(3n + 3) {
+          background-image: url('/assets/about/common/alfa.svg');
+        }
+
+        &::before {
+          font-size: 100px;
+        }
       }
     }
   }

@@ -1,53 +1,68 @@
 import Head from 'next/head';
 
 import {
+  OurNavigation,
   VideoResume,
   OurProject,
   ForClients,
   OurMission,
-  OurHistory,
   OurPartner,
-  SelectUs,
+  OurSelect,
   OurPrinciples,
   AboutForm,
-  OurTrust,
   OurEvents,
+  AboutAction,
+  AboutBlock,
+  OurHolidays,
 } from '@about/components';
 
-const clientSectionData = [
-  {
-    srcImage: '/assets/about/image1.jpg',
-    title: 'Для артистов и подрядчиков',
-    list: [
-      'Создайте профиль, загрузите портфолио, укажите даты доступности.',
-      'Получайте заказы, работайте с гарантией оплаты.',
-      'Повышайте рейтинг и привлекайте больше клиентов.',
-    ],
-  },
-  {
-    srcImage: '/assets/about/image2.jpg',
-    title: 'Для заказчиков',
-    list: [
-      'Создайте профиль, загрузите портфолио, укажите даты доступности.',
-      'Получайте заказы, работайте с гарантией оплаты',
-      'Повышайте рейтинг и привлекайте больше клиентов.',
-    ],
-  },
-];
+const artistSectionData = {
+  id: 'forArtists',
+  srcImage: '/assets/about/artist.jpg',
+  title: 'Для артистов и подрядчиков',
+  list: [
+    'Регистрируйтесь как исполнитель в личном кабинете',
+    'Заполни данные и оформите договор',
+    'Опубликуйте своё объявление и принимайте заказы',
+  ],
+};
 
-const aboutFormData = [
-  {
-    title: 'Хотите увеличить продажи с помощью IQ Manager?',
-    srcImage: '/assets/about/sales.jpg',
-    submitLabel: 'обсудить проект',
-  },
+const aboutActionRegistration = {
+  title: 'Станьте частью нашей сцены — зарегистрируйтесь как артист!',
+  label: 'зарегистрироваться',
+  link: '/categories',
+};
 
-  {
-    title: 'Хотите праздник, который запомнится надолго?',
-    srcImage: '/assets/about/holiday.jpg',
-    submitLabel: 'обсудить праздник',
-  },
-];
+const clientSectionData = {
+  id: 'forCustomers',
+  srcImage: '/assets/about/client.jpg',
+  title: 'Для заказчиков',
+  list: [
+    'Выбирайте подходящих исполнителей всего в пару кликов',
+    'Бронируйте и оплачивайте удобным способом онлайн',
+    'Получайте «праздник под ключ» без лишних хлопот',
+  ],
+};
+
+const aboutActionCategories = {
+  title: 'Музыканты, ведущие, площадки — всё в одном каталоге',
+  label: 'смотреть каталог',
+  link: '/categories',
+};
+
+const boostSalesForm = {
+  id: 'boostSales',
+  title: 'Хотите увеличить продажи с помощью IQ Manager?',
+  srcImage: '/assets/about/sales.jpg',
+  submitLabel: 'обсудить проект',
+};
+
+const orderEventForm = {
+  id: 'orderEvent',
+  title: 'Хотите праздник, который запомнится надолго?',
+  srcImage: '/assets/about/holiday.jpg',
+  submitLabel: 'обсудить праздник',
+};
 
 const AboutPage = () => {
   return (
@@ -62,24 +77,21 @@ const AboutPage = () => {
         />
       </Head>
       <VideoResume />
+      <OurNavigation />
       <OurProject />
-
-      {clientSectionData.map((item, i) => (
-        <ForClients key={i} {...item} />
-      ))}
-
-      {aboutFormData.map((item, i) => (
-        <AboutForm key={i} {...item} />
-      ))}
-
+      <ForClients {...artistSectionData} />
+      <AboutAction {...aboutActionRegistration} />
+      <ForClients {...clientSectionData} />
+      <AboutAction {...aboutActionCategories} />
       <OurMission />
-      <OurHistory />
       <OurPartner />
-      <SelectUs />
+      <OurSelect />
       <OurPrinciples />
-      <OurTrust />
-
+      <AboutBlock />
+      <AboutForm {...boostSalesForm} />
+      <OurHolidays />
       <OurEvents />
+      <AboutForm {...orderEventForm} />
     </>
   );
 };

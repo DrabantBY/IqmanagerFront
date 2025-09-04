@@ -3,17 +3,11 @@
 .aboutFigure {
   position: relative;
   inline-size: 100%;
-  border-radius: 40px;
+  border-radius: 30px;
   overflow: hidden;
-  aspect-ratio: 350 / 486;
-
-  @media screen and (min-width: vars.$sm) {
-    aspect-ratio: initial;
-  }
 }
 
 .aboutImage {
-  position: absolute;
   object-fit: cover;
   object-position: center top;
 }

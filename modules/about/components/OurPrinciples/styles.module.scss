@@ -1,16 +1,8 @@
 @use 'styles/variables' as vars;
 
-.ourPrinciplesTitle {
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1;
-  margin-block-end: 24px;
+.ourPrinciplesShell {
   color: var(--clr-blue);
-
-  @media screen and (min-width: vars.$md) {
-    font-size: 52px;
-    margin-block-end: 40px;
-  }
+  text-wrap: balance;
 }
 
 .ourPrinciplesList {
@@ -18,51 +10,41 @@
   gap: 20px;
   font-size: 18px;
   line-height: 1.2;
-  text-wrap: balance;
 
   & > li {
-    min-block-size: 240px;
     padding-inline: 28px;
-    padding-block-start: 24px;
-    border-radius: 40px;
+    padding-block: 28px;
+    border-radius: 30px;
+    background-image: url('/assets/about/common/tape_mobile.svg');
     background-repeat: no-repeat;
-    background-position: center bottom;
-    background-size: 100%;
+    background-position: right bottom;
 
     &:nth-child(3n + 1) {
       color: var(--clr-white);
       background-color: var(--clr-blue);
-      background-image: url('/assets/about/our_principles_bg_1.svg');
     }
 
     &:nth-child(3n + 2) {
-      color: var(--clr-blue);
       background-color: var(--clr-violet);
-      background-image: url('/assets/about/our_principles_bg_2.svg');
+      background-image: url('/assets/about/common/bg_vertical_loop.svg');
     }
 
     &:nth-child(3n + 3) {
-      color: var(--clr-blue);
       background-color: var(--clr-green);
-      background-image: url('/assets/about/our_principles_bg_3.svg');
     }
   }
 
   @media screen and (min-width: vars.$md) {
-    font-size: 26px;
+    grid-template-columns: repeat(3, 1fr);
 
     & > li {
-      padding-block-start: 36px;
+      padding-block: 36px;
       padding-inline: 42px;
     }
 
-    @media screen and (min-width: vars.$xl) {
-      grid-template-columns: repeat(3, 1fr);
+    @media screen and (min-width: vars.$lg) {
+      font-size: 26px;
       line-height: 2;
-
-      & > li {
-        min-block-size: 365px;
-      }
     }
   }
 }

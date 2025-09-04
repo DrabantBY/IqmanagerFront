@@ -1,0 +1,40 @@
+@use 'styles/variables' as vars;
+
+.aboutActionShell {
+  padding-inline: 28px;
+  padding-block: 112px;
+  border-radius: 30px;
+  text-wrap: balance;
+  color: var(--clr-white);
+  background-color: var(--clr-blue);
+  background-image:
+    url('/assets/about/actions/bg_left_top_mobile.svg'),
+    url('/assets/about/actions/bg_left_bot_mobile.svg'),
+    url('/assets/about/actions/bg_right_top_mobile.svg'),
+    url('/assets/about/actions/bg_right_bot_mobile.svg');
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position:
+    left top,
+    left bottom,
+    right top,
+    right bottom;
+
+  & > a {
+    margin-inline: auto;
+  }
+
+  @media screen and (min-width: vars.$md) {
+    padding-inline: 80px;
+    padding-block: 60px;
+    background-image:
+      url('/assets/about/actions/bg_top.svg'),
+      url('/assets/about/actions/bg_bot.svg');
+    background-position:
+      right top,
+      right bottom;
+
+    & > a {
+      margin-inline: initial;
+    }
+  }
+}

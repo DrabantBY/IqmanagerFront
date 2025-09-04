@@ -9,16 +9,19 @@ const list = [
   'Команда профессионалов — SEO-специалисты, маркетологи, копирайтеры и аналитики, которые работают слаженно.',
 ];
 
-export const SelectUs = () => {
+export const OurSelect = () => {
   return (
-    <div className="__container">
-      <h2 className={styles.selectUsTitle}>Почему выбирают нас?</h2>
-
-      <ul className={styles.selectUsList}>
-        {list.map((item, index) => (
-          <li key={index}>{item}</li>
-        ))}
-      </ul>
-    </div>
+    <section id="ourSelect">
+      <div className="__container">
+        <article className={styles.ourSelectShell}>
+          <h2 className="aboutPageTitle">Почему выбирают нас?</h2>
+          <ul className={styles.ourSelectList}>
+            {list.map((item, index) => (
+              <li key={index}>{item}</li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </section>
   );
 };

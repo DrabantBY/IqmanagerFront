@@ -60,6 +60,10 @@
   justify-content: center;
   transform: translate(25%, 125%);
 
+  &:has(+ .alertInfo) {
+    color: var(--clr-white);
+  }
+
   &:hover {
     opacity: 0.6;
   }

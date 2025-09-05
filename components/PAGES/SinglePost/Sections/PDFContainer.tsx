@@ -19,7 +19,6 @@ const PDFContainer = ({ pdfSet }: Props) => {
         `${CLIENT_SERVER_BASE}/api/downloadPdf?key=${path}`,
         {
           method: 'GET',
-          headers: { 'Content-Type': 'application/pdf' },
           credentials: 'include',
         },
       );

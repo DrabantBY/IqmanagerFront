@@ -91,9 +91,6 @@ function PaymentRow({ payment, refetch }: ClientPaymentRowPropsI) {
         `${ADMIN_SERVER_BASE}/api/downloadPdf?key=${payment.payToPerfPDF}`,
         {
           method: 'GET',
-          headers: {
-            'Content-Type': 'application/pdf',
-          },
           credentials: 'include',
         },
       );

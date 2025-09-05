@@ -38,11 +38,18 @@ export const Alert = () => {
   }, [value, callback]);
 
   return value ? (
-    <dialog ref={dialogRef} className={styles.alertDialog}>
-      <button className={styles.alertClose} type="button" onClick={callback}>
+    <dialog ref={dialogRef} className={styles.alertDialog} onClick={callback}>
+      <button className={styles.alertClose} type="button">
         <CloseIcon width={32} height={32} />
       </button>
-      <h2 className={STYLE_LIST[value.type]}>{value.message}</h2>
+      <p
+        className={STYLE_LIST[value.type]}
+        onClick={(e) => {
+          e.stopPropagation();
+        }}
+      >
+        {value.message}
+      </p>
     </dialog>
   ) : null;
 };

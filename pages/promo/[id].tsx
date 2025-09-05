@@ -27,7 +27,6 @@ const PromoPage: React.FC<PromoPageProps> = ({ promo }) => {
         `${CLIENT_SERVER_BASE}/api/downloadPdf?key=${promo.rules}`,
         {
           method: 'GET',
-          headers: { 'Content-Type': 'application/pdf' },
           credentials: 'include',
         },
       );

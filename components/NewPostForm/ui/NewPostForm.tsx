@@ -534,9 +534,6 @@ export const NewPostForm = (props: NewPostFormProps) => {
         `${PERFORMER_SERVER_BASE}/api/downloadPdf?key=${file.path}`,
         {
           method: 'GET',
-          headers: {
-            'Content-Type': 'application/pdf',
-          },
           credentials: 'include',
         },
       );

@@ -258,9 +258,6 @@ const PostEditForm = ({
           `${ADMIN_SERVER_BASE}/api/downloadPdf?key=${key}`,
           {
             method: 'GET',
-            headers: {
-              'Content-Type': 'application/pdf',
-            },
             credentials: 'include',
           },
         );

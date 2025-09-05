@@ -58,9 +58,6 @@ const ShowRequest = () => {
         `${ADMIN_SERVER_BASE}/api/downloadPdf?key=${data.file}`,
         {
           method: 'GET',
-          headers: {
-            'Content-Type': 'application/pdf',
-          },
           credentials: 'include',
         },
       );

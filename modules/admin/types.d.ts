@@ -44,4 +44,13 @@ export namespace AdminTypes {
     serialNumber: number;
     bannerBackgroundImage: string | null;
   };
+
+  type Feedback = {
+    date: string;
+    id: number;
+    postId: number;
+    stars: number;
+    text: null | string;
+    username: string;
+  };
 }

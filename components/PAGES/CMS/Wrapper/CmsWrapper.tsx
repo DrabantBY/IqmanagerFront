@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 
-import { PopularAdminSection, BannerAdminSection } from '@admin/components';
+import {
+  PopularAdminSection,
+  BannerAdminSection,
+  FeedbackAdminSection,
+} from '@admin/components';
 
 import dynamic from 'next/dynamic';
 import CssBaseline from '@mui/material/CssBaseline';
@@ -73,6 +77,7 @@ const Sections = {
   [CmsSectionsEnum.TEMPLATES]: <TemplatesSection />,
   [CmsSectionsEnum.POPULAR]: <PopularAdminSection />,
   [CmsSectionsEnum.BANNERS]: <BannerAdminSection />,
+  [CmsSectionsEnum.FEEDBACK]: <FeedbackAdminSection />,
   [CmsSectionsEnum.MODERATION]: <ModerationSection />,
   [CmsSectionsEnum.REQUESTS]: <RequestsSection />,
   [CmsSectionsEnum.CONTRACTS]: <ContractsSection />,

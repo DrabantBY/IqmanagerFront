@@ -40,7 +40,7 @@ const PromoPage: React.FC<PromoPageProps> = ({ promo }) => {
       const url = window.URL.createObjectURL(res);
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', `rules_to_promo_${promo.id}.pdf`);
+      link.setAttribute('download', `rules_to_promo_${promo.id}`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

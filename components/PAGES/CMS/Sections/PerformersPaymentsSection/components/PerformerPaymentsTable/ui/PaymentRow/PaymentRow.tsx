@@ -100,7 +100,7 @@ function PaymentRow({ payment, refetch }: ClientPaymentRowPropsI) {
         const url = window.URL.createObjectURL(res);
         const link = document.createElement('a');
         link.href = url;
-        link.setAttribute('download', `payment_${payment.transactionId}.pdf`);
+        link.setAttribute('download', `payment_${payment.transactionId}`);
         document.body.appendChild(link);
         link.click();
         link.parentNode?.removeChild(link);

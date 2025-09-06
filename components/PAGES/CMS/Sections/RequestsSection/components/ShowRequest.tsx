@@ -67,7 +67,7 @@ const ShowRequest = () => {
         const url = window.URL.createObjectURL(res);
         const link = document.createElement('a');
         link.href = url;
-        link.setAttribute('download', `file_to_request_${data.id}.pdf`);
+        link.setAttribute('download', `file_to_request_${data.id}`);
         document.body.appendChild(link);
         link.click();
         link.parentNode?.removeChild(link);

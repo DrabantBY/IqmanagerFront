@@ -29,7 +29,7 @@ const PDFContainer = ({ pdfSet }: Props) => {
       const url = window.URL.createObjectURL(res);
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', `document_${name}.pdf`);
+      link.setAttribute('download', `document_${name}`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

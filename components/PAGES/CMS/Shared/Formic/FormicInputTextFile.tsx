@@ -38,7 +38,7 @@ const FormicInputTextFile = forwardRef<
     <Box>
       <input
         type="file"
-        accept=".pdf"
+        accept=".pdf,.doc,.docx,.rtf,.xls,.xlsx,.ppt,.pptx,.odt,.odp"
         id={name}
         onChange={handleFileChange}
         multiple={multiple}

@@ -4,15 +4,15 @@ import { CategoriesApiService } from './CategoriesApiService';
 export class CategoriesService {
   static loadCategoriesPageData() {
     return Promise.all([
-      CategoriesApiService.getMenu(),
-      CategoriesApiService.getPopular(),
+      CategoriesApiService.getList(),
+      CategoriesApiService.getPopularPosts(),
     ]);
   }
 
   static loadSubcategoriesPageData(id: number | string) {
     return Promise.all([
-      CategoriesApiService.getMenu(),
-      CategoriesApiService.getSubmenu(id),
+      CategoriesApiService.getList(),
+      CategoriesApiService.getSublist(id),
       BreadcrumbsService.fetchList(id),
     ]);
   }

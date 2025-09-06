@@ -67,8 +67,6 @@ export const FeedbackAdminForm = memo(
               fullWidth
               size="small"
               variant="outlined"
-              // focused={!initialValues?.id}
-              // slotProps={{ input: { readOnly: Boolean(initialValues?.id) } }}
             />
 
             <TextField

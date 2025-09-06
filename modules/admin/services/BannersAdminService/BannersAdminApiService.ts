@@ -1,26 +1,23 @@
 import type { AdminTypes } from '@admin/types';
-import { ADMIN_SERVER_BASE } from 'consts/url';
+
+import { API } from '@common/const';
+import { ApiService } from '@common/services';
 
 export class BannersAdminApiService {
-  static async getAllBanners() {
-    const response = await fetch(`${ADMIN_SERVER_BASE}/api/getAllBanners`, {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
+  static async fetchBanners() {
+    const response = await ApiService.get(API.ADMIN.BANNERS.LIST(), {
+      credentials: true,
     });
+
     return (await response.json()) as AdminTypes.Banner[];
   }
 
-  static async addBanner(body: Partial<AdminTypes.Banner>) {
-    const response = await fetch(`${ADMIN_SERVER_BASE}/api/addBanner`, {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
-      method: 'POST',
+  static async insertBanner(body: Partial<AdminTypes.Banner>) {
+    const response = await ApiService.post(API.ADMIN.BANNERS.INSERT(), {
+      credentials: true,
       body: JSON.stringify(body),
     });
+
     return (await response.json()) as AdminTypes.Banner;
   }
 
@@ -28,46 +25,30 @@ export class BannersAdminApiService {
     id: string | number,
     body: Partial<AdminTypes.Banner>,
   ) {
-    const response = await fetch(
-      `${ADMIN_SERVER_BASE}/api/updateBanner/${id}`,
-      {
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        method: 'PUT',
-        credentials: 'include',
-        body: JSON.stringify(body),
-      },
-    );
+    const response = await ApiService.put(API.ADMIN.BANNERS.UPSERT(id), {
+      credentials: true,
+      body: JSON.stringify(body),
+    });
 
     return (await response.json()) as AdminTypes.Banner;
   }
 
   static async deleteBanner(id: string | number) {
-    await fetch(`${ADMIN_SERVER_BASE}/api/deleteBanner/${id}`, {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
-      method: 'DELETE',
+    await ApiService.delete(API.ADMIN.BANNERS.DELETE(id), {
+      credentials: true,
     });
   }
 
-  static async addImage(id: string | number, body: FormData) {
-    await fetch(`${ADMIN_SERVER_BASE}/api/addImageToBanner/${id}`, {
-      method: 'POST',
-      credentials: 'include',
+  static async upsertImage(id: string | number, body: FormData) {
+    await ApiService.post(API.ADMIN.BANNERS.UPSERT_IMG(id), {
+      credentials: true,
       body,
     });
   }
 
   static async deleteImage(id: string | number) {
-    await fetch(`${ADMIN_SERVER_BASE}/api/deleteImageFromBanner/${id}`, {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      method: 'DELETE',
-      credentials: 'include',
+    await ApiService.delete(API.ADMIN.BANNERS.DELETE_IMG(id), {
+      credentials: true,
     });
   }
 }

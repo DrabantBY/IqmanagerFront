@@ -1,26 +1,28 @@
 import type { PostsType } from '@posts/types';
 
-import { CLIENT_SERVER_BASE } from 'consts/url';
-
-import { QUANTITY, CITY, COUNTRY, REGION } from '@common/const';
+import {
+  DEFAULT_QUANTITY,
+  DEFAULT_PAGE,
+  CITY,
+  COUNTRY,
+  REGION,
+  API,
+} from '@common/const';
+import { ApiService } from '@common/services';
 
 export class PostsApiService {
   static async getPosts(
-    params: PostsType.QueryParams,
+    queries: PostsType.QueryParams,
   ): Promise<PostsType.List> {
-    const queryParams = { ...params };
+    const params = { ...queries };
 
-    queryParams.p ??= '0';
-    queryParams.q ??= `${QUANTITY}`;
-    queryParams.c ??= COUNTRY;
-    queryParams.r ??= REGION;
-    queryParams.city ??= CITY;
+    params.p ??= DEFAULT_PAGE;
+    params.q ??= DEFAULT_QUANTITY;
+    params.c ??= COUNTRY;
+    params.r ??= REGION;
+    params.city ??= CITY;
 
-    const searchParams = new URLSearchParams(queryParams);
-
-    const response = await fetch(
-      `${CLIENT_SERVER_BASE}/api/posts?${searchParams}`,
-    );
+    const response = await ApiService.get(API.CLIENT.POSTS.LIST(), { params });
 
     return await response.json();
   }

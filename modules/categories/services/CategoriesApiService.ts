@@ -1,20 +1,21 @@
 import type { CategoriesType } from '@categories/types';
 
-import { CLIENT_SERVER_BASE } from 'consts/url';
+import { API } from '@common/const';
+import { ApiService } from '@common/services';
 
 export class CategoriesApiService {
-  static async getMenu() {
-    const response = await fetch(`${CLIENT_SERVER_BASE}/api/`);
+  static async getList() {
+    const response = await ApiService.get(API.CLIENT.CATEGORY.LIST());
     return (await response.json()) as CategoriesType.Menu[];
   }
 
-  static async getSubmenu(id: number | string) {
-    const response = await fetch(`${CLIENT_SERVER_BASE}/api/category/${id}`);
+  static async getSublist(id: number | string) {
+    const response = await ApiService.get(API.CLIENT.CATEGORY.SUBLIST(id));
     return (await response.json()) as CategoriesType.Menu[];
   }
 
-  static async getPopular() {
-    const response = await fetch(`${CLIENT_SERVER_BASE}/api/popularPosts`);
+  static async getPopularPosts() {
+    const response = await ApiService.get(API.CLIENT.POSTS.POPULAR());
     return (await response.json()) as CategoriesType.PopularPost[];
   }
 }

@@ -12,10 +12,10 @@ export const useFeedbackAdminState = () => {
   const { showAlertSuccess, showAlertError } = useShowAlert();
 
   useEffect(() => {
-    FeedbackAdminService.getList().then(setState).catch(console.error);
+    FeedbackAdminService.loadList().then(setState).catch(console.error);
   }, []);
 
-  const addRow = useCallback(
+  const insertRow = useCallback(
     async (e: FormEvent<HTMLFormElement>) => {
       e.preventDefault();
 
@@ -23,7 +23,7 @@ export const useFeedbackAdminState = () => {
       formData.set('date', new Date().toISOString());
 
       try {
-        const row = await FeedbackAdminService.addOne(
+        const row = await FeedbackAdminService.insertOne(
           Object.fromEntries(
             formData.entries(),
           ) as Partial<AdminTypes.Feedback>,
@@ -77,5 +77,5 @@ export const useFeedbackAdminState = () => {
     [showAlertSuccess, showAlertError, ALERT_MESSAGES],
   );
 
-  return { state, addRow, upsertRow, deleteRow };
+  return { state, insertRow, upsertRow, deleteRow };
 };

@@ -7,7 +7,7 @@ export class AuthService {
     isReset: boolean,
   ): Promise<Response> {
     return isReset
-      ? AuthApiService.getSmsResetCode(phone, isPerformer)
-      : AuthApiService.getSmsSignCode(phone, isPerformer);
+      ? AuthApiService.resetSmsCode(phone, isPerformer)
+      : AuthApiService.querySmsCode(phone, isPerformer);
   }
 }

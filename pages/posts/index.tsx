@@ -4,7 +4,7 @@ import type { PostsType } from '@posts/types';
 
 import Head from 'next/head';
 
-import { QUANTITY } from '@common/const';
+import { DEFAULT_QUANTITY } from '@common/const';
 import { Breadcrumbs } from '@common/ui';
 import { useResizeObserver } from '@common/hooks';
 
@@ -75,7 +75,7 @@ const PostsPage = ({
 
             <PostsList list={list} />
             <Pagination
-              length={Math.ceil(list.totalCount / QUANTITY)}
+              length={Math.ceil(list.totalCount / Number(DEFAULT_QUANTITY))}
               query={query}
               pathname="/posts"
             />

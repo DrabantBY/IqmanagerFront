@@ -12,17 +12,17 @@ export const usePopularAdminState = () => {
   const { showAlertSuccess, showAlertError } = useShowAlert();
 
   useEffect(() => {
-    PopularAdminService.getList().then(setState).catch(console.error);
+    PopularAdminService.loadList().then(setState).catch(console.error);
   }, []);
 
-  const addRow = useCallback(
+  const insertRow = useCallback(
     async (e: FormEvent<HTMLFormElement>) => {
       e.preventDefault();
 
       const formData = new FormData(e.currentTarget);
 
       try {
-        const row = await PopularAdminService.addOne(
+        const row = await PopularAdminService.insertOne(
           Object.fromEntries(formData.entries()) as AdminTypes.PopularPostBody,
         );
 
@@ -65,5 +65,5 @@ export const usePopularAdminState = () => {
     [showAlertSuccess, showAlertError, ALERT_MESSAGES],
   );
 
-  return { state, addRow, upsertRow, deleteRow };
+  return { state, insertRow, upsertRow, deleteRow };
 };

@@ -13,10 +13,10 @@ export const useBannerAdminState = () => {
   const [state, setState] = useState<AdminTypes.Banner[]>([]);
 
   useEffect(() => {
-    BannersAdminService.getList().then(setState).catch(console.error);
+    BannersAdminService.loadList().then(setState).catch(console.error);
   }, []);
 
-  const addRow = useCallback(
+  const insertRow = useCallback(
     async (e: FormEvent<HTMLFormElement>) => {
       e.preventDefault();
 
@@ -30,7 +30,7 @@ export const useBannerAdminState = () => {
       body.linkPresence = !!body.linkPresence;
 
       try {
-        const row = await BannersAdminService.addOne(body);
+        const row = await BannersAdminService.insertOne(body);
 
         setState((prevState) => [row, ...prevState]);
 
@@ -83,7 +83,7 @@ export const useBannerAdminState = () => {
     [showAlertSuccess, showAlertError, ALERT_MESSAGES],
   );
 
-  const changeImage = useCallback(
+  const upsertImage = useCallback(
     async (e: ChangeEvent<HTMLInputElement>, id: string | number) => {
       if (!e.target.files || e.target.files.length === 0) {
         showAlertInfo('Данные не выбраны');
@@ -93,7 +93,7 @@ export const useBannerAdminState = () => {
       formData.set('image', e.target.files![0]);
 
       try {
-        await BannersAdminService.addImage(id, formData);
+        await BannersAdminService.upsertImage(id, formData);
 
         const { name } = e.target.files![0];
 
@@ -130,5 +130,5 @@ export const useBannerAdminState = () => {
     [showAlertSuccess, showAlertError, ALERT_MESSAGES],
   );
 
-  return { state, addRow, upsertRow, deleteRow, changeImage, deleteImage };
+  return { state, insertRow, upsertRow, deleteRow, upsertImage, deleteImage };
 };

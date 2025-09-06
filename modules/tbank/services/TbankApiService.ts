@@ -1,4 +1,5 @@
-import { CLIENT_SERVER_BASE } from 'consts/url';
+import { API } from '@common/const';
+import { ApiService } from '@common/services';
 
 type PaymentDataType = {
   paymentId: string;
@@ -6,14 +7,13 @@ type PaymentDataType = {
 };
 
 export class TbankApiService {
-  static async initPayment(orderId: string | number) {
-    const response = await fetch(
-      `${CLIENT_SERVER_BASE}/api/tbank/init?orderId=${orderId}`,
-      {
-        method: 'POST',
-        credentials: 'include',
-      },
-    );
+  static async initPayment(id: string | number) {
+    const params = { orderId: `${id}` };
+
+    const response = await ApiService.post(API.CLIENT.TBANK.INIT(), {
+      params,
+      credentials: true,
+    });
 
     return (await response.json()) as PaymentDataType;
   }

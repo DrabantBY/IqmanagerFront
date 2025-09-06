@@ -1,21 +1,30 @@
-import { CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from 'consts/url';
+import { API } from '@common/const';
+import { ApiService } from '@common/services';
 
 export class AuthApiService {
-  static getSmsSignCode(
+  static querySmsCode(
     phone: string | number,
     isPerformer: boolean,
   ): Promise<Response> {
-    const baseUrl = isPerformer ? PERFORMER_SERVER_BASE : CLIENT_SERVER_BASE;
+    const url = isPerformer
+      ? API.PERFORMER.AUTH.QUERY_CODE()
+      : API.CLIENT.AUTH.QUERY_CODE();
 
-    return fetch(`${baseUrl}/api/getCode?p=${phone}`);
+    const params = { p: `${phone}` };
+
+    return ApiService.get(url, { params, credentials: isPerformer });
   }
 
-  static getSmsResetCode(
+  static resetSmsCode(
     phone: string | number,
     isPerformer: boolean,
   ): Promise<Response> {
-    const baseUrl = isPerformer ? PERFORMER_SERVER_BASE : CLIENT_SERVER_BASE;
+    const url = isPerformer
+      ? API.PERFORMER.AUTH.RESET_CODE()
+      : API.CLIENT.AUTH.RESET_CODE();
 
-    return fetch(`${baseUrl}/api/pswdResetCode?p=${phone}`);
+    const params = { p: `${phone}` };
+
+    return ApiService.get(url, { params, credentials: isPerformer });
   }
 }

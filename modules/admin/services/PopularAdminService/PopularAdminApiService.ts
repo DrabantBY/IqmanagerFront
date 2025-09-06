@@ -1,49 +1,35 @@
 import type { AdminTypes } from '@admin/types';
-import { ADMIN_SERVER_BASE } from 'consts/url';
+
+import { API } from '@common/const';
+import { ApiService } from '@common/services';
 
 export class PopularAdminApiService {
-  static #baseUrl = `${ADMIN_SERVER_BASE}/api/customPopular`;
-
-  static async getPosts() {
-    const response = await fetch(this.#baseUrl, {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
+  static async fetchPosts() {
+    const response = await ApiService.get(API.ADMIN.POPULAR.LIST(), {
+      credentials: true,
     });
     return (await response.json()) as AdminTypes.PopularPost[];
   }
 
-  static async addPost(body: AdminTypes.PopularPostBody) {
-    const response = await fetch(this.#baseUrl, {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
-      method: 'POST',
+  static async insertPost(body: AdminTypes.PopularPostBody) {
+    const response = await ApiService.post(API.ADMIN.POPULAR.INSERT(), {
+      credentials: true,
       body: JSON.stringify(body),
     });
+
     return (await response.json()) as AdminTypes.PopularPost;
   }
 
   static async upsertPost(body: AdminTypes.PopularPostBody) {
-    await fetch(this.#baseUrl, {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      method: 'PUT',
-      credentials: 'include',
+    await ApiService.put(API.ADMIN.POPULAR.UPSERT(), {
+      credentials: true,
       body: JSON.stringify(body),
     });
   }
 
   static async deletePost(id: string | number) {
-    await fetch(`${this.#baseUrl}/${id}`, {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
-      method: 'DELETE',
+    await ApiService.delete(API.ADMIN.POPULAR.DELETE(id), {
+      credentials: true,
     });
   }
 }

@@ -13,7 +13,7 @@ import { usePopularAdminState } from './usePopularAdminState';
 import { POPULAR_COLS_DICTIONARY } from './popularCols';
 
 export const PopularAdminSection = () => {
-  const { state, addRow, upsertRow, deleteRow } = usePopularAdminState();
+  const { state, insertRow, upsertRow, deleteRow } = usePopularAdminState();
 
   return (
     <>
@@ -24,7 +24,7 @@ export const PopularAdminSection = () => {
         {(closeDialog) => (
           <PopularAdminForm
             submitLabel="Добавить"
-            submitForm={addRow}
+            submitForm={insertRow}
             closeDialog={closeDialog}
           />
         )}

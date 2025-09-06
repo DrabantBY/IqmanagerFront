@@ -267,7 +267,7 @@ const PostEditForm = ({
           const url = window.URL.createObjectURL(res);
           const link = document.createElement('a');
           link.href = url;
-          link.setAttribute('download', `file_${key}.pdf`);
+          link.setAttribute('download', `file_${key}`);
           document.body.appendChild(link);
           link.click();
           link.parentNode?.removeChild(link);

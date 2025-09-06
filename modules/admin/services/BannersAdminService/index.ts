@@ -1,13 +1,14 @@
 import type { AdminTypes } from '@admin/types';
+
 import { BannersAdminApiService } from './BannersAdminApiService';
 
 export class BannersAdminService {
-  static getList() {
-    return BannersAdminApiService.getAllBanners();
+  static loadList() {
+    return BannersAdminApiService.fetchBanners();
   }
 
-  static addOne(body: Partial<AdminTypes.Banner>) {
-    return BannersAdminApiService.addBanner(body);
+  static insertOne(body: Partial<AdminTypes.Banner>) {
+    return BannersAdminApiService.insertBanner(body);
   }
 
   static upsertOne(id: string | number, body: Partial<AdminTypes.Banner>) {
@@ -18,8 +19,8 @@ export class BannersAdminService {
     return BannersAdminApiService.deleteBanner(id);
   }
 
-  static addImage(id: string | number, body: FormData) {
-    return BannersAdminApiService.addImage(id, body);
+  static upsertImage(id: string | number, body: FormData) {
+    return BannersAdminApiService.upsertImage(id, body);
   }
 
   static deleteImage(id: string | number) {

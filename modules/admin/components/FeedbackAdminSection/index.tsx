@@ -13,7 +13,7 @@ import { FeedbackAdminForm } from './FeedbackAdminForm';
 import { useFeedbackAdminState } from './useFeedbackAdminState';
 
 export const FeedbackAdminSection = () => {
-  const { state, addRow, upsertRow, deleteRow } = useFeedbackAdminState();
+  const { state, insertRow, upsertRow, deleteRow } = useFeedbackAdminState();
 
   return (
     <>
@@ -24,7 +24,7 @@ export const FeedbackAdminSection = () => {
         {(closeDialog) => (
           <FeedbackAdminForm
             submitLabel="Добавить"
-            submitForm={addRow}
+            submitForm={insertRow}
             closeDialog={closeDialog}
           />
         )}

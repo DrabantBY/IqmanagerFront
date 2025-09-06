@@ -13,7 +13,7 @@ import { BANNER_COLS_DICTIONARY } from './bannerCols';
 import { BannerAdminForm } from './BannerAdminForm';
 
 export const BannerAdminSection = () => {
-  const { state, addRow, upsertRow, deleteRow, changeImage, deleteImage } =
+  const { state, insertRow, upsertRow, deleteRow, upsertImage, deleteImage } =
     useBannerAdminState();
 
   return (
@@ -25,7 +25,7 @@ export const BannerAdminSection = () => {
         {(closeDialog) => (
           <BannerAdminForm
             submitLabel="Добавить"
-            submitForm={addRow}
+            submitForm={insertRow}
             closeDialog={closeDialog}
           />
         )}
@@ -42,7 +42,7 @@ export const BannerAdminSection = () => {
               <>
                 <ImageButton
                   onChange={(e) => {
-                    changeImage(e, id);
+                    upsertImage(e, id);
                   }}
                 />
 

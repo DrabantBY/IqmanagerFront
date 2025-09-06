@@ -542,7 +542,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
         const url = window.URL.createObjectURL(res);
         const link = document.createElement('a');
         link.href = url;
-        link.setAttribute('download', `file_${file.id}.pdf`);
+        link.setAttribute('download', `file_${file.id}`);
         document.body.appendChild(link);
         link.click();
         link.parentNode?.removeChild(link);

@@ -1,38 +1,29 @@
 import type { AdminTypes } from '@admin/types';
-import { ADMIN_SERVER_BASE } from 'consts/url';
+
+import { API } from '@common/const';
+import { ApiService } from '@common/services';
 
 export class FeedbackAdminApiService {
-  static #baseUrl = `${ADMIN_SERVER_BASE}/api/feedback`;
-
-  static async getFeedback() {
-    const response = await fetch(this.#baseUrl, {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
+  static async fetchFeedback() {
+    const response = await ApiService.get(API.ADMIN.FEEDBACK.LIST(), {
+      credentials: true,
     });
+
     return (await response.json()) as AdminTypes.Feedback[];
   }
 
-  static async addFeedback(body: Partial<AdminTypes.Feedback>) {
-    const response = await fetch(this.#baseUrl, {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
-      method: 'POST',
+  static async insertFeedback(body: Partial<AdminTypes.Feedback>) {
+    const response = await ApiService.post(API.ADMIN.FEEDBACK.INSERT(), {
+      credentials: true,
       body: JSON.stringify(body),
     });
+
     return (await response.json()) as AdminTypes.Feedback;
   }
 
   static async upsertFeedback(body: Partial<AdminTypes.Feedback>) {
-    const response = await fetch(this.#baseUrl, {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      method: 'PUT',
-      credentials: 'include',
+    const response = await ApiService.put(API.ADMIN.FEEDBACK.UPSERT(), {
+      credentials: true,
       body: JSON.stringify(body),
     });
 
@@ -40,12 +31,11 @@ export class FeedbackAdminApiService {
   }
 
   static async deleteFeedback(id: string | number) {
-    await fetch(`${this.#baseUrl}?feedbackId=${id}`, {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
-      method: 'DELETE',
+    const params = { feedbackId: `${id}` };
+
+    await ApiService.delete(API.ADMIN.FEEDBACK.DELETE(), {
+      params,
+      credentials: true,
     });
   }
 }

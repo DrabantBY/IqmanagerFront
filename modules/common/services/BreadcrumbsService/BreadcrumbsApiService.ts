@@ -1,12 +1,12 @@
 import type { BreadcrumbsType } from '@common/types';
 
+import { API } from '@common/const';
+import { ApiService } from '@common/services';
 import { parseBreadcrumbs } from '@common/utils';
 
-import { CLIENT_SERVER_BASE } from 'consts/url';
-
 export class BreadcrumbsApiService {
-  static async getList(id: number | string): Promise<BreadcrumbsType.Data> {
-    const response = await fetch(`${CLIENT_SERVER_BASE}/api/history/${id}`);
+  static async getList(id: number | string) {
+    const response = await ApiService.get(API.CLIENT.CATEGORY.HISTORY(id));
     const data = (await response.json()) as BreadcrumbsType.Item[];
     return parseBreadcrumbs(data);
   }

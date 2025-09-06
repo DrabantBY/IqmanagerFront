@@ -281,7 +281,7 @@ export const fetchHeaderData =
 
       const res = await fetch(`${baseUrl}/api/header`, {
         method: 'GET',
-        credentials: baseUrl === CLIENT_SERVER_BASE ? 'same-origin' : 'include',
+        credentials: 'include',
       });
       const data: HeaderApiData = (await res.json()) as HeaderApiData;
 

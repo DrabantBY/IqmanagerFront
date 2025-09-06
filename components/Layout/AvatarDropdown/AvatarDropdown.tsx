@@ -107,6 +107,7 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
       if (res.ok) {
         sessionStorage.setItem('justLoggedOut', 'true');
         sessionStorage.removeItem('sessionLoggedIn');
+        localStorage.setItem('USER_ROLE', 'ROLE_USER');
         dispatch(headerSlice.actions.clearHeader());
         push('/');
         document.cookie = 'userRole=; path=/; max-age=0';

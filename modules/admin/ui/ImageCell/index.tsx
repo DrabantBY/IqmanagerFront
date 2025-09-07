@@ -1,9 +1,6 @@
 import { memo } from 'react';
-import Image from 'next/image';
 
-import { CLIENT_SERVER_BASE } from 'consts/url';
-
-import { IMAGE_BLUR_DATA } from '@common/const';
+import { Picture } from '@common/ui';
 import { RemoveImageButton } from '@admin/ui';
 
 import styles from './styles.module.scss';
@@ -21,19 +18,17 @@ export const ImageCell = memo(
     };
 
     return (
-      <figure className={styles.imageCellFigure}>
-        <Image
-          className={styles.imageCellPicture}
-          src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${imageName}`}
-          placeholder="blur"
-          blurDataURL={IMAGE_BLUR_DATA}
-          alt={imageName}
-          fill
-          sizes="160px"
+      <Picture
+        classFigure={styles.imageCellFigure}
+        classImage={styles.imageCellPicture}
+        src={imageName}
+        sizes="160px"
+      >
+        <RemoveImageButton
+          className={styles.imageCellDelete}
+          onClick={onClick}
         />
-
-        <RemoveImageButton className={styles.imageCellDelete} onClick={onClick} />
-      </figure>
+      </Picture>
     );
   },
 );

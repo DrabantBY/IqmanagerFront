@@ -1,10 +1,8 @@
 import type { PostsType } from '@posts/types';
 
-import Image from 'next/image';
 import Link from 'next/link';
 
-import { CLIENT_SERVER_BASE } from 'consts/url';
-import { IMAGE_BLUR_DATA } from '@common/const';
+import { Picture } from '@common/ui';
 import { divideTextList, formatCurrency } from '@common/utils';
 
 import LikeSvg from 'public/assets/svg/like.svg';
@@ -23,14 +21,10 @@ export const PostsItem = ({ post }: PostsItemPropsType) => {
     <li>
       <Link className={styles.postItemShell} href={`/post/${post.id}`}>
         <figure className={styles.postItemFigure}>
-          <Image
-            className={styles.postItemImage}
-            src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${post.image}`}
-            placeholder="blur"
-            blurDataURL={IMAGE_BLUR_DATA}
-            alt="post picture"
-            fill
-            sizes="340px"
+          <Picture
+            classFigure={styles.postItemFigure}
+            classImage={styles.postItemImage}
+            src={post.image}
           />
         </figure>
 

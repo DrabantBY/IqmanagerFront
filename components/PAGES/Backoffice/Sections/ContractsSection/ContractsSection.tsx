@@ -4,6 +4,8 @@ import PerformerContractForm from '../../../../Modal/PerformerData/ContractForm'
 import PerformerTransportAnnexForm from '../../../../Modal/PerformerData/PerformerTransportAnnexForm';
 import Button from '../../../../UI/Buttons/Button';
 
+import { DownloadFile } from '@common/ui';
+
 const ContractsSection = () => {
   const [isVisibleContractForm, setIsVisibleContractForm] = useState(false);
   const [isTransportAnnexFormVisible, setIsTransportAnnexFormVisible] =
@@ -24,19 +26,24 @@ const ContractsSection = () => {
   return (
     <div className="w-full py-4 animate-fadein">
       <h2 className="boldText textGradient mb-6">Договор офферта</h2>
+      <DownloadFile
+        label="образец договора"
+        href="/assets/docs/договор_физ_лицо.docx"
+      />
       <>
         {!isVisibleContractForm && (
           <>
             {hasPerformerMainContract ? (
-              <p className="text mb-6 last:mb-0">
+              <p className="text my-6 last:mb-0">
                 Вы можете отредактировать основной контракт
               </p>
             ) : (
-              <p className="text mb-6 last:mb-0">
+              <p className="text my-6 last:mb-0">
                 Чтобы работать c сайтом, вам нужно заключить &quot;Основной
                 договор&quot;
               </p>
             )}
+
             <Button
               style="FANCY"
               type="button"

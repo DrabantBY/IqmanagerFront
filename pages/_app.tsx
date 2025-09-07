@@ -48,7 +48,6 @@ const App = ({ Component, ...rest }: AppProps) => {
           <meta name="web_author" content="IQmanager" />
           <meta name="mobile-web-app-capable" content="yes" />
           <meta name="msapplication-TileColor" content="#FFFFFF" />
-          <meta name="msapplication-config" content="/browserconfig.xml" />
           <meta name="msapplication-TileImage" content="/favicon-144.png" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
 

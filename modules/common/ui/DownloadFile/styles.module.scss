@@ -1,0 +1,18 @@
+.downloadFile {
+  display: block;
+  block-size: 36px;
+  inline-size: fit-content;
+  padding-inline: 18px;
+  align-content: center;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 20px;
+  color: var(--clr-blue);
+  background-color: var(--clr-green);
+
+  &:hover {
+    background-color: var(--clr-violet);
+  }
+}

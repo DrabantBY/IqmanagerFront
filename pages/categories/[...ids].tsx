@@ -51,22 +51,23 @@ const SubcategoriesPage = ({
       <Head>
         <title>{`IQManager | ${breadcrumbs.links.at(-1)?.label}`}</title>
       </Head>
+      <section>
+        <div className={`${styles.categoryShell} __container`}>
+          <CategoriesMenu menu={menu} activeId={activeId} />
+          <div>
+            <div className={styles.categoryHeader}>
+              <Breadcrumbs links={breadcrumbs.links} mobile={isMobile} />
+            </div>
 
-      <div className={`${styles.categoryShell} __container`}>
-        <CategoriesMenu menu={menu} activeId={activeId} />
-        <div>
-          <div className={styles.categoryHeader}>
-            <Breadcrumbs links={breadcrumbs.links} mobile={isMobile} />
+            <CategoriesSubmenu
+              submenu={submenu}
+              title={breadcrumbs.title}
+              path={breadcrumbs.path}
+              mobile={isMobile}
+            />
           </div>
-
-          <CategoriesSubmenu
-            submenu={submenu}
-            title={breadcrumbs.title}
-            path={breadcrumbs.path}
-            mobile={isMobile}
-          />
         </div>
-      </div>
+      </section>
     </>
   );
 };

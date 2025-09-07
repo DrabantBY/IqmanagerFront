@@ -32,11 +32,12 @@ const CategoriesPage = ({
       <Head>
         <title>IQManager | категории</title>
       </Head>
-
-      <div className={`${styles.categoryShell} __container`}>
-        <CategoriesMenu menu={menu} />
-        <PopularCategories categories={popular} />
-      </div>
+      <section>
+        <div className={`${styles.categoryShell} __container`}>
+          <CategoriesMenu menu={menu} />
+          <PopularCategories categories={popular} />
+        </div>
+      </section>
     </>
   );
 };

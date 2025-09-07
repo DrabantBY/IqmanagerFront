@@ -76,7 +76,7 @@ export const FormikPhoneVerificationField = ({
 
       {values['codeSent'] ? null : (
         <SmsBtn
-          phone={encodeURIComponent(values['phone'])}
+          phone={values['phone']}
           callback={callback}
           isReset={isPasswordReset}
           isPerformer={isPerformer}

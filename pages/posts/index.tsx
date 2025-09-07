@@ -49,46 +49,47 @@ const PostsPage = ({
       <Head>
         <title>IQManager | посты</title>
       </Head>
+      <section>
+        <div className={`${styles.postsShell} __container`}>
+          <h2 className={styles.postsMobileTitle}>
+            {breadcrumbs.links.at(-1)?.label}
+          </h2>
 
-      <div className={`${styles.postsShell} __container`}>
-        <h2 className={styles.postsMobileTitle}>
-          {breadcrumbs.links.at(-1)?.label}
-        </h2>
+          <PostsFilter
+            initialValues={query as PostsType.QueryParams}
+            mobile={isMobile}
+          />
 
-        <PostsFilter
-          initialValues={query as PostsType.QueryParams}
-          mobile={isMobile}
-        />
+          {list.posts.length > 0 ? (
+            <>
+              <div className={styles.postsHeader}>
+                <Breadcrumbs
+                  links={[
+                    { label: 'Все категории', href: '' },
+                    ...breadcrumbs.links,
+                  ]}
+                  mobile={isMobile}
+                />
+                <Sorting pathname="/posts" query={query} mobile={isMobile} />
+              </div>
 
-        {list.posts.length > 0 ? (
-          <>
-            <div className={styles.postsHeader}>
-              <Breadcrumbs
-                links={[
-                  { label: 'Все категории', href: '' },
-                  ...breadcrumbs.links,
-                ]}
-                mobile={isMobile}
+              <PostsList list={list} />
+              <Pagination
+                length={Math.ceil(list.totalCount / Number(DEFAULT_QUANTITY))}
+                query={query}
+                pathname="/posts"
               />
-              <Sorting pathname="/posts" query={query} mobile={isMobile} />
-            </div>
-
-            <PostsList list={list} />
-            <Pagination
-              length={Math.ceil(list.totalCount / Number(DEFAULT_QUANTITY))}
-              query={query}
-              pathname="/posts"
-            />
-          </>
-        ) : (
-          <ErrorContainer
-            title="По вашему запросу ничего не найдено"
-            icon={<SearchIcon />}
-          >
-            <h2 className="title">Попробуйте изменить параметры поиска</h2>
-          </ErrorContainer>
-        )}
-      </div>
+            </>
+          ) : (
+            <ErrorContainer
+              title="По вашему запросу ничего не найдено"
+              icon={<SearchIcon />}
+            >
+              <h2 className="title">Попробуйте изменить параметры поиска</h2>
+            </ErrorContainer>
+          )}
+        </div>
+      </section>
     </>
   );
 };

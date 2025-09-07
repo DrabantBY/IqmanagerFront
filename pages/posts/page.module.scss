@@ -4,11 +4,6 @@
   display: grid;
   grid-template-columns: auto 1fr;
   column-gap: 10px;
-  margin-inline: initial !important;
-
-  @media screen and (min-width: vars.$md) {
-    margin-inline: auto;
-  }
 }
 
 .postsMobileTitle {

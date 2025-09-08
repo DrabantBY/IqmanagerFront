@@ -14,9 +14,9 @@
     border-color: currentColor;
   }
 
-  &::placeholder {
-    color: currentColor;
-  }
+  //&::placeholder {
+  //  color: currentColor;
+  //}
 
   &[type='search'] {
     padding-inline: 10px;

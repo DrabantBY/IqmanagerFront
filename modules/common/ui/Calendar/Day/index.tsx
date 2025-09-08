@@ -1,18 +1,20 @@
+import type { ChangeEvent } from 'react';
 import { memo } from 'react';
 
 import styles from './styles.module.scss';
 
-type CalendarDayPropsType = {
+type DayProps = {
   label: number;
   name: string;
   value: string;
   defaultChecked: boolean;
+  onChange?: (e: ChangeEvent<HTMLInputElement>) => void;
 };
 
-export const CalendarDay = memo(({ label, ...other }: CalendarDayPropsType) => {
+export const Day = memo(({ label, ...other }: DayProps) => {
   return (
-    <li className={styles.calendarDay}>
-      <label className={styles.calendarLabel}>
+    <li className={styles.day}>
+      <label className={styles.label}>
         {label}
         <input type="radio" {...other} />
       </label>

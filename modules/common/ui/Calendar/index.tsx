@@ -1,24 +1,28 @@
-import { memo, useState } from 'react';
+import { memo, useState, useEffect } from 'react';
 
 import { WEEK_DAYS } from '@common/const';
 import { formatDate } from '@common/utils';
 
-import { CalendarDay } from '@posts/components';
+import { Day } from './Day';
 
 import ArrowPrev from 'public/assets/svg/arrow-prev.svg';
 import ArrowNext from 'public/assets/svg/arrow-next.svg';
 
 import styles from './styles.module.scss';
 
-type CalendarMonthPropsType = {
+type CalendarProps = {
   name: string;
   date: Date;
   header?: boolean;
 };
 
-export const CalendarMonth = memo(
-  ({ name, date, header = false }: CalendarMonthPropsType) => {
+export const Calendar = memo(
+  ({ name, date, header = false }: CalendarProps) => {
     const [currentDate, setCurrentDate] = useState<Date>(date);
+
+    useEffect(() => {
+      setCurrentDate(date);
+    }, [date]);
 
     const setPrevMonth = () => {
       setCurrentDate(
@@ -58,21 +62,13 @@ export const CalendarMonth = memo(
       <div className={styles.calendarShell}>
         {!header ? null : (
           <div className={styles.calendarHeader}>
-            <button
-              className={styles.calendarAction}
-              type="button"
-              onClick={setPrevMonth}
-            >
+            <button type="button" onClick={setPrevMonth}>
               <ArrowPrev />
             </button>
 
             {formatDate(currentDate, 'month')}
 
-            <button
-              className={styles.calendarAction}
-              type="button"
-              onClick={setNextMonth}
-            >
+            <button type="button" onClick={setNextMonth}>
               <ArrowNext />
             </button>
 
@@ -101,6 +97,8 @@ export const CalendarMonth = memo(
               i + 1,
             ).toISOString();
 
+            console.log(value);
+
             const current = new Date(
               date.getFullYear(),
               date.getMonth(),
@@ -108,7 +106,7 @@ export const CalendarMonth = memo(
             ).toISOString();
 
             return (
-              <CalendarDay
+              <Day
                 key={value}
                 label={i + 1}
                 name={name}

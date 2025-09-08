@@ -36,9 +36,7 @@ export const MobileMenu = ({ handler, menu }: MobileMenuPropsType) => {
               {menu.map(({ id, categoryNames }) => (
                 <Fragment key={id}>
                   <li onClick={closeMenu}>
-                    <Link href={`/categories/${id}#breadcrumbs`}>
-                      {categoryNames}
-                    </Link>
+                    <Link href={`/categories/${id}`}>{categoryNames}</Link>
                   </li>
                   <hr />
                 </Fragment>

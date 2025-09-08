@@ -34,7 +34,7 @@ export const CategoriesMenu = ({ menu, activeId }: CategoriesMenuPropsType) => {
           return (
             <Fragment key={id}>
               <li className={className}>
-                <Link href={`/categories/${id}#breadcrumbs`}>
+                <Link href={`/categories/${id}`}>
                   {categoryNames} <ArrowDownSvg />
                 </Link>
               </li>

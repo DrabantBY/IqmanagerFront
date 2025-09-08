@@ -35,7 +35,6 @@ export const PopularCategoriesSection = ({
                 href={{
                   pathname: '/posts',
                   query: { id },
-                  hash: '#breadcrumbs',
                 }}
               >
                 <figure className={styles.popularSectionFigure}>

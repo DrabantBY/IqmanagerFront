@@ -16,4 +16,8 @@ export class CategoriesService {
       BreadcrumbsService.fetchList(id),
     ]);
   }
+
+  static fetchOne(id: number | string) {
+    return CategoriesApiService.fetchOne(id);
+  }
 }

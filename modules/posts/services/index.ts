@@ -1,6 +1,8 @@
 import type { PostsType } from '@posts/types';
 
 import { BreadcrumbsService } from '@common/services';
+import { CategoriesService } from '@categories/services';
+
 import { PostsApiService } from './PostsApiService';
 
 export class PostsService {
@@ -8,6 +10,7 @@ export class PostsService {
     return await Promise.all([
       PostsApiService.getPosts(queries),
       BreadcrumbsService.fetchList(queries.id),
+      CategoriesService.fetchOne(queries.id),
     ]);
   }
 }

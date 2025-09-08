@@ -1,15 +1,22 @@
 export namespace CategoriesType {
-  type Menu = {
+  type Data = {
     id: number;
     idParent: number;
+    serialNumber: number;
     itsEnd: boolean;
+    hidden: boolean;
     image: string;
     categoryNames: string;
+    metaTitle: string | null;
+    metaDescription: string | null;
     blurImage: string | null;
-    hidden: boolean;
     history: string | null;
-    serialNumber: number;
     title: string | null;
+  };
+
+  type Category = {
+    currentCategory: Data;
+    subCategories: Data[];
   };
 
   type PopularPost = {

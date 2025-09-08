@@ -26,8 +26,8 @@ const CategoriesGrid = ({
   const { width } = useWindowSize();
 
   type CategoriesByParent = {
-    parent: CategoriesType.Menu;
-    children: CategoriesType.Menu[];
+    parent: CategoriesType.Data;
+    children: CategoriesType.Data[];
   }[];
 
   const formatCategories = (() => {

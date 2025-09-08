@@ -9,7 +9,7 @@ import { CategoriesService } from '@categories/services';
 import styles from './page.module.scss';
 
 type CategoriesPagePropsType = {
-  menu: CategoriesType.Menu[];
+  menu: CategoriesType.Data[];
   popular: CategoriesType.PopularPost[];
 };
 
@@ -30,7 +30,11 @@ const CategoriesPage = ({
   return (
     <>
       <Head>
-        <title>IQManager | категории</title>
+        <title>IQManager | все категории</title>
+        <meta
+          name="description"
+          content="список всех категорий и популярных постов"
+        />
       </Head>
       <section>
         <div className={`${styles.categoryShell} __container`}>

@@ -6,7 +6,7 @@ import { formatNumber, formatTime } from '@common/utils';
 
 import styles from './styles.module.scss';
 
-type RangeInputProps = {
+type InputRangeProps = {
   min: number;
   max: number;
   step: number;
@@ -27,7 +27,7 @@ export const RangeInput = memo(
     minValue = min,
     maxValue = max,
     timeFormat = false,
-  }: RangeInputProps) => {
+  }: InputRangeProps) => {
     const rangeRef = useRef<null | HTMLInputElement>(null);
 
     const [state, setState] = useState({

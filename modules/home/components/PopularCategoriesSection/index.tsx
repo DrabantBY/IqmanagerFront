@@ -1,10 +1,8 @@
 import type { HomeTypes } from '@home/types';
 
 import Link from 'next/link';
-import Image from 'next/image';
 
-import { CLIENT_SERVER_BASE } from 'consts/url';
-import { IMAGE_BLUR_DATA } from '@common/const';
+import { Picture } from '@common/ui';
 
 import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
 import LongArrowNextIcon from 'public/assets/svg/long-arrow-next.svg';
@@ -35,20 +33,14 @@ export const PopularCategoriesSection = ({
                 href={{
                   pathname: '/posts',
                   query: { id },
-                  hash: '#breadcrumbs',
                 }}
               >
-                <figure className={styles.popularSectionFigure}>
-                  <Image
-                    className={styles.popularSectionImage}
-                    src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${image}`}
-                    placeholder="blur"
-                    blurDataURL={IMAGE_BLUR_DATA}
-                    alt="popular category picture"
-                    fill
-                    sizes="250px"
-                  />
-                </figure>
+                <Picture
+                  classFigure={styles.popularSectionFigure}
+                  classImage={styles.popularSectionImage}
+                  src={image}
+                  sizes="250px"
+                />
 
                 <h3 className={styles.popularSectionSubtitle}>
                   {categoryNames}

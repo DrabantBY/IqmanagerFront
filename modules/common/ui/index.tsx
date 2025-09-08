@@ -6,3 +6,6 @@ export * from './Footer';
 export * from './Alert';
 export * from './DownloadFile';
 export * from './Picture';
+export * from './InputRange';
+export * from './InputField';
+export * from './Calendar';

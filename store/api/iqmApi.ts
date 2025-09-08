@@ -145,7 +145,7 @@ export const iqmanagerApi = createApi({
     getCalendarDataById: builder.query<CalendarDataType[], number>({
       query: (postId) => `/api/getCalendar?idPost=${postId}`,
     }),
-    getAllCategories: builder.query<CategoriesType.Menu[], { lg: LocalesEnum }>(
+    getAllCategories: builder.query<CategoriesType.Data[], { lg: LocalesEnum }>(
       {
         query: (args) => `/api/allCategory?lg=${args.lg}`,
       },

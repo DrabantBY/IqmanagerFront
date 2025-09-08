@@ -26,7 +26,7 @@ export const Breadcrumbs = ({
     <div id="breadcrumbs" className={styles.breadcrumbsShell}>
       <ul className={styles.breadcrumbsList}>
         {routes.map(({ label, href }, index) => {
-          const link = `${root}${href}#breadcrumbs`;
+          const link = `${root}${href}`;
 
           return (
             <li key={index}>

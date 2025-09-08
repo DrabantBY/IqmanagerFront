@@ -19,17 +19,6 @@ export namespace CommonType {
     | 'numeric'
     | 'decimal';
 
-  namespace Snackbar {
-    type Types = 'INFO' | 'WARNING' | 'ERROR' | 'SUCCESS';
-
-    type Props = {
-      message: string;
-      destroy?: () => void;
-      type?: Types;
-      delay?: number;
-    };
-  }
-
   type Alert = {
     message: string;
     type: 'INFO' | 'WARNING' | 'ERROR' | 'SUCCESS';

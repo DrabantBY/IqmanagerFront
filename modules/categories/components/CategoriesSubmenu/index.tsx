@@ -7,7 +7,7 @@ import Link from 'next/link';
 import styles from './styles.module.scss';
 
 type CategoriesSubmenuProps = {
-  submenu: CategoriesType.Menu[];
+  submenu: CategoriesType.Data[];
   title: string;
   path: string;
   mobile?: boolean;
@@ -28,8 +28,8 @@ export const CategoriesSubmenu = ({
       <ul className={styles.submenuList}>
         {submenu.map(({ id, categoryNames, itsEnd }, index) => {
           const href = itsEnd
-            ? { pathname: '/posts', query: { id }, hash: '#breadcrumbs' }
-            : `/categories${path}/${id}#breadcrumbs`;
+            ? { pathname: '/posts', query: { id } }
+            : `/categories${path}/${id}`;
 
           return (
             <Fragment key={id}>

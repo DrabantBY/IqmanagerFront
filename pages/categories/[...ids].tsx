@@ -15,8 +15,8 @@ import styles from './page.module.scss';
 
 type SubcategoriesPagePropsType = {
   activeId: number;
-  menu: CategoriesType.Menu[];
-  submenu: CategoriesType.Menu[];
+  menu: CategoriesType.Data[];
+  submenu: CategoriesType.Category;
   breadcrumbs: BreadcrumbsType.Data;
 };
 
@@ -49,7 +49,14 @@ const SubcategoriesPage = ({
   return (
     <>
       <Head>
-        <title>{`IQManager | ${breadcrumbs.links.at(-1)?.label}`}</title>
+        <title>
+          {submenu.currentCategory.metaTitle ??
+            submenu.currentCategory.categoryNames}
+        </title>
+        <meta
+          name="description"
+          content={submenu.currentCategory.metaDescription ?? ''}
+        />
       </Head>
       <section>
         <div className={`${styles.categoryShell} __container`}>
@@ -60,7 +67,7 @@ const SubcategoriesPage = ({
             </div>
 
             <CategoriesSubmenu
-              submenu={submenu}
+              submenu={submenu.subCategories}
               title={breadcrumbs.title}
               path={breadcrumbs.path}
               mobile={isMobile}

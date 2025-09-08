@@ -1,6 +1,7 @@
 import type { InferGetServerSidePropsType, GetServerSideProps } from 'next';
-import type { BreadcrumbsType } from '@common/types';
 import type { PostsType } from '@posts/types';
+import type { CategoriesType } from '@categories/types';
+import type { BreadcrumbsType } from '@common/types';
 
 import Head from 'next/head';
 
@@ -21,18 +22,19 @@ type PostsPagePropsType = {
   query: Record<string, string | string[] | undefined>;
   list: PostsType.List;
   breadcrumbs: BreadcrumbsType.Data;
+  currentCategory: CategoriesType.Data;
 };
 
 export const getServerSideProps = (async ({ query }) => {
-  const [list, breadcrumbs] = await PostsService.loadPostsPageData(
-    query as PostsType.QueryParams,
-  );
+  const [list, breadcrumbs, { currentCategory }] =
+    await PostsService.loadPostsPageData(query as PostsType.QueryParams);
 
   return {
     props: {
       query,
       list,
       breadcrumbs,
+      currentCategory,
     },
   };
 }) satisfies GetServerSideProps<PostsPagePropsType>;
@@ -41,13 +43,20 @@ const PostsPage = ({
   query,
   list,
   breadcrumbs,
+  currentCategory,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const isMobile = useResizeObserver();
 
   return (
     <>
       <Head>
-        <title>IQManager | посты</title>
+        <title>
+          {currentCategory.metaTitle ?? currentCategory.categoryNames}
+        </title>
+        <meta
+          name="description"
+          content={currentCategory.metaDescription ?? ''}
+        />
       </Head>
       <section>
         <div className={`${styles.postsShell} __container`}>

@@ -1,9 +1,8 @@
 import type { HomeTypes } from '@home/types';
-import Link from 'next/link';
-import Image from 'next/image';
 
-import { CLIENT_SERVER_BASE } from 'consts/url';
-import { IMAGE_BLUR_DATA } from '@common/const';
+import Link from 'next/link';
+
+import { Picture } from '@common/ui';
 
 import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
 import LongArrowNextIcon from 'public/assets/svg/long-arrow-next.svg';
@@ -33,17 +32,12 @@ export const PopularStarsSection = ({
                 className={styles.starsSectionItemLink}
                 href={`/post/${id}`}
               >
-                <figure className={styles.starsSectionFigure}>
-                  <Image
-                    className={styles.starsSectionImage}
-                    src={`${CLIENT_SERVER_BASE}/api/downloadImage?key=${image}`}
-                    placeholder="blur"
-                    blurDataURL={IMAGE_BLUR_DATA}
-                    alt="star picture"
-                    fill
-                    sizes="250px"
-                  />
-                </figure>
+                <Picture
+                  classFigure={styles.starsSectionFigure}
+                  classImage={styles.starsSectionImage}
+                  src={image}
+                  sizes="250px"
+                />
 
                 <h3 className={styles.starsSectionSubtitle}>
                   {name}

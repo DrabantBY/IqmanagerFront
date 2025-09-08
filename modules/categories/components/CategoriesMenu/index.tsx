@@ -9,7 +9,7 @@ import ArrowDownSvg from 'public/assets/svg/arrow-down.svg';
 import styles from './styles.module.scss';
 
 type CategoriesMenuPropsType = {
-  menu: CategoriesType.Menu[];
+  menu: CategoriesType.Data[];
   activeId?: number | string;
 };
 
@@ -34,7 +34,7 @@ export const CategoriesMenu = ({ menu, activeId }: CategoriesMenuPropsType) => {
           return (
             <Fragment key={id}>
               <li className={className}>
-                <Link href={`/categories/${id}#breadcrumbs`}>
+                <Link href={`/categories/${id}`}>
                   {categoryNames} <ArrowDownSvg />
                 </Link>
               </li>

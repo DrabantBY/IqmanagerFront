@@ -1,16 +1,15 @@
 .calendarHeader {
+  font-size: 14px;
   display: grid;
   grid-template-columns: repeat(3, auto) 1fr;
-  gap: 4px;
+  gap: 8px;
   margin-block-end: 30px;
   font-weight: 600;
   color: var(--clr-blue);
   text-transform: capitalize;
   text-align: right;
-}
 
-.calendarAction {
-  &:hover {
+  button:hover {
     color: var(--clr-violet);
   }
 }

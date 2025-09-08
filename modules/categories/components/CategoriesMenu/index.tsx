@@ -9,7 +9,7 @@ import ArrowDownSvg from 'public/assets/svg/arrow-down.svg';
 import styles from './styles.module.scss';
 
 type CategoriesMenuPropsType = {
-  menu: CategoriesType.Menu[];
+  menu: CategoriesType.Data[];
   activeId?: number | string;
 };
 

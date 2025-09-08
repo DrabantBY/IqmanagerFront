@@ -20,13 +20,13 @@ export const categoriesApi = createApi({
   },
 
   endpoints: (builder) => ({
-    getAllCategories: builder.query<CategoriesType.Menu[], { lg: LocalesEnum }>(
+    getAllCategories: builder.query<CategoriesType.Data[], { lg: LocalesEnum }>(
       {
         query: ({ lg }) => `/api/allCategory?lg=${lg}`,
       },
     ),
 
-    getHomeCategories: builder.query<CategoriesType.Menu[], void>({
+    getHomeCategories: builder.query<CategoriesType.Data[], void>({
       query: () => ({ url: `/api/` }),
     }),
   }),

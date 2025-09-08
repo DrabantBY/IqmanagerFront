@@ -12,7 +12,7 @@ import styles from './styles.module.scss';
 
 type MobileMenuPropsType = {
   handler: () => void;
-  menu: CategoriesType.Menu[];
+  menu: CategoriesType.Data[];
 };
 
 export const MobileMenu = ({ handler, menu }: MobileMenuPropsType) => {

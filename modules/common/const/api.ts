@@ -58,11 +58,10 @@ export const API = {
     CATEGORY: {
       LIST: () => `${API.CLIENT.BASE()}/api/`,
 
+      ITEM: (id: string | number) => `${API.CLIENT.BASE()}/api/category/${id}`,
+
       HISTORY: (id: string | number) =>
         `${API.CLIENT.BASE()}/api/history/${id}`,
-
-      SUBLIST: (id: string | number) =>
-        `${API.CLIENT.BASE()}/api/category/${id}`,
     },
 
     POPULAR: () => `${API.CLIENT.BASE()}/api/pop`,

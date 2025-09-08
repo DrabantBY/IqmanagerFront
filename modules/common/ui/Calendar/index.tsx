@@ -97,8 +97,6 @@ export const Calendar = memo(
               i + 1,
             ).toISOString();
 
-            console.log(value);
-
             const current = new Date(
               date.getFullYear(),
               date.getMonth(),

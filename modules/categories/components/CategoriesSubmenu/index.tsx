@@ -7,7 +7,7 @@ import Link from 'next/link';
 import styles from './styles.module.scss';
 
 type CategoriesSubmenuProps = {
-  submenu: CategoriesType.Menu[];
+  submenu: CategoriesType.Data[];
   title: string;
   path: string;
   mobile?: boolean;

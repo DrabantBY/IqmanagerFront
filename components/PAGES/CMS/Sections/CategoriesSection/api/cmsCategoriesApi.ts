@@ -9,7 +9,7 @@ import {
 const CMSCategoriesApi = cmsApi.injectEndpoints({
   endpoints: (builder) => ({
     getAllCmsCategories: builder.query<
-      CategoriesType.Menu[],
+      CategoriesType.Data[],
       { parentId?: number }
     >({
       query: (args) =>
@@ -27,13 +27,13 @@ const CMSCategoriesApi = cmsApi.injectEndpoints({
           label: item.name,
         })),
     }),
-    getNotFinalsCategory: builder.query<CategoriesType.Menu[][], void>({
+    getNotFinalsCategory: builder.query<CategoriesType.Data[][], void>({
       query: () => ({
         url: `/api/notFinalsCategory`,
       }),
     }),
 
-    updateCategory: builder.mutation<string, CategoriesType.Menu>({
+    updateCategory: builder.mutation<string, CategoriesType.Data>({
       query(arg) {
         return {
           url: `/api/updateCategory`,

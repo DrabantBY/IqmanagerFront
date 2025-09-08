@@ -95,12 +95,18 @@ export const Calendar = memo(
               currentDate.getFullYear(),
               currentDate.getMonth(),
               i + 1,
+              12,
+              0,
+              0,
             ).toISOString();
 
             const current = new Date(
               date.getFullYear(),
               date.getMonth(),
               date.getDate(),
+              12,
+              0,
+              0,
             ).toISOString();
 
             return (

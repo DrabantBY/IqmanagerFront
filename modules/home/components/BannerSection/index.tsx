@@ -3,14 +3,11 @@ import type { HomeTypes } from '@home/types';
 import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
-import { CLIENT_SERVER_BASE } from 'consts/url';
 
+import { API } from '@common/const';
 import { useResizeObserver } from '@common/hooks';
 import { divideTextList } from '@common/utils';
-
-import { toggleModalOn } from 'store/Modal/modalSlice';
-import { useAppDispatch } from 'store/store';
-import { useAvatarDrawerActions } from 'components/Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
+import { ApplicationBtn } from '@common/ui';
 
 import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
 import ArrowPrevIcon from 'public/assets/svg/arrow-prev.svg';
@@ -26,19 +23,8 @@ type BannerSectionProps = {
 };
 
 export const BannerSection = ({ banners }: BannerSectionProps) => {
-  const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const mobile = useResizeObserver();
-  const dispatch = useAppDispatch();
   const backgroundImageSrc = `/assets/banners/tape${mobile ? '_mobile' : ''}.svg`;
-
-  const onClick = () => {
-    if (mobile) {
-      setDrawerChildren('REQUEST');
-      setIsDrawerOpen(true);
-    } else {
-      dispatch(toggleModalOn('REQUEST'));
-    }
-  };
 
   return (
     <section>
@@ -72,7 +58,7 @@ export const BannerSection = ({ banners }: BannerSectionProps) => {
                 key={id}
                 className={styles.bannerSlide}
                 style={{
-                  backgroundImage: `url(${backgroundImageSrc}), url(${CLIENT_SERVER_BASE}/api/downloadImage?key=${bannerBackgroundImage})`,
+                  backgroundImage: `url(${backgroundImageSrc}), url(${API.CLIENT.IMAGE(bannerBackgroundImage)})`,
                 }}
               >
                 <p className={styles.bannerTagline}>{tagline}</p>
@@ -88,13 +74,11 @@ export const BannerSection = ({ banners }: BannerSectionProps) => {
                     {linkInscription}
                   </Link>
                 ) : (
-                  <button
+                  <ApplicationBtn
                     className={styles.bannerLink}
-                    type="button"
-                    onClick={onClick}
-                  >
-                    {linkInscription}
-                  </button>
+                    type="REQUEST"
+                    label={linkInscription ?? 'оставить заявку'}
+                  />
                 )}
               </SwiperSlide>
             ),

@@ -30,7 +30,8 @@ const artistSectionData = {
 const aboutActionRegistration = {
   title: 'Станьте частью нашей сцены — зарегистрируйтесь как артист!',
   label: 'зарегистрироваться',
-  link: '/categories',
+  link: null,
+  action: 'REGISTER' as const,
 };
 
 const clientSectionData = {
@@ -48,6 +49,7 @@ const aboutActionCategories = {
   title: 'Музыканты, ведущие, площадки — всё в одном каталоге',
   label: 'смотреть каталог',
   link: '/categories',
+  action: null,
 };
 
 const boostSalesForm = {

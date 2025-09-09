@@ -1,0 +1,25 @@
+@use 'styles/variables' as vars;
+
+.simpleBanner {
+  min-block-size: 230px;
+  align-content: center;
+  margin-block-end: 10px;
+  padding-inline: 28px;
+  border-radius: 20px;
+  font-size: 18px;
+  text-wrap: balance;
+  color: var(--clr-blue);
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-color: var(--clr-violet);
+  background-image: url('/assets/categories/alfa_mobile.svg');
+  grid-column: 1 / -1;
+
+  @media screen and (min-width: vars.$md) {
+    grid-column: initial;
+    padding-block: 60px;
+    padding-inline: 80px;
+    font-size: 32px;
+    background-image: url('/assets/categories/alfa.svg');
+  }
+}

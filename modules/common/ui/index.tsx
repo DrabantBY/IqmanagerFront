@@ -9,3 +9,4 @@ export * from './Picture';
 export * from './InputRange';
 export * from './InputField';
 export * from './Calendar';
+export * from './SimpleBanner';

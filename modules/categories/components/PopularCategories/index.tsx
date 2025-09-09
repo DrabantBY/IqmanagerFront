@@ -13,7 +13,7 @@ export const PopularCategories = ({
 }: PopularCategoriesPropsType) => {
   return (
     <section className={styles.popularSection}>
-      <h2 className={styles.popularTitle}>Популярно сейчас</h2>
+      <h1 className={styles.popularTitle}>Популярно сейчас</h1>
 
       <ul className={styles.popularList}>
         {categories.map((category) => (

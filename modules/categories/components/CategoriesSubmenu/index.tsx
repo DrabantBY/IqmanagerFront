@@ -21,9 +21,9 @@ export const CategoriesSubmenu = ({
 }: CategoriesSubmenuProps) => {
   return (
     <section className={styles.submenuSection}>
-      <h2 className={styles.submenuTitle}>
+      <h1 className={styles.submenuTitle}>
         {mobile ? title.split(' / ').at(-1) : title}
-      </h2>
+      </h1>
 
       <ul className={styles.submenuList}>
         {submenu.map(({ id, categoryNames, itsEnd }, index) => {

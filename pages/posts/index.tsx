@@ -5,8 +5,8 @@ import type { BreadcrumbsType } from '@common/types';
 
 import Head from 'next/head';
 
-import { DEFAULT_QUANTITY } from '@common/const';
-import { Breadcrumbs } from '@common/ui';
+import { DEFAULT_QUANTITY, BANNERS_DICTIONARY } from '@common/const';
+import { Breadcrumbs, SimpleBanner } from '@common/ui';
 import { useResizeObserver } from '@common/hooks';
 
 import { PostsFilter, PostsList, Pagination, Sorting } from '@posts/components';
@@ -81,6 +81,10 @@ const PostsPage = ({
                 />
                 <Sorting pathname="/posts" query={query} mobile={isMobile} />
               </div>
+
+              {BANNERS_DICTIONARY[currentCategory.id] ? (
+                <SimpleBanner text={BANNERS_DICTIONARY[currentCategory.id]} />
+              ) : null}
 
               <PostsList list={list} />
               <Pagination

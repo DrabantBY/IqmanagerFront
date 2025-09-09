@@ -4,8 +4,9 @@ import type { BreadcrumbsType } from '@common/types';
 
 import Head from 'next/head';
 
-import { Breadcrumbs } from '@common/ui';
+import { Breadcrumbs, SimpleBanner } from '@common/ui';
 import { useResizeObserver } from '@common/hooks';
+import { BANNERS_DICTIONARY } from '@common/const';
 
 import { CategoriesMenu, CategoriesSubmenu } from '@categories/components';
 
@@ -16,7 +17,8 @@ import styles from './page.module.scss';
 type SubcategoriesPagePropsType = {
   activeId: number;
   menu: CategoriesType.Data[];
-  submenu: CategoriesType.Category;
+  currentCategory: CategoriesType.Data;
+  subCategories: CategoriesType.Data[];
   breadcrumbs: BreadcrumbsType.Data;
 };
 
@@ -25,14 +27,15 @@ export const getServerSideProps = (async ({ params }) => {
 
   const currentId = ids.at(-1)!;
 
-  const [menu, submenu, breadcrumbs] =
+  const [menu, { currentCategory, subCategories }, breadcrumbs] =
     await CategoriesService.loadSubcategoriesPageData(currentId);
 
   return {
     props: {
       activeId: Number(ids[0]),
       menu,
-      submenu,
+      currentCategory,
+      subCategories,
       breadcrumbs,
     },
   };
@@ -41,21 +44,21 @@ export const getServerSideProps = (async ({ params }) => {
 const SubcategoriesPage = ({
   activeId,
   menu,
-  submenu,
+  currentCategory,
+  subCategories,
   breadcrumbs,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const isMobile = useResizeObserver();
-
+  console.log(currentCategory.id);
   return (
     <>
       <Head>
         <title>
-          {submenu.currentCategory.metaTitle ??
-            submenu.currentCategory.categoryNames}
+          {currentCategory.metaTitle ?? currentCategory.categoryNames}
         </title>
         <meta
           name="description"
-          content={submenu.currentCategory.metaDescription ?? ''}
+          content={currentCategory.metaDescription ?? ''}
         />
       </Head>
       <section>
@@ -66,8 +69,12 @@ const SubcategoriesPage = ({
               <Breadcrumbs links={breadcrumbs.links} mobile={isMobile} />
             </div>
 
+            {BANNERS_DICTIONARY[currentCategory.id] ? (
+              <SimpleBanner text={BANNERS_DICTIONARY[currentCategory.id]} />
+            ) : null}
+
             <CategoriesSubmenu
-              submenu={submenu.subCategories}
+              submenu={subCategories}
               title={breadcrumbs.title}
               path={breadcrumbs.path}
               mobile={isMobile}

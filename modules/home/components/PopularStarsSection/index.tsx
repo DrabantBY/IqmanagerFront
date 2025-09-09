@@ -2,10 +2,17 @@ import type { HomeTypes } from '@home/types';
 
 import Link from 'next/link';
 
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay, Navigation } from 'swiper/modules';
+
 import { Picture } from '@common/ui';
 
 import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
+import ArrowPrevIcon from 'public/assets/svg/arrow-prev.svg';
 import LongArrowNextIcon from 'public/assets/svg/long-arrow-next.svg';
+
+import 'swiper/css';
+import 'swiper/css/navigation';
 
 import styles from './styles.module.scss';
 
@@ -17,21 +24,43 @@ export const PopularStarsSection = ({
   stars,
 }: PopularStarsSectionPropsType) => {
   return (
-    <section className={styles.starsSection}>
+    <section id="popularStars" className={styles.starsSection}>
       <div className="__container">
         <h2 className={styles.starsSectionTitle}>
-          <Link href="/categories">
+          <Link href="/categories/72273">
             Популярные звезды <ArrowNextIcon />
           </Link>
         </h2>
 
-        <ul className={styles.starsSectionList}>
-          {stars.slice(0, 4).map(({ id, image, name }) => (
-            <li key={id}>
-              <Link
-                className={styles.starsSectionItemLink}
-                href={`/post/${id}`}
-              >
+        <Swiper
+          className={styles.starsSectionSwiper}
+          modules={[Autoplay, Navigation]}
+          spaceBetween={12}
+          autoplay={{
+            delay: 3000,
+          }}
+          autoHeight
+          navigation={{
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+          }}
+          breakpoints={{
+            576: {
+              slidesPerView: 2,
+            },
+
+            992: {
+              slidesPerView: 3,
+            },
+
+            1240: {
+              slidesPerView: 4,
+            },
+          }}
+        >
+          {stars.map(({ id, image, name }) => (
+            <SwiperSlide key={id}>
+              <Link className={styles.starsSectionSlide} href={`/post/${id}`}>
                 <Picture
                   classFigure={styles.starsSectionFigure}
                   classImage={styles.starsSectionImage}
@@ -46,11 +75,18 @@ export const PopularStarsSection = ({
                   </span>
                 </h3>
               </Link>
-            </li>
+            </SwiperSlide>
           ))}
-        </ul>
 
-        <Link className={styles.starsSectionLink} href="#">
+          <button type="button" className="swiper-button-next">
+            <ArrowNextIcon />
+          </button>
+          <button type="button" className="swiper-button-prev">
+            <ArrowPrevIcon />
+          </button>
+        </Swiper>
+
+        <Link className={styles.starsSectionLink} href="/categories/72273">
           смотреть все
         </Link>
       </div>

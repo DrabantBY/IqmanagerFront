@@ -5,7 +5,7 @@ import styles from './styles.module.scss';
 const links = [
   {
     title: 'звезды',
-    href: '#',
+    href: '#popularStars',
   },
   {
     title: 'ди-джеи',

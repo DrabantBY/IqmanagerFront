@@ -2,15 +2,10 @@ import clsx from 'clsx';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppState } from '../../../../../../store/store';
-import { useDeviceDetect } from '../../../../../../hooks/useDeviceDetect';
-import { useAvatarDrawerActions } from '../../../../AvatarDropdown/model/slice/avatarDrawerSlice';
-import { toggleModalOn } from '../../../../../../store/Modal/modalSlice';
+
 import OrganizationPhone from './OrganizationPhone';
 import dynamic from 'next/dynamic';
-import { adminRoles } from '../../../../../../consts/adminRoles';
-import type { MouseEvent } from 'react';
+import { ApplicationBtn } from '@common/ui';
 
 const DynamicRightMenuButtons = dynamic(() => import('./RightMenuButtons'), {
   ssr: false,
@@ -18,24 +13,6 @@ const DynamicRightMenuButtons = dynamic(() => import('./RightMenuButtons'), {
 
 const NavPannel = () => {
   const router = useRouter();
-  const dispatch = useDispatch();
-  const userRole = useSelector((state: AppState) => state.header.data.role);
-  const isMobile = useDeviceDetect();
-  const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
-
-  const isAdmin =
-    Array.isArray(userRole) &&
-    userRole.some((role) => adminRoles.includes(role));
-
-  const handleRequest = (e: MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    if (isMobile) {
-      setDrawerChildren('REQUEST');
-      setIsDrawerOpen(true);
-    } else {
-      dispatch(toggleModalOn('REQUEST'));
-    }
-  };
 
   return (
     <nav className="text-[15px] xl:text-[20px] xl:leading-[24px] text-iqBlueColor duration-300  font-semibold font-interTight  flex w-full h-full md:order-none sm:order-1 sm:justify-between">
@@ -65,15 +42,11 @@ const NavPannel = () => {
         О нас
       </Link>
 
-      {/* Заменяем Link на кнопку, чтобы избежать некорректного href="#" */}
-      <button
-        onClick={handleRequest}
-        className={clsx(
-          'w-[150px] h-[25px] lg:w-[206px] lg:h-[35px] cursor-pointer transition-all duration-200 bg-iqGreenColor hover:bg-iqBlueColor hover:text-iqAccentColor text-iqBlueColor flex justify-center items-center rounded-iqXL',
-        )}
-      >
-        решите за меня :)
-      </button>
+      <ApplicationBtn
+        className="w-[150px] h-[25px] lg:w-[206px] lg:h-[35px] cursor-pointer transition-all duration-200 bg-iqGreenColor hover:bg-iqBlueColor hover:text-iqAccentColor text-iqBlueColor flex justify-center items-center rounded-iqXL"
+        type="REQUEST"
+        label="решите за меня :)"
+      />
 
       <Link
         href="/"

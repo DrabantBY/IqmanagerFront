@@ -179,7 +179,7 @@ input::-webkit-inner-spin-button {
   gap: 40px;
 
   @media screen and (min-width: 750px) {
-      gap: 120px;
+      gap: 60px;
   }
 }
 

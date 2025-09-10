@@ -27,7 +27,7 @@ export const PopularStarsSection = ({
     <section id="popularStars" className={styles.starsSection}>
       <div className="__container">
         <h2 className={styles.starsSectionTitle}>
-          <Link href="/categories/72273">
+          <Link href={{ pathname: '/posts', query: { id: 72271 } }}>
             Популярные звезды <ArrowNextIcon />
           </Link>
         </h2>
@@ -86,7 +86,10 @@ export const PopularStarsSection = ({
           </button>
         </Swiper>
 
-        <Link className={styles.starsSectionLink} href="/categories/72273">
+        <Link
+          className={styles.starsSectionLink}
+          href={{ pathname: '/posts', query: { id: 72271 } }}
+        >
           смотреть все
         </Link>
       </div>

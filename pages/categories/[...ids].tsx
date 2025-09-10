@@ -4,9 +4,9 @@ import type { BreadcrumbsType } from '@common/types';
 
 import Head from 'next/head';
 
-import { Breadcrumbs, SimpleBanner } from '@common/ui';
-import { useResizeObserver } from '@common/hooks';
 import { BANNERS_DICTIONARY } from '@common/const';
+import { useResizeObserver } from '@common/hooks';
+import { Breadcrumbs, CategoryBanner } from '@common/ui';
 
 import { CategoriesMenu, CategoriesSubmenu } from '@categories/components';
 
@@ -49,7 +49,7 @@ const SubcategoriesPage = ({
   breadcrumbs,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const isMobile = useResizeObserver();
-  console.log(currentCategory.id);
+
   return (
     <>
       <Head>
@@ -61,6 +61,15 @@ const SubcategoriesPage = ({
           content={currentCategory.metaDescription ?? ''}
         />
       </Head>
+
+      <section>
+        <div className="__container">
+          {BANNERS_DICTIONARY[currentCategory.id] ? (
+            <CategoryBanner data={BANNERS_DICTIONARY[currentCategory.id]} />
+          ) : null}
+        </div>
+      </section>
+
       <section>
         <div className={`${styles.categoryShell} __container`}>
           <CategoriesMenu menu={menu} activeId={activeId} />
@@ -68,10 +77,6 @@ const SubcategoriesPage = ({
             <div className={styles.categoryHeader}>
               <Breadcrumbs links={breadcrumbs.links} mobile={isMobile} />
             </div>
-
-            {BANNERS_DICTIONARY[currentCategory.id] ? (
-              <SimpleBanner text={BANNERS_DICTIONARY[currentCategory.id]} />
-            ) : null}
 
             <CategoriesSubmenu
               submenu={subCategories}

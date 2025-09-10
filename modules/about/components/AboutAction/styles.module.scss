@@ -19,7 +19,8 @@
     right top,
     right bottom;
 
-  & > a {
+  & > a,
+  & > button {
     margin-inline: auto;
   }
 
@@ -33,7 +34,8 @@
       right top,
       right bottom;
 
-    & > a {
+    & > a,
+    & > button {
       margin-inline: initial;
     }
   }

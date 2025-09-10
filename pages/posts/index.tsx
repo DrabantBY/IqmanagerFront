@@ -6,17 +6,13 @@ import type { BreadcrumbsType } from '@common/types';
 import Head from 'next/head';
 
 import { DEFAULT_QUANTITY, BANNERS_DICTIONARY } from '@common/const';
-import { Breadcrumbs, SimpleBanner } from '@common/ui';
+import { Breadcrumbs, CategoryBanner } from '@common/ui';
 import { useResizeObserver } from '@common/hooks';
 
 import { PostsFilter, PostsList, Pagination, Sorting } from '@posts/components';
 import { PostsService } from '@posts/services';
 
 import styles from './page.module.scss';
-
-//refactor error container (empty page)
-import ErrorContainer from 'components/UI/Errors/ErrorContainer';
-import { SearchIcon } from '@heroicons/react/outline';
 
 type PostsPagePropsType = {
   query: Record<string, string | string[] | undefined>;
@@ -58,51 +54,53 @@ const PostsPage = ({
           content={currentCategory.metaDescription ?? ''}
         />
       </Head>
+
       <section>
-        <div className={`${styles.postsShell} __container`}>
-          <h2 className={styles.postsMobileTitle}>
-            {breadcrumbs.links.at(-1)?.label}
-          </h2>
-
-          <PostsFilter
-            initialValues={query as PostsType.QueryParams}
-            mobile={isMobile}
-          />
-
-          {list.posts.length > 0 ? (
-            <>
-              <div className={styles.postsHeader}>
-                <Breadcrumbs
-                  links={[
-                    { label: 'Все категории', href: '' },
-                    ...breadcrumbs.links,
-                  ]}
-                  mobile={isMobile}
-                />
-                <Sorting pathname="/posts" query={query} mobile={isMobile} />
-              </div>
-
-              {BANNERS_DICTIONARY[currentCategory.id] ? (
-                <SimpleBanner text={BANNERS_DICTIONARY[currentCategory.id]} />
-              ) : null}
-
-              <PostsList list={list} />
-              <Pagination
-                length={Math.ceil(list.totalCount / Number(DEFAULT_QUANTITY))}
-                query={query}
-                pathname="/posts"
-              />
-            </>
-          ) : (
-            <ErrorContainer
-              title="По вашему запросу ничего не найдено"
-              icon={<SearchIcon />}
-            >
-              <h2 className="title">Попробуйте изменить параметры поиска</h2>
-            </ErrorContainer>
-          )}
+        <div className="__container">
+          {BANNERS_DICTIONARY[currentCategory.id] ? (
+            <CategoryBanner data={BANNERS_DICTIONARY[currentCategory.id]} />
+          ) : null}
         </div>
       </section>
+
+      {list.posts.length > 0 ? (
+        <section>
+          <div className={`${styles.postsShell} __container`}>
+            <h2 className={styles.postsMobileTitle}>
+              {breadcrumbs.links.at(-1)?.label}
+            </h2>
+
+            <PostsFilter
+              initialValues={query as PostsType.QueryParams}
+              mobile={isMobile}
+            />
+
+            <div className={styles.postsHeader}>
+              <Breadcrumbs
+                links={[
+                  { label: 'Все категории', href: '' },
+                  ...breadcrumbs.links,
+                ]}
+                mobile={isMobile}
+              />
+              <Sorting pathname="/posts" query={query} mobile={isMobile} />
+            </div>
+
+            <PostsList list={list} />
+            <Pagination
+              length={Math.ceil(list.totalCount / Number(DEFAULT_QUANTITY))}
+              query={query}
+              pathname="/posts"
+            />
+          </div>
+        </section>
+      ) : (
+        <section>
+          <div className="__container">
+            <CategoryBanner data={BANNERS_DICTIONARY.nodata} />
+          </div>
+        </section>
+      )}
     </>
   );
 };

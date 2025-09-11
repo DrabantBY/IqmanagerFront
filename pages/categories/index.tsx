@@ -30,10 +30,10 @@ const CategoriesPage = ({
   return (
     <>
       <Head>
-        <title>IQManager | все категории</title>
+        <title>Все категории | IQManager</title>
         <meta
           name="description"
-          content="список всех категорий и популярных постов"
+          content="список всех категорий и популярных объявлений"
         />
       </Head>
       <section>

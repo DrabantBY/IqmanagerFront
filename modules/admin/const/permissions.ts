@@ -1,9 +1,9 @@
 import { CmsSectionsEnum } from 'store/CMS/cmsSectionsEnum';
 
-const roleToSectionMap = {
+export const ADMIN_PERMISSIONS = Object.freeze({
   SUPER_ADMIN: [
-    CmsSectionsEnum.CATEGORIES,
     CmsSectionsEnum.TEMPLATES,
+    CmsSectionsEnum.CATEGORIES,
     CmsSectionsEnum.REQUESTS,
     CmsSectionsEnum.CONTRACTS,
     CmsSectionsEnum.USERS_LIST,
@@ -41,25 +41,4 @@ const roleToSectionMap = {
   APPLICATION: [CmsSectionsEnum.REQUESTS],
   SEO: [CmsSectionsEnum.POSTS_SEO],
   CLIENT: [CmsSectionsEnum.USERS_LIST],
-};
-
-export const mapRoleToAdminSections = (roles: string[]) => {
-  if (!roles || roles.length === 0) {
-    return [];
-  }
-
-  const sections = new Set<CmsSectionsEnum>();
-
-  if (roles.includes('SUPER_ADMIN')) {
-    return roleToSectionMap.SUPER_ADMIN;
-  }
-
-  for (const role of roles) {
-    const roleSections = roleToSectionMap[role];
-    if (roleSections) {
-      roleSections.forEach((section) => sections.add(section));
-    }
-  }
-
-  return Array.from(sections);
-};
+});

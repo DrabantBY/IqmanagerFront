@@ -26,32 +26,40 @@ export const PopularCategoriesSection = ({
         </h2>
 
         <ul className={styles.popularSectionList}>
-          {categories.slice(0, 3).map(({ id, image, categoryNames }) => (
-            <li key={id}>
-              <Link
-                className={styles.popularSectionItemLink}
-                href={{
-                  pathname: '/posts',
-                  query: { id },
-                }}
-              >
-                <Picture
-                  classFigure={styles.popularSectionFigure}
-                  classImage={styles.popularSectionImage}
-                  src={image}
-                  sizes="250px"
-                />
+          {categories
+            .slice(0, 4)
+            .map(({ id, image, categoryNames, itsEnd, idParent }) => (
+              <li key={id}>
+                <Link
+                  className={styles.popularSectionItemLink}
+                  href={
+                    itsEnd
+                      ? {
+                          pathname: '/posts',
+                          query: { id },
+                        }
+                      : {
+                          pathname: `/category/${idParent}/${id}}`,
+                        }
+                  }
+                >
+                  <Picture
+                    classFigure={styles.popularSectionFigure}
+                    classImage={styles.popularSectionImage}
+                    src={image}
+                    sizes="250px"
+                  />
 
-                <h3 className={styles.popularSectionSubtitle}>
-                  {categoryNames}
+                  <h3 className={styles.popularSectionSubtitle}>
+                    {categoryNames}
 
-                  <span>
-                    <LongArrowNextIcon />
-                  </span>
-                </h3>
-              </Link>
-            </li>
-          ))}
+                    <span>
+                      <LongArrowNextIcon />
+                    </span>
+                  </h3>
+                </Link>
+              </li>
+            ))}
         </ul>
 
         <Link className={styles.popularSectionLink} href="/categories">

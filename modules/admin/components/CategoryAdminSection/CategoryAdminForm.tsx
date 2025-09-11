@@ -102,7 +102,6 @@ export const CategoryAdminForm = memo(
               label="сео заголовок"
               name="metaTitle"
               defaultValue={initialValues?.metaTitle ?? ''}
-              required
               fullWidth
               size="small"
               variant="outlined"
@@ -114,7 +113,6 @@ export const CategoryAdminForm = memo(
               label="сео описание"
               name="metaDescription"
               defaultValue={initialValues?.metaDescription ?? ''}
-              required
               fullWidth
               size="small"
               variant="outlined"

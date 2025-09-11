@@ -34,6 +34,7 @@ export const PopularAdminSection = () => {
         <AdminTable
           headers={Object.values(POPULAR_COLS_DICTIONARY)}
           rows={transformTableRowData(state, POPULAR_COLS_DICTIONARY)}
+          deleteImage={() => {}}
         >
           {(id: string | number) => {
             return (

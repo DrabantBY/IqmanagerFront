@@ -1,9 +1,12 @@
 .imageCellFigure {
   position: relative;
+  max-inline-size: 80px;
   inline-size: 100%;
+
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 20px;
+  corner-shape: squircle;
 
   &:hover {
     & > button {

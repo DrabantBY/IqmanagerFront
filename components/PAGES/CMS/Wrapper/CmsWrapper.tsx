@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import {
@@ -21,12 +21,10 @@ import ListItemButton from '@mui/material/ListItemButton';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
 
-import { AppState, useAppDispatch } from 'store/store';
+import { AppState } from 'store/store';
 import { CmsSectionsEnum } from 'store/CMS/cmsSectionsEnum';
-import { setCurrentCMSSection } from 'store/CMS/cmsSlice';
-import { AdminRoles } from 'store/HeaderData/headerSlice';
 
-import { mapRoleToAdminSections } from './utils/mapAdminRole';
+import { transformToPermissions } from '@admin/utils';
 
 // Dynamic imports for CMS sections
 const RequestsSection = dynamic(
@@ -91,21 +89,20 @@ const Sections = {
 };
 
 export const CmsWrapper = () => {
-  const adminRoles = useSelector((state: AppState) => state.header.data.role);
-
-  const availableSections = mapRoleToAdminSections(adminRoles as AdminRoles[]);
-
-  const dispatch = useAppDispatch();
-
-  useEffect(() => {
-    dispatch(setCurrentCMSSection({ section: availableSections[0] ?? null }));
-  }, [availableSections]);
-
+  const role = useSelector((state: AppState) => state.header.data.role);
+  const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
 
-  const currentSection = useSelector(
-    (state: AppState) => state.CMS.currentSection,
-  );
+  const sectionList = transformToPermissions(role);
+  const activeSection = sectionList[index];
+
+  const closeDrawer = useCallback(() => {
+    setOpen(false);
+  }, []);
+
+  const openDrawer = useCallback(() => {
+    setOpen(true);
+  }, []);
 
   return (
     <>
@@ -117,38 +114,31 @@ export const CmsWrapper = () => {
             color="inherit"
             aria-label="menu"
             sx={{ mr: 2 }}
-            onClick={() => {
-              setOpen(true);
-            }}
+            onClick={openDrawer}
           >
             <MenuIcon />
           </IconButton>
           <Typography variant="h6" component="h2">
-            {currentSection}
+            {activeSection}
           </Typography>
         </Toolbar>
       </AppBar>
 
-      <Drawer
-        open={open}
-        onClose={() => {
-          setOpen(false);
-        }}
-      >
+      <Drawer open={open} onClose={closeDrawer}>
         <List sx={{ px: 2 }}>
           <ListItemButton divider component="a" href="/" dense>
             Вернуться на главную
           </ListItemButton>
 
-          {availableSections.map((section) => (
+          {sectionList.map((section, index) => (
             <ListItemButton
               divider
               dense
-              key={section}
-              selected={currentSection === section}
+              key={index}
+              selected={activeSection === section}
               onClick={() => {
-                dispatch(setCurrentCMSSection({ section }));
-                setOpen(false);
+                setIndex(index);
+                closeDrawer();
               }}
             >
               {section}
@@ -158,7 +148,7 @@ export const CmsWrapper = () => {
       </Drawer>
 
       <Container maxWidth="xl" sx={{ mx: 'auto' }}>
-        {currentSection ? Sections[currentSection] : null}
+        {Sections[activeSection]}
       </Container>
     </>
   );

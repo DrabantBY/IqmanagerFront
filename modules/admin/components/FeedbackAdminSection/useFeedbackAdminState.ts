@@ -67,7 +67,7 @@ export const useFeedbackAdminState = () => {
   const deleteRow = useCallback(
     async (rowId: string | number) => {
       try {
-        await FeedbackAdminService.deleOne(rowId);
+        await FeedbackAdminService.deleteOne(rowId);
         setState((prevState) => prevState.filter(({ id }) => id !== rowId));
         showAlertSuccess(ALERT_MESSAGES.DELETE_SUCCESS);
       } catch {

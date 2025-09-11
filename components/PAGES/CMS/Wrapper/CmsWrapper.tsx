@@ -5,6 +5,7 @@ import {
   PopularAdminSection,
   BannerAdminSection,
   FeedbackAdminSection,
+  CategoryAdminSection,
 } from '@admin/components';
 
 import dynamic from 'next/dynamic';
@@ -40,9 +41,6 @@ const UsersSection = dynamic(
 const PromoSection = dynamic(
   () => import('../Sections/PromoSection/PromoSection'),
 );
-const CMSCategoriesContainer = dynamic(
-  () => import('../Sections/CategoriesSection/ui/CMSCategoriesContainer'),
-);
 
 const TemplatesSection = dynamic(
   () => import('../Sections/TemplatesSection/TemplatesSection'),
@@ -73,7 +71,7 @@ const ServeysSection = dynamic(
 );
 
 const Sections = {
-  [CmsSectionsEnum.CATEGORIES]: <CMSCategoriesContainer />,
+  [CmsSectionsEnum.CATEGORIES]: <CategoryAdminSection />,
   [CmsSectionsEnum.TEMPLATES]: <TemplatesSection />,
   [CmsSectionsEnum.POPULAR]: <PopularAdminSection />,
   [CmsSectionsEnum.BANNERS]: <BannerAdminSection />,

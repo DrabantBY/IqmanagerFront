@@ -31,10 +31,8 @@ export class FeedbackAdminApiService {
   }
 
   static async deleteFeedback(id: string | number) {
-    const params = { feedbackId: `${id}` };
-
     await ApiService.delete(API.ADMIN.FEEDBACK.DELETE(), {
-      params,
+      params: { feedbackId: `${id}` },
       credentials: true,
     });
   }

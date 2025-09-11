@@ -24,7 +24,7 @@ export const useBannerAdminState = () => {
 
       const body = Object.fromEntries(
         formData.entries(),
-      ) as unknown as Partial<AdminTypes.Banner>;
+      ) as Partial<AdminTypes.Banner>;
 
       body.bannerVisible = !!body.bannerVisible;
       body.linkPresence = !!body.linkPresence;
@@ -49,7 +49,7 @@ export const useBannerAdminState = () => {
 
       const body = Object.fromEntries(
         formData.entries(),
-      ) as unknown as Partial<AdminTypes.Banner>;
+      ) as Partial<AdminTypes.Banner>;
 
       body.bannerVisible = !!body.bannerVisible;
       body.linkPresence = !!body.linkPresence;

@@ -4,6 +4,15 @@ export const API = {
   ADMIN: {
     BASE: () => `${API.BASE()}${process.env.NEXT_PUBLIC_ADMIN_URL}`,
 
+    CATEGORY: {
+      LIST: () => `${API.CLIENT.BASE()}/api/allCategory`,
+      INSERT: () => `${API.ADMIN.BASE()}/api/newCategory`,
+      UPSERT: () => `${API.ADMIN.BASE()}/api/updateCategory`,
+      DELETE: () => `${API.ADMIN.BASE()}/api/deleteCategory`,
+      UPSERT_IMG: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/updateCategoryImage/${id}`,
+    },
+
     POPULAR: {
       LIST: () => `${API.ADMIN.BASE()}/api/customPopular`,
       INSERT: () => `${API.ADMIN.BASE()}/api/customPopular`,

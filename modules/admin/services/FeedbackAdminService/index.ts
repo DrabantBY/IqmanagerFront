@@ -14,7 +14,7 @@ export class FeedbackAdminService {
     return FeedbackAdminApiService.upsertFeedback(body);
   }
 
-  static deleOne(id: string | number) {
+  static deleteOne(id: string | number) {
     return FeedbackAdminApiService.deleteFeedback(id);
   }
 }

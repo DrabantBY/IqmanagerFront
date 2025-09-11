@@ -39,7 +39,7 @@ export const PopularCategoriesSection = ({
                           query: { id },
                         }
                       : {
-                          pathname: `/category/${idParent}/${id}`,
+                          pathname: `/categories/${idParent}/${id}`,
                         }
                   }
                 >

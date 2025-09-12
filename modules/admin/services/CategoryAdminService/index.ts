@@ -2,8 +2,8 @@ import { CategoryAdminApiService } from './CategoryAdminApiService';
 import { AdminTypes } from '@admin/types';
 
 export class CategoryAdminService {
-  static loadList() {
-    return CategoryAdminApiService.fetchList();
+  static loadList(id: string | number) {
+    return CategoryAdminApiService.fetchList(id);
   }
 
   static insertOne(body: Partial<AdminTypes.Category>) {

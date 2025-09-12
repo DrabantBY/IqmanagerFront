@@ -54,13 +54,13 @@ const SubcategoriesPage = ({
     <>
       <Head>
         <title>
-          {currentCategory.metaTitle ??
+          {currentCategory.metaTitle ||
             `${currentCategory.categoryNames} | IQManager`}
         </title>
         <meta
           name="description"
           content={
-            currentCategory.metaDescription ??
+            currentCategory.metaDescription ||
             `список разделов категории ${currentCategory.categoryNames}`
           }
         />

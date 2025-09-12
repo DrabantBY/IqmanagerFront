@@ -5,7 +5,7 @@ export const API = {
     BASE: () => `${API.BASE()}${process.env.NEXT_PUBLIC_ADMIN_URL}`,
 
     CATEGORY: {
-      LIST: () => `${API.CLIENT.BASE()}/api/allCategory`,
+      LIST: (id: string | number) => `${API.CLIENT.BASE()}/api/category/${id}`,
       INSERT: () => `${API.ADMIN.BASE()}/api/newCategory`,
       UPSERT: () => `${API.ADMIN.BASE()}/api/updateCategory`,
       DELETE: () => `${API.ADMIN.BASE()}/api/deleteCategory`,
@@ -66,9 +66,7 @@ export const API = {
 
     CATEGORY: {
       LIST: () => `${API.CLIENT.BASE()}/api/`,
-
       ITEM: (id: string | number) => `${API.CLIENT.BASE()}/api/category/${id}`,
-
       HISTORY: (id: string | number) =>
         `${API.CLIENT.BASE()}/api/history/${id}`,
     },

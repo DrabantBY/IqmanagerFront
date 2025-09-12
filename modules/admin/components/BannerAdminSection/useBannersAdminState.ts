@@ -19,21 +19,16 @@ export const useBannerAdminState = () => {
   const insertRow = useCallback(
     async (e: FormEvent<HTMLFormElement>) => {
       e.preventDefault();
-
       const formData = new FormData(e.currentTarget);
-
       const body = Object.fromEntries(
         formData.entries(),
       ) as Partial<AdminTypes.Banner>;
-
       body.bannerVisible = !!body.bannerVisible;
       body.linkPresence = !!body.linkPresence;
 
       try {
         const row = await BannersAdminService.insertOne(body);
-
         setState((prevState) => [row, ...prevState]);
-
         showAlertSuccess(ALERT_MESSAGES.ADD_SUCCESS);
       } catch {
         showAlertError(ALERT_MESSAGES.ADD_ERROR);
@@ -46,21 +41,17 @@ export const useBannerAdminState = () => {
     async (e: FormEvent<HTMLFormElement>, id: string | number) => {
       e.preventDefault();
       const formData = new FormData(e.currentTarget);
-
       const body = Object.fromEntries(
         formData.entries(),
       ) as Partial<AdminTypes.Banner>;
-
       body.bannerVisible = !!body.bannerVisible;
       body.linkPresence = !!body.linkPresence;
 
       try {
         const row = await BannersAdminService.upsertOne(id, body);
-
         setState((prevState) =>
           prevState.map((item) => (item.id === row.id ? row : item)),
         );
-
         showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
       } catch {
         showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
@@ -74,7 +65,6 @@ export const useBannerAdminState = () => {
       try {
         await BannersAdminService.deleOne(rowId);
         setState((prevState) => prevState.filter(({ id }) => id !== rowId));
-
         showAlertSuccess(ALERT_MESSAGES.DELETE_SUCCESS);
       } catch {
         showAlertError(ALERT_MESSAGES.DELETE_ERROR);
@@ -88,15 +78,12 @@ export const useBannerAdminState = () => {
       if (!e.target.files || e.target.files.length === 0) {
         showAlertInfo('Данные не выбраны');
       }
-
       const formData = new FormData();
       formData.set('image', e.target.files![0]);
 
       try {
         await BannersAdminService.upsertImage(id, formData);
-
         const { name } = e.target.files![0];
-
         setState((prevState) =>
           prevState.map((item) =>
             item.id === id ? { ...item, bannerBackgroundImage: name } : item,
@@ -115,13 +102,11 @@ export const useBannerAdminState = () => {
     async (id: string | number) => {
       try {
         await BannersAdminService.deleteImage(id);
-
         setState((prevState) =>
           prevState.map((item) =>
             item.id === id ? { ...item, bannerBackgroundImage: null } : item,
           ),
         );
-
         showAlertSuccess(ALERT_MESSAGES.DELETE_SUCCESS);
       } catch {
         showAlertError(ALERT_MESSAGES.DELETE_ERROR);

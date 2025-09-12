@@ -2,12 +2,15 @@ import { CmsSectionsEnum } from 'store/CMS/cmsSectionsEnum';
 
 export const ADMIN_PERMISSIONS = Object.freeze({
   SUPER_ADMIN: [
-    CmsSectionsEnum.TEMPLATES,
     CmsSectionsEnum.CATEGORIES,
+    CmsSectionsEnum.MODERATION,
+    CmsSectionsEnum.BANNERS,
+    CmsSectionsEnum.POPULAR,
+    CmsSectionsEnum.FEEDBACK,
+    CmsSectionsEnum.TEMPLATES,
     CmsSectionsEnum.REQUESTS,
     CmsSectionsEnum.CONTRACTS,
     CmsSectionsEnum.USERS_LIST,
-    CmsSectionsEnum.MODERATION,
     CmsSectionsEnum.CLIENT_PAYMENTS,
     CmsSectionsEnum.ORDERS,
     CmsSectionsEnum.PAYMENTS_TO_PERFORMERS,
@@ -15,10 +18,7 @@ export const ADMIN_PERMISSIONS = Object.freeze({
     CmsSectionsEnum.REGIONS,
     CmsSectionsEnum.RIGHTS_MANAGEMENT,
     CmsSectionsEnum.PROMOS,
-    CmsSectionsEnum.BANNERS,
     CmsSectionsEnum.SURVEYS,
-    CmsSectionsEnum.POPULAR,
-    CmsSectionsEnum.FEEDBACK,
   ],
   CATALOG: [
     CmsSectionsEnum.BANNERS,

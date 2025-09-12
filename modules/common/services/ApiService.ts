@@ -10,7 +10,7 @@ export class ApiService {
     'Content-Type': 'application/json',
   };
 
-  static #baseRequest(
+  static async #baseRequest(
     method: string,
     url: string,
     options?: RequestParamsType,
@@ -19,7 +19,7 @@ export class ApiService {
       ? `?${new URLSearchParams(options.params)}`
       : '';
 
-    return fetch(`${url}${searchParams}`, {
+    const response = await fetch(`${url}${searchParams}`, {
       method,
       headers:
         options?.body && options.body instanceof FormData
@@ -30,6 +30,12 @@ export class ApiService {
       credentials: options?.credentials ? 'include' : 'same-origin',
       body: options?.body,
     });
+
+    if (!response.ok) {
+      throw new Error(`Error code: ${response.status}`);
+    }
+
+    return response;
   }
 
   static get(url: string, options?: RequestParamsType) {

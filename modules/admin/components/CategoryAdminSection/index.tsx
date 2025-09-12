@@ -6,15 +6,25 @@ import {
   DeleteButton,
   EditButton,
   ImageButton,
+  TreeButton,
+  NavBtn,
 } from '@admin/ui';
 
 import { transformTableRowData } from '@admin/utils';
+
 import { CATEGORY_COLS_DICTIONARY } from './categoryCols';
 import { CategoryAdminForm } from './CategoryAdminForm';
 
 export const CategoryAdminSection = () => {
-  const { state, insertRow, upsertRow, deleteRow, upsertImage } =
-    useCategoryAdminState();
+  const {
+    state,
+    insertRow,
+    upsertRow,
+    deleteRow,
+    upsertImage,
+    list,
+    loadList,
+  } = useCategoryAdminState();
 
   return (
     <>
@@ -31,6 +41,8 @@ export const CategoryAdminSection = () => {
         )}
       </AdminDialog>
 
+      <NavBtn list={list} callback={loadList} />
+
       {state.length > 0 ? (
         <AdminTable
           headers={Object.values(CATEGORY_COLS_DICTIONARY)}
@@ -40,6 +52,13 @@ export const CategoryAdminSection = () => {
           {(id: string | number) => {
             return (
               <>
+                <TreeButton
+                  disabled={state.some((item) => item.id === id && item.itsEnd)}
+                  onClick={() => {
+                    loadList(id);
+                  }}
+                />
+
                 <ImageButton
                   onChange={(e) => {
                     upsertImage(e, id);

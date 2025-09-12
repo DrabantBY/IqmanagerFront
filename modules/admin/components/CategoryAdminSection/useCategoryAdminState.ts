@@ -9,31 +9,40 @@ import { CategoryAdminService } from '@admin/services';
 
 export const useCategoryAdminState = () => {
   const [state, setState] = useState<AdminTypes.Category[]>([]);
+  const [list, setList] = useState<AdminTypes.Category[]>([]);
   const { showAlertSuccess, showAlertError, showAlertInfo } = useShowAlert();
 
-  useEffect(() => {
-    CategoryAdminService.loadList().then(setState).catch(console.error);
+  const loadList = useCallback(async (id: number | string) => {
+    const { currentCategory, subCategories } =
+      await CategoryAdminService.loadList(id);
+    setState(subCategories);
+    setList((prevState) => {
+      const currentIndex = prevState.findIndex((item) => item.id === id);
+
+      return currentIndex >= 0
+        ? prevState.slice(0, currentIndex + 1)
+        : [...prevState, currentCategory];
+    });
   }, []);
+
+  useEffect(() => {
+    loadList(1665);
+  }, [loadList]);
 
   const insertRow = useCallback(
     async (e: FormEvent<HTMLFormElement>) => {
       e.preventDefault();
-
       const formData = new FormData(e.currentTarget);
-
       const body = Object.fromEntries(
         formData.entries(),
       ) as Partial<AdminTypes.Category>;
-
       body.itsEnd = !!body.itsEnd;
       body.hidden = !!body.hidden;
 
       try {
         const row = await CategoryAdminService.insertOne(body);
-
-        showAlertSuccess(ALERT_MESSAGES.ADD_SUCCESS);
-
         setState((prevState) => [row, ...prevState]);
+        showAlertSuccess(ALERT_MESSAGES.ADD_SUCCESS);
       } catch {
         showAlertError(ALERT_MESSAGES.ADD_ERROR);
       }
@@ -45,21 +54,17 @@ export const useCategoryAdminState = () => {
     async (e: FormEvent<HTMLFormElement>) => {
       e.preventDefault();
       const formData = new FormData(e.currentTarget);
-
       const body = Object.fromEntries(
         formData.entries(),
       ) as Partial<AdminTypes.Category>;
-
       body.itsEnd = !!body.itsEnd;
       body.hidden = !!body.hidden;
 
       try {
         const row = await CategoryAdminService.upsertOne(body);
-
         setState((prevState) =>
           prevState.map((item) => (item.id === row.id ? row : item)),
         );
-
         showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
       } catch {
         showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
@@ -92,15 +97,12 @@ export const useCategoryAdminState = () => {
 
       try {
         await CategoryAdminService.upsertImage(id, formData);
-
         const { name } = e.target.files![0];
-
         setState((prevState) =>
           prevState.map((item) =>
             item.id === id ? { ...item, bannerBackgroundImage: name } : item,
           ),
         );
-
         showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
       } catch {
         showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
@@ -109,5 +111,13 @@ export const useCategoryAdminState = () => {
     [showAlertSuccess, showAlertError, showAlertInfo, ALERT_MESSAGES],
   );
 
-  return { state, insertRow, upsertRow, deleteRow, upsertImage };
+  return {
+    state,
+    insertRow,
+    upsertRow,
+    deleteRow,
+    upsertImage,
+    list,
+    loadList,
+  };
 };

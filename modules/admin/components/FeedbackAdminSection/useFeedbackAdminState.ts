@@ -28,10 +28,8 @@ export const useFeedbackAdminState = () => {
             formData.entries(),
           ) as Partial<AdminTypes.Feedback>,
         );
-
-        showAlertSuccess(ALERT_MESSAGES.ADD_SUCCESS);
-
         setState((prevState) => [row, ...prevState]);
+        showAlertSuccess(ALERT_MESSAGES.ADD_SUCCESS);
       } catch {
         showAlertError(ALERT_MESSAGES.ADD_ERROR);
       }
@@ -51,11 +49,9 @@ export const useFeedbackAdminState = () => {
             formData.entries(),
           ) as Partial<AdminTypes.Feedback>,
         );
-
         setState((prevState) =>
           prevState.map((item) => (item.id === row.id ? row : item)),
         );
-
         showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
       } catch {
         showAlertError(ALERT_MESSAGES.UPSERT_ERROR);

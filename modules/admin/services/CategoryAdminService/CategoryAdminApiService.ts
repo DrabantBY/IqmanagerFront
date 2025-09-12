@@ -4,9 +4,12 @@ import { API } from '@common/const';
 import { ApiService } from '@common/services';
 
 export class CategoryAdminApiService {
-  static async fetchList() {
-    const response = await ApiService.get(API.ADMIN.CATEGORY.LIST());
-    return (await response.json()) as AdminTypes.Category[];
+  static async fetchList(id: string | number) {
+    const response = await ApiService.get(API.ADMIN.CATEGORY.LIST(id));
+    return (await response.json()) as {
+      currentCategory: AdminTypes.Category;
+      subCategories: AdminTypes.Category[];
+    };
   }
 
   static async insertOne(body: Partial<AdminTypes.Category>) {

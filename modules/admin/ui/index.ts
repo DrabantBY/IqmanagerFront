@@ -6,3 +6,5 @@ export * from './DeleteButton';
 export * from './ImageButton';
 export * from './RemoveImageButton';
 export * from './ImageCell';
+export * from './TreeButton';
+export * from './NavBtn';

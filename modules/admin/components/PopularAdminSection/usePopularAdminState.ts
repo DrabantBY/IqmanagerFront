@@ -18,17 +18,14 @@ export const usePopularAdminState = () => {
   const insertRow = useCallback(
     async (e: FormEvent<HTMLFormElement>) => {
       e.preventDefault();
-
       const formData = new FormData(e.currentTarget);
 
       try {
         const row = await PopularAdminService.insertOne(
           Object.fromEntries(formData.entries()) as AdminTypes.PopularPostBody,
         );
-
-        showAlertSuccess(ALERT_MESSAGES.ADD_SUCCESS);
-
         setState((prevState) => [row, ...prevState]);
+        showAlertSuccess(ALERT_MESSAGES.ADD_SUCCESS);
       } catch {
         showAlertError(ALERT_MESSAGES.ADD_ERROR);
       }

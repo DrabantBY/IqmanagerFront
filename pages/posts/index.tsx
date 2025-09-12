@@ -47,13 +47,13 @@ const PostsPage = ({
     <>
       <Head>
         <title>
-          {currentCategory.metaTitle ??
+          {currentCategory.metaTitle ||
             `${currentCategory.categoryNames} | IQManager`}
         </title>
         <meta
           name="description"
           content={
-            currentCategory.metaDescription ??
+            currentCategory.metaDescription ||
             `список объявлений категории ${currentCategory.categoryNames}`
           }
         />

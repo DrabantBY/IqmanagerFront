@@ -92,7 +92,7 @@ const PostsPage = ({
 
             <PostsList list={list} />
             <Pagination
-              length={Math.ceil(list.totalCount / Number(DEFAULT_QUANTITY))}
+              length={Math.ceil(list.totalCount / DEFAULT_QUANTITY)}
               query={query}
               pathname="/posts"
             />

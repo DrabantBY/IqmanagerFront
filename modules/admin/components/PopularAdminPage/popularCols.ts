@@ -1,5 +1,5 @@
 export const POPULAR_COLS_DICTIONARY = Object.freeze({
-  id: 'id',
+  id: 'ID',
   name: 'название',
   stars: 'рейтинг',
   price: 'цена',

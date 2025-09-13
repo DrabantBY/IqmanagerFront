@@ -28,11 +28,6 @@ export namespace AdminTypes {
     dateEdit: string;
   };
 
-  type PostResponse = {
-    post: Post[];
-    size: number;
-  };
-
   type Banner = {
     id: number;
     bannerVisible: boolean;

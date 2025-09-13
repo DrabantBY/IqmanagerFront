@@ -1,5 +1,5 @@
-export const CATEGORY_COLS_DICTIONARY = {
-  id: 'id',
+export const CATEGORY_COLS_DICTIONARY = Object.freeze({
+  id: 'ID',
   idParent: 'id родителя',
   itsEnd: 'конечная',
   hidden: 'скрытая',
@@ -8,4 +8,4 @@ export const CATEGORY_COLS_DICTIONARY = {
   metaDescription: 'сео описание',
   categoryNames: 'название категории',
   serialNumber: 'порядковый номер',
-};
+});

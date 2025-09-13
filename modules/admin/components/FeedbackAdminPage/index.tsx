@@ -1,29 +1,28 @@
-import { useBannerAdminState } from './useBannersAdminState';
 import {
-  AddButton,
-  AdminDialog,
   AdminTable,
-  DeleteButton,
+  AdminDialog,
+  AddButton,
   EditButton,
-  ImageButton,
+  DeleteButton,
 } from '@admin/ui';
 
 import { transformTableRowData } from '@admin/utils';
-import { BANNER_COLS_DICTIONARY } from './bannerCols';
-import { BannerAdminForm } from './BannerAdminForm';
 
-export const BannerAdminSection = () => {
-  const { state, insertRow, upsertRow, deleteRow, upsertImage, deleteImage } =
-    useBannerAdminState();
+import { FEEDBACK_COLS_DICTIONARY } from './feedbackCols';
+import { FeedbackAdminForm } from './FeedbackAdminForm';
+import { useFeedbackAdminState } from './useFeedbackAdminState';
+
+export const FeedbackAdminPage = () => {
+  const { state, insertRow, upsertRow, deleteRow } = useFeedbackAdminState();
 
   return (
     <>
       <AdminDialog
-        title="Добавить баннер"
+        title="Добавить отзыв"
         openBtn={(openDialog) => <AddButton onClick={openDialog} />}
       >
         {(closeDialog) => (
-          <BannerAdminForm
+          <FeedbackAdminForm
             submitLabel="Добавить"
             submitForm={insertRow}
             closeDialog={closeDialog}
@@ -33,35 +32,25 @@ export const BannerAdminSection = () => {
 
       {state.length > 0 ? (
         <AdminTable
-          headers={Object.values(BANNER_COLS_DICTIONARY)}
-          rows={transformTableRowData(state, BANNER_COLS_DICTIONARY)}
-          deleteImage={deleteImage}
+          headers={Object.values(FEEDBACK_COLS_DICTIONARY)}
+          rows={transformTableRowData(state, FEEDBACK_COLS_DICTIONARY)}
         >
           {(id: string | number) => {
             return (
               <>
-                <ImageButton
-                  onChange={(e) => {
-                    upsertImage(e, id);
-                  }}
-                />
-
                 <AdminDialog
-                  title="Редактировать баннер"
+                  title="Редактировать отзыв"
                   openBtn={(openDialog) => <EditButton onClick={openDialog} />}
                 >
                   {(closeDialog) => (
-                    <BannerAdminForm
+                    <FeedbackAdminForm
                       submitLabel="Редактировать"
-                      submitForm={(e) => {
-                        upsertRow(e, id);
-                      }}
+                      submitForm={upsertRow}
                       closeDialog={closeDialog}
                       initialValues={state.find((item) => item.id === id)}
                     />
                   )}
                 </AdminDialog>
-
                 <DeleteButton
                   onClick={() => {
                     deleteRow(id);

@@ -15,7 +15,7 @@ import { transformTableRowData } from '@admin/utils';
 import { CATEGORY_COLS_DICTIONARY } from './categoryCols';
 import { CategoryAdminForm } from './CategoryAdminForm';
 
-export const CategoryAdminSection = () => {
+export const CategoryAdminPage = () => {
   const {
     state,
     insertRow,

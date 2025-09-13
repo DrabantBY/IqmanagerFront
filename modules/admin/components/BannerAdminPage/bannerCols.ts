@@ -1,5 +1,5 @@
 export const BANNER_COLS_DICTIONARY = Object.freeze({
-  id: 'id',
+  id: 'ID',
   title: 'текст баннера',
   tagline: 'слоган баннера',
   linkPresence: 'наличие ссылки',

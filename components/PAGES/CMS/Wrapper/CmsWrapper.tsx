@@ -2,10 +2,10 @@ import { useCallback, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import {
-  PopularAdminSection,
-  BannerAdminSection,
-  FeedbackAdminSection,
-  CategoryAdminSection,
+  PopularAdminPage,
+  BannerAdminPage,
+  FeedbackAdminPage,
+  CategoryAdminPage,
 } from '@admin/components';
 
 import dynamic from 'next/dynamic';
@@ -69,12 +69,12 @@ const ServeysSection = dynamic(
 );
 
 const Sections = {
-  [CmsSectionsEnum.CATEGORIES]: <CategoryAdminSection />,
+  [CmsSectionsEnum.POSTS]: <ModerationSection />,
+  [CmsSectionsEnum.CATEGORIES]: <CategoryAdminPage />,
+  [CmsSectionsEnum.POPULAR]: <PopularAdminPage />,
+  [CmsSectionsEnum.BANNERS]: <BannerAdminPage />,
+  [CmsSectionsEnum.FEEDBACK]: <FeedbackAdminPage />,
   [CmsSectionsEnum.TEMPLATES]: <TemplatesSection />,
-  [CmsSectionsEnum.POPULAR]: <PopularAdminSection />,
-  [CmsSectionsEnum.BANNERS]: <BannerAdminSection />,
-  [CmsSectionsEnum.FEEDBACK]: <FeedbackAdminSection />,
-  [CmsSectionsEnum.MODERATION]: <ModerationSection />,
   [CmsSectionsEnum.REQUESTS]: <RequestsSection />,
   [CmsSectionsEnum.CONTRACTS]: <ContractsSection />,
   [CmsSectionsEnum.USERS_LIST]: <UsersSection />,

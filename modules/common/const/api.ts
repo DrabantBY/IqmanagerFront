@@ -4,6 +4,12 @@ export const API = {
   ADMIN: {
     BASE: () => `${API.BASE()}${process.env.NEXT_PUBLIC_ADMIN_URL}`,
 
+    POSTS: {
+      LIST: () => `${API.ADMIN.BASE()}/api/getModerationPosts`,
+      DELETE_IMAGE: () => `${API.ADMIN.BASE()}/api/deleteImageFromPost`,
+      DELETE_VIDEO: () => `${API.ADMIN.BASE()}/api/deleteVideoFromPost`,
+    },
+
     CATEGORY: {
       LIST: (id: string | number) => `${API.CLIENT.BASE()}/api/category/${id}`,
       INSERT: () => `${API.ADMIN.BASE()}/api/newCategory`,

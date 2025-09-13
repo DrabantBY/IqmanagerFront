@@ -29,9 +29,9 @@ export const useFeedbackAdminState = () => {
           ) as Partial<AdminTypes.Feedback>,
         );
         setState((prevState) => [row, ...prevState]);
-        showAlertSuccess(ALERT_MESSAGES.ADD_SUCCESS);
+        showAlertSuccess(ALERT_MESSAGES.INSERT_SUCCESS);
       } catch {
-        showAlertError(ALERT_MESSAGES.ADD_ERROR);
+        showAlertError(ALERT_MESSAGES.INSERT_ERROR);
       }
     },
     [showAlertSuccess, showAlertError, ALERT_MESSAGES],

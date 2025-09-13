@@ -6,6 +6,8 @@ export const API = {
 
     POSTS: {
       LIST: () => `${API.ADMIN.BASE()}/api/getModerationPosts`,
+      UPSERT_BLOCK: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/switchPostBlockStatus/${id}`,
       DELETE_IMAGE: () => `${API.ADMIN.BASE()}/api/deleteImageFromPost`,
       DELETE_VIDEO: () => `${API.ADMIN.BASE()}/api/deleteVideoFromPost`,
     },

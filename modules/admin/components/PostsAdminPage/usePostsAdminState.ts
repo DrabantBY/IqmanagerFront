@@ -26,16 +26,36 @@ export const usePostsAdminState = () => {
     [showAlertError],
   );
 
-  useEffect(() => {
-    loadList(page);
-  }, [page]);
-
   const onPageChange = useCallback((e: MouseEvent | null, value: number) => {
     setPage(value);
   }, []);
 
+  useEffect(() => {
+    loadList(page);
+  }, [page]);
+
+  const upsertBlock = useCallback(
+    async (id: string | number) => {
+      try {
+        await PostsAdminService.upsertBlock(id);
+
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === id ? { ...item, blocked: !item.blocked } : item,
+          ),
+        );
+
+        showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
+      }
+    },
+    [showAlertError],
+  );
+
   return {
     state,
+    upsertBlock,
     pagination: {
       count,
       page,

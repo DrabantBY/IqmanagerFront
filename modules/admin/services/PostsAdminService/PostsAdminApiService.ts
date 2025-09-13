@@ -29,4 +29,10 @@ export class PostsAdminApiService {
       params: { id: `${id}` },
     });
   }
+
+  static async upsertBlock(id: string | number) {
+    await ApiService.patch(API.ADMIN.POSTS.UPSERT_BLOCK(id), {
+      credentials: true,
+    });
+  }
 }

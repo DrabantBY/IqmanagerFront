@@ -5,6 +5,10 @@ export class PostsAdminService {
     return PostsAdminApiService.fetchList(page, size);
   }
 
+  static async upsertBlock(id: string | number) {
+    await PostsAdminApiService.upsertBlock(id);
+  }
+
   static async deleteImage(imageId: string | number, postId: string | number) {
     await PostsAdminApiService.deleteImage(imageId, postId);
   }

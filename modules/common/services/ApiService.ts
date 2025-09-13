@@ -53,4 +53,8 @@ export class ApiService {
   static delete(url: string, options?: RequestParamsType) {
     return this.#baseRequest('DELETE', url, options);
   }
+
+  static patch(url: string, options?: RequestParamsType) {
+    return this.#baseRequest('PATCH', url, options);
+  }
 }

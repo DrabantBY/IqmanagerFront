@@ -1,6 +1,6 @@
 export enum CmsSectionsEnum {
   CATEGORIES = 'Категории',
-  MODERATION = 'Модерация',
+  POSTS = 'Объявления',
   BANNERS = 'Баннеры',
   POPULAR = 'Популярные',
   TEMPLATES = 'Шаблоны',

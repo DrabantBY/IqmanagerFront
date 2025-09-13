@@ -67,7 +67,7 @@ import {
 } from '../../../../../../../../../store/Posts/postByIdSlice';
 import { CalendarType } from '../../../../../../../../NewPostForm/model/types/post';
 import SubcategoryComponentAdmin from './components/SubcategoryComponentAdmin';
-import { ModerationAdminService } from '@admin/services';
+import { PostsAdminService } from '@admin/services';
 import { useShowAlert } from '@common/hooks';
 
 const PostSchema = Yup.object().shape({
@@ -105,9 +105,9 @@ const PostEditForm = ({
 
   const [deletedMainImage, setDeletedMainImage] = useState<string | null>(null);
   const [deletedImages, setDeletedImages] = useState<
-    Array<{ postId: string; imageId: string }>
+    Array<{ postId: string | number; imageId: string | number }>
   >([]);
-  const [deletedVideos, setDeletedVideos] = useState<Array<{ id: string }>>([]);
+  const [deletedVideos, setDeletedVideos] = useState<(string | number)[]>([]);
   const [deletedPdfs, setDeletedPdfs] = useState<string[]>([]);
   const [deletedRates, setDeletedRates] = useState<number[]>([]);
   const [deletedRatesImages, setDeletedRatesImages] = useState<number[]>([]);
@@ -211,20 +211,20 @@ const PostEditForm = ({
     return [];
   }, [templates]);
 
-  const moveImageToDelete = (imageId: string) => {
-    setDeletedImages((prev) => [...prev, { postId: `${postId}`, imageId }]);
+  const moveImageToDelete = (imageId: string | number) => {
+    setDeletedImages((prev) => [...prev, { postId, imageId }]);
   };
 
-  const moveImageFromDelete = (id: string) => {
+  const moveImageFromDelete = (id: string | number) => {
     setDeletedImages((prev) => prev.filter(({ imageId }) => imageId !== id));
   };
 
-  const moveVideoToDelete = (id: string) => {
-    setDeletedVideos((prev) => [...prev, { id }]);
+  const moveVideoToDelete = (id: string | number) => {
+    setDeletedVideos((prev) => [...prev, id]);
   };
 
-  const moveVideoFromDelete = (id: string) => {
-    setDeletedVideos((prev) => prev.filter((item) => item.id !== id));
+  const moveVideoFromDelete = (id: string | number) => {
+    setDeletedVideos((prev) => prev.filter((prevId) => prevId !== id));
   };
 
   const handleRemovePdf = (id: string) => {
@@ -454,17 +454,15 @@ const PostEditForm = ({
 
       if (isImageDeleted) {
         await Promise.all(
-          deletedImages.map((image) =>
-            ModerationAdminService.deletePostImage(image),
+          deletedImages.map(({ postId, imageId }) =>
+            PostsAdminService.deleteImage(imageId, postId),
           ),
         );
       }
 
       if (isVideoDeleted) {
         await Promise.all(
-          deletedVideos.map((video) =>
-            ModerationAdminService.deletePostVideo(video),
-          ),
+          deletedVideos.map((video) => PostsAdminService.deleteVideo(video)),
         );
       }
 
@@ -614,8 +612,6 @@ const PostEditForm = ({
       })),
     [post?.status, hasContract],
   );
-
-  console.log(initialValues.imagesSet);
 
   return isLoading ? (
     <LoaderMain />
@@ -872,7 +868,7 @@ const PostEditForm = ({
                             position="relative"
                             style={{
                               filter: deletedImages.some(
-                                ({ imageId }) => Number(imageId) === image.id,
+                                ({ imageId }) => imageId === image.id,
                               )
                                 ? 'grayscale(100%)'
                                 : 'none',
@@ -884,14 +880,12 @@ const PostEditForm = ({
                               className="rounded-md w-[300px]"
                             />
                             {!deletedImages.some(
-                              ({ imageId }) => Number(imageId) === image.id,
+                              ({ imageId }) => imageId === image.id,
                             ) ? (
                               <Tooltip title="Удалить изображение">
                                 <IconButton
                                   size="small"
-                                  onClick={() =>
-                                    moveImageToDelete(`${image.id}`)
-                                  }
+                                  onClick={() => moveImageToDelete(image.id)}
                                   style={{
                                     position: 'absolute',
                                     top: 0,
@@ -906,9 +900,7 @@ const PostEditForm = ({
                               <Tooltip title="Восстановить изображение">
                                 <IconButton
                                   size="small"
-                                  onClick={() =>
-                                    moveImageFromDelete(`${image.id}`)
-                                  }
+                                  onClick={() => moveImageFromDelete(image.id)}
                                   style={{
                                     position: 'absolute',
                                     top: 0,
@@ -1026,16 +1018,12 @@ const PostEditForm = ({
                           flexDirection="column"
                           gap={1}
                           style={{
-                            backgroundColor: deletedVideos.some(
-                              ({ id }) => id === `${video.id}`,
-                            )
+                            backgroundColor: deletedVideos.includes(video.id)
                               ? 'gray'
                               : 'white',
                           }}
                         >
-                          {!deletedVideos.some(
-                            ({ id }) => id === `${video.id}`,
-                          ) ? (
+                          {!deletedVideos.includes(video.id) ? (
                             <Tooltip title="Удалить видео">
                               <IconButton
                                 size="small"

@@ -1,28 +1,29 @@
+import { useBannerAdminState } from './useBannersAdminState';
 import {
-  AdminTable,
-  AdminDialog,
   AddButton,
-  EditButton,
+  AdminDialog,
+  AdminTable,
   DeleteButton,
+  EditButton,
+  ImageButton,
 } from '@admin/ui';
 
 import { transformTableRowData } from '@admin/utils';
+import { BANNER_COLS_DICTIONARY } from './bannerCols';
+import { BannerAdminForm } from './BannerAdminForm';
 
-import { PopularAdminForm } from './PopularAdminForm';
-import { usePopularAdminState } from './usePopularAdminState';
-import { POPULAR_COLS_DICTIONARY } from './popularCols';
-
-export const PopularAdminSection = () => {
-  const { state, insertRow, upsertRow, deleteRow } = usePopularAdminState();
+export const BannerAdminPage = () => {
+  const { state, insertRow, upsertRow, deleteRow, upsertImage, deleteImage } =
+    useBannerAdminState();
 
   return (
     <>
       <AdminDialog
-        title="Добавить пост в популярные"
+        title="Добавить баннер"
         openBtn={(openDialog) => <AddButton onClick={openDialog} />}
       >
         {(closeDialog) => (
-          <PopularAdminForm
+          <BannerAdminForm
             submitLabel="Добавить"
             submitForm={insertRow}
             closeDialog={closeDialog}
@@ -32,21 +33,29 @@ export const PopularAdminSection = () => {
 
       {state.length > 0 ? (
         <AdminTable
-          headers={Object.values(POPULAR_COLS_DICTIONARY)}
-          rows={transformTableRowData(state, POPULAR_COLS_DICTIONARY)}
-          deleteImage={() => {}}
+          headers={Object.values(BANNER_COLS_DICTIONARY)}
+          rows={transformTableRowData(state, BANNER_COLS_DICTIONARY)}
+          deleteImage={deleteImage}
         >
           {(id: string | number) => {
             return (
               <>
+                <ImageButton
+                  onChange={(e) => {
+                    upsertImage(e, id);
+                  }}
+                />
+
                 <AdminDialog
-                  title="Редактировать популярность"
+                  title="Редактировать баннер"
                   openBtn={(openDialog) => <EditButton onClick={openDialog} />}
                 >
                   {(closeDialog) => (
-                    <PopularAdminForm
+                    <BannerAdminForm
                       submitLabel="Редактировать"
-                      submitForm={upsertRow}
+                      submitForm={(e) => {
+                        upsertRow(e, id);
+                      }}
                       closeDialog={closeDialog}
                       initialValues={state.find((item) => item.id === id)}
                     />

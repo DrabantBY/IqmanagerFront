@@ -5,33 +5,29 @@ import { useCallback, useEffect, useState } from 'react';
 import { ALERT_MESSAGES } from '@common/const';
 import { useShowAlert } from '@common/hooks';
 
-import { FeedbackAdminService } from '@admin/services';
+import { PopularAdminService } from '@admin/services';
 
-export const useFeedbackAdminState = () => {
-  const [state, setState] = useState<AdminTypes.Feedback[]>([]);
+export const usePopularAdminState = () => {
+  const [state, setState] = useState<AdminTypes.PopularPost[]>([]);
   const { showAlertSuccess, showAlertError } = useShowAlert();
 
   useEffect(() => {
-    FeedbackAdminService.loadList().then(setState).catch(console.error);
+    PopularAdminService.loadList().then(setState).catch(console.error);
   }, []);
 
   const insertRow = useCallback(
     async (e: FormEvent<HTMLFormElement>) => {
       e.preventDefault();
-
       const formData = new FormData(e.currentTarget);
-      formData.set('date', new Date().toISOString());
 
       try {
-        const row = await FeedbackAdminService.insertOne(
-          Object.fromEntries(
-            formData.entries(),
-          ) as Partial<AdminTypes.Feedback>,
+        const row = await PopularAdminService.insertOne(
+          Object.fromEntries(formData.entries()) as AdminTypes.PopularPostBody,
         );
         setState((prevState) => [row, ...prevState]);
-        showAlertSuccess(ALERT_MESSAGES.ADD_SUCCESS);
+        showAlertSuccess(ALERT_MESSAGES.INSERT_SUCCESS);
       } catch {
-        showAlertError(ALERT_MESSAGES.ADD_ERROR);
+        showAlertError(ALERT_MESSAGES.INSERT_ERROR);
       }
     },
     [showAlertSuccess, showAlertError, ALERT_MESSAGES],
@@ -41,16 +37,9 @@ export const useFeedbackAdminState = () => {
     async (e: FormEvent<HTMLFormElement>) => {
       e.preventDefault();
       const formData = new FormData(e.currentTarget);
-      formData.set('date', new Date().toISOString());
-
       try {
-        const row = await FeedbackAdminService.upsertOne(
-          Object.fromEntries(
-            formData.entries(),
-          ) as Partial<AdminTypes.Feedback>,
-        );
-        setState((prevState) =>
-          prevState.map((item) => (item.id === row.id ? row : item)),
+        await PopularAdminService.upsertOne(
+          Object.fromEntries(formData.entries()) as AdminTypes.PopularPostBody,
         );
         showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
       } catch {
@@ -63,7 +52,7 @@ export const useFeedbackAdminState = () => {
   const deleteRow = useCallback(
     async (rowId: string | number) => {
       try {
-        await FeedbackAdminService.deleteOne(rowId);
+        await PopularAdminService.deleOne(rowId);
         setState((prevState) => prevState.filter(({ id }) => id !== rowId));
         showAlertSuccess(ALERT_MESSAGES.DELETE_SUCCESS);
       } catch {

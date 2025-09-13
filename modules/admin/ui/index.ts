@@ -8,3 +8,4 @@ export * from './RemoveImageButton';
 export * from './ImageCell';
 export * from './TreeButton';
 export * from './NavBtn';
+export * from './LockButton';

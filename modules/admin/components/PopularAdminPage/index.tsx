@@ -8,21 +8,21 @@ import {
 
 import { transformTableRowData } from '@admin/utils';
 
-import { FEEDBACK_COLS_DICTIONARY } from './feedbackCols';
-import { FeedbackAdminForm } from './FeedbackAdminForm';
-import { useFeedbackAdminState } from './useFeedbackAdminState';
+import { PopularAdminForm } from './PopularAdminForm';
+import { usePopularAdminState } from './usePopularAdminState';
+import { POPULAR_COLS_DICTIONARY } from './popularCols';
 
-export const FeedbackAdminSection = () => {
-  const { state, insertRow, upsertRow, deleteRow } = useFeedbackAdminState();
+export const PopularAdminPage = () => {
+  const { state, insertRow, upsertRow, deleteRow } = usePopularAdminState();
 
   return (
     <>
       <AdminDialog
-        title="Добавить отзыв"
+        title="Добавить пост в популярные"
         openBtn={(openDialog) => <AddButton onClick={openDialog} />}
       >
         {(closeDialog) => (
-          <FeedbackAdminForm
+          <PopularAdminForm
             submitLabel="Добавить"
             submitForm={insertRow}
             closeDialog={closeDialog}
@@ -32,18 +32,19 @@ export const FeedbackAdminSection = () => {
 
       {state.length > 0 ? (
         <AdminTable
-          headers={Object.values(FEEDBACK_COLS_DICTIONARY)}
-          rows={transformTableRowData(state, FEEDBACK_COLS_DICTIONARY)}
+          headers={Object.values(POPULAR_COLS_DICTIONARY)}
+          rows={transformTableRowData(state, POPULAR_COLS_DICTIONARY)}
+          deleteImage={() => {}}
         >
           {(id: string | number) => {
             return (
               <>
                 <AdminDialog
-                  title="Редактировать отзыв"
+                  title="Редактировать популярность"
                   openBtn={(openDialog) => <EditButton onClick={openDialog} />}
                 >
                   {(closeDialog) => (
-                    <FeedbackAdminForm
+                    <PopularAdminForm
                       submitLabel="Редактировать"
                       submitForm={upsertRow}
                       closeDialog={closeDialog}
@@ -51,6 +52,7 @@ export const FeedbackAdminSection = () => {
                     />
                   )}
                 </AdminDialog>
+
                 <DeleteButton
                   onClick={() => {
                     deleteRow(id);

@@ -13,7 +13,7 @@ const RequestModalForm = () => {
   return (
     <>
       <Field component={CustomFormikInputField} name="name" label="Имя" />
-      <Field component={CustomFormikPhoneField} name="phone" label="Фамилия" />
+      <Field component={CustomFormikPhoneField} name="phone" label="Телефон" />
       <Field
         component={CustomFormikTextArea}
         name="requestText"

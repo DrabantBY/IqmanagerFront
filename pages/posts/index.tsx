@@ -5,11 +5,22 @@ import type { BreadcrumbsType } from '@common/types';
 
 import Head from 'next/head';
 
-import { DEFAULT_QUANTITY, BANNERS_DICTIONARY } from '@common/const';
+import {
+  DEFAULT_QUANTITY,
+  BANNERS_DICTIONARY,
+  DEFAULT_PAGE,
+} from '@common/const';
 import { Breadcrumbs, CategoryBanner } from '@common/ui';
 import { useResizeObserver } from '@common/hooks';
 
-import { PostsFilter, PostsList, Pagination, Sorting } from '@posts/components';
+import {
+  PostsFilter,
+  PostsList,
+  Pagination,
+  Sorting,
+  HeadTags,
+} from '@posts/components';
+
 import { PostsService } from '@posts/services';
 
 import styles from './page.module.scss';
@@ -56,6 +67,12 @@ const PostsPage = ({
             currentCategory.metaDescription ||
             `список объявлений категории ${currentCategory.categoryNames}`
           }
+        />
+
+        <HeadTags
+          id={query.id as string}
+          page={Number(query.p) || DEFAULT_PAGE}
+          size={list.totalCount}
         />
       </Head>
 

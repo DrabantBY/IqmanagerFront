@@ -11,7 +11,7 @@ import {
 import { ApiService } from '@common/services';
 
 export class PostsApiService {
-  static async getPosts(
+  static async fetchList(
     queries: PostsType.QueryParams,
   ): Promise<PostsType.List> {
     const params = { ...queries };

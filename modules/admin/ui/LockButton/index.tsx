@@ -1,23 +1,18 @@
 import { memo } from 'react';
 
 import Fab from '@mui/material/Fab';
-import LockIcon from '@mui/icons-material/Lock';
+import LockOutlineIcon from '@mui/icons-material/LockOutline';
 import LockOpenIcon from '@mui/icons-material/LockOpen';
 
-type DeleteButtonProps = {
+type LockButtonProps = {
   blocked?: boolean;
   onClick: () => void;
 };
 
-export const LockButton = memo(({ blocked, ...other }: DeleteButtonProps) => {
+export const LockButton = memo(({ blocked, ...other }: LockButtonProps) => {
   return (
-    <Fab
-      size="small"
-      color={blocked ? 'warning' : 'success'}
-      aria-label="block"
-      {...other}
-    >
-      {blocked ? <LockIcon /> : <LockOpenIcon />}
+    <Fab size="small" color={blocked ? 'error' : 'success'} {...other}>
+      {blocked ? <LockOutlineIcon /> : <LockOpenIcon />}
     </Fab>
   );
 });

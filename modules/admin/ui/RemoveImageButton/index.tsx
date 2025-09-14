@@ -10,7 +10,7 @@ type CloseButtonProps = {
 
 export const RemoveImageButton = memo((props: CloseButtonProps) => {
   return (
-    <Fab size='small' color="warning" aria-label="delete" {...props}  >
+    <Fab size="small" color="warning" {...props}>
       <HideImageIcon />
     </Fab>
   );

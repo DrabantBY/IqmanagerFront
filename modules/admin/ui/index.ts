@@ -9,3 +9,6 @@ export * from './ImageCell';
 export * from './TreeButton';
 export * from './NavBtn';
 export * from './LockButton';
+export * from './LikeButton';
+export * from './StarButton';
+export * from './PercentButton';

@@ -9,7 +9,7 @@ type EditButtonProps = {
 
 export const EditButton = memo((props: EditButtonProps) => {
   return (
-    <Fab size='small' color="secondary" aria-label="edit"  {...props}>
+    <Fab size="small" color="secondary" {...props}>
       <EditIcon />
     </Fab>
   );

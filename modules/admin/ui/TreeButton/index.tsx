@@ -10,7 +10,7 @@ type TreeButtonProps = {
 
 export const TreeButton = memo((props: TreeButtonProps) => {
   return (
-    <Fab size="small" color="success" aria-label="edit" {...props}>
+    <Fab size="small" color="success" {...props}>
       <AccountTreeIcon />
     </Fab>
   );

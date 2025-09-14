@@ -9,7 +9,7 @@ type ImageButtonProps = {
 
 export const ImageButton = (props: ImageButtonProps) => {
   return (
-    <Fab size="small" color="info" aria-label="add image" component="label">
+    <Fab size="small" color="info" component="label">
       <ImageIcon />
       <input type="file" accept="image/*" hidden {...props} />
     </Fab>

@@ -1,7 +1,7 @@
 import type { ChangeEvent } from 'react';
 
 import Fab from '@mui/material/Fab';
-import ImageIcon from '@mui/icons-material/Image';
+import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 
 type ImageButtonProps = {
   onChange: (value: ChangeEvent<HTMLInputElement>) => void;
@@ -10,7 +10,7 @@ type ImageButtonProps = {
 export const ImageButton = (props: ImageButtonProps) => {
   return (
     <Fab size="small" color="info" component="label">
-      <ImageIcon />
+      <ImageOutlinedIcon />
       <input type="file" accept="image/*" hidden {...props} />
     </Fab>
   );

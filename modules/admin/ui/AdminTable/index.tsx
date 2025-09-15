@@ -53,10 +53,10 @@ export const AdminTable = ({
             <TableRow key={id}>
               {values.map((value, index) => (
                 <TableCell key={index}>
-                  {checkImageExt(value) && deleteImage ? (
+                  {checkImageExt(value) ? (
                     <ImageCell
                       imageId={id}
-                      deleteImage={deleteImage}
+                      deleteImage={deleteImage ?? (() => {})}
                       imageName={value as string}
                     />
                   ) : (

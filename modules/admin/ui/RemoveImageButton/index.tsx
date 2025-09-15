@@ -1,7 +1,7 @@
 import { memo } from 'react';
 
 import Fab from '@mui/material/Fab';
-import HideImageIcon from '@mui/icons-material/HideImage';
+import HideImageOutlinedIcon from '@mui/icons-material/HideImageOutlined';
 
 type CloseButtonProps = {
   className?: string;
@@ -10,8 +10,8 @@ type CloseButtonProps = {
 
 export const RemoveImageButton = memo((props: CloseButtonProps) => {
   return (
-    <Fab size='small' color="warning" aria-label="delete" {...props}  >
-      <HideImageIcon />
+    <Fab size="small" color="warning" {...props}>
+      <HideImageOutlinedIcon />
     </Fab>
   );
 });

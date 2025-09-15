@@ -36,6 +36,7 @@ export const FeedbackAdminForm = memo(
               closeDialog();
             }}
             sx={{
+              minInlineSize: '350px',
               display: 'flex',
               flexDirection: 'column',
               gap: 2,
@@ -104,7 +105,7 @@ export const FeedbackAdminForm = memo(
               size="small"
               variant="outlined"
               multiline
-              rows="3"
+              rows="8"
             />
           </Box>
         </DialogContent>

@@ -1,7 +1,7 @@
 import { memo } from 'react';
 
-import EditIcon from '@mui/icons-material/Edit';
 import Fab from '@mui/material/Fab';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 
 type EditButtonProps = {
   onClick: () => void;
@@ -9,8 +9,8 @@ type EditButtonProps = {
 
 export const EditButton = memo((props: EditButtonProps) => {
   return (
-    <Fab size='small' color="secondary" aria-label="edit"  {...props}>
-      <EditIcon />
+    <Fab size="small" color="secondary" {...props}>
+      <EditOutlinedIcon />
     </Fab>
   );
 });

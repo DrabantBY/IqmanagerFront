@@ -1,6 +1,6 @@
 type RawRow = {
   id: number;
-  [key: string]: string | number | boolean | null;
+  [key: string]: string | number | boolean | null | object;
 };
 
 type NormalRow = {
@@ -12,23 +12,28 @@ type Dictionary = Readonly<object>;
 
 const normalizeRow = (row: RawRow, dictionary: Dictionary) => {
   return Object.entries(row).reduce<(string | number)[]>((acc, [key, val]) => {
-    if (dictionary[key] && val === null) {
+    if (dictionary[key] === undefined) {
+      return acc;
+    }
+
+    if (val === null) {
       acc.push('null');
       return acc;
     }
 
-    if (dictionary[key] && typeof val === 'boolean' && val) {
+    if (typeof val === 'boolean' && val) {
       acc.push('да');
       return acc;
     }
 
-    if (dictionary[key] && typeof val === 'boolean' && !val) {
+    if (typeof val === 'boolean' && !val) {
       acc.push('нет');
       return acc;
     }
 
-    if (dictionary[key]) {
-      acc.push(val as string | number);
+    if (typeof val === 'string' || typeof val === 'number') {
+      acc.push(val);
+      return acc;
     }
 
     return acc;

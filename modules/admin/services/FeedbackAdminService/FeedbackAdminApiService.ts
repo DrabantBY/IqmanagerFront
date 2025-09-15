@@ -4,12 +4,16 @@ import { API } from '@common/const';
 import { ApiService } from '@common/services';
 
 export class FeedbackAdminApiService {
-  static async fetchFeedback() {
+  static async fetchFeedback(params: Partial<AdminTypes.FeedbackFilter>) {
     const response = await ApiService.get(API.ADMIN.FEEDBACK.LIST(), {
       credentials: true,
+      params,
     });
 
-    return (await response.json()) as AdminTypes.Feedback[];
+    return (await response.json()) as {
+      feedbacks: AdminTypes.Feedback[];
+      total: number;
+    };
   }
 
   static async insertFeedback(body: Partial<AdminTypes.Feedback>) {

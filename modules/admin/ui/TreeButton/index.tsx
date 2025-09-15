@@ -1,7 +1,7 @@
 import { memo } from 'react';
 
 import Fab from '@mui/material/Fab';
-import AccountTreeIcon from '@mui/icons-material/AccountTree';
+import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined';
 
 type TreeButtonProps = {
   disabled?: boolean;
@@ -10,8 +10,8 @@ type TreeButtonProps = {
 
 export const TreeButton = memo((props: TreeButtonProps) => {
   return (
-    <Fab size="small" color="success" aria-label="edit" {...props}>
-      <AccountTreeIcon />
+    <Fab size="small" color="success" {...props}>
+      <AccountTreeOutlinedIcon />
     </Fab>
   );
 });

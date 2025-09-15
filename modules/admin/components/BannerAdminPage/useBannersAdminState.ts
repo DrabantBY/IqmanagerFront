@@ -74,22 +74,22 @@ export const useBannerAdminState = () => {
   );
 
   const upsertImage = useCallback(
-    async (e: ChangeEvent<HTMLInputElement>, id: string | number) => {
-      if (!e.target.files || e.target.files.length === 0) {
+    async ({ target }: ChangeEvent<HTMLInputElement>, id: string | number) => {
+      if (!target.files || target.files.length === 0) {
         showAlertInfo('Данные не выбраны');
+        return;
       }
       const formData = new FormData();
-      formData.set('image', e.target.files![0]);
+      formData.set('image', target.files[0]);
 
       try {
         await BannersAdminService.upsertImage(id, formData);
-        const { name } = e.target.files![0];
+        const { name } = target.files[0];
         setState((prevState) =>
           prevState.map((item) =>
             item.id === id ? { ...item, bannerBackgroundImage: name } : item,
           ),
         );
-
         showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
       } catch {
         showAlertError(ALERT_MESSAGES.UPSERT_ERROR);

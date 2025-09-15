@@ -8,7 +8,7 @@ import { PostsApiService } from './PostsApiService';
 export class PostsService {
   static async loadPostsPageData(queries: PostsType.QueryParams) {
     return await Promise.all([
-      PostsApiService.getPosts(queries),
+      PostsApiService.fetchList(queries),
       BreadcrumbsService.fetchList(queries.id),
       CategoriesService.fetchOne(queries.id),
     ]);

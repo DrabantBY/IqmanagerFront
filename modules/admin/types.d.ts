@@ -22,10 +22,31 @@ export namespace AdminTypes {
     country: string;
     category: string;
     hasContract: boolean;
+    lowPrice: boolean;
+    star: boolean;
+    likeIq: boolean;
     status: string;
     blocked: boolean;
     dateCreation: string;
     dateEdit: string;
+    mainImage: string;
+    imagesSet: { id: number; path: string }[];
+    videoSet: [];
+    pdfSet: [];
+  };
+
+  type PostFilter = {
+    id: string;
+    category: string;
+    performer: string;
+    phone: string;
+    country: string;
+    region: string;
+    blocked: string;
+    contract: string;
+    status: string;
+    page: string;
+    size: string;
   };
 
   type Banner = {
@@ -48,6 +69,8 @@ export namespace AdminTypes {
     text: null | string;
     username: string;
   };
+
+  type FeedbackFilter = { page: string; size: string };
 
   type Category = {
     id: number;

@@ -2,8 +2,8 @@ import type { AdminTypes } from '@admin/types';
 import { FeedbackAdminApiService } from './FeedbackAdminApiService';
 
 export class FeedbackAdminService {
-  static loadList() {
-    return FeedbackAdminApiService.fetchFeedback();
+  static loadList(params: Partial<AdminTypes.FeedbackFilter>) {
+    return FeedbackAdminApiService.fetchFeedback(params);
   }
 
   static insertOne(body: Partial<AdminTypes.Feedback>) {

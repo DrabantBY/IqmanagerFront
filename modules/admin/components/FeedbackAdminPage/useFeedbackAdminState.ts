@@ -1,19 +1,42 @@
 import type { AdminTypes } from '@admin/types';
-import type { FormEvent } from 'react';
+import type { FormEvent, MouseEvent } from 'react';
 
 import { useCallback, useEffect, useState } from 'react';
-import { ALERT_MESSAGES } from '@common/const';
+import { ALERT_MESSAGES, DEFAULT_PAGE, DEFAULT_QUANTITY } from '@common/const';
 import { useShowAlert } from '@common/hooks';
 
 import { FeedbackAdminService } from '@admin/services';
 
 export const useFeedbackAdminState = () => {
+  const [params, setParams] = useState<Partial<AdminTypes.FeedbackFilter>>({
+    page: `${DEFAULT_PAGE}`,
+    size: `${DEFAULT_QUANTITY}`,
+  });
   const [state, setState] = useState<AdminTypes.Feedback[]>([]);
+  const [total, setTotal] = useState<number>(0);
   const { showAlertSuccess, showAlertError } = useShowAlert();
 
-  useEffect(() => {
-    FeedbackAdminService.loadList().then(setState).catch(console.error);
+  const loadList = useCallback(
+    async (params: Partial<AdminTypes.FeedbackFilter>) => {
+      try {
+        const { feedbacks, total } =
+          await FeedbackAdminService.loadList(params);
+        setState(feedbacks);
+        setTotal(total);
+      } catch {
+        showAlertError(ALERT_MESSAGES.FETCH_ERROR);
+      }
+    },
+    [showAlertError, ALERT_MESSAGES],
+  );
+
+  const onPageChange = useCallback((_: MouseEvent | null, value: number) => {
+    setParams((prevParams) => ({ ...prevParams, page: `${value}` }));
   }, []);
+
+  useEffect(() => {
+    loadList(params);
+  }, [loadList, params]);
 
   const insertRow = useCallback(
     async (e: FormEvent<HTMLFormElement>) => {
@@ -73,5 +96,16 @@ export const useFeedbackAdminState = () => {
     [showAlertSuccess, showAlertError, ALERT_MESSAGES],
   );
 
-  return { state, insertRow, upsertRow, deleteRow };
+  return {
+    state,
+    insertRow,
+    upsertRow,
+    deleteRow,
+    pagination: {
+      count: total,
+      page: Number(params.page) || DEFAULT_PAGE,
+      onPageChange,
+      rowsPerPage: Number(params.size) || DEFAULT_QUANTITY,
+    },
+  };
 };

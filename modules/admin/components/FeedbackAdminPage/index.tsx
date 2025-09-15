@@ -13,7 +13,8 @@ import { FeedbackAdminForm } from './FeedbackAdminForm';
 import { useFeedbackAdminState } from './useFeedbackAdminState';
 
 export const FeedbackAdminPage = () => {
-  const { state, insertRow, upsertRow, deleteRow } = useFeedbackAdminState();
+  const { state, insertRow, upsertRow, deleteRow, pagination } =
+    useFeedbackAdminState();
 
   return (
     <>
@@ -34,6 +35,7 @@ export const FeedbackAdminPage = () => {
         <AdminTable
           headers={Object.values(FEEDBACK_COLS_DICTIONARY)}
           rows={transformTableRowData(state, FEEDBACK_COLS_DICTIONARY)}
+          pagination={pagination}
         >
           {(id: string | number) => {
             return (

@@ -1,0 +1,301 @@
+import type { ChangeEvent, FormEvent, MouseEvent } from 'react';
+import type { AdminPostType } from '../types';
+
+import { useCallback, useEffect, useState } from 'react';
+
+import { ALERT_MESSAGES, DEFAULT_PAGE, DEFAULT_QUANTITY } from '@common/const';
+import { useShowAlert } from '@common/hooks';
+
+import { PostAdminService } from '../services';
+
+export const usePostAdminState = () => {
+  const [params, setParams] = useState<Partial<AdminPostType.Filters>>({
+    page: `${DEFAULT_PAGE}`,
+    size: `${DEFAULT_QUANTITY}`,
+  });
+  const [state, setState] = useState<AdminPostType.Data[]>([]);
+  const [total, setTotal] = useState<number>(0);
+
+  const { showAlertSuccess, showAlertError, showAlertInfo } = useShowAlert();
+
+  const loadList = useCallback(
+    async (params: Partial<AdminPostType.Filters>) => {
+      try {
+        const { post, size } = await PostAdminService.loadList(params);
+        setState(post);
+        setTotal(size);
+      } catch {
+        showAlertError(ALERT_MESSAGES.FETCH_ERROR);
+      }
+    },
+    [showAlertError, ALERT_MESSAGES],
+  );
+
+  const submitForm = useCallback(
+    (e: FormEvent<HTMLFormElement>) => {
+      e.preventDefault();
+      const formData = new FormData(e.currentTarget);
+      const params = Object.fromEntries(
+        formData.entries(),
+      ) as Partial<AdminPostType.Filters>;
+      params.blocked = `${!!params.blocked}`;
+      params.contract = `${!!params.contract}`;
+      params.page = `${DEFAULT_PAGE}`;
+      console.log(params);
+      setParams((prevParams) => ({
+        ...prevParams,
+        ...params,
+      }));
+    },
+    [DEFAULT_PAGE],
+  );
+
+  const resetForm = useCallback(() => {
+    setParams({ page: `${DEFAULT_PAGE}`, size: `${DEFAULT_QUANTITY}` });
+  }, [DEFAULT_PAGE, DEFAULT_QUANTITY]);
+
+  const onPageChange = useCallback((_: MouseEvent | null, value: number) => {
+    setParams((prevParams) => ({ ...prevParams, page: `${value}` }));
+  }, []);
+
+  useEffect(() => {
+    loadList(params);
+  }, [loadList, params]);
+
+  const upsertBlock = useCallback(
+    async (id: string | number) => {
+      try {
+        await PostAdminService.upsertBlock(id);
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === id ? { ...item, blocked: !item.blocked } : item,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
+      }
+    },
+    [showAlertSuccess, showAlertError, ALERT_MESSAGES],
+  );
+
+  const upsertBudget = useCallback(
+    async (id: string | number) => {
+      try {
+        await PostAdminService.upsertBudget(id);
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === id ? { ...item, lowPrice: !item.lowPrice } : item,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
+      }
+    },
+    [showAlertSuccess, showAlertError, ALERT_MESSAGES],
+  );
+
+  const upsertStar = useCallback(
+    async (id: string | number) => {
+      try {
+        await PostAdminService.upsertStar(id);
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === id ? { ...item, star: !item.star } : item,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
+      }
+    },
+    [showAlertSuccess, showAlertError, ALERT_MESSAGES],
+  );
+
+  const upsertLike = useCallback(
+    async (id: string | number) => {
+      try {
+        await PostAdminService.upsertLike(id);
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === id ? { ...item, likeIq: !item.likeIq } : item,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
+      }
+    },
+    [showAlertSuccess, showAlertError, ALERT_MESSAGES],
+  );
+
+  const upsertMainImage = useCallback(
+    async ({ target }: ChangeEvent<HTMLInputElement>, id: string | number) => {
+      if (!target.files || target.files.length === 0) {
+        showAlertInfo('Данные не выбраны');
+        return;
+      }
+
+      const formData = new FormData();
+      formData.set('mainImage', target.files[0]);
+
+      try {
+        await PostAdminService.upsertMainImage(id, formData);
+        const { name } = target.files[0];
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === id ? { ...item, mainImage: name } : item,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
+      }
+    },
+    [showAlertSuccess, showAlertError, showAlertInfo, ALERT_MESSAGES],
+  );
+
+  const deleteMainImage = useCallback(
+    async (id: string | number) => {
+      try {
+        await PostAdminService.deleteMainImage(id);
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === id ? { ...item, mainImage: 'null' } : item,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.DELETE_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.DELETE_ERROR);
+      }
+    },
+    [showAlertError, showAlertError, ALERT_MESSAGES],
+  );
+
+  const upsertImages = useCallback(
+    async ({ target }: ChangeEvent<HTMLInputElement>, id: string | number) => {
+      if (!target.files || target.files.length === 0) {
+        showAlertInfo('Данные не выбраны');
+        return;
+      }
+
+      const formData = new FormData();
+      for (const file of target.files) {
+        formData.append('image', file);
+      }
+
+      try {
+        const images = await PostAdminService.upsertImages(id, formData);
+
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === id
+              ? { ...item, imagesSet: [...item.imagesSet, ...images] }
+              : item,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
+      }
+    },
+    [showAlertSuccess, showAlertError, showAlertInfo, ALERT_MESSAGES],
+  );
+
+  const deleteImage = useCallback(
+    async (postId: string | number, imageId) => {
+      try {
+        await PostAdminService.deleteImage(postId, imageId);
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === postId
+              ? {
+                  ...item,
+                  imagesSet: item.imagesSet.filter((img) => img.id !== imageId),
+                }
+              : item,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.DELETE_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.DELETE_ERROR);
+      }
+    },
+    [showAlertError, showAlertError, ALERT_MESSAGES],
+  );
+
+  const upsertDocs = useCallback(
+    async ({ target }: ChangeEvent<HTMLInputElement>, id: string | number) => {
+      if (!target.files || target.files.length === 0) {
+        showAlertInfo('Данные не выбраны');
+        return;
+      }
+
+      const formData = new FormData();
+      for (const file of target.files) {
+        formData.append('pdf', file);
+      }
+
+      try {
+        const docs = await PostAdminService.upsertDocs(id, formData);
+
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === id
+              ? { ...item, pdfSet: [...item.pdfSet, ...docs] }
+              : item,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
+      }
+    },
+    [showAlertSuccess, showAlertError, showAlertInfo, ALERT_MESSAGES],
+  );
+
+  const deleteDoc = useCallback(
+    async (postId: string | number, docId) => {
+      try {
+        await PostAdminService.deleteDoc(postId, docId);
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === postId
+              ? {
+                  ...item,
+                  pdfSet: item.pdfSet.filter((doc) => doc.id !== docId),
+                }
+              : item,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.DELETE_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.DELETE_ERROR);
+      }
+    },
+    [showAlertError, showAlertError, ALERT_MESSAGES],
+  );
+
+  return {
+    state,
+    upsertBlock,
+    upsertLike,
+    upsertBudget,
+    upsertStar,
+    upsertMainImage,
+    deleteMainImage,
+    upsertImages,
+    deleteImage,
+    upsertDocs,
+    deleteDoc,
+    submitForm,
+    resetForm,
+    pagination: {
+      count: total,
+      page: Number(params.page) || DEFAULT_PAGE,
+      onPageChange,
+      rowsPerPage: Number(params.size) || DEFAULT_QUANTITY,
+    },
+  };
+};

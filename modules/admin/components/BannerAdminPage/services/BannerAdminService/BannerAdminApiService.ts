@@ -40,10 +40,12 @@ export class BannerAdminApiService {
   }
 
   static async upsertImage(id: string | number, body: FormData) {
-    await ApiService.post(API.ADMIN.BANNERS.UPSERT_IMG(id), {
+    const response = await ApiService.post(API.ADMIN.BANNERS.UPSERT_IMG(id), {
       credentials: true,
       body,
     });
+
+    return (await response.text()) as string;
   }
 
   static async deleteImage(id: string | number) {

@@ -178,11 +178,11 @@ export const usePostAdminState = () => {
       formData.set('mainImage', target.files[0]);
 
       try {
-        await PostAdminService.upsertMainImage(id, formData);
-        const { name } = target.files[0];
+        const mainImage = await PostAdminService.upsertMainImage(id, formData);
+
         setState((prevState) =>
           prevState.map((item) =>
-            item.id === id ? { ...item, mainImage: name } : item,
+            item.id === id ? { ...item, mainImage } : item,
           ),
         );
         showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
@@ -293,7 +293,7 @@ export const usePostAdminState = () => {
   );
 
   const deleteDoc = useCallback(
-    async (postId: string | number, docId) => {
+    async (postId: string | number, docId: string | number) => {
       try {
         await PostAdminService.deleteDoc(postId, docId);
         setState((prevState) =>
@@ -319,12 +319,12 @@ export const usePostAdminState = () => {
       try {
         e.preventDefault();
         const { value } = e.currentTarget.elements['video'];
-        await PostAdminService.upsertVideo(id, value);
+        const video = await PostAdminService.upsertVideo(id, value);
 
         setState((prevState) =>
           prevState.map((item) =>
             item.id === id
-              ? { ...item, videoSet: [...item.videoSet, value] }
+              ? { ...item, videoSet: [...item.videoSet, video] }
               : item,
           ),
         );
@@ -345,7 +345,9 @@ export const usePostAdminState = () => {
             item.id === postId
               ? {
                   ...item,
-                  videoSet: item.videoSet.filter((item) => item.id !== videoId),
+                  videoSet: item.videoSet.filter(
+                    (video) => video.id !== videoId,
+                  ),
                 }
               : item,
           ),

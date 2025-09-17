@@ -52,10 +52,15 @@ export class PostAdminApiService {
   }
 
   static async upsertMainImage(id: string | number, body: FormData) {
-    await ApiService.post(API.ADMIN.POSTS.UPSERT_MAIN_IMAGE(id), {
-      credentials: true,
-      body,
-    });
+    const response = await ApiService.post(
+      API.ADMIN.POSTS.UPSERT_MAIN_IMAGE(id),
+      {
+        credentials: true,
+        body,
+      },
+    );
+
+    return (await response.text()) as string;
   }
 
   static async deleteMainImage(id: string | number) {
@@ -101,10 +106,15 @@ export class PostAdminApiService {
   }
 
   static async upsertVideo(postId: string | number, video: string) {
-    await ApiService.post(API.ADMIN.POSTS.UPSERT_VIDEO(postId), {
-      credentials: true,
-      params: { video },
-    });
+    const response = await ApiService.post(
+      API.ADMIN.POSTS.UPSERT_VIDEO(postId),
+      {
+        credentials: true,
+        params: { video },
+      },
+    );
+
+    return (await response.json()) as AdminPostType.VideoData;
   }
 
   static async deleteVideo(id: string | number) {

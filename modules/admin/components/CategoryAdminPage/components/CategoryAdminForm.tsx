@@ -39,6 +39,7 @@ export const CategoryAdminForm = memo(
               closeDialog();
             }}
             sx={{
+              minInlineSize: '350px',
               display: 'flex',
               flexDirection: 'column',
               gap: 2,

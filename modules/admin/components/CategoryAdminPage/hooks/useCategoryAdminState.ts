@@ -105,12 +105,10 @@ export const useCategoryAdminState = () => {
       formData.set('image', target.files[0]);
 
       try {
-        await CategoryAdminService.upsertImage(id, formData);
-        const { name } = target.files[0];
+        const image = await CategoryAdminService.upsertImage(id, formData);
+
         setState((prevState) =>
-          prevState.map((item) =>
-            item.id === id ? { ...item, image: name } : item,
-          ),
+          prevState.map((item) => (item.id === id ? { ...item, image } : item)),
         );
         showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
       } catch {

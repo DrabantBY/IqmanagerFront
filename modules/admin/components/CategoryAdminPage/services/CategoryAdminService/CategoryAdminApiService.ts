@@ -37,9 +37,11 @@ export class CategoryAdminApiService {
   }
 
   static async upsertImage(id: string | number, body: FormData) {
-    await ApiService.post(API.ADMIN.CATEGORY.UPSERT_IMG(id), {
+    const response = await ApiService.post(API.ADMIN.CATEGORY.UPSERT_IMG(id), {
       credentials: true,
       body,
     });
+
+    return (await response.text()) as string;
   }
 }

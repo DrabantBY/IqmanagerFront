@@ -83,15 +83,19 @@ export const useBannerAdminState = () => {
       formData.set('image', target.files[0]);
 
       try {
-        await BannerAdminService.upsertImage(id, formData);
-        const { name } = target.files[0];
+        const bannerBackgroundImage = await BannerAdminService.upsertImage(
+          id,
+          formData,
+        );
+
         setState((prevState) =>
           prevState.map((item) =>
-            item.id === id ? { ...item, bannerBackgroundImage: name } : item,
+            item.id === id ? { ...item, bannerBackgroundImage } : item,
           ),
         );
         showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
-      } catch {
+      } catch (e) {
+        console.error(e);
         showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
       }
     },

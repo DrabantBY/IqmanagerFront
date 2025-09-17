@@ -42,7 +42,6 @@ export const usePostAdminState = () => {
       params.blocked = `${!!params.blocked}`;
       params.contract = `${!!params.contract}`;
       params.page = `${DEFAULT_PAGE}`;
-      console.log(params);
       setParams((prevParams) => ({
         ...prevParams,
         ...params,
@@ -153,12 +152,12 @@ export const usePostAdminState = () => {
       try {
         e.preventDefault();
         const { value } = e.currentTarget.elements['ownerId'];
-        await PostAdminService.upsertOwner(postId, value);
-        // setState((prevState) =>
-        //   prevState.map((item) =>
-        //     item.id === id ? { ...item, status } : item,
-        //   ),
-        // );
+        const performer = await PostAdminService.upsertOwner(postId, value);
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === postId ? { ...item, performer } : item,
+          ),
+        );
         showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
       } catch {
         showAlertError(ALERT_MESSAGES.UPSERT_ERROR);

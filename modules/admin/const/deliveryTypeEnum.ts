@@ -6,7 +6,7 @@ export enum DeliveryTypeEnum {
   PER_KM = 'PER_KILOMETER',
   FIXED = 'FIXED',
   FIXED_PER_KM = 'FIXED_AND_PER_KILOMETER',
-  FIXED_MIX = 'FIXED_PLUS_FIXED',
+  FIXED_SUM = 'FIXED_PLUS_FIXED',
 }
 
 export const DELIVERY_TYPE_LIST = Object.freeze([
@@ -17,5 +17,5 @@ export const DELIVERY_TYPE_LIST = Object.freeze([
   DeliveryTypeEnum.PER_KM,
   DeliveryTypeEnum.FIXED,
   DeliveryTypeEnum.FIXED_PER_KM,
-  DeliveryTypeEnum.FIXED_MIX,
+  DeliveryTypeEnum.FIXED_SUM,
 ]);

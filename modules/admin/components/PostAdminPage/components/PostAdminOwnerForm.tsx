@@ -27,7 +27,7 @@ export const PostAdminOwnerForm = memo(
       <AdminDialog
         title="Изменить исполнителя"
         openBtn={(openDialog) => (
-          <Fab size="small" color="secondary" onClick={openDialog}>
+          <Fab size="small" color="primary" onClick={openDialog}>
             <PersonOutlineOutlinedIcon />
           </Fab>
         )}
@@ -44,6 +44,10 @@ export const PostAdminOwnerForm = memo(
                 }}
                 sx={{
                   minInlineSize: '350px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 2,
+                  mt: 1,
                 }}
               >
                 <TextField

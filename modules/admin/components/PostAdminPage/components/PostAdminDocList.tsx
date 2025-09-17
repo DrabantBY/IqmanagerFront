@@ -28,7 +28,7 @@ export const PostAdminDocList = memo(
       <AdminDialog
         title="Список документов"
         openBtn={(openDialog) => (
-          <Fab size="small" color="secondary" onClick={openDialog}>
+          <Fab size="small" color="primary" onClick={openDialog}>
             <DifferenceOutlinedIcon />
           </Fab>
         )}

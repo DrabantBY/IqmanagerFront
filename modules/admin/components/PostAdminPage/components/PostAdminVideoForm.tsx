@@ -31,7 +31,7 @@ export const PostAdminVideoForm = memo(
       <AdminDialog
         title="Список видео"
         openBtn={(openDialog) => (
-          <Fab size="small" color="secondary" onClick={openDialog}>
+          <Fab size="small" color="primary" onClick={openDialog}>
             <VideoLibraryOutlinedIcon />
           </Fab>
         )}

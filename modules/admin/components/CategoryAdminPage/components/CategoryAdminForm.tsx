@@ -3,14 +3,14 @@ import type { AdminCategoryType } from '../types';
 
 import { memo, useId } from 'react';
 
+import { AdminCheckbox } from '@admin/ui';
+
 import Box from '@mui/system/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
-import FormControlLabel from '@mui/material/FormControlLabel';
 
 type CategoryAdminFormProps = {
   submitForm: (e: FormEvent<HTMLFormElement>) => void;
@@ -119,20 +119,16 @@ export const CategoryAdminForm = memo(
             />
 
             <Stack direction="row" spacing="2" justifyContent="space-between">
-              <FormControlLabel
-                control={
-                  <Switch defaultChecked={initialValues?.itsEnd ?? true} />
-                }
+              <AdminCheckbox
                 label="конечная"
                 name="itsEnd"
+                defaultChecked={initialValues?.itsEnd ?? true}
               />
 
-              <FormControlLabel
-                control={
-                  <Switch defaultChecked={initialValues?.hidden ?? true} />
-                }
+              <AdminCheckbox
                 label="скрытая"
                 name="hidden"
+                defaultChecked={initialValues?.hidden ?? true}
               />
             </Stack>
           </Box>

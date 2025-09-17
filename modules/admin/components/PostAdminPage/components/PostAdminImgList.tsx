@@ -26,7 +26,7 @@ export const PostAdminImgList = memo(
       <AdminDialog
         title="Список изображений"
         openBtn={(openDialog) => (
-          <Fab size="small" color="secondary" onClick={openDialog}>
+          <Fab size="small" color="primary" onClick={openDialog}>
             <CollectionsOutlinedIcon />
           </Fab>
         )}

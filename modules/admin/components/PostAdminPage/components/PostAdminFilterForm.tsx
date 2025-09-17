@@ -3,18 +3,19 @@ import { FormEvent } from 'react';
 import { memo } from 'react';
 
 import { POST_STATUS_LIST } from '../const';
+
+import { AdminCheckbox } from '@admin/ui';
+
 import Box from '@mui/system/Box';
 import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
 import Select from '@mui/material/Select';
 import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
-import Checkbox from '@mui/material/Checkbox';
 import TextField from '@mui/material/TextField';
 import InputLabel from '@mui/material/InputLabel';
 import ButtonGroup from '@mui/material/ButtonGroup';
 import FormControl from '@mui/material/FormControl';
-import FormControlLabel from '@mui/material/FormControlLabel';
 
 type PostAdminFilterFormProps = {
   onSubmit: (e: FormEvent<HTMLFormElement>) => void;
@@ -118,24 +119,11 @@ export const PostAdminFilterForm = memo(
             </Grid>
 
             <Grid size={1}>
-              <Paper sx={{ px: 1 }}>
-                <FormControlLabel
-                  control={<Checkbox />}
-                  label="заблокирован"
-                  name="blocked"
-                />
-              </Paper>
+              <AdminCheckbox label="заблокирован" name="blocked" />
             </Grid>
 
             <Grid size={1}>
-              <Paper sx={{ px: 1 }}>
-                <FormControlLabel
-                  control={<Checkbox />}
-                  label="есть договор"
-                  name="contract"
-                  sx={{ gap: 0 }}
-                />
-              </Paper>
+              <AdminCheckbox label="есть договор" name="contract" />
             </Grid>
 
             <Grid size={1}>

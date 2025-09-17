@@ -3,14 +3,14 @@ import type { AdminBannerType } from '../types';
 
 import { memo, useId } from 'react';
 
+import { AdminCheckbox } from '@admin/ui';
+
 import Box from '@mui/system/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
-import FormControlLabel from '@mui/material/FormControlLabel';
 
 type BannerAdminFormProps = {
   submitForm: (e: FormEvent<HTMLFormElement>) => void;
@@ -98,25 +98,17 @@ export const BannerAdminForm = memo(
               defaultValue={initialValues?.serialNumber ?? ''}
             />
 
-            <Stack direction="row" spacing="2" justifyContent="space-between">
-              <FormControlLabel
-                control={
-                  <Switch
-                    defaultChecked={initialValues?.linkPresence ?? true}
-                  />
-                }
+            <Stack direction="row" spacing="1" justifyContent="space-between">
+              <AdminCheckbox
                 label="наличие ссылки"
                 name="linkPresence"
+                defaultChecked={initialValues?.linkPresence ?? true}
               />
 
-              <FormControlLabel
-                control={
-                  <Switch
-                    defaultChecked={initialValues?.bannerVisible ?? true}
-                  />
-                }
+              <AdminCheckbox
                 label="отображен"
                 name="bannerVisible"
+                defaultChecked={initialValues?.bannerVisible ?? true}
               />
             </Stack>
 

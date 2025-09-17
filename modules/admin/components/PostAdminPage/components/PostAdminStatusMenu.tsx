@@ -21,7 +21,7 @@ export const PostAdminStatusMenu = memo(
       <div>
         <Fab
           size="small"
-          color="secondary"
+          color="primary"
           onClick={(e) => setAnchorEl(e.currentTarget)}
         >
           <FactCheckOutlinedIcon />
@@ -31,10 +31,12 @@ export const PostAdminStatusMenu = memo(
           open={!!anchorEl}
           onClose={() => setAnchorEl(null)}
         >
+          <MenuItem disabled>Изменить статус</MenuItem>
+
           {POST_STATUS_LIST.map(({ value, label }) => (
             <MenuItem
               key={value}
-              disabled={defaultValue === value}
+              selected={defaultValue === value}
               onClick={async () => {
                 await action(postId, value);
                 setAnchorEl(null);

@@ -4,12 +4,13 @@ import Fab from '@mui/material/Fab';
 import DeleteForeverOutlinedIcon from '@mui/icons-material/DeleteForeverOutlined';
 
 type DeleteButtonProps = {
-  onClick: () => void;
+  id: string | number;
+  remove: (id: string | number) => void;
 };
 
-export const DeleteButton = memo((props: DeleteButtonProps) => {
+export const DeleteButton = memo(({ id, remove }: DeleteButtonProps) => {
   return (
-    <Fab size="small" color="error" {...props}>
+    <Fab size="small" color="error" onClick={() => remove(id)}>
       <DeleteForeverOutlinedIcon />
     </Fab>
   );

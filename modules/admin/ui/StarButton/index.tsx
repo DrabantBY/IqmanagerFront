@@ -5,12 +5,17 @@ import StarOutlineRoundedIcon from '@mui/icons-material/StarOutlineRounded';
 
 type StarButtonProps = {
   star?: boolean;
-  onClick: () => void;
+  id: string | number;
+  change: (id: string | number) => void;
 };
 
-export const StarButton = memo(({ star, ...other }: StarButtonProps) => {
+export const StarButton = memo(({ star, id, change }: StarButtonProps) => {
   return (
-    <Fab size="small" color={star ? 'warning' : 'default'} {...other}>
+    <Fab
+      size="small"
+      color={star ? 'warning' : 'default'}
+      onClick={() => change(id)}
+    >
       <StarOutlineRoundedIcon />
     </Fab>
   );

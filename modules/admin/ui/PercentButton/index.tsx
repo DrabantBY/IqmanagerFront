@@ -5,13 +5,18 @@ import PercentIcon from '@mui/icons-material/Percent';
 
 type PercentButtonProps = {
   lowPrice?: boolean;
-  onClick: () => void;
+  id: string | number;
+  change: (id: string | number) => void;
 };
 
 export const PercentButton = memo(
-  ({ lowPrice, ...other }: PercentButtonProps) => {
+  ({ lowPrice, id, change }: PercentButtonProps) => {
     return (
-      <Fab size="small" color={lowPrice ? 'success' : 'default'} {...other}>
+      <Fab
+        size="small"
+        color={lowPrice ? 'success' : 'default'}
+        onClick={() => change(id)}
+      >
         <PercentIcon />
       </Fab>
     );

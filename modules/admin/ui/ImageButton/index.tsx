@@ -1,17 +1,25 @@
 import type { ChangeEvent } from 'react';
 
 import Fab from '@mui/material/Fab';
-import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
+import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 
 type ImageButtonProps = {
-  onChange: (value: ChangeEvent<HTMLInputElement>) => void;
+  id: string | number;
+  change: (e: ChangeEvent<HTMLInputElement>, id: string | number) => void;
+  multiple?: boolean;
 };
 
-export const ImageButton = (props: ImageButtonProps) => {
+export const ImageButton = ({ id, change, multiple }: ImageButtonProps) => {
   return (
     <Fab size="small" color="info" component="label">
-      <ImageOutlinedIcon />
-      <input type="file" accept="image/*" hidden {...props} />
+      <AddPhotoAlternateOutlinedIcon />
+      <input
+        type="file"
+        accept="image/*"
+        hidden
+        multiple={multiple}
+        onChange={(e) => change(e, id)}
+      />
     </Fab>
   );
 };

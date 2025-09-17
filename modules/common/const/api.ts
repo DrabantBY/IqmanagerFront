@@ -7,6 +7,9 @@ export const API = {
 
     POSTS: {
       LIST: () => `${API.ADMIN.BASE()}/api/getModerationPosts`,
+      ITEM: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/getPostToUpdate/${id}`,
+      UPSERT: () => `${API.ADMIN.BASE()}/api/editPost`,
       UPSERT_BLOCK: (id: string | number) =>
         `${API.ADMIN.BASE()}/api/switchPostBlockStatus/${id}`,
       UPSERT_LIKE: (id: string | number) =>

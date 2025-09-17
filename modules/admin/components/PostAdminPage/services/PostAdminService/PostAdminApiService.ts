@@ -14,6 +14,23 @@ export class PostAdminApiService {
     return (await response.json()) as AdminPostType.FetchResponse;
   }
 
+  static async fetchOne(id: string | number) {
+    const response = await ApiService.get(API.ADMIN.POSTS.ITEM(id), {
+      credentials: true,
+    });
+
+    return (await response.json()) as AdminPostType.Description;
+  }
+
+  static async upsertOne(body: Partial<AdminPostType.BodyRequest>) {
+    const response = await ApiService.post(API.ADMIN.POSTS.UPSERT(), {
+      credentials: true,
+      body: JSON.stringify(body),
+    });
+
+    return (await response.json()) as AdminPostType.Description;
+  }
+
   static async upsertBlock(id: string | number) {
     await ApiService.patch(API.ADMIN.POSTS.UPSERT_BLOCK(id), {
       credentials: true,

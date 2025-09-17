@@ -7,6 +7,14 @@ export class PostAdminService {
     return PostAdminApiService.fetchList(params);
   }
 
+  static loadOne(id: string | number) {
+    return PostAdminApiService.fetchOne(id);
+  }
+
+  static upsertOne(body: Partial<AdminPostType.BodyRequest>) {
+    return PostAdminApiService.upsertOne(body);
+  }
+
   static upsertBlock(id: string | number) {
     return PostAdminApiService.upsertBlock(id);
   }

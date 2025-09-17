@@ -15,6 +15,8 @@ export const API = {
         `${API.ADMIN.BASE()}/api/switchPostStarStatus/${id}`,
       UPSERT_BUDGET: (id: string | number) =>
         `${API.ADMIN.BASE()}/api/switchPostLowPriceStatus/${id}`,
+      UPSERT_STATUS: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/updatePostStatus/${id}`,
 
       UPSERT_MAIN_IMAGE: (id: string | number) =>
         `${API.ADMIN.BASE()}/api/updateMainImage/${id}`,

@@ -1,5 +1,6 @@
 import type { AdminPostType } from '../../types';
 import { PostAdminApiService } from './PostAdminApiService';
+import { PostStatusEnum } from '@admin/components/PostAdminPage/const';
 
 export class PostAdminService {
   static loadList(params: Partial<AdminPostType.Filters>) {
@@ -22,16 +23,16 @@ export class PostAdminService {
     return PostAdminApiService.upsertStar(id);
   }
 
+  static upsertStatus(id: string | number, status: PostStatusEnum) {
+    return PostAdminApiService.upsertStatus(id, status);
+  }
+
   static upsertMainImage(id: string | number, body: FormData) {
     return PostAdminApiService.upsertMainImage(id, body);
   }
 
   static deleteMainImage(id: string | number) {
     return PostAdminApiService.deleteMainImage(id);
-  }
-
-  static deleteVideo(id: string | number) {
-    return PostAdminApiService.deleteVideo(id);
   }
 
   static upsertImages(id: string | number, body: FormData) {
@@ -48,5 +49,13 @@ export class PostAdminService {
 
   static deleteDoc(postId: string | number, docId: string | number) {
     return PostAdminApiService.deleteDoc(postId, docId);
+  }
+
+  static upsertVideo(id: string | number, video: string) {
+    return PostAdminApiService.upsertVideo(id, video);
+  }
+
+  static deleteVideo(id: string | number) {
+    return PostAdminApiService.deleteVideo(id);
   }
 }

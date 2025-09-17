@@ -1,5 +1,6 @@
 import type { ChangeEvent, FormEvent, MouseEvent } from 'react';
 import type { AdminPostType } from '../types';
+import type { PostStatusEnum } from '../const';
 
 import { useCallback, useEffect, useState } from 'react';
 
@@ -120,6 +121,23 @@ export const usePostAdminState = () => {
         setState((prevState) =>
           prevState.map((item) =>
             item.id === id ? { ...item, likeIq: !item.likeIq } : item,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
+      }
+    },
+    [showAlertSuccess, showAlertError, ALERT_MESSAGES],
+  );
+
+  const upsertStatus = useCallback(
+    async (id: string | number, status: PostStatusEnum) => {
+      try {
+        await PostAdminService.upsertStatus(id, status);
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === id ? { ...item, status } : item,
           ),
         );
         showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
@@ -277,18 +295,65 @@ export const usePostAdminState = () => {
     [showAlertError, showAlertError, ALERT_MESSAGES],
   );
 
+  const upsertVideo = useCallback(
+    async (e: FormEvent<HTMLFormElement>, id: string | number) => {
+      try {
+        e.preventDefault();
+        const { value } = e.currentTarget.elements['video'];
+        await PostAdminService.upsertVideo(id, value);
+
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === id
+              ? { ...item, videoSet: [...item.videoSet, value] }
+              : item,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
+      }
+    },
+    [showAlertSuccess, showAlertError, showAlertInfo, ALERT_MESSAGES],
+  );
+
+  const deleteVideo = useCallback(
+    async (videoId: string | number, postId: string | number) => {
+      try {
+        await PostAdminService.deleteVideo(videoId);
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === postId
+              ? {
+                  ...item,
+                  videoSet: item.videoSet.filter((item) => item.id !== videoId),
+                }
+              : item,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.DELETE_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.DELETE_ERROR);
+      }
+    },
+    [showAlertError, showAlertError, ALERT_MESSAGES],
+  );
+
   return {
     state,
     upsertBlock,
     upsertLike,
     upsertBudget,
     upsertStar,
+    upsertStatus,
     upsertMainImage,
     deleteMainImage,
     upsertImages,
     deleteImage,
     upsertDocs,
     deleteDoc,
+    upsertVideo,
+    deleteVideo,
     submitForm,
     resetForm,
     pagination: {

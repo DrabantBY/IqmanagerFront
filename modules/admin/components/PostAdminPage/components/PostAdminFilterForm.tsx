@@ -107,10 +107,10 @@ export const PostAdminFilterForm = memo(
                   label="статус"
                   name="status"
                 >
-                  <MenuItem value="">NOT SELECTED</MenuItem>
-                  {POST_STATUS_LIST.map((status) => (
-                    <MenuItem key={status} value={status}>
-                      {status}
+                  <MenuItem value="">Не выбрано</MenuItem>
+                  {POST_STATUS_LIST.map(({ value, label }) => (
+                    <MenuItem key={value} value={value}>
+                      {label}
                     </MenuItem>
                   ))}
                 </Select>

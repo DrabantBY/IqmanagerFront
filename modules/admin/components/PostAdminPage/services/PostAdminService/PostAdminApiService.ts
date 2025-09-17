@@ -2,6 +2,7 @@ import type { AdminPostType } from '../../types';
 
 import { API } from '@common/const';
 import { ApiService } from '@common/services';
+import { PostStatusEnum } from '@admin/components/PostAdminPage/const';
 
 export class PostAdminApiService {
   static async fetchList(params: Partial<AdminPostType.Filters>) {
@@ -37,6 +38,13 @@ export class PostAdminApiService {
     });
   }
 
+  static async upsertStatus(id: string | number, status: PostStatusEnum) {
+    await ApiService.patch(API.ADMIN.POSTS.UPSERT_STATUS(id), {
+      credentials: true,
+      params: { status },
+    });
+  }
+
   static async upsertMainImage(id: string | number, body: FormData) {
     await ApiService.post(API.ADMIN.POSTS.UPSERT_MAIN_IMAGE(id), {
       credentials: true,
@@ -68,12 +76,6 @@ export class PostAdminApiService {
     });
   }
 
-  static async deleteVideo(id: string | number) {
-    await ApiService.delete(API.ADMIN.POSTS.DELETE_VIDEO(id), {
-      credentials: true,
-    });
-  }
-
   static async upsertDocs(postId: string | number, body: FormData) {
     const response = await ApiService.post(
       API.ADMIN.POSTS.UPSERT_DOCS(postId),
@@ -88,6 +90,19 @@ export class PostAdminApiService {
 
   static async deleteDoc(postId: string | number, docId: string | number) {
     await ApiService.delete(API.ADMIN.POSTS.DELETE_DOC(postId, docId), {
+      credentials: true,
+    });
+  }
+
+  static async upsertVideo(postId: string | number, video: string) {
+    await ApiService.post(API.ADMIN.POSTS.UPSERT_VIDEO(postId), {
+      credentials: true,
+      params: { video },
+    });
+  }
+
+  static async deleteVideo(id: string | number) {
+    await ApiService.delete(API.ADMIN.POSTS.DELETE_VIDEO(id), {
       credentials: true,
     });
   }

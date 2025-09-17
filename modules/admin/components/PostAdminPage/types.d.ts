@@ -1,3 +1,5 @@
+import type { PostStatusEnum } from './const';
+
 export namespace AdminPostType {
   type Data = {
     id: number;
@@ -11,7 +13,7 @@ export namespace AdminPostType {
     lowPrice: boolean;
     star: boolean;
     likeIq: boolean;
-    status: string;
+    status: PostStatusEnum;
     blocked: boolean;
     dateCreation: string;
     dateEdit: string;

@@ -39,7 +39,7 @@ export const BannerAdminForm = memo(
               closeDialog();
             }}
             sx={{
-              minInlineSize: '340px',
+              minInlineSize: '350px',
               display: 'flex',
               flexDirection: 'column',
               gap: 2,

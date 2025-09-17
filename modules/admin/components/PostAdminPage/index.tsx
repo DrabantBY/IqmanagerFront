@@ -4,7 +4,6 @@ import {
   AdminTable,
   AdminDialog,
   EditButton,
-  DeleteButton,
   LikeButton,
   LockButton,
   ImageButton,
@@ -18,6 +17,8 @@ import {
   PostAdminDocList,
   PostAdminFilterForm,
   PostAdminImgList,
+  PostAdminVideoForm,
+  PostAdminStatusMenu,
 } from './components';
 
 import Grid from '@mui/material/Grid';
@@ -29,12 +30,15 @@ export const PostAdminPage = () => {
     upsertLike,
     upsertBudget,
     upsertStar,
+    upsertStatus,
     upsertMainImage,
     deleteMainImage,
     upsertImages,
     deleteImage,
     upsertDocs,
     deleteDoc,
+    upsertVideo,
+    deleteVideo,
     submitForm,
     resetForm,
     pagination,
@@ -77,13 +81,28 @@ export const PostAdminPage = () => {
                   remove={deleteImage}
                 />
               </Grid>
-
-              <Grid>
+              <Grid size={1}>
                 <PostAdminDocList
                   postId={post.id}
                   list={post.pdfSet}
                   action={upsertDocs}
                   remove={deleteDoc}
+                />
+              </Grid>
+              <Grid size={1}>
+                <PostAdminVideoForm
+                  postId={post.id}
+                  list={post.videoSet}
+                  action={upsertVideo}
+                  remove={deleteVideo}
+                />
+              </Grid>
+
+              <Grid size={1}>
+                <PostAdminStatusMenu
+                  postId={post.id}
+                  defaultValue={post.status}
+                  action={upsertStatus}
                 />
               </Grid>
               <Grid size={1}>

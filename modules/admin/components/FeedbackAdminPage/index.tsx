@@ -1,12 +1,6 @@
 import type { AdminFeedbackType } from './types';
 
-import {
-  AdminTable,
-  AdminDialog,
-  AddButton,
-  EditButton,
-  DeleteButton,
-} from '@admin/ui';
+import { AdminTable, AddButton, EditButton, DeleteButton } from '@admin/ui';
 
 import { FEEDBACK_HEADERS } from './const';
 import { FeedbackAdminForm } from './components';
@@ -20,18 +14,13 @@ export const FeedbackAdminPage = () => {
 
   return (
     <>
-      <AdminDialog
+      <FeedbackAdminForm
         title="Добавить отзыв"
-        openBtn={(openDialog) => <AddButton onClick={openDialog} />}
+        submitLabel="Добавить"
+        submitForm={insertRow}
       >
-        {(closeDialog) => (
-          <FeedbackAdminForm
-            submitLabel="Добавить"
-            submitForm={insertRow}
-            closeDialog={closeDialog}
-          />
-        )}
-      </AdminDialog>
+        {(openDialog) => <AddButton onClick={openDialog} />}
+      </FeedbackAdminForm>
 
       {state.length > 0 ? (
         <AdminTable<AdminFeedbackType.Data>
@@ -42,19 +31,14 @@ export const FeedbackAdminPage = () => {
           {(feedback) => (
             <>
               <Grid size={1}>
-                <AdminDialog
+                <FeedbackAdminForm
                   title="Редактировать отзыв"
-                  openBtn={(openDialog) => <EditButton onClick={openDialog} />}
+                  submitLabel="Редактировать"
+                  submitForm={upsertRow}
+                  initialValues={feedback}
                 >
-                  {(closeDialog) => (
-                    <FeedbackAdminForm
-                      submitLabel="Редактировать"
-                      submitForm={upsertRow}
-                      closeDialog={closeDialog}
-                      initialValues={feedback}
-                    />
-                  )}
-                </AdminDialog>
+                  {(openDialog) => <EditButton onClick={openDialog} />}
+                </FeedbackAdminForm>
               </Grid>
               <Grid size={1}>
                 <DeleteButton id={feedback.id} remove={deleteRow} />

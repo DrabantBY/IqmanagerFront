@@ -1,0 +1,94 @@
+import type { AdminPostType } from '../../types';
+
+import { API } from '@common/const';
+import { ApiService } from '@common/services';
+
+export class PostAdminApiService {
+  static async fetchList(params: Partial<AdminPostType.Filters>) {
+    const response = await ApiService.get(API.ADMIN.POSTS.LIST(), {
+      credentials: true,
+      params,
+    });
+
+    return (await response.json()) as AdminPostType.FetchResponse;
+  }
+
+  static async upsertBlock(id: string | number) {
+    await ApiService.patch(API.ADMIN.POSTS.UPSERT_BLOCK(id), {
+      credentials: true,
+    });
+  }
+
+  static async upsertLike(id: string | number) {
+    await ApiService.patch(API.ADMIN.POSTS.UPSERT_LIKE(id), {
+      credentials: true,
+    });
+  }
+
+  static async upsertBudget(id: string | number) {
+    await ApiService.patch(API.ADMIN.POSTS.UPSERT_BUDGET(id), {
+      credentials: true,
+    });
+  }
+
+  static async upsertStar(id: string | number) {
+    await ApiService.patch(API.ADMIN.POSTS.UPSERT_STAR(id), {
+      credentials: true,
+    });
+  }
+
+  static async upsertMainImage(id: string | number, body: FormData) {
+    await ApiService.post(API.ADMIN.POSTS.UPSERT_MAIN_IMAGE(id), {
+      credentials: true,
+      body,
+    });
+  }
+
+  static async deleteMainImage(id: string | number) {
+    await ApiService.delete(API.ADMIN.POSTS.DELETE_MAIN_IMAGE(id), {
+      credentials: true,
+    });
+  }
+
+  static async upsertImages(postId: string | number, body: FormData) {
+    const response = await ApiService.post(
+      API.ADMIN.POSTS.UPSERT_IMAGES(postId),
+      {
+        credentials: true,
+        body,
+      },
+    );
+
+    return (await response.json()) as AdminPostType.ImageData[];
+  }
+
+  static async deleteImage(postId: string | number, imageId: string | number) {
+    await ApiService.delete(API.ADMIN.POSTS.DELETE_IMAGE(postId, imageId), {
+      credentials: true,
+    });
+  }
+
+  static async deleteVideo(id: string | number) {
+    await ApiService.delete(API.ADMIN.POSTS.DELETE_VIDEO(id), {
+      credentials: true,
+    });
+  }
+
+  static async upsertDocs(postId: string | number, body: FormData) {
+    const response = await ApiService.post(
+      API.ADMIN.POSTS.UPSERT_DOCS(postId),
+      {
+        credentials: true,
+        body,
+      },
+    );
+
+    return (await response.json()) as AdminPostType.DocumentData[];
+  }
+
+  static async deleteDoc(postId: string | number, docId: string | number) {
+    await ApiService.delete(API.ADMIN.POSTS.DELETE_DOC(postId, docId), {
+      credentials: true,
+    });
+  }
+}

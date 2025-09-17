@@ -1,12 +1,13 @@
-export const POSTS_COLS_DICTIONARY = Object.freeze({
+export const POST_HEADERS = Object.freeze({
   id: 'ID',
+  category: 'категория',
   name: 'название',
   performer: 'исполнитель',
   phone: 'телефон',
   region: 'регион',
-  category: 'категория',
   hasContract: 'договор',
-  status: 'статус',
   dateCreation: 'создано',
   dateEdit: 'изменено',
+  status: 'статус',
+  mainImage: 'изображение',
 });

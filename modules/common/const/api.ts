@@ -3,13 +3,38 @@ export const API = {
 
   ADMIN: {
     BASE: () => `${API.BASE()}${process.env.NEXT_PUBLIC_ADMIN_URL}`,
+    DOCS: (key: string) => `${API.ADMIN.BASE()}/api/downloadPdf?key=${key}`,
 
     POSTS: {
       LIST: () => `${API.ADMIN.BASE()}/api/getModerationPosts`,
       UPSERT_BLOCK: (id: string | number) =>
         `${API.ADMIN.BASE()}/api/switchPostBlockStatus/${id}`,
-      DELETE_IMAGE: () => `${API.ADMIN.BASE()}/api/deleteImageFromPost`,
-      DELETE_VIDEO: () => `${API.ADMIN.BASE()}/api/deleteVideoFromPost`,
+      UPSERT_LIKE: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/switchPostLowLikeIq/${id}`,
+      UPSERT_STAR: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/switchPostStarStatus/${id}`,
+      UPSERT_BUDGET: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/switchPostLowPriceStatus/${id}`,
+
+      UPSERT_MAIN_IMAGE: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/updateMainImage/${id}`,
+      DELETE_MAIN_IMAGE: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/deleteMainImage/${id}`,
+
+      UPSERT_IMAGES: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/addImageToSet/${id}`,
+      DELETE_IMAGE: (postId: string | number, imageId: string | number) =>
+        `${API.ADMIN.BASE()}/api/deleteImageFromPost/${postId}/image/${imageId}`,
+
+      UPSERT_VIDEO: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/addVideoToSet/${id}`,
+      DELETE_VIDEO: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/deleteVideoFromPost/${id}`,
+
+      UPSERT_DOCS: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/addPdfToSet/${id}`,
+      DELETE_DOC: (postId: string | number, docId) =>
+        `${API.ADMIN.BASE()}/api/deletePdfFromSet/${postId}/pdf/${docId}`,
     },
 
     CATEGORY: {
@@ -61,6 +86,8 @@ export const API = {
 
   CLIENT: {
     BASE: () => `${API.BASE()}${process.env.NEXT_PUBLIC_CLIENT_URL}`,
+    IMAGE: (src: string) => `${API.CLIENT.BASE()}/api/downloadImage?key=${src}`,
+    DOCS: (key: string) => `${API.CLIENT.BASE()}/api/downloadPdf?key=${key}`,
 
     TBANK: {
       BASE: () => `${API.CLIENT.BASE()}/api/tbank`,
@@ -90,7 +117,5 @@ export const API = {
 
       POPULAR: () => `${API.CLIENT.BASE()}/api/popularPosts`,
     },
-
-    IMAGE: (src: string) => `${API.CLIENT.BASE()}/api/downloadImage?key=${src}`,
   },
 };

@@ -1,3 +1,5 @@
+import type { AdminPopularType } from './types';
+
 import {
   AdminTable,
   AdminDialog,
@@ -6,11 +8,11 @@ import {
   DeleteButton,
 } from '@admin/ui';
 
-import { transformTableRowData } from '@admin/utils';
+import { POPULAR_HEADERS } from './const';
+import { usePopularAdminState } from './hooks';
+import { PopularAdminForm } from './components';
 
-import { PopularAdminForm } from './PopularAdminForm';
-import { usePopularAdminState } from './usePopularAdminState';
-import { POPULAR_COLS_DICTIONARY } from './popularCols';
+import Grid from '@mui/material/Grid';
 
 export const PopularAdminPage = () => {
   const { state, insertRow, upsertRow, deleteRow } = usePopularAdminState();
@@ -31,13 +33,10 @@ export const PopularAdminPage = () => {
       </AdminDialog>
 
       {state.length > 0 ? (
-        <AdminTable
-          headers={Object.values(POPULAR_COLS_DICTIONARY)}
-          rows={transformTableRowData(state, POPULAR_COLS_DICTIONARY)}
-        >
-          {(id: string | number) => {
-            return (
-              <>
+        <AdminTable<AdminPopularType.Data> rows={POPULAR_HEADERS} list={state}>
+          {(post) => (
+            <>
+              <Grid size={1}>
                 <AdminDialog
                   title="Редактировать популярность"
                   openBtn={(openDialog) => <EditButton onClick={openDialog} />}
@@ -47,19 +46,16 @@ export const PopularAdminPage = () => {
                       submitLabel="Редактировать"
                       submitForm={upsertRow}
                       closeDialog={closeDialog}
-                      initialValues={state.find((item) => item.id === id)}
+                      initialValues={post}
                     />
                   )}
                 </AdminDialog>
-
-                <DeleteButton
-                  onClick={() => {
-                    deleteRow(id);
-                  }}
-                />
-              </>
-            );
-          }}
+              </Grid>
+              <Grid size={1}>
+                <DeleteButton id={post.id} remove={deleteRow} />
+              </Grid>
+            </>
+          )}
         </AdminTable>
       ) : null}
     </>

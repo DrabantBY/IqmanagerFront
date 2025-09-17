@@ -1,3 +1,5 @@
+import type { AdminFeedbackType } from './types';
+
 import {
   AdminTable,
   AdminDialog,
@@ -6,11 +8,11 @@ import {
   DeleteButton,
 } from '@admin/ui';
 
-import { transformTableRowData } from '@admin/utils';
+import { FEEDBACK_HEADERS } from './const';
+import { FeedbackAdminForm } from './components';
+import { useFeedbackAdminState } from './hooks';
 
-import { FEEDBACK_COLS_DICTIONARY } from './feedbackCols';
-import { FeedbackAdminForm } from './FeedbackAdminForm';
-import { useFeedbackAdminState } from './useFeedbackAdminState';
+import Grid from '@mui/material/Grid';
 
 export const FeedbackAdminPage = () => {
   const { state, insertRow, upsertRow, deleteRow, pagination } =
@@ -32,14 +34,14 @@ export const FeedbackAdminPage = () => {
       </AdminDialog>
 
       {state.length > 0 ? (
-        <AdminTable
-          headers={Object.values(FEEDBACK_COLS_DICTIONARY)}
-          rows={transformTableRowData(state, FEEDBACK_COLS_DICTIONARY)}
+        <AdminTable<AdminFeedbackType.Data>
+          rows={FEEDBACK_HEADERS}
+          list={state}
           pagination={pagination}
         >
-          {(id: string | number) => {
-            return (
-              <>
+          {(feedback) => (
+            <>
+              <Grid size={1}>
                 <AdminDialog
                   title="Редактировать отзыв"
                   openBtn={(openDialog) => <EditButton onClick={openDialog} />}
@@ -49,18 +51,16 @@ export const FeedbackAdminPage = () => {
                       submitLabel="Редактировать"
                       submitForm={upsertRow}
                       closeDialog={closeDialog}
-                      initialValues={state.find((item) => item.id === id)}
+                      initialValues={feedback}
                     />
                   )}
                 </AdminDialog>
-                <DeleteButton
-                  onClick={() => {
-                    deleteRow(id);
-                  }}
-                />
-              </>
-            );
-          }}
+              </Grid>
+              <Grid size={1}>
+                <DeleteButton id={feedback.id} remove={deleteRow} />
+              </Grid>
+            </>
+          )}
         </AdminTable>
       ) : null}
     </>

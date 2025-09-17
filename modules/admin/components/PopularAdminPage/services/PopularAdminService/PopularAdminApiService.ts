@@ -1,4 +1,4 @@
-import type { AdminTypes } from '@admin/types';
+import type { AdminPopularType } from '../../types';
 
 import { API } from '@common/const';
 import { ApiService } from '@common/services';
@@ -8,19 +8,19 @@ export class PopularAdminApiService {
     const response = await ApiService.get(API.ADMIN.POPULAR.LIST(), {
       credentials: true,
     });
-    return (await response.json()) as AdminTypes.PopularPost[];
+    return (await response.json()) as AdminPopularType.Data[];
   }
 
-  static async insertPost(body: AdminTypes.PopularPostBody) {
+  static async insertPost(body: AdminPopularType.RequestBody) {
     const response = await ApiService.post(API.ADMIN.POPULAR.INSERT(), {
       credentials: true,
       body: JSON.stringify(body),
     });
 
-    return (await response.json()) as AdminTypes.PopularPost;
+    return (await response.json()) as AdminPopularType.Data;
   }
 
-  static async upsertPost(body: AdminTypes.PopularPostBody) {
+  static async upsertPost(body: AdminPopularType.RequestBody) {
     await ApiService.put(API.ADMIN.POPULAR.UPSERT(), {
       credentials: true,
       body: JSON.stringify(body),

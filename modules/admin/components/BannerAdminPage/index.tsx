@@ -1,4 +1,5 @@
-import { useBannerAdminState } from './useBannersAdminState';
+import type { AdminBannerType } from './types';
+
 import {
   AddButton,
   AdminDialog,
@@ -8,9 +9,11 @@ import {
   ImageButton,
 } from '@admin/ui';
 
-import { transformTableRowData } from '@admin/utils';
-import { BANNER_COLS_DICTIONARY } from './bannerCols';
-import { BannerAdminForm } from './BannerAdminForm';
+import { BANNER_HEADERS } from './const';
+import { useBannerAdminState } from './hooks';
+import { BannerAdminForm } from './components';
+
+import Grid from '@mui/material/Grid';
 
 export const BannerAdminPage = () => {
   const { state, insertRow, upsertRow, deleteRow, upsertImage, deleteImage } =
@@ -32,20 +35,17 @@ export const BannerAdminPage = () => {
       </AdminDialog>
 
       {state.length > 0 ? (
-        <AdminTable
-          headers={Object.values(BANNER_COLS_DICTIONARY)}
-          rows={transformTableRowData(state, BANNER_COLS_DICTIONARY)}
+        <AdminTable<AdminBannerType.Data>
+          rows={BANNER_HEADERS}
+          list={state}
           deleteImage={deleteImage}
         >
-          {(id: string | number) => {
-            return (
-              <>
-                <ImageButton
-                  onChange={(e) => {
-                    upsertImage(e, id);
-                  }}
-                />
-
+          {(banner) => (
+            <>
+              <Grid size={1}>
+                <ImageButton id={banner.id} change={upsertImage} />
+              </Grid>
+              <Grid size={1}>
                 <AdminDialog
                   title="Редактировать баннер"
                   openBtn={(openDialog) => <EditButton onClick={openDialog} />}
@@ -53,23 +53,18 @@ export const BannerAdminPage = () => {
                   {(closeDialog) => (
                     <BannerAdminForm
                       submitLabel="Редактировать"
-                      submitForm={(e) => {
-                        upsertRow(e, id);
-                      }}
+                      submitForm={(e) => upsertRow(e, banner.id)}
                       closeDialog={closeDialog}
-                      initialValues={state.find((item) => item.id === id)}
+                      initialValues={banner}
                     />
                   )}
                 </AdminDialog>
-
-                <DeleteButton
-                  onClick={() => {
-                    deleteRow(id);
-                  }}
-                />
-              </>
-            );
-          }}
+              </Grid>
+              <Grid size={1}>
+                <DeleteButton id={banner.id} remove={deleteRow} />
+              </Grid>
+            </>
+          )}
         </AdminTable>
       ) : null}
     </>

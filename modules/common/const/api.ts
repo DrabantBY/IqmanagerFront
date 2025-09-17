@@ -38,7 +38,7 @@ export const API = {
     },
 
     CATEGORY: {
-      LIST: (id: string | number) => `${API.CLIENT.BASE()}/api/category/${id}`,
+      LIST: (id: string | number) => `${API.ADMIN.BASE()}/api/category/${id}`,
       INSERT: () => `${API.ADMIN.BASE()}/api/newCategory`,
       UPSERT: () => `${API.ADMIN.BASE()}/api/updateCategory`,
       DELETE: () => `${API.ADMIN.BASE()}/api/deleteCategory`,

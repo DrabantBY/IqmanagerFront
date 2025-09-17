@@ -14,7 +14,7 @@ import DialogActions from '@mui/material/DialogActions';
 type PopularAdminFormProps = {
   title: string;
   children: (value: () => void) => ReactNode;
-  submitForm: (e: FormEvent<HTMLFormElement>) => void;
+  submitForm: (e: FormEvent<HTMLFormElement>) => Promise<void>;
   submitLabel: string;
   initialValues?: AdminFeedbackType.Data;
 };
@@ -27,7 +27,7 @@ export const FeedbackAdminForm = memo(
     submitLabel,
     initialValues,
   }: PopularAdminFormProps) => {
-    const id = useId();
+    const formId = useId();
 
     return (
       <AdminDialog title={title} openBtn={(openDialog) => children(openDialog)}>
@@ -35,10 +35,10 @@ export const FeedbackAdminForm = memo(
           <>
             <DialogContent>
               <Box
-                id={id}
+                id={formId}
                 component="form"
-                onSubmit={(e) => {
-                  submitForm(e);
+                onSubmit={async (e) => {
+                  await submitForm(e);
                   closeDialog();
                 }}
                 sx={{
@@ -118,7 +118,12 @@ export const FeedbackAdminForm = memo(
               </Box>
             </DialogContent>
             <DialogActions>
-              <Button type="submit" variant="contained" size="small" form={id}>
+              <Button
+                type="submit"
+                variant="contained"
+                size="small"
+                form={formId}
+              >
                 {submitLabel}
               </Button>
             </DialogActions>

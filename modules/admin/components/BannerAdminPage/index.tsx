@@ -2,7 +2,6 @@ import type { AdminBannerType } from './types';
 
 import {
   AddButton,
-  AdminDialog,
   AdminTable,
   DeleteButton,
   EditButton,
@@ -21,18 +20,13 @@ export const BannerAdminPage = () => {
 
   return (
     <>
-      <AdminDialog
+      <BannerAdminForm
         title="Добавить баннер"
-        openBtn={(openDialog) => <AddButton onClick={openDialog} />}
+        submitLabel="Добавить"
+        submitForm={insertRow}
       >
-        {(closeDialog) => (
-          <BannerAdminForm
-            submitLabel="Добавить"
-            submitForm={insertRow}
-            closeDialog={closeDialog}
-          />
-        )}
-      </AdminDialog>
+        {(openDialog) => <AddButton onClick={openDialog} />}
+      </BannerAdminForm>
 
       {state.length > 0 ? (
         <AdminTable<AdminBannerType.Data>
@@ -46,19 +40,14 @@ export const BannerAdminPage = () => {
                 <ImageButton id={banner.id} change={upsertImage} />
               </Grid>
               <Grid size={1}>
-                <AdminDialog
+                <BannerAdminForm
                   title="Редактировать баннер"
-                  openBtn={(openDialog) => <EditButton onClick={openDialog} />}
+                  submitLabel="Редактировать"
+                  submitForm={(e) => upsertRow(e, banner.id)}
+                  initialValues={banner}
                 >
-                  {(closeDialog) => (
-                    <BannerAdminForm
-                      submitLabel="Редактировать"
-                      submitForm={(e) => upsertRow(e, banner.id)}
-                      closeDialog={closeDialog}
-                      initialValues={banner}
-                    />
-                  )}
-                </AdminDialog>
+                  {(openDialog) => <EditButton onClick={openDialog} />}
+                </BannerAdminForm>
               </Grid>
               <Grid size={1}>
                 <DeleteButton id={banner.id} remove={deleteRow} />

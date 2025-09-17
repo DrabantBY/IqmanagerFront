@@ -2,7 +2,6 @@ import type { AdminCategoryType } from './types';
 
 import {
   AddButton,
-  AdminDialog,
   AdminTable,
   DeleteButton,
   EditButton,
@@ -29,21 +28,14 @@ export const CategoryAdminPage = () => {
 
   return (
     <>
-      <AdminDialog
+      <CategoryAdminForm
         title="Добавить категорию"
-        openBtn={(openDialog) => <AddButton onClick={openDialog} />}
+        submitLabel="Добавить"
+        submitForm={insertRow}
       >
-        {(closeDialog) => (
-          <CategoryAdminForm
-            submitLabel="Добавить"
-            submitForm={insertRow}
-            closeDialog={closeDialog}
-          />
-        )}
-      </AdminDialog>
-
+        {(openDialog) => <AddButton onClick={openDialog} />}
+      </CategoryAdminForm>
       <CategoryAdminNav list={list} callback={loadList} />
-
       {state.length > 0 ? (
         <AdminTable<AdminCategoryType.Data>
           rows={CATEGORY_HEADERS}
@@ -63,19 +55,14 @@ export const CategoryAdminPage = () => {
                 <ImageButton id={category.id} change={upsertImage} />
               </Grid>
               <Grid size={1}>
-                <AdminDialog
+                <CategoryAdminForm
                   title="Редактировать категорию"
-                  openBtn={(openDialog) => <EditButton onClick={openDialog} />}
+                  submitLabel="Редактировать"
+                  submitForm={upsertRow}
+                  initialValues={category}
                 >
-                  {(closeDialog) => (
-                    <CategoryAdminForm
-                      submitLabel="Редактировать"
-                      submitForm={upsertRow}
-                      closeDialog={closeDialog}
-                      initialValues={category}
-                    />
-                  )}
-                </AdminDialog>
+                  {(openDialog) => <EditButton onClick={openDialog} />}
+                </CategoryAdminForm>
               </Grid>
               <Grid size={1}>
                 <DeleteButton id={category.id} remove={deleteRow} />

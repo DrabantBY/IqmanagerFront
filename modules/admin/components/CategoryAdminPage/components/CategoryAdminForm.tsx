@@ -1,145 +1,161 @@
-import type { FormEvent } from 'react';
+import type { FormEvent, ReactNode } from 'react';
 import type { AdminCategoryType } from '../types';
 
 import { memo, useId } from 'react';
 
-import { AdminCheckbox } from '@admin/ui';
+import { AdminCheckbox, AdminDialog } from '@admin/ui';
 
 import Box from '@mui/system/Box';
-import Stack from '@mui/material/Stack';
+import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 
 type CategoryAdminFormProps = {
-  submitForm: (e: FormEvent<HTMLFormElement>) => void;
-  closeDialog: () => void;
+  children: (fn: () => void) => ReactNode;
+  title: string;
+  submitForm: (e: FormEvent<HTMLFormElement>) => Promise<void>;
   submitLabel: string;
   initialValues?: AdminCategoryType.Data;
 };
 
 export const CategoryAdminForm = memo(
   ({
+    children,
+    title,
     submitForm,
     submitLabel,
-    closeDialog,
     initialValues,
   }: CategoryAdminFormProps) => {
-    const id = useId();
+    const formId = useId();
 
     return (
-      <>
-        <DialogContent>
-          <Box
-            id={id}
-            component="form"
-            onSubmit={(e) => {
-              submitForm(e);
-              closeDialog();
-            }}
-            sx={{
-              minInlineSize: '350px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 2,
-              mt: 1,
-            }}
-          >
-            {initialValues ? (
-              <TextField
-                type="number"
-                inputMode="numeric"
-                label="id"
-                name="id"
-                value={initialValues.id}
-                focused={!initialValues.id}
-                fullWidth
+      <AdminDialog title={title} openBtn={(openDialog) => children(openDialog)}>
+        {(closeDialog) => (
+          <>
+            <DialogContent>
+              <Box
+                id={formId}
+                component="form"
+                onSubmit={async (e) => {
+                  await submitForm(e);
+                  closeDialog();
+                }}
+                sx={{
+                  minInlineSize: '350px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 2,
+                  mt: 1,
+                }}
+              >
+                {initialValues ? (
+                  <TextField
+                    type="number"
+                    inputMode="numeric"
+                    label="id"
+                    name="id"
+                    value={initialValues.id}
+                    focused={!initialValues.id}
+                    fullWidth
+                    size="small"
+                    variant="outlined"
+                    slotProps={{
+                      input: { readOnly: Boolean(initialValues.id) },
+                    }}
+                  />
+                ) : null}
+
+                <TextField
+                  type="number"
+                  inputMode="numeric"
+                  label="idParent"
+                  name="idParent"
+                  defaultValue={initialValues?.idParent ?? ''}
+                  required
+                  fullWidth
+                  size="small"
+                  variant="outlined"
+                />
+
+                <TextField
+                  type="number"
+                  inputMode="numeric"
+                  label="порядковый номер"
+                  name="serialNumber"
+                  defaultValue={initialValues?.serialNumber ?? ''}
+                  required
+                  fullWidth
+                  size="small"
+                  variant="outlined"
+                />
+
+                <TextField
+                  type="text"
+                  inputMode="text"
+                  label="название категории"
+                  name="categoryNames"
+                  defaultValue={initialValues?.categoryNames ?? ''}
+                  required
+                  fullWidth
+                  size="small"
+                  variant="outlined"
+                />
+
+                <TextField
+                  type="text"
+                  inputMode="text"
+                  label="сео заголовок"
+                  name="metaTitle"
+                  defaultValue={initialValues?.metaTitle ?? ''}
+                  fullWidth
+                  size="small"
+                  variant="outlined"
+                />
+
+                <TextField
+                  type="text"
+                  inputMode="text"
+                  label="сео описание"
+                  name="metaDescription"
+                  defaultValue={initialValues?.metaDescription ?? ''}
+                  fullWidth
+                  size="small"
+                  variant="outlined"
+                />
+
+                <Grid container columns={2} spacing={1}>
+                  <Grid size={1}>
+                    <AdminCheckbox
+                      label="конечная"
+                      name="itsEnd"
+                      defaultChecked={initialValues?.itsEnd ?? true}
+                    />
+                  </Grid>
+                  <Grid size={1}>
+                    <AdminCheckbox
+                      label="скрытая"
+                      name="hidden"
+                      defaultChecked={initialValues?.hidden ?? true}
+                    />
+                  </Grid>
+                </Grid>
+              </Box>
+            </DialogContent>
+            <DialogActions>
+              <Button
+                type="submit"
+                variant="contained"
                 size="small"
-                variant="outlined"
-                slotProps={{ input: { readOnly: Boolean(initialValues.id) } }}
-              />
-            ) : null}
-
-            <TextField
-              type="number"
-              inputMode="numeric"
-              label="idParent"
-              name="idParent"
-              defaultValue={initialValues?.idParent ?? ''}
-              required
-              fullWidth
-              size="small"
-              variant="outlined"
-            />
-
-            <TextField
-              type="number"
-              inputMode="numeric"
-              label="порядковый номер"
-              name="serialNumber"
-              defaultValue={initialValues?.serialNumber ?? ''}
-              required
-              fullWidth
-              size="small"
-              variant="outlined"
-            />
-
-            <TextField
-              type="text"
-              inputMode="text"
-              label="название категории"
-              name="categoryNames"
-              defaultValue={initialValues?.categoryNames ?? ''}
-              required
-              fullWidth
-              size="small"
-              variant="outlined"
-            />
-
-            <TextField
-              type="text"
-              inputMode="text"
-              label="сео заголовок"
-              name="metaTitle"
-              defaultValue={initialValues?.metaTitle ?? ''}
-              fullWidth
-              size="small"
-              variant="outlined"
-            />
-
-            <TextField
-              type="text"
-              inputMode="text"
-              label="сео описание"
-              name="metaDescription"
-              defaultValue={initialValues?.metaDescription ?? ''}
-              fullWidth
-              size="small"
-              variant="outlined"
-            />
-
-            <Stack direction="row" spacing="2" justifyContent="space-between">
-              <AdminCheckbox
-                label="конечная"
-                name="itsEnd"
-                defaultChecked={initialValues?.itsEnd ?? true}
-              />
-
-              <AdminCheckbox
-                label="скрытая"
-                name="hidden"
-                defaultChecked={initialValues?.hidden ?? true}
-              />
-            </Stack>
-          </Box>
-        </DialogContent>
-        <DialogActions>
-          <Button type="submit" variant="contained" size="small" form={id}>
-            {submitLabel}
-          </Button>
-        </DialogActions>
-      </>
+                form={formId}
+              >
+                {submitLabel}
+              </Button>
+            </DialogActions>
+          </>
+        )}
+      </AdminDialog>
     );
   },
 );

@@ -17,22 +17,20 @@ export const API = {
         `${API.ADMIN.BASE()}/api/switchPostLowPriceStatus/${id}`,
       UPSERT_STATUS: (id: string | number) =>
         `${API.ADMIN.BASE()}/api/updatePostStatus/${id}`,
-
+      UPSERT_OWNER: (postId: string | number, ownerId: string | number) =>
+        `${API.ADMIN.BASE()}/api/changePostOwner/${postId}/perf/${ownerId}`,
       UPSERT_MAIN_IMAGE: (id: string | number) =>
         `${API.ADMIN.BASE()}/api/updateMainImage/${id}`,
       DELETE_MAIN_IMAGE: (id: string | number) =>
         `${API.ADMIN.BASE()}/api/deleteMainImage/${id}`,
-
       UPSERT_IMAGES: (id: string | number) =>
         `${API.ADMIN.BASE()}/api/addImageToSet/${id}`,
       DELETE_IMAGE: (postId: string | number, imageId: string | number) =>
         `${API.ADMIN.BASE()}/api/deleteImageFromPost/${postId}/image/${imageId}`,
-
       UPSERT_VIDEO: (id: string | number) =>
         `${API.ADMIN.BASE()}/api/addVideoToSet/${id}`,
       DELETE_VIDEO: (id: string | number) =>
         `${API.ADMIN.BASE()}/api/deleteVideoFromPost/${id}`,
-
       UPSERT_DOCS: (id: string | number) =>
         `${API.ADMIN.BASE()}/api/addPdfToSet/${id}`,
       DELETE_DOC: (postId: string | number, docId) =>
@@ -89,7 +87,9 @@ export const API = {
   CLIENT: {
     BASE: () => `${API.BASE()}${process.env.NEXT_PUBLIC_CLIENT_URL}`,
     IMAGE: (src: string) => `${API.CLIENT.BASE()}/api/downloadImage?key=${src}`,
-    DOCS: (key: string) => `${API.CLIENT.BASE()}/api/downloadPdf?key=${key}`,
+    POPULAR: () => `${API.CLIENT.BASE()}/api/pop`,
+    STARS: () => `${API.CLIENT.BASE()}/api/stars`,
+    BANNERS: () => `${API.CLIENT.BASE()}/api/getAllBanners`,
 
     TBANK: {
       BASE: () => `${API.CLIENT.BASE()}/api/tbank`,
@@ -108,15 +108,8 @@ export const API = {
         `${API.CLIENT.BASE()}/api/history/${id}`,
     },
 
-    POPULAR: () => `${API.CLIENT.BASE()}/api/pop`,
-
-    STARS: () => `${API.CLIENT.BASE()}/api/stars`,
-
-    BANNERS: () => `${API.CLIENT.BASE()}/api/getAllBanners`,
-
     POSTS: {
       LIST: () => `${API.CLIENT.BASE()}/api/posts`,
-
       POPULAR: () => `${API.CLIENT.BASE()}/api/popularPosts`,
     },
   },

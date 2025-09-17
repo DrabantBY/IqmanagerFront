@@ -2,8 +2,6 @@ import type { AdminPostType } from './types';
 
 import {
   AdminTable,
-  AdminDialog,
-  EditButton,
   LikeButton,
   LockButton,
   ImageButton,
@@ -19,6 +17,7 @@ import {
   PostAdminImgList,
   PostAdminVideoForm,
   PostAdminStatusMenu,
+  PostAdminOwnerForm,
 } from './components';
 
 import Grid from '@mui/material/Grid';
@@ -31,6 +30,7 @@ export const PostAdminPage = () => {
     upsertBudget,
     upsertStar,
     upsertStatus,
+    upsertOwner,
     upsertMainImage,
     deleteMainImage,
     upsertImages,
@@ -57,19 +57,6 @@ export const PostAdminPage = () => {
         >
           {(post) => (
             <>
-              {/*<AdminDialog*/}
-              {/*  title="Редактировать отзыв"*/}
-              {/*  openBtn={(openDialog) => <EditButton onClick={openDialog} />}*/}
-              {/*>*/}
-              {/*  {(closeDialog) => (*/}
-              {/*    <FeedbackAdminForm*/}
-              {/*      submitLabel="Редактировать"*/}
-              {/*      submitForm={upsertRow}*/}
-              {/*      closeDialog={closeDialog}*/}
-              {/*      initialValues={state.find((item) => item.id === id)}*/}
-              {/*    />*/}
-              {/*  )}*/}
-              {/*</AdminDialog>*/}
               <Grid size={1}>
                 <ImageButton id={post.id} change={upsertMainImage} />
               </Grid>
@@ -97,12 +84,19 @@ export const PostAdminPage = () => {
                   remove={deleteVideo}
                 />
               </Grid>
-
               <Grid size={1}>
                 <PostAdminStatusMenu
                   postId={post.id}
                   defaultValue={post.status}
                   action={upsertStatus}
+                />
+              </Grid>
+
+              <Grid size={1}>
+                <PostAdminOwnerForm
+                  postId={post.id}
+                  performer={post.performer}
+                  action={upsertOwner}
                 />
               </Grid>
               <Grid size={1}>

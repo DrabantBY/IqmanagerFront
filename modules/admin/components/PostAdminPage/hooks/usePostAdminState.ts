@@ -148,6 +148,25 @@ export const usePostAdminState = () => {
     [showAlertSuccess, showAlertError, ALERT_MESSAGES],
   );
 
+  const upsertOwner = useCallback(
+    async (e: FormEvent<HTMLFormElement>, postId: string | number) => {
+      try {
+        e.preventDefault();
+        const { value } = e.currentTarget.elements['ownerId'];
+        await PostAdminService.upsertOwner(postId, value);
+        // setState((prevState) =>
+        //   prevState.map((item) =>
+        //     item.id === id ? { ...item, status } : item,
+        //   ),
+        // );
+        showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
+      }
+    },
+    [showAlertSuccess, showAlertError, ALERT_MESSAGES],
+  );
+
   const upsertMainImage = useCallback(
     async ({ target }: ChangeEvent<HTMLInputElement>, id: string | number) => {
       if (!target.files || target.files.length === 0) {
@@ -346,6 +365,7 @@ export const usePostAdminState = () => {
     upsertBudget,
     upsertStar,
     upsertStatus,
+    upsertOwner,
     upsertMainImage,
     deleteMainImage,
     upsertImages,

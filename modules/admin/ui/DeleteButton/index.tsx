@@ -1,7 +1,7 @@
 import { memo } from 'react';
 
 import Fab from '@mui/material/Fab';
-import DeleteForeverOutlinedIcon from '@mui/icons-material/DeleteForeverOutlined';
+import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
 
 type DeleteButtonProps = {
   id: string | number;
@@ -11,7 +11,7 @@ type DeleteButtonProps = {
 export const DeleteButton = memo(({ id, remove }: DeleteButtonProps) => {
   return (
     <Fab size="small" color="error" onClick={() => remove(id)}>
-      <DeleteForeverOutlinedIcon />
+      <DeleteOutlineOutlinedIcon />
     </Fab>
   );
 });

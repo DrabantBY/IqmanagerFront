@@ -70,7 +70,7 @@ export const CategoryAdminPage = () => {
                   {(closeDialog) => (
                     <CategoryAdminForm
                       submitLabel="Редактировать"
-                      submitForm={(e) => upsertRow(e)}
+                      submitForm={upsertRow}
                       closeDialog={closeDialog}
                       initialValues={category}
                     />

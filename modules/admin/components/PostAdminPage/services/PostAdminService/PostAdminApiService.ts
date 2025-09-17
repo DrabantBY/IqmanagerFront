@@ -45,6 +45,12 @@ export class PostAdminApiService {
     });
   }
 
+  static async upsertOwner(postId: string | number, ownerId: string | number) {
+    await ApiService.post(API.ADMIN.POSTS.UPSERT_OWNER(postId, ownerId), {
+      credentials: true,
+    });
+  }
+
   static async upsertMainImage(id: string | number, body: FormData) {
     await ApiService.post(API.ADMIN.POSTS.UPSERT_MAIN_IMAGE(id), {
       credentials: true,

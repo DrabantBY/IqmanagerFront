@@ -27,6 +27,10 @@ export class PostAdminService {
     return PostAdminApiService.upsertStatus(id, status);
   }
 
+  static upsertOwner(postId: string | number, ownerId: string | number) {
+    return PostAdminApiService.upsertOwner(postId, ownerId);
+  }
+
   static upsertMainImage(id: string | number, body: FormData) {
     return PostAdminApiService.upsertMainImage(id, body);
   }

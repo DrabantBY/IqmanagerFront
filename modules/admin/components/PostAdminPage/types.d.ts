@@ -1,4 +1,11 @@
-import type { PostStatusEnum } from './const';
+import { CalendarTypeEnum, DeliveryTypeEnum } from '@admin/const';
+
+import {
+  PostStatusEnum,
+  PostExtraEnum,
+  PostTypeEnum,
+  PostPaymentEnum,
+} from './const';
 
 export namespace AdminPostType {
   type Data = {
@@ -21,6 +28,8 @@ export namespace AdminPostType {
     imagesSet: ImageData[];
     videoSet: VideoData[];
     pdfSet: DocumentData[];
+    conditions: Conditions;
+    extra: Extra[];
   };
 
   type Filters = {
@@ -50,6 +59,71 @@ export namespace AdminPostType {
   type VideoData = {
     id: number;
     path: string;
-    preview: string | null;
   };
+
+  type Conditions = {
+    id: number;
+    minTime: number;
+    maxTime: number;
+    radius: number;
+    minPerson: number;
+    maxPerson: number;
+    additionalPrice: number;
+    askForTheAddress: boolean;
+    askTheNumberOfPeople: boolean;
+    askTheDuration: boolean;
+  };
+
+  type Rate = {
+    id: number;
+    name: string;
+    price: number;
+    image: string | null;
+  };
+
+  type Extra = {
+    id: number;
+    type: PostExtraEnum;
+    title: string;
+    ratesAndServices: Rate[];
+  };
+
+  type BodyRequest = {
+    id: number;
+    name: string;
+    title: string;
+    country: string;
+    region: string;
+    city: string;
+    address: string;
+    postType: PostTypeEnum;
+    calendarType: CalendarTypeEnum;
+    paymentType: PostPaymentEnum;
+    deliveryType: DeliveryTypeEnum;
+    currency: string;
+    prepayment: number;
+    price: number;
+    priceForDeliveryFix: number;
+    priceForDeliveryKm: number;
+    template: number;
+    subcategory: number[];
+  };
+
+  type Description = Omit<
+    Data,
+    'performer',
+    'phone',
+    'hasContract',
+    'likeIq',
+    'mainImage'
+  > &
+    BodyRequest & { performerId: number } & {
+      performerId: number;
+      image: string;
+      blurImage: string | null;
+      views: number;
+      stars: number;
+      comments: null;
+      history: null;
+    };
 }

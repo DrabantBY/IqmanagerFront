@@ -32,7 +32,7 @@ export const PostAdminVideoItem = memo(
           <ListItemIcon>
             <VideocamOutlinedIcon />
           </ListItemIcon>
-          <ListItemText>{path}</ListItemText>
+          <ListItemText primary={path} />
         </ListItemButton>
       </ListItem>
     );

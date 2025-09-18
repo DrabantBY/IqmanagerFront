@@ -5,6 +5,11 @@ export const API = {
     BASE: () => `${API.BASE()}${process.env.NEXT_PUBLIC_ADMIN_URL}`,
     DOCS: (key: string) => `${API.ADMIN.BASE()}/api/downloadPdf?key=${key}`,
 
+    TEMPLATES: {
+      LIST: () => `${API.ADMIN.BASE()}/api/getTemplates`,
+      SUBLIST: () => `${API.ADMIN.BASE()}/api/getPublishedCatalogCategories`,
+    },
+
     POSTS: {
       LIST: () => `${API.ADMIN.BASE()}/api/getModerationPosts`,
       ITEM: (id: string | number) =>

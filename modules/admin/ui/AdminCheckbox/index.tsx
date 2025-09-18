@@ -7,15 +7,17 @@ type AdminCheckboxProps = {
   label: string;
   name: string;
   defaultChecked?: boolean;
+  value?: string | number;
 };
 
 export const AdminCheckbox = memo(
-  ({ defaultChecked, ...other }: AdminCheckboxProps) => {
+  ({ label, name, ...controlState }: AdminCheckboxProps) => {
     return (
       <Paper sx={{ px: 1 }}>
         <FormControlLabel
-          control={<Checkbox defaultChecked={defaultChecked} />}
-          {...other}
+          label={label}
+          name={name}
+          control={<Checkbox {...controlState} />}
         />
       </Paper>
     );

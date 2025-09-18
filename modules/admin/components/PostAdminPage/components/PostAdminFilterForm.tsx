@@ -100,6 +100,7 @@ export const PostAdminFilterForm = memo(
               <AdminSelect
                 label="статус"
                 name="status"
+                defaultValue=""
                 options={POST_STATUS_LIST}
               />
             </Grid>

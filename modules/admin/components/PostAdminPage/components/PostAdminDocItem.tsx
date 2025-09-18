@@ -36,7 +36,7 @@ export const PostAdminDocItem = memo(
           <ListItemIcon>
             <DownloadIcon />
           </ListItemIcon>
-          <ListItemText>{path}</ListItemText>
+          <ListItemText primary={path} />
         </ListItemButton>
       </ListItem>
     );

@@ -109,17 +109,9 @@ export namespace AdminPostType {
     subcategory: number[];
   };
 
-  type Description = Omit<
-    Data,
-    'performer',
-    'phone',
-    'hasContract',
-    'likeIq',
-    'mainImage'
-  > &
-    BodyRequest & { performerId: number } & {
+  type Description = Data &
+    BodyRequest & {
       performerId: number;
-      image: string;
       blurImage: string | null;
       views: number;
       stars: number;

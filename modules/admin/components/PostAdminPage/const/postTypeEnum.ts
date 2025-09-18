@@ -5,9 +5,9 @@ export enum PostTypeEnum {
   PRODUCT = 'PRODUCT',
 }
 
-export const POST_TYPE_LIST = Object.freeze([
-  PostTypeEnum.SERVICES,
-  PostTypeEnum.PRODUCT,
-  PostTypeEnum.RENT,
-  PostTypeEnum.TRANSPORT,
-]);
+export const POST_TYPE_LIST = [
+  { value: PostTypeEnum.SERVICES, label: 'услуги' },
+  { value: PostTypeEnum.PRODUCT, label: 'продукт' },
+  { value: PostTypeEnum.RENT, label: 'аренда' },
+  { value: PostTypeEnum.TRANSPORT, label: 'транспорт' },
+];

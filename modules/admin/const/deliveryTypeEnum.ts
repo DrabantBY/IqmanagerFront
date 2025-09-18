@@ -9,13 +9,25 @@ export enum DeliveryTypeEnum {
   FIXED_SUM = 'FIXED_PLUS_FIXED',
 }
 
-export const DELIVERY_TYPE_LIST = Object.freeze([
-  DeliveryTypeEnum.NONE,
-  DeliveryTypeEnum.FREE,
-  DeliveryTypeEnum.FREE_PER_KM,
-  DeliveryTypeEnum.FREE_FIXED,
-  DeliveryTypeEnum.PER_KM,
-  DeliveryTypeEnum.FIXED,
-  DeliveryTypeEnum.FIXED_PER_KM,
-  DeliveryTypeEnum.FIXED_SUM,
-]);
+export const DELIVERY_TYPE_LIST = [
+  { value: DeliveryTypeEnum.NONE, label: 'без доставки' },
+  { value: DeliveryTypeEnum.FREE, label: 'бесплатная' },
+  {
+    value: DeliveryTypeEnum.FREE_PER_KM,
+    label: 'покилометровая вне радиуса бесплатной',
+  },
+  {
+    value: DeliveryTypeEnum.FREE_FIXED,
+    label: 'фиксированная вне радиуса бесплатной',
+  },
+  { value: DeliveryTypeEnum.PER_KM, label: 'покилометровая' },
+  { value: DeliveryTypeEnum.FIXED, label: 'фиксированная' },
+  {
+    value: DeliveryTypeEnum.FIXED_PER_KM,
+    label: 'фиксированная + покилометровая',
+  },
+  {
+    value: DeliveryTypeEnum.FIXED_SUM,
+    label: 'фиксированная в пределах радиуса + вне радиуса',
+  },
+];

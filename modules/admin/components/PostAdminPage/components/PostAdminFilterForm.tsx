@@ -4,18 +4,14 @@ import { memo } from 'react';
 
 import { POST_STATUS_LIST } from '../const';
 
-import { AdminCheckbox } from '@admin/ui';
+import { AdminCheckbox, AdminSelect } from '@admin/ui';
 
 import Box from '@mui/system/Box';
 import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
-import Select from '@mui/material/Select';
 import Button from '@mui/material/Button';
-import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import InputLabel from '@mui/material/InputLabel';
 import ButtonGroup from '@mui/material/ButtonGroup';
-import FormControl from '@mui/material/FormControl';
 
 type PostAdminFilterFormProps = {
   onSubmit: (e: FormEvent<HTMLFormElement>) => void;
@@ -101,21 +97,11 @@ export const PostAdminFilterForm = memo(
             </Grid>
 
             <Grid size={1}>
-              <FormControl size="small" fullWidth>
-                <InputLabel id="posts-status-label">статус</InputLabel>
-                <Select
-                  labelId="posts-status-label"
-                  label="статус"
-                  name="status"
-                >
-                  <MenuItem value="">Не выбрано</MenuItem>
-                  {POST_STATUS_LIST.map(({ value, label }) => (
-                    <MenuItem key={value} value={value}>
-                      {label}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
+              <AdminSelect
+                label="статус"
+                name="status"
+                options={POST_STATUS_LIST}
+              />
             </Grid>
 
             <Grid size={1}>

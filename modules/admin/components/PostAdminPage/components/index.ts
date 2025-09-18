@@ -4,3 +4,4 @@ export * from './PostAdminDocList';
 export * from './PostAdminVideoForm';
 export * from './PostAdminStatusMenu';
 export * from './PostAdminOwnerForm';
+export * from './PostAdminEditForm';

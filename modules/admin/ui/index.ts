@@ -13,3 +13,4 @@ export * from './StarButton';
 export * from './PercentButton';
 export * from './DocsButton';
 export * from './AdminCheckbox';
+export * from './AdminSelect';

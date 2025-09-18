@@ -5,9 +5,9 @@ export enum PostPaymentEnum {
   MIX = 'HOURS_AND_FIX',
 }
 
-export const POST_PAYMENT_LIST = Object.freeze([
-  PostPaymentEnum.FIX,
-  PostPaymentEnum.PEOPLE,
-  PostPaymentEnum.HOURS,
-  PostPaymentEnum.MIX,
-]);
+export const POST_PAYMENT_LIST = [
+  { value: PostPaymentEnum.FIX, label: 'фиксированная' },
+  { value: PostPaymentEnum.PEOPLE, label: 'за человека' },
+  { value: PostPaymentEnum.HOURS, label: 'почасовая' },
+  { value: PostPaymentEnum.MIX, label: 'почасовая + фиксированная' },
+];

@@ -18,6 +18,7 @@ import {
   PostAdminVideoForm,
   PostAdminStatusMenu,
   PostAdminOwnerForm,
+  PostAdminEditForm,
 } from './components';
 
 import Grid from '@mui/material/Grid';
@@ -99,6 +100,11 @@ export const PostAdminPage = () => {
                   action={upsertOwner}
                 />
               </Grid>
+
+              <Grid size={1}>
+                <PostAdminEditForm postId={post.id} />
+              </Grid>
+
               <Grid size={1}>
                 <LikeButton
                   like={post.likeIq}

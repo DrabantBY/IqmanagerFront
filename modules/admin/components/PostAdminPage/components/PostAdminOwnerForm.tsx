@@ -21,7 +21,7 @@ type PostAdminOwnerFormProps = {
 
 export const PostAdminOwnerForm = memo(
   ({ postId, performer, action }: PostAdminOwnerFormProps) => {
-    const id = useId();
+    const formId = useId();
 
     return (
       <AdminDialog
@@ -36,7 +36,7 @@ export const PostAdminOwnerForm = memo(
           <>
             <DialogContent>
               <Box
-                id={id}
+                id={formId}
                 component="form"
                 onSubmit={(e) => {
                   action(e, postId);
@@ -87,7 +87,12 @@ export const PostAdminOwnerForm = memo(
               </Box>
             </DialogContent>
             <DialogActions>
-              <Button type="submit" variant="contained" size="small" form={id}>
+              <Button
+                type="submit"
+                variant="contained"
+                size="small"
+                form={formId}
+              >
                 изменить
               </Button>
             </DialogActions>

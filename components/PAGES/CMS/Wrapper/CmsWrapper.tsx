@@ -1,14 +1,7 @@
+import dynamic from 'next/dynamic';
 import { useCallback, useState } from 'react';
 import { useSelector } from 'react-redux';
 
-import {
-  PopularAdminPage,
-  BannerAdminPage,
-  FeedbackAdminPage,
-  CategoryAdminPage,
-} from '@admin/components';
-
-import dynamic from 'next/dynamic';
 import CssBaseline from '@mui/material/CssBaseline';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
@@ -25,6 +18,36 @@ import { AppState } from 'store/store';
 import { CmsSectionsEnum } from 'store/CMS/cmsSectionsEnum';
 
 import { transformToPermissions } from '@admin/utils';
+
+const LazyPostPage = dynamic(() =>
+  import('@admin/components/PostAdminPage').then(
+    ({ PostAdminPage }) => PostAdminPage,
+  ),
+);
+
+const LazyCategoryPage = dynamic(() =>
+  import('@admin/components/CategoryAdminPage').then(
+    ({ CategoryAdminPage }) => CategoryAdminPage,
+  ),
+);
+
+const LazyFeedbackPage = dynamic(() =>
+  import('@admin/components/FeedbackAdminPage').then(
+    ({ FeedbackAdminPage }) => FeedbackAdminPage,
+  ),
+);
+
+const LazyBannerPage = dynamic(() =>
+  import('@admin/components/BannerAdminPage').then(
+    ({ BannerAdminPage }) => BannerAdminPage,
+  ),
+);
+
+const LazyPopularPage = dynamic(() =>
+  import('@admin/components/PopularAdminPage').then(
+    ({ PopularAdminPage }) => PopularAdminPage,
+  ),
+);
 
 // Dynamic imports for CMS sections
 const RequestsSection = dynamic(
@@ -56,9 +79,7 @@ const OrdersSection = dynamic(
 const AdminRulesSection = dynamic(
   () => import('../Sections/AdminRulesSection/AdminRulesSection'),
 );
-const ModerationSection = dynamic(
-  () => import('../Sections/ModerationSection/ModerationSection'),
-);
+
 const RegionsSection = dynamic(
   () => import('../Sections/RegionsSection/RegionsSection'),
 );
@@ -69,11 +90,11 @@ const ServeysSection = dynamic(
 );
 
 const Sections = {
-  [CmsSectionsEnum.POSTS]: <ModerationSection />,
-  [CmsSectionsEnum.CATEGORIES]: <CategoryAdminPage />,
-  [CmsSectionsEnum.POPULAR]: <PopularAdminPage />,
-  [CmsSectionsEnum.BANNERS]: <BannerAdminPage />,
-  [CmsSectionsEnum.FEEDBACK]: <FeedbackAdminPage />,
+  [CmsSectionsEnum.POSTS]: <LazyPostPage />,
+  [CmsSectionsEnum.CATEGORIES]: <LazyCategoryPage />,
+  [CmsSectionsEnum.POPULAR]: <LazyPopularPage />,
+  [CmsSectionsEnum.BANNERS]: <LazyBannerPage />,
+  [CmsSectionsEnum.FEEDBACK]: <LazyFeedbackPage />,
   [CmsSectionsEnum.TEMPLATES]: <TemplatesSection />,
   [CmsSectionsEnum.REQUESTS]: <RequestsSection />,
   [CmsSectionsEnum.CONTRACTS]: <ContractsSection />,
@@ -147,7 +168,7 @@ export const CmsWrapper = () => {
         </List>
       </Drawer>
 
-      <Container maxWidth="xl" sx={{ mx: 'auto' }}>
+      <Container maxWidth={false} sx={{ mx: 'auto' }}>
         {Sections[activeSection]}
       </Container>
     </>

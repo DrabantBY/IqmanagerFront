@@ -67,7 +67,7 @@ import {
 } from '../../../../../../../../../store/Posts/postByIdSlice';
 import { CalendarType } from '../../../../../../../../NewPostForm/model/types/post';
 import SubcategoryComponentAdmin from './components/SubcategoryComponentAdmin';
-import { PostsAdminService } from '@admin/services';
+import { PostAdminService } from '@admin/components/PostAdminPage/services';
 import { useShowAlert } from '@common/hooks';
 
 const PostSchema = Yup.object().shape({
@@ -455,14 +455,14 @@ const PostEditForm = ({
       if (isImageDeleted) {
         await Promise.all(
           deletedImages.map(({ postId, imageId }) =>
-            PostsAdminService.deleteImage(imageId, postId),
+            PostAdminService.deleteImage(postId, imageId),
           ),
         );
       }
 
       if (isVideoDeleted) {
         await Promise.all(
-          deletedVideos.map((video) => PostsAdminService.deleteVideo(video)),
+          deletedVideos.map((video) => PostAdminService.deleteVideo(video)),
         );
       }
 

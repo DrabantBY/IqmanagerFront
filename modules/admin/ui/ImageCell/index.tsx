@@ -6,17 +6,14 @@ import { RemoveImageButton } from '@admin/ui';
 import styles from './styles.module.scss';
 
 type ImageCellProps = {
-  imageId: string | number;
+  id: string | number;
+  imageId?: string | number;
   imageName: string;
-  deleteImage: (imageId: string | number) => void;
+  deleteImage: (id: string | number, imageId?: string | number) => void;
 };
 
 export const ImageCell = memo(
-  ({ imageId, imageName, deleteImage }: ImageCellProps) => {
-    const onClick = () => {
-      deleteImage(imageId);
-    };
-
+  ({ id, imageId, imageName, deleteImage }: ImageCellProps) => {
     return (
       <Picture
         classFigure={styles.imageCellFigure}
@@ -26,7 +23,7 @@ export const ImageCell = memo(
       >
         <RemoveImageButton
           className={styles.imageCellDelete}
-          onClick={onClick}
+          onClick={() => deleteImage(id, imageId)}
         />
       </Picture>
     );

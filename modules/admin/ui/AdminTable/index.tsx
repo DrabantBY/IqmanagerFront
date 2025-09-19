@@ -12,12 +12,14 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import TablePagination from '@mui/material/TablePagination';
 import Paper from '@mui/material/Paper';
-import Stack from '@mui/material/Stack';
+import Grid from '@mui/material/Grid';
+import TaskAltOutlinedIcon from '@mui/icons-material/TaskAltOutlined';
+import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
 
-type TableDataPropsType = {
-  children?: (id: string | number) => ReactNode;
-  headers: string[];
-  rows: { id: number; values: Array<string | number> }[];
+type AdminTableProps<T> = {
+  children?: (data: T) => ReactNode;
+  rows: Record<string, string>;
+  list: T[];
   deleteImage?: (id: string | number) => void;
   pagination?: {
     page: number;
@@ -27,19 +29,22 @@ type TableDataPropsType = {
   };
 };
 
-export const AdminTable = ({
+export const AdminTable = <T extends { id: string | number }>({
   children,
-  headers,
   rows,
+  list,
   deleteImage,
   pagination,
-}: TableDataPropsType) => {
+}: AdminTableProps<T>) => {
+  const rowNames = Object.values(rows);
+  const rowKeys = Object.keys(rows);
+
   return (
     <TableContainer component={Paper} sx={{ marginBlockStart: '12px' }}>
       <Table size="small">
         <TableHead>
           <TableRow selected>
-            {headers.map((header) => (
+            {rowNames.map((header) => (
               <TableCell align="center" key={header}>
                 {header}
               </TableCell>
@@ -49,27 +54,46 @@ export const AdminTable = ({
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map(({ id, values }) => (
-            <TableRow key={id}>
-              {values.map((value, index) => (
-                <TableCell key={index}>
-                  {checkImageExt(value) ? (
-                    <ImageCell
-                      imageId={id}
-                      deleteImage={deleteImage ?? (() => {})}
-                      imageName={value as string}
-                    />
-                  ) : (
-                    value
-                  )}
-                </TableCell>
-              ))}
+          {list.map((item) => (
+            <TableRow key={item.id}>
+              {rowKeys.map((key, index) => {
+                if (checkImageExt(item[key])) {
+                  return (
+                    <TableCell key={index}>
+                      <ImageCell
+                        id={item.id}
+                        deleteImage={deleteImage ?? (() => {})}
+                        imageName={item[key]}
+                      />
+                    </TableCell>
+                  );
+                }
+
+                if (typeof item[key] === 'boolean') {
+                  return (
+                    <TableCell key={index}>
+                      {item[key] ? (
+                        <TaskAltOutlinedIcon color="success" />
+                      ) : (
+                        <CancelOutlinedIcon color="error" />
+                      )}
+                    </TableCell>
+                  );
+                }
+
+                return <TableCell key={index}>{item[key]}</TableCell>;
+              })}
 
               {children ? (
                 <TableCell>
-                  <Stack direction="row" spacing={0.5}>
-                    {children(id)}
-                  </Stack>
+                  <Grid
+                    container
+                    columns={4}
+                    spacing={0.5}
+                    sx={{ inlineSize: '172px' }}
+                  >
+                    {children(item)}
+                  </Grid>
                 </TableCell>
               ) : null}
             </TableRow>

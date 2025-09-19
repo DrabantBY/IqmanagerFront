@@ -1,65 +1,45 @@
-import {
-  AdminTable,
-  AdminDialog,
-  AddButton,
-  EditButton,
-  DeleteButton,
-} from '@admin/ui';
+import type { AdminPopularType } from './types';
 
-import { transformTableRowData } from '@admin/utils';
+import { AdminTable, AddButton, EditButton, DeleteButton } from '@admin/ui';
 
-import { PopularAdminForm } from './PopularAdminForm';
-import { usePopularAdminState } from './usePopularAdminState';
-import { POPULAR_COLS_DICTIONARY } from './popularCols';
+import { POPULAR_HEADERS } from './const';
+import { usePopularAdminState } from './hooks';
+import { PopularAdminForm } from './components';
+
+import Grid from '@mui/material/Grid';
 
 export const PopularAdminPage = () => {
   const { state, insertRow, upsertRow, deleteRow } = usePopularAdminState();
 
   return (
     <>
-      <AdminDialog
+      <PopularAdminForm
         title="Добавить пост в популярные"
-        openBtn={(openDialog) => <AddButton onClick={openDialog} />}
+        submitLabel="Добавить"
+        submitForm={insertRow}
       >
-        {(closeDialog) => (
-          <PopularAdminForm
-            submitLabel="Добавить"
-            submitForm={insertRow}
-            closeDialog={closeDialog}
-          />
-        )}
-      </AdminDialog>
+        {(openDialog) => <AddButton onClick={openDialog} />}
+      </PopularAdminForm>
 
       {state.length > 0 ? (
-        <AdminTable
-          headers={Object.values(POPULAR_COLS_DICTIONARY)}
-          rows={transformTableRowData(state, POPULAR_COLS_DICTIONARY)}
-        >
-          {(id: string | number) => {
-            return (
-              <>
-                <AdminDialog
+        <AdminTable<AdminPopularType.Data> rows={POPULAR_HEADERS} list={state}>
+          {(post) => (
+            <>
+              <Grid size={1}>
+                <PopularAdminForm
                   title="Редактировать популярность"
-                  openBtn={(openDialog) => <EditButton onClick={openDialog} />}
+                  submitLabel="Редактировать"
+                  submitForm={upsertRow}
+                  initialValues={post}
                 >
-                  {(closeDialog) => (
-                    <PopularAdminForm
-                      submitLabel="Редактировать"
-                      submitForm={upsertRow}
-                      closeDialog={closeDialog}
-                      initialValues={state.find((item) => item.id === id)}
-                    />
-                  )}
-                </AdminDialog>
-
-                <DeleteButton
-                  onClick={() => {
-                    deleteRow(id);
-                  }}
-                />
-              </>
-            );
-          }}
+                  {(openDialog) => <EditButton onClick={openDialog} />}
+                </PopularAdminForm>
+              </Grid>
+              <Grid size={1}>
+                <DeleteButton id={post.id} remove={deleteRow} />
+              </Grid>
+            </>
+          )}
         </AdminTable>
       ) : null}
     </>

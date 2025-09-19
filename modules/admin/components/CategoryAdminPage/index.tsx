@@ -1,19 +1,19 @@
-import { useCategoryAdminState } from './useCategoryAdminState';
+import type { AdminCategoryType } from './types';
+
 import {
   AddButton,
-  AdminDialog,
   AdminTable,
   DeleteButton,
   EditButton,
   ImageButton,
   TreeButton,
-  NavBtn,
 } from '@admin/ui';
 
-import { transformTableRowData } from '@admin/utils';
+import { CATEGORY_HEADERS } from './const';
+import { useCategoryAdminState } from './hooks';
+import { CategoryAdminForm, CategoryAdminNav } from './components';
 
-import { CATEGORY_COLS_DICTIONARY } from './categoryCols';
-import { CategoryAdminForm } from './CategoryAdminForm';
+import Grid from '@mui/material/Grid';
 
 export const CategoryAdminPage = () => {
   const {
@@ -28,67 +28,47 @@ export const CategoryAdminPage = () => {
 
   return (
     <>
-      <AdminDialog
+      <CategoryAdminForm
         title="Добавить категорию"
-        openBtn={(openDialog) => <AddButton onClick={openDialog} />}
+        submitLabel="Добавить"
+        submitForm={insertRow}
       >
-        {(closeDialog) => (
-          <CategoryAdminForm
-            submitLabel="Добавить"
-            submitForm={insertRow}
-            closeDialog={closeDialog}
-          />
-        )}
-      </AdminDialog>
-
-      <NavBtn list={list} callback={loadList} />
-
+        {(openDialog) => <AddButton onClick={openDialog} />}
+      </CategoryAdminForm>
+      <CategoryAdminNav list={list} callback={loadList} />
       {state.length > 0 ? (
-        <AdminTable
-          headers={Object.values(CATEGORY_COLS_DICTIONARY)}
-          rows={transformTableRowData(state, CATEGORY_COLS_DICTIONARY)}
+        <AdminTable<AdminCategoryType.Data>
+          rows={CATEGORY_HEADERS}
+          list={state}
           deleteImage={() => {}}
         >
-          {(id: string | number) => {
-            return (
-              <>
+          {(category) => (
+            <>
+              <Grid size={1}>
                 <TreeButton
-                  disabled={state.some((item) => item.id === id && item.itsEnd)}
-                  onClick={() => {
-                    loadList(id);
-                  }}
+                  disabled={category.itsEnd}
+                  id={category.id}
+                  open={loadList}
                 />
-
-                <ImageButton
-                  onChange={(e) => {
-                    upsertImage(e, id);
-                  }}
-                />
-
-                <AdminDialog
+              </Grid>
+              <Grid size={1}>
+                <ImageButton id={category.id} change={upsertImage} />
+              </Grid>
+              <Grid size={1}>
+                <CategoryAdminForm
                   title="Редактировать категорию"
-                  openBtn={(openDialog) => <EditButton onClick={openDialog} />}
+                  submitLabel="Редактировать"
+                  submitForm={upsertRow}
+                  initialValues={category}
                 >
-                  {(closeDialog) => (
-                    <CategoryAdminForm
-                      submitLabel="Редактировать"
-                      submitForm={(e) => {
-                        upsertRow(e);
-                      }}
-                      closeDialog={closeDialog}
-                      initialValues={state.find((item) => item.id === id)}
-                    />
-                  )}
-                </AdminDialog>
-
-                <DeleteButton
-                  onClick={() => {
-                    deleteRow(id);
-                  }}
-                />
-              </>
-            );
-          }}
+                  {(openDialog) => <EditButton onClick={openDialog} />}
+                </CategoryAdminForm>
+              </Grid>
+              <Grid size={1}>
+                <DeleteButton id={category.id} remove={deleteRow} />
+              </Grid>
+            </>
+          )}
         </AdminTable>
       ) : null}
     </>

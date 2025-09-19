@@ -1,16 +1,12 @@
-import {
-  AdminTable,
-  AdminDialog,
-  AddButton,
-  EditButton,
-  DeleteButton,
-} from '@admin/ui';
+import type { AdminFeedbackType } from './types';
 
-import { transformTableRowData } from '@admin/utils';
+import { AdminTable, AddButton, EditButton, DeleteButton } from '@admin/ui';
 
-import { FEEDBACK_COLS_DICTIONARY } from './feedbackCols';
-import { FeedbackAdminForm } from './FeedbackAdminForm';
-import { useFeedbackAdminState } from './useFeedbackAdminState';
+import { FEEDBACK_HEADERS } from './const';
+import { FeedbackAdminForm } from './components';
+import { useFeedbackAdminState } from './hooks';
+
+import Grid from '@mui/material/Grid';
 
 export const FeedbackAdminPage = () => {
   const { state, insertRow, upsertRow, deleteRow, pagination } =
@@ -18,49 +14,37 @@ export const FeedbackAdminPage = () => {
 
   return (
     <>
-      <AdminDialog
+      <FeedbackAdminForm
         title="Добавить отзыв"
-        openBtn={(openDialog) => <AddButton onClick={openDialog} />}
+        submitLabel="Добавить"
+        submitForm={insertRow}
       >
-        {(closeDialog) => (
-          <FeedbackAdminForm
-            submitLabel="Добавить"
-            submitForm={insertRow}
-            closeDialog={closeDialog}
-          />
-        )}
-      </AdminDialog>
+        {(openDialog) => <AddButton onClick={openDialog} />}
+      </FeedbackAdminForm>
 
       {state.length > 0 ? (
-        <AdminTable
-          headers={Object.values(FEEDBACK_COLS_DICTIONARY)}
-          rows={transformTableRowData(state, FEEDBACK_COLS_DICTIONARY)}
+        <AdminTable<AdminFeedbackType.Data>
+          rows={FEEDBACK_HEADERS}
+          list={state}
           pagination={pagination}
         >
-          {(id: string | number) => {
-            return (
-              <>
-                <AdminDialog
+          {(feedback) => (
+            <>
+              <Grid size={1}>
+                <FeedbackAdminForm
                   title="Редактировать отзыв"
-                  openBtn={(openDialog) => <EditButton onClick={openDialog} />}
+                  submitLabel="Редактировать"
+                  submitForm={upsertRow}
+                  initialValues={feedback}
                 >
-                  {(closeDialog) => (
-                    <FeedbackAdminForm
-                      submitLabel="Редактировать"
-                      submitForm={upsertRow}
-                      closeDialog={closeDialog}
-                      initialValues={state.find((item) => item.id === id)}
-                    />
-                  )}
-                </AdminDialog>
-                <DeleteButton
-                  onClick={() => {
-                    deleteRow(id);
-                  }}
-                />
-              </>
-            );
-          }}
+                  {(openDialog) => <EditButton onClick={openDialog} />}
+                </FeedbackAdminForm>
+              </Grid>
+              <Grid size={1}>
+                <DeleteButton id={feedback.id} remove={deleteRow} />
+              </Grid>
+            </>
+          )}
         </AdminTable>
       ) : null}
     </>

@@ -5,12 +5,17 @@ import ThumbUpOutlinedIcon from '@mui/icons-material/ThumbUpOutlined';
 
 type LikeButtonProps = {
   like?: boolean;
-  onClick: () => void;
+  id: string | number;
+  change: (id: string | number) => void;
 };
 
-export const LikeButton = memo(({ like, ...other }: LikeButtonProps) => {
+export const LikeButton = memo(({ like, id, change }: LikeButtonProps) => {
   return (
-    <Fab size="small" color={like ? 'success' : 'default'} {...other}>
+    <Fab
+      size="small"
+      color={like ? 'success' : 'default'}
+      onClick={() => change(id)}
+    >
       <ThumbUpOutlinedIcon />
     </Fab>
   );

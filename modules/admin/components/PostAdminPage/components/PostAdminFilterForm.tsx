@@ -1,10 +1,11 @@
-import { FormEvent } from 'react';
+import type { FormEvent } from 'react';
 
 import { memo } from 'react';
 
-import { POST_STATUS_LIST } from '../const';
+import { SELECT_BOOL_DATA } from '@admin/const';
+import { AdminSelect } from '@admin/ui';
 
-import { AdminCheckbox, AdminSelect } from '@admin/ui';
+import { POST_STATUS_LIST } from '../const';
 
 import Box from '@mui/system/Box';
 import Grid from '@mui/material/Grid';
@@ -23,7 +24,7 @@ export const PostAdminFilterForm = memo(
     return (
       <Paper sx={{ p: 2 }}>
         <Box component="form" onSubmit={onSubmit}>
-          <Grid container spacing={2} columns={5}>
+          <Grid container spacing={2} columns={{ sm: 3, md: 4, lg: 5 }}>
             <Grid size={1}>
               <TextField
                 type="number"
@@ -106,19 +107,27 @@ export const PostAdminFilterForm = memo(
             </Grid>
 
             <Grid size={1}>
-              <AdminCheckbox label="заблокирован" name="blocked" />
-            </Grid>
-
-            <Grid size={1}>
-              <AdminCheckbox
-                label="есть договор"
-                name="contract"
-                defaultChecked
+              <AdminSelect
+                label="блокировка"
+                name="blocked"
+                defaultValue=""
+                options={SELECT_BOOL_DATA}
+                disableNotSelected={false}
               />
             </Grid>
 
             <Grid size={1}>
-              <ButtonGroup variant="contained" fullWidth size="large">
+              <AdminSelect
+                label="договор"
+                name="contract"
+                defaultValue=""
+                options={SELECT_BOOL_DATA}
+                disableNotSelected={false}
+              />
+            </Grid>
+
+            <Grid size={1}>
+              <ButtonGroup variant="contained" fullWidth>
                 <Button type="button" variant="outlined" onClick={onReset}>
                   сбросить
                 </Button>

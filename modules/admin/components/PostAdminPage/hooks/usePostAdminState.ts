@@ -60,8 +60,6 @@ export const usePostAdminState = () => {
       const params = Object.fromEntries(
         formData.entries(),
       ) as Partial<AdminPostType.Filters>;
-      params.blocked = `${!!params.blocked}`;
-      params.contract = `${!!params.contract}`;
       params.page = `${DEFAULT_PAGE}`;
       setParams((prevParams) => ({
         ...prevParams,

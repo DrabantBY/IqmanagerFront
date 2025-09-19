@@ -1,10 +1,11 @@
-import { FormEvent } from 'react';
+import type { FormEvent } from 'react';
 
 import { memo } from 'react';
 
-import { POST_STATUS_LIST } from '../const';
+import { SELECT_BOOL_DATA } from '@admin/const';
+import { AdminSelect } from '@admin/ui';
 
-import { AdminCheckbox, AdminSelect } from '@admin/ui';
+import { POST_STATUS_LIST } from '../const';
 
 import Box from '@mui/system/Box';
 import Grid from '@mui/material/Grid';
@@ -106,14 +107,20 @@ export const PostAdminFilterForm = memo(
             </Grid>
 
             <Grid size={1}>
-              <AdminCheckbox label="заблокирован" name="blocked" />
+              <AdminSelect
+                label="блокировка"
+                name="blocked"
+                defaultValue=""
+                options={SELECT_BOOL_DATA}
+              />
             </Grid>
 
             <Grid size={1}>
-              <AdminCheckbox
-                label="есть договор"
+              <AdminSelect
+                label="договор"
                 name="contract"
-                defaultChecked
+                defaultValue=""
+                options={SELECT_BOOL_DATA}
               />
             </Grid>
 

@@ -24,7 +24,7 @@ export const PostAdminFilterForm = memo(
     return (
       <Paper sx={{ p: 2 }}>
         <Box component="form" onSubmit={onSubmit}>
-          <Grid container spacing={2} columns={5}>
+          <Grid container spacing={2} columns={{ sm: 3, md: 4, lg: 5 }}>
             <Grid size={1}>
               <TextField
                 type="number"
@@ -112,6 +112,7 @@ export const PostAdminFilterForm = memo(
                 name="blocked"
                 defaultValue=""
                 options={SELECT_BOOL_DATA}
+                disableNotSelected={false}
               />
             </Grid>
 
@@ -121,11 +122,12 @@ export const PostAdminFilterForm = memo(
                 name="contract"
                 defaultValue=""
                 options={SELECT_BOOL_DATA}
+                disableNotSelected={false}
               />
             </Grid>
 
             <Grid size={1}>
-              <ButtonGroup variant="contained" fullWidth size="large">
+              <ButtonGroup variant="contained" fullWidth>
                 <Button type="button" variant="outlined" onClick={onReset}>
                   сбросить
                 </Button>

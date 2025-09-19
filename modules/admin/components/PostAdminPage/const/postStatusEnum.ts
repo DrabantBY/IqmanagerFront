@@ -7,7 +7,6 @@ export enum PostStatusEnum {
 }
 
 export const POST_STATUS_LIST = [
-  { value: '', label: 'не выбрано' },
   { value: PostStatusEnum.MODERATION, label: 'Модерация' },
   { value: PostStatusEnum.PUBLISHED, label: 'Опубликовано' },
   { value: PostStatusEnum.DELETED, label: 'Удалено' },

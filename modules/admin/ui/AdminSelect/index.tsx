@@ -13,16 +13,25 @@ type AdminSelectProps = {
   defaultValue?: string | number;
   value?: string | number;
   onChange?: (e: SelectChangeEvent) => void;
+  disableNotSelected?: boolean;
 };
 
 export const AdminSelect = memo(
-  ({ label, options, ...other }: AdminSelectProps) => {
+  ({
+    disableNotSelected = true,
+    label,
+    options,
+    ...other
+  }: AdminSelectProps) => {
     const labelId = useId();
 
     return (
       <FormControl size="small" fullWidth>
         <InputLabel id={labelId}>{label}</InputLabel>
         <Select labelId={labelId} label={label} {...other}>
+          <MenuItem value="" disabled={disableNotSelected}>
+            не выбрано
+          </MenuItem>
           {options.map(({ value, label }) => {
             return (
               <MenuItem key={value} value={value}>

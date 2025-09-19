@@ -11,6 +11,7 @@ import Box from '@mui/material/Box';
 import Fab from '@mui/material/Fab';
 import List from '@mui/material/List';
 import Button from '@mui/material/Button';
+import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
@@ -71,6 +72,7 @@ export const PostAdminVideoForm = memo(
                 />
               </Box>
             </DialogContent>
+            <Divider />
             <DialogActions>
               <Button type="submit" variant="contained" size="small" form={id}>
                 добавить

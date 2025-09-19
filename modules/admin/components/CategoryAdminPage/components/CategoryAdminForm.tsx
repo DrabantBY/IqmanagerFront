@@ -8,6 +8,7 @@ import { AdminCheckbox, AdminDialog } from '@admin/ui';
 import Box from '@mui/system/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
+import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
@@ -156,6 +157,7 @@ export const CategoryAdminForm = memo(
                 </Grid>
               </Box>
             </DialogContent>
+            <Divider />
             <DialogActions>
               <Button
                 type="submit"

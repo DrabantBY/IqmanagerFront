@@ -6,8 +6,8 @@ import { AdminDialog } from '@admin/ui';
 
 import Box from '@mui/material/Box';
 import Fab from '@mui/material/Fab';
-
 import Button from '@mui/material/Button';
+import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
@@ -86,6 +86,7 @@ export const PostAdminOwnerForm = memo(
                 />
               </Box>
             </DialogContent>
+            <Divider />
             <DialogActions>
               <Button
                 type="submit"

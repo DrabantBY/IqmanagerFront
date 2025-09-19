@@ -7,6 +7,7 @@ import { AdminDialog } from '@admin/ui';
 
 import Box from '@mui/system/Box';
 import Button from '@mui/material/Button';
+import Divider from '@mui/material/Divider';
 import TextField from '@mui/material/TextField';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
@@ -77,6 +78,7 @@ export const PopularAdminForm = memo(
                 />
               </Box>
             </DialogContent>
+            <Divider />
             <DialogActions>
               <Button
                 type="submit"

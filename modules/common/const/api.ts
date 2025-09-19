@@ -7,7 +7,8 @@ export const API = {
 
     TEMPLATES: {
       LIST: () => `${API.ADMIN.BASE()}/api/getTemplates`,
-      SUBLIST: () => `${API.ADMIN.BASE()}/api/getPublishedCatalogCategories`,
+      SUBLIST: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/getPublishedCatalogCategories/${id}`,
     },
 
     POSTS: {

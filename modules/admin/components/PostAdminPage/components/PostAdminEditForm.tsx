@@ -157,8 +157,8 @@ export const PostAdminEditForm = memo(({ postId }: PostAdminEditFormProps) => {
                 <Stack direction="row" spacing={1}>
                   <AdminSelect
                     label="тип оплаты услуги"
-                    name="paymentsType"
-                    defaultValue={values.paymentsType}
+                    name="paymentType"
+                    defaultValue={values.paymentType}
                     options={POST_PAYMENT_LIST}
                   />
 

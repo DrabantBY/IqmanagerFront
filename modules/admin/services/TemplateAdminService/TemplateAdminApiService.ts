@@ -10,10 +10,9 @@ export class TemplateAdminApiService {
     return (await response.json()) as AdminTemplateType.Data[];
   }
 
-  static async fetchSublist(templateId: string | number) {
-    const response = await ApiService.get(API.ADMIN.TEMPLATES.SUBLIST(), {
+  static async fetchSublist(id: string | number) {
+    const response = await ApiService.get(API.ADMIN.TEMPLATES.SUBLIST(id), {
       credentials: true,
-      params: { templateId: `${templateId}` },
     });
 
     return (await response.json()) as AdminTemplateType.Data[][];

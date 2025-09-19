@@ -19,6 +19,23 @@ export const usePostAdminState = () => {
 
   const { showAlertSuccess, showAlertError, showAlertInfo } = useShowAlert();
 
+  const upsertPartProps = useCallback(
+    (id: number, chunk: AdminPostType.PartProps) => {
+      setState((prevState) =>
+        prevState.map((item) =>
+          item.id === id
+            ? {
+                ...item,
+                ...chunk,
+              }
+            : item,
+        ),
+      );
+    },
+
+    [],
+  );
+
   const loadList = useCallback(
     async (params: Partial<AdminPostType.Filters>) => {
       try {
@@ -31,6 +48,10 @@ export const usePostAdminState = () => {
     },
     [showAlertError, ALERT_MESSAGES],
   );
+
+  useEffect(() => {
+    loadList(params);
+  }, [loadList, params]);
 
   const submitForm = useCallback(
     (e: FormEvent<HTMLFormElement>) => {
@@ -57,10 +78,6 @@ export const usePostAdminState = () => {
   const onPageChange = useCallback((_: MouseEvent | null, value: number) => {
     setParams((prevParams) => ({ ...prevParams, page: `${value}` }));
   }, []);
-
-  useEffect(() => {
-    loadList(params);
-  }, [loadList, params]);
 
   const upsertBlock = useCallback(
     async (id: string | number) => {
@@ -361,6 +378,7 @@ export const usePostAdminState = () => {
 
   return {
     state,
+    upsertPartProps,
     upsertBlock,
     upsertLike,
     upsertBudget,

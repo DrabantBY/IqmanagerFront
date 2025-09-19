@@ -26,6 +26,7 @@ import Grid from '@mui/material/Grid';
 export const PostAdminPage = () => {
   const {
     state,
+    upsertPartProps,
     upsertBlock,
     upsertLike,
     upsertBudget,
@@ -102,7 +103,7 @@ export const PostAdminPage = () => {
               </Grid>
 
               <Grid size={1}>
-                <PostAdminEditForm postId={post.id} />
+                <PostAdminEditForm postId={post.id} action={upsertPartProps} />
               </Grid>
 
               <Grid size={1}>

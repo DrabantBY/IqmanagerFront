@@ -10,7 +10,10 @@ import { TemplateAdminService } from '@admin/services';
 
 import { PostAdminService } from '../services';
 
-export const usePostAdminEditState = (postId: number) => {
+export const usePostAdminEditState = (
+  postId: number,
+  action: (id: number, chunk: AdminPostType.PartProps) => void,
+) => {
   const [values, setValues] = useState<AdminPostType.Description | null>(null);
   const [activeId, setActiveId] = useState<number | string | null>(null);
   const [options, setOptions] = useState<AdminTemplateType.Data[]>([]);
@@ -45,6 +48,17 @@ export const usePostAdminEditState = (postId: number) => {
         body.subcategory = ids.map(Number);
         const post = await PostAdminService.upsertOne(body);
         setValues(post);
+
+        action(post.id, {
+          category: post.category,
+          name: post.name,
+          country: post.country,
+          region: post.region,
+          city: post.city,
+          address: post.address,
+          dateEdit: post.dateEdit,
+        });
+
         showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
       } catch {
         showAlertError(ALERT_MESSAGES.UPSERT_ERROR);

@@ -73,9 +73,9 @@ export const AdminTable = <T extends { id: string | number }>({
                   return (
                     <TableCell key={index}>
                       {item[key] ? (
-                        <TaskAltOutlinedIcon />
+                        <TaskAltOutlinedIcon color="success" />
                       ) : (
-                        <CancelOutlinedIcon />
+                        <CancelOutlinedIcon color="error" />
                       )}
                     </TableCell>
                   );

@@ -1,25 +1,37 @@
 import type { FormEvent } from 'react';
 import type { AdminPostType } from '../types';
+import type { AdminTemplateType } from '@admin/types';
 
 import { useEffect, useState, useId, useCallback } from 'react';
 
 import { ALERT_MESSAGES } from '@common/const';
 import { useShowAlert } from '@common/hooks';
+import { TemplateAdminService } from '@admin/services';
 
 import { PostAdminService } from '../services';
 
-export const usePostAdminEditState = (postId: string | number) => {
+export const usePostAdminEditState = (postId: number) => {
   const [values, setValues] = useState<AdminPostType.Description | null>(null);
   const [activeId, setActiveId] = useState<number | string | null>(null);
+  const [options, setOptions] = useState<AdminTemplateType.Data[]>([]);
   const formId = useId();
   const { showAlertSuccess, showAlertError } = useShowAlert();
 
   useEffect(() => {
     if (!activeId) return;
-    PostAdminService.loadOne(activeId).then(setValues).catch(console.error);
+
+    Promise.all([
+      PostAdminService.loadOne(activeId),
+      TemplateAdminService.loadList(),
+    ])
+      .then(([post, templates]) => {
+        setValues(post);
+        setOptions(templates);
+      })
+      .catch(console.error);
   }, [activeId]);
 
-  const startRequests = useCallback(() => setActiveId(postId), [postId]);
+  const fetchPostOnClick = useCallback(() => setActiveId(postId), [postId]);
 
   const submitForm = useCallback(
     async (e: FormEvent<HTMLFormElement>) => {
@@ -31,17 +43,11 @@ export const usePostAdminEditState = (postId: string | number) => {
           formData,
         ) as Partial<AdminPostType.Description>;
         body.subcategory = ids.map(Number);
-        body.id = Number(body.id);
-        body.price = Number(body.price);
-        body.priceForDeliveryFix = Number(body.priceForDeliveryFix);
-        body.priceForDeliveryKm = Number(body.priceForDeliveryKm);
-        body.template = Number(body.template);
-
         const post = await PostAdminService.upsertOne(body);
-        console.log('response post', post);
+        setValues(post);
         showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
       } catch {
-        showAlertSuccess(ALERT_MESSAGES.UPSERT_ERROR);
+        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
       }
     },
     [showAlertSuccess, showAlertError, ALERT_MESSAGES],
@@ -50,7 +56,8 @@ export const usePostAdminEditState = (postId: string | number) => {
   return {
     values,
     formId,
+    options,
     submitForm,
-    startRequests,
+    fetchPostOnClick,
   };
 };

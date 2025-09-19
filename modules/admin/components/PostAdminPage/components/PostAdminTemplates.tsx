@@ -1,3 +1,5 @@
+import type { AdminTemplateType } from '@admin/types';
+
 import { memo } from 'react';
 
 import { AdminSelect, AdminCheckbox } from '@admin/ui';
@@ -10,12 +12,15 @@ import Stack from '@mui/material/Stack';
 type PostAdminTemplatesProps = {
   templateId: number;
   subcategoryIds: number[];
+  options: AdminTemplateType.Data[];
 };
 
 export const PostAdminTemplates = memo(
-  ({ templateId, subcategoryIds }: PostAdminTemplatesProps) => {
-    const { options, templates, currentId, changeCurrentId } =
+  ({ templateId, subcategoryIds, options }: PostAdminTemplatesProps) => {
+    const { templates, currentId, changeCurrentId } =
       usePostAdminTemplateState(templateId);
+
+    const idSet = new Set(subcategoryIds);
 
     return (
       <>
@@ -33,7 +38,7 @@ export const PostAdminTemplates = memo(
               key={index}
               label={label}
               name="subcategory"
-              defaultChecked={subcategoryIds.some((id) => id == value)}
+              defaultChecked={idSet.has(value)}
               value={value}
             />
           ))}

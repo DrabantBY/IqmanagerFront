@@ -3,7 +3,7 @@ import { AdminTemplateType } from '@admin/types';
 export const transformTemplates = (templates: AdminTemplateType.Data[][]) =>
   templates.map((item) =>
     item.reduce<{
-      value: number | string;
+      value: number;
       label: string;
     }>(
       (acc, { name }) => {
@@ -15,6 +15,6 @@ export const transformTemplates = (templates: AdminTemplateType.Data[][]) =>
 
         return acc;
       },
-      { value: item.at(-1)?.id ?? '', label: '' },
+      { value: item.at(-1)?.id ?? 0, label: '' },
     ),
   );

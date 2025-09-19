@@ -16,11 +16,11 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 
 type PostAdminEditFormProps = {
-  postId: string | number;
+  postId: number;
 };
 
 export const PostAdminEditForm = memo(({ postId }: PostAdminEditFormProps) => {
-  const { formId, values, submitForm, startRequests } =
+  const { formId, values, options, submitForm, fetchPostOnClick } =
     usePostAdminEditState(postId);
 
   return (
@@ -29,7 +29,7 @@ export const PostAdminEditForm = memo(({ postId }: PostAdminEditFormProps) => {
       openBtn={(openDialog) => (
         <EditButton
           onClick={() => {
-            startRequests();
+            fetchPostOnClick();
             openDialog();
           }}
         />
@@ -157,8 +157,8 @@ export const PostAdminEditForm = memo(({ postId }: PostAdminEditFormProps) => {
                 <Stack direction="row" spacing={1}>
                   <AdminSelect
                     label="тип оплаты услуги"
-                    name="paymentType"
-                    defaultValue={values.paymentType}
+                    name="paymentsType"
+                    defaultValue={values.paymentsType}
                     options={POST_PAYMENT_LIST}
                   />
 
@@ -220,6 +220,7 @@ export const PostAdminEditForm = memo(({ postId }: PostAdminEditFormProps) => {
                 <PostAdminTemplates
                   templateId={values.template}
                   subcategoryIds={values.subcategory}
+                  options={options}
                 />
               </Box>
             </DialogContent>

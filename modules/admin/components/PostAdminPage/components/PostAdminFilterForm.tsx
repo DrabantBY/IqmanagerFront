@@ -23,7 +23,7 @@ export const PostAdminFilterForm = memo(
     return (
       <Paper sx={{ p: 2 }}>
         <Box component="form" onSubmit={onSubmit}>
-          <Grid container spacing={2} columns={7}>
+          <Grid container spacing={2} columns={5}>
             <Grid size={1}>
               <TextField
                 type="number"
@@ -110,7 +110,11 @@ export const PostAdminFilterForm = memo(
             </Grid>
 
             <Grid size={1}>
-              <AdminCheckbox label="есть договор" name="contract" />
+              <AdminCheckbox
+                label="есть договор"
+                name="contract"
+                defaultChecked
+              />
             </Grid>
 
             <Grid size={1}>

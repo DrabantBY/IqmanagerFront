@@ -88,9 +88,9 @@ export const AdminTable = <T extends { id: string | number }>({
                 <TableCell>
                   <Grid
                     container
-                    columns={4}
+                    columns={3}
                     spacing={0.5}
-                    sx={{ inlineSize: '172px' }}
+                    sx={{ inlineSize: '128px' }}
                   >
                     {children(item)}
                   </Grid>

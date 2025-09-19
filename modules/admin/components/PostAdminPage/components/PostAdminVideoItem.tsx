@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { memo } from 'react';
 
 import Paper from '@mui/material/Paper';
@@ -28,7 +29,7 @@ export const PostAdminVideoItem = memo(
           </IconButton>
         }
       >
-        <ListItemButton>
+        <ListItemButton component={Link} href={path} target="_blank">
           <ListItemIcon>
             <VideocamOutlinedIcon />
           </ListItemIcon>

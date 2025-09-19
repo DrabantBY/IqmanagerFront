@@ -26,7 +26,7 @@ type PostAdminVideoListProps = {
 
 export const PostAdminVideoForm = memo(
   ({ postId, list, action, remove }: PostAdminVideoListProps) => {
-    const id = useId();
+    const formId = useId();
 
     return (
       <AdminDialog
@@ -37,25 +37,16 @@ export const PostAdminVideoForm = memo(
           </Fab>
         )}
       >
-        {(_) => (
+        {(closeDialog) => (
           <>
             <DialogContent>
-              <List dense>
-                {list.map(({ id, path }) => (
-                  <PostAdminVideoItem
-                    key={id}
-                    postId={postId}
-                    videoId={id}
-                    path={path}
-                    remove={remove}
-                  />
-                ))}
-              </List>
-
               <Box
-                id={id}
+                id={formId}
                 component="form"
-                onSubmit={(e) => action(e, postId)}
+                onSubmit={(e) => {
+                  action(e, postId);
+                  closeDialog();
+                }}
                 sx={{
                   minInlineSize: '350px',
                 }}
@@ -71,10 +62,27 @@ export const PostAdminVideoForm = memo(
                   required
                 />
               </Box>
+
+              <List dense>
+                {list.map(({ id, path }) => (
+                  <PostAdminVideoItem
+                    key={id}
+                    postId={postId}
+                    videoId={id}
+                    path={path}
+                    remove={remove}
+                  />
+                ))}
+              </List>
             </DialogContent>
             <Divider />
             <DialogActions>
-              <Button type="submit" variant="contained" size="small" form={id}>
+              <Button
+                type="submit"
+                variant="contained"
+                size="small"
+                form={formId}
+              >
                 добавить
               </Button>
             </DialogActions>

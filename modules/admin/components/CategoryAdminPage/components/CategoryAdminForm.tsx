@@ -106,7 +106,7 @@ export const CategoryAdminForm = memo(
                 <TextField
                   type="text"
                   inputMode="text"
-                  label="сео заголовок"
+                  label="мета заголовок"
                   name="metaTitle"
                   defaultValue={initialValues?.metaTitle ?? ''}
                   fullWidth
@@ -117,12 +117,25 @@ export const CategoryAdminForm = memo(
                 <TextField
                   type="text"
                   inputMode="text"
-                  label="сео описание"
+                  label="мета описание"
                   name="metaDescription"
                   defaultValue={initialValues?.metaDescription ?? ''}
                   fullWidth
                   size="small"
                   variant="outlined"
+                />
+
+                <TextField
+                  type="text"
+                  inputMode="text"
+                  label="мета текст"
+                  name="addition"
+                  defaultValue={initialValues?.addition ?? ''}
+                  fullWidth
+                  size="small"
+                  variant="outlined"
+                  multiline
+                  rows="5"
                 />
 
                 <Grid container columns={2} spacing={1}>

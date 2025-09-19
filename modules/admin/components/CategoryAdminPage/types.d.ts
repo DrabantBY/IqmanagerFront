@@ -5,6 +5,7 @@ export namespace AdminCategoryType {
     serialNumber: number;
     itsEnd: boolean;
     hidden: boolean;
+    addition: string;
     image: string | null;
     blurImage: string | null;
     metaTitle: string | null;

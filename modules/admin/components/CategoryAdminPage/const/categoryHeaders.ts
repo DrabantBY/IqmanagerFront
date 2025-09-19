@@ -4,6 +4,7 @@ export const CATEGORY_HEADERS = Object.freeze({
   categoryNames: 'название',
   metaTitle: 'мета заголовок',
   metaDescription: 'мета описание',
+  addition: 'мета текст',
   itsEnd: 'конечная',
   hidden: 'скрытая',
   serialNumber: 'порядковый номер',

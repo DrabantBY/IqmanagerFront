@@ -10,22 +10,18 @@ type HeadTagsProps = {
 
 export const HeadTags = ({ id, page, size }: HeadTagsProps) => {
   const total = Math.ceil(size / DEFAULT_QUANTITY) - 1;
-  const first = `${POSTS_URL}?id=${id}&p=0`;
-  const canonical = `${POSTS_URL}?id=${id}&p=${page}`;
+  const first = `${POSTS_URL}?id=${id}`;
+  const canonical = `${POSTS_URL}?id=${id}${page ? `&p=${page}` : ''}`;
   const next = `${POSTS_URL}?id=${id}&p=${page + 1}`;
-  const prev = `${POSTS_URL}?id=${id}&p=${page - 1}`;
+  const prev = `${POSTS_URL}?id=${id}${page === 1 ? '' : `&p=${page - 1}`}`;
   const last = `${POSTS_URL}?id=${id}&p=${total}`;
 
   return (
     <>
       <link rel="first" href={first} />
-
       {page === DEFAULT_PAGE ? null : <link rel="prev" href={prev} />}
-
       <link rel="canonical" href={canonical} />
-
       {page === total ? null : <link rel="next" href={next} />}
-
       {page === total ? null : <link rel="last" href={last} />}
     </>
   );

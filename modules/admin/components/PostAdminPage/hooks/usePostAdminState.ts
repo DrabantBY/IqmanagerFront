@@ -9,11 +9,14 @@ import { useShowAlert } from '@common/hooks';
 
 import { PostAdminService } from '../services';
 
+const DEFAULT_PARAMS = {
+  page: `${DEFAULT_PAGE}`,
+  size: `${DEFAULT_QUANTITY}`,
+};
+
 export const usePostAdminState = () => {
-  const [params, setParams] = useState<Partial<AdminPostType.Filters>>({
-    page: `${DEFAULT_PAGE}`,
-    size: `${DEFAULT_QUANTITY}`,
-  });
+  const [params, setParams] =
+    useState<Partial<AdminPostType.Filters>>(DEFAULT_PARAMS);
   const [state, setState] = useState<AdminPostType.Data[]>([]);
   const [total, setTotal] = useState<number>(0);
 
@@ -32,7 +35,6 @@ export const usePostAdminState = () => {
         ),
       );
     },
-
     [],
   );
 
@@ -69,9 +71,13 @@ export const usePostAdminState = () => {
     [DEFAULT_PAGE],
   );
 
-  const resetForm = useCallback(() => {
-    setParams({ page: `${DEFAULT_PAGE}`, size: `${DEFAULT_QUANTITY}` });
-  }, [DEFAULT_PAGE, DEFAULT_QUANTITY]);
+  const resetForm = useCallback(
+    (e: FormEvent<HTMLFormElement>) => {
+      e.preventDefault();
+      setParams(DEFAULT_PARAMS);
+    },
+    [DEFAULT_PARAMS],
+  );
 
   const onPageChange = useCallback((_: MouseEvent | null, value: number) => {
     setParams((prevParams) => ({ ...prevParams, page: `${value}` }));

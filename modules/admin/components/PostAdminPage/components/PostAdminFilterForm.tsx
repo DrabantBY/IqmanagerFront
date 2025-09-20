@@ -1,5 +1,3 @@
-import type { FormEvent } from 'react';
-
 import { memo } from 'react';
 
 import { SELECT_BOOL_DATA } from '@admin/const';
@@ -13,16 +11,22 @@ import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import ButtonGroup from '@mui/material/ButtonGroup';
+import { useFormik } from 'formik';
+import { AdminPostType } from '@admin/components/PostAdminPage/types';
 
 type PostAdminFilterFormProps = {
-  onSubmit: (e: FormEvent<HTMLFormElement>) => void;
-  onReset: (e: FormEvent<HTMLFormElement>) => void;
+  initialValues: AdminPostType.Filters;
+  onSubmit: (value: AdminPostType.Filters) => void;
+  onReset: () => void;
 };
 
 export const PostAdminFilterForm = memo((props: PostAdminFilterFormProps) => {
+  const { values, handleChange, handleSubmit, handleReset } =
+    useFormik<AdminPostType.Filters>(props);
+
   return (
     <Paper sx={{ p: 2 }}>
-      <Box component="form" {...props}>
+      <Box component="form" onSubmit={handleSubmit} onReset={handleReset}>
         <Grid container spacing={2} columns={{ sm: 3, md: 4, lg: 5 }}>
           <Grid size={1}>
             <TextField
@@ -33,6 +37,8 @@ export const PostAdminFilterForm = memo((props: PostAdminFilterFormProps) => {
               size="small"
               variant="outlined"
               fullWidth
+              value={values.id}
+              onChange={handleChange}
             />
           </Grid>
 
@@ -45,6 +51,8 @@ export const PostAdminFilterForm = memo((props: PostAdminFilterFormProps) => {
               size="small"
               variant="outlined"
               fullWidth
+              value={values.category}
+              onChange={handleChange}
             />
           </Grid>
 
@@ -57,6 +65,8 @@ export const PostAdminFilterForm = memo((props: PostAdminFilterFormProps) => {
               size="small"
               variant="outlined"
               fullWidth
+              value={values.performer}
+              onChange={handleChange}
             />
           </Grid>
 
@@ -69,6 +79,8 @@ export const PostAdminFilterForm = memo((props: PostAdminFilterFormProps) => {
               size="small"
               variant="outlined"
               fullWidth
+              value={values.phone}
+              onChange={handleChange}
             />
           </Grid>
 
@@ -81,6 +93,8 @@ export const PostAdminFilterForm = memo((props: PostAdminFilterFormProps) => {
               size="small"
               variant="outlined"
               fullWidth
+              value={values.country}
+              onChange={handleChange}
             />
           </Grid>
 
@@ -93,6 +107,8 @@ export const PostAdminFilterForm = memo((props: PostAdminFilterFormProps) => {
               size="small"
               variant="outlined"
               fullWidth
+              value={values.region}
+              onChange={handleChange}
             />
           </Grid>
 
@@ -103,6 +119,8 @@ export const PostAdminFilterForm = memo((props: PostAdminFilterFormProps) => {
               defaultValue=""
               options={POST_STATUS_LIST}
               disableNotSelected={false}
+              value={values.status}
+              onChange={handleChange}
             />
           </Grid>
 
@@ -113,6 +131,8 @@ export const PostAdminFilterForm = memo((props: PostAdminFilterFormProps) => {
               defaultValue=""
               options={SELECT_BOOL_DATA}
               disableNotSelected={false}
+              value={values.blocked}
+              onChange={handleChange}
             />
           </Grid>
 
@@ -123,6 +143,8 @@ export const PostAdminFilterForm = memo((props: PostAdminFilterFormProps) => {
               defaultValue=""
               options={SELECT_BOOL_DATA}
               disableNotSelected={false}
+              value={values.contract}
+              onChange={handleChange}
             />
           </Grid>
 

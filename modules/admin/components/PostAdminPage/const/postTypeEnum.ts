@@ -1,4 +1,4 @@
-export enum PostTypeEnum {
+export enum POST_TYPE_ENUM {
   SERVICES = 'SERVICES',
   RENT = 'RENT',
   TRANSPORT = 'TRANSPORT',
@@ -6,8 +6,8 @@ export enum PostTypeEnum {
 }
 
 export const POST_TYPE_LIST = [
-  { value: PostTypeEnum.SERVICES, label: 'услуги' },
-  { value: PostTypeEnum.PRODUCT, label: 'продукт' },
-  { value: PostTypeEnum.RENT, label: 'аренда' },
-  { value: PostTypeEnum.TRANSPORT, label: 'транспорт' },
+  { value: POST_TYPE_ENUM.SERVICES, label: 'услуги' },
+  { value: POST_TYPE_ENUM.PRODUCT, label: 'продукт' },
+  { value: POST_TYPE_ENUM.RENT, label: 'аренда' },
+  { value: POST_TYPE_ENUM.TRANSPORT, label: 'транспорт' },
 ];

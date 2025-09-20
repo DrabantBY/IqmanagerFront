@@ -1,6 +1,6 @@
 import type { AdminPostType } from '../../types';
 import { PostAdminApiService } from './PostAdminApiService';
-import { PostStatusEnum } from '@admin/components/PostAdminPage/const';
+import { POST_STATUS_ENUM } from '@admin/components/PostAdminPage/const';
 
 export class PostAdminService {
   static loadList(params: Partial<AdminPostType.Filters>) {
@@ -31,7 +31,7 @@ export class PostAdminService {
     return PostAdminApiService.upsertStar(id);
   }
 
-  static upsertStatus(id: string | number, status: PostStatusEnum) {
+  static upsertStatus(id: string | number, status: POST_STATUS_ENUM) {
     return PostAdminApiService.upsertStatus(id, status);
   }
 

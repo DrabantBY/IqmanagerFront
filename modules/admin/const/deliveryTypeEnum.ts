@@ -1,4 +1,4 @@
-export enum DeliveryTypeEnum {
+export enum DELIVERY_TYPE_ENUM {
   NONE = 'NO_DELIVERY',
   FREE = 'FREE_UNLIMITED',
   FREE_PER_KM = 'FREE_LIMITED_KILOMETER',
@@ -10,24 +10,24 @@ export enum DeliveryTypeEnum {
 }
 
 export const DELIVERY_TYPE_LIST = [
-  { value: DeliveryTypeEnum.NONE, label: 'без доставки' },
-  { value: DeliveryTypeEnum.FREE, label: 'бесплатная' },
+  { value: DELIVERY_TYPE_ENUM.NONE, label: 'без доставки' },
+  { value: DELIVERY_TYPE_ENUM.FREE, label: 'бесплатная' },
   {
-    value: DeliveryTypeEnum.FREE_PER_KM,
+    value: DELIVERY_TYPE_ENUM.FREE_PER_KM,
     label: 'покилометровая вне радиуса бесплатной',
   },
   {
-    value: DeliveryTypeEnum.FREE_FIXED,
+    value: DELIVERY_TYPE_ENUM.FREE_FIXED,
     label: 'фиксированная вне радиуса бесплатной',
   },
-  { value: DeliveryTypeEnum.PER_KM, label: 'покилометровая' },
-  { value: DeliveryTypeEnum.FIXED, label: 'фиксированная' },
+  { value: DELIVERY_TYPE_ENUM.PER_KM, label: 'покилометровая' },
+  { value: DELIVERY_TYPE_ENUM.FIXED, label: 'фиксированная' },
   {
-    value: DeliveryTypeEnum.FIXED_PER_KM,
+    value: DELIVERY_TYPE_ENUM.FIXED_PER_KM,
     label: 'фиксированная + покилометровая',
   },
   {
-    value: DeliveryTypeEnum.FIXED_SUM,
+    value: DELIVERY_TYPE_ENUM.FIXED_SUM,
     label: 'фиксированная в пределах радиуса + вне радиуса',
   },
 ];

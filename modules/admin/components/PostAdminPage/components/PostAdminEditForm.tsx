@@ -25,6 +25,7 @@ export const PostAdminEditForm = memo(
   ({ postId, action }: PostAdminEditFormProps) => {
     const { formId, values, options, submitForm, fetchPostOnClick } =
       usePostAdminEditState(postId, action);
+
     return (
       <AdminDialog
         title="Редактировать объявление"

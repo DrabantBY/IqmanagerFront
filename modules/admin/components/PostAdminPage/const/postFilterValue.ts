@@ -1,7 +1,6 @@
 import type { AdminPostType } from '../types';
-import { DEFAULT_PAGE, DEFAULT_QUANTITY } from '@common/const';
 
-export const POST_FILTER_VALUE: AdminPostType.Filters = {
+export const POST_FILTER_VALUE: Partial<AdminPostType.Filters> = {
   id: '',
   category: '',
   performer: '',
@@ -11,6 +10,4 @@ export const POST_FILTER_VALUE: AdminPostType.Filters = {
   blocked: '',
   contract: '',
   status: '',
-  page: `${DEFAULT_PAGE}`,
-  size: `${DEFAULT_QUANTITY}`,
 };

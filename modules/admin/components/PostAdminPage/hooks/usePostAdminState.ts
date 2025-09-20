@@ -10,8 +10,10 @@ import { POST_FILTER_VALUE, POST_STATUS_ENUM } from '../const';
 import { PostAdminService } from '../services';
 
 export const usePostAdminState = () => {
-  const [filterValue, setFilterValue] =
-    useState<AdminPostType.Filters>(POST_FILTER_VALUE);
+  const [params, setParams] = useState<Partial<AdminPostType.Filters>>({
+    page: `${DEFAULT_PAGE}`,
+    size: `${DEFAULT_QUANTITY}`,
+  });
   const [state, setState] = useState<AdminPostType.Data[]>([]);
   const [total, setTotal] = useState<number>(0);
 
@@ -47,13 +49,13 @@ export const usePostAdminState = () => {
   );
 
   useEffect(() => {
-    loadList(filterValue);
-  }, [loadList, filterValue]);
+    loadList(params);
+  }, [loadList, params]);
 
   const submitFilter = useCallback(
-    (value: AdminPostType.Filters) => {
-      setFilterValue((prevFilterValue) => ({
-        ...prevFilterValue,
+    (value: Partial<AdminPostType.Filters>) => {
+      setParams((prevParams) => ({
+        ...prevParams,
         ...value,
         page: `${DEFAULT_PAGE}`,
       }));
@@ -61,10 +63,18 @@ export const usePostAdminState = () => {
     [DEFAULT_PAGE],
   );
 
-  const resetFilter = useCallback(() => setFilterValue(POST_FILTER_VALUE), []);
+  const resetFilter = useCallback(
+    () =>
+      setParams((prevParams) => ({
+        ...prevParams,
+        ...POST_FILTER_VALUE,
+        page: `${DEFAULT_PAGE}`,
+      })),
+    [],
+  );
 
   const onPageChange = useCallback((_: MouseEvent | null, value: number) => {
-    setFilterValue((prevParams) => ({ ...prevParams, page: `${value}` }));
+    setParams((prevParams) => ({ ...prevParams, page: `${value}` }));
   }, []);
 
   const upsertBlock = useCallback(
@@ -381,14 +391,13 @@ export const usePostAdminState = () => {
     deleteDoc,
     upsertVideo,
     deleteVideo,
-    filterValue,
     submitFilter,
     resetFilter,
     pagination: {
       count: total,
-      page: Number(filterValue.page) || DEFAULT_PAGE,
+      page: Number(params.page) || DEFAULT_PAGE,
       onPageChange,
-      rowsPerPage: Number(filterValue.size) || DEFAULT_QUANTITY,
+      rowsPerPage: Number(params.size) || DEFAULT_QUANTITY,
     },
   };
 };

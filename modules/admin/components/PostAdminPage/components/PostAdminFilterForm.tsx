@@ -3,7 +3,7 @@ import { memo } from 'react';
 import { SELECT_BOOL_DATA } from '@admin/const';
 import { AdminSelect } from '@admin/ui';
 
-import { POST_STATUS_LIST } from '../const';
+import { POST_FILTER_VALUE, POST_STATUS_LIST } from '../const';
 
 import Box from '@mui/system/Box';
 import Grid from '@mui/material/Grid';
@@ -15,14 +15,17 @@ import { useFormik } from 'formik';
 import { AdminPostType } from '@admin/components/PostAdminPage/types';
 
 type PostAdminFilterFormProps = {
-  initialValues: AdminPostType.Filters;
-  onSubmit: (value: AdminPostType.Filters) => void;
+  onSubmit: (value: Partial<AdminPostType.Filters>) => void;
   onReset: () => void;
 };
 
 export const PostAdminFilterForm = memo((props: PostAdminFilterFormProps) => {
-  const { values, handleChange, handleSubmit, handleReset } =
-    useFormik<AdminPostType.Filters>(props);
+  const { values, handleChange, handleSubmit, handleReset, dirty } = useFormik<
+    Partial<AdminPostType.Filters>
+  >({
+    initialValues: POST_FILTER_VALUE,
+    ...props,
+  });
 
   return (
     <Paper sx={{ p: 2 }}>
@@ -149,7 +152,7 @@ export const PostAdminFilterForm = memo((props: PostAdminFilterFormProps) => {
           </Grid>
 
           <Grid size={1}>
-            <ButtonGroup variant="contained" fullWidth>
+            <ButtonGroup variant="contained" fullWidth disabled={!dirty}>
               <Button type="reset" variant="outlined">
                 сбросить
               </Button>

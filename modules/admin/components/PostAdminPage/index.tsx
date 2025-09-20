@@ -41,7 +41,6 @@ export const PostAdminPage = () => {
     deleteDoc,
     upsertVideo,
     deleteVideo,
-    filterValue,
     submitFilter,
     resetFilter,
     pagination,
@@ -49,11 +48,7 @@ export const PostAdminPage = () => {
 
   return (
     <>
-      <PostAdminFilterForm
-        initialValues={filterValue}
-        onSubmit={submitFilter}
-        onReset={resetFilter}
-      />
+      <PostAdminFilterForm onSubmit={submitFilter} onReset={resetFilter} />
 
       {state.length > 0 ? (
         <AdminTable<AdminPostType.Data>

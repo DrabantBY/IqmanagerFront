@@ -118,14 +118,4 @@ export namespace AdminPostType {
       comments: null;
       history: null;
     };
-
-  type PartProps = {
-    category: string;
-    name: string;
-    country: string;
-    region: string;
-    city: string;
-    address: string;
-    dateEdit: string;
-  };
 }

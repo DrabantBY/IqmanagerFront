@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ALERT_MESSAGES, DEFAULT_PAGE, DEFAULT_QUANTITY } from '@common/const';
 import { useShowAlert } from '@common/hooks';
 
-import { POST_FILTER_VALUE, POST_STATUS_ENUM } from '../const';
+import { POST_FILTER_FORM_VALUE, POST_STATUS_ENUM } from '../const';
 import { PostAdminService } from '../services';
 
 export const usePostAdminState = () => {
@@ -20,7 +20,7 @@ export const usePostAdminState = () => {
   const { showAlertSuccess, showAlertError, showAlertInfo } = useShowAlert();
 
   const upsertPartProps = useCallback(
-    (id: number, chunk: AdminPostType.PartProps) => {
+    (id: number, chunk: Partial<AdminPostType.Description>) => {
       setState((prevState) =>
         prevState.map((item) =>
           item.id === id
@@ -67,10 +67,10 @@ export const usePostAdminState = () => {
     () =>
       setParams((prevParams) => ({
         ...prevParams,
-        ...POST_FILTER_VALUE,
+        ...POST_FILTER_FORM_VALUE,
         page: `${DEFAULT_PAGE}`,
       })),
-    [],
+    [POST_FILTER_FORM_VALUE],
   );
 
   const onPageChange = useCallback((_: MouseEvent | null, value: number) => {
@@ -255,7 +255,7 @@ export const usePostAdminState = () => {
   );
 
   const deleteImage = useCallback(
-    async (postId: string | number, imageId) => {
+    async (postId: string | number, imageId: string | number) => {
       try {
         await PostAdminService.deleteImage(postId, imageId);
         setState((prevState) =>

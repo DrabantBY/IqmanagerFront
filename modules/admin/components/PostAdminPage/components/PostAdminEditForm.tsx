@@ -18,7 +18,7 @@ import DialogActions from '@mui/material/DialogActions';
 
 type PostAdminEditFormProps = {
   postId: number;
-  action: (id: number, chunk: AdminPostType.PartProps) => void;
+  action: (id: number, chunk: Partial<AdminPostType.Description>) => void;
 };
 
 export const PostAdminEditForm = memo(

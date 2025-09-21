@@ -3,7 +3,7 @@ import { memo } from 'react';
 import { SELECT_BOOL_DATA } from '@admin/const';
 import { AdminSelect } from '@admin/ui';
 
-import { POST_FILTER_VALUE, POST_STATUS_LIST } from '../const';
+import { POST_FILTER_FORM_VALUE, POST_STATUS_LIST } from '../const';
 
 import Box from '@mui/system/Box';
 import Grid from '@mui/material/Grid';
@@ -23,7 +23,7 @@ export const PostAdminFilterForm = memo((props: PostAdminFilterFormProps) => {
   const { values, handleChange, handleSubmit, handleReset, dirty } = useFormik<
     Partial<AdminPostType.Filters>
   >({
-    initialValues: POST_FILTER_VALUE,
+    initialValues: POST_FILTER_FORM_VALUE,
     ...props,
   });
 

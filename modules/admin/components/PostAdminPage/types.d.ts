@@ -1,10 +1,10 @@
-import { CalendarTypeEnum, DeliveryTypeEnum } from '@admin/const';
+import { CALENDAR_TYPE_ENUM, DELIVERY_TYPE_ENUM } from '@admin/const';
 
 import {
-  PostStatusEnum,
-  PostExtraEnum,
-  PostTypeEnum,
-  PostPaymentEnum,
+  POST_STATUS_ENUM,
+  POST_EXTRA_ENUM,
+  POST_TYPE_ENUM,
+  POST_PAYMENT_ENUM,
 } from './const';
 
 export namespace AdminPostType {
@@ -20,7 +20,7 @@ export namespace AdminPostType {
     lowPrice: boolean;
     star: boolean;
     likeIq: boolean;
-    status: PostStatusEnum;
+    status: POST_STATUS_ENUM;
     blocked: boolean;
     dateCreation: string;
     dateEdit: string;
@@ -83,7 +83,7 @@ export namespace AdminPostType {
 
   type Extra = {
     id: number;
-    type: PostExtraEnum;
+    type: POST_EXTRA_ENUM;
     title: string;
     ratesAndServices: Rate[];
   };
@@ -96,10 +96,10 @@ export namespace AdminPostType {
     region: string;
     city: string;
     address: string;
-    postType: PostTypeEnum;
-    calendarType: CalendarTypeEnum;
-    paymentType: PostPaymentEnum;
-    deliveryType: DeliveryTypeEnum;
+    postType: POST_TYPE_ENUM;
+    calendarType: CALENDAR_TYPE_ENUM;
+    paymentType: POST_PAYMENT_ENUM;
+    deliveryType: DELIVERY_TYPE_ENUM;
     currency: string;
     prepayment: number;
     price: number;
@@ -118,14 +118,4 @@ export namespace AdminPostType {
       comments: null;
       history: null;
     };
-
-  type PartProps = {
-    category: string;
-    name: string;
-    country: string;
-    region: string;
-    city: string;
-    address: string;
-    dateEdit: string;
-  };
 }

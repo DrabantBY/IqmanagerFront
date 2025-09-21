@@ -1,12 +1,12 @@
 import type { ChangeEvent, FormEvent, MouseEvent } from 'react';
 import type { AdminPostType } from '../types';
-import type { PostStatusEnum } from '../const';
 
 import { useCallback, useEffect, useState } from 'react';
 
 import { ALERT_MESSAGES, DEFAULT_PAGE, DEFAULT_QUANTITY } from '@common/const';
 import { useShowAlert } from '@common/hooks';
 
+import { POST_FILTER_FORM_VALUE, POST_STATUS_ENUM } from '../const';
 import { PostAdminService } from '../services';
 
 export const usePostAdminState = () => {
@@ -20,7 +20,7 @@ export const usePostAdminState = () => {
   const { showAlertSuccess, showAlertError, showAlertInfo } = useShowAlert();
 
   const upsertPartProps = useCallback(
-    (id: number, chunk: AdminPostType.PartProps) => {
+    (id: number, chunk: Partial<AdminPostType.Description>) => {
       setState((prevState) =>
         prevState.map((item) =>
           item.id === id
@@ -32,7 +32,6 @@ export const usePostAdminState = () => {
         ),
       );
     },
-
     [],
   );
 
@@ -53,25 +52,26 @@ export const usePostAdminState = () => {
     loadList(params);
   }, [loadList, params]);
 
-  const submitForm = useCallback(
-    (e: FormEvent<HTMLFormElement>) => {
-      e.preventDefault();
-      const formData = new FormData(e.currentTarget);
-      const params = Object.fromEntries(
-        formData.entries(),
-      ) as Partial<AdminPostType.Filters>;
-      params.page = `${DEFAULT_PAGE}`;
+  const submitFilter = useCallback(
+    (value: Partial<AdminPostType.Filters>) => {
       setParams((prevParams) => ({
         ...prevParams,
-        ...params,
+        ...value,
+        page: `${DEFAULT_PAGE}`,
       }));
     },
     [DEFAULT_PAGE],
   );
 
-  const resetForm = useCallback(() => {
-    setParams({ page: `${DEFAULT_PAGE}`, size: `${DEFAULT_QUANTITY}` });
-  }, [DEFAULT_PAGE, DEFAULT_QUANTITY]);
+  const resetFilter = useCallback(
+    () =>
+      setParams((prevParams) => ({
+        ...prevParams,
+        ...POST_FILTER_FORM_VALUE,
+        page: `${DEFAULT_PAGE}`,
+      })),
+    [POST_FILTER_FORM_VALUE],
+  );
 
   const onPageChange = useCallback((_: MouseEvent | null, value: number) => {
     setParams((prevParams) => ({ ...prevParams, page: `${value}` }));
@@ -146,7 +146,7 @@ export const usePostAdminState = () => {
   );
 
   const upsertStatus = useCallback(
-    async (id: string | number, status: PostStatusEnum) => {
+    async (id: string | number, status: POST_STATUS_ENUM) => {
       try {
         await PostAdminService.upsertStatus(id, status);
         setState((prevState) =>
@@ -255,7 +255,7 @@ export const usePostAdminState = () => {
   );
 
   const deleteImage = useCallback(
-    async (postId: string | number, imageId) => {
+    async (postId: string | number, imageId: string | number) => {
       try {
         await PostAdminService.deleteImage(postId, imageId);
         setState((prevState) =>
@@ -391,8 +391,8 @@ export const usePostAdminState = () => {
     deleteDoc,
     upsertVideo,
     deleteVideo,
-    submitForm,
-    resetForm,
+    submitFilter,
+    resetFilter,
     pagination: {
       count: total,
       page: Number(params.page) || DEFAULT_PAGE,

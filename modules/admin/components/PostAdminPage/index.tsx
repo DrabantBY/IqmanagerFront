@@ -41,14 +41,14 @@ export const PostAdminPage = () => {
     deleteDoc,
     upsertVideo,
     deleteVideo,
-    submitForm,
-    resetForm,
+    submitFilter,
+    resetFilter,
     pagination,
   } = usePostAdminState();
 
   return (
     <>
-      <PostAdminFilterForm onSubmit={submitForm} onReset={resetForm} />
+      <PostAdminFilterForm onSubmit={submitFilter} onReset={resetFilter} />
 
       {state.length > 0 ? (
         <AdminTable<AdminPostType.Data>

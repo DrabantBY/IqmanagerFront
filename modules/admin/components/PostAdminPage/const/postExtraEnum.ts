@@ -1,9 +1,9 @@
-export enum PostExtraEnum {
+export enum POST_EXTRA_ENUM {
   SINGLE = 'SELECT_SINGLE',
   MULTIPLE = 'SELECT_MULTIPLE',
 }
 
 export const EXTRA_TYPE_LIST = Object.freeze([
-  PostExtraEnum.SINGLE,
-  PostExtraEnum.MULTIPLE,
+  POST_EXTRA_ENUM.SINGLE,
+  POST_EXTRA_ENUM.MULTIPLE,
 ]);

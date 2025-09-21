@@ -7,12 +7,13 @@ import { useEffect, useState, useId, useCallback } from 'react';
 import { ALERT_MESSAGES } from '@common/const';
 import { useShowAlert } from '@common/hooks';
 import { TemplateAdminService } from '@admin/services';
+import { pickObjectProps } from '@common/utils';
 
 import { PostAdminService } from '../services';
 
 export const usePostAdminEditState = (
   postId: number,
-  action: (id: number, chunk: AdminPostType.PartProps) => void,
+  action: (id: number, chunk: Partial<AdminPostType.Description>) => void,
 ) => {
   const [values, setValues] = useState<AdminPostType.Description | null>(null);
   const [activeId, setActiveId] = useState<number | string | null>(null);
@@ -49,22 +50,25 @@ export const usePostAdminEditState = (
         const post = await PostAdminService.upsertOne(body);
         setValues(post);
 
-        action(post.id, {
-          category: post.category,
-          name: post.name,
-          country: post.country,
-          region: post.region,
-          city: post.city,
-          address: post.address,
-          dateEdit: post.dateEdit,
-        });
+        action(
+          post.id,
+          pickObjectProps(post, [
+            'category',
+            'name',
+            'country',
+            'region',
+            'city',
+            'address',
+            'dateEdit',
+          ]),
+        );
 
         showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
       } catch {
         showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
       }
     },
-    [showAlertSuccess, showAlertError, ALERT_MESSAGES],
+    [showAlertSuccess, showAlertError, ALERT_MESSAGES, pickObjectProps],
   );
 
   return {

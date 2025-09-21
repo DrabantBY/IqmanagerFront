@@ -58,8 +58,7 @@ const PostsPage = ({
     <>
       <Head>
         <title>
-          {currentCategory.metaTitle ||
-            `${currentCategory.categoryNames} | IQManager`}
+          {`${currentCategory.metaTitle || currentCategory.categoryNames} | IQManager`}
         </title>
         <meta
           name="description"

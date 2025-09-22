@@ -2,7 +2,7 @@ import type { CategoriesType } from '@categories/types';
 
 import Link from 'next/link';
 
-import { Picture } from '@common/ui';
+import { OrderBtn, Picture } from '@common/ui';
 import { divideTextList, formatCurrency } from '@common/utils';
 
 import LikeSvg from 'public/assets/svg/like.svg';
@@ -77,7 +77,11 @@ export const PopularCategory = ({ post }: PopularCategoryProps) => {
             {formatCurrency(post.price, post.currency)}
           </span>
 
-          <span className={styles.postItemLink}>Подробнее</span>
+          <OrderBtn
+            className={styles.postItemLink}
+            label="заказать"
+            postId={post.id}
+          />
         </div>
       </Link>
     </li>

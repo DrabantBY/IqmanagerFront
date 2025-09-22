@@ -1,7 +1,7 @@
-import { Action, createSlice } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 import { HYDRATE } from 'next-redux-wrapper';
 import { ExtraType } from '../Posts/postByIdSlice';
-import { AppState, AppThunk } from '../store';
+import { AppThunk } from '../store';
 
 export interface SelectedEvent {
   id: number | null;
@@ -83,6 +83,8 @@ export const selectedEventSlice = createSlice({
 });
 
 // =======================================
+
+export const { setEventId } = selectedEventSlice.actions;
 
 export const setSelectedEventId =
   (id: number): AppThunk =>

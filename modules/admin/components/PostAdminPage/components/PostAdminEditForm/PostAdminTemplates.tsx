@@ -4,8 +4,8 @@ import { memo } from 'react';
 
 import { AdminSelect, AdminCheckbox } from '@admin/ui';
 
-import { usePostAdminTemplateState } from '../hooks';
-import { transformTemplates } from '../utils';
+import { usePostAdminTemplateState } from '../../hooks';
+import { transformTemplates } from '../../utils';
 
 import Stack from '@mui/material/Stack';
 
@@ -33,9 +33,9 @@ export const PostAdminTemplates = memo(
         />
 
         <Stack spacing={1}>
-          {transformTemplates(templates).map(({ value, label }, index) => (
+          {transformTemplates(templates).map(({ value, label }) => (
             <AdminCheckbox
-              key={index}
+              key={value}
               label={label}
               name="subcategory"
               defaultChecked={idSet.has(value)}

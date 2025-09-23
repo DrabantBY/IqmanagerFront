@@ -24,7 +24,7 @@ const BasketCard = ({ basketItem, refetch }: Props) => {
       )}
       <OrderHead basketItem={basketItem} />
       {/* <OrderBody basketItem={basketItem} /> */}
-      <PurchaseModal basketItemData={basketItem} />
+      <PurchaseModal basketItemData={basketItem} refetch={refetch} />
       <BottomControls
         basketItem={basketItem}
         setShowDeleteConfirmation={setShowDeleteConfirmation}

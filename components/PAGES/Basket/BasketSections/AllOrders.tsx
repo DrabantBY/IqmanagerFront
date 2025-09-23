@@ -26,16 +26,18 @@ const AllOrders = () => {
 
   const { data, isLoading, error } = useGetBasketQuery(
     {
-      ids: isLoggedIn ? undefined : basketIds,
+      // ids: basketIds,
+      // ids: isLoggedIn ? undefined : basketIds,
       refetchToggle: refetchBasketToggle,
-      orderStatuses: [
-        OrderStatusEnum.WAITING_EXECUTION,
-        OrderStatusEnum.WAITING_PAYMENT,
-        OrderStatusEnum.WAITING_PERFORMER,
-        OrderStatusEnum.ADVANCE_PAID,
-        OrderStatusEnum.CANCELLED_ADVANCE_OVERDUE,
-        OrderStatusEnum.REFUND_REQUESTED,
-      ],
+      // orderStatuses: [
+      // OrderStatusEnum.WAITING_USER,
+      // OrderStatusEnum.WAITING_EXECUTION,
+      // OrderStatusEnum.WAITING_PAYMENT,
+      // OrderStatusEnum.WAITING_PERFORMER,
+      // OrderStatusEnum.ADVANCE_PAID,
+      // OrderStatusEnum.CANCELLED_ADVANCE_OVERDUE,
+      // OrderStatusEnum.REFUND_REQUESTED,
+      // ],
       page: currentPage,
       size: ordersPerPage,
     },

@@ -1,5 +1,5 @@
 import type { ChangeEvent } from 'react';
-import type { AdminPostType } from '../types';
+import type { AdminPostType } from '../../types';
 
 import { memo } from 'react';
 

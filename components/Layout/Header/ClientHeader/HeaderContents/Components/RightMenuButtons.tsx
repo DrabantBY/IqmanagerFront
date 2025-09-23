@@ -49,9 +49,9 @@ const RightMenuButtons = () => {
           )}
         </Link>
       )}
-      {isLoggedIn && (role === 'ROLE_USER' || isAdminForBasketRole(role)) && (
+      {(role === 'ROLE_USER' || isAdminForBasketRole(role)) && (
         <Link
-          href={role === 'ROLE_USER' ? "/basket" : "/admin-basket"}
+          href={role === 'ROLE_USER' ? '/basket' : '/admin-basket'}
           className={clsx(
             'flex shrink-0 relative rounded-full bg-white transition-colors duration-200 items-center justify-center cursor-pointer  h-[30px] w-[30px]',
             st.link,

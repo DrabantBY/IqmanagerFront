@@ -29,7 +29,8 @@
       "@contracts/*": ["./modules/contracts/*"],
       "@about/*": ["./modules/about/*"],
       "@tbank/*": ["./modules/tbank/*"],
-      "scripts/*": ["./modules/scripts/*"],
+      "@cart/*": ["./modules/cart/*"],
+      "@scripts/*": ["./modules/scripts/*"],
       "@googlemaps/*": ["./modules/googlemaps/*"]
     }
   },

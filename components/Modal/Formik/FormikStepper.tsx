@@ -61,10 +61,10 @@ export function FormikStepper({
         {...props}
         validationSchema={currentChild?.props.validationSchema}
         onSubmit={async (values, helpers) => {
-          if (!isLoggedIn) {
-            alertIsNoLogged();
-            return;
-          }
+          // if (!isLoggedIn) {
+          //   alertIsNoLogged();
+          //   return;
+          // }
 
           if (isLastStep()) {
             await props.onSubmit(values, helpers);

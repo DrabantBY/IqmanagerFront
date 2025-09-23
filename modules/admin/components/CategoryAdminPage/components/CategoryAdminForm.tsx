@@ -144,14 +144,14 @@ export const CategoryAdminForm = memo(
                     <AdminCheckbox
                       label="конечная"
                       name="itsEnd"
-                      defaultChecked={initialValues?.itsEnd ?? true}
+                      defaultChecked={initialValues?.itsEnd}
                     />
                   </Grid>
                   <Grid size={1}>
                     <AdminCheckbox
                       label="скрытая"
                       name="hidden"
-                      defaultChecked={initialValues?.hidden ?? true}
+                      defaultChecked={initialValues?.hidden}
                     />
                   </Grid>
                 </Grid>

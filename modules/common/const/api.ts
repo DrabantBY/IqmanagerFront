@@ -100,6 +100,11 @@ export const API = {
     STARS: () => `${API.CLIENT.BASE()}/api/stars`,
     BANNERS: () => `${API.CLIENT.BASE()}/api/getAllBanners`,
 
+    CART: {
+      APPROVE_ORDER: (id: string | number) =>
+        `${API.CLIENT.BASE()}/api/placeAnOrder/${id}`,
+    },
+
     TBANK: {
       BASE: () => `${API.CLIENT.BASE()}/api/tbank`,
       INIT: () => `${API.CLIENT.TBANK.BASE()}/init`,

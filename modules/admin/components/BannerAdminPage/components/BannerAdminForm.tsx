@@ -110,14 +110,14 @@ export const BannerAdminForm = memo(
                     <AdminCheckbox
                       label="наличие ссылки"
                       name="linkPresence"
-                      defaultChecked={initialValues?.linkPresence ?? true}
+                      defaultChecked={initialValues?.linkPresence}
                     />
                   </Grid>
                   <Grid size={2}>
                     <AdminCheckbox
                       label="отображен"
                       name="bannerVisible"
-                      defaultChecked={initialValues?.bannerVisible ?? true}
+                      defaultChecked={initialValues?.bannerVisible}
                     />
                   </Grid>
                 </Grid>

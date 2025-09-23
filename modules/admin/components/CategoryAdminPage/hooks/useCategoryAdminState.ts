@@ -39,15 +39,12 @@ export const useCategoryAdminState = () => {
 
   const insertRow = useCallback(
     async (e: FormEvent<HTMLFormElement>) => {
-      e.preventDefault();
-      const formData = new FormData(e.currentTarget);
-      const body = Object.fromEntries(
-        formData.entries(),
-      ) as Partial<AdminCategoryType.Data>;
-      body.itsEnd = !!body.itsEnd;
-      body.hidden = !!body.hidden;
-
       try {
+        e.preventDefault();
+        const formData = new FormData(e.currentTarget);
+        const body = Object.fromEntries(
+          formData.entries(),
+        ) as Partial<AdminCategoryType.Data>;
         const row = await CategoryAdminService.insertOne(body);
         setState((prevState) => [row, ...prevState]);
         showAlertSuccess(ALERT_MESSAGES.INSERT_SUCCESS);

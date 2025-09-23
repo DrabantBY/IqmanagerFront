@@ -18,15 +18,12 @@ export const useBannerAdminState = () => {
 
   const insertRow = useCallback(
     async (e: FormEvent<HTMLFormElement>) => {
-      e.preventDefault();
-      const formData = new FormData(e.currentTarget);
-      const body = Object.fromEntries(
-        formData.entries(),
-      ) as Partial<AdminBannerType.Data>;
-      body.bannerVisible = !!body.bannerVisible;
-      body.linkPresence = !!body.linkPresence;
-
       try {
+        e.preventDefault();
+        const formData = new FormData(e.currentTarget);
+        const body = Object.fromEntries(
+          formData.entries(),
+        ) as Partial<AdminBannerType.Data>;
         const row = await BannerAdminService.insertOne(body);
         setState((prevState) => [row, ...prevState]);
         showAlertSuccess(ALERT_MESSAGES.INSERT_SUCCESS);

@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react';
-import type { AdminPostType } from '../types';
+import type { AdminPostType } from '../../types';
 
 import { useId, memo } from 'react';
 

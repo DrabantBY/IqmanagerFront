@@ -1,11 +1,11 @@
-import type { AdminPostType } from '../types';
+import type { AdminPostType } from '../../types';
 import { memo } from 'react';
 
 import { CALENDAR_TYPE_LIST, DELIVERY_TYPE_LIST } from '@admin/const';
 import { AdminDialog, AdminSelect, EditButton } from '@admin/ui';
 
-import { POST_TYPE_LIST, POST_PAYMENT_LIST } from '../const';
-import { usePostAdminEditState } from '../hooks';
+import { POST_TYPE_LIST, POST_PAYMENT_LIST } from '../../const';
+import { usePostAdminEditState } from '../../hooks';
 import { PostAdminTemplates } from './PostAdminTemplates';
 
 import Box from '@mui/material/Box';

@@ -27,12 +27,15 @@ import Button from '../../UI/Buttons/Button';
 import FancyTable, { ITableEntry } from '../../UI/FancyTable/FancyTable';
 import { LocalesEnum } from '../LanguageAndLocation/LanguageSelection';
 import PaymentContainer from './Components/PaymentContainer';
+import { CartService } from '@cart/services';
+import { incrementBasketToggle } from '../../../store/HeaderData/headerSlice';
 
 interface PurchaseModalProps {
   basketItemData: IBasketItem;
+  refetch?: () => void;
 }
 
-const PurchaseModal = ({ basketItemData }: PurchaseModalProps) => {
+const PurchaseModal = ({ basketItemData, refetch }: PurchaseModalProps) => {
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
   const dispatch = useAppDispatch();
   const locale = useRouter().locale;
@@ -85,22 +88,36 @@ const PurchaseModal = ({ basketItemData }: PurchaseModalProps) => {
       <div className="w-full bg-slate-50 p-2 rounded-lg">
         <FancyTable
           tableStyle="text-left"
-          tableHeader={`Детали заказа`}
+          tableHeader="Детали заказа"
           rowTitleStyle="DIM"
           data={tableData}
-          compact={true}
+          compact
         />
       </div>
       <div className="w-full mt-2 mb-2 lg:mb-0 lg:mt-0 lg:w-1/2 h-full flex flex-col justify-between">
-        <FancyTable data={priceTableData} compact={true} />
+        <FancyTable data={priceTableData} compact />
+
+        {basketItemData.status === OrderStatusEnum.WAITING_USER &&
+        isLoggedIn ? (
+          <Button
+            title="подтверидить заказ"
+            style="PRIMARY"
+            overwriteBtnStyle="w-fit"
+            onClick={async () => {
+              await CartService.approveOrder(basketItemData.id);
+              dispatch(incrementBasketToggle());
+            }}
+          />
+        ) : null}
+
         {!isLoggedIn ? (
           <div className="w-full bg-slate-100 h-full flex my-4 rounded-md flex-col items-center justify-center p-4">
             <div className="mb-3">
-              Для продолжения необходимо авторизироваться
+              Для подтверждения заказа необходимо авторизоваться
             </div>
             <Button
               onClick={handleLoginBtn}
-              title={'Войти'}
+              title="Войти"
               style="PRIMARY"
               overwriteBtnStyle="w-fit"
             />

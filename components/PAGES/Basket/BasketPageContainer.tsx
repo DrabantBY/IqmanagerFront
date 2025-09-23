@@ -160,7 +160,7 @@ const BasketPageContainer = () => {
       query: BasketSectionsEnum.PAID,
     },
   ];
-  if (isLoggedIn && role === 'ROLE_USER') {
+  if (role === 'ROLE_USER') {
     return (
       <>
         <div className="animate-fadein">
@@ -240,6 +240,8 @@ export interface IOrderItem {
 }
 
 export enum OrderStatusEnum {
+  WAITING_USER = 'WAITING_USER',
+
   /** Ждет ответа исполнителя */
   WAITING_PERFORMER = 'WAITING_PERFORMER',
 

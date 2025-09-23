@@ -23,8 +23,8 @@ import { AdminLayout } from 'components/Layout/AdminLayout';
 import 'styles/global.css';
 import 'tailwindcss/tailwind.css';
 import dynamic from 'next/dynamic';
-import { MailRuMetric } from 'scripts/MailRuMetric';
-import { YandexMetric } from 'scripts/YandexMetric';
+import { MailRuMetric } from '@scripts/MailRuMetric';
+import { YandexMetric } from '@scripts/YandexMetric';
 
 const App = ({ Component, ...rest }: AppProps) => {
   const { store, props } = wrapper.useWrappedStore(rest);

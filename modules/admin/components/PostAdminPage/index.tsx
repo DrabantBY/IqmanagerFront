@@ -108,6 +108,10 @@ export const PostAdminPage = () => {
               </Grid>
 
               <Grid size={1}>
+                <PostAdminSideInfoForm postId={post.id} />
+              </Grid>
+
+              <Grid size={1}>
                 <LikeButton
                   like={post.likeIq}
                   id={post.id}
@@ -123,9 +127,6 @@ export const PostAdminPage = () => {
               </Grid>
               <Grid size={1}>
                 <StarButton star={post.star} id={post.id} change={upsertStar} />
-              </Grid>
-              <Grid size={1}>
-                <PostAdminSideInfoForm postId={post.id} />
               </Grid>
 
               <Grid size={1}>

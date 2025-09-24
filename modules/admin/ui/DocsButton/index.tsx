@@ -1,7 +1,7 @@
 import type { ChangeEvent } from 'react';
 
 import Fab from '@mui/material/Fab';
-import PostAddOutlinedIcon from '@mui/icons-material/PostAddOutlined';
+import NoteAddOutlinedIcon from '@mui/icons-material/NoteAddOutlined';
 
 type DocsButtonProps = {
   id: string | number;
@@ -12,7 +12,7 @@ type DocsButtonProps = {
 export const DocsButton = ({ id, change, multiple }: DocsButtonProps) => {
   return (
     <Fab size="small" color="info" component="label">
-      <PostAddOutlinedIcon />
+      <NoteAddOutlinedIcon />
       <input
         type="file"
         accept=".pdf,.doc,.docx,.rtf,.xls,.xlsx,.ppt,.pptx,.odt,.odp"

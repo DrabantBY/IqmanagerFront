@@ -1,11 +1,22 @@
-import { memo } from 'react';
+import dynamic from 'next/dynamic';
+import { Fragment, memo } from 'react';
+
+import { AdminDialog } from '@admin/ui';
 
 import { usePostAdminSideInfoState } from '../../hooks';
 
-import { AdminDialog } from '@admin/ui';
 import Fab from '@mui/material/Fab';
+import Divider from '@mui/material/Divider';
 import DialogContent from '@mui/material/DialogContent';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+
+const LazySideInfoForm = dynamic(
+  () =>
+    import('./PostAdminSideInfoItem').then(
+      ({ PostAdminSideInfoItem }) => PostAdminSideInfoItem,
+    ),
+  { ssr: false },
+);
 
 type PostAdminSideInfoFormProps = {
   postId: number;
@@ -13,9 +24,13 @@ type PostAdminSideInfoFormProps = {
 
 export const PostAdminSideInfoForm = memo(
   ({ postId }: PostAdminSideInfoFormProps) => {
-    const { sideInfo, fetchSideInfoOnClick } =
-      usePostAdminSideInfoState(postId);
-    console.log(sideInfo);
+    const {
+      sideInfo,
+      insertSideInfo,
+      upsertSideInfo,
+      deleteSideInfo,
+      fetchSideInfoOnClick,
+    } = usePostAdminSideInfoState(postId);
 
     return (
       <AdminDialog
@@ -23,7 +38,7 @@ export const PostAdminSideInfoForm = memo(
         openBtn={(openDialog) => (
           <Fab
             size="small"
-            color="primary"
+            color="secondary"
             onClick={() => {
               fetchSideInfoOnClick();
               openDialog();
@@ -32,11 +47,28 @@ export const PostAdminSideInfoForm = memo(
             <InfoOutlinedIcon />
           </Fab>
         )}
-        // actionBtn={<DocsButton id={postId} multiple change={action} />}
       >
         {(_) => (
           <>
-            <DialogContent></DialogContent>
+            <DialogContent>
+              <LazySideInfoForm
+                postId={postId}
+                submitForm={insertSideInfo}
+                removeForm={deleteSideInfo}
+              />
+
+              {sideInfo.map((item) => (
+                <Fragment key={item.id}>
+                  <Divider sx={{ my: 2 }} color="black" />
+                  <LazySideInfoForm
+                    postId={postId}
+                    sideInfo={item}
+                    submitForm={upsertSideInfo}
+                    removeForm={deleteSideInfo}
+                  />
+                </Fragment>
+              ))}
+            </DialogContent>
           </>
         )}
       </AdminDialog>

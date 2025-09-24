@@ -1,3 +1,4 @@
+import type { FormEvent } from 'react';
 import type { AdminPostType } from '../types';
 
 import { useState, useEffect, useCallback } from 'react';
@@ -22,11 +23,21 @@ export const usePostAdminSideInfoState = (postId: string | number) => {
   const fetchSideInfoOnClick = useCallback(() => setActiveId(postId), [postId]);
 
   const insertSideInfo = useCallback(
-    async (id: string | number, body: Partial<AdminPostType.SideInfo>) => {
+    async (e: FormEvent<HTMLFormElement>, postId: string | number) => {
       try {
-        const newSideInfo = await PostAdminSideInfoService.insertOne(id, body);
+        e.preventDefault();
+        const formData = new FormData(e.currentTarget);
+        e.currentTarget.reset();
+        const body = Object.fromEntries(
+          formData,
+        ) as Partial<AdminPostType.SideInfo>;
 
-        setSideInfo((prevSideInfo) => [...prevSideInfo, newSideInfo]);
+        const newSideInfo = await PostAdminSideInfoService.insertOne(
+          postId,
+          body,
+        );
+
+        setSideInfo((prevSideInfo) => [newSideInfo, ...prevSideInfo]);
 
         showAlertSuccess(ALERT_MESSAGES.INSERT_SUCCESS);
       } catch {
@@ -37,9 +48,18 @@ export const usePostAdminSideInfoState = (postId: string | number) => {
   );
 
   const upsertSideInfo = useCallback(
-    async (id: string | number, body: Partial<AdminPostType.SideInfo>) => {
+    async (e: FormEvent<HTMLFormElement>, postId: string | number) => {
       try {
-        const newSideInfo = await PostAdminSideInfoService.upsertOne(id, body);
+        e.preventDefault();
+        const formData = new FormData(e.currentTarget);
+        const body = Object.fromEntries(
+          formData,
+        ) as Partial<AdminPostType.SideInfo>;
+
+        const newSideInfo = await PostAdminSideInfoService.upsertOne(
+          postId,
+          body,
+        );
         setSideInfo((prevSideInfo) =>
           prevSideInfo.map((sideInfo) =>
             sideInfo.id === newSideInfo.id ? newSideInfo : sideInfo,

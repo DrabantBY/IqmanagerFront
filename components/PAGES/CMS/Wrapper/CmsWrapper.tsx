@@ -19,34 +19,44 @@ import { CmsSectionsEnum } from 'store/CMS/cmsSectionsEnum';
 
 import { transformToPermissions } from '@admin/utils';
 
-const LazyPostPage = dynamic(() =>
-  import('@admin/components/PostAdminPage').then(
-    ({ PostAdminPage }) => PostAdminPage,
-  ),
+const LazyPostPage = dynamic(
+  () =>
+    import('@admin/components/PostAdminPage').then(
+      ({ PostAdminPage }) => PostAdminPage,
+    ),
+  { ssr: false },
 );
 
-const LazyCategoryPage = dynamic(() =>
-  import('@admin/components/CategoryAdminPage').then(
-    ({ CategoryAdminPage }) => CategoryAdminPage,
-  ),
+const LazyCategoryPage = dynamic(
+  () =>
+    import('@admin/components/CategoryAdminPage').then(
+      ({ CategoryAdminPage }) => CategoryAdminPage,
+    ),
+  { ssr: false },
 );
 
-const LazyFeedbackPage = dynamic(() =>
-  import('@admin/components/FeedbackAdminPage').then(
-    ({ FeedbackAdminPage }) => FeedbackAdminPage,
-  ),
+const LazyFeedbackPage = dynamic(
+  () =>
+    import('@admin/components/FeedbackAdminPage').then(
+      ({ FeedbackAdminPage }) => FeedbackAdminPage,
+    ),
+  { ssr: false },
 );
 
-const LazyBannerPage = dynamic(() =>
-  import('@admin/components/BannerAdminPage').then(
-    ({ BannerAdminPage }) => BannerAdminPage,
-  ),
+const LazyBannerPage = dynamic(
+  () =>
+    import('@admin/components/BannerAdminPage').then(
+      ({ BannerAdminPage }) => BannerAdminPage,
+    ),
+  { ssr: false },
 );
 
-const LazyPopularPage = dynamic(() =>
-  import('@admin/components/PopularAdminPage').then(
-    ({ PopularAdminPage }) => PopularAdminPage,
-  ),
+const LazyPopularPage = dynamic(
+  () =>
+    import('@admin/components/PopularAdminPage').then(
+      ({ PopularAdminPage }) => PopularAdminPage,
+    ),
+  { ssr: false },
 );
 
 // Dynamic imports for CMS sections

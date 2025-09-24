@@ -54,8 +54,8 @@ export const PostAdminSideInfoItem = ({
         type="text"
         inputMode="text"
         label="название"
-        name="value"
-        defaultValue={sideInfo?.value ?? ''}
+        name="label"
+        defaultValue={sideInfo?.label ?? ''}
         fullWidth
         size="small"
         variant="outlined"
@@ -66,12 +66,14 @@ export const PostAdminSideInfoItem = ({
         type="text"
         inputMode="text"
         label="содержание"
-        name="label"
-        defaultValue={sideInfo?.label ?? ''}
+        name="value"
+        defaultValue={sideInfo?.value ?? ''}
         fullWidth
         size="small"
         variant="outlined"
         required
+        multiline
+        rows="3"
       />
 
       <ButtonGroup size="small" sx={{ ml: 'auto' }}>

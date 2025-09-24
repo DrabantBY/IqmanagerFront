@@ -44,6 +44,8 @@ export const API = {
         `${API.ADMIN.BASE()}/api/addPdfToSet/${id}`,
       DELETE_DOC: (postId: string | number, docId) =>
         `${API.ADMIN.BASE()}/api/deletePdfFromSet/${postId}/pdf/${docId}`,
+      SIDE_INFO: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/postSideInfo/${id}`,
     },
 
     CATEGORY: {

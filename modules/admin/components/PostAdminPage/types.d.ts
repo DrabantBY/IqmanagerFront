@@ -8,30 +8,6 @@ import {
 } from './const';
 
 export namespace AdminPostType {
-  type Data = {
-    id: number;
-    name: string;
-    performer: string;
-    phone: string;
-    region: string;
-    country: string;
-    category: string;
-    hasContract: boolean;
-    lowPrice: boolean;
-    star: boolean;
-    likeIq: boolean;
-    status: POST_STATUS_ENUM;
-    blocked: boolean;
-    dateCreation: string;
-    dateEdit: string;
-    mainImage: string;
-    imagesSet: ImageData[];
-    videoSet: VideoData[];
-    pdfSet: DocumentData[];
-    conditions: Conditions;
-    extra: Extra[];
-  };
-
   type Filters = {
     id: string;
     category: string;
@@ -86,6 +62,36 @@ export namespace AdminPostType {
     type: POST_EXTRA_ENUM;
     title: string;
     ratesAndServices: Rate[];
+  };
+
+  type SideInfo = {
+    id: number;
+    value: string;
+    label: string;
+  };
+
+  type Data = {
+    id: number;
+    name: string;
+    performer: string;
+    phone: string;
+    region: string;
+    country: string;
+    category: string;
+    hasContract: boolean;
+    lowPrice: boolean;
+    star: boolean;
+    likeIq: boolean;
+    status: POST_STATUS_ENUM;
+    blocked: boolean;
+    dateCreation: string;
+    dateEdit: string;
+    mainImage: string;
+    imagesSet: ImageData[];
+    videoSet: VideoData[];
+    pdfSet: DocumentData[];
+    conditions: Conditions;
+    extra: Extra[];
   };
 
   type BodyRequest = {

@@ -15,25 +15,25 @@ const PDFContainer = ({ pdfSet }: Props) => {
 
   const handleDownloadClick = async (path: string, name: string) => {
     try {
-      const response = await fetch(
-        `${CLIENT_SERVER_BASE}/api/downloadPdf?key=${path}`,
-        {
-          method: 'GET',
-          credentials: 'include',
-        },
-      );
+      // const response = await fetch(
+      //   `${CLIENT_SERVER_BASE}/api/downloadPdf?key=${path}`,
+      //   {
+      //     method: 'GET',
+      //     credentials: 'include',
+      //   },
+      // );
 
-      if (!response.ok) throw new Error('Failed to download');
-
-      const res = await response.blob();
-      const url = window.URL.createObjectURL(res);
+      // if (!response.ok) throw new Error('Failed to download');
+      console.log('path', path.replace(/\.\w+$/gi, '.pdf'));
+      // const res = await response.blob();
+      // const url = window.URL.createObjectURL(res);
       const link = document.createElement('a');
-      link.href = url;
+      link.href = `${CLIENT_SERVER_BASE}/api/downloadPdf?key=${path.replace(/\.\w+$/gi, '.pdf')}`;
       link.setAttribute('download', `document_${name}`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
+      // window.URL.revokeObjectURL(url);
     } catch (e) {
       showAlertError('Ошибка загрузки файла');
     }

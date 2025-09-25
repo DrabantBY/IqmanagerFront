@@ -8,4 +8,11 @@ export class CartApiService {
       credentials: true,
     });
   }
+
+  static async deleteList(ids: Array<string | number>) {
+    await ApiService.delete(API.CLIENT.CART.DELETE_LIST(), {
+      credentials: true,
+      body: JSON.stringify(ids),
+    });
+  }
 }

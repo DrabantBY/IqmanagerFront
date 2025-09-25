@@ -105,6 +105,7 @@ export const API = {
     CART: {
       APPROVE_ORDER: (id: string | number) =>
         `${API.CLIENT.BASE()}/api/placeAnOrder/${id}`,
+      DELETE_LIST: () => `${API.CLIENT.BASE()}/api/delElOr/`,
     },
 
     TBANK: {

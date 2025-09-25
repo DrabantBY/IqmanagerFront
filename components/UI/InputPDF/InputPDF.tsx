@@ -11,7 +11,7 @@ interface InputPDFProps {
 
 export default function InputPDF({
   name,
-  maxFileSizeMb = 20,
+  maxFileSizeMb = 200,
   onFilesChange,
   multiple = false,
 }: InputPDFProps) {
@@ -57,7 +57,7 @@ export default function InputPDF({
           name={name}
           label={
             files.length === 0
-              ? 'Файл (PDF, не более 20MB):'
+              ? 'Файл (PDF, не более 200MB):'
               : 'Добавить еще файлы:'
           }
           onChange={handleFileChange}

@@ -15,7 +15,7 @@ interface AddVideoInputProps {
 
 export default function AddVideoInput({
   name,
-  maxFileSizeMb = 20,
+  maxFileSizeMb = 200,
   onFilesChange,
   multiple = false,
 }: AddVideoInputProps) {
@@ -89,7 +89,7 @@ export default function AddVideoInput({
           name={name}
           label={
             videos.length === 0
-              ? 'Видео (не более 20Mb):'
+              ? 'Видео (не более 200Mb):'
               : 'Добавить еще видео:'
           }
           onChange={handleFileChange}

@@ -12,7 +12,7 @@ interface InputImagesProps {
 
 export default function InputImages({
   name,
-  maxFileSizeMb = 20,
+  maxFileSizeMb = 200,
   onFilesChange,
   label,
   multiple = false,

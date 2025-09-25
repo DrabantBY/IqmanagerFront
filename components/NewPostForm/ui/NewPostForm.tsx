@@ -795,8 +795,8 @@ export const NewPostForm = (props: NewPostFormProps) => {
                 name="photo"
                 onFilesChange={onChangeMainImage}
                 multiple={false}
-                maxFileSizeMb={20}
-                label={'Главное фото поста (не более 20Mb):'}
+                maxFileSizeMb={200}
+                label="Главное фото поста (не более 200Mb):"
               />
               <div className="flex gap-x-2 flex-wrap w-full">
                 {formFields.imagesSet?.map((image) => (
@@ -814,8 +814,8 @@ export const NewPostForm = (props: NewPostFormProps) => {
                 name="photo"
                 onFilesChange={onChangeImages}
                 multiple={true}
-                maxFileSizeMb={20}
-                label={'Фото (не более 20Mb):'}
+                maxFileSizeMb={200}
+                label="Фото (не более 200Mb):"
               />
             </div>
 
@@ -824,7 +824,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
               name="videosUploaded"
               onFilesChange={setVideosUploaded}
               multiple={true}
-              maxFileSizeMb={20}
+              maxFileSizeMb={200}
             />
 
             <VideosDisplayInForm
@@ -841,11 +841,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
             />
 
             <h3 className="boldText my-6">Файлы</h3>
-            <InputPDF
-              name={'pdf'}
-              multiple={true}
-              onFilesChange={onChangePDF}
-            />
+            <InputPDF name="pdf" multiple={true} onFilesChange={onChangePDF} />
             <div className="flex flex-col gap-2">
               {formFields.pdfSet?.map((pdf) => (
                 <PDFPreview

@@ -17,34 +17,34 @@ const PerformerContractCard = ({ contract }: Props) => {
 
   const onDownloadPDF = useCallback(async () => {
     try {
-      const response = await fetch(
-        `${PERFORMER_SERVER_BASE}/api/downloadPdf?key=${contract.path}`,
-        {
-          method: 'GET',
-          headers: {
-            'Content-Type':
-              'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-          },
-          credentials: 'include',
-        },
-      );
-      console.log(contract.path.split('.')[1]);
-      const res = await response.blob();
-      if (res) {
-        const url = window.URL.createObjectURL(res);
-        const link = document.createElement('a');
-        link.href = url;
-        link.setAttribute('download', `contract_${contract.id}.docx`);
-        document.body.appendChild(link);
-        link.click();
-        link.parentNode?.removeChild(link);
+      // const response = await fetch(
+      //   `${PERFORMER_SERVER_BASE}/api/downloadPdf?key=${contract.path}`,
+      //   {
+      //     method: 'GET',
+      //     headers: {
+      //       'Content-Type':
+      //         'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      //     },
+      //     credentials: 'include',
+      //   },
+      // );
+      // console.log(contract.path.split('.')[1]);
+      // const res = await response.blob();
+      // if (res) {
+      //   const url = window.URL.createObjectURL(res);
+      const link = document.createElement('a');
+      link.href = `${PERFORMER_SERVER_BASE}/api/downloadPdf?key=${contract.path}`;
+      link.setAttribute('download', `contract_${contract.id}`);
+      document.body.appendChild(link);
+      link.click();
+      link.parentNode?.removeChild(link);
 
-        setTimeout(() => {
-          window.URL.revokeObjectURL(url);
-        }, 100);
-      } else {
-        showAlertError('Ошибка загрузки контракта');
-      }
+      // setTimeout(() => {
+      //   window.URL.revokeObjectURL(url);
+      // }, 100);
+      // } else {
+      //   showAlertError('Ошибка загрузки контракта');
+      // }
     } catch (e) {
       showAlertError('Ошибка загрузки контракта');
     }

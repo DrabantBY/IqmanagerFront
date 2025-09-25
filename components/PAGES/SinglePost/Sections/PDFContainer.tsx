@@ -24,11 +24,11 @@ const PDFContainer = ({ pdfSet }: Props) => {
       // );
 
       // if (!response.ok) throw new Error('Failed to download');
-      console.log('path', path.replace(/\.\w+$/gi, '.pdf'));
+
       // const res = await response.blob();
       // const url = window.URL.createObjectURL(res);
       const link = document.createElement('a');
-      link.href = `${CLIENT_SERVER_BASE}/api/downloadPdf?key=${path.replace(/\.\w+$/gi, '.pdf')}`;
+      link.href = `${CLIENT_SERVER_BASE}/api/downloadPdf?key=${path}`;
       link.setAttribute('download', `document_${name}`);
       document.body.appendChild(link);
       link.click();

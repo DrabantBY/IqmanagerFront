@@ -2,6 +2,9 @@ import { useRouter } from 'next/router';
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 
+import { useShowAlert } from '@common/hooks';
+import { CartService } from '@cart/services';
+
 import {
   modalSlice,
   toggleModalOff,
@@ -27,7 +30,7 @@ import Button from '../../UI/Buttons/Button';
 import FancyTable, { ITableEntry } from '../../UI/FancyTable/FancyTable';
 import { LocalesEnum } from '../LanguageAndLocation/LanguageSelection';
 import PaymentContainer from './Components/PaymentContainer';
-import { CartService } from '@cart/services';
+
 import { incrementBasketToggle } from '../../../store/HeaderData/headerSlice';
 
 interface PurchaseModalProps {
@@ -40,6 +43,8 @@ const PurchaseModal = ({ basketItemData, refetch }: PurchaseModalProps) => {
   const dispatch = useAppDispatch();
   const locale = useRouter().locale;
   const tableData = formatData(basketItemData, locale as LocalesEnum);
+  const { showAlertSuccess } = useShowAlert();
+
   const priceTableData: ITableEntry[] = [
     {
       title: `К оплате`,
@@ -99,15 +104,31 @@ const PurchaseModal = ({ basketItemData, refetch }: PurchaseModalProps) => {
 
         {basketItemData.status === OrderStatusEnum.WAITING_USER &&
         isLoggedIn ? (
-          <Button
-            title="подтверидить заказ"
-            style="PRIMARY"
-            overwriteBtnStyle="w-fit"
-            onClick={async () => {
-              await CartService.approveOrder(basketItemData.id);
-              dispatch(incrementBasketToggle());
-            }}
-          />
+          <div className="flex  justify-between">
+            <Button
+              title="подтвердить"
+              style="FANCY"
+              overwriteBtnStyle="w-fit"
+              onClick={async () => {
+                await CartService.approveOrder(basketItemData.id);
+                dispatch(incrementBasketToggle());
+                showAlertSuccess(
+                  'закакз успешно подтвержден, ожидайте подтверждения исполнителем',
+                );
+              }}
+            />
+
+            <Button
+              title="отклонить"
+              style="FANCY"
+              overwriteBtnStyle="w-fit px-[10px]"
+              onClick={async () => {
+                await CartService.deleteOrders([basketItemData.id]);
+                dispatch(incrementBasketToggle());
+                showAlertSuccess('закакз успешно отклонен и убран из корзины');
+              }}
+            />
+          </div>
         ) : null}
 
         {!isLoggedIn ? (

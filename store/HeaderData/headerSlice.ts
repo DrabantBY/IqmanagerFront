@@ -321,7 +321,7 @@ export const fetchHeaderData =
           },
           error: null,
           loading: false,
-          isLoggedIn: data.name !== null,
+          isLoggedIn: !!localStorage.getItem('token'),
           // triedToFetch: true,
           refetchBasketToggle: 0,
         }),

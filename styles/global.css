@@ -442,6 +442,18 @@ input[type="range"]::-webkit-slider-thumb {
   appearance: none;
 }
 
+input[type="search"]::-webkit-search-cancel-button {
+    appearance: none;
+    width: 11px;
+    height: 11px;
+    margin-inline-start: 8px;
+    background-image: url('/assets/svg/search.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 1 !important;
+    pointer-events: none;
+}
+
 button {
   font-family: inherit;
   font-weight: inherit;

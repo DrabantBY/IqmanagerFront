@@ -104,11 +104,11 @@ export const API = {
 
     LOCATION: {
       COUNTRY: (country: string) =>
-        `/${API.CLIENT.BASE()}/api/choiceCountry/${country}`,
+        `${API.CLIENT.BASE()}/api/choiceCountry/${country}`,
       REGION: (region: string, countryId: string | number) =>
-        `/${API.CLIENT.BASE()}/api/choiceRegion/${countryId}/${region}`,
+        `${API.CLIENT.BASE()}/api/choiceRegion/${countryId}/${region}`,
       CITY: (city: string, regionId: string | number) =>
-        `/${API.CLIENT.BASE()}/api/choiceCity/${regionId}/${city}`,
+        `${API.CLIENT.BASE()}/api/choiceCity/${regionId}/${city}`,
     },
 
     CART: {

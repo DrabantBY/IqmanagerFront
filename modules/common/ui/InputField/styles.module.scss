@@ -22,7 +22,7 @@
     padding-inline: 10px;
 
     &::-webkit-search-cancel-button {
-      background-image: url('/assets/svg/search.svg');
+      background-image: url('data:image/svg+xml,<svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="%230f18a7" xmlns="http://www.w3.org/2000/svg"><path d="M4.74851 8.87952C7.01777 8.87952 8.85737 7.03992 8.85737 4.77066C8.85737 2.50139 7.01777 0.661794 4.74851 0.661794C2.47925 0.661794 0.639648 2.50139 0.639648 4.77066C0.639648 7.03992 2.47925 8.87952 4.74851 8.87952Z" /><path d="M7.42676 7.75058L9.86244 10.1378" /></svg>');
     }
   }
 }

@@ -1,6 +1,7 @@
 import { memo, useId, useRef, useState } from 'react';
 
 import styles from './styles.module.scss';
+import { useSearchFieldPopover } from '@common/hooks';
 
 type SelectFieldProps = {
   name: string;
@@ -10,15 +11,14 @@ type SelectFieldProps = {
 
 export const SearchField = memo(
   ({ name, value, ...other }: SelectFieldProps) => {
-    const id = useId();
-    const popoverRef = useRef<HTMLUListElement>(null);
-    const [currentValue, setCurrentValue] = useState(value);
-    const [popoverData, setPopoverData] = useState([
-      'aaaaaa',
-      'bbbbbb',
-      'cccccc',
-      'dddddd',
-    ]);
+    const {
+      anchorName,
+      popoverRef,
+      currentValue,
+      popoverData,
+      setCurrentValue,
+      setPopoverData,
+    } = useSearchFieldPopover(value);
 
     return (
       <>
@@ -35,16 +35,15 @@ export const SearchField = memo(
               if (popoverRef.current?.contains(relatedTarget)) return;
               popoverRef.current?.hidePopover();
             }}
-            style={{ anchorName: `--${name}` }}
+            style={{ anchorName }}
           />
         </label>
 
         <ul
           className={styles.searchPopoverList}
           popover="manual"
-          id={id}
           ref={popoverRef}
-          style={{ positionAnchor: `--${name}` }}
+          style={{ positionAnchor: anchorName }}
         >
           {popoverData.map((item) => (
             <li key={item}>

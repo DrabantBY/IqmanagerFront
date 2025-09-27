@@ -8,6 +8,7 @@ export * from './DownloadFile';
 export * from './Picture';
 export * from './InputRange';
 export * from './InputField';
+export * from './SearchField';
 export * from './Calendar';
 export * from './CategoryBanner';
 export * from './ApplicationBtn';

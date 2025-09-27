@@ -20,5 +20,9 @@
 
   &[type='search'] {
     padding-inline: 10px;
+
+    &::-webkit-search-cancel-button {
+      background-image: url('/assets/svg/search.svg');
+    }
   }
 }

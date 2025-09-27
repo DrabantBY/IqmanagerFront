@@ -12,7 +12,7 @@ import {
   STEP_TIME,
 } from '@common/const';
 
-import { Calendar, InputField, RangeInput } from '@common/ui';
+import { Calendar, InputField, RangeInput, SearchField } from '@common/ui';
 
 import { postFilterAction } from './postFilterAction';
 
@@ -47,6 +47,11 @@ export const PostsFilterForm = ({
 
       <hr />
 
+      <SearchField name="country" placeholder="страна" />
+      <SearchField name="region" placeholder="регион" />
+      <SearchField name="city" placeholder="город" />
+
+      <hr />
       <Calendar
         name="date"
         date={initialValues.date ? new Date(initialValues.date) : new Date()}

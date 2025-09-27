@@ -24,4 +24,21 @@ export namespace CommonType {
     type: 'INFO' | 'WARNING' | 'ERROR' | 'SUCCESS';
     delay: number;
   };
+
+  type Country = {
+    id: number;
+    country: string;
+  };
+
+  type Region = {
+    id: number;
+    region: string;
+    country_id: number;
+  };
+
+  type City = {
+    id: number;
+    city: string;
+    region: number;
+  };
 }

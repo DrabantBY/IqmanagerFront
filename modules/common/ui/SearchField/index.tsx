@@ -1,7 +1,8 @@
-import { memo, useId, useRef, useState } from 'react';
+import { memo } from 'react';
+
+import { useSearchFieldPopover } from '@common/hooks';
 
 import styles from './styles.module.scss';
-import { useSearchFieldPopover } from '@common/hooks';
 
 type SelectFieldProps = {
   name: string;

@@ -1,47 +1,39 @@
 import type { ChangeEvent, FocusEvent } from 'react';
 import type { CommonType } from '@common/types';
 
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useId, useRef, useState } from 'react';
 
 import { LocationService } from '@common/services';
 
 export const useSearchRegionField = <T extends HTMLElement>(
+  value: string,
   countryId: string | number,
 ) => {
   const anchorName = `--${useId()}`;
   const popoverRef = useRef<T | null>(null);
-  const [currentValue, setCurrentValue] = useState<string | null>(null);
+  const [currentValue, setCurrentValue] = useState<string>(value);
   const [popoverData, setPopoverData] = useState<CommonType.Region[]>([]);
 
-  const isPopoverData = popoverData.some(
-    ({ region }) => region === currentValue,
-  );
+  const handleOnChange = useCallback(
+    async (e: ChangeEvent<HTMLInputElement>) => {
+      setCurrentValue(e.target.value);
 
-  useEffect(() => {
-    if (!popoverRef.current || currentValue === null || isPopoverData) return;
+      if (!e.target.value) {
+        setPopoverData([]);
+        popoverRef.current?.hidePopover();
+        return;
+      }
 
-    if (!currentValue) {
-      setPopoverData([]);
-      popoverRef.current?.hidePopover();
-      return;
-    }
+      const data = await LocationService.loadRegion(e.target.value, countryId);
 
-    LocationService.loadRegion(currentValue, countryId)
-      .then((data) => {
-        setPopoverData(data);
-
-        if (data.length > 0) {
-          popoverRef.current?.showPopover();
-        } else {
-          popoverRef.current?.hidePopover();
-        }
-      })
-      .catch(console.error);
-  }, [currentValue, isPopoverData, popoverRef, countryId]);
-
-  const handleOnInput = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => setCurrentValue(e.target.value),
-    [],
+      setPopoverData(data);
+      if (data.length > 0) {
+        popoverRef.current?.showPopover();
+      } else {
+        popoverRef.current?.hidePopover();
+      }
+    },
+    [popoverRef, countryId],
   );
 
   const handleOnBlur = useCallback(
@@ -65,7 +57,7 @@ export const useSearchRegionField = <T extends HTMLElement>(
     popoverRef,
     popoverData,
     currentValue,
-    handleOnInput,
+    handleOnChange,
     handleOnBlur,
     handleOnClick,
   };

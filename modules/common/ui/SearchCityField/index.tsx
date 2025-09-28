@@ -18,10 +18,10 @@ export const SearchCityField = memo(
       popoverRef,
       currentValue,
       popoverData,
-      handleOnInput,
+      handleOnChange,
       handleOnBlur,
       handleOnClick,
-    } = useSearchCityField<HTMLUListElement>(regionId);
+    } = useSearchCityField<HTMLUListElement>(value, regionId);
 
     return (
       <>
@@ -31,9 +31,9 @@ export const SearchCityField = memo(
             name={name}
             className={styles.searchInput}
             style={{ anchorName }}
-            value={currentValue ?? value}
+            value={currentValue}
             placeholder={placeholder}
-            onInput={handleOnInput}
+            onChange={handleOnChange}
             onBlur={handleOnBlur}
           />
         </label>

@@ -7,3 +7,4 @@ export * from './sortWords';
 export * from './divideTextList';
 export * from './formatClock';
 export * from './pickObjProps';
+export * from './debounce';

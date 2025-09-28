@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 import { memo } from 'react';
 
 import { useSearchCityField } from '@common/hooks';
@@ -30,7 +32,7 @@ export const SearchCityField = memo(
             type="search"
             name={name}
             className={styles.searchInput}
-            style={{ anchorName }}
+            style={{ anchorName } as CSSProperties}
             value={currentValue}
             placeholder={placeholder}
             onChange={handleOnChange}
@@ -41,7 +43,7 @@ export const SearchCityField = memo(
         <ul
           popover="manual"
           className={styles.searchPopoverList}
-          style={{ positionAnchor: anchorName }}
+          style={{ positionAnchor: anchorName } as CSSProperties}
           ref={popoverRef}
         >
           {popoverData.map(({ id, city }) => (

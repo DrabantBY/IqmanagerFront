@@ -52,25 +52,25 @@ export const PostsFilterForm = ({
         defaultValue={initialValues.search ?? ''}
       />
 
-      <hr />
+      {/*<hr />*/}
 
-      <SearchCountryField
-        name="c"
-        value={initialValues.c ?? ''}
-        placeholder="Страна"
-      />
-      <SearchRegionField
-        name="r"
-        value={initialValues.r ?? ''}
-        countryId={21}
-        placeholder="Регион"
-      />
-      <SearchCityField
-        name="city"
-        value={initialValues.city ?? ''}
-        regionId={193}
-        placeholder="Город"
-      />
+      {/*<SearchCountryField*/}
+      {/*  name="c"*/}
+      {/*  value={initialValues.c ?? ''}*/}
+      {/*  placeholder="Страна"*/}
+      {/*/>*/}
+      {/*<SearchRegionField*/}
+      {/*  name="r"*/}
+      {/*  value={initialValues.r ?? ''}*/}
+      {/*  countryId={21}*/}
+      {/*  placeholder="Регион"*/}
+      {/*/>*/}
+      {/*<SearchCityField*/}
+      {/*  name="city"*/}
+      {/*  value={initialValues.city ?? ''}*/}
+      {/*  regionId={193}*/}
+      {/*  placeholder="Город"*/}
+      {/*/>*/}
 
       <hr />
 

@@ -12,6 +12,4 @@ export * from './Calendar';
 export * from './CategoryBanner';
 export * from './ApplicationBtn';
 export * from './OrderBtn';
-export * from './SearchCountryField';
-export * from './SearchRegionField';
-export * from './SearchCityField';
+export * from './SearchLocation';

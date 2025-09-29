@@ -10,16 +10,12 @@ import {
   MIN_TIME,
   MAX_TIME,
   STEP_TIME,
+  COUNTRY,
+  REGION,
+  CITY,
 } from '@common/const';
 
-import {
-  Calendar,
-  InputField,
-  RangeInput,
-  SearchCityField,
-  SearchCountryField,
-  SearchRegionField,
-} from '@common/ui';
+import { Calendar, InputField, RangeInput, SearchLocation } from '@common/ui';
 
 import { postFilterAction } from './postFilterAction';
 
@@ -52,25 +48,13 @@ export const PostsFilterForm = ({
         defaultValue={initialValues.search ?? ''}
       />
 
-      {/*<hr />*/}
+      <hr />
 
-      {/*<SearchCountryField*/}
-      {/*  name="c"*/}
-      {/*  value={initialValues.c ?? ''}*/}
-      {/*  placeholder="Страна"*/}
-      {/*/>*/}
-      {/*<SearchRegionField*/}
-      {/*  name="r"*/}
-      {/*  value={initialValues.r ?? ''}*/}
-      {/*  countryId={21}*/}
-      {/*  placeholder="Регион"*/}
-      {/*/>*/}
-      {/*<SearchCityField*/}
-      {/*  name="city"*/}
-      {/*  value={initialValues.city ?? ''}*/}
-      {/*  regionId={193}*/}
-      {/*  placeholder="Город"*/}
-      {/*/>*/}
+      <SearchLocation
+        country={initialValues.c ?? COUNTRY}
+        region={initialValues.r ?? REGION}
+        city={initialValues.city ?? CITY}
+      />
 
       <hr />
 

@@ -2,19 +2,19 @@ import type { CSSProperties } from 'react';
 
 import { memo } from 'react';
 
-import { useSearchRegionField } from '@common/hooks';
+import { useSearchCity } from '@common/hooks';
 
 import styles from './styles.module.scss';
 
-type SearchRegionFieldProps = {
+type SearchCityProps = {
   name: string;
   value: string;
-  countryId: string | number;
+  regionId: string | number;
   placeholder?: string;
 };
 
-export const SearchRegionField = memo(
-  ({ name, value, countryId, placeholder }: SearchRegionFieldProps) => {
+export const SearchCity = memo(
+  ({ name, value, regionId, placeholder }: SearchCityProps) => {
     const {
       anchorName,
       popoverRef,
@@ -23,8 +23,9 @@ export const SearchRegionField = memo(
       handleOnChange,
       handleOnBlur,
       handleOnClick,
-    } = useSearchRegionField<HTMLUListElement>(value, countryId);
+    } = useSearchCity<HTMLUListElement>(value, regionId);
 
+    console.log('city');
     return (
       <>
         <label className={styles.searchLabel}>
@@ -46,14 +47,14 @@ export const SearchRegionField = memo(
           style={{ positionAnchor: anchorName } as CSSProperties}
           ref={popoverRef}
         >
-          {popoverData.map(({ id, region }) => (
+          {popoverData.map(({ id, city }) => (
             <li key={id}>
               <button
                 className={styles.searchPopoverItem}
                 type="button"
-                onClick={() => handleOnClick(region)}
+                onClick={() => handleOnClick(city)}
               >
-                {region}
+                {city}
               </button>
             </li>
           ))}

@@ -7,14 +7,15 @@ import { LocationService } from '@common/services';
 
 import { debounce } from '@common/utils';
 
-export const useSearchCityField = <T extends HTMLElement>(
+export const useSearchRegion = <T extends HTMLElement>(
   value: string,
-  regionId: string | number,
+  countryId: string | number,
+  changeId: (id: number) => void,
 ) => {
   const anchorName = `--${useId()}`;
   const popoverRef = useRef<T | null>(null);
   const [currentValue, setCurrentValue] = useState<string>(value);
-  const [popoverData, setPopoverData] = useState<CommonType.City[]>([]);
+  const [popoverData, setPopoverData] = useState<CommonType.Region[]>([]);
 
   const fetchPopoverData = useMemo(
     () =>
@@ -25,10 +26,9 @@ export const useSearchCityField = <T extends HTMLElement>(
           return;
         }
 
-        const data = await LocationService.loadCity(value, id);
+        const data = await LocationService.loadRegion(value, id);
 
         setPopoverData(data);
-
         if (data.length > 0) {
           popoverRef.current?.showPopover();
         } else {
@@ -41,9 +41,9 @@ export const useSearchCityField = <T extends HTMLElement>(
   const handleOnChange = useCallback(
     (e: ChangeEvent<HTMLInputElement>) => {
       setCurrentValue(e.target.value);
-      fetchPopoverData(e.target.value, regionId);
+      fetchPopoverData(e.target.value, countryId);
     },
-    [fetchPopoverData, regionId],
+    [fetchPopoverData, countryId],
   );
 
   const handleOnBlur = useCallback(
@@ -55,8 +55,9 @@ export const useSearchCityField = <T extends HTMLElement>(
   );
 
   const handleOnClick = useCallback(
-    (data: string) => {
+    (id: number, data: string) => {
       setCurrentValue(data);
+      changeId(id);
       popoverRef.current?.hidePopover();
     },
     [popoverRef],

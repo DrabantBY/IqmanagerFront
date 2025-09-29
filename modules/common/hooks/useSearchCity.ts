@@ -1,27 +1,31 @@
-import { ChangeEvent, FocusEvent, useMemo } from 'react';
+import type { ChangeEvent, FocusEvent } from 'react';
 import type { CommonType } from '@common/types';
 
-import { useCallback, useId, useRef, useState } from 'react';
+import { useCallback, useId, useRef, useState, useMemo } from 'react';
 
 import { LocationService } from '@common/services';
+
 import { debounce } from '@common/utils';
 
-export const useSearchCountryField = <T extends HTMLElement>(value: string) => {
+export const useSearchCity = <T extends HTMLElement>(
+  value: string,
+  regionId: string | number,
+) => {
   const anchorName = `--${useId()}`;
   const popoverRef = useRef<T | null>(null);
   const [currentValue, setCurrentValue] = useState<string>(value);
-  const [popoverData, setPopoverData] = useState<CommonType.Country[]>([]);
+  const [popoverData, setPopoverData] = useState<CommonType.City[]>([]);
 
   const fetchPopoverData = useMemo(
     () =>
-      debounce(async (value: string) => {
+      debounce(async (value: string, id: string | number) => {
         if (!value) {
           setPopoverData([]);
           popoverRef.current?.hidePopover();
           return;
         }
 
-        const data = await LocationService.loadCountry(value);
+        const data = await LocationService.loadCity(value, id);
 
         setPopoverData(data);
 
@@ -37,9 +41,9 @@ export const useSearchCountryField = <T extends HTMLElement>(value: string) => {
   const handleOnChange = useCallback(
     (e: ChangeEvent<HTMLInputElement>) => {
       setCurrentValue(e.target.value);
-      fetchPopoverData(e.target.value);
+      fetchPopoverData(e.target.value, regionId);
     },
-    [fetchPopoverData],
+    [fetchPopoverData, regionId],
   );
 
   const handleOnBlur = useCallback(

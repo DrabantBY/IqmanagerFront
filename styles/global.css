@@ -444,10 +444,9 @@ input[type="range"]::-webkit-slider-thumb {
 
 input[type="search"]::-webkit-search-cancel-button {
     appearance: none;
-    width: 11px;
-    height: 11px;
+    width: 12px;
+    height: 12px;
     margin-inline-start: 8px;
-    background-image: url('/assets/svg/search.svg');
     background-repeat: no-repeat;
     background-position: center;
     opacity: 1 !important;

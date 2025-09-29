@@ -12,7 +12,14 @@ import {
   STEP_TIME,
 } from '@common/const';
 
-import { Calendar, InputField, RangeInput } from '@common/ui';
+import {
+  Calendar,
+  InputField,
+  RangeInput,
+  SearchCityField,
+  SearchCountryField,
+  SearchRegionField,
+} from '@common/ui';
 
 import { postFilterAction } from './postFilterAction';
 
@@ -45,6 +52,26 @@ export const PostsFilterForm = ({
         defaultValue={initialValues.search ?? ''}
       />
 
+      {/*<hr />*/}
+
+      {/*<SearchCountryField*/}
+      {/*  name="c"*/}
+      {/*  value={initialValues.c ?? ''}*/}
+      {/*  placeholder="Страна"*/}
+      {/*/>*/}
+      {/*<SearchRegionField*/}
+      {/*  name="r"*/}
+      {/*  value={initialValues.r ?? ''}*/}
+      {/*  countryId={21}*/}
+      {/*  placeholder="Регион"*/}
+      {/*/>*/}
+      {/*<SearchCityField*/}
+      {/*  name="city"*/}
+      {/*  value={initialValues.city ?? ''}*/}
+      {/*  regionId={193}*/}
+      {/*  placeholder="Город"*/}
+      {/*/>*/}
+
       <hr />
 
       <Calendar
@@ -52,6 +79,7 @@ export const PostsFilterForm = ({
         date={initialValues.date ? new Date(initialValues.date) : new Date()}
         header
       />
+
       <hr />
 
       <fieldset name="time">

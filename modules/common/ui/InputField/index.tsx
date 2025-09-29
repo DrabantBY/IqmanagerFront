@@ -9,12 +9,12 @@ type InputFieldProps = {
   type: string;
   name: string;
   value?: string | number;
-  onInput?: (e: ChangeEvent<HTMLInputElement>) => void;
   placeholder?: string;
   inputMode?: CommonType.InputMode;
   defaultValue?: string | number;
   min?: number;
   max?: number;
+  onInput?: (e: ChangeEvent<HTMLInputElement>) => void;
 };
 
 export const InputField = memo((props: InputFieldProps) => {

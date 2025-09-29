@@ -102,6 +102,15 @@ export const API = {
     STARS: () => `${API.CLIENT.BASE()}/api/stars`,
     BANNERS: () => `${API.CLIENT.BASE()}/api/getAllBanners`,
 
+    LOCATION: {
+      COUNTRY: (country: string) =>
+        `${API.CLIENT.BASE()}/api/choiceCountry/${country}`,
+      REGION: (region: string, countryId: string | number) =>
+        `${API.CLIENT.BASE()}/api/choiceRegion/${countryId}/${region}`,
+      CITY: (city: string, regionId: string | number) =>
+        `${API.CLIENT.BASE()}/api/choiceCity/${regionId}/${city}`,
+    },
+
     CART: {
       APPROVE_ORDER: (id: string | number) =>
         `${API.CLIENT.BASE()}/api/placeAnOrder/${id}`,

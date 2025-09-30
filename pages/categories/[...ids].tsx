@@ -6,12 +6,12 @@ import Head from 'next/head';
 
 import { BANNERS_DICTIONARY } from '@common/const';
 import { useResizeObserver } from '@common/hooks';
-import { Breadcrumbs, CategoryBanner } from '@common/ui';
+import { Breadcrumbs } from '@common/ui';
 
 import {
   CategoriesMenu,
   CategoriesSubmenu,
-  ChildBanner,
+  CategoryBanner,
 } from '@categories/components';
 
 import { CategoriesService } from '@categories/services';
@@ -72,11 +72,7 @@ const SubcategoriesPage = ({
 
       <section>
         <div className="__container">
-          {currentCategory.id === 1675 ? (
-            <ChildBanner data={BANNERS_DICTIONARY[currentCategory.id]} />
-          ) : null}
-          {BANNERS_DICTIONARY[currentCategory.id] &&
-          currentCategory.id !== 1675 ? (
+          {BANNERS_DICTIONARY[currentCategory.id] ? (
             <CategoryBanner data={BANNERS_DICTIONARY[currentCategory.id]} />
           ) : null}
         </div>

@@ -9,7 +9,6 @@ export * from './Picture';
 export * from './InputRange';
 export * from './InputField';
 export * from './Calendar';
-export * from './CategoryBanner';
 export * from './ApplicationBtn';
 export * from './OrderBtn';
 export * from './SearchLocation';

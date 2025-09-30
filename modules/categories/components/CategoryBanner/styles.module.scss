@@ -1,0 +1,201 @@
+@use 'styles/variables' as vars;
+
+.bannerSwiper {
+  :global(.swiper-button-prev),
+  :global(.swiper-button-next) {
+    display: none;
+    color: var(--clr-white);
+
+    svg {
+      height: 18px;
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+
+  @media screen and (min-width: vars.$md) {
+    :global(.swiper-button-prev),
+    :global(.swiper-button-next) {
+      display: block;
+    }
+  }
+}
+
+.bannerSlide {
+  min-block-size: 580px;
+  padding-block: 24px;
+  padding-inline: 16px;
+  border-radius: 30px;
+  color: var(--clr-white);
+  background-color: var(--clr-blue);
+  text-align: center;
+  text-wrap: pretty;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100%;
+
+  &:nth-child(3n + 1) {
+    color: var(--clr-white);
+    background-color: var(--clr-blue);
+
+    & > .bannerTitle {
+      color: var(--clr-blue);
+      background-color: var(--clr-green);
+    }
+
+    & > .bannerBtn {
+      color: var(--clr-blue);
+      background-color: var(--clr-green);
+      &:hover {
+        background-color: var(--clr-violet);
+      }
+    }
+  }
+
+  &:nth-child(3n + 2) {
+    color: var(--clr-blue);
+    background-color: var(--clr-violet);
+
+    & > .bannerTitle {
+      color: var(--clr-blue);
+      background-color: var(--clr-green);
+    }
+
+    & > .bannerBtn {
+      color: var(--clr-white);
+      background-color: var(--clr-blue);
+
+      &:hover {
+        color: var(--clr-blue);
+        background-color: var(--clr-green);
+      }
+    }
+  }
+
+  &:nth-child(3n + 3) {
+    color: var(--clr-blue);
+    background-color: var(--clr-green);
+
+    & > .bannerTitle {
+      color: var(--clr-white);
+      background-color: var(--clr-blue);
+    }
+
+    & > .bannerBtn {
+      color: var(--clr-white);
+      background-color: var(--clr-blue);
+
+      &:hover {
+        background-color: var(--clr-violet);
+      }
+    }
+  }
+
+  @media screen and (min-width: vars.$md) {
+    min-block-size: 400px;
+    padding-inline: 60px;
+    align-content: center;
+    text-align: initial;
+    border-radius: 40px;
+    background-position: right center;
+    background-size: contain;
+  }
+}
+
+.bannerTag {
+  margin-block-end: 14px;
+  font-weight: 500;
+  font-size: 20px;
+
+  @media screen and (min-width: vars.$md) {
+    margin-block-end: 20px;
+    max-inline-size: 500px;
+    font-size: 32px;
+    line-height: 1.1;
+  }
+}
+
+.bannerTitle {
+  padding-block: 8px;
+  padding-inline: 36px;
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 700;
+  clip-path: polygon(
+    100% 0%,
+    calc(100% - 16px) 50%,
+    100% 100%,
+    0% 100%,
+    16px 50%,
+    0% 0%
+  );
+
+  & > span {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    text-transform: initial;
+  }
+
+  & + & {
+    margin-block-start: 12px;
+  }
+
+  @media screen and (min-width: vars.$md) {
+    min-inline-size: 420px;
+    inline-size: fit-content;
+    margin-inline-start: -60px;
+    padding-block: 12px;
+    padding-inline-start: 60px;
+    padding-inline-end: 84px;
+    font-size: 42px;
+
+    clip-path: polygon(
+      100% 0%,
+      calc(100% - 24px) 50%,
+      100% 100%,
+      0% 100%,
+      0% 0%,
+      0% 0%
+    );
+
+    & > span {
+      font-size: 28px;
+    }
+  }
+}
+
+.bannerSubtitle {
+  margin-block-start: 14px;
+  font-size: 14px;
+  font-weight: 400;
+
+  @media screen and (min-width: vars.$md) {
+    max-inline-size: 450px;
+    font-size: 22px;
+  }
+}
+
+.bannerBtn {
+  display: block;
+  block-size: 24px;
+  inline-size: fit-content;
+  padding-inline: 12px;
+  margin-block-start: 20px;
+  margin-inline: auto;
+  align-content: center;
+  border-radius: 20px;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 500;
+
+  @media screen and (min-width: vars.$md) {
+    block-size: 36px;
+    padding-inline: 20px;
+    margin-block-start: 24px;
+    margin-inline-start: 0;
+    font-size: 20px;
+  }
+}

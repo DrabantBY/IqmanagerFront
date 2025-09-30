@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import LogoIcon from 'public/assets/svg/logo_new.svg';
 import Link from 'next/link';
 
 import { useAvatarDrawerActions } from '../../../../AvatarDropdown/model/slice/avatarDrawerSlice';
@@ -23,15 +23,9 @@ const MobileHeader = () => {
 
       <Link
         href="/"
-        className="flex w-[150px] h-[130px] shrink-0 items-center p-0 relative hover:scale-105 transition-transform duration-200"
+        className="flex w-[150px] h-[130px] shrink-0 items-center p-0 relative hover:scale-105 transition-transform duration-200 text-iqBlueColor"
       >
-        <Image
-          priority
-          alt="iqmanager logo"
-          fill
-          src="/assets/redesigned/logo/logo.png"
-          sizes="150px"
-        />
+        <LogoIcon width={120} height={100} />
       </Link>
 
       <RightMenuButtons />

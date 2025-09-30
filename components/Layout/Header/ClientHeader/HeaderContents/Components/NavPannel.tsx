@@ -1,11 +1,11 @@
 import clsx from 'clsx';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 import OrganizationPhone from './OrganizationPhone';
 import dynamic from 'next/dynamic';
 import { ApplicationBtn } from '@common/ui';
+import LogoIcon from 'public/assets/svg/logo_new.svg';
 
 const DynamicRightMenuButtons = dynamic(() => import('./RightMenuButtons'), {
   ssr: false,
@@ -52,13 +52,7 @@ const NavPannel = () => {
         href="/"
         className="flex w-[150px] h-[130px] shrink-0 items-center md:self-start sm:self-center cursor-pointer p-0 relative hover:scale-105 transition-transform duration-200"
       >
-        <Image
-          priority
-          alt="iqmanager logo"
-          fill
-          src="/assets/redesigned/logo/logo.png"
-          sizes="150px"
-        />
+        <LogoIcon width={150} height={130} />
       </Link>
 
       <Link

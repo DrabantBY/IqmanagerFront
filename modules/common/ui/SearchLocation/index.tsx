@@ -1,12 +1,10 @@
 import { memo, useState, useEffect, useCallback } from 'react';
 
-import {
-  SearchCityField,
-  SearchCountryField,
-  SearchRegionField,
-} from '@common/ui';
-
 import { LocationService } from '@common/services';
+
+import { SearchCountry } from './SearchCountry';
+import { SearchRegion } from './SearchRegion';
+import { SearchCity } from './SearchCity';
 
 type SearchLocationProps = {
   country: string;
@@ -46,20 +44,26 @@ export const SearchLocation = memo(
 
     return (
       <>
-        <SearchCountryField name="c" value={country} placeholder="Страна" />
-
-        <SearchRegionField
-          name="r"
-          value={region}
-          countryId={locationIds.countryId}
-          placeholder="Регион"
+        <SearchCountry
+          name="c"
+          placeholder="Страна"
+          value={country}
+          changeId={setCountryId}
         />
 
-        <SearchCityField
+        <SearchRegion
+          name="r"
+          placeholder="Регион"
+          value={region}
+          countryId={locationIds.countryId}
+          changeId={setRegionId}
+        />
+
+        <SearchCity
           name="city"
+          placeholder="Город"
           value={city}
           regionId={locationIds.regionId}
-          placeholder="Город"
         />
       </>
     );

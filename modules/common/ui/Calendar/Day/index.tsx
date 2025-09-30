@@ -6,7 +6,7 @@ import styles from './styles.module.scss';
 type DayProps = {
   label: number;
   name: string;
-  value: string;
+  value: number;
   defaultChecked: boolean;
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void;
 };

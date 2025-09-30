@@ -10,6 +10,7 @@ import Request from '../../../../Modal/RequestModal/RequestModal';
 type getDrawerChildren = (children: AvatarDrawerChildrenType) => ReactNode;
 
 export type AvatarDrawerChildrenType =
+  | string
   | 'REGISTER_PERSONAL_DATA'
   | 'LOGIN'
   | 'REGISTER'

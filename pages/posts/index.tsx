@@ -10,8 +10,9 @@ import {
   BANNERS_DICTIONARY,
   DEFAULT_PAGE,
 } from '@common/const';
-import { Breadcrumbs, CategoryBanner } from '@common/ui';
+import { Breadcrumbs } from '@common/ui';
 import { useResizeObserver } from '@common/hooks';
+import { CategoryBanner } from '@categories/components';
 
 import {
   PostsFilter,

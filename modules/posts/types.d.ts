@@ -28,15 +28,14 @@ export namespace PostsType {
     c: string;
     r: string;
     city: string;
-    p: string;
-    q: string;
+    p?: string;
+    q?: string;
     s?: string;
     min?: string;
     max?: string;
     order?: string;
-    date?: string;
-    minTime?: string;
-    maxTime?: string;
     search?: string;
+    startDate?: string;
+    endDate?: string;
   };
 }

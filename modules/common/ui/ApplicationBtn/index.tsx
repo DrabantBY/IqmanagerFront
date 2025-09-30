@@ -7,7 +7,7 @@ import { toggleModalOn } from 'store/Modal/modalSlice';
 import { useAvatarDrawerActions } from 'components/Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 
 type ApplicationBtnProps = {
-  type: 'REGISTER' | 'REQUEST';
+  type: string;
   className: string;
   label: string;
   callback?: () => void;

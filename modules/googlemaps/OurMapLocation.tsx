@@ -1,6 +1,6 @@
 import { MapLocation } from './MapLocation';
 
-import LogoIcon from 'public/assets/svg/logo.svg';
+import LogoIcon from 'public/assets/svg/logo_old.svg';
 
 import styles from './styles.module.scss';
 

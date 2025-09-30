@@ -2,18 +2,19 @@ import type { CSSProperties } from 'react';
 
 import { memo } from 'react';
 
-import { useSearchCountryField } from '@common/hooks';
+import { useSearchCountry } from '@common/hooks';
 
 import styles from './styles.module.scss';
 
-type SearchCountryFieldProps = {
+type SearchCountryProps = {
   name: string;
   value: string;
   placeholder?: string;
+  changeId: (id: number) => void;
 };
 
-export const SearchCountryField = memo(
-  ({ name, value, placeholder }: SearchCountryFieldProps) => {
+export const SearchCountry = memo(
+  ({ name, value, placeholder, changeId }: SearchCountryProps) => {
     const {
       anchorName,
       popoverRef,
@@ -22,7 +23,7 @@ export const SearchCountryField = memo(
       handleOnChange,
       handleOnBlur,
       handleOnClick,
-    } = useSearchCountryField<HTMLUListElement>(value);
+    } = useSearchCountry<HTMLUListElement>(value, changeId);
 
     return (
       <>
@@ -50,7 +51,7 @@ export const SearchCountryField = memo(
               <button
                 className={styles.searchPopoverItem}
                 type="button"
-                onClick={() => handleOnClick(country)}
+                onClick={() => handleOnClick(id, country)}
               >
                 {country}
               </button>

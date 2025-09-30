@@ -1,9 +1,5 @@
 import type { PostsType } from '@posts/types';
 
-import Form from 'next/form';
-
-import { useRouter } from 'next/navigation';
-
 import {
   MIN_PRICE,
   MAX_PRICE,
@@ -14,11 +10,9 @@ import {
   REGION,
   CITY,
 } from '@common/const';
-
 import { Calendar, InputField, RangeInput, SearchLocation } from '@common/ui';
+import { usePostFilters } from '@posts/hooks';
 import { getCurrentMins } from '@common/utils';
-
-import { postFilterAction } from './postFilterAction';
 
 import styles from './styles.module.scss';
 
@@ -31,21 +25,12 @@ export const PostsFilterForm = ({
   initialValues,
   onClick,
 }: PostsFilterFormProps) => {
-  const { push } = useRouter();
-
-  const action = async (formData: FormData) => {
-    const path = await postFilterAction(initialValues, formData);
-    push(path, { scroll: false });
-  };
+  const submitForm = usePostFilters();
 
   return (
-    <Form
+    <form
       className={styles.filterForm}
-      action={action}
-      onSubmit={(e) => {
-        e.preventDefault();
-        e.currentTarget.requestSubmit();
-      }}
+      onSubmit={(e) => submitForm(e, initialValues)}
     >
       <InputField type="hidden" name="id" defaultValue={initialValues.id} />
       <InputField
@@ -126,6 +111,6 @@ export const PostsFilterForm = ({
       >
         показать
       </button>
-    </Form>
+    </form>
   );
 };

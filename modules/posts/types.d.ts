@@ -34,9 +34,8 @@ export namespace PostsType {
     min?: string;
     max?: string;
     order?: string;
-    date?: string;
-    minTime?: string;
-    maxTime?: string;
     search?: string;
+    startDate?: string;
+    endDate?: string;
   };
 }

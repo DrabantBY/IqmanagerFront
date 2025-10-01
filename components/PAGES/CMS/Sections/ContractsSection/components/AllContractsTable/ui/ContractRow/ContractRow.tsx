@@ -42,46 +42,43 @@ const ContractRow: React.FC<ContractRowProps> = ({ contract }) => {
 
   const handleDownloadClick = useCallback(async () => {
     try {
-      const isOnlineContract = contract.contractKind === 'Онлайн';
-      const contentType = isOnlineContract
-        ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-        : 'application/pdf';
-      const fileExtension = isOnlineContract ? 'docx' : 'pdf';
+      // const isOnlineContract = contract.contractKind === 'Онлайн';
+      // const contentType = isOnlineContract
+      //   ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      //   : 'application/pdf';
+      // const fileExtension = isOnlineContract ? 'docx' : 'pdf';
+      //
+      // const response = await fetch(
+      //   `${ADMIN_SERVER_BASE}/api/downloadContract?id=${contract.id}`,
+      //   {
+      //     method: 'GET',
+      //     headers: {
+      //       'Content-Type': contentType,
+      //     },
+      //     credentials: 'include',
+      //   },
+      // );
 
-      const response = await fetch(
-        `${ADMIN_SERVER_BASE}/api/downloadContract?id=${contract.id}`,
-        {
-          method: 'GET',
-          headers: {
-            'Content-Type': contentType,
-          },
-          credentials: 'include',
-        },
-      );
+      // const res = await response.blob();
+      // if (res) {
+      //   const url = window.URL.createObjectURL(res);
+      const link = document.createElement('a');
+      link.href = `${ADMIN_SERVER_BASE}/api/downloadPdf?id=${contract.id}`;
+      link.setAttribute('download', `contract_${contract.id}`);
+      document.body.appendChild(link);
+      link.click();
+      link.parentNode?.removeChild(link);
 
-      const res = await response.blob();
-      if (res) {
-        const url = window.URL.createObjectURL(res);
-        const link = document.createElement('a');
-        link.href = url;
-        link.setAttribute(
-          'download',
-          `contract_${contract.id}.${fileExtension}`,
-        );
-        document.body.appendChild(link);
-        link.click();
-        link.parentNode?.removeChild(link);
-
-        setTimeout(() => {
-          window.URL.revokeObjectURL(url);
-        }, 100);
-      } else {
-        throw new Error('Invalid response data');
-      }
+      // setTimeout(() => {
+      //   window.URL.revokeObjectURL(url);
+      // }, 100);
+      // } else {
+      //   throw new Error('Invalid response data');
+      // }
     } catch (e) {
       showAlertError('Ошибка загрузки контракта');
     }
-  }, [contract, dispatch]);
+  }, [contract]);
 
   const handleSaveFile = () => {
     if (selectedFile) {

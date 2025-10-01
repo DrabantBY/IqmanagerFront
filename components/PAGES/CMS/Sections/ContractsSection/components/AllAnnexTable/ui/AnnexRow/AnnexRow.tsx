@@ -23,37 +23,37 @@ const AnnexRow: React.FC<UserRowProps> = ({ annex }) => {
 
   const handleDownloadClick = useCallback(async () => {
     try {
-      const response = await fetch(
-        `${ADMIN_SERVER_BASE}/api/downloadDocs?key=${annex.path}`,
-        {
-          method: 'GET',
-          headers: {
-            'Content-Type':
-              'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-          },
-          credentials: 'include',
-        },
+      // const response = await fetch(
+      //   `${ADMIN_SERVER_BASE}/api/downloadDocs?key=${annex.path}`,
+      //   {
+      //     method: 'GET',
+      //     headers: {
+      //       'Content-Type':
+      //         'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      //     },
+      //     credentials: 'include',
+      //   },
+      // );
+
+      // const res = await response.blob();
+      // if (res) {
+      //   const url = window.URL.createObjectURL(res);
+      const link = document.createElement('a');
+      link.href = `${ADMIN_SERVER_BASE}/api/downloadPdf?key=${annex.path}`;
+      link.setAttribute(
+        'download',
+        `annex_to_contract_${annex.contractNumber}`,
       );
+      document.body.appendChild(link);
+      link.click();
+      link.parentNode?.removeChild(link);
 
-      const res = await response.blob();
-      if (res) {
-        const url = window.URL.createObjectURL(res);
-        const link = document.createElement('a');
-        link.href = url;
-        link.setAttribute(
-          'download',
-          `annex_to_contract_${annex.contractNumber}.docx`,
-        );
-        document.body.appendChild(link);
-        link.click();
-        link.parentNode?.removeChild(link);
-
-        setTimeout(() => {
-          window.URL.revokeObjectURL(url);
-        }, 100);
-      } else {
-        throw new Error('Invalid response data');
-      }
+      // setTimeout(() => {
+      //   window.URL.revokeObjectURL(url);
+      // }, 100);
+      // } else {
+      //   throw new Error('Invalid response data');
+      // }
     } catch {
       showAlertError('Ошибка загрузки приложения');
     }

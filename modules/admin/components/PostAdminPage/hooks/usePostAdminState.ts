@@ -374,6 +374,66 @@ export const usePostAdminState = () => {
     [showAlertError, showAlertError, ALERT_MESSAGES],
   );
 
+  const upsertExtra = useCallback(
+    async (e: FormEvent<HTMLFormElement>, postId: string | number) => {
+      try {
+        e.preventDefault();
+        const body = Object.fromEntries(
+          new FormData(e.currentTarget),
+        ) as Partial<AdminPostType.Extra>;
+
+        const newExtra = await PostAdminService.upsertExtra(postId, body);
+
+        setState((prevState) =>
+          prevState.map((post) =>
+            post.id === postId
+              ? {
+                  ...post,
+                  extra: post.extra.map((item) =>
+                    item.id === newExtra.id ? { ...item, ...newExtra } : item,
+                  ),
+                }
+              : post,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
+      }
+    },
+    [showAlertError, showAlertError, ALERT_MESSAGES],
+  );
+
+  const upsertRate = useCallback(
+    async (e: FormEvent<HTMLFormElement>, postId: string | number) => {
+      try {
+        e.preventDefault();
+        const body = Object.fromEntries(
+          new FormData(e.currentTarget),
+        ) as Partial<AdminPostType.Rate>;
+
+        const newExtra = await PostAdminService.upsertRate(postId, [body]);
+
+        setState((prevState) =>
+          prevState.map((post) =>
+            post.id === postId
+              ? {
+                  ...post,
+                  extra: post.extra.map((item) =>
+                    item.id === newExtra.id ? { ...item, ...newExtra } : item,
+                  ),
+                }
+              : post,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
+      }
+    },
+    [showAlertError, showAlertError, ALERT_MESSAGES],
+  );
+
   return {
     state,
     upsertPartProps,
@@ -391,6 +451,8 @@ export const usePostAdminState = () => {
     deleteDoc,
     upsertVideo,
     deleteVideo,
+    upsertExtra,
+    upsertRate,
     submitFilter,
     resetFilter,
     pagination: {

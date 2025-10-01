@@ -90,7 +90,7 @@ export class PostAdminApiService {
 
   static async upsertRate(
     postId: string | number,
-    body: Partial<AdminPostType.Rate>,
+    body: Partial<AdminPostType.Rate>[],
   ) {
     const response = await ApiService.post(
       API.ADMIN.POSTS.RATE.UPSERT(postId),
@@ -100,7 +100,7 @@ export class PostAdminApiService {
       },
     );
 
-    return (await response.json()) as AdminPostType.Rate;
+    return (await response.json()) as AdminPostType.Extra;
   }
 
   static async upsertRateImages(id: string | number, body: FormData) {

@@ -43,6 +43,8 @@ export const PostAdminPage = () => {
     deleteDoc,
     upsertVideo,
     deleteVideo,
+    upsertExtra,
+    upsertRate,
     submitFilter,
     resetFilter,
     pagination,
@@ -113,7 +115,12 @@ export const PostAdminPage = () => {
               </Grid>
 
               <Grid size={1}>
-                <PostAdminExtraForm postId={post.id} extraList={post.extra} />
+                <PostAdminExtraForm
+                  postId={post.id}
+                  extraList={post.extra}
+                  submitExtraForm={upsertExtra}
+                  submitRateForm={upsertRate}
+                />
               </Grid>
 
               <Grid size={1}>

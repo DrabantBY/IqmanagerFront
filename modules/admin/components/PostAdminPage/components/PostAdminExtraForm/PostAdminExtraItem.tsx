@@ -19,11 +19,11 @@ type PostAdminExtraItemProps = {
   extraItem: AdminPostType.Extra;
   submitExtraForm: (
     e: FormEvent<HTMLFormElement>,
-    postId: string | number,
+    value: string | number,
   ) => void;
   submitRateForm: (
     e: FormEvent<HTMLFormElement>,
-    postId: string | number,
+    value: string | number,
   ) => void;
 };
 
@@ -103,7 +103,7 @@ export const PostAdminExtraItem = ({
       {extraItem.ratesAndServices.map((item) => (
         <PostAdminRateForm
           key={item.id}
-          postId={item.id}
+          postId={postId}
           rate={item}
           submitForm={submitRateForm}
         />

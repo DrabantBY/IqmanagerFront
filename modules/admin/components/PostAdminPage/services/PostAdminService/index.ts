@@ -47,7 +47,7 @@ export class PostAdminService {
     return PostAdminApiService.upsertExtra(id, body);
   }
 
-  static upsertRate(id: string | number, body: Partial<AdminPostType.Rate>) {
+  static upsertRate(id: string | number, body: Partial<AdminPostType.Rate>[]) {
     return PostAdminApiService.upsertRate(id, body);
   }
 

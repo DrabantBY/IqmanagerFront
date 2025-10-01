@@ -23,24 +23,16 @@ type PostAdminExtraFormProps = {
   extraList: AdminPostType.Extra[];
   submitExtraForm: (
     e: FormEvent<HTMLFormElement>,
-    postId: string | number,
+    value: string | number,
   ) => void;
   submitRateForm: (
     e: FormEvent<HTMLFormElement>,
-    postId: string | number,
+    value: string | number,
   ) => void;
 };
 
 export const PostAdminExtraForm = memo(
   ({ postId, extraList, ...submitForms }: PostAdminExtraFormProps) => {
-    // const {
-    //   sideInfo,
-    //   insertSideInfo,
-    //   upsertSideInfo,
-    //   deleteSideInfo,
-    //   fetchSideInfoOnClick,
-    // } = usePostAdminSideInfoState(postId);
-
     return (
       <AdminDialog
         title="Cписок тарифов"

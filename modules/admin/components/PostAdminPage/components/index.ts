@@ -6,3 +6,4 @@ export * from './PostAdminStatusMenu';
 export * from './PostAdminOwnerForm';
 export * from './PostAdminEditForm';
 export * from './PostAdminSideInfoForm';
+export * from './PostAdminExtraForm';

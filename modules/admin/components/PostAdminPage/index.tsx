@@ -20,6 +20,7 @@ import {
   PostAdminOwnerForm,
   PostAdminEditForm,
   PostAdminSideInfoForm,
+  PostAdminExtraForm,
 } from './components';
 
 import Grid from '@mui/material/Grid';
@@ -109,6 +110,10 @@ export const PostAdminPage = () => {
 
               <Grid size={1}>
                 <PostAdminSideInfoForm postId={post.id} />
+              </Grid>
+
+              <Grid size={1}>
+                <PostAdminExtraForm postId={post.id} extraList={post.extra} />
               </Grid>
 
               <Grid size={1}>

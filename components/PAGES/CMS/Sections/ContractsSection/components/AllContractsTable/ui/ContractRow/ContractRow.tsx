@@ -63,7 +63,7 @@ const ContractRow: React.FC<ContractRowProps> = ({ contract }) => {
       // if (res) {
       //   const url = window.URL.createObjectURL(res);
       const link = document.createElement('a');
-      link.href = `${ADMIN_SERVER_BASE}/api/downloadPdf?id=${contract.id}`;
+      link.href = `${ADMIN_SERVER_BASE}/api/downloadPdf?key=${contract.id}`;
       link.setAttribute('download', `contract_${contract.id}`);
       document.body.appendChild(link);
       link.click();

@@ -46,6 +46,19 @@ export const API = {
         `${API.ADMIN.BASE()}/api/deletePdfFromSet/${postId}/pdf/${docId}`,
       SIDE_INFO: (id: string | number) =>
         `${API.ADMIN.BASE()}/api/postSideInfo/${id}`,
+
+      EXTRA: {
+        UPSERT: (id: string | number) =>
+          `${API.ADMIN.BASE()}/api/updateExtra/${id}`,
+      },
+
+      RATE: {
+        UPSERT: (id: string | number) =>
+          `${API.ADMIN.BASE()}/api/updateRates/${id}`,
+
+        UPSERT_IMAGES: (id: string | number) =>
+          `${API.ADMIN.BASE()}/api/addImagesToRatesAndService/${id}`,
+      },
     },
 
     CATEGORY: {

@@ -73,6 +73,48 @@ export class PostAdminApiService {
     return (await response.text()) as string;
   }
 
+  static async upsertExtra(
+    postId: string | number,
+    body: Partial<AdminPostType.Extra>,
+  ) {
+    const response = await ApiService.post(
+      API.ADMIN.POSTS.EXTRA.UPSERT(postId),
+      {
+        credentials: true,
+        body: JSON.stringify(body),
+      },
+    );
+
+    return (await response.json()) as AdminPostType.Extra;
+  }
+
+  static async upsertRate(
+    postId: string | number,
+    body: Partial<AdminPostType.Rate>,
+  ) {
+    const response = await ApiService.post(
+      API.ADMIN.POSTS.RATE.UPSERT(postId),
+      {
+        credentials: true,
+        body: JSON.stringify(body),
+      },
+    );
+
+    return (await response.json()) as AdminPostType.Rate;
+  }
+
+  static async upsertRateImages(id: string | number, body: FormData) {
+    const response = await ApiService.post(
+      API.ADMIN.POSTS.RATE.UPSERT_IMAGES(id),
+      {
+        credentials: true,
+        body,
+      },
+    );
+
+    return (await response.json()) as string[];
+  }
+
   static async upsertMainImage(id: string | number, body: FormData) {
     const response = await ApiService.post(
       API.ADMIN.POSTS.UPSERT_MAIN_IMAGE(id),

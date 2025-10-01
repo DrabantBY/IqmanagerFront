@@ -43,6 +43,18 @@ export class PostAdminService {
     return PostAdminApiService.upsertMainImage(id, body);
   }
 
+  static upsertExtra(id: string | number, body: Partial<AdminPostType.Extra>) {
+    return PostAdminApiService.upsertExtra(id, body);
+  }
+
+  static upsertRate(id: string | number, body: Partial<AdminPostType.Rate>) {
+    return PostAdminApiService.upsertRate(id, body);
+  }
+
+  static upsertRateImages(id: string | number, body: FormData) {
+    return PostAdminApiService.upsertRateImages(id, body);
+  }
+
   static deleteMainImage(id: string | number) {
     return PostAdminApiService.deleteMainImage(id);
   }

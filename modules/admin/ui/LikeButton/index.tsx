@@ -1,6 +1,7 @@
 import { memo } from 'react';
 
 import Fab from '@mui/material/Fab';
+import Tooltip from '@mui/material/Tooltip';
 import ThumbUpOutlinedIcon from '@mui/icons-material/ThumbUpOutlined';
 
 type LikeButtonProps = {
@@ -11,12 +12,18 @@ type LikeButtonProps = {
 
 export const LikeButton = memo(({ like, id, change }: LikeButtonProps) => {
   return (
-    <Fab
-      size="small"
-      color={like ? 'success' : 'default'}
-      onClick={() => change(id)}
+    <Tooltip
+      title={like ? 'не рекомендовать' : 'рекомендовать'}
+      placement="left"
+      arrow
     >
-      <ThumbUpOutlinedIcon />
-    </Fab>
+      <Fab
+        size="small"
+        color={like ? 'success' : 'default'}
+        onClick={() => change(id)}
+      >
+        <ThumbUpOutlinedIcon />
+      </Fab>
+    </Tooltip>
   );
 });

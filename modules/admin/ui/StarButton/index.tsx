@@ -1,6 +1,7 @@
 import { memo } from 'react';
 
 import Fab from '@mui/material/Fab';
+import Tooltip from '@mui/material/Tooltip';
 import StarOutlineRoundedIcon from '@mui/icons-material/StarOutlineRounded';
 
 type StarButtonProps = {
@@ -11,12 +12,18 @@ type StarButtonProps = {
 
 export const StarButton = memo(({ star, id, change }: StarButtonProps) => {
   return (
-    <Fab
-      size="small"
-      color={star ? 'warning' : 'default'}
-      onClick={() => change(id)}
+    <Tooltip
+      title={star ? 'убрать звезду' : 'добавить звезду'}
+      placement="left"
+      arrow
     >
-      <StarOutlineRoundedIcon />
-    </Fab>
+      <Fab
+        size="small"
+        color={star ? 'warning' : 'default'}
+        onClick={() => change(id)}
+      >
+        <StarOutlineRoundedIcon />
+      </Fab>
+    </Tooltip>
   );
 });

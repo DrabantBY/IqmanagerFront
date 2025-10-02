@@ -30,7 +30,7 @@ export const PostAdminRateForm = ({
         display: 'flex',
         flexDirection: 'column',
         gap: 2,
-        mt: 1,
+        mt: 2,
       }}
     >
       <TextField

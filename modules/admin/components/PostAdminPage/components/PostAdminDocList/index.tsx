@@ -9,6 +9,7 @@ import { PostAdminDocItem } from './PostAdminDocItem';
 
 import Fab from '@mui/material/Fab';
 import List from '@mui/material/List';
+import Tooltip from '@mui/material/Tooltip';
 import DialogContent from '@mui/material/DialogContent';
 import DifferenceOutlinedIcon from '@mui/icons-material/DifferenceOutlined';
 
@@ -28,9 +29,11 @@ export const PostAdminDocList = memo(
       <AdminDialog
         title="Список документов"
         openBtn={(openDialog) => (
-          <Fab size="small" color="primary" onClick={openDialog}>
-            <DifferenceOutlinedIcon />
-          </Fab>
+          <Tooltip title="cписок документов" placement="left" arrow>
+            <Fab size="small" color="primary" onClick={openDialog}>
+              <DifferenceOutlinedIcon />
+            </Fab>
+          </Tooltip>
         )}
         actionBtn={<DocsButton id={postId} multiple change={action} />}
       >

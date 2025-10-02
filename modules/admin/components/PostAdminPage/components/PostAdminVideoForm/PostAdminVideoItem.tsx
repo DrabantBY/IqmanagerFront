@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { memo } from 'react';
 
 import Paper from '@mui/material/Paper';
+import Tooltip from '@mui/material/Tooltip';
 import ListItem from '@mui/material/ListItem';
 import IconButton from '@mui/material/IconButton';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -24,17 +25,25 @@ export const PostAdminVideoItem = memo(
         component={Paper}
         sx={{ mb: 2 }}
         secondaryAction={
-          <IconButton onClick={() => remove(videoId, postId)}>
-            <DeleteIcon />
-          </IconButton>
+          <Tooltip title="удалить видео" placement="bottom" arrow>
+            <IconButton onClick={() => remove(videoId, postId)}>
+              <DeleteIcon />
+            </IconButton>
+          </Tooltip>
         }
       >
-        <ListItemButton component={Link} href={path} target="_blank">
-          <ListItemIcon>
-            <VideocamOutlinedIcon />
-          </ListItemIcon>
-          <ListItemText primary={path} />
-        </ListItemButton>
+        <Tooltip
+          title="открыть видео в новом окне браузера"
+          placement="bottom"
+          arrow
+        >
+          <ListItemButton component={Link} href={path} target="_blank">
+            <ListItemIcon>
+              <VideocamOutlinedIcon />
+            </ListItemIcon>
+            <ListItemText primary={path} />
+          </ListItemButton>
+        </Tooltip>
       </ListItem>
     );
   },

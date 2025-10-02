@@ -1,6 +1,7 @@
 import { memo } from 'react';
 
 import Fab from '@mui/material/Fab';
+import Tooltip from '@mui/material/Tooltip';
 import PercentIcon from '@mui/icons-material/Percent';
 
 type PercentButtonProps = {
@@ -12,13 +13,19 @@ type PercentButtonProps = {
 export const PercentButton = memo(
   ({ lowPrice, id, change }: PercentButtonProps) => {
     return (
-      <Fab
-        size="small"
-        color={lowPrice ? 'success' : 'default'}
-        onClick={() => change(id)}
+      <Tooltip
+        title={lowPrice ? 'обычная цена' : 'низкая цена'}
+        placement="left"
+        arrow
       >
-        <PercentIcon />
-      </Fab>
+        <Fab
+          size="small"
+          color={lowPrice ? 'success' : 'default'}
+          onClick={() => change(id)}
+        >
+          <PercentIcon />
+        </Fab>
+      </Tooltip>
     );
   },
 );

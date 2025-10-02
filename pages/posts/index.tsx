@@ -6,21 +6,16 @@ import type { BreadcrumbsType } from '@common/types';
 import Head from 'next/head';
 
 import { DEFAULT_QUANTITY, BANNERS_DICTIONARY } from '@common/const';
-import { Breadcrumbs } from '@common/ui';
+import { Aside, Breadcrumbs, CategoryList } from '@common/ui';
 import { useResizeObserver } from '@common/hooks';
 import { CategoryBanner } from '@categories/components';
 
-import {
-  PostsFilter,
-  PostsList,
-  Pagination,
-  Sorting,
-  HeadTags,
-} from '@posts/components';
+import { PostsFilter, PostsList, Pagination, Sorting } from '@posts/components';
 
 import { PostsService } from '@posts/services';
 
 import styles from './page.module.scss';
+import { PostsFilterMobile } from '@posts/components/PostsFilterMobile';
 
 type PostsPagePropsType = {
   query: Record<string, string | string[] | undefined>;
@@ -82,17 +77,29 @@ const PostsPage = ({
         </div>
       </section>
 
-      {posts.length > 0 ? (
+      {posts.length === 0 ? (
+        <section>
+          <div className="__container">
+            <CategoryBanner data={BANNERS_DICTIONARY.nodata} />
+          </div>
+        </section>
+      ) : (
         <section>
           <div className={`${styles.postsShell} __container`}>
             <h2 className={styles.postsMobileTitle}>
               {breadcrumbs.links.at(-1)?.label}
             </h2>
 
-            <PostsFilter
-              initialValues={query as PostsType.QueryParams}
-              mobile={isMobile}
-            />
+            {isMobile ? (
+              <PostsFilterMobile
+                initialValues={query as PostsType.QueryParams}
+              />
+            ) : (
+              <Aside title="Фильтры">
+                <CategoryList list={categories} />
+                <PostsFilter initialValues={query as PostsType.QueryParams} />
+              </Aside>
+            )}
 
             <div className={styles.postsHeader}>
               <Breadcrumbs
@@ -106,17 +113,12 @@ const PostsPage = ({
             </div>
 
             <PostsList posts={posts} />
+
             <Pagination
               length={Math.ceil(total / DEFAULT_QUANTITY)}
               query={query}
               pathname="/posts"
             />
-          </div>
-        </section>
-      ) : (
-        <section>
-          <div className="__container">
-            <CategoryBanner data={BANNERS_DICTIONARY.nodata} />
           </div>
         </section>
       )}

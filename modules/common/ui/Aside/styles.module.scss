@@ -1,0 +1,34 @@
+@use 'styles/variables' as vars;
+
+.aside {
+  display: none;
+  color: var(--clr-blue);
+  grid-row: 1 / 4;
+
+  @media screen and (min-width: vars.$md) {
+    display: block;
+  }
+}
+
+.asideContainer {
+  inline-size: 300px;
+  padding-block: 40px;
+  padding-inline-start: 45px;
+  margin-inline-start: -45px;
+  padding-inline-end: 24px;
+  border-start-end-radius: 20px;
+  border-end-end-radius: 20px;
+  background-color: var(--clr-dark);
+  font-weight: 500;
+
+  hr {
+    border: 0;
+    border-top: 1px solid;
+    color: rgb(15, 24, 167, 0.5);
+  }
+}
+
+.asideTitle {
+  font-size: 28px;
+  margin-block-end: 16px;
+}

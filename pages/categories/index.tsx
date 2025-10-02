@@ -40,7 +40,7 @@ const CategoriesPage = ({
       <section>
         <div className={`${styles.categoryShell} __container`}>
           <Aside title="Все категории">
-            <CategoryList list={menu} />
+            <CategoryList list={menu} hasPopular />
           </Aside>
           <PopularCategories categories={popular} />
         </div>

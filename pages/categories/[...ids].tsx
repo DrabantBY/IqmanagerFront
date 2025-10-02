@@ -76,7 +76,7 @@ const SubcategoriesPage = ({
       <section>
         <div className={`${styles.categoryShell} __container`}>
           <Aside title="Все категории">
-            <CategoryList list={menu} activeId={activeId} />
+            <CategoryList list={menu} activeId={activeId} hasPopular />
           </Aside>
 
           <div>

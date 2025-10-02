@@ -26,15 +26,17 @@ export const CategoriesSubmenu = ({
       </h1>
 
       <ul className={styles.submenuList}>
-        {submenu.map(({ id, categoryNames, itsEnd }, index) => {
+        {submenu.map(({ id, idParent, categoryNames, itsEnd }, index) => {
           const href = itsEnd
-            ? { pathname: '/posts', query: { id } }
+            ? { pathname: '/posts', query: { id, idParent } }
             : `/categories${path}/${id}`;
 
           return (
             <Fragment key={id}>
               <li>
-                <Link href={href}>{categoryNames}</Link>
+                <Link href={href} scroll={false}>
+                  {categoryNames}
+                </Link>
               </li>
               {index !== submenu.length - 1 ? <hr /> : null}
             </Fragment>

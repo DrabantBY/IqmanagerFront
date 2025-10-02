@@ -4,13 +4,13 @@ import { PostsItem } from '@posts/components';
 import styles from './styles.module.scss';
 
 type PostsListPropsType = {
-  list: PostsType.List;
+  posts: PostsType.Item[];
 };
 
-export const PostsList = ({ list }: PostsListPropsType) => {
+export const PostsList = ({ posts }: PostsListPropsType) => {
   return (
     <ul className={styles.postsList}>
-      {list.posts.map((post) => (
+      {posts.map((post) => (
         <PostsItem key={post.id} post={post} />
       ))}
     </ul>

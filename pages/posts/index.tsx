@@ -5,11 +5,7 @@ import type { BreadcrumbsType } from '@common/types';
 
 import Head from 'next/head';
 
-import {
-  DEFAULT_QUANTITY,
-  BANNERS_DICTIONARY,
-  DEFAULT_PAGE,
-} from '@common/const';
+import { DEFAULT_QUANTITY, BANNERS_DICTIONARY } from '@common/const';
 import { Breadcrumbs } from '@common/ui';
 import { useResizeObserver } from '@common/hooks';
 import { CategoryBanner } from '@categories/components';
@@ -28,30 +24,38 @@ import styles from './page.module.scss';
 
 type PostsPagePropsType = {
   query: Record<string, string | string[] | undefined>;
-  list: PostsType.List;
+  posts: PostsType.Item[];
+  total: number;
   breadcrumbs: BreadcrumbsType.Data;
   currentCategory: CategoriesType.Data;
+  categories: CategoriesType.Data[];
 };
 
 export const getServerSideProps = (async ({ query }) => {
-  const [list, breadcrumbs, { currentCategory }] =
-    await PostsService.loadPostsPageData(query as PostsType.QueryParams);
+  const [{ posts, totalCount }, breadcrumbs, { subCategories }] =
+    await PostsService.loadPostsPageData(
+      query as PostsType.QueryParams & { idParent: string },
+    );
 
   return {
     props: {
       query,
-      list,
+      posts,
       breadcrumbs,
-      currentCategory,
+      total: totalCount,
+      currentCategory: subCategories.find(({ id }) => id === Number(query.id))!,
+      categories: subCategories,
     },
   };
 }) satisfies GetServerSideProps<PostsPagePropsType>;
 
 const PostsPage = ({
   query,
-  list,
+  posts,
+  total,
   breadcrumbs,
   currentCategory,
+  categories,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const isMobile = useResizeObserver();
 
@@ -68,12 +72,6 @@ const PostsPage = ({
             `список объявлений категории ${currentCategory.categoryNames}`
           }
         />
-
-        <HeadTags
-          id={query.id as string}
-          page={Number(query.p) || DEFAULT_PAGE}
-          size={list.totalCount}
-        />
       </Head>
 
       <section>
@@ -84,7 +82,7 @@ const PostsPage = ({
         </div>
       </section>
 
-      {list.posts.length > 0 ? (
+      {posts.length > 0 ? (
         <section>
           <div className={`${styles.postsShell} __container`}>
             <h2 className={styles.postsMobileTitle}>
@@ -107,9 +105,9 @@ const PostsPage = ({
               <Sorting pathname="/posts" query={query} mobile={isMobile} />
             </div>
 
-            <PostsList list={list} />
+            <PostsList posts={posts} />
             <Pagination
-              length={Math.ceil(list.totalCount / DEFAULT_QUANTITY)}
+              length={Math.ceil(total / DEFAULT_QUANTITY)}
               query={query}
               pathname="/posts"
             />

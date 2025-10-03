@@ -9,35 +9,41 @@ import { CategoryPopNow } from './CategoryPopNow';
 import styles from './styles.module.scss';
 
 type CategoryListProps = {
+  title?: string;
   list: CategoriesType.Data[];
   activeId?: number | string;
   hasPopular?: boolean;
 };
 
 export const CategoryList = memo(
-  ({ list, activeId, hasPopular = false }: CategoryListProps) => {
+  ({ list, activeId, hasPopular = false, title }: CategoryListProps) => {
     return (
-      <ul className={styles.categoryList}>
-        <hr />
+      <>
+        {!title ? null : (
+          <h3 className={styles.categoryTitle}> категории раздела "{title}"</h3>
+        )}
+        <ul className={styles.categoryList}>
+          <hr />
 
-        {hasPopular ? (
-          <CategoryPopNow
-            href="/categories"
-            label="Популярно сейчас"
-            hasActiveId={!!activeId}
-          />
-        ) : null}
+          {hasPopular ? (
+            <CategoryPopNow
+              href="/categories"
+              label="Популярно сейчас"
+              hasActiveId={!!activeId}
+            />
+          ) : null}
 
-        {list.slice(0, 5).map((item) => (
-          <CategoryItem
-            key={item.id}
-            category={item}
-            isActive={activeId === item.id}
-          />
-        ))}
+          {list.slice(0, 5).map((item) => (
+            <CategoryItem
+              key={item.id}
+              category={item}
+              isActive={activeId === item.id}
+            />
+          ))}
 
-        <CategoryBtn categories={list.slice(5)} activeId={activeId} />
-      </ul>
+          <CategoryBtn categories={list.slice(5)} activeId={activeId} />
+        </ul>
+      </>
     );
   },
 );

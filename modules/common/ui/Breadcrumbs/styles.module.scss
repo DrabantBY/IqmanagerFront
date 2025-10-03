@@ -30,6 +30,7 @@
 
   & > li:last-child:not(:first-child) {
     pointer-events: none;
+    color: var(--clr-cyan);
   }
 
   a:hover {

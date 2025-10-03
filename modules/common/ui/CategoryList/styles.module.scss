@@ -1,5 +1,12 @@
 @use 'styles/variables' as vars;
 
+.categoryTitle {
+  font-size: 20px;
+  font-weight: 500;
+  text-wrap: balance;
+  margin-block-end: 10px;
+}
+
 .categoryList {
   font-size: 15px;
 

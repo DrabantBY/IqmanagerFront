@@ -38,7 +38,7 @@
     margin-block: 6px;
     border: 0;
     border-top: 1px solid;
-    color: rgb(15, 24, 167, 0.5);
+    color: var(--clr-blue-op);
 
     @media screen and (min-width: vars.$sm) {
       display: none;

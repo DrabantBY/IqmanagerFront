@@ -364,7 +364,9 @@ select[multiple] option:hover {
   --clr-green: #b6e01e;
   --clr-gray: #cccccc;
   --clr-blue: #0f18a7;
+  --clr-blue-op: rgb(15, 24, 167, 0.5);
   --clr-violet: #92a2ff;
+  --clr-violet-op: rgb(145, 162, 255, 0.5);
   --clr-cyan: #b2bdff;
   --clr-dark: #ebefff;
   --clr-success: #27d6ab;

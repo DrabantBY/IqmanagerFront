@@ -23,14 +23,18 @@ type PostsPagePropsType = {
   total: number;
   breadcrumbs: BreadcrumbsType.Data;
   currentCategory: CategoriesType.Data;
-  categories: CategoriesType.Data[];
+  parentCategory: CategoriesType.Data;
+  subCategories: CategoriesType.Data[];
 };
 
 export const getServerSideProps = (async ({ query }) => {
-  const [{ posts, totalCount }, breadcrumbs, { subCategories }] =
-    await PostsService.loadPostsPageData(
-      query as PostsType.QueryParams & { idParent: string },
-    );
+  const [
+    { posts, totalCount },
+    breadcrumbs,
+    { currentCategory: parentCategory, subCategories },
+  ] = await PostsService.loadPostsPageData(
+    query as PostsType.QueryParams & { idParent: string },
+  );
 
   return {
     props: {
@@ -39,7 +43,8 @@ export const getServerSideProps = (async ({ query }) => {
       breadcrumbs,
       total: totalCount,
       currentCategory: subCategories.find(({ id }) => id === Number(query.id))!,
-      categories: subCategories,
+      parentCategory,
+      subCategories,
     },
   };
 }) satisfies GetServerSideProps<PostsPagePropsType>;
@@ -50,7 +55,8 @@ const PostsPage = ({
   total,
   breadcrumbs,
   currentCategory,
-  categories,
+  parentCategory,
+  subCategories,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const isMobile = useResizeObserver();
 
@@ -96,7 +102,11 @@ const PostsPage = ({
               />
             ) : (
               <Aside title="Фильтры">
-                <CategoryList list={categories} />
+                <CategoryList
+                  list={subCategories}
+                  activeId={currentCategory.id}
+                  title={parentCategory.categoryNames}
+                />
                 <PostsFilter initialValues={query as PostsType.QueryParams} />
               </Aside>
             )}

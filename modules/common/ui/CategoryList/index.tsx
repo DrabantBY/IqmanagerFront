@@ -1,10 +1,10 @@
 import type { CategoriesType } from '@categories/types';
 
-import { Fragment, memo } from 'react';
+import { memo } from 'react';
 
-import Link from 'next/link';
-
-import ArrowDownSvg from 'public/assets/svg/arrow-down.svg';
+import { CategoryBtn } from './CategoryBtn';
+import { CategoryItem } from './CategoryItem';
+import { CategoryPopNow } from './CategoryPopNow';
 
 import styles from './styles.module.scss';
 
@@ -18,41 +18,25 @@ export const CategoryList = memo(
   ({ list, activeId, hasPopular = false }: CategoryListProps) => {
     return (
       <ul className={styles.categoryList}>
-        {hasPopular ? (
-          <>
-            <hr />
-            <li
-              className={
-                !activeId ? styles.categoryItemActive : styles.categoryItem
-              }
-            >
-              <Link href="/categories" scroll={false}>
-                Популярно сейчас <ArrowDownSvg />
-              </Link>
-            </li>
-          </>
-        ) : null}
-
         <hr />
 
-        {list.map(({ id, idParent, categoryNames, itsEnd }) => {
-          const className =
-            id === activeId ? styles.categoryItemActive : styles.categoryItem;
-          const href = itsEnd
-            ? { pathname: '/posts', query: { idParent, id } }
-            : `/categories/${id}`;
+        {hasPopular ? (
+          <CategoryPopNow
+            href="/categories"
+            label="Популярно сейчас"
+            hasActiveId={!!activeId}
+          />
+        ) : null}
 
-          return (
-            <Fragment key={id}>
-              <li className={className}>
-                <Link href={href} scroll={false}>
-                  {categoryNames} <ArrowDownSvg />
-                </Link>
-              </li>
-              <hr />
-            </Fragment>
-          );
-        })}
+        {list.slice(0, 5).map((item) => (
+          <CategoryItem
+            key={item.id}
+            category={item}
+            isActive={activeId === item.id}
+          />
+        ))}
+
+        <CategoryBtn categories={list.slice(5)} activeId={activeId} />
       </ul>
     );
   },

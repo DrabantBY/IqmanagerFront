@@ -15,29 +15,3 @@
     }
   }
 }
-
-.categoryItem,
-.categoryItemActive {
-  & > a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-
-    & > svg {
-      flex-shrink: 0;
-    }
-  }
-}
-
-.categoryItem:hover {
-  color: var(--clr-violet);
-}
-
-.categoryItemActive {
-  color: rgb(15, 24, 167, 0.5);
-
-  svg {
-    transform: rotate(-90deg);
-  }
-}

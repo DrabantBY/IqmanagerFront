@@ -1,0 +1,15 @@
+.category,
+.categoryActive {
+  & > a {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.category:hover {
+  color: var(--clr-violet);
+}
+
+.categoryActive {
+  color: rgb(15, 24, 167, 0.5);
+}

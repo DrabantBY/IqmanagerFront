@@ -21,6 +21,7 @@ export const Pagination = ({
       <li className={styles.paginationItemArrow}>
         <Link
           href={{ pathname, query: { ...query, p: Number(query.p ?? 1) - 1 } }}
+          scroll={false}
         >
           <ArrowPrev />
         </Link>
@@ -34,7 +35,9 @@ export const Pagination = ({
           }
           key={i}
         >
-          <Link href={{ pathname, query: { ...query, p: i } }}>{i + 1}</Link>
+          <Link href={{ pathname, query: { ...query, p: i } }} scroll={false}>
+            {i + 1}
+          </Link>
         </li>
       ))}
 
@@ -44,6 +47,7 @@ export const Pagination = ({
             pathname,
             query: { ...query, p: Number(query.p ?? 0) + 1 },
           }}
+          scroll={false}
         >
           <ArrowNext />
         </Link>

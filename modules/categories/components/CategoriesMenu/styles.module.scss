@@ -1,60 +1,61 @@
 @use 'styles/variables' as vars;
 
 .menuSection {
-  display: none;
-  font-weight: 500;
-  margin-inline-start: -45px;
-  inline-size: 270px;
-  color: var(--clr-blue);
+  padding-block: 16px;
+  padding-inline: 16px;
 
-  @media screen and (min-width: vars.$md) {
-    display: block;
+  color: var(--clr-blue);
+  background-color: var(--clr-dark);
+  border-radius: 20px;
+  align-self: self-start;
+
+  @media screen and (min-width: vars.$lg) {
+    padding-block-start: 30px;
+    padding-inline: 45px;
+    padding-block-end: 70px;
   }
 }
 
 .menuTitle {
-  font-size: 28px;
-  text-align: center;
-  margin-block-end: 16px;
+  font-size: 24px;
+  font-weight: 600;
+  margin-block-end: 40px;
+
+  @media screen and (min-width: vars.$lg) {
+    font-size: 36px;
+  }
 }
 
-.menuBody {
-  font-size: 15px;
+.menuList {
+  column-rule: 1px solid currentColor;
+  font-size: 20px;
+
+  li:hover {
+    color: var(--clr-violet);
+  }
 
   hr {
-    margin-block: 12px;
+    margin-block: 6px;
     border: 0;
     border-top: 1px solid;
-    color: rgb(15, 24, 167, 0.4);
+    color: var(--clr-blue-op);
+
+    @media screen and (min-width: vars.$sm) {
+      display: none;
+    }
   }
 
-  @media screen and (min-width: vars.$md) {
-    padding-block: 40px;
-    padding-inline-start: 45px;
-    padding-inline-end: 24px;
-    border-start-end-radius: 20px;
-    border-end-end-radius: 20px;
-    background-color: var(--clr-dark);
-  }
-}
+  @media screen and (min-width: vars.$sm) {
+    column-count: 2;
+    column-gap: 30px;
 
-.menuItem,
-.menuItemActive {
-  > a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-}
+    > li:not(:first-child) {
+      margin-block-start: 16px;
+    }
 
-.menuItem:hover {
-  color: var(--clr-violet);
-}
-
-.menuItemActive {
-  color: rgb(15, 24, 167, 0.4);
-
-  svg {
-    transform: rotate(-90deg);
+    @media screen and (min-width: vars.$lg) {
+      column-count: 3;
+      column-gap: 60px;
+    }
   }
 }

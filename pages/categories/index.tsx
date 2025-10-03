@@ -3,7 +3,8 @@ import type { CategoriesType } from '@categories/types';
 
 import Head from 'next/head';
 
-import { CategoriesMenu, PopularCategories } from '@categories/components';
+import { Aside, CategoryList } from '@common/ui';
+import { PopularCategories } from '@categories/components';
 import { CategoriesService } from '@categories/services';
 
 import styles from './page.module.scss';
@@ -38,7 +39,9 @@ const CategoriesPage = ({
       </Head>
       <section>
         <div className={`${styles.categoryShell} __container`}>
-          <CategoriesMenu menu={menu} />
+          <Aside title="Все категории">
+            <CategoryList list={menu} hasPopular />
+          </Aside>
           <PopularCategories categories={popular} />
         </div>
       </section>

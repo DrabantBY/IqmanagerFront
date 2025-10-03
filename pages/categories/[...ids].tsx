@@ -5,15 +5,10 @@ import type { BreadcrumbsType } from '@common/types';
 import Head from 'next/head';
 
 import { BANNERS_DICTIONARY } from '@common/const';
+import { Aside, Breadcrumbs, CategoryList } from '@common/ui';
 import { useResizeObserver } from '@common/hooks';
-import { Breadcrumbs } from '@common/ui';
 
-import {
-  CategoriesMenu,
-  CategoriesSubmenu,
-  CategoryBanner,
-} from '@categories/components';
-
+import { CategoriesMenu, CategoryBanner } from '@categories/components';
 import { CategoriesService } from '@categories/services';
 
 import styles from './page.module.scss';
@@ -80,14 +75,17 @@ const SubcategoriesPage = ({
 
       <section>
         <div className={`${styles.categoryShell} __container`}>
-          <CategoriesMenu menu={menu} activeId={activeId} />
+          <Aside title="Все категории">
+            <CategoryList list={menu} activeId={activeId} hasPopular />
+          </Aside>
+
           <div>
             <div className={styles.categoryHeader}>
               <Breadcrumbs links={breadcrumbs.links} mobile={isMobile} />
             </div>
 
-            <CategoriesSubmenu
-              submenu={subCategories}
+            <CategoriesMenu
+              menu={subCategories}
               title={breadcrumbs.title}
               path={breadcrumbs.path}
               mobile={isMobile}

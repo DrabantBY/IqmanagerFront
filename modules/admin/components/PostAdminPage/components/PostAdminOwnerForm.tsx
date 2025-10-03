@@ -8,6 +8,7 @@ import Box from '@mui/material/Box';
 import Fab from '@mui/material/Fab';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
+import Tooltip from '@mui/material/Tooltip';
 import TextField from '@mui/material/TextField';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
@@ -27,9 +28,11 @@ export const PostAdminOwnerForm = memo(
       <AdminDialog
         title="Изменить исполнителя"
         openBtn={(openDialog) => (
-          <Fab size="small" color="primary" onClick={openDialog}>
-            <PersonOutlineOutlinedIcon />
-          </Fab>
+          <Tooltip title="выбор исполнителя" placement="left" arrow>
+            <Fab size="small" color="primary" onClick={openDialog}>
+              <PersonOutlineOutlinedIcon />
+            </Fab>
+          </Tooltip>
         )}
       >
         {(closeDialog) => (

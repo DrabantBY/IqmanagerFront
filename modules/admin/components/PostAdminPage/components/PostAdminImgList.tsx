@@ -7,6 +7,7 @@ import { AdminDialog, ImageButton, ImageCell } from '@admin/ui';
 
 import Fab from '@mui/material/Fab';
 import Grid from '@mui/material/Grid';
+import Tooltip from '@mui/material/Tooltip';
 import DialogContent from '@mui/material/DialogContent';
 import CollectionsOutlinedIcon from '@mui/icons-material/CollectionsOutlined';
 
@@ -26,9 +27,11 @@ export const PostAdminImgList = memo(
       <AdminDialog
         title="Список изображений"
         openBtn={(openDialog) => (
-          <Fab size="small" color="primary" onClick={openDialog}>
-            <CollectionsOutlinedIcon />
-          </Fab>
+          <Tooltip title="фотогалерея" placement="left" arrow>
+            <Fab size="small" color="primary" onClick={openDialog}>
+              <CollectionsOutlinedIcon />
+            </Fab>
+          </Tooltip>
         )}
         actionBtn={<ImageButton multiple id={postId} change={action} />}
       >

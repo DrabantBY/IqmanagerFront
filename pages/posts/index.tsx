@@ -5,53 +5,58 @@ import type { BreadcrumbsType } from '@common/types';
 
 import Head from 'next/head';
 
-import {
-  DEFAULT_QUANTITY,
-  BANNERS_DICTIONARY,
-  DEFAULT_PAGE,
-} from '@common/const';
-import { Breadcrumbs } from '@common/ui';
+import { DEFAULT_QUANTITY, BANNERS_DICTIONARY } from '@common/const';
+import { Aside, Breadcrumbs, CategoryList } from '@common/ui';
 import { useResizeObserver } from '@common/hooks';
 import { CategoryBanner } from '@categories/components';
 
-import {
-  PostsFilter,
-  PostsList,
-  Pagination,
-  Sorting,
-  HeadTags,
-} from '@posts/components';
+import { PostsFilter, PostsList, Pagination, Sorting } from '@posts/components';
 
 import { PostsService } from '@posts/services';
 
 import styles from './page.module.scss';
+import { PostsFilterMobile } from '@posts/components/PostsFilterMobile';
 
 type PostsPagePropsType = {
   query: Record<string, string | string[] | undefined>;
-  list: PostsType.List;
+  posts: PostsType.Item[];
+  total: number;
   breadcrumbs: BreadcrumbsType.Data;
   currentCategory: CategoriesType.Data;
+  parentCategory: CategoriesType.Data;
+  subCategories: CategoriesType.Data[];
 };
 
 export const getServerSideProps = (async ({ query }) => {
-  const [list, breadcrumbs, { currentCategory }] =
-    await PostsService.loadPostsPageData(query as PostsType.QueryParams);
+  const [
+    { posts, totalCount },
+    breadcrumbs,
+    { currentCategory: parentCategory, subCategories },
+  ] = await PostsService.loadPostsPageData(
+    query as PostsType.QueryParams & { idParent: string },
+  );
 
   return {
     props: {
       query,
-      list,
+      posts,
       breadcrumbs,
-      currentCategory,
+      total: totalCount,
+      currentCategory: subCategories.find(({ id }) => id === Number(query.id))!,
+      parentCategory,
+      subCategories,
     },
   };
 }) satisfies GetServerSideProps<PostsPagePropsType>;
 
 const PostsPage = ({
   query,
-  list,
+  posts,
+  total,
   breadcrumbs,
   currentCategory,
+  parentCategory,
+  subCategories,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const isMobile = useResizeObserver();
 
@@ -68,12 +73,6 @@ const PostsPage = ({
             `список объявлений категории ${currentCategory.categoryNames}`
           }
         />
-
-        <HeadTags
-          id={query.id as string}
-          page={Number(query.p) || DEFAULT_PAGE}
-          size={list.totalCount}
-        />
       </Head>
 
       <section>
@@ -84,17 +83,33 @@ const PostsPage = ({
         </div>
       </section>
 
-      {list.posts.length > 0 ? (
+      {posts.length === 0 ? (
+        <section>
+          <div className="__container">
+            <CategoryBanner data={BANNERS_DICTIONARY.nodata} />
+          </div>
+        </section>
+      ) : (
         <section>
           <div className={`${styles.postsShell} __container`}>
             <h2 className={styles.postsMobileTitle}>
               {breadcrumbs.links.at(-1)?.label}
             </h2>
 
-            <PostsFilter
-              initialValues={query as PostsType.QueryParams}
-              mobile={isMobile}
-            />
+            {isMobile ? (
+              <PostsFilterMobile
+                initialValues={query as PostsType.QueryParams}
+              />
+            ) : (
+              <Aside title="Фильтры">
+                <CategoryList
+                  list={subCategories}
+                  activeId={currentCategory.id}
+                  title={parentCategory.categoryNames}
+                />
+                <PostsFilter initialValues={query as PostsType.QueryParams} />
+              </Aside>
+            )}
 
             <div className={styles.postsHeader}>
               <Breadcrumbs
@@ -107,18 +122,13 @@ const PostsPage = ({
               <Sorting pathname="/posts" query={query} mobile={isMobile} />
             </div>
 
-            <PostsList list={list} />
+            <PostsList posts={posts} />
+
             <Pagination
-              length={Math.ceil(list.totalCount / DEFAULT_QUANTITY)}
+              length={Math.ceil(total / DEFAULT_QUANTITY)}
               query={query}
               pathname="/posts"
             />
-          </div>
-        </section>
-      ) : (
-        <section>
-          <div className="__container">
-            <CategoryBanner data={BANNERS_DICTIONARY.nodata} />
           </div>
         </section>
       )}

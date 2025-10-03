@@ -12,3 +12,5 @@ export * from './Calendar';
 export * from './ApplicationBtn';
 export * from './OrderBtn';
 export * from './SearchLocation';
+export * from './CategoryList';
+export * from './Aside';

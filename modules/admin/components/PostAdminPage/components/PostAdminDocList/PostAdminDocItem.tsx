@@ -5,6 +5,7 @@ import { memo } from 'react';
 import { API } from '@common/const';
 
 import Paper from '@mui/material/Paper';
+import Tooltip from '@mui/material/Tooltip';
 import ListItem from '@mui/material/ListItem';
 import IconButton from '@mui/material/IconButton';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -27,17 +28,21 @@ export const PostAdminDocItem = memo(
         component={Paper}
         sx={{ mb: 2 }}
         secondaryAction={
-          <IconButton onClick={() => remove(postId, docId)}>
-            <DeleteIcon />
-          </IconButton>
+          <Tooltip title="удалить документ" placement="bottom" arrow>
+            <IconButton onClick={() => remove(postId, docId)}>
+              <DeleteIcon />
+            </IconButton>
+          </Tooltip>
         }
       >
-        <ListItemButton component={Link} href={API.ADMIN.DOCS(path)} download>
-          <ListItemIcon>
-            <DownloadIcon />
-          </ListItemIcon>
-          <ListItemText primary={path} />
-        </ListItemButton>
+        <Tooltip title="скачать документ" placement="bottom" arrow>
+          <ListItemButton component={Link} href={API.ADMIN.DOCS(path)} download>
+            <ListItemIcon>
+              <DownloadIcon />
+            </ListItemIcon>
+            <ListItemText primary={path} />
+          </ListItemButton>
+        </Tooltip>
       </ListItem>
     );
   },

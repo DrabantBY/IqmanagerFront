@@ -4,6 +4,7 @@ import { POST_STATUS_LIST, POST_STATUS_ENUM } from '../const';
 
 import Fab from '@mui/material/Fab';
 import Menu from '@mui/material/Menu';
+import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
 import FactCheckOutlinedIcon from '@mui/icons-material/FactCheckOutlined';
 
@@ -19,13 +20,15 @@ export const PostAdminStatusMenu = memo(
 
     return (
       <div>
-        <Fab
-          size="small"
-          color="primary"
-          onClick={(e) => setAnchorEl(e.currentTarget)}
-        >
-          <FactCheckOutlinedIcon />
-        </Fab>
+        <Tooltip title="выбор статуса" placement="left" arrow>
+          <Fab
+            size="small"
+            color="primary"
+            onClick={(e) => setAnchorEl(e.currentTarget)}
+          >
+            <FactCheckOutlinedIcon />
+          </Fab>
+        </Tooltip>
         <Menu
           anchorEl={anchorEl}
           open={!!anchorEl}

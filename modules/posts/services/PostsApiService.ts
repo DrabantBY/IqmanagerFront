@@ -12,7 +12,7 @@ import { ApiService } from '@common/services';
 
 export class PostsApiService {
   static async fetchList(
-    queries: PostsType.QueryParams,
+    queries: PostsType.QueryParams & { idParent?: string },
   ): Promise<PostsType.List> {
     const params = { ...queries };
 
@@ -21,6 +21,7 @@ export class PostsApiService {
     params.c ??= COUNTRY;
     params.r ??= REGION;
     params.city ??= CITY;
+    delete params.idParent;
 
     const response = await ApiService.get(API.CLIENT.POSTS.LIST(), { params });
 

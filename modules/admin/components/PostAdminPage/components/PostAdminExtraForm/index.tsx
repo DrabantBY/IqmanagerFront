@@ -7,6 +7,7 @@ import { type FormEvent, memo } from 'react';
 import { AdminDialog } from '@admin/ui';
 
 import Fab from '@mui/material/Fab';
+import Tooltip from '@mui/material/Tooltip';
 import DialogContent from '@mui/material/DialogContent';
 import CurrencyExchangeOutlinedIcon from '@mui/icons-material/CurrencyExchangeOutlined';
 
@@ -37,9 +38,11 @@ export const PostAdminExtraForm = memo(
       <AdminDialog
         title="Cписок тарифов"
         openBtn={(openDialog) => (
-          <Fab size="small" color="secondary" onClick={openDialog}>
-            <CurrencyExchangeOutlinedIcon />
-          </Fab>
+          <Tooltip title="cписок тарифов" placement="left" arrow>
+            <Fab size="small" color="secondary" onClick={openDialog}>
+              <CurrencyExchangeOutlinedIcon />
+            </Fab>
+          </Tooltip>
         )}
       >
         {(_) => (

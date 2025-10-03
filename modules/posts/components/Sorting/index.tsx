@@ -50,6 +50,7 @@ export const Sorting = ({
                       order: query.order === orderAsc ? orderDesc : orderAsc,
                     },
                   }}
+                  scroll={false}
                 >
                   {label}
                   {query.order === orderAsc ? <ArrowDownSvg /> : <ArrowUpSvg />}
@@ -74,6 +75,7 @@ export const Sorting = ({
                 order: query.order === orderAsc ? orderDesc : orderAsc,
               },
             }}
+            scroll={false}
           >
             {label}
             {query.order === orderAsc ? <ArrowDownSvg /> : <ArrowUpSvg />}

@@ -1,0 +1,15 @@
+.category,
+.categoryActive {
+  & > a {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.category:hover {
+  color: var(--clr-violet);
+}
+
+.categoryActive {
+  color: var(--clr-blue-op);
+}

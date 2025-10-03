@@ -30,7 +30,7 @@ export const Breadcrumbs = ({
 
           return (
             <li key={index}>
-              <Link href={link}>
+              <Link href={link} scroll={false}>
                 {index === routes.length - 1 ? label : `${label} /`}
               </Link>
             </li>

@@ -6,6 +6,7 @@ import { useOutsideClick } from '@common/hooks';
 import { CategoryItem } from '../CategoryItem';
 
 import ArrowDownIcon from 'public/assets/svg/arrow-down.svg';
+import ArrowUpIcon from 'public/assets/svg/arrow-up.svg';
 
 import styles from './styles.module.scss';
 
@@ -29,6 +30,10 @@ export const CategoryBtn = memo(
             isActive={category.id === activeId}
           />
         ))}
+        <button className={styles.categoryBtn} type="button">
+          Скрыть <ArrowUpIcon />
+        </button>
+        <hr />
       </>
     ) : (
       <>

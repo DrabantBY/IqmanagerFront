@@ -13,14 +13,21 @@ type CategoryListProps = {
   list: CategoriesType.Data[];
   activeId?: number | string;
   hasPopular?: boolean;
+  size?: number;
 };
 
 export const CategoryList = memo(
-  ({ list, activeId, hasPopular = false, title }: CategoryListProps) => {
+  ({
+    list,
+    activeId,
+    hasPopular = false,
+    title,
+    size = list.length,
+  }: CategoryListProps) => {
     return (
       <>
         {!title ? null : (
-          <h3 className={styles.categoryTitle}> категории раздела "{title}"</h3>
+          <h3 className={styles.categoryTitle}> Категории раздела "{title}"</h3>
         )}
         <ul className={styles.categoryList}>
           <hr />
@@ -33,7 +40,7 @@ export const CategoryList = memo(
             />
           ) : null}
 
-          {list.slice(0, 5).map((item) => (
+          {list.slice(0, size).map((item) => (
             <CategoryItem
               key={item.id}
               category={item}
@@ -41,7 +48,7 @@ export const CategoryList = memo(
             />
           ))}
 
-          <CategoryBtn categories={list.slice(5)} activeId={activeId} />
+          <CategoryBtn categories={list.slice(size)} activeId={activeId} />
         </ul>
       </>
     );

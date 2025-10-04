@@ -25,7 +25,7 @@ export const CategoryItem = memo(
     return (
       <>
         <li className={className}>
-          <Link href={href} scroll={false}>
+          <Link href={href} scroll={false} onClick={(e) => e.stopPropagation()}>
             {category.categoryNames}
           </Link>
         </li>

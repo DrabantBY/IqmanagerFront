@@ -10,12 +10,17 @@ import { Aside, Breadcrumbs, CategoryList } from '@common/ui';
 import { useResizeObserver } from '@common/hooks';
 import { CategoryBanner } from '@categories/components';
 
-import { PostsFilter, PostsList, Pagination, Sorting } from '@posts/components';
+import {
+  PostsFilter,
+  PostsList,
+  Pagination,
+  Sorting,
+  PostsFilterMobile,
+} from '@posts/components';
 
 import { PostsService } from '@posts/services';
 
 import styles from './page.module.scss';
-import { PostsFilterMobile } from '@posts/components/PostsFilterMobile';
 
 type PostsPagePropsType = {
   query: Record<string, string | string[] | undefined>;
@@ -106,6 +111,7 @@ const PostsPage = ({
                   list={subCategories}
                   activeId={currentCategory.id}
                   title={parentCategory.categoryNames}
+                  size={5}
                 />
                 <PostsFilter initialValues={query as PostsType.QueryParams} />
               </Aside>

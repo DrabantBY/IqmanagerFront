@@ -1,4 +1,5 @@
 export * from './PostsFilter';
+export * from './PostsFilterMobile';
 export * from './PostsList';
 export * from './Pagination';
 export * from './PostsItem';

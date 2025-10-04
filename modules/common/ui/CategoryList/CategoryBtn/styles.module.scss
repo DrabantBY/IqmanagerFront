@@ -4,6 +4,11 @@
   align-items: center;
   gap: 12px;
 
+  & > svg {
+    width: 12px;
+    height: 10px;
+  }
+
   &:hover {
     color: var(--clr-violet);
   }

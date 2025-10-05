@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import type { CategoriesType } from '@categories/types';
 
 import { memo } from 'react';
@@ -9,15 +11,17 @@ import { CategoryPopNow } from './CategoryPopNow';
 import styles from './styles.module.scss';
 
 type CategoryListProps = {
-  title?: string;
-  list: CategoriesType.Data[];
-  activeId?: number | string;
-  hasPopular?: boolean;
+  children?: ReactNode;
   size?: number;
+  title?: string;
+  hasPopular?: boolean;
+  activeId?: number | string;
+  list: CategoriesType.Data[];
 };
 
 export const CategoryList = memo(
   ({
+    children,
     list,
     activeId,
     hasPopular = false,
@@ -47,7 +51,7 @@ export const CategoryList = memo(
               isActive={activeId === item.id}
             />
           ))}
-
+          {children}
           <CategoryBtn categories={list.slice(size)} activeId={activeId} />
         </ul>
       </>

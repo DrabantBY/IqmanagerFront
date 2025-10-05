@@ -17,6 +17,7 @@ type CategoryListProps = {
   hasPopular?: boolean;
   activeId?: number | string;
   list: CategoriesType.Data[];
+  path?: string;
 };
 
 export const CategoryList = memo(
@@ -27,6 +28,7 @@ export const CategoryList = memo(
     hasPopular = false,
     title,
     size = list.length,
+    path = '',
   }: CategoryListProps) => {
     return (
       <>
@@ -49,6 +51,7 @@ export const CategoryList = memo(
               key={item.id}
               category={item}
               isActive={activeId === item.id}
+              path={path}
             />
           ))}
           {children}

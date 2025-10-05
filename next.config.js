@@ -26,9 +26,15 @@ module.exports = withMDX({
         protocol: 'https',
         hostname: 'img.youtube.com',
       },
+
       {
         protocol: 'http',
         hostname: 'localhost',
+      },
+
+      {
+        protocol: 'http',
+        hostname: '95.163.228.198',
       },
     ],
   },

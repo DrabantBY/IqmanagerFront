@@ -21,7 +21,7 @@ export const CategoryItem = memo(
           pathname: '/posts',
           query: { idParent: category.idParent, id: category.id },
         }
-      : `/categories/${path?.replace(/\d+$|^$/, `${category.id}`)}`;
+      : `/categories${path?.replace(/\/\d+$|^$/, `/${category.id}`)}`;
 
     return (
       <>

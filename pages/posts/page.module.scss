@@ -4,7 +4,6 @@
   display: grid;
   grid-template-columns: auto 1fr;
   column-gap: 10px;
-  grid-auto-flow: dense;
 }
 
 .postsMobileTitle {
@@ -24,7 +23,6 @@
 .postsHeader {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 12px;
   margin-block-end: 28px;
 
@@ -34,5 +32,13 @@
     margin-block-end: 20px;
     justify-content: space-between;
     align-self: flex-start;
+  }
+}
+
+.postsBody {
+  grid-column: 1/-1;
+
+  @media screen and (min-width: vars.$md) {
+    grid-column: initial;
   }
 }

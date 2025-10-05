@@ -1,10 +1,7 @@
 .menuOpenBtn {
+  flex-grow: 1;
   display: flex;
   align-items: center;
-  justify-content: center;
-  grid-row: 2 / 3;
-  align-self: flex-start;
-  margin-block-start: 5px;
   color: var(--clr-blue);
 
   &:hover {

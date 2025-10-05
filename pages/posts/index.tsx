@@ -101,11 +101,7 @@ const PostsPage = ({
               {breadcrumbs.links.at(-1)?.label}
             </h2>
 
-            {isMobile ? (
-              <PostsFilterMobile
-                initialValues={query as PostsType.QueryParams}
-              />
-            ) : (
+            {isMobile ? null : (
               <Aside title="Фильтры">
                 <CategoryList
                   list={subCategories}
@@ -117,24 +113,30 @@ const PostsPage = ({
               </Aside>
             )}
 
-            <div className={styles.postsHeader}>
-              <Breadcrumbs
-                links={[
-                  { label: 'Все категории', href: '' },
-                  ...breadcrumbs.links,
-                ]}
-                mobile={isMobile}
+            <div className={styles.postsBody}>
+              <div className={styles.postsHeader}>
+                {isMobile ? (
+                  <PostsFilterMobile
+                    initialValues={query as PostsType.QueryParams}
+                  />
+                ) : null}
+
+                <Breadcrumbs
+                  links={[
+                    { label: 'Все категории', href: '' },
+                    ...breadcrumbs.links,
+                  ]}
+                  mobile={isMobile}
+                />
+                <Sorting pathname="/posts" query={query} mobile={isMobile} />
+              </div>
+              <PostsList posts={posts} />
+              <Pagination
+                length={Math.ceil(total / DEFAULT_QUANTITY)}
+                query={query}
+                pathname="/posts"
               />
-              <Sorting pathname="/posts" query={query} mobile={isMobile} />
             </div>
-
-            <PostsList posts={posts} />
-
-            <Pagination
-              length={Math.ceil(total / DEFAULT_QUANTITY)}
-              query={query}
-              pathname="/posts"
-            />
           </div>
         </section>
       )}

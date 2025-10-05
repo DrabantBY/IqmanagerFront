@@ -18,7 +18,7 @@ export const usePostFilters = () => {
     } as PostsType.QueryParams & { date?: string };
 
     params.startDate = `${Number(params.date) + Number(params.startDate) * MILLISECONDS_MINUTE}`;
-    params.endDate = `${Number(params.date) + Number(params.endDate) * MILLISECONDS_MINUTE - MILLISECONDS_MINUTE}`;
+    params.endDate = `${Number(params.date) + Number(params.endDate) * MILLISECONDS_MINUTE}`;
 
     delete params.date;
     delete params.p;

@@ -44,11 +44,7 @@ export const SideMenuShell = ({
         >
           <div className={styles.menuDialogTitle}>
             <h2>{title}</h2>
-            <button
-              className={styles.menuDialogClose}
-              type="button"
-              onClick={closeMenu}
-            >
+            <button type="button" onClick={closeMenu}>
               <CloseSvg />
             </button>
           </div>

@@ -29,17 +29,6 @@ export const PostsFilter = ({ initialValues, onClick }: PostsFilterProps) => {
       className={styles.filterForm}
       onSubmit={(e) => submitForm(e, initialValues)}
     >
-      <InputField type="hidden" name="id" defaultValue={initialValues.id} />
-      <InputField
-        type="search"
-        inputMode="search"
-        name="search"
-        placeholder="Найти"
-        defaultValue={initialValues.search ?? ''}
-      />
-
-      <hr />
-
       <SearchLocation
         country={initialValues.c ?? COUNTRY}
         region={initialValues.r ?? REGION}

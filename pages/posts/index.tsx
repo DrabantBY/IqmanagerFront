@@ -10,12 +10,18 @@ import { Aside, Breadcrumbs, CategoryList } from '@common/ui';
 import { useResizeObserver } from '@common/hooks';
 import { CategoryBanner } from '@categories/components';
 
-import { PostsFilter, PostsList, Pagination, Sorting } from '@posts/components';
+import {
+  PostsFilter,
+  PostsList,
+  Pagination,
+  Sorting,
+  PostsFilterMobile,
+  SearchPost,
+} from '@posts/components';
 
 import { PostsService } from '@posts/services';
 
 import styles from './page.module.scss';
-import { PostsFilterMobile } from '@posts/components/PostsFilterMobile';
 
 type PostsPagePropsType = {
   query: Record<string, string | string[] | undefined>;
@@ -32,9 +38,7 @@ export const getServerSideProps = (async ({ query }) => {
     { posts, totalCount },
     breadcrumbs,
     { currentCategory: parentCategory, subCategories },
-  ] = await PostsService.loadPostsPageData(
-    query as PostsType.QueryParams & { idParent: string },
-  );
+  ] = await PostsService.loadPostsPageData(query as PostsType.QueryParams);
 
   return {
     props: {
@@ -79,39 +83,41 @@ const PostsPage = ({
         <div className="__container">
           {BANNERS_DICTIONARY[currentCategory.id] ? (
             <CategoryBanner data={BANNERS_DICTIONARY[currentCategory.id]} />
-          ) : null}
+          ) : (
+            <CategoryBanner data={BANNERS_DICTIONARY.nodata} />
+          )}
         </div>
       </section>
 
-      {posts.length === 0 ? (
-        <section>
-          <div className="__container">
-            <CategoryBanner data={BANNERS_DICTIONARY.nodata} />
-          </div>
-        </section>
-      ) : (
-        <section>
-          <div className={`${styles.postsShell} __container`}>
-            <h2 className={styles.postsMobileTitle}>
-              {breadcrumbs.links.at(-1)?.label}
-            </h2>
+      <section>
+        <div className={`${styles.postsShell} __container`}>
+          <h2 className={styles.postsMobileTitle}>
+            {breadcrumbs.links.at(-1)?.label}
+          </h2>
 
-            {isMobile ? (
-              <PostsFilterMobile
-                initialValues={query as PostsType.QueryParams}
+          {isMobile ? null : (
+            <Aside title="Фильтры">
+              <SearchPost initialValues={query as PostsType.QueryParams} />
+
+              <CategoryList
+                list={subCategories}
+                activeId={currentCategory.id}
+                title={parentCategory.categoryNames}
+                size={5}
+                path={breadcrumbs.path}
               />
-            ) : (
-              <Aside title="Фильтры">
-                <CategoryList
-                  list={subCategories}
-                  activeId={currentCategory.id}
-                  title={parentCategory.categoryNames}
-                />
-                <PostsFilter initialValues={query as PostsType.QueryParams} />
-              </Aside>
-            )}
+              <PostsFilter initialValues={query as PostsType.QueryParams} />
+            </Aside>
+          )}
 
+          <div className={styles.postsBody}>
             <div className={styles.postsHeader}>
+              {isMobile ? (
+                <PostsFilterMobile
+                  initialValues={query as PostsType.QueryParams}
+                />
+              ) : null}
+
               <Breadcrumbs
                 links={[
                   { label: 'Все категории', href: '' },
@@ -121,17 +127,18 @@ const PostsPage = ({
               />
               <Sorting pathname="/posts" query={query} mobile={isMobile} />
             </div>
-
             <PostsList posts={posts} />
 
-            <Pagination
-              length={Math.ceil(total / DEFAULT_QUANTITY)}
-              query={query}
-              pathname="/posts"
-            />
+            {total ? (
+              <Pagination
+                length={Math.ceil(total / DEFAULT_QUANTITY)}
+                query={query}
+                pathname="/posts"
+              />
+            ) : null}
           </div>
-        </section>
-      )}
+        </div>
+      </section>
     </>
   );
 };

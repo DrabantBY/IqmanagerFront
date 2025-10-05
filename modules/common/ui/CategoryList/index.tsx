@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import type { CategoriesType } from '@categories/types';
 
 import { memo } from 'react';
@@ -9,18 +11,29 @@ import { CategoryPopNow } from './CategoryPopNow';
 import styles from './styles.module.scss';
 
 type CategoryListProps = {
+  children?: ReactNode;
+  size?: number;
   title?: string;
-  list: CategoriesType.Data[];
-  activeId?: number | string;
   hasPopular?: boolean;
+  activeId?: number | string;
+  list: CategoriesType.Data[];
+  path?: string;
 };
 
 export const CategoryList = memo(
-  ({ list, activeId, hasPopular = false, title }: CategoryListProps) => {
+  ({
+    children,
+    list,
+    activeId,
+    hasPopular = false,
+    title,
+    size = list.length,
+    path = '',
+  }: CategoryListProps) => {
     return (
       <>
         {!title ? null : (
-          <h3 className={styles.categoryTitle}> категории раздела "{title}"</h3>
+          <h3 className={styles.categoryTitle}> Категории раздела "{title}"</h3>
         )}
         <ul className={styles.categoryList}>
           <hr />
@@ -33,15 +46,16 @@ export const CategoryList = memo(
             />
           ) : null}
 
-          {list.slice(0, 5).map((item) => (
+          {list.slice(0, size).map((item) => (
             <CategoryItem
               key={item.id}
               category={item}
               isActive={activeId === item.id}
+              path={path}
             />
           ))}
-
-          <CategoryBtn categories={list.slice(5)} activeId={activeId} />
+          {children}
+          <CategoryBtn categories={list.slice(size)} activeId={activeId} />
         </ul>
       </>
     );

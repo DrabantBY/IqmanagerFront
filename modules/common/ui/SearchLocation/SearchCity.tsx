@@ -25,7 +25,6 @@ export const SearchCity = memo(
       handleOnClick,
     } = useSearchCity<HTMLUListElement>(value, regionId);
 
-    console.log('city');
     return (
       <>
         <label className={styles.searchLabel}>

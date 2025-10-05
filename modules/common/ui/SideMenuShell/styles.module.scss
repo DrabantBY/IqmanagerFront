@@ -23,24 +23,30 @@
 }
 
 .menuDialogContent {
+  min-inline-size: 300px;
   block-size: 100%;
   padding-block: 30px;
   padding-inline-start: 20px;
   padding-inline-end: 30px;
   overflow-y: auto;
+
+  hr {
+    margin-block: 10px;
+    border: 0;
+    border-top: 1px solid;
+    color: var(--clr-blue-op);
+  }
 }
 
 .menuDialogTitle {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-block-end: 40px;
+  margin-block-end: 30px;
   font-size: 20px;
   font-weight: 700;
-}
 
-.menuDialogClose {
-  &:hover {
+  & > button[type='button']:hover {
     color: var(--clr-violet);
   }
 }

@@ -1,10 +1,8 @@
 import type { CategoriesType } from '@categories/types';
 
-import { Fragment } from 'react';
-
 import Link from 'next/link';
 
-import { SideMenuShell } from '@common/ui';
+import { SideMenuShell, CategoryList } from '@common/ui';
 
 import MenuSvg from 'public/assets/svg/menu.svg';
 
@@ -27,30 +25,25 @@ export const MobileMenu = ({ handler, menu }: MobileMenuPropsType) => {
     >
       {(closeMenu) => (
         <>
-          <nav>
-            <ul className={styles.menuList}>
-              <li onClick={closeMenu}>
-                <Link href="/categories">Популярно сейчас</Link>
+          <nav onClick={closeMenu}>
+            <CategoryList list={menu} hasPopular activeId="0">
+              <li>
+                <Link className={styles.menuItem} href="/about" scroll={false}>
+                  О нас
+                </Link>
               </li>
               <hr />
-              {menu.map(({ id, categoryNames }) => (
-                <Fragment key={id}>
-                  <li onClick={closeMenu}>
-                    <Link href={`/categories/${id}`}>{categoryNames}</Link>
-                  </li>
-                  <hr />
-                </Fragment>
-              ))}
-
-              <li onClick={closeMenu}>
-                <Link href="/about">О нас</Link>
+              <li>
+                <Link
+                  className={styles.menuItem}
+                  href="/contacts"
+                  scroll={false}
+                >
+                  Контакты
+                </Link>
               </li>
-
               <hr />
-              <li onClick={closeMenu}>
-                <Link href="/contacts">Контакты</Link>
-              </li>
-            </ul>
+            </CategoryList>
           </nav>
 
           <button

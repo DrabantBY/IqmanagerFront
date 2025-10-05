@@ -25,6 +25,7 @@ export namespace PostsType {
 
   type QueryParams = {
     id: string;
+    idParent?: string;
     c: string;
     r: string;
     city: string;

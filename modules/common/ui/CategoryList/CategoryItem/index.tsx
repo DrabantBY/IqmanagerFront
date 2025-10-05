@@ -9,10 +9,11 @@ import styles from './styles.module.scss';
 type CategoryItemProps = {
   category: CategoriesType.Data;
   isActive: boolean;
+  path?: string;
 };
 
 export const CategoryItem = memo(
-  ({ category, isActive }: CategoryItemProps) => {
+  ({ category, isActive, path = '' }: CategoryItemProps) => {
     const className = isActive ? styles.categoryActive : styles.category;
 
     const href = category.itsEnd
@@ -20,7 +21,7 @@ export const CategoryItem = memo(
           pathname: '/posts',
           query: { idParent: category.idParent, id: category.id },
         }
-      : `/categories/${category.id}`;
+      : `/categories${path?.replace(/\/\d+$|^$/, `/${category.id}`)}`;
 
     return (
       <>

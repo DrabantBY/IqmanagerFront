@@ -4,7 +4,7 @@ import { SideMenuShell } from '@common/ui';
 import FilterSvg from 'public/assets/svg/filter.svg';
 
 import styles from './styles.module.scss';
-import { PostsFilter } from '@posts/components';
+import { PostsFilter, SearchPost } from '@posts/components';
 
 type PostsFilterMobileProps = {
   initialValues: PostsType.QueryParams;
@@ -23,7 +23,10 @@ export const PostsFilterMobile = ({
       )}
     >
       {(closeMenu) => (
-        <PostsFilter initialValues={initialValues} onClick={closeMenu} />
+        <>
+          <SearchPost initialValues={initialValues} />
+          <PostsFilter initialValues={initialValues} onClick={closeMenu} />
+        </>
       )}
     </SideMenuShell>
   );

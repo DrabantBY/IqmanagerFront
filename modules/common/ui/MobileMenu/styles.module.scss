@@ -7,24 +7,12 @@
   }
 }
 
-.menuList {
-  min-inline-size: 200px;
-  font-size: 15px;
-  font-weight: 500;
+.menuItem {
+  display: flex;
+  align-items: center;
 
-  li > a {
-    display: block;
-
-    &:hover {
-      color: var(--clr-violet);
-    }
-  }
-
-  hr {
-    margin-block: 12px;
-    border: 0;
-    border-top: 1px solid;
-    color: var(--clr-blue-op);
+  &:hover {
+    color: var(--clr-violet);
   }
 }
 

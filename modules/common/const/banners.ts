@@ -230,5 +230,6 @@ export const BANNERS_DICTIONARY = {
       actionType: 'REQUEST',
       actionLabel: 'оставить заявку',
     },
+    PERFORMER_BANNER,
   ],
 };

@@ -16,6 +16,7 @@ import {
   Pagination,
   Sorting,
   PostsFilterMobile,
+  SearchPost,
 } from '@posts/components';
 
 import { PostsService } from '@posts/services';
@@ -37,9 +38,7 @@ export const getServerSideProps = (async ({ query }) => {
     { posts, totalCount },
     breadcrumbs,
     { currentCategory: parentCategory, subCategories },
-  ] = await PostsService.loadPostsPageData(
-    query as PostsType.QueryParams & { idParent: string },
-  );
+  ] = await PostsService.loadPostsPageData(query as PostsType.QueryParams);
 
   return {
     props: {
@@ -98,6 +97,8 @@ const PostsPage = ({
 
           {isMobile ? null : (
             <Aside title="Фильтры">
+              <SearchPost initialValues={query as PostsType.QueryParams} />
+
               <CategoryList
                 list={subCategories}
                 activeId={currentCategory.id}

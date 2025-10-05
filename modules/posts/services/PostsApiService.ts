@@ -12,7 +12,7 @@ import { ApiService } from '@common/services';
 
 export class PostsApiService {
   static async fetchList(
-    queries: PostsType.QueryParams & { idParent?: string },
+    queries: PostsType.QueryParams,
   ): Promise<PostsType.List> {
     const params = { ...queries };
 

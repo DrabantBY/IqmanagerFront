@@ -30,7 +30,6 @@
       "@about/*": ["./modules/about/*"],
       "@tbank/*": ["./modules/tbank/*"],
       "@cart/*": ["./modules/cart/*"],
-      "@scripts/*": ["./modules/scripts/*"],
       "@googlemaps/*": ["./modules/googlemaps/*"]
     }
   },

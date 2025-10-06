@@ -1,6 +1,7 @@
 import type { AppProps } from 'next/app';
 import type { ReactNode, JSX } from 'react';
 
+import dynamic from 'next/dynamic';
 import Head from 'next/head';
 
 import { useRouter } from 'next/router';
@@ -22,9 +23,6 @@ import { AdminLayout } from 'components/Layout/AdminLayout';
 
 import 'styles/global.css';
 import 'tailwindcss/tailwind.css';
-import dynamic from 'next/dynamic';
-import { MailRuMetric } from '@scripts/MailRuMetric';
-import { YandexMetric } from '@scripts/YandexMetric';
 
 const App = ({ Component, ...rest }: AppProps) => {
   const { store, props } = wrapper.useWrappedStore(rest);
@@ -83,8 +81,6 @@ const App = ({ Component, ...rest }: AppProps) => {
             type="image/x-icon"
           />
         </Head>
-        <MailRuMetric />
-        <YandexMetric />
 
         <ErrorBoundary FallbackComponent={<ErrorFallback />}>
           <Alert />

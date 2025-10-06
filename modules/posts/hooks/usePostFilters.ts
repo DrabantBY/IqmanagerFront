@@ -21,7 +21,7 @@ export const usePostFilters = () => {
     params.endDate = `${Number(params.date) + Number(params.endDate) * MILLISECONDS_MINUTE}`;
 
     delete params.date;
-    delete params.p;
+    delete params.page;
 
     for (const key in params) {
       if (params[key] === '') delete params[key];

@@ -45,14 +45,14 @@ export const SearchLocation = memo(
     return (
       <>
         <SearchCountry
-          name="c"
+          name="country"
           placeholder="Страна"
           value={country}
           changeId={setCountryId}
         />
 
         <SearchRegion
-          name="r"
+          name="region"
           placeholder="Регион"
           value={region}
           countryId={locationIds.countryId}

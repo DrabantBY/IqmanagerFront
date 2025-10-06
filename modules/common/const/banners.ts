@@ -71,8 +71,50 @@ export const BANNERS_DICTIONARY = {
 
   '107242': [
     {
-      text: 'Готовые решения для праздника без лишних забот. Не нужно искать артистов и придумывать сценарий — просто выберите шоу по интересам ребенка и забронируйте дату.',
+      tag: 'Хотите детский праздник, о котором говорят все?',
+      headers: [
+        {
+          title: 'ПРАЗДНИК ПОД КЛЮЧ',
+          subtitle: '+ оформление шариками в подарок!',
+        },
+      ],
+      text: 'Поможем организовать праздник мечты любого ребенка на любой бюджет!',
+      actionType: 'REQUEST',
+      actionLabel: 'оставить заявку',
+      bgImage: {
+        mobile: '/assets/category/bg_children_mobile.png',
+        desktop: '/assets/category/bg_children.png',
+      },
     },
+
+    {
+      tag: 'Организуем незабываемые праздники для вас',
+      headers: [
+        { title: '1000+', subtitle: 'детских праздников' },
+        { title: '15+ лет', subtitle: 'проводим праздники' },
+      ],
+      actionType: 'REQUEST',
+      actionLabel: 'оставить заявку',
+      bgImage: {
+        mobile: '/assets/category/bg_family_mobile.png',
+        desktop: '/assets/category/bg_family.png',
+      },
+    },
+
+    {
+      tag: 'Хотите праздник без суеты и забот?',
+      headers: [
+        { title: 'ПАМЯТКА-ЧЕКЛИСТ', subtitle: 'бесплатно и всегда под рукой' },
+      ],
+      text: 'Внутри — список всего, что нужно учесть, чтобы праздник стал мечтой для ребёнка.',
+      actionType: 'REQUEST',
+      actionLabel: 'получить',
+      bgImage: {
+        mobile: '/assets/category/bg_checklist_mobile.png',
+        desktop: '/assets/category/bg_checklist.png',
+      },
+    },
+
     PERFORMER_BANNER,
   ],
 

@@ -98,7 +98,7 @@ const NewAddresInputs = ({
                 value={type === 'ROUTE' ? item : addresses[0]}
                 onChange={() => null}
                 disabled={true}
-                className="w-full h-10 border p-2 bg-slate-50/80 rounded"
+                className="w-full h-10 border p-2 bg-slate-50/80 rounded ring-1 ring-iqDarkGradientColor"
               />
               <Button
                 title="Удалить"
@@ -111,9 +111,10 @@ const NewAddresInputs = ({
           {index === addresses.length && (
             <>
               <input
+                placeholder="Ваш адрес:"
                 value={newAddress}
                 onChange={(e) => setNewAddress(e.target.value)}
-                className="w-full h-10 border p-2 bg-iqBg rounded focus-within:outline-none focus-within:border-iqDarkGradientColor focus-within:ring-1 focus-within:ring-iqDarkGradientColor"
+                className="w-full h-10 border p-2 bg-iqBg rounded ring-1 ring-iqDarkGradientColor"
               />
               <Button
                 title="Добавить"

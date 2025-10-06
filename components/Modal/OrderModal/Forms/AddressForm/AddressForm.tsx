@@ -110,7 +110,6 @@ const AddressForm = () => {
           </div>
           {postData.conditions?.askForTheAddress && (
             <div className="w-full flex flex-col items-start">
-              <div className="text mb-3">Ваш адрес:</div>
               <NewAddresInputs
                 setAddresses={setAddresses}
                 addresses={addresses}

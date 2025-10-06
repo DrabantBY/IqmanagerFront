@@ -26,16 +26,15 @@ export namespace PostsType {
   type QueryParams = {
     id: string;
     idParent?: string;
-    c: string;
-    r: string;
+    country: string;
+    region: string;
     city: string;
-    p?: string;
-    q?: string;
-    s?: string;
+    page?: string;
+    quantity?: string;
+    search?: string;
     min?: string;
     max?: string;
     order?: string;
-    search?: string;
     startDate?: string;
     endDate?: string;
   };

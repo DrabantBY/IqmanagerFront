@@ -30,8 +30,8 @@ export const PostsFilter = ({ initialValues, onClick }: PostsFilterProps) => {
       onSubmit={(e) => submitForm(e, initialValues)}
     >
       <SearchLocation
-        country={initialValues.c ?? COUNTRY}
-        region={initialValues.r ?? REGION}
+        country={initialValues.country ?? COUNTRY}
+        region={initialValues.region ?? REGION}
         city={initialValues.city ?? CITY}
       />
 

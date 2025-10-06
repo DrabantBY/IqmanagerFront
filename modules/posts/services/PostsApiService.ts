@@ -16,10 +16,10 @@ export class PostsApiService {
   ): Promise<PostsType.List> {
     const params = { ...queries };
 
-    params.p ??= `${DEFAULT_PAGE}`;
-    params.q ??= `${DEFAULT_QUANTITY}`;
-    params.c ??= COUNTRY;
-    params.r ??= REGION;
+    params.page ??= `${DEFAULT_PAGE}`;
+    params.quantity ??= `${DEFAULT_QUANTITY}`;
+    params.country ??= COUNTRY;
+    params.region ??= REGION;
     params.city ??= CITY;
     delete params.idParent;
 

@@ -1,5 +1,7 @@
 import { AboutImage } from '@about/components';
 
+import { useBitrixForm } from '@about/hooks';
+
 import styles from './styles.module.scss';
 
 type AboutFormProps = {
@@ -15,6 +17,8 @@ export const AboutForm = ({
   srcImage,
   submitLabel,
 }: AboutFormProps) => {
+  const submitForm = useBitrixForm();
+
   return (
     <section id={id} className={styles.aboutFormShell}>
       <div className="__container">
@@ -22,13 +26,14 @@ export const AboutForm = ({
 
         <div className={styles.aboutFormContainer}>
           <h2 className="aboutPageTitle">{title}</h2>
-          <form className={styles.aboutFormBody}>
+          <form className={styles.aboutFormBody} onSubmit={submitForm}>
             <label className={styles.aboutFormField}>
               <input
                 type="text"
                 inputMode="text"
                 name="name"
                 placeholder="Имя"
+                required
               />
             </label>
 
@@ -38,6 +43,7 @@ export const AboutForm = ({
                 inputMode="email"
                 name="email"
                 placeholder="Email"
+                required
               />
             </label>
 
@@ -45,7 +51,7 @@ export const AboutForm = ({
               <input
                 type="text"
                 inputMode="text"
-                name="comment"
+                name="comments"
                 placeholder="Комментарий"
               />
             </label>

@@ -115,6 +115,11 @@ export const API = {
     STARS: () => `${API.CLIENT.BASE()}/api/stars`,
     BANNERS: () => `${API.CLIENT.BASE()}/api/getAllBanners`,
 
+    ABOUT: {
+      BITRIX: () =>
+        'https://iqmanager.bitrix24.ru/rest/13/y4gpfne9363o6bzz/crm.lead.add',
+    },
+
     LOCATION: {
       COUNTRY: (country: string) =>
         `${API.CLIENT.BASE()}/api/choiceCountry/${country}`,

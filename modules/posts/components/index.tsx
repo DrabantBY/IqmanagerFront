@@ -6,3 +6,4 @@ export * from './PostsItem';
 export * from './Sorting';
 export * from './HeadTags';
 export * from './SearchPost';
+export * from './NoPosts';

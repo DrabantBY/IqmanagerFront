@@ -20,7 +20,10 @@ export const Pagination = ({
     <ul className={styles.paginationList}>
       <li className={styles.paginationItemArrow}>
         <Link
-          href={{ pathname, query: { ...query, p: Number(query.p ?? 1) - 1 } }}
+          href={{
+            pathname,
+            query: { ...query, page: Number(query.page ?? 1) - 1 },
+          }}
           scroll={false}
         >
           <ArrowPrev />
@@ -29,13 +32,16 @@ export const Pagination = ({
       {Array.from({ length }, (_, i) => (
         <li
           className={
-            Number(query.p ?? '0') === i
+            Number(query.page ?? '0') === i
               ? styles.paginationItemActive
               : styles.paginationItem
           }
           key={i}
         >
-          <Link href={{ pathname, query: { ...query, p: i } }} scroll={false}>
+          <Link
+            href={{ pathname, query: { ...query, page: i } }}
+            scroll={false}
+          >
             {i + 1}
           </Link>
         </li>
@@ -45,7 +51,7 @@ export const Pagination = ({
         <Link
           href={{
             pathname,
-            query: { ...query, p: Number(query.p ?? 0) + 1 },
+            query: { ...query, page: Number(query.page ?? 0) + 1 },
           }}
           scroll={false}
         >

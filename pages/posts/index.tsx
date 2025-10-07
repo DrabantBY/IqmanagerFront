@@ -17,6 +17,7 @@ import {
   Sorting,
   PostsFilterMobile,
   SearchPost,
+  NoPosts,
 } from '@posts/components';
 
 import { PostsService } from '@posts/services';
@@ -127,7 +128,8 @@ const PostsPage = ({
               />
               <Sorting pathname="/posts" query={query} mobile={isMobile} />
             </div>
-            <PostsList posts={posts} />
+
+            {posts.length === 0 ? <NoPosts /> : <PostsList posts={posts} />}
 
             {total ? (
               <Pagination

@@ -55,7 +55,11 @@ export const CategoryList = memo(
             />
           ))}
           {children}
-          <CategoryBtn categories={list.slice(size)} activeId={activeId} />
+          <CategoryBtn
+            categories={list.slice(size)}
+            activeId={activeId}
+            path={path}
+          />
         </ul>
       </>
     );

@@ -1,6 +1,7 @@
 import type { FormEvent } from 'react';
 import type { AdminPostType } from '../types';
 import type { AdminTemplateType } from '@admin/types';
+import type { SelectChangeEvent } from '@mui/material/Select';
 
 import { useEffect, useState, useId, useCallback } from 'react';
 
@@ -18,6 +19,8 @@ export const usePostAdminEditState = (
   const [values, setValues] = useState<AdminPostType.Description | null>(null);
   const [activeId, setActiveId] = useState<number | string | null>(null);
   const [options, setOptions] = useState<AdminTemplateType.Data[]>([]);
+  const [currentTemplateId, setCurrentTemplateId] = useState<number>(0);
+  const [templates, setTemplates] = useState<AdminTemplateType.Data[][]>([]);
   const formId = useId();
   const { showAlertSuccess, showAlertError } = useShowAlert();
 
@@ -28,14 +31,29 @@ export const usePostAdminEditState = (
       PostAdminService.loadOne(activeId),
       TemplateAdminService.loadList(),
     ])
-      .then(([post, templates]) => {
+      .then(([post, options]) =>
+        TemplateAdminService.loadSublist(post.template).then((templates) => [
+          post,
+          options,
+          templates,
+        ]),
+      )
+      .then(([post, options, templates]) => {
         setValues(post);
-        setOptions(templates);
+        setOptions(options);
+        setCurrentTemplateId(post.template);
+        setTemplates(templates);
       })
       .catch(console.error);
   }, [activeId]);
 
   const fetchPostOnClick = useCallback(() => setActiveId(postId), [postId]);
+
+  const changeCurrentTemplateId = useCallback(async (e: SelectChangeEvent) => {
+    const newTemplates = await TemplateAdminService.loadSublist(e.target.value);
+    setCurrentTemplateId(Number(e.target.value));
+    setTemplates(newTemplates);
+  }, []);
 
   const submitForm = useCallback(
     async (e: FormEvent<HTMLFormElement>) => {
@@ -75,7 +93,10 @@ export const usePostAdminEditState = (
     values,
     formId,
     options,
+    currentTemplateId,
+    templates,
     submitForm,
     fetchPostOnClick,
+    changeCurrentTemplateId,
   };
 };

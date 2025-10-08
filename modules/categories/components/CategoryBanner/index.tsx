@@ -1,7 +1,7 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 
-import { ApplicationBtn } from '@common/ui';
+import { ProposalForm } from '@common/ui';
 import { useResizeObserver } from '@common/hooks';
 
 import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
@@ -17,7 +17,6 @@ type CategoryBannerProps = {
     tag: string;
     headers: { title: string; subtitle: string }[];
     text: string;
-    actionType: string;
     actionLabel: string;
     bgImage: { mobile: string; desktop: string };
   }>[];
@@ -41,10 +40,7 @@ export const CategoryBanner = ({ data }: CategoryBannerProps) => {
       }}
     >
       {data.map(
-        (
-          { tag, headers, text, actionType, actionLabel, bgImage },
-          index: number,
-        ) => (
+        ({ tag, headers, text, actionLabel, bgImage }, index: number) => (
           <SwiperSlide
             className={styles.bannerSlide}
             key={index}
@@ -65,12 +61,8 @@ export const CategoryBanner = ({ data }: CategoryBannerProps) => {
 
             {text ? <p className={styles.bannerSubtitle}>{text}</p> : null}
 
-            {actionType && actionLabel ? (
-              <ApplicationBtn
-                className={styles.bannerBtn}
-                type={actionType}
-                label={actionLabel}
-              />
+            {actionLabel ? (
+              <ProposalForm className={styles.bannerBtn} label={actionLabel} />
             ) : null}
           </SwiperSlide>
         ),

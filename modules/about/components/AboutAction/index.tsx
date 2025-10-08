@@ -1,21 +1,16 @@
 import Link from 'next/link';
 
+import { ProposalForm } from '@common/ui';
+
 import styles from './styles.module.scss';
-import { ApplicationBtn } from '@common/ui';
 
 type AboutActionProps = {
   title: string;
   label: string;
   link: string | null;
-  action: 'REGISTER' | 'REQUEST' | null;
 };
 
-export const AboutAction = ({
-  title,
-  label,
-  link,
-  action,
-}: AboutActionProps) => {
+export const AboutAction = ({ title, label, link }: AboutActionProps) => {
   return (
     <section>
       <div className="__container">
@@ -26,15 +21,9 @@ export const AboutAction = ({
             <Link className="aboutPageLink" href={link}>
               {label}
             </Link>
-          ) : null}
-
-          {action ? (
-            <ApplicationBtn
-              className="aboutPageLink"
-              type={action}
-              label={label}
-            />
-          ) : null}
+          ) : (
+            <ProposalForm className="aboutPageLink" label={label} />
+          )}
         </article>
       </div>
     </section>

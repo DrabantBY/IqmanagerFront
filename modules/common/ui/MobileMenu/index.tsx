@@ -2,18 +2,17 @@ import type { CategoriesType } from '@categories/types';
 
 import Link from 'next/link';
 
-import { SideMenuShell, CategoryList } from '@common/ui';
+import { SideMenuShell, CategoryList, ProposalForm } from '@common/ui';
 
 import MenuSvg from 'public/assets/svg/menu.svg';
 
 import styles from './styles.module.scss';
 
 type MobileMenuPropsType = {
-  handler: () => void;
   menu: CategoriesType.Data[];
 };
 
-export const MobileMenu = ({ handler, menu }: MobileMenuPropsType) => {
+export const MobileMenu = ({ menu }: MobileMenuPropsType) => {
   return (
     <SideMenuShell
       title="Меню"
@@ -46,16 +45,10 @@ export const MobileMenu = ({ handler, menu }: MobileMenuPropsType) => {
             </CategoryList>
           </nav>
 
-          <button
+          <ProposalForm
             className={styles.openRequestBtn}
-            type="button"
-            onClick={() => {
-              handler();
-              closeMenu();
-            }}
-          >
-            решите за меня :)
-          </button>
+            label="решите за меня :)"
+          />
         </>
       )}
     </SideMenuShell>

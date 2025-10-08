@@ -1,4 +1,4 @@
-import { ApplicationBtn } from '@common/ui';
+import { ProposalForm } from '@common/ui';
 
 import styles from './styles.module.scss';
 
@@ -11,11 +11,7 @@ export const NoPosts = () => {
         для бесплатной консультации.
       </p>
 
-      <ApplicationBtn
-        className={styles.bannerBtn}
-        type="REQUEST"
-        label="оставить заявку"
-      />
+      <ProposalForm className={styles.bannerBtn} label="оставить заявку" />
     </div>
   );
 };

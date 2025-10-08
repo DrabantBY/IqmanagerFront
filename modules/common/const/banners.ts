@@ -4,7 +4,6 @@ const PERFORMER_BANNER = {
     { title: 'ВЫ ИСПОЛНИТЕЛЬ?', subtitle: 'вместе сделаем праздники ярче!' },
   ],
   text: 'Жмите кнопку — обсудим детали. ',
-  actionType: 'REQUEST',
   actionLabel: 'оставить заявку',
   bgImage: {
     mobile: '/assets/category/bg_performer_mobile.png',
@@ -23,7 +22,6 @@ export const BANNERS_DICTIONARY = {
         },
       ],
       text: 'Поможем организовать праздник мечты любого ребенка на любой бюджет!',
-      actionType: 'REQUEST',
       actionLabel: 'оставить заявку',
       bgImage: {
         mobile: '/assets/category/bg_children_mobile.png',
@@ -37,7 +35,6 @@ export const BANNERS_DICTIONARY = {
         { title: '1000+', subtitle: 'детских праздников' },
         { title: '15+ лет', subtitle: 'проводим праздники' },
       ],
-      actionType: 'REQUEST',
       actionLabel: 'оставить заявку',
       bgImage: {
         mobile: '/assets/category/bg_family_mobile.png',
@@ -51,7 +48,6 @@ export const BANNERS_DICTIONARY = {
         { title: 'ПАМЯТКА-ЧЕКЛИСТ', subtitle: 'бесплатно и всегда под рукой' },
       ],
       text: 'Внутри — список всего, что нужно учесть, чтобы праздник стал мечтой для ребёнка.',
-      actionType: 'REQUEST',
       actionLabel: 'получить',
       bgImage: {
         mobile: '/assets/category/bg_checklist_mobile.png',
@@ -79,7 +75,6 @@ export const BANNERS_DICTIONARY = {
         },
       ],
       text: 'Поможем организовать праздник мечты любого ребенка на любой бюджет!',
-      actionType: 'REQUEST',
       actionLabel: 'оставить заявку',
       bgImage: {
         mobile: '/assets/category/bg_children_mobile.png',
@@ -93,7 +88,6 @@ export const BANNERS_DICTIONARY = {
         { title: '1000+', subtitle: 'детских праздников' },
         { title: '15+ лет', subtitle: 'проводим праздники' },
       ],
-      actionType: 'REQUEST',
       actionLabel: 'оставить заявку',
       bgImage: {
         mobile: '/assets/category/bg_family_mobile.png',
@@ -107,7 +101,6 @@ export const BANNERS_DICTIONARY = {
         { title: 'ПАМЯТКА-ЧЕКЛИСТ', subtitle: 'бесплатно и всегда под рукой' },
       ],
       text: 'Внутри — список всего, что нужно учесть, чтобы праздник стал мечтой для ребёнка.',
-      actionType: 'REQUEST',
       actionLabel: 'получить',
       bgImage: {
         mobile: '/assets/category/bg_checklist_mobile.png',
@@ -269,7 +262,6 @@ export const BANNERS_DICTIONARY = {
   nodata: [
     {
       text: 'Пока мы обновляем раздел и ищем новых звездных исполнителей, праздник может начаться уже сейчас. Оставьте заявку, и менеджер свяжется с вами для бесплатной консультации.',
-      actionType: 'REQUEST',
       actionLabel: 'оставить заявку',
     },
     PERFORMER_BANNER,

@@ -79,8 +79,8 @@ export const ProposalForm = memo(({ className, label }: ProposalFormProps) => {
               </div>
 
               <ConfirmCheckbox name="policy">
-                Ознакомлен(а) с
-                <Link href="/policy">Политикой конфиденциальности</Link>и даю
+                Ознакомлен(а) с{' '}
+                <Link href="/policy">Политикой конфиденциальности</Link> и даю
                 согласие на обработку моих персональных данных
               </ConfirmCheckbox>
 

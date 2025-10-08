@@ -42,10 +42,14 @@
   :global(.swiper-button-prev),
   :global(.swiper-button-next) {
     display: none;
-    color: var(--clr-white);
 
     svg {
       height: 18px;
+
+      path {
+        fill: none;
+        stroke: var(--clr-white);
+      }
     }
 
     &::after {

@@ -1,8 +1,11 @@
+@use 'styles/variables' as vars;
+
 .dialogShell {
-  position-anchor: --body;
-  position-area: center;
+  inset-inline: 50%;
+  inset-block: 50%;
+  transform: translate(-50%, -50%);
   min-inline-size: 350px;
-  max-inline-size: 480px;
+  max-inline-size: 100dvw;
   margin-inline: auto;
   padding-inline: 24px;
   padding-block: 24px;
@@ -12,6 +15,10 @@
   background-color: var(--clr-dark);
   border-radius: 20px;
   corner-shape: squircle;
+
+  @media screen and (min-width: vars.$md) {
+    min-inline-size: 450px;
+  }
 }
 
 .dialogTitle {

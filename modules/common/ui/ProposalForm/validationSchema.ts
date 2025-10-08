@@ -1,13 +1,8 @@
+import type { BitrixType } from '@common/types';
+
 import * as Yup from 'yup';
 
-type ApplicationFormValues = {
-  name: string;
-  phone: string;
-  comments: string;
-  policy: boolean;
-};
-
-export const initialValues: ApplicationFormValues = {
+export const initialValues: BitrixType.Body & { policy?: boolean } = {
   name: '',
   phone: '',
   comments: '',
@@ -16,7 +11,7 @@ export const initialValues: ApplicationFormValues = {
 
 export const validationSchema = Yup.object().shape({
   name: Yup.string()
-    .matches(/^\w{2,18}$/, 'имя должно содержать от 2 до 18 букв')
+    .matches(/^[^\W\d]{2,18}$/, 'имя должно содержать от 2 до 18 букв')
     .required('обязательно для заполнения'),
   phone: Yup.string()
     .matches(/^\d{11}$/, 'номер должен содержать 11 цифр')

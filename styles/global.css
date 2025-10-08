@@ -415,7 +415,9 @@ div[class*='__container'] {
   }
 }
 
-
+dialog::backdrop {
+   backdrop-filter: blur(10px);
+}
 
 input, textarea {
   font-family: inherit;

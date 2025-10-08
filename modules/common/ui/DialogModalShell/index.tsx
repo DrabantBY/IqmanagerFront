@@ -10,7 +10,7 @@ import styles from './styles.module.scss';
 
 type DialogModalShelProps = {
   openButton: (fh: () => void) => ReactNode;
-  children: ReactNode;
+  children: (fh: () => void) => ReactNode;
 };
 
 export const DialogModalShell = memo(
@@ -28,7 +28,7 @@ export const DialogModalShell = memo(
                 <CloseSvg />
               </button>
             </h2>
-            {children}
+            {children(hide)}
           </dialog>
         )}
       </>

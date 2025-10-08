@@ -4,8 +4,6 @@ import { useAppDispatch, useAppSelector } from 'store/store';
 
 import { alertSelector, hideAlert } from '@common/redux';
 
-import CloseIcon from 'public/assets/svg/close.svg';
-
 import styles from './styles.module.scss';
 
 const STYLE_LIST = {
@@ -39,9 +37,6 @@ export const Alert = () => {
 
   return value ? (
     <dialog ref={dialogRef} className={styles.alertDialog} onClick={callback}>
-      <button className={styles.alertClose} type="button">
-        <CloseIcon width={32} height={32} />
-      </button>
       <p
         className={STYLE_LIST[value.type]}
         onClick={(e) => {

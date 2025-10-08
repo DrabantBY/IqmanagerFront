@@ -6,6 +6,8 @@ import Link from 'next/link';
 
 import { ConfirmCheckbox, DialogModalShell } from '@common/ui';
 
+import { useProposalForm } from './useProposalForm';
+
 import { initialValues, validationSchema } from './validationSchema';
 
 import styles from './styles.module.scss';
@@ -16,6 +18,8 @@ type ProposalFormProps = {
 };
 
 export const ProposalForm = memo(({ className, label }: ProposalFormProps) => {
+  const submitForm = useProposalForm();
+
   return (
     <DialogModalShell
       openButton={(show) => (
@@ -24,70 +28,78 @@ export const ProposalForm = memo(({ className, label }: ProposalFormProps) => {
         </button>
       )}
     >
-      <Formik
-        initialValues={initialValues}
-        validationSchema={validationSchema}
-        onSubmit={console.log}
-        onReset={() => initialValues}
-      >
-        {({ isValid, dirty }) => (
-          <Form>
-            <div className={styles.formikField}>
-              <Field
-                className={styles.formikInput}
-                name="name"
-                placeholder="Имя"
-              />
+      {(hide) => (
+        <Formik
+          initialValues={initialValues}
+          validationSchema={validationSchema}
+          onSubmit={async (values) => {
+            await submitForm(values);
+            hide();
+          }}
+          onReset={() => initialValues}
+        >
+          {({ isValid, dirty }) => (
+            <Form>
+              <div className={styles.formikField}>
+                <Field
+                  className={styles.formikInput}
+                  name="name"
+                  placeholder="Имя"
+                />
 
-              <span className={styles.formikError}>
-                <ErrorMessage name="name" />
-              </span>
-            </div>
+                <span className={styles.formikError}>
+                  <ErrorMessage name="name" />
+                </span>
+              </div>
 
-            <div className={styles.formikField}>
-              <Field
-                className={styles.formikInput}
-                name="phone"
-                placeholder="Телефон"
-              />
-              <span className={styles.formikError}>
-                <ErrorMessage className={styles.formikError} name="phone" />
-              </span>
-            </div>
+              <div className={styles.formikField}>
+                <Field
+                  className={styles.formikInput}
+                  name="phone"
+                  placeholder="Телефон"
+                />
+                <span className={styles.formikError}>
+                  <ErrorMessage className={styles.formikError} name="phone" />
+                </span>
+              </div>
 
-            <div className={styles.formikField}>
-              <Field
-                as="textarea"
-                className={styles.formikInput}
-                name="comments"
-                placeholder="Комментарий"
-              />
-              <span className={styles.formikError}>
-                <ErrorMessage className={styles.formikError} name="comments" />
-              </span>
-            </div>
+              <div className={styles.formikField}>
+                <Field
+                  as="textarea"
+                  className={styles.formikInput}
+                  name="comments"
+                  placeholder="Комментарий"
+                />
+                <span className={styles.formikError}>
+                  <ErrorMessage
+                    className={styles.formikError}
+                    name="comments"
+                  />
+                </span>
+              </div>
 
-            <ConfirmCheckbox name="policy">
-              Ознакомлен(а) с
-              <Link href="/policy">Политикой конфиденциальности</Link>и даю
-              согласие на обработку моих персональных данных
-            </ConfirmCheckbox>
+              <ConfirmCheckbox name="policy">
+                Ознакомлен(а) с
+                <Link href="/policy">Политикой конфиденциальности</Link>и даю
+                согласие на обработку моих персональных данных
+              </ConfirmCheckbox>
 
-            <div className={styles.formikControls}>
-              <button className={styles.formikReset} type="reset">
-                сбросить
-              </button>
-              <button
-                className={styles.formikSubmit}
-                disabled={!isValid || !dirty}
-                type="submit"
-              >
-                оставить
-              </button>
-            </div>
-          </Form>
-        )}
-      </Formik>
+              <div className={styles.formikControls}>
+                <button className={styles.formikReset} type="reset">
+                  сбросить
+                </button>
+                <button
+                  className={styles.formikSubmit}
+                  disabled={!isValid || !dirty}
+                  type="submit"
+                >
+                  оставить
+                </button>
+              </div>
+            </Form>
+          )}
+        </Formik>
+      )}
     </DialogModalShell>
   );
 });

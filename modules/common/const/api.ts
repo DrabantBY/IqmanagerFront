@@ -114,11 +114,8 @@ export const API = {
     POPULAR: () => `${API.CLIENT.BASE()}/api/pop`,
     STARS: () => `${API.CLIENT.BASE()}/api/stars`,
     BANNERS: () => `${API.CLIENT.BASE()}/api/getAllBanners`,
-
-    ABOUT: {
-      BITRIX: () =>
-        'https://iqmanager.bitrix24.ru/rest/13/y4gpfne9363o6bzz/crm.lead.add',
-    },
+    BITRIX: () =>
+      'https://iqmanager.bitrix24.ru/rest/13/y4gpfne9363o6bzz/crm.lead.add',
 
     LOCATION: {
       COUNTRY: (country: string) =>

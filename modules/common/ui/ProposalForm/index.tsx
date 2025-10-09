@@ -43,23 +43,23 @@ export const ProposalForm = memo(({ className, label }: ProposalFormProps) => {
               <div className={styles.formikField}>
                 <Field
                   className={styles.formikInput}
-                  name="name"
+                  name="NAME"
                   placeholder="Имя"
                 />
 
                 <span className={styles.formikError}>
-                  <ErrorMessage name="name" />
+                  <ErrorMessage name="NAME" />
                 </span>
               </div>
 
               <div className={styles.formikField}>
                 <Field
                   className={styles.formikInput}
-                  name="phone"
+                  name="PHONE"
                   placeholder="Телефон"
                 />
                 <span className={styles.formikError}>
-                  <ErrorMessage className={styles.formikError} name="phone" />
+                  <ErrorMessage className={styles.formikError} name="PHONE" />
                 </span>
               </div>
 
@@ -67,13 +67,13 @@ export const ProposalForm = memo(({ className, label }: ProposalFormProps) => {
                 <Field
                   as="textarea"
                   className={styles.formikInput}
-                  name="comments"
+                  name="COMMENTS"
                   placeholder="Комментарий"
                 />
                 <span className={styles.formikError}>
                   <ErrorMessage
                     className={styles.formikError}
-                    name="comments"
+                    name="COMMENTS"
                   />
                 </span>
               </div>

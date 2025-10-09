@@ -45,10 +45,10 @@ export namespace CommonType {
 
 export namespace BitrixType {
   type Body = Partial<{
-    name: string;
-    phone: string;
-    email: string;
-    comments: string;
+    NAME: string;
+    PHONE: string;
+    EMAIL: string;
+    COMMENTS: string;
   }>;
 
   type Data = {

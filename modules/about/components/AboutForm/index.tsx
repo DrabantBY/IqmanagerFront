@@ -31,7 +31,7 @@ export const AboutForm = ({
               <input
                 type="text"
                 inputMode="text"
-                name="name"
+                name="NAME"
                 placeholder="Имя"
                 required
               />
@@ -41,7 +41,7 @@ export const AboutForm = ({
               <input
                 type="email"
                 inputMode="email"
-                name="email"
+                name="EMAIL"
                 placeholder="Email"
                 required
               />
@@ -51,7 +51,7 @@ export const AboutForm = ({
               <input
                 type="text"
                 inputMode="text"
-                name="comments"
+                name="COMMENTS"
                 placeholder="Комментарий"
               />
             </label>

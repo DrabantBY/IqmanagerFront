@@ -5,14 +5,33 @@ import { ApiService } from '@common/services';
 
 export class BitrixApiService {
   static async insertLead(body: BitrixType.Body) {
-    const ufCrm = await cookieStore.get('roistat_visit');
+    const [UTM_SOURCE, UTM_MEDIUM, UTM_CAMPAIGN, UTM_CONTENT, UTM_TERM] =
+      await Promise.all([
+        cookieStore.get('utm_source'),
+        cookieStore.get('utm_medium'),
+        cookieStore.get('utm_campaign'),
+        cookieStore.get('utm_content'),
+        cookieStore.get('utm_term'),
+      ]);
+
     const response = await ApiService.post(API.CLIENT.BITRIX(), {
       body: JSON.stringify({
         fields: {
-          title: 'Заявка с сайта iqmanager.org',
+          TITLE: 'Заявка с сайта iqmanager.org',
           ...body,
-          UF_CRM_1759926588141: ufCrm,
-          params: { register_sonet_event: 'Y' },
+          PHONE: body.PHONE ? [{ VALUE: body.PHONE, TYPE: 'WORK' }] : [],
+
+          SOURCE_ID: 'WEB',
+          SOURCE_DESCRIPTION: window.location.href,
+          UTM_SOURCE,
+          UTM_MEDIUM,
+          UTM_CAMPAIGN,
+          UTM_CONTENT,
+          UTM_TERM,
+          UF_CRM_1759926588141: (
+            window as unknown as { roistat: { getVisit: () => string } }
+          ).roistat?.getVisit(),
+          params: { REGISTER_SONET_EVENT: 'Y' },
         },
       }),
     });

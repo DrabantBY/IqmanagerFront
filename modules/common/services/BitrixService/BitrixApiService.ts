@@ -23,16 +23,16 @@ export class BitrixApiService {
 
           SOURCE_ID: 'WEB',
           SOURCE_DESCRIPTION: window.location.href,
-          UTM_SOURCE,
-          UTM_MEDIUM,
+          UTM_SOURCE: UTM_SOURCE?.value ?? '',
+          UTM_MEDIUM: UTM_MEDIUM?.value ?? '',
           UTM_CAMPAIGN,
           UTM_CONTENT,
           UTM_TERM,
           UF_CRM_1759926588141: (
             window as unknown as { roistat: { getVisit: () => string } }
           ).roistat?.getVisit(),
-          params: { REGISTER_SONET_EVENT: 'Y' },
         },
+        params: { REGISTER_SONET_EVENT: 'Y' },
       }),
     });
 

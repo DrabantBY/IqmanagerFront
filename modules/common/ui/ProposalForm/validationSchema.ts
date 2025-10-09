@@ -11,7 +11,7 @@ export const initialValues: BitrixType.Body & { policy?: boolean } = {
 
 export const validationSchema = Yup.object().shape({
   name: Yup.string()
-    .matches(/^[^\W\d]{2,18}$/, 'имя должно содержать от 2 до 18 букв')
+    .matches(/^[a-zа-я]{2,18}$/i, 'имя должно содержать от 2 до 18 букв')
     .required('обязательно для заполнения'),
   phone: Yup.string()
     .matches(/^\d{11}$/, 'номер должен содержать 11 цифр')

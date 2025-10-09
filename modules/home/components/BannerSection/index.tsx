@@ -5,9 +5,9 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 
 import { API } from '@common/const';
+import { ProposalForm } from '@common/ui';
 import { useResizeObserver } from '@common/hooks';
 import { divideTextList } from '@common/utils';
-import { ApplicationBtn } from '@common/ui';
 
 import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
 import ArrowPrevIcon from 'public/assets/svg/arrow-prev.svg';
@@ -74,9 +74,8 @@ export const BannerSection = ({ banners }: BannerSectionProps) => {
                     {linkInscription}
                   </Link>
                 ) : (
-                  <ApplicationBtn
+                  <ProposalForm
                     className={styles.bannerLink}
-                    type="REQUEST"
                     label={linkInscription ?? 'оставить заявку'}
                   />
                 )}

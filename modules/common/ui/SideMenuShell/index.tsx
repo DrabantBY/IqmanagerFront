@@ -17,7 +17,6 @@ export const SideMenuShell = ({
   children,
   title,
   openBtn,
-  stopPropagation = true,
 }: SideMenuPropsType) => {
   const dialogRef = useRef<null | HTMLDialogElement>(null);
 
@@ -33,24 +32,14 @@ export const SideMenuShell = ({
     <>
       {openBtn(openMenu)}
 
-      <dialog className={styles.menuDialog} ref={dialogRef} onClick={closeMenu}>
-        <div
-          className={styles.menuDialogContent}
-          onClick={(e) => {
-            if (stopPropagation) {
-              e.stopPropagation();
-            }
-          }}
-        >
-          <div className={styles.menuDialogTitle}>
-            <h2>{title}</h2>
-            <button type="button" onClick={closeMenu}>
-              <CloseSvg />
-            </button>
-          </div>
-
-          {children(closeMenu)}
-        </div>
+      <dialog className={styles.sideDialogShell} ref={dialogRef}>
+        <h2 className={styles.sideDialogTitle}>
+          {title}
+          <button type="button" onClick={closeMenu}>
+            <CloseSvg />
+          </button>
+        </h2>
+        {children(closeMenu)}
       </dialog>
     </>
   );

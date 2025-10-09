@@ -5,9 +5,6 @@ import ProceedRegistrationForm from '../../../../Modal/Auth/ProceedRegistrationF
 import RegistrationFormGeneral from '../../../../Modal/Auth/RegistrationForm/RegistrationFormGeneral';
 import PerformerResetPassword from '../../../../Modal/Auth/ResetPassword/PerformerResetPassword/PerformerResetPassword';
 import ResetPassword from '../../../../Modal/Auth/ResetPassword/ResetPassword';
-import Request from '../../../../Modal/RequestModal/RequestModal';
-
-type getDrawerChildren = (children: AvatarDrawerChildrenType) => ReactNode;
 
 export type AvatarDrawerChildrenType =
   | string
@@ -15,7 +12,6 @@ export type AvatarDrawerChildrenType =
   | 'LOGIN'
   | 'REGISTER'
   | 'PERFORMER_REGISTER_PERSONAL_DATA'
-  | 'REQUEST'
   | 'PERFORMER_RESET_PASSWORD'
   | 'RESET_PASSWORD'
   | null;
@@ -36,8 +32,6 @@ export const getDrawerChildren = (
       return <RegistrationFormGeneral />;
     case 'PERFORMER_REGISTER_PERSONAL_DATA':
       return <ProceedPerformerRegistrationForm />;
-    case 'REQUEST':
-      return <Request />;
     case 'RESET_PASSWORD':
       return <ResetPassword />;
     case 'PERFORMER_RESET_PASSWORD':

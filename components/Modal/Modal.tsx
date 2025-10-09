@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { AppState } from '../../store/store';
 import { modalContentType, toggleModalOff } from '../../store/Modal/modalSlice';
 import { Dialog, Transition } from '@headlessui/react';
-import Request from './RequestModal/RequestModal';
 import LanguageSelection from './LanguageAndLocation/LanguageSelection';
 import ModalSuccess from './Components/ModalSuccess';
 // import NewOrderModal from './OrderModal/OrderModal';
@@ -76,8 +75,6 @@ const Modal = () => {
         return <ResetPassword />;
       case 'PERFORMER_RESET_PASSWORD':
         return <PerformerResetPassword />;
-      case 'REQUEST':
-        return <Request />;
       case 'LANGUAGE_SELECTION':
         return <LanguageSelection />;
       case 'LOCATION_SELECTION':
@@ -87,7 +84,7 @@ const Modal = () => {
       case 'ORDER':
         return <ClientOrderModal />;
       case 'ORDER_ADMIN':
-        return <AdminOrderModal />
+        return <AdminOrderModal />;
       case 'GET_PERFORMER_PHONE':
         return <GetPerformerPhoneModal />;
       case 'ORDER_SUCCESS':

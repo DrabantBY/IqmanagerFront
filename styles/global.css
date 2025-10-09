@@ -401,7 +401,7 @@ body {
 }
 
 body:has(dialog[open]) {
-  overflow: hidden;
+    overflow: hidden;
 }
 
 div[class*='__container'] {
@@ -414,7 +414,11 @@ div[class*='__container'] {
   }
 }
 
-input {
+dialog::backdrop {
+   backdrop-filter: blur(5px);
+}
+
+input, textarea {
   font-family: inherit;
   font-size: inherit;
   font-weight: inherit;
@@ -424,7 +428,7 @@ input {
   background-color: transparent;
 }
 
-input::placeholder {
+input::placeholder, textarea::placeholder {
   font-family: inherit !important;
   font-size: inherit !important;
   font-weight: inherit !important;

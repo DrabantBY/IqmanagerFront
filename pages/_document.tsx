@@ -14,6 +14,7 @@ class MyDocument extends Document {
           <Script strategy="afterInteractive" src="/scripts/marquiz.js" />
           <Script strategy="afterInteractive" src="/scripts/mailru.js" />
           <Script strategy="afterInteractive" src="/scripts/yandex.js" />
+          <Script strategy="afterInteractive" src="/scripts/roistat.js" />
 
           <noscript>
             <img

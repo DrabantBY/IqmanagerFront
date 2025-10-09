@@ -23,8 +23,16 @@ type PostAdminEditFormProps = {
 
 export const PostAdminEditForm = memo(
   ({ postId, action }: PostAdminEditFormProps) => {
-    const { formId, values, options, submitForm, fetchPostOnClick } =
-      usePostAdminEditState(postId, action);
+    const {
+      formId,
+      values,
+      options,
+      currentTemplateId,
+      templates,
+      changeCurrentTemplateId,
+      submitForm,
+      fetchPostOnClick,
+    } = usePostAdminEditState(postId, action);
 
     return (
       <AdminDialog
@@ -221,9 +229,11 @@ export const PostAdminEditForm = memo(
                   </Stack>
                   <Divider color="black" />
                   <PostAdminTemplates
-                    templateId={values.template}
+                    value={currentTemplateId}
+                    onChange={changeCurrentTemplateId}
                     subcategoryIds={values.subcategory}
                     options={options}
+                    templates={templates}
                   />
                 </Box>
               </DialogContent>

@@ -42,3 +42,26 @@ export namespace CommonType {
     region: number;
   };
 }
+
+export namespace BitrixType {
+  type Body = Partial<{
+    name: string;
+    phone: string;
+    email: string;
+    comments: string;
+  }>;
+
+  type Data = {
+    result: number;
+    time: {
+      start: number;
+      finish: number;
+      duration: number;
+      processing: number;
+      date_start: string;
+      date_finish: string;
+      operating_reset_at: number;
+      operating: number;
+    };
+  };
+}

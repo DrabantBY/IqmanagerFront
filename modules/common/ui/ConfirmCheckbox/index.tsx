@@ -15,14 +15,14 @@ export const ConfirmCheckbox = memo(
     const [field, meta] = useField({ name, type });
 
     return (
-      <div className={styles.checkboxShell}>
+      <div>
         <label className={styles.checkboxLabel}>
           <input className={styles.checkboxInput} {...field} type={type} />
           <span className={styles.checkboxChild}>{children}</span>
         </label>
 
         {meta.touched && meta.error ? (
-          <span className={styles.checkboxMessage}>{meta.error}</span>
+          <span className={styles.checkboxError}>{meta.error}</span>
         ) : null}
       </div>
     );

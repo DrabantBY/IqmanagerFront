@@ -1,7 +1,7 @@
 import type { FormEvent } from 'react';
-import type { AboutTypes } from '@about/types';
+import type { BitrixType } from '@common/types';
 
-import { AboutService } from '@about/services';
+import { BitrixService } from '@common/services';
 import { useShowAlert } from '@common/hooks';
 
 export const useBitrixForm = () => {
@@ -12,11 +12,11 @@ export const useBitrixForm = () => {
       e.preventDefault();
       const body = Object.fromEntries(
         new FormData(e.currentTarget),
-      ) as AboutTypes.RequestBody;
+      ) as BitrixType.Body;
 
       e.currentTarget.reset();
 
-      await AboutService.insertForm(body);
+      await BitrixService.insertLead(body);
 
       showAlertSuccess('данные отправлены успешно');
     } catch {

@@ -1,6 +1,10 @@
-.menuDialog {
+.sideDialogShell {
   block-size: 100dvh;
   max-block-size: 100dvh;
+  min-inline-size: 300px;
+  padding-block: 30px;
+  padding-inline-start: 20px;
+  padding-inline-end: 30px;
   color: var(--clr-blue);
   background-color: var(--clr-dark);
   border-top-right-radius: 20px;
@@ -13,6 +17,13 @@
   transition-behavior: allow-discrete;
   scrollbar-width: none;
 
+  hr {
+    margin-block: 10px;
+    border: 0;
+    border-top: 1px solid;
+    color: var(--clr-blue-op);
+  }
+
   &[open] {
     transform: translateX(0);
 
@@ -22,26 +33,11 @@
   }
 }
 
-.menuDialogContent {
-  min-inline-size: 300px;
-  block-size: 100%;
-  padding-block: 30px;
-  padding-inline-start: 20px;
-  padding-inline-end: 30px;
-  overflow-y: auto;
-
-  hr {
-    margin-block: 10px;
-    border: 0;
-    border-top: 1px solid;
-    color: var(--clr-blue-op);
-  }
-}
-
-.menuDialogTitle {
+.sideDialogTitle {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   margin-block-end: 30px;
   font-size: 20px;
   font-weight: 700;

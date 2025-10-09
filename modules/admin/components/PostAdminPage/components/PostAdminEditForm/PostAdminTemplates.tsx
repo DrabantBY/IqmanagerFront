@@ -1,25 +1,29 @@
 import type { AdminTemplateType } from '@admin/types';
+import type { SelectChangeEvent } from '@mui/material/Select';
 
 import { memo } from 'react';
 
 import { AdminSelect, AdminCheckbox } from '@admin/ui';
 
-import { usePostAdminTemplateState } from '../../hooks';
 import { transformTemplates } from '../../utils';
 
 import Stack from '@mui/material/Stack';
 
 type PostAdminTemplatesProps = {
-  templateId: number;
   subcategoryIds: number[];
   options: AdminTemplateType.Data[];
+  templates: AdminTemplateType.Data[][];
+  value: number;
+  onChange: (e: SelectChangeEvent) => void;
 };
 
 export const PostAdminTemplates = memo(
-  ({ templateId, subcategoryIds, options }: PostAdminTemplatesProps) => {
-    const { templates, currentId, changeCurrentId } =
-      usePostAdminTemplateState(templateId);
-
+  ({
+    subcategoryIds,
+    options,
+    templates,
+    ...other
+  }: PostAdminTemplatesProps) => {
     const idSet = new Set(subcategoryIds);
 
     return (
@@ -27,9 +31,8 @@ export const PostAdminTemplates = memo(
         <AdminSelect
           label="категория / шаблон"
           name="template"
-          value={currentId}
-          onChange={changeCurrentId}
           options={options.map(({ id, name }) => ({ value: id, label: name }))}
+          {...other}
         />
 
         <Stack spacing={1}>

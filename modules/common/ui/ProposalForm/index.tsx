@@ -5,8 +5,7 @@ import { Formik, Form, Field, ErrorMessage } from 'formik';
 import Link from 'next/link';
 
 import { ConfirmCheckbox, DialogModalShell } from '@common/ui';
-
-import { useProposalForm } from './useProposalForm';
+import { useBitrixLead } from '@common/hooks';
 
 import { initialValues, validationSchema } from './validationSchema';
 
@@ -18,7 +17,7 @@ type ProposalFormProps = {
 };
 
 export const ProposalForm = memo(({ className, label }: ProposalFormProps) => {
-  const submitForm = useProposalForm();
+  const submitForm = useBitrixLead();
 
   return (
     <DialogModalShell
@@ -32,8 +31,8 @@ export const ProposalForm = memo(({ className, label }: ProposalFormProps) => {
         <Formik
           initialValues={initialValues}
           validationSchema={validationSchema}
-          onSubmit={async (values) => {
-            await submitForm(values);
+          onSubmit={async ({ policy, ...rest }) => {
+            await submitForm(rest);
             hide();
           }}
           onReset={() => initialValues}
@@ -42,6 +41,8 @@ export const ProposalForm = memo(({ className, label }: ProposalFormProps) => {
             <Form>
               <div className={styles.formikField}>
                 <Field
+                  type="text"
+                  inputMode="text"
                   className={styles.formikInput}
                   name="NAME"
                   placeholder="Имя"
@@ -54,6 +55,8 @@ export const ProposalForm = memo(({ className, label }: ProposalFormProps) => {
 
               <div className={styles.formikField}>
                 <Field
+                  type="string"
+                  inputMode="numeric"
                   className={styles.formikInput}
                   name="PHONE"
                   placeholder="Телефон"

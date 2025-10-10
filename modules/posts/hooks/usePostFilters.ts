@@ -12,21 +12,18 @@ export const usePostFilters = () => {
   ) => {
     e.preventDefault();
 
-    const params = {
+    const { date, page, ...rest } = {
       ...initialValues,
       ...Object.fromEntries(new FormData(e.currentTarget)),
     } as PostsType.QueryParams & { date?: string };
 
-    params.startDate = `${Number(params.date) + Number(params.startDate) * MILLISECONDS_MINUTE}`;
-    params.endDate = `${Number(params.date) + Number(params.endDate) * MILLISECONDS_MINUTE}`;
+    rest.startDate = `${Number(date) + Number(rest.startDate) * MILLISECONDS_MINUTE}`;
+    rest.endDate = `${Number(date) + Number(rest.endDate) * MILLISECONDS_MINUTE}`;
 
-    delete params.date;
-    delete params.page;
-
-    for (const key in params) {
-      if (params[key] === '') delete params[key];
+    for (const key in rest) {
+      if (rest[key] === '') delete rest[key];
     }
 
-    push(`/posts?${new URLSearchParams(params)}`, { scroll: false });
+    push(`/posts?${new URLSearchParams(rest)}`, { scroll: false });
   };
 };

@@ -9,8 +9,8 @@
   position: 'right',
   delay: 15,
   disableOnMobile: false,
-  disableIfClosed: false,
-  gradientEnabled: false,
-  hiddenArrowOnMobile: false,
+  disableIfClosed: true,
+  gradientEnabled: true,
+  hiddenArrowOnMobile: true,
   autoOpen: 35,
 });

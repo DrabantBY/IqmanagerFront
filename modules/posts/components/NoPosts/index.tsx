@@ -1,4 +1,4 @@
-import { ProposalForm } from '@common/ui';
+import { ProposalForm } from '@common/components';
 
 import styles from './styles.module.scss';
 

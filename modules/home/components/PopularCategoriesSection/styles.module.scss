@@ -11,9 +11,8 @@
   margin-block-end: 24px;
 
   a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     column-gap: 16px;
 
     &:hover {
@@ -71,9 +70,8 @@
 
   span {
     flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     block-size: 31px;
     inline-size: 61px;
     color: var(--clr-violet);

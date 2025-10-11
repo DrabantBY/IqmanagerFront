@@ -1,10 +1,12 @@
 import type { PostsType } from '@posts/types';
 
 import { SideMenuShell } from '@common/ui';
+
+import { PostsFilter, SearchPost } from '@posts/components';
+
 import FilterSvg from 'public/assets/svg/filter.svg';
 
 import styles from './styles.module.scss';
-import { PostsFilter, SearchPost } from '@posts/components';
 
 type PostsFilterMobileProps = {
   initialValues: PostsType.QueryParams;

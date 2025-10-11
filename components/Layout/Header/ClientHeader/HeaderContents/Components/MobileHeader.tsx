@@ -1,7 +1,7 @@
 import LogoIcon from 'public/assets/svg/logo_new.svg';
 import Link from 'next/link';
 
-import { MobileMenu } from '@common/ui';
+import { MobileMenu } from '@common/components';
 import RightMenuButtons from './RightMenuButtons';
 import { useGetHomeCategoriesQuery } from 'store/api/categoriesApi';
 

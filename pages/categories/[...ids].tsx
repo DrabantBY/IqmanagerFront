@@ -5,7 +5,8 @@ import type { BreadcrumbsType } from '@common/types';
 import Head from 'next/head';
 
 import { BANNERS_DICTIONARY } from '@common/const';
-import { Aside, Breadcrumbs, CategoryList } from '@common/ui';
+import { Aside } from '@common/ui';
+import { Breadcrumbs, CategoryList } from '@common/components';
 import { useResizeObserver } from '@common/hooks';
 
 import { CategoriesMenu, CategoryBanner } from '@categories/components';

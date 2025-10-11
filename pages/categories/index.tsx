@@ -3,7 +3,8 @@ import type { CategoriesType } from '@categories/types';
 
 import Head from 'next/head';
 
-import { Aside, CategoryList } from '@common/ui';
+import { Aside } from '@common/ui';
+import { CategoryList } from '@common/components';
 import { PopularCategories } from '@categories/components';
 import { CategoriesService } from '@categories/services';
 

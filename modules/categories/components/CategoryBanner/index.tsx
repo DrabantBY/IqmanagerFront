@@ -1,7 +1,7 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 
-import { ProposalForm } from '@common/ui';
+import { ProposalForm } from '@common/components';
 import { useResizeObserver } from '@common/hooks';
 
 import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';

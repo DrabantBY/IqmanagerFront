@@ -2,7 +2,8 @@ import type { CategoriesType } from '@categories/types';
 
 import Link from 'next/link';
 
-import { SideMenuShell, CategoryList, ProposalForm } from '@common/ui';
+import { SideMenuShell } from '@common/ui';
+import { CategoryList, ProposalForm } from '@common/components';
 
 import MenuSvg from 'public/assets/svg/menu.svg';
 

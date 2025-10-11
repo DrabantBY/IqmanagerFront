@@ -8,7 +8,7 @@ import { useRouter } from 'next/router';
 import { useEffect, Component } from 'react';
 import { Provider } from 'react-redux';
 
-import { Alert } from '@common/ui';
+import { Alert } from '@common/components';
 const DynamicModal = dynamic(() => import('../components/Modal/Modal'));
 
 import { EmojiSadIcon } from '@heroicons/react/outline';

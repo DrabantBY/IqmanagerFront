@@ -7,3 +7,4 @@ export * from './useSearchCity';
 export * from './useOutsideClick';
 export * from './useDialogState';
 export * from './useBitrixLead';
+export * from './useSyncLocalStore';

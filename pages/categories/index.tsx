@@ -1,33 +1,34 @@
 import type { InferGetServerSidePropsType, GetServerSideProps } from 'next';
+import type { CommonType } from '@common/types';
 import type { CategoriesType } from '@categories/types';
 
 import Head from 'next/head';
 
 import { Aside } from '@common/ui';
 import { CategoryList } from '@common/components';
-import { PopularCategories } from '@categories/components';
+import { PopularPosts } from '@categories/components';
 import { CategoriesService } from '@categories/services';
 
 import styles from './page.module.scss';
 
-type CategoriesPagePropsType = {
-  menu: CategoriesType.Data[];
-  popular: CategoriesType.PopularPost[];
+type CategoriesPageProps = {
+  list: CategoriesType.Data[];
+  posts: CommonType.Post[];
 };
 
 export const getServerSideProps = (async () => {
-  const [menu, popular] = await CategoriesService.loadCategoriesPageData();
+  const [list, posts] = await CategoriesService.loadCategoriesPageData();
   return {
     props: {
-      menu,
-      popular,
+      list,
+      posts,
     },
   };
-}) satisfies GetServerSideProps<CategoriesPagePropsType>;
+}) satisfies GetServerSideProps<CategoriesPageProps>;
 
 const CategoriesPage = ({
-  menu,
-  popular,
+  list,
+  posts,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   return (
     <>
@@ -41,9 +42,9 @@ const CategoriesPage = ({
       <section>
         <div className={`${styles.categoryShell} __container`}>
           <Aside title="Все категории">
-            <CategoryList list={menu} hasPopular />
+            <CategoryList list={list} hasPopular />
           </Aside>
-          <PopularCategories categories={popular} />
+          <PopularPosts posts={posts} />
         </div>
       </section>
     </>

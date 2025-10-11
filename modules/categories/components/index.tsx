@@ -1,4 +1,3 @@
-export * from './PopularCategories';
-export * from './PopularCategory';
+export * from './PopularPosts';
 export * from './CategoriesMenu';
 export * from './CategoryBanner';

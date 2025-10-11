@@ -1,10 +1,10 @@
 @use 'styles/variables' as vars;
 
-.popularSection {
+.popularPostsShell {
   color: var(--clr-violet);
 }
 
-.popularTitle {
+.popularPostsTitle {
   margin-block-end: 36px;
   font-size: 30px;
   font-weight: 700;
@@ -21,7 +21,7 @@
   }
 }
 
-.popularList {
+.popularPostsList {
   display: grid;
   gap: 10px;
   justify-items: center;

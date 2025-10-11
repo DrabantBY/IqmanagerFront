@@ -1,4 +1,4 @@
-import type { CategoriesType } from '@categories/types';
+import type { CommonType } from '@common/types';
 
 import Link from 'next/link';
 
@@ -12,38 +12,38 @@ import ReviewSvg from 'public/assets/svg/review.svg';
 
 import styles from './styles.module.scss';
 
-type PopularCategoryProps = {
-  post: CategoriesType.PopularPost;
+type PostCardProps = {
+  post: CommonType.Post;
 };
 
-export const PopularCategory = ({ post }: PopularCategoryProps) => {
+export const PostCard = ({ post }: PostCardProps) => {
   return (
     <li>
-      <Link className={styles.postItemShell} href={`/post/${post.id}`}>
+      <Link className={styles.postCardShell} href={`/post/${post.id}`}>
         <Picture
-          classFigure={styles.postItemFigure}
-          classImage={styles.postItemImage}
+          classFigure={styles.postCardFigure}
+          classImage={styles.postCardImage}
           src={post.image}
         />
 
-        <h3 className={styles.postItemTitle}>
+        <h3 className={styles.postCardTitle}>
           {post.name}
 
-          <span className={styles.postItemSubtitle}>{post.address}</span>
+          <span className={styles.postCardSubtitle}>{post.address}</span>
         </h3>
 
         <hr />
 
-        <ul className={styles.postItemDesktopText}>
+        <ul className={styles.postCardDesktopText}>
           {divideTextList(post.title).map((chunk, i) => (
             <li key={i}>{chunk}</li>
           ))}
         </ul>
 
-        <div className={styles.postItemSide}>
-          <span className={styles.postItemId}>{post.id}</span>
+        <div className={styles.postCardSide}>
+          <span className={styles.postCardId}>{post.id}</span>
 
-          <div className={styles.postItemLabel}>
+          <div className={styles.postCardLabel}>
             {post.like ? (
               <span>
                 <LikeSvg /> IQ&nbsp;рекомендует
@@ -57,7 +57,7 @@ export const PopularCategory = ({ post }: PopularCategoryProps) => {
             ) : null}
           </div>
 
-          <div className={styles.postItemRating}>
+          <div className={styles.postCardRating}>
             <span>
               <StarSvg /> {post.stars}
             </span>
@@ -67,18 +67,18 @@ export const PopularCategory = ({ post }: PopularCategoryProps) => {
             </span>
           </div>
 
-          <ul className={styles.postItemMobileText}>
+          <ul className={styles.postCardMobileText}>
             {divideTextList(post.title).map((chunk, i) => (
               <li key={i}>{chunk}</li>
             ))}
           </ul>
 
-          <span className={styles.postItemPrice}>
+          <span className={styles.postCardPrice}>
             {formatCurrency(post.price, post.currency)}
           </span>
 
           <OrderBtn
-            className={styles.postItemLink}
+            className={styles.postCardLink}
             label="заказать"
             postId={post.id}
           />

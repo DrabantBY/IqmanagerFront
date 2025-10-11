@@ -1,6 +1,6 @@
 @use 'styles/variables' as vars;
 
-.postItemShell {
+.postCardShell {
   block-size: 100%;
   inline-size: 282px;
   display: flex;
@@ -12,9 +12,7 @@
   background-color: var(--clr-dark);
 
   &:hover {
-    .postItemLink {
-      background-color: var(--clr-violet);
-    }
+    background-color: transparent;
   }
 
   hr {
@@ -33,7 +31,6 @@
         padding-inline: 22px;
 
         @media screen and (min-width: vars.$xl) {
-          position: relative;
           display: grid;
           grid-template-columns: 340px 1fr 230px;
           grid-template-rows: repeat(2, auto);
@@ -52,7 +49,7 @@
   }
 }
 
-.postItemFigure {
+.postCardFigure {
   position: relative;
   inline-size: 100%;
   aspect-ratio: 1 / 1;
@@ -65,12 +62,12 @@
   }
 }
 
-.postItemImage {
+.postCardImage {
   object-fit: cover;
   object-position: center top;
 }
 
-.postItemTitle {
+.postCardTitle {
   flex-grow: 1;
   font-weight: 600;
   font-size: 26px;
@@ -83,7 +80,7 @@
   }
 }
 
-.postItemSubtitle {
+.postCardSubtitle {
   display: block;
   margin-block-start: 6px;
   font-weight: 500;
@@ -91,7 +88,7 @@
   color: var(--clr-blue);
 }
 
-.postItemSide {
+.postCardSide {
   display: flex;
   flex-direction: column;
   row-gap: 14px;
@@ -107,7 +104,7 @@
   }
 }
 
-.postItemId {
+.postCardId {
   display: none;
   block-size: 16px;
   justify-self: end;
@@ -127,7 +124,7 @@
   }
 }
 
-.postItemLabel {
+.postCardLabel {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -160,7 +157,7 @@
   }
 }
 
-.postItemRating {
+.postCardRating {
   display: flex;
   align-items: center;
   gap: 18px;
@@ -183,8 +180,8 @@
   }
 }
 
-.postItemMobileText,
-.postItemDesktopText {
+.postCardMobileText,
+.postCardDesktopText {
   overflow: hidden;
   text-overflow: ellipsis;
   -webkit-box-orient: vertical;
@@ -192,7 +189,7 @@
   text-wrap: pretty;
 }
 
-.postItemMobileText {
+.postCardMobileText {
   display: -webkit-box;
   max-block-size: calc(3 * 1.2rem);
   -webkit-line-clamp: 3;
@@ -202,7 +199,7 @@
   }
 }
 
-.postItemDesktopText {
+.postCardDesktopText {
   display: none;
   max-block-size: calc(8 * 1.2rem);
   -webkit-line-clamp: 8;
@@ -213,7 +210,7 @@
   }
 }
 
-.postItemPrice {
+.postCardPrice {
   font-size: 22px;
   font-weight: 600;
   color: var(--clr-blue);
@@ -225,7 +222,7 @@
   }
 }
 
-.postItemLink {
+.postCardLink {
   display: block;
   block-size: 34px;
   margin-block-start: 6px;

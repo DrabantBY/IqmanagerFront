@@ -9,3 +9,4 @@ export * from './SearchLocation';
 export * from './CategoryList';
 export * from './ProposalForm';
 export * from './PostCard';
+export * from './Pagination';

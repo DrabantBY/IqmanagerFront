@@ -5,17 +5,13 @@ import ArrowNext from 'public/assets/svg/arrow-next.svg';
 
 import styles from './styles.module.scss';
 
-type PaginationPropsType = {
+type PaginationProps = {
   pathname: string;
   length: number;
   query: Record<string, string | string[] | undefined>;
 };
 
-export const Pagination = ({
-  pathname,
-  length,
-  query,
-}: PaginationPropsType) => {
+export const Pagination = ({ pathname, length, query }: PaginationProps) => {
   return (
     <ul className={styles.paginationList}>
       <li className={styles.paginationItemArrow}>

@@ -28,6 +28,11 @@ export namespace CommonType {
     status: string;
   };
 
+  type Posts = {
+    posts: Post[];
+    totalCount: number;
+  };
+
   type InputMode =
     | 'search'
     | 'text'

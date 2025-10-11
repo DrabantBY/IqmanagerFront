@@ -43,10 +43,10 @@ export const PostCard = ({ post }: PostCardProps) => {
         <div className={styles.postCardSide}>
           <span className={styles.postCardId}>{post.id}</span>
 
-          <div className={styles.postCardLabel}>
+          <span className={styles.postCardLabel}>
             {post.like ? (
               <span>
-                <LikeSvg /> IQ&nbsp;рекомендует
+                <LikeSvg /> IQ рекомендует
               </span>
             ) : null}
 
@@ -55,7 +55,7 @@ export const PostCard = ({ post }: PostCardProps) => {
                 <PercentSvg /> Выгодно
               </span>
             ) : null}
-          </div>
+          </span>
 
           <div className={styles.postCardRating}>
             <span>

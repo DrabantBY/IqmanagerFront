@@ -23,28 +23,28 @@
 
   @media screen and (min-width: vars.$sm) {
     inline-size: initial;
+  }
 
-    @media screen and (min-width: vars.$md) {
-      padding-inline: 6px;
+  @media screen and (min-width: vars.$md) {
+    padding-inline: 6px;
+  }
 
-      @media screen and (min-width: vars.$lg) {
-        padding-inline: 22px;
+  @media screen and (min-width: vars.$lg) {
+    padding-inline: 22px;
+  }
 
-        @media screen and (min-width: vars.$xl) {
-          display: grid;
-          grid-template-columns: 340px 1fr 230px;
-          grid-template-rows: repeat(2, auto);
-          column-gap: 24px;
-          row-gap: 18px;
-          padding-block: 14px;
-          padding-inline-start: 14px;
-          padding-inline-end: 30px;
+  @media screen and (min-width: vars.$xl) {
+    display: grid;
+    grid-template-columns: 340px 1fr 230px;
+    grid-template-rows: repeat(2, auto);
+    column-gap: 24px;
+    row-gap: 18px;
+    padding-block: 14px;
+    padding-inline-start: 14px;
+    padding-inline-end: 30px;
 
-          hr {
-            display: none;
-          }
-        }
-      }
+    hr {
+      display: none;
     }
   }
 }
@@ -107,8 +107,6 @@
 .postCardId {
   display: none;
   block-size: 16px;
-  justify-self: end;
-  align-content: center;
   padding-inline: 4px;
   padding-block-start: 1px;
   font-size: 9px;
@@ -118,7 +116,9 @@
   border-radius: 10px;
 
   @media screen and (min-width: vars.$xl) {
-    display: block;
+    place-self: start end;
+    display: grid;
+    place-items: center;
     grid-column: -2 / -1;
     grid-row: 1 / 2;
   }
@@ -138,18 +138,18 @@
     display: none;
   }
 
-  span {
+  & > span {
+    block-size: 24px;
     display: flex;
     align-items: center;
     gap: 8px;
-    padding-block: 6px;
     padding-inline: 10px;
     background-color: var(--clr-green);
     border-radius: 20px;
   }
 
   @media screen and (min-width: vars.$xl) {
-    align-self: end;
+    place-self: end start;
 
     &:empty {
       display: initial;
@@ -214,7 +214,6 @@
   font-size: 22px;
   font-weight: 600;
   color: var(--clr-blue);
-  text-wrap: nowrap;
 
   @media screen and (min-width: vars.$xl) {
     font-size: 38px;
@@ -237,6 +236,5 @@
 
   @media screen and (min-width: vars.$xl) {
     margin-block-start: initial;
-    align-self: end;
   }
 }

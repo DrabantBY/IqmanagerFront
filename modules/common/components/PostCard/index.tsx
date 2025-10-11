@@ -3,7 +3,7 @@ import type { CommonType } from '@common/types';
 import Link from 'next/link';
 
 import { OrderBtn, Picture } from '@common/ui';
-import { divideTextList, formatCurrency } from '@common/utils';
+import { divideTextList, formatCurrency, formatSuffix } from '@common/utils';
 
 import LikeSvg from 'public/assets/svg/like.svg';
 import PercentSvg from 'public/assets/svg/persent.svg';
@@ -63,7 +63,7 @@ export const PostCard = ({ post }: PostCardProps) => {
             </span>
 
             <span>
-              <ReviewSvg /> {post.comments} отзывов
+              <ReviewSvg /> {formatSuffix(post.comments, 'отзыв')}
             </span>
           </div>
 

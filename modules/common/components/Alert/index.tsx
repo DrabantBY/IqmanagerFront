@@ -2,7 +2,7 @@ import { useRef, useEffect, useCallback } from 'react';
 
 import { useAppDispatch, useAppSelector } from 'store/store';
 
-import { alertSelector, hideAlert } from '@common/redux';
+import { selectAlert, hideAlert } from '@common/redux';
 
 import styles from './styles.module.scss';
 
@@ -14,7 +14,7 @@ const STYLE_LIST = {
 };
 
 export const Alert = () => {
-  const { value } = useAppSelector(alertSelector);
+  const alert = useAppSelector(selectAlert);
   const dispatch = useAppDispatch();
   const dialogRef = useRef<HTMLDialogElement | null>(null);
 
@@ -24,26 +24,26 @@ export const Alert = () => {
   }, [dispatch, dialogRef, hideAlert]);
 
   useEffect(() => {
-    if (!dialogRef.current || !value) return;
+    if (!dialogRef.current || !alert) return;
 
     dialogRef.current.showModal();
 
-    const timer = setTimeout(callback, value.delay);
+    const timer = setTimeout(callback, alert.delay);
 
     return () => {
       clearTimeout(timer);
     };
-  }, [value, callback]);
+  }, [alert, callback]);
 
-  return value ? (
+  return alert ? (
     <dialog ref={dialogRef} className={styles.alertDialog} onClick={callback}>
       <p
-        className={STYLE_LIST[value.type]}
+        className={STYLE_LIST[alert.type]}
         onClick={(e) => {
           e.stopPropagation();
         }}
       >
-        {value.message}
+        {alert.message}
       </p>
     </dialog>
   ) : null;

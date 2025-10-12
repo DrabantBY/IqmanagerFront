@@ -10,3 +10,4 @@ export * from './pickObjProps';
 export * from './debounce';
 export * from './parseBreadcumbs';
 export * from './formatSuffix';
+export * from './getLocalStorage';

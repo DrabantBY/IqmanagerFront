@@ -1,8 +1,9 @@
+import type { ReactNode } from 'react';
 import type { CommonType } from '@common/types';
 
 import Link from 'next/link';
 
-import { OrderBtn, Picture } from '@common/ui';
+import { Picture } from '@common/ui';
 import { divideTextList, formatCurrency, formatSuffix } from '@common/utils';
 
 import LikeSvg from 'public/assets/svg/like.svg';
@@ -13,10 +14,11 @@ import ReviewSvg from 'public/assets/svg/review.svg';
 import styles from './styles.module.scss';
 
 type PostCardProps = {
+  children: ReactNode;
   post: CommonType.Post;
 };
 
-export const PostCard = ({ post }: PostCardProps) => {
+export const PostCard = ({ children, post }: PostCardProps) => {
   return (
     <li>
       <Link className={styles.postCardShell} href={`/post/${post.id}`}>
@@ -77,11 +79,7 @@ export const PostCard = ({ post }: PostCardProps) => {
             {formatCurrency(post.price, post.currency)}
           </span>
 
-          <OrderBtn
-            className={styles.postCardLink}
-            label="заказать"
-            postId={post.id}
-          />
+          <div className={styles.postCardControls}>{children}</div>
         </div>
       </Link>
     </li>

@@ -221,18 +221,11 @@
   }
 }
 
-.postCardLink {
-  display: block;
-  block-size: 34px;
+.postCardControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin-block-start: 6px;
-  align-content: center;
-  text-align: center;
-  font-size: 14px;
-  line-height: 1;
-  font-weight: 500;
-  color: var(--clr-white);
-  background-color: var(--clr-blue);
-  border-radius: 20px;
 
   @media screen and (min-width: vars.$xl) {
     margin-block-start: initial;

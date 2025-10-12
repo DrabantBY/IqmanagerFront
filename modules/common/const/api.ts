@@ -130,6 +130,7 @@ export const API = {
       APPROVE_ORDER: (id: string | number) =>
         `${API.CLIENT.BASE()}/api/placeAnOrder/${id}`,
       DELETE_LIST: () => `${API.CLIENT.BASE()}/api/delElOr/`,
+      LIST: () => `${API.CLIENT.BASE()}/api/postsByIds`,
     },
 
     TBANK: {

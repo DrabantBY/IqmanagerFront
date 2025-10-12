@@ -1,0 +1,22 @@
+@use 'styles/variables' as vars;
+
+.cartList {
+  display: grid;
+
+  justify-items: center;
+  gap: 10px;
+  color: var(--clr-violet);
+
+  @media screen and (min-width: vars.$sm) {
+    justify-items: initial;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media screen and (min-width: vars.$md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media screen and (min-width: vars.$xl) {
+    grid-template-columns: initial;
+  }
+}

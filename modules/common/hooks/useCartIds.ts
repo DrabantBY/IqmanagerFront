@@ -7,7 +7,10 @@ import { getLocalStorage } from '@common/utils';
 
 import { useAppDispatch } from 'store/store';
 
-export const useCartIds = (postId: string | number) => {
+export const useCartIds = (
+  postId: string | number,
+  callback?: (postId: string | number) => void,
+) => {
   const [hasCart, setHasCart] = useState<boolean>(() =>
     getLocalStorage<Array<string | number>>('cartIds', []).includes(postId),
   );
@@ -27,9 +30,10 @@ export const useCartIds = (postId: string | number) => {
     (e: MouseEvent<HTMLButtonElement>) => {
       e.preventDefault();
       dispatch(deleteCartId(postId));
-      setHasCart((prevState) => !prevState);
+      if (callback) callback(postId);
+      else setHasCart((prevState) => !prevState);
     },
-    [postId, dispatch],
+    [postId, dispatch, callback],
   );
 
   return { hasCart, insertId, deleteId };

@@ -8,10 +8,11 @@ import styles from './styles.module.scss';
 
 type CartBtnProps = {
   postId: string | number;
+  callback?: (postId: string | number) => void;
 };
 
-export const CartBtn = memo(({ postId }: CartBtnProps) => {
-  const { hasCart, insertId, deleteId } = useCartIds(postId);
+export const CartBtn = memo(({ postId, callback }: CartBtnProps) => {
+  const { hasCart, insertId, deleteId } = useCartIds(postId, callback);
 
   return (
     <button

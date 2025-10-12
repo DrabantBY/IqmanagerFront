@@ -1,8 +1,9 @@
 import { useCallback } from 'react';
 
-import { useAppDispatch } from 'store/store';
-import { showAlert } from '@common/redux';
 import { DELAY } from '@common/const';
+import { showAlert } from '@common/redux';
+
+import { useAppDispatch } from 'store/store';
 
 export const useShowAlert = () => {
   const dispatch = useAppDispatch();

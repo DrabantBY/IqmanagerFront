@@ -25,23 +25,16 @@ export const Alert = () => {
 
   useEffect(() => {
     if (!dialogRef.current || !alert) return;
-
     dialogRef.current.showModal();
-
     const timer = setTimeout(callback, alert.delay);
-
-    return () => {
-      clearTimeout(timer);
-    };
+    return () => clearTimeout(timer);
   }, [alert, callback]);
 
   return alert ? (
     <dialog ref={dialogRef} className={styles.alertDialog} onClick={callback}>
       <p
         className={STYLE_LIST[alert.type]}
-        onClick={(e) => {
-          e.stopPropagation();
-        }}
+        onClick={(e) => e.stopPropagation()}
       >
         {alert.message}
       </p>

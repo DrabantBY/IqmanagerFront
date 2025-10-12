@@ -29,11 +29,8 @@ export const useSearchCity = <T extends HTMLElement>(
 
         setPopoverData(data);
 
-        if (data.length > 0) {
-          popoverRef.current?.showPopover();
-        } else {
-          popoverRef.current?.hidePopover();
-        }
+        if (data.length > 0) popoverRef.current?.showPopover();
+        else popoverRef.current?.hidePopover();
       }),
     [debounce, popoverRef],
   );

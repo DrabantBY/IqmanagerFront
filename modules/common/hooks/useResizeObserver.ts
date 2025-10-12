@@ -19,9 +19,7 @@ export const useResizeObserver = () => {
 
     resizeObserver.observe(document.documentElement);
 
-    return () => {
-      resizeObserver.disconnect();
-    };
+    return () => resizeObserver.disconnect();
   };
 
   return useSyncExternalStore(

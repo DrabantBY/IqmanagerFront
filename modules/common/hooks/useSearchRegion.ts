@@ -4,7 +4,6 @@ import type { CommonType } from '@common/types';
 import { useCallback, useId, useRef, useState, useMemo } from 'react';
 
 import { LocationService } from '@common/services';
-
 import { debounce } from '@common/utils';
 
 export const useSearchRegion = <T extends HTMLElement>(
@@ -27,13 +26,9 @@ export const useSearchRegion = <T extends HTMLElement>(
         }
 
         const data = await LocationService.loadRegion(value, id);
-
         setPopoverData(data);
-        if (data.length > 0) {
-          popoverRef.current?.showPopover();
-        } else {
-          popoverRef.current?.hidePopover();
-        }
+        if (data.length > 0) popoverRef.current?.showPopover();
+        else popoverRef.current?.hidePopover();
       }),
     [debounce, popoverRef],
   );

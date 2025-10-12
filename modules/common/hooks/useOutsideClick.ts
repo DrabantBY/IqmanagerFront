@@ -17,9 +17,7 @@ export const useOutsideClick = <T extends HTMLElement>() => {
   useEffect(() => {
     document.body.addEventListener('click', hide);
 
-    return () => {
-      document.body.removeEventListener('click', hide);
-    };
+    return () => document.body.removeEventListener('click', hide);
   }, [hide]);
 
   return { state, show, hide };

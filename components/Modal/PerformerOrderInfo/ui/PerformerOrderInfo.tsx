@@ -1,7 +1,7 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
-import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
+import { useScreenSize } from '@common/hooks';
 import { resetSelectedOrder } from '../../../../store/Orders/ordersSlice';
 import { AppState } from '../../../../store/store';
 import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
@@ -15,7 +15,7 @@ import fallbackBase64Img from '../../../../utils/fallbackBase64Img';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 
 function PerformerOrderInfo() {
-  const isMobile = useDeviceDetect();
+  const isMobile = useScreenSize();
   const { handleCancel } = useCancelFormAction();
   const SelectedOrder = useSelector(
     (state: AppState) => state.orders.selectedOrder,

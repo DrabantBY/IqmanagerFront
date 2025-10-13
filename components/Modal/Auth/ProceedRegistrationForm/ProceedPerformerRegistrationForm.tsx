@@ -7,7 +7,7 @@ import ModalWrapper from '../../Components/ModalWrapper';
 import FormikStepComponent from '../../Formik/FormikStepComponent';
 import { FormikStepper } from '../../Formik/FormikStepper';
 import PerformerPersonalDataForm from './PersonalDataForm/PerformerPersonalDataForm';
-import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
+import { useScreenSize } from '@common/hooks';
 import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 import { PERFORMER_SERVER_BASE } from '../../../../consts/url';
 import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
@@ -49,7 +49,7 @@ const ProceedPerformerRegistrationForm = () => {
   ];
 
   const dispatch = useAppDispatch();
-  const isMobile = useDeviceDetect();
+  const isMobile = useScreenSize();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const { showAlertError } = useShowAlert();
 

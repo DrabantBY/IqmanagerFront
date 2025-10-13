@@ -9,7 +9,7 @@ import {
   CLIENT_SERVER_BASE,
   PERFORMER_SERVER_BASE,
 } from '../../../consts/url';
-import { useDeviceDetect } from '../../../hooks/useDeviceDetect';
+import { useScreenSize } from '@common/hooks';
 import { headerSlice } from '../../../store/HeaderData/headerSlice';
 import { toggleModalOn } from '../../../store/Modal/modalSlice';
 
@@ -40,7 +40,7 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
 
   const dispatch = useAppDispatch();
   const { showAlertError } = useShowAlert();
-  const isMobile = useDeviceDetect();
+  const isMobile = useScreenSize();
   const { push } = useRouter();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 

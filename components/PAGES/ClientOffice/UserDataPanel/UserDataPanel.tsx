@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
+import { useScreenSize } from '@common/hooks';
 import { useGetUserDataQuery } from '../../../../store/api/iqmApi';
 import { toggleModalOn } from '../../../../store/Modal/modalSlice';
 import { AppState } from '../../../../store/store';
@@ -18,7 +18,7 @@ const UserDataPanel = () => {
   const modal = useSelector((state: AppState) => state.modal);
   const modalContent = modal.content;
 
-  const isMobile = useDeviceDetect();
+  const isMobile = useScreenSize();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
   const formattedData = (() => {

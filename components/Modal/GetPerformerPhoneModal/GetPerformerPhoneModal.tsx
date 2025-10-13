@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { CLIENT_SERVER_BASE } from '../../../consts/url';
-import { useDeviceDetect } from '../../../hooks/useDeviceDetect';
+import { useScreenSize } from '@common/hooks';
 import { toggleModalOn } from '../../../store/Modal/modalSlice';
 import { AppState } from '../../../store/store';
 import { useAvatarDrawerActions } from '../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
@@ -22,7 +22,7 @@ const GetPerformerPhoneModal = () => {
 
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
-  const isMobile = useDeviceDetect();
+  const isMobile = useScreenSize();
 
   if (!currentPost) {
     return <></>;

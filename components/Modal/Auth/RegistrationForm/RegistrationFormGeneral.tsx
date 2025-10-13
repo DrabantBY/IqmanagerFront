@@ -14,7 +14,7 @@ import { CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from 'consts/url';
 import { SmsBtn } from '@auth/components';
 
 import { useCancelFormAction } from 'hooks/useCancelAvatarDrawer';
-import { useDeviceDetect } from 'hooks/useDeviceDetect';
+import { useScreenSize } from '@common/hooks';
 
 import { useAppDispatch } from 'store/store';
 import { UserRole } from 'store/HeaderData/headerSlice';
@@ -90,7 +90,7 @@ const RegistrationFormGeneral = () => {
   const dispatch = useAppDispatch();
   const [selectedRole, setSelectedRole] = useState<UserRole>('ROLE_USER');
   const isClient = selectedRole === 'ROLE_USER';
-  const isMobile = useDeviceDetect();
+  const isMobile = useScreenSize();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const { handleCancel } = useCancelFormAction();
 

@@ -1,7 +1,7 @@
 import { CheckIcon } from '@heroicons/react/outline';
 import { useRouter } from 'next/router';
 import { useDispatch, useSelector } from 'react-redux';
-import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
+import { useScreenSize } from '@common/hooks';
 import { toggleModalOff } from '../../../../store/Modal/modalSlice';
 import { useOrderDrawerActions } from '../../../PAGES/Posts/model/slice/orderDrawerSlice';
 import Button from '../../../UI/Buttons/Button';
@@ -15,7 +15,7 @@ const OrderSuccess = () => {
   const role = useSelector((state: AppState) => state.header.data.role);
   const isAdmin = isAdminForBasketRole(role);
 
-  const isMobile = useDeviceDetect();
+  const isMobile = useScreenSize();
   const { setIsOrderDrawerOpen } = useOrderDrawerActions();
 
   const handleGoToBasket = () => {

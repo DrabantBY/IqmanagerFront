@@ -1,12 +1,11 @@
-import { useCallback } from 'react';
 import { useDispatch } from 'react-redux';
 import { useAvatarDrawerActions } from '../components/Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 import { toggleModalOff } from '../store/Modal/modalSlice';
-import { useDeviceDetect } from './useDeviceDetect';
+import { useScreenSize } from '@common/hooks';
 
 export const useCancelFormAction = () => {
   const dispatch = useDispatch();
-  const isMobile = useDeviceDetect();
+  const isMobile = useScreenSize();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
   const handleCancel = () => {

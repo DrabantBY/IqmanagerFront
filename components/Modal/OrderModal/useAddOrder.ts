@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { ADMIN_SERVER_BASE, CLIENT_SERVER_BASE } from 'consts/url';
-import { useDeviceDetect } from 'hooks/useDeviceDetect';
+import { useScreenSize } from '@common/hooks';
 import { addBasketId } from 'store/HeaderData/headerSlice';
 import { toggleModalOn } from 'store/Modal/modalSlice';
 
@@ -22,7 +22,7 @@ export const useAddOrder = () => {
 
   const { showAlertError } = useShowAlert();
   const dispatch = useAppDispatch();
-  const isMobile = useDeviceDetect();
+  const isMobile = useScreenSize();
   const { setIsOrderDrawerOpen, setOrderDrawerChildren } =
     useOrderDrawerActions();
 

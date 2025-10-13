@@ -1,17 +1,11 @@
 import Head from 'next/head';
-import dynamic from 'next/dynamic';
 
-import { PostCard } from '@common/components';
+import { PostCard, CartSwitch } from '@common/components';
+import { CartAction } from '@cart/components';
+
 import { usePostsCartState } from '@cart/hooks';
 
 import styles from './page.module.scss';
-
-const CartBtnNoSSR = dynamic(
-  () => import('@common/components/CartBtn').then(({ CartBtn }) => CartBtn),
-  {
-    ssr: false,
-  },
-);
 
 const CartPage = () => {
   const { posts, deletePost } = usePostsCartState();
@@ -27,13 +21,18 @@ const CartPage = () => {
       </Head>
       <section>
         <div className="__container">
-          <ul className={styles.cartList}>
-            {posts.map((post) => (
-              <PostCard key={post.id} post={post}>
-                <CartBtnNoSSR postId={post.id} callback={deletePost} />
-              </PostCard>
-            ))}
-          </ul>
+          {posts.length > 0 ? (
+            <ul className={styles.cartList}>
+              {posts.map((post) => (
+                <PostCard key={post.id} post={post}>
+                  <CartSwitch postId={post.id} callback={deletePost} />
+                  <CartAction postId={post.id} />
+                </PostCard>
+              ))}
+            </ul>
+          ) : (
+            <h2 className={styles.cartTitle}>Ваша корзина пуста</h2>
+          )}
         </div>
       </section>
     </>

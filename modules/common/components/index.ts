@@ -11,4 +11,4 @@ export * from './ProposalForm';
 export * from './PostCard';
 export * from './Pagination';
 export * from './CartLink';
-export * from './CartBtn';
+export * from './CartSwitch';

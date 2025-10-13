@@ -6,18 +6,18 @@ import CartIcon from 'public/assets/svg/cart.svg';
 
 import styles from './styles.module.scss';
 
-type CartBtnProps = {
+type CartSwitchProps = {
   postId: string | number;
   callback?: (postId: string | number) => void;
 };
 
-export const CartBtn = memo(({ postId, callback }: CartBtnProps) => {
+export const CartSwitch = memo(({ postId, callback }: CartSwitchProps) => {
   const { hasCart, insertId, deleteId } = useCartIds(postId, callback);
 
   return (
     <button
       type="button"
-      className={hasCart ? styles.postCardBtnDel : styles.postCardBtnAdd}
+      className={hasCart ? styles.postCartDel : styles.postCartAdd}
       onClick={hasCart ? deleteId : insertId}
     >
       <CartIcon width={20} height={20} /> {hasCart ? 'убрать' : 'добавить'}

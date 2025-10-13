@@ -20,3 +20,11 @@
     grid-template-columns: initial;
   }
 }
+
+.cartTitle {
+  inline-size: fit-content;
+  margin-inline: auto;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--clr-violet);
+}

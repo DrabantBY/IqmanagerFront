@@ -1,5 +1,4 @@
-.postCardBtnDel,
-.postCardBtnAdd {
+.cartAction {
   flex-grow: 1;
   block-size: 34px;
   padding-inline: 12px;
@@ -11,18 +10,10 @@
   line-height: 1;
   font-weight: 500;
   border-radius: 20px;
+  color: var(--clr-white);
+  background-color: var(--clr-blue);
 
   &:hover {
     background-color: var(--clr-violet);
   }
-}
-
-.postCardBtnDel {
-  color: var(--clr-blue);
-  background-color: var(--clr-green);
-}
-
-.postCardBtnAdd {
-  color: var(--clr-white);
-  background-color: var(--clr-blue);
 }

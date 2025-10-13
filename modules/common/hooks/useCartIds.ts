@@ -1,6 +1,6 @@
 import type { MouseEvent } from 'react';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import { insertCartId, deleteCartId } from '@common/redux';
 import { getLocalStorage } from '@common/utils';
@@ -11,9 +11,16 @@ export const useCartIds = (
   postId: string | number,
   callback?: (postId: string | number) => void,
 ) => {
-  const [hasCart, setHasCart] = useState<boolean>(() =>
-    getLocalStorage<Array<string | number>>('cartIds', []).includes(postId),
-  );
+  const [hasCart, setHasCart] = useState<boolean>(false);
+
+  useEffect(() => {
+    const hasPostId = getLocalStorage<Array<string | number>>(
+      'cartIds',
+      [],
+    ).includes(postId);
+    if (!hasPostId) return;
+    setHasCart(hasPostId);
+  }, [postId]);
 
   const dispatch = useAppDispatch();
 

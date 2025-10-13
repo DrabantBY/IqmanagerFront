@@ -6,7 +6,7 @@ import { toggleModalOn } from 'store/Modal/modalSlice';
 import { setEventId } from 'store/SelectedEvent/selectedEventSlice';
 
 type OrderBtnProps = {
-  postId: number;
+  postId: number | string;
   className: string;
   label: string;
 };
@@ -16,7 +16,7 @@ export const OrderBtn = memo(({ className, label, postId }: OrderBtnProps) => {
 
   const openForm = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    dispatch(setEventId({ data: postId }));
+    dispatch(setEventId({ data: Number(postId) }));
     dispatch(toggleModalOn('ORDER'));
   };
 

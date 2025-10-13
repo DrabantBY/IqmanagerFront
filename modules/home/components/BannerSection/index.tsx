@@ -6,7 +6,7 @@ import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 
 import { API } from '@common/const';
 import { ProposalForm } from '@common/components';
-import { useResizeObserver } from '@common/hooks';
+import { useScreenSize } from '@common/hooks';
 import { divideTextList } from '@common/utils';
 
 import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
@@ -23,7 +23,7 @@ type BannerSectionProps = {
 };
 
 export const BannerSection = ({ banners }: BannerSectionProps) => {
-  const mobile = useResizeObserver();
+  const mobile = useScreenSize();
   const backgroundImageSrc = `/assets/banners/tape${mobile ? '_mobile' : ''}.svg`;
 
   return (

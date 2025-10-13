@@ -2,7 +2,7 @@ import type { MouseEvent } from 'react';
 
 import { memo } from 'react';
 
-import { useResizeObserver } from '@common/hooks';
+import { useScreenSize } from '@common/hooks';
 import { useAppDispatch } from 'store/store';
 import { toggleModalOn } from 'store/Modal/modalSlice';
 
@@ -18,7 +18,7 @@ export const RegisterBtn = memo(({ className, label }: RegisterBtnProps) => {
 
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
-  const isMobile = useResizeObserver();
+  const isMobile = useScreenSize();
 
   const openForm = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();

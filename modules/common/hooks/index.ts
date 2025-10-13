@@ -1,4 +1,3 @@
-export * from './useResizeObserver';
 export * from './useCallbackRef';
 export * from './useShowAlert';
 export * from './useSearchCountry';
@@ -8,3 +7,4 @@ export * from './useOutsideClick';
 export * from './useDialogState';
 export * from './useBitrixLead';
 export * from './useCartIds';
+export * from './useScreenSize';

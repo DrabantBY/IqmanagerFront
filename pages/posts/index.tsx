@@ -8,7 +8,7 @@ import Head from 'next/head';
 import { DEFAULT_QUANTITY, BANNERS_DICTIONARY } from '@common/const';
 import { Breadcrumbs, CategoryList, Pagination } from '@common/components';
 import { Aside } from '@common/ui';
-import { useResizeObserver } from '@common/hooks';
+import { useScreenSize } from '@common/hooks';
 import { CategoryBanner } from '@categories/components';
 import {
   PostsFilter,
@@ -62,7 +62,7 @@ const PostsPage = ({
   parentCategory,
   subCategories,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const isMobile = useResizeObserver();
+  const isMobile = useScreenSize();
 
   return (
     <>

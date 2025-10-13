@@ -7,7 +7,7 @@ import Head from 'next/head';
 import { BANNERS_DICTIONARY } from '@common/const';
 import { Aside } from '@common/ui';
 import { Breadcrumbs, CategoryList } from '@common/components';
-import { useResizeObserver } from '@common/hooks';
+import { useScreenSize } from '@common/hooks';
 
 import { CategoriesMenu, CategoryBanner } from '@categories/components';
 import { CategoriesService } from '@categories/services';
@@ -48,7 +48,7 @@ const SubcategoriesPage = ({
   subCategories,
   breadcrumbs,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const isMobile = useResizeObserver();
+  const isMobile = useScreenSize();
 
   return (
     <>

@@ -28,3 +28,20 @@
   font-weight: 700;
   color: var(--clr-violet);
 }
+
+.cartClear {
+  block-size: 32px;
+  padding-inline: 12px;
+  margin-block-end: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--clr-white);
+  background-color: var(--clr-error);
+  border-radius: 20px;
+
+  &:hover {
+    background-color: var(--clr-violet);
+  }
+}

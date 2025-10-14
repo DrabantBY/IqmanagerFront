@@ -67,34 +67,34 @@ const LoginFormGeneral = () => {
       setIsDrawerOpen(true);
       setDrawerChildren(null);
     }
-    if (
-      header.isLoggedIn &&
-      !headerData.name &&
-      !isMobile &&
-      (selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER')
-    ) {
-      const timer = setTimeout(() => {
-        dispatch(toggleModalOn('REGISTER_PERSONAL_DATA'));
-      }, 1000);
-      return () => {
-        clearTimeout(timer);
-      };
-    }
-    if (
-      header.isLoggedIn &&
-      !headerData.name &&
-      isMobile &&
-      (selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER')
-    ) {
-      const timer = setTimeout(() => {
-        setIsDrawerOpen(true);
-        setDrawerChildren('REGISTER_PERSONAL_DATA');
-      }, 1000);
-
-      return () => {
-        clearTimeout(timer);
-      };
-    }
+    // if (
+    //   header.isLoggedIn &&
+    //   !headerData.name &&
+    //   !isMobile &&
+    //   (selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER')
+    // ) {
+    //   const timer = setTimeout(() => {
+    //     dispatch(toggleModalOn('REGISTER_PERSONAL_DATA'));
+    //   }, 1000);
+    //   return () => {
+    //     clearTimeout(timer);
+    //   };
+    // }
+    // if (
+    //   header.isLoggedIn &&
+    //   !headerData.name &&
+    //   isMobile &&
+    //   (selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER')
+    // ) {
+    //   const timer = setTimeout(() => {
+    //     setIsDrawerOpen(true);
+    //     setDrawerChildren('REGISTER_PERSONAL_DATA');
+    //   }, 1000);
+    //
+    //   return () => {
+    //     clearTimeout(timer);
+    //   };
+    // }
 
     if (
       isLoggedIn &&

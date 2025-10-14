@@ -2,11 +2,16 @@ import type { CommonType } from '@common/types';
 
 import { useCallback, useEffect, useState } from 'react';
 
-import { CartService } from '@cart/services';
+import { resetCartIds } from '@common/redux';
 import { getLocalStorage } from '@common/utils';
+
+import { CartService } from '@cart/services';
+
+import { useAppDispatch } from 'store/store';
 
 export const usePostsCartState = () => {
   const [posts, setPosts] = useState<CommonType.Post[]>([]);
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
     const ids = getLocalStorage<Array<string | number>>('cartIds', []);
@@ -20,5 +25,10 @@ export const usePostsCartState = () => {
     [],
   );
 
-  return { posts, deletePost };
+  const deleteCart = useCallback(() => {
+    dispatch(resetCartIds());
+    setPosts(() => []);
+  }, []);
+
+  return { posts, deletePost, deleteCart };
 };

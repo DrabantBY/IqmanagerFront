@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import { Children, ReactElement, useCallback, useState } from 'react';
 import { Form, Formik, FormikConfig, FormikValues } from 'formik';
 
-import { useResizeObserver, useShowAlert } from '@common/hooks';
+import { useScreenSize, useShowAlert } from '@common/hooks';
 
 import Button from '../../UI/Buttons/Button';
 import ModalFooter from '../Components/ModalFooter';
@@ -27,7 +27,7 @@ export function FormikStepper({
   const isLoggedIn = useAppSelector(
     (state: AppState) => state.header.isLoggedIn,
   );
-  const mobile = useResizeObserver();
+  const mobile = useScreenSize();
 
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 

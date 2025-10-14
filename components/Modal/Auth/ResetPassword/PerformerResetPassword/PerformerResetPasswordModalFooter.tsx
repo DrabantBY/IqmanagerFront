@@ -2,7 +2,7 @@ import { useFormikContext } from 'formik';
 
 import React from 'react';
 import { useDispatch } from 'react-redux';
-import { useDeviceDetect } from '../../../../../hooks/useDeviceDetect';
+import { useScreenSize } from '@common/hooks';
 import { toggleModalOn } from '../../../../../store/Modal/modalSlice';
 import { useAvatarDrawerActions } from '../../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 import Button from '../../../../UI/Buttons/Button';
@@ -16,7 +16,7 @@ const PerformerResetPasswordModalFooter = ({
   const dispatch = useDispatch();
   const { isSubmitting, isValid } = useFormikContext();
 
-  const isMobile = useDeviceDetect();
+  const isMobile = useScreenSize();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
   const toggleLoginModal = () => {

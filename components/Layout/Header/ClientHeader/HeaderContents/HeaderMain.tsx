@@ -1,9 +1,9 @@
 import NavPannel from './Components/NavPannel';
 import MobileHeader from './Components/MobileHeader';
-import { useResizeObserver } from '@common/hooks';
+import { useScreenSize } from '@common/hooks';
 
 export const HeaderMain = () => {
-  const mobile = useResizeObserver();
+  const mobile = useScreenSize();
 
   return mobile ? (
     <div className="header__container h-[165px]">

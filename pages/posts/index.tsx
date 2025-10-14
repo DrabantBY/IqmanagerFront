@@ -1,19 +1,18 @@
 import type { InferGetServerSidePropsType, GetServerSideProps } from 'next';
+import type { BreadcrumbsType, CommonType } from '@common/types';
 import type { PostsType } from '@posts/types';
 import type { CategoriesType } from '@categories/types';
-import type { BreadcrumbsType } from '@common/types';
 
 import Head from 'next/head';
 
 import { DEFAULT_QUANTITY, BANNERS_DICTIONARY } from '@common/const';
-import { Aside, Breadcrumbs, CategoryList } from '@common/ui';
-import { useResizeObserver } from '@common/hooks';
+import { Breadcrumbs, CategoryList, Pagination } from '@common/components';
+import { Aside } from '@common/ui';
+import { useScreenSize } from '@common/hooks';
 import { CategoryBanner } from '@categories/components';
-
 import {
   PostsFilter,
   PostsList,
-  Pagination,
   Sorting,
   PostsFilterMobile,
   SearchPost,
@@ -24,9 +23,9 @@ import { PostsService } from '@posts/services';
 
 import styles from './page.module.scss';
 
-type PostsPagePropsType = {
+type PostsPageProps = {
   query: Record<string, string | string[] | undefined>;
-  posts: PostsType.Item[];
+  posts: CommonType.Post[];
   total: number;
   breadcrumbs: BreadcrumbsType.Data;
   currentCategory: CategoriesType.Data;
@@ -52,7 +51,7 @@ export const getServerSideProps = (async ({ query }) => {
       subCategories,
     },
   };
-}) satisfies GetServerSideProps<PostsPagePropsType>;
+}) satisfies GetServerSideProps<PostsPageProps>;
 
 const PostsPage = ({
   query,
@@ -63,7 +62,7 @@ const PostsPage = ({
   parentCategory,
   subCategories,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const isMobile = useResizeObserver();
+  const isMobile = useScreenSize();
 
   return (
     <>

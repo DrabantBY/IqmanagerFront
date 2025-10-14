@@ -11,7 +11,7 @@ import ResetPasswordModalFooter from './ResetPasswordModalFooter';
 import * as Yup from 'yup';
 import { AppState, useAppDispatch } from '../../../../store/store';
 import { phoneRegExp } from '../../../../consts/regex';
-import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
+import { useScreenSize } from '@common/hooks';
 import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
@@ -30,7 +30,7 @@ const ResetPassword = ({
 }) => {
   const dispatch = useAppDispatch();
   const { showAlertSuccess, showAlertError } = useShowAlert();
-  const isMobile = useDeviceDetect();
+  const isMobile = useScreenSize();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const { handleCancel } = useCancelFormAction();
 

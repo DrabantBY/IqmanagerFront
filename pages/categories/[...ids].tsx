@@ -5,17 +5,18 @@ import type { BreadcrumbsType } from '@common/types';
 import Head from 'next/head';
 
 import { BANNERS_DICTIONARY } from '@common/const';
-import { Aside, Breadcrumbs, CategoryList } from '@common/ui';
-import { useResizeObserver } from '@common/hooks';
+import { Aside } from '@common/ui';
+import { Breadcrumbs, CategoryList } from '@common/components';
+import { useScreenSize } from '@common/hooks';
 
 import { CategoriesMenu, CategoryBanner } from '@categories/components';
 import { CategoriesService } from '@categories/services';
 
 import styles from './page.module.scss';
 
-type SubcategoriesPagePropsType = {
+type SubcategoriesPageProps = {
   activeId: number;
-  menu: CategoriesType.Data[];
+  list: CategoriesType.Data[];
   currentCategory: CategoriesType.Data;
   subCategories: CategoriesType.Data[];
   breadcrumbs: BreadcrumbsType.Data;
@@ -26,28 +27,28 @@ export const getServerSideProps = (async ({ params }) => {
 
   const currentId = ids.at(-1)!;
 
-  const [menu, { currentCategory, subCategories }, breadcrumbs] =
+  const [list, { currentCategory, subCategories }, breadcrumbs] =
     await CategoriesService.loadSubcategoriesPageData(currentId);
 
   return {
     props: {
       activeId: Number(ids[0]),
-      menu,
+      list,
       currentCategory,
       subCategories,
       breadcrumbs,
     },
   };
-}) satisfies GetServerSideProps<SubcategoriesPagePropsType>;
+}) satisfies GetServerSideProps<SubcategoriesPageProps>;
 
 const SubcategoriesPage = ({
   activeId,
-  menu,
+  list,
   currentCategory,
   subCategories,
   breadcrumbs,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const isMobile = useResizeObserver();
+  const isMobile = useScreenSize();
 
   return (
     <>
@@ -76,7 +77,7 @@ const SubcategoriesPage = ({
       <section>
         <div className={`${styles.categoryShell} __container`}>
           <Aside title="Все категории">
-            <CategoryList list={menu} activeId={activeId} hasPopular />
+            <CategoryList list={list} activeId={activeId} hasPopular />
           </Aside>
 
           <div>

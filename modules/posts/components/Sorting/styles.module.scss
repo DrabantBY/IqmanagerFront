@@ -31,9 +31,8 @@
 }
 
 .menuOpenBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   color: var(--clr-blue);
 
   &:hover {

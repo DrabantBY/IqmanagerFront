@@ -1,6 +1,6 @@
 import { configureStore, ThunkAction } from '@reduxjs/toolkit';
 import { Action } from 'redux';
-import { alertReducer } from '@common/redux';
+import { alertReducer, cartReducer } from '@common/redux';
 
 import { headerSlice } from './HeaderData/headerSlice';
 import { postsSlice } from './Posts/postsSlice';
@@ -35,6 +35,7 @@ export const makeStore = () =>
   configureStore({
     reducer: {
       alert: alertReducer,
+      cart: cartReducer,
       [cmsSlice.name]: cmsSlice.reducer,
       [iqmanagerApi.reducerPath]: iqmanagerApi.reducer,
       [cmsApi.reducerPath]: cmsApi.reducer,

@@ -10,7 +10,12 @@ import {
   REGION,
   CITY,
 } from '@common/const';
-import { Calendar, InputField, RangeInput, SearchLocation } from '@common/ui';
+import {
+  Calendar,
+  InputField,
+  RangeInput,
+  SearchLocation,
+} from '@common/components';
 import { usePostFilters } from '@posts/hooks';
 import { getCurrentMins } from '@common/utils';
 

@@ -18,7 +18,7 @@ import {
   getLsFavoritesIds,
 } from '../../../../hooks/lsFavorites/LSFavorites';
 import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
-import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
+import { useScreenSize } from '@common/hooks';
 import {
   fetchHeaderData,
   Role,
@@ -37,7 +37,7 @@ import PerformerLoginModalFooter from './PerformerLoginModalFooter';
 
 const LoginFormGeneral = () => {
   const dispatch = useAppDispatch();
-  const isMobile = useDeviceDetect();
+  const isMobile = useScreenSize();
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
   const { handleCancel } = useCancelFormAction();
@@ -67,34 +67,34 @@ const LoginFormGeneral = () => {
       setIsDrawerOpen(true);
       setDrawerChildren(null);
     }
-    if (
-      header.isLoggedIn &&
-      !headerData.name &&
-      !isMobile &&
-      (selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER')
-    ) {
-      const timer = setTimeout(() => {
-        dispatch(toggleModalOn('REGISTER_PERSONAL_DATA'));
-      }, 1000);
-      return () => {
-        clearTimeout(timer);
-      };
-    }
-    if (
-      header.isLoggedIn &&
-      !headerData.name &&
-      isMobile &&
-      (selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER')
-    ) {
-      const timer = setTimeout(() => {
-        setIsDrawerOpen(true);
-        setDrawerChildren('REGISTER_PERSONAL_DATA');
-      }, 1000);
-
-      return () => {
-        clearTimeout(timer);
-      };
-    }
+    // if (
+    //   header.isLoggedIn &&
+    //   !headerData.name &&
+    //   !isMobile &&
+    //   (selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER')
+    // ) {
+    //   const timer = setTimeout(() => {
+    //     dispatch(toggleModalOn('REGISTER_PERSONAL_DATA'));
+    //   }, 1000);
+    //   return () => {
+    //     clearTimeout(timer);
+    //   };
+    // }
+    // if (
+    //   header.isLoggedIn &&
+    //   !headerData.name &&
+    //   isMobile &&
+    //   (selectedRole === 'ROLE_PERFORMER' || selectedRole === 'ROLE_USER')
+    // ) {
+    //   const timer = setTimeout(() => {
+    //     setIsDrawerOpen(true);
+    //     setDrawerChildren('REGISTER_PERSONAL_DATA');
+    //   }, 1000);
+    //
+    //   return () => {
+    //     clearTimeout(timer);
+    //   };
+    // }
 
     if (
       isLoggedIn &&

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useDeviceDetect } from '../../../hooks/useDeviceDetect';
+import { useScreenSize } from '@common/hooks';
 
 interface HoverIconProps {
   child: React.ReactNode;
@@ -9,7 +9,7 @@ interface HoverIconProps {
 const HoverIcon: React.FC<HoverIconProps> = ({ child, text }) => {
   const popUpRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLDivElement>(null);
-  const isMobile = useDeviceDetect();
+  const isMobile = useScreenSize();
   const [isTooltipVisible, setIsTooltipVisible] = useState(false);
   const [mouseCoords, setMouseCoords] = useState({ x: 0, y: 0 });
 

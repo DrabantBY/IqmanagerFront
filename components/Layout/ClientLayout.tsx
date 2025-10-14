@@ -2,7 +2,7 @@ import { MainWrapper } from './MainWrapper';
 
 import dynamic from 'next/dynamic';
 
-import { Footer } from '@common/ui/Footer';
+import { Footer } from '@common/components';
 
 const Header = dynamic(() => import('./Header/ClientHeader/Header'), {
   ssr: false,

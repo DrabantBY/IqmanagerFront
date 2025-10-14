@@ -2,7 +2,7 @@ import type { PostsType } from '@posts/types';
 
 import { memo } from 'react';
 
-import { InputField } from '@common/ui';
+import { InputField } from '@common/components';
 import { useSearchPost } from '@posts/hooks';
 
 import styles from './styles.module.scss';

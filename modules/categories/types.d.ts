@@ -18,23 +18,4 @@ export namespace CategoriesType {
     currentCategory: Data;
     subCategories: Data[];
   };
-
-  type PopularPost = {
-    id: number;
-    name: string;
-    title: string;
-    image: string;
-    blurImage: null | string;
-    address: string;
-    views: number;
-    comments: number;
-    like: boolean;
-    stars: number;
-    star: boolean;
-    lowPrice: boolean;
-    price: number;
-    currency: string;
-    paymentType: string;
-    status: string;
-  };
 }

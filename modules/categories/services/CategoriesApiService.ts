@@ -1,3 +1,4 @@
+import type { CommonType } from '@common/types';
 import type { CategoriesType } from '@categories/types';
 
 import { API } from '@common/const';
@@ -16,6 +17,6 @@ export class CategoriesApiService {
 
   static async getPopularPosts() {
     const response = await ApiService.get(API.CLIENT.POSTS.POPULAR());
-    return (await response.json()) as CategoriesType.PopularPost[];
+    return (await response.json()) as CommonType.Post[];
   }
 }

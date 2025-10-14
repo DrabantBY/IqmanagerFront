@@ -9,3 +9,4 @@ export * from './time';
 export * from './messages';
 export * from './api';
 export * from './banners';
+export * from './suffixes';

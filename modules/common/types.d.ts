@@ -9,6 +9,30 @@ export namespace BreadcrumbsType {
 }
 
 export namespace CommonType {
+  type Post = {
+    id: number;
+    name: string;
+    title: string;
+    image: string;
+    blurImage: string;
+    address: string;
+    views: number;
+    comments: number;
+    like: boolean;
+    stars: number;
+    star: boolean;
+    lowPrice: boolean;
+    price: number;
+    currency: string;
+    paymentType: string;
+    status: string;
+  };
+
+  type Posts = {
+    posts: Post[];
+    totalCount: number;
+  };
+
   type InputMode =
     | 'search'
     | 'text'

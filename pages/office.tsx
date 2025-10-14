@@ -7,7 +7,7 @@ import BackofficePageContainer from '../components/PAGES/Backoffice/BackofficePa
 import React, { useEffect } from 'react';
 import { toggleModalOff, toggleModalOn } from '../store/Modal/modalSlice';
 import ErrorContainer from '../components/UI/Errors/ErrorContainer';
-import { useDeviceDetect } from '../hooks/useDeviceDetect';
+import { useScreenSize } from '@common/hooks';
 import { useAvatarDrawerActions } from '../components/Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 import { LoaderMain } from '../components/UI/Loaders/LoaderMain';
 
@@ -17,7 +17,7 @@ interface OfficeProps {
 
 const Office = ({ isCalendar }: OfficeProps) => {
   const dispatch = useDispatch();
-  const isMobile = useDeviceDetect();
+  const isMobile = useScreenSize();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
   const isLoading = useSelector((state: AppState) => state.header.loading);

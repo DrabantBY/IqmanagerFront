@@ -1,3 +1,4 @@
+import type { CommonType } from '@common/types';
 import type { PostsType } from '@posts/types';
 
 import {
@@ -8,13 +9,11 @@ import {
   REGION,
   API,
 } from '@common/const';
+
 import { ApiService } from '@common/services';
 
 export class PostsApiService {
-  static async fetchList({
-    idParent,
-    ...params
-  }: PostsType.QueryParams): Promise<PostsType.List> {
+  static async fetchList({ idParent, ...params }: PostsType.QueryParams) {
     params.page ??= `${DEFAULT_PAGE}`;
     params.quantity ??= `${DEFAULT_QUANTITY}`;
     params.country ??= COUNTRY;
@@ -23,6 +22,6 @@ export class PostsApiService {
 
     const response = await ApiService.get(API.CLIENT.POSTS.LIST(), { params });
 
-    return await response.json();
+    return (await response.json()) as CommonType.Posts;
   }
 }

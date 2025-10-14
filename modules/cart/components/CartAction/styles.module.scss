@@ -1,0 +1,19 @@
+.cartAction {
+  flex-grow: 1;
+  block-size: 34px;
+  padding-inline: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 500;
+  border-radius: 20px;
+  color: var(--clr-white);
+  background-color: var(--clr-blue);
+
+  &:hover {
+    background-color: var(--clr-violet);
+  }
+}

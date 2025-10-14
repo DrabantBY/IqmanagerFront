@@ -30,7 +30,7 @@ const artistSectionData = {
 const aboutActionRegistration = {
   title: 'Станьте частью нашей сцены — зарегистрируйтесь как артист!',
   label: 'зарегистрироваться',
-  link: null,
+  register: true,
 };
 
 const clientSectionData = {
@@ -80,7 +80,7 @@ const AboutPage = () => {
       <OurNavigation />
       <OurProject />
       <ForClients {...artistSectionData} />
-      {/*<AboutAction {...aboutActionRegistration} />*/}
+      <AboutAction {...aboutActionRegistration} />
       <ForClients {...clientSectionData} />
       <AboutAction {...aboutActionCategories} />
       <OurMission />

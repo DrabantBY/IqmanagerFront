@@ -19,7 +19,7 @@ import { getLSBasketIds } from '../../../../hooks/lsBasket/LSBasket';
 import { getLsFavoritesIds } from '../../../../hooks/lsFavorites/LSFavorites';
 import { HeaderMain } from './HeaderContents/HeaderMain';
 import { USER_ROLE } from '../../../../consts/localStorage';
-import { useDeviceDetect } from '../../../../hooks/useDeviceDetect';
+import { useScreenSize } from '@common/hooks';
 import { useAvatarDrawerActions } from '../../AvatarDropdown/model/slice/avatarDrawerSlice';
 import {
   ADMIN_SERVER_BASE,
@@ -40,7 +40,7 @@ const Header = () => {
   const currentURL = router.asPath;
   const dispatch = useAppDispatch();
   const { showAlertError, showAlertInfo } = useShowAlert();
-  const isMobile = useDeviceDetect();
+  const isMobile = useScreenSize();
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
   const isLoggedIn = useAppSelector(

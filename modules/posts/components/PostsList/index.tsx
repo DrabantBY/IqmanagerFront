@@ -1,17 +1,20 @@
-import { PostsType } from '@posts/types';
-import { PostsItem } from '@posts/components';
+import type { CommonType } from '@common/types';
+
+import { PostCard, CartSwitch } from '@common/components';
 
 import styles from './styles.module.scss';
 
-type PostsListPropsType = {
-  posts: PostsType.Item[];
+type PostsListProps = {
+  posts: CommonType.Post[];
 };
 
-export const PostsList = ({ posts }: PostsListPropsType) => {
+export const PostsList = ({ posts }: PostsListProps) => {
   return (
     <ul className={styles.postsList}>
       {posts.map((post) => (
-        <PostsItem key={post.id} post={post} />
+        <PostCard key={post.id} post={post}>
+          <CartSwitch postId={post.id} />
+        </PostCard>
       ))}
     </ul>
   );

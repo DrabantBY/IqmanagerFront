@@ -1,11 +1,14 @@
-import { CALENDAR_TYPE_ENUM, DELIVERY_TYPE_ENUM } from '@admin/const';
+import type { PostType } from '@common/types';
 
-import {
-  POST_STATUS_ENUM,
-  POST_EXTRA_ENUM,
+import type {
   POST_TYPE_ENUM,
-  POST_PAYMENT_ENUM,
-} from './const';
+  PAYMENT_TYPE_ENUM,
+  DELIVERY_TYPE_ENUM,
+} from '@common/enums';
+
+import type { CALENDAR_TYPE_ENUM } from '@admin/const';
+
+import { POST_STATUS_ENUM } from './const';
 
 export namespace AdminPostType {
   type Filters = {
@@ -50,20 +53,6 @@ export namespace AdminPostType {
     askTheDuration: boolean;
   };
 
-  type Rate = {
-    id: number;
-    name: string;
-    price: number;
-    image: string | null;
-  };
-
-  type Extra = {
-    id: number;
-    type: POST_EXTRA_ENUM;
-    title: string;
-    ratesAndServices: Rate[];
-  };
-
   type SideInfo = {
     id: number;
     value: string;
@@ -91,7 +80,7 @@ export namespace AdminPostType {
     videoSet: VideoData[];
     pdfSet: DocumentData[];
     conditions: Conditions;
-    extra: Extra[];
+    extra: PostType.Extra[];
   };
 
   type BodyRequest = {
@@ -104,7 +93,7 @@ export namespace AdminPostType {
     address: string;
     postType: POST_TYPE_ENUM;
     calendarType: CALENDAR_TYPE_ENUM;
-    paymentType: POST_PAYMENT_ENUM;
+    paymentType: PAYMENT_TYPE_ENUM;
     deliveryType: DELIVERY_TYPE_ENUM;
     currency: string;
     prepayment: number;

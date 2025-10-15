@@ -1,10 +1,16 @@
 import type { AdminPostType } from '../../types';
+
 import { memo } from 'react';
 
-import { CALENDAR_TYPE_LIST, DELIVERY_TYPE_LIST } from '@admin/const';
+import {
+  POST_TYPE_LIST,
+  PAYMENT_TYPE_LIST,
+  DELIVERY_TYPE_LIST,
+} from '@common/enums';
+
+import { CALENDAR_TYPE_LIST } from '@admin/const';
 import { AdminDialog, AdminSelect, EditButton } from '@admin/ui';
 
-import { POST_TYPE_LIST, POST_PAYMENT_LIST } from '../../const';
 import { usePostAdminEditState } from '../../hooks';
 import { PostAdminTemplates } from './PostAdminTemplates';
 
@@ -170,7 +176,7 @@ export const PostAdminEditForm = memo(
                       label="тип оплаты услуги"
                       name="paymentType"
                       defaultValue={values.paymentType}
-                      options={POST_PAYMENT_LIST}
+                      options={PAYMENT_TYPE_LIST}
                     />
 
                     <TextField

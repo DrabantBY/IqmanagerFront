@@ -1,3 +1,4 @@
+import type { PostType } from '@common/types';
 import type { AdminPostType } from '../../types';
 
 import { API } from '@common/const';
@@ -75,7 +76,7 @@ export class PostAdminApiService {
 
   static async upsertExtra(
     postId: string | number,
-    body: Partial<AdminPostType.Extra>,
+    body: Partial<PostType.Extra>,
   ) {
     const response = await ApiService.post(
       API.ADMIN.POSTS.EXTRA.UPSERT(postId),
@@ -85,12 +86,12 @@ export class PostAdminApiService {
       },
     );
 
-    return (await response.json()) as AdminPostType.Extra;
+    return (await response.json()) as PostType.Extra;
   }
 
   static async upsertRate(
     postId: string | number,
-    body: Partial<AdminPostType.Rate>[],
+    body: Partial<PostType.Rate>[],
   ) {
     const response = await ApiService.post(
       API.ADMIN.POSTS.RATE.UPSERT(postId),
@@ -100,7 +101,7 @@ export class PostAdminApiService {
       },
     );
 
-    return (await response.json()) as AdminPostType.Extra;
+    return (await response.json()) as PostType.Extra;
   }
 
   static async upsertRateImages(id: string | number, body: FormData) {

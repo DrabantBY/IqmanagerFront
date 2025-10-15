@@ -1,4 +1,6 @@
 import type { ChangeEvent, FormEvent, MouseEvent } from 'react';
+
+import type { PostType } from '@common/types';
 import type { AdminPostType } from '../types';
 
 import { useCallback, useEffect, useState } from 'react';
@@ -380,7 +382,7 @@ export const usePostAdminState = () => {
         e.preventDefault();
         const body = Object.fromEntries(
           new FormData(e.currentTarget),
-        ) as Partial<AdminPostType.Extra>;
+        ) as Partial<PostType.Extra>;
 
         const newExtra = await PostAdminService.upsertExtra(postId, body);
 
@@ -410,7 +412,7 @@ export const usePostAdminState = () => {
         e.preventDefault();
         const body = Object.fromEntries(
           new FormData(e.currentTarget),
-        ) as Partial<AdminPostType.Rate>;
+        ) as Partial<PostType.Rate>;
 
         const newExtra = await PostAdminService.upsertRate(postId, [body]);
 

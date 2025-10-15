@@ -1,3 +1,5 @@
+import type { EXTRA_TYPE_ENUM } from '@common/enums';
+
 export namespace BreadcrumbsType {
   type Item = [string, string];
 
@@ -87,5 +89,21 @@ export namespace BitrixType {
       operating_reset_at: number;
       operating: number;
     };
+  };
+}
+
+export namespace PostType {
+  type Rate = {
+    id: number;
+    name: string;
+    price: number;
+    image: string | null;
+  };
+
+  type Extra = {
+    id: number;
+    type: EXTRA_TYPE_ENUM;
+    title: string;
+    ratesAndServices: Rate[];
   };
 }

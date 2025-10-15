@@ -8,7 +8,7 @@ import type {
 
 import type { ORDER_STATUS_ENUM } from '@orders/enums';
 
-export namespace OrdersType {
+export namespace OrderType {
   type Data = {
     id: number;
     id_post: number;
@@ -44,4 +44,15 @@ export namespace OrdersType {
 
     extra: PostType.Extra[];
   };
+
+  type List = {
+    basket: Data[];
+    size: number;
+  };
+
+  type QueryParams = Partial<{
+    filter: ORDER_STATUS_ENUM;
+    page: string;
+    size: string;
+  }>;
 }

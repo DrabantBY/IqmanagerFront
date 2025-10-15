@@ -259,6 +259,7 @@ export enum OrderStatusEnum {
 
   /** выполнено, отзыв оставлен*/
   EXECUTED_REVIEWED = 'EXECUTED_REVIEWED',
+
   /** Просрочена оплата после внесения аванса */
   CANCELLED_ADVANCE_OVERDUE = 'CANCELLED_ADVANCE_OVERDUE',
 

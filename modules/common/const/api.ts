@@ -117,6 +117,11 @@ export const API = {
     BITRIX: () =>
       'https://iqmanager.bitrix24.ru/rest/13/y4gpfne9363o6bzz/crm.lead.add',
 
+    ORDERS: {
+      LIST: () => `${API.CLIENT.BASE()}/api/basket`,
+      DELETE: () => `${API.CLIENT.BASE()}/api/delElOr`,
+    },
+
     LOCATION: {
       COUNTRY: (country: string) =>
         `${API.CLIENT.BASE()}/api/choiceCountry/${country}`,

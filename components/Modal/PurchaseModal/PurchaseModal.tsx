@@ -113,7 +113,7 @@ const PurchaseModal = ({ basketItemData, refetch }: PurchaseModalProps) => {
                 await CartService.approveOrder(basketItemData.id);
                 dispatch(incrementBasketToggle());
                 showAlertSuccess(
-                  'закакз успешно подтвержден, ожидайте подтверждения исполнителем',
+                  'заказ успешно подтвержден, ожидайте подтверждения исполнителем',
                 );
               }}
             />
@@ -125,7 +125,7 @@ const PurchaseModal = ({ basketItemData, refetch }: PurchaseModalProps) => {
               onClick={async () => {
                 await CartService.deleteOrders([basketItemData.id]);
                 dispatch(incrementBasketToggle());
-                showAlertSuccess('закакз успешно отклонен и убран из корзины');
+                showAlertSuccess('заказ успешно отклонен и убран из корзины');
               }}
             />
           </div>

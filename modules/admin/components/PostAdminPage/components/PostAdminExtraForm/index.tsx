@@ -1,8 +1,9 @@
-import type { AdminPostType } from '../../types';
+import type { FormEvent } from 'react';
+import type { PostType } from '@common/types';
 
 import dynamic from 'next/dynamic';
 
-import { type FormEvent, memo } from 'react';
+import { memo } from 'react';
 
 import { AdminDialog } from '@admin/ui';
 
@@ -21,7 +22,7 @@ const LazyExtraForm = dynamic(
 
 type PostAdminExtraFormProps = {
   postId: number;
-  extraList: AdminPostType.Extra[];
+  extraList: PostType.Extra[];
   submitExtraForm: (
     e: FormEvent<HTMLFormElement>,
     value: string | number,

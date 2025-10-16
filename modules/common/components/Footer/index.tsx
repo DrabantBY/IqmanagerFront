@@ -77,7 +77,9 @@ export const Footer = () => {
 
             <address className={styles.footerAddress}>
               <a href="tel:+88007758566">8 800 775 85 66</a>
-              <a href="mailto:01iqmanager@gmail.com">01iqmanager@gmail.com</a>
+              <a href="mailto:IQmanager@iqmanager.org">
+                IQmanager@iqmanager.org
+              </a>
             </address>
 
             <Link className={styles.footerLogo} href="/">

@@ -1,9 +1,10 @@
 import type { FormEvent } from 'react';
-import type { AdminPostType } from '../../types';
+import type { PostType } from '@common/types';
+
+import { EXTRA_TYPE_LIST } from '@common/enums';
 
 import { AdminSelect } from '@admin/ui';
 
-import { EXTRA_TYPE_LIST } from '../../const';
 import { PostAdminRateForm } from './PostAdminRateForm';
 
 import Box from '@mui/material/Box';
@@ -16,7 +17,7 @@ import DriveFileRenameOutlineOutlinedIcon from '@mui/icons-material/DriveFileRen
 
 type PostAdminExtraItemProps = {
   postId: string | number;
-  extraItem: AdminPostType.Extra;
+  extraItem: PostType.Extra;
   submitExtraForm: (
     e: FormEvent<HTMLFormElement>,
     value: string | number,

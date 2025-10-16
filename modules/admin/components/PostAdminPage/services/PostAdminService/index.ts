@@ -1,6 +1,8 @@
+import type { PostType } from '@common/types';
 import type { AdminPostType } from '../../types';
+
+import { POST_STATUS_ENUM } from '../../const';
 import { PostAdminApiService } from './PostAdminApiService';
-import { POST_STATUS_ENUM } from '@admin/components/PostAdminPage/const';
 
 export class PostAdminService {
   static loadList(params: Partial<AdminPostType.Filters>) {
@@ -43,11 +45,11 @@ export class PostAdminService {
     return PostAdminApiService.upsertMainImage(id, body);
   }
 
-  static upsertExtra(id: string | number, body: Partial<AdminPostType.Extra>) {
+  static upsertExtra(id: string | number, body: Partial<PostType.Extra>) {
     return PostAdminApiService.upsertExtra(id, body);
   }
 
-  static upsertRate(id: string | number, body: Partial<AdminPostType.Rate>[]) {
+  static upsertRate(id: string | number, body: Partial<PostType.Rate>[]) {
     return PostAdminApiService.upsertRate(id, body);
   }
 

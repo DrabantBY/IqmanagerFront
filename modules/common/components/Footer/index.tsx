@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import { ContactLinks } from '@common/components';
+
 import LogoIcon from 'public/assets/svg/logo_new.svg';
 import VkIcon from 'public/assets/footer/vk.svg';
 import TelegramIcon from 'public/assets/footer/telegram.svg';
@@ -80,6 +82,7 @@ export const Footer = () => {
               <a href="mailto:IQmanager@iqmanager.org">
                 IQmanager@iqmanager.org
               </a>
+              <ContactLinks />
             </address>
 
             <Link className={styles.footerLogo} href="/">

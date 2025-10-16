@@ -1,0 +1,16 @@
+.contactList {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contactItem {
+  display: grid;
+  place-items: center;
+
+  &:hover {
+    img {
+      transform: scale(1.1);
+    }
+  }
+}

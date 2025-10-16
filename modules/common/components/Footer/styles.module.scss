@@ -1,6 +1,8 @@
 @use 'styles/variables' as vars;
 
-.footerShell {
+.footerSection {
+  padding-block-start: 24px;
+  padding-block-end: 50px;
   background-color: var(--clr-blue);
   background-image:
     url('/assets/footer/footer_bg_top.svg'),
@@ -15,16 +17,6 @@
 
   @media screen and (min-width: vars.$lg) {
     background-image: url('/assets/footer/footer_bg_top.svg');
-  }
-}
-
-.footerSection {
-  padding-block-start: 24px;
-  padding-block-end: 50px;
-
-  @media screen and (min-width: vars.$md) {
-    padding-block-start: 96px;
-    padding-block-end: 160px;
   }
 }
 
@@ -49,15 +41,10 @@
   row-gap: 20px;
   margin-block: 45px;
   color: var(--clr-blue);
-
-  @media screen and (min-width: vars.$lg) {
-    margin-block-start: 102px;
-    margin-block-end: 72px;
-  }
 }
 
 .footerSocialLink {
-  inline-size: 58px;
+  inline-size: 48px;
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -73,18 +60,10 @@
   }
 
   @media screen and (min-width: vars.$md) {
-    inline-size: 80px;
+    inline-size: 60px;
 
     svg {
-      transform: scale(2.5);
-    }
-
-    @media screen and (min-width: vars.$lg) {
-      inline-size: 120px;
-
-      svg {
-        transform: scale(4);
-      }
+      transform: scale(2);
     }
   }
 }

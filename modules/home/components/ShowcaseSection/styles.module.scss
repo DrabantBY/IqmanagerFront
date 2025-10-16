@@ -1,30 +1,13 @@
 @use 'styles/variables' as vars;
 
 .showcaseSection {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 16px;
   text-wrap: pretty;
   font-weight: 500;
 
-  @media screen and (min-width: vars.$md) {
-    flex-direction: row;
-  }
-}
-
-.showcaseBanner {
-  display: none;
-  flex-grow: 1;
-  flex-basis: 100%;
-  background-color: var(--clr-blue);
-  border-radius: 40px;
-  background-image: url('/assets/redesigned/templates/patterns.svg');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 101%;
-
   @media screen and (min-width: vars.$lg) {
-    display: block;
+    grid-template-columns: 1fr auto;
   }
 }
 
@@ -61,21 +44,29 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 16px;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1;
   text-align: center;
 
+  @media screen and (min-width: vars.$xs) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   @media screen and (min-width: vars.$md) {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    font-size: 32px;
+    font-size: 24px;
+  }
+
+  @media screen and (min-width: vars.$lg) {
+    grid-template-columns: initial;
+    gap: 8px;
   }
 }
 
 .showcaseLink {
-  display: block;
+  display: grid;
+  place-items: center;
   min-block-size: 42px;
-  block-size: 100%;
-  align-content: center;
+  padding-inline: 12px;
   color: var(--clr-blue);
   background-color: var(--clr-green);
   border-radius: 40px;
@@ -83,5 +74,9 @@
   &:hover {
     color: var(--clr-green);
     background-color: var(--clr-blue);
+  }
+
+  @media screen and (min-width: vars.$lg) {
+    min-inline-size: 220px;
   }
 }

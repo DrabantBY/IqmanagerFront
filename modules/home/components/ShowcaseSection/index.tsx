@@ -33,8 +33,6 @@ export const ShowcaseSection = () => {
   return (
     <section>
       <div className={`${styles.showcaseSection} __container`}>
-        <div className={styles.showcaseBanner} />
-
         <p className={styles.showcaseDescription}>
           IQ Manager — это умный конструктор мероприятий. Мы помогаем быстро и
           удобно связаться с профессионалами среды и организовать событие на

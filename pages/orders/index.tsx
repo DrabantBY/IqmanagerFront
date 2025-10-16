@@ -19,11 +19,14 @@ type OrdersPageProps = {
 };
 
 export const getServerSideProps = (async ({ req, query }) => {
-  const { access_token } = req.cookies;
+  const { guest_session } = req.cookies;
+  console.log(req.cookies);
+  const headers = { 'X-Guest-Session': guest_session };
+  console.log(headers);
 
   // const { basket, size } = await OrderService.loadList(
   //   query as OrderType.QueryParams,
-  //   access_token,
+  //
   // );
 
   return {
@@ -51,7 +54,7 @@ const OrdersPage = ({
 
       <section>
         <div className="__container">
-          <ul>
+          <ul className={styles.orderList}>
             {orders.map((order) => (
               <OrderCard key={order.id} order={order} />
             ))}

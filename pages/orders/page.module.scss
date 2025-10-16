@@ -1,0 +1,5 @@
+.orderList {
+  & > li:has(+ li) {
+    margin-block: 12px;
+  }
+}

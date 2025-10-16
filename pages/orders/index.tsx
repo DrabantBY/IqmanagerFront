@@ -19,10 +19,10 @@ type OrdersPageProps = {
 };
 
 export const getServerSideProps = (async ({ req, query }) => {
-  const { guest_session } = req.cookies;
-  console.log(req.cookies);
-  const headers = { 'X-Guest-Session': guest_session };
-  console.log(headers);
+  // const { guest_session } = req.cookies;
+  // console.log(req.cookies);
+  // const headers = { 'X-Guest-Session': guest_session };
+  // console.log(headers);
 
   // const { basket, size } = await OrderService.loadList(
   //   query as OrderType.QueryParams,
@@ -48,7 +48,7 @@ const OrdersPage = ({
   return (
     <>
       <Head>
-        <title>Ваши заказы | IQManager</title>
+        <title>Ваши заказы | IQ Manager</title>
         <meta name="description" content="список всех ваших заказов" />
       </Head>
 

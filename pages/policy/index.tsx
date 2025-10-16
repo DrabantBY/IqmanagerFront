@@ -6,7 +6,7 @@ const PolicyPage = () => {
   return (
     <>
       <Head>
-        <title>Политика конфиденциальности | IQManager</title>
+        <title>Политика конфиденциальности | IQ Manager</title>
         <meta
           name="description"
           content="Политика конфиденциальности IQmanager. Актуальная информация для клиентов."

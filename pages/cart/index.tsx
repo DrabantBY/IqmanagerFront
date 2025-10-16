@@ -13,7 +13,7 @@ const CartPage = () => {
   return (
     <>
       <Head>
-        <title>Корзина | IQManager</title>
+        <title>Корзина | IQ Manager</title>
         <meta
           name="description"
           content="список объявлений, помещенных в корзину"

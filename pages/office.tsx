@@ -78,10 +78,10 @@ const Office = ({ isCalendar }: OfficeProps) => {
           </>
         ) : (
           <>
-            <title>Личный кабинет | IQManager</title>
+            <title>Личный кабинет | IQ Manager</title>
             <meta
               name="mobile-web-app-title"
-              content="Личный кабинет | IQManager"
+              content="Личный кабинет | IQ Manager"
             />
           </>
         )}

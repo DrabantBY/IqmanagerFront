@@ -20,6 +20,7 @@ export namespace OrderType {
     dateOrder: number;
     dateReject: number;
     dateEvent: number;
+    dateEndEvent: number;
     duration: number;
     people: number;
     quantity: number;

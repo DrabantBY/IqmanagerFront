@@ -33,15 +33,51 @@ export enum ORDER_STATUS_ENUM {
 }
 
 export const ORDER_STATUS_LIST = [
-  ORDER_STATUS_ENUM.USER,
-  ORDER_STATUS_ENUM.PERFORMER,
-  ORDER_STATUS_ENUM.PAYMENT,
-  ORDER_STATUS_ENUM.PAID,
-  ORDER_STATUS_ENUM.EXECUTION,
-  ORDER_STATUS_ENUM.EXECUTED,
-  ORDER_STATUS_ENUM.REVIEWED,
-  ORDER_STATUS_ENUM.OVERDUE,
-  ORDER_STATUS_ENUM.NOT_PAID,
-  ORDER_STATUS_ENUM.CANCELLED,
-  ORDER_STATUS_ENUM.REFUND,
+  {
+    label: 'ожидают подтверждения',
+    value: ORDER_STATUS_ENUM.USER,
+  },
+
+  {
+    label: 'ожидают исполнителя',
+    value: ORDER_STATUS_ENUM.PERFORMER,
+  },
+
+  {
+    label: 'ожидают оплаты',
+    value: ORDER_STATUS_ENUM.PAYMENT,
+  },
+
+  {
+    label: 'оплачены и ожидают исполнения',
+    value: ORDER_STATUS_ENUM.EXECUTION,
+  },
+
+  {
+    label: 'исполнены',
+    value: ORDER_STATUS_ENUM.EXECUTED,
+  },
+
+  {
+    label: 'отклонены исполнителем',
+    value: ORDER_STATUS_ENUM.CANCELLED,
+  },
+
+  {
+    label: 'не оплачены',
+    value: ORDER_STATUS_ENUM.NOT_PAID,
+  },
 ];
+
+// export const ORDER_STATUS_FILTERS = {
+//   cancelled: [
+//     ORDER_STATUS_ENUM.OVERDUE,
+//     ORDER_STATUS_ENUM.NOT_PAID,
+//     ORDER_STATUS_ENUM.CANCELLED,
+//   ],
+//   executed: [ORDER_STATUS_ENUM.EXECUTED, ORDER_STATUS_ENUM.REVIEWED],
+//
+//   paid: [ORDER_STATUS_ENUM.EXECUTION],
+//
+//   waiting: [ORDER_STATUS_ENUM.PAYMENT, ORDER_STATUS_ENUM.PERFORMER],
+// };

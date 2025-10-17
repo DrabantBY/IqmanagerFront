@@ -1,5 +1,11 @@
+.orderBody {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+}
+
 .orderList {
-  & > li:has(+ li) {
+  & > li:not(:first-child) {
     margin-block: 12px;
   }
 }

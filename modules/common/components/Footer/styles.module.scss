@@ -3,6 +3,7 @@
 .footerSection {
   padding-block-start: 24px;
   padding-block-end: 50px;
+  padding-inline: 12px;
   background-color: var(--clr-blue);
   background-image:
     url('/assets/footer/footer_bg_top.svg'),
@@ -36,11 +37,20 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  column-gap: 40px;
-  row-gap: 20px;
+  justify-content: space-between;
+
   margin-block: 45px;
   color: var(--clr-blue);
+
+  @media screen and (min-width: vars.$xs) {
+    justify-content: center;
+    column-gap: 20px;
+    row-gap: 20px;
+  }
+
+  @media screen and (min-width: vars.$lg) {
+    column-gap: 40px;
+  }
 }
 
 .footerSocialLink {
@@ -95,6 +105,15 @@
 
 .footerAddress {
   font-style: normal;
+  transform: translateX(-50px);
+
+  @media screen and (min-width: vars.$xs) {
+    transform: translateX(-20px);
+  }
+
+  @media screen and (min-width: vars.$sm) {
+    transform: initial;
+  }
 }
 
 .footerNavList {

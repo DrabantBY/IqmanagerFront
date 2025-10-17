@@ -68,7 +68,9 @@ const PostsPage = ({
     <>
       <Head>
         <title>
-          {`${currentCategory.metaTitle || currentCategory.categoryNames} | IQManager`}
+          {/manager\s*$/i.test(currentCategory.metaTitle ?? '')
+            ? currentCategory.metaTitle
+            : `${currentCategory.metaTitle || currentCategory.categoryNames} | IQ Manager`}
         </title>
         <meta
           name="description"

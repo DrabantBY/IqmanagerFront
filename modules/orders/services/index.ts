@@ -7,7 +7,11 @@ export class OrderService {
     return OrderApiService.fetchList(params);
   }
 
-  static deleteList(ids: number[], autoReject: boolean = true) {
+  static deleteList(ids: (number | string)[], autoReject: boolean = false) {
     return OrderApiService.deleteList(ids, autoReject);
+  }
+
+  static approveOne(id: string | number) {
+    return OrderApiService.approveOne(id);
   }
 }

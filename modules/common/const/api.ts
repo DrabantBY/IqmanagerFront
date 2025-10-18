@@ -120,6 +120,8 @@ export const API = {
     ORDERS: {
       LIST: () => `${API.CLIENT.BASE()}/api/basket`,
       DELETE: () => `${API.CLIENT.BASE()}/api/delElOr`,
+      APPROVE: (id: string | number) =>
+        `${API.CLIENT.BASE()}/api/placeAnOrder/${id}`,
     },
 
     LOCATION: {
@@ -132,9 +134,6 @@ export const API = {
     },
 
     CART: {
-      APPROVE_ORDER: (id: string | number) =>
-        `${API.CLIENT.BASE()}/api/placeAnOrder/${id}`,
-      DELETE_LIST: () => `${API.CLIENT.BASE()}/api/delElOr/`,
       LIST: () => `${API.CLIENT.BASE()}/api/postsByIds`,
     },
 

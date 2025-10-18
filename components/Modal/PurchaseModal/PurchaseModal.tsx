@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 
 import { useShowAlert } from '@common/hooks';
-import { CartService } from '@cart/services';
+import { OrderService } from '@orders/services';
 
 import {
   modalSlice,
@@ -110,7 +110,7 @@ const PurchaseModal = ({ basketItemData, refetch }: PurchaseModalProps) => {
               style="FANCY"
               overwriteBtnStyle="w-fit"
               onClick={async () => {
-                await CartService.approveOrder(basketItemData.id);
+                await OrderService.approveOne(basketItemData.id);
                 dispatch(incrementBasketToggle());
                 showAlertSuccess(
                   'заказ успешно подтвержден, ожидайте подтверждения исполнителем',
@@ -123,7 +123,7 @@ const PurchaseModal = ({ basketItemData, refetch }: PurchaseModalProps) => {
               style="FANCY"
               overwriteBtnStyle="w-fit px-[10px]"
               onClick={async () => {
-                await CartService.deleteOrders([basketItemData.id]);
+                await OrderService.deleteList([basketItemData.id]);
                 dispatch(incrementBasketToggle());
                 showAlertSuccess('заказ успешно отклонен и убран из корзины');
               }}

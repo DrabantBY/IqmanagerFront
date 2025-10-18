@@ -7,8 +7,6 @@ import Head from 'next/head';
 import { DEFAULT_QUANTITY } from '@common/const';
 import { Pagination } from '@common/components';
 
-import { OrderService } from '@orders/services';
-
 import { OrderCard, OrderFilter } from '@orders/components';
 import { useOrderState } from '@orders/hooks';
 
@@ -45,7 +43,7 @@ const OrdersPage = ({
   // basket,
   // total,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const { basket, size } = useOrderState(query);
+  const { orders, ...callbacks } = useOrderState(query);
 
   return (
     <>
@@ -60,16 +58,18 @@ const OrdersPage = ({
             <OrderFilter status={query.filter as ORDER_STATUS_ENUM} />
 
             <ul className={styles.orderList}>
-              {basket.map((order) => (
-                <OrderCard key={order.id} order={order} />
+              {orders.basket.map((order) => (
+                <OrderCard key={order.id} order={order} {...callbacks} />
               ))}
             </ul>
 
-            <Pagination
-              pathname="/orders"
-              query={query}
-              length={Math.ceil(size / DEFAULT_QUANTITY)}
-            />
+            {orders.size === 0 ? null : (
+              <Pagination
+                pathname="/orders"
+                query={query}
+                length={Math.ceil(orders.size / DEFAULT_QUANTITY)}
+              />
+            )}
           </div>
         </div>
       </section>

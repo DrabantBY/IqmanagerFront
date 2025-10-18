@@ -1,18 +1,28 @@
 import type { OrderType } from '@orders/types';
+import type { ORDER_STATUS_ENUM } from '@orders/enums';
 
 import { memo } from 'react';
 
+import { Picture } from '@common/ui';
 import { formatTimestamp, formatIntlSuffix } from '@common/utils';
 
-import { Picture } from '@common/ui';
+import { ORDER_STATUS_WAIT, ORDER_STATUS_KEYS } from '@orders/enums';
+import { OrderClock, OrderControls } from '@orders/components';
 
 import styles from './styles.module.scss';
 
 type OrderCardProps = {
   order: OrderType.Data;
+  deleteOrder: (id: string | number) => void;
+  approveOrder: (id: string | number, status: ORDER_STATUS_ENUM) => void;
+  upsertOrder: (id: string | number, status: ORDER_STATUS_ENUM) => void;
 };
 
-export const OrderCard = memo(({ order }: OrderCardProps) => {
+export const OrderCard = memo(({ order, ...other }: OrderCardProps) => {
+  const isWaiting = ORDER_STATUS_WAIT.has(order.status);
+
+  console.log(order.dateReject * 1000 - Date.now());
+
   return (
     <li className={styles.orderShell}>
       <div className={styles.orderBody}>
@@ -21,12 +31,22 @@ export const OrderCard = memo(({ order }: OrderCardProps) => {
           classImage={styles.orderImage}
           src={order.image}
         />
-        <div>
+        <div className={styles.orderHeader}>
           <h3 className={styles.orderTitle}>{order.name}</h3>
           <hr />
           <p className={styles.orderId}>Заказ: {order.id}</p>
           <hr />
-          <p className={styles.orderId}>Статус: {order.status}</p>
+          <p className={styles.orderStatus}>
+            {ORDER_STATUS_KEYS[order.status]}
+
+            {!isWaiting ? null : (
+              <OrderClock
+                orderId={order.id}
+                status={order.status}
+                date={order.dateReject * 1000}
+              />
+            )}
+          </p>
         </div>
       </div>
 
@@ -72,16 +92,19 @@ export const OrderCard = memo(({ order }: OrderCardProps) => {
         <li className={styles.orderDataItem}>
           Длительность:
           <hr />
-          <span>{formatIntlSuffix(order.duration, 'hour')}</span>
-        </li>
-
-        <li className={styles.orderDataItem}>
-          Стоимость:
-          <hr />
           <span>
-            {order.price} {order.currency}
+            {formatIntlSuffix(Math.trunc(order.duration), 'hour')}{' '}
+            {formatIntlSuffix((order.duration % 1) * 60, 'minute')}
           </span>
         </li>
+
+        {/*<li className={styles.orderDataItem}>*/}
+        {/*  Стоимость:*/}
+        {/*  <hr />*/}
+        {/*  <span>*/}
+        {/*    {order.price} {order.currency}*/}
+        {/*  </span>*/}
+        {/*</li>*/}
 
         <li className={styles.orderDataItem}>
           Доставка:
@@ -109,6 +132,8 @@ export const OrderCard = memo(({ order }: OrderCardProps) => {
           </span>
         </li>
       </ul>
+
+      <OrderControls orderId={order.id} status={order.status} {...other} />
     </li>
   );
 });

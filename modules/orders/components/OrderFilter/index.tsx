@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 import { Aside } from '@common/ui';
 
-import { ORDER_STATUS_LIST } from '@orders/enums';
+import { ORDER_STATUS_LIST, ORDER_STATUS_KEYS } from '@orders/enums';
 
 import styles from './styles.module.scss';
 
@@ -20,23 +20,26 @@ export const OrderFilter = memo(({ status }: OrderFilterProps) => {
       <ul className={styles.orderFilterList}>
         <hr />
         <li className={status ? styles.orderFilter : styles.orderFilterActive}>
-          <Link href="/orders">все статусы</Link>
+          <Link href="/orders" scroll={false}>
+            все статусы
+          </Link>
         </li>
         <hr />
-        {ORDER_STATUS_LIST.map(({ label, value }) => (
-          <Fragment key={value}>
+        {ORDER_STATUS_LIST.map((item) => (
+          <Fragment key={item}>
             <li
               className={
-                status === value ? styles.orderFilterActive : styles.orderFilter
+                status === item ? styles.orderFilterActive : styles.orderFilter
               }
             >
               <Link
                 href={{
                   pathname: '/orders',
-                  query: { filter: value, page: 0 },
+                  query: { filter: item, page: 0 },
                 }}
+                scroll={false}
               >
-                {label}
+                {ORDER_STATUS_KEYS[item]}
               </Link>
             </li>
             <hr />

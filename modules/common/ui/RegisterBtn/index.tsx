@@ -8,8 +8,10 @@ import { toggleModalOn } from 'store/Modal/modalSlice';
 
 import { useAvatarDrawerActions } from '../../../../components/Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 
+import styles from './styles.module.scss';
+
 type RegisterBtnProps = {
-  className: string;
+  className?: string;
   label: string;
 };
 
@@ -31,7 +33,11 @@ export const RegisterBtn = memo(({ className, label }: RegisterBtnProps) => {
   };
 
   return (
-    <button type="button" className={className} onClick={openForm}>
+    <button
+      type="button"
+      className={className || styles.registerBtn}
+      onClick={openForm}
+    >
       {label}
     </button>
   );

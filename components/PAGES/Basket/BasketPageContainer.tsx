@@ -240,8 +240,6 @@ export interface IOrderItem {
 }
 
 export enum OrderStatusEnum {
-  WAITING_USER = 'WAITING_USER',
-
   /** Ждет ответа исполнителя */
   WAITING_PERFORMER = 'WAITING_PERFORMER',
 

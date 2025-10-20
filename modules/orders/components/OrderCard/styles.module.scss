@@ -44,10 +44,14 @@
 .orderStatus {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
   font-variant: all-small-caps;
   font-size: 16px;
   font-weight: 600;
+  color: var(--clr-green);
+  background-color: var(--clr-blue);
 }
 
 .orderDataList {

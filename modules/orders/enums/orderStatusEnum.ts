@@ -1,6 +1,4 @@
 export enum ORDER_STATUS_ENUM {
-  USER = 'WAITING_USER',
-
   /** Ждет ответа исполнителя */
   PERFORMER = 'WAITING_PERFORMER',
 
@@ -39,7 +37,6 @@ export const ORDER_STATUS_WAIT = new Set([
 ]);
 
 export const ORDER_STATUS_KEYS = {
-  [ORDER_STATUS_ENUM.USER]: 'ожидает подтверждения',
   [ORDER_STATUS_ENUM.PERFORMER]: 'ожидает исполнителя',
   [ORDER_STATUS_ENUM.PAYMENT]: 'ожидает оплаты',
   [ORDER_STATUS_ENUM.EXECUTION]: 'оплачен и ожидает исполнения',
@@ -49,7 +46,6 @@ export const ORDER_STATUS_KEYS = {
 };
 
 export const ORDER_STATUS_LIST = [
-  ORDER_STATUS_ENUM.USER,
   ORDER_STATUS_ENUM.PERFORMER,
   ORDER_STATUS_ENUM.PAYMENT,
   ORDER_STATUS_ENUM.EXECUTION,

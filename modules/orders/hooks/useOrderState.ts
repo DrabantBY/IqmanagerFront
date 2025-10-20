@@ -47,21 +47,6 @@ export const useOrderState = (query: OrderType.QueryParams) => {
     [ALERT_MESSAGES],
   );
 
-  const approveOrder = useCallback(
-    async (id: string | number, status: ORDER_STATUS_ENUM) => {
-      try {
-        await OrderService.approveOne(id);
-
-        upsertStatus(id, status);
-
-        showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
-      } catch {
-        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
-      }
-    },
-    [ALERT_MESSAGES, upsertStatus],
-  );
-
   const upsertOrder = useCallback(
     async (id: string | number, status: ORDER_STATUS_ENUM) => {
       try {
@@ -77,5 +62,5 @@ export const useOrderState = (query: OrderType.QueryParams) => {
     [ALERT_MESSAGES, upsertStatus],
   );
 
-  return { orders, deleteOrder, approveOrder, upsertOrder };
+  return { orders, deleteOrder, upsertOrder };
 };

@@ -14,14 +14,11 @@ import styles from './styles.module.scss';
 type OrderCardProps = {
   order: OrderType.Data;
   deleteOrder: (id: string | number) => void;
-  approveOrder: (id: string | number, status: ORDER_STATUS_ENUM) => void;
   upsertOrder: (id: string | number, status: ORDER_STATUS_ENUM) => void;
 };
 
 export const OrderCard = memo(({ order, ...other }: OrderCardProps) => {
   const isWaiting = ORDER_STATUS_WAIT.has(order.status);
-
-  console.log(order.dateReject * 1000 - Date.now());
 
   return (
     <li className={styles.orderShell}>

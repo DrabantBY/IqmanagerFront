@@ -1,5 +1,4 @@
 import type { InferGetServerSidePropsType, GetServerSideProps } from 'next';
-import type { OrderType } from '@orders/types';
 import type { ORDER_STATUS_ENUM } from '@orders/enums';
 
 import Head from 'next/head';
@@ -20,7 +19,6 @@ type OrdersPageProps = {
 
 export const getServerSideProps = (async ({ req, query }) => {
   // const { guest_session } = req.cookies;
-  console.log(req.cookies);
   // const headers = { 'X-Guest-Session': guest_session };
   // console.log(headers);
 

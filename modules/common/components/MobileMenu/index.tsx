@@ -3,7 +3,7 @@ import type { CategoriesType } from '@categories/types';
 import Link from 'next/link';
 
 import { SideMenuShell } from '@common/ui';
-import { CategoryList, ProposalForm } from '@common/components';
+import { CategoryList } from '@common/components';
 
 import MenuSvg from 'public/assets/svg/menu.svg';
 
@@ -43,13 +43,11 @@ export const MobileMenu = ({ menu }: MobileMenuPropsType) => {
                 </Link>
               </li>
               <hr />
+              <Link href="/application" className={styles.openRequestBtn}>
+                решите за меня :)
+              </Link>
             </CategoryList>
           </nav>
-
-          <ProposalForm
-            className={styles.openRequestBtn}
-            label="решите за меня :)"
-          />
         </>
       )}
     </SideMenuShell>

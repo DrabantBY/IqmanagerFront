@@ -4,7 +4,7 @@ const PERFORMER_BANNER = {
     { title: 'ВЫ ИСПОЛНИТЕЛЬ?', subtitle: 'вместе сделаем праздники ярче!' },
   ],
   text: 'Жмите кнопку — обсудим детали. ',
-  actionLabel: 'оставить заявку',
+  link: { href: '/application', label: 'оставить заявку' },
   bgImage: {
     mobile: '/assets/category/bg_performer_mobile.png',
     desktop: '/assets/category/bg_performer.png',
@@ -22,7 +22,7 @@ export const BANNERS_DICTIONARY = {
         },
       ],
       text: 'Поможем организовать праздник мечты любого ребенка на любой бюджет!',
-      actionLabel: 'оставить заявку',
+      link: { href: '/application', label: 'оставить заявку' },
       bgImage: {
         mobile: '/assets/category/bg_children_mobile.png',
         desktop: '/assets/category/bg_children.png',
@@ -35,7 +35,7 @@ export const BANNERS_DICTIONARY = {
         { title: '1000+', subtitle: 'детских праздников' },
         { title: '15+ лет', subtitle: 'проводим праздники' },
       ],
-      actionLabel: 'оставить заявку',
+      link: { href: '/application', label: 'оставить заявку' },
       bgImage: {
         mobile: '/assets/category/bg_family_mobile.png',
         desktop: '/assets/category/bg_family.png',
@@ -48,7 +48,7 @@ export const BANNERS_DICTIONARY = {
         { title: 'ПАМЯТКА-ЧЕКЛИСТ', subtitle: 'бесплатно и всегда под рукой' },
       ],
       text: 'Внутри — список всего, что нужно учесть, чтобы праздник стал мечтой для ребёнка.',
-      actionLabel: 'получить',
+      link: { href: '/application', label: 'получить' },
       bgImage: {
         mobile: '/assets/category/bg_checklist_mobile.png',
         desktop: '/assets/category/bg_checklist.png',
@@ -75,7 +75,7 @@ export const BANNERS_DICTIONARY = {
         },
       ],
       text: 'Поможем организовать праздник мечты любого ребенка на любой бюджет!',
-      actionLabel: 'оставить заявку',
+      link: { href: '/application', label: 'оставить заявку' },
       bgImage: {
         mobile: '/assets/category/bg_children_mobile.png',
         desktop: '/assets/category/bg_children.png',
@@ -88,7 +88,7 @@ export const BANNERS_DICTIONARY = {
         { title: '1000+', subtitle: 'детских праздников' },
         { title: '15+ лет', subtitle: 'проводим праздники' },
       ],
-      actionLabel: 'оставить заявку',
+      link: { href: '/application', label: 'оставить заявку' },
       bgImage: {
         mobile: '/assets/category/bg_family_mobile.png',
         desktop: '/assets/category/bg_family.png',
@@ -101,7 +101,7 @@ export const BANNERS_DICTIONARY = {
         { title: 'ПАМЯТКА-ЧЕКЛИСТ', subtitle: 'бесплатно и всегда под рукой' },
       ],
       text: 'Внутри — список всего, что нужно учесть, чтобы праздник стал мечтой для ребёнка.',
-      actionLabel: 'получить',
+      link: { href: '/application', label: 'получить' },
       bgImage: {
         mobile: '/assets/category/bg_checklist_mobile.png',
         desktop: '/assets/category/bg_checklist.png',
@@ -262,7 +262,7 @@ export const BANNERS_DICTIONARY = {
   nodata: [
     {
       text: 'Пока мы обновляем раздел и ищем новых звездных исполнителей, праздник может начаться уже сейчас. Оставьте заявку, и менеджер свяжется с вами для бесплатной консультации.',
-      actionLabel: 'оставить заявку',
+      link: { href: '/application', label: 'оставить заявку' },
     },
     PERFORMER_BANNER,
   ],

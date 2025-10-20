@@ -17,17 +17,18 @@
 }
 
 .openRequestBtn {
-  display: block;
+  display: grid;
+  place-items: center;
   inline-size: 100%;
   block-size: 36px;
   align-content: center;
-  margin-block-start: 24px;
+  margin-block-start: 12px;
+  color: var(--clr-blue);
   background-color: var(--clr-green);
   border-radius: 20px;
   line-height: 1;
 
   &:hover {
-    color: var(--clr-green);
-    background-color: var(--clr-blue);
+    background-color: var(--clr-violet);
   }
 }

@@ -1,4 +1,4 @@
-import { ProposalForm } from '@common/components';
+import Link from 'next/link';
 
 import styles from './styles.module.scss';
 
@@ -11,7 +11,9 @@ export const NoPosts = () => {
         для бесплатной консультации.
       </p>
 
-      <ProposalForm className={styles.bannerBtn} label="оставить заявку" />
+      <Link className={styles.bannerBtn} href="/application">
+        оставить заявку
+      </Link>
     </div>
   );
 };

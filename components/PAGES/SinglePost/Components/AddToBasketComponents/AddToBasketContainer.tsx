@@ -188,7 +188,6 @@ const AddToBasketContainer = ({ post }: Props) => {
       )}
 
       <div className="w-full border-b border-slate-200" />
-
       {isLoggedIn && !isAdminForBasketRole(role) ? <ClientOrderModal /> : null}
       {isLoggedIn && isAdminForBasketRole(role) ? <AdminOrderModal /> : null}
       {!isLoggedIn ? <RegisterBtn label="оформить заказ" /> : null}

@@ -2,6 +2,8 @@ import Head from 'next/head';
 
 import { ApplicationFormik } from '@application/components';
 
+export const getStaticProps = () => ({ props: {} });
+
 const ApplicationPage = () => {
   return (
     <>

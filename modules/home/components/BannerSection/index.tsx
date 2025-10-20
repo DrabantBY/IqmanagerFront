@@ -5,7 +5,6 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 
 import { API } from '@common/const';
-import { ProposalForm } from '@common/components';
 import { useScreenSize } from '@common/hooks';
 import { divideTextList } from '@common/utils';
 
@@ -69,15 +68,10 @@ export const BannerSection = ({ banners }: BannerSectionProps) => {
                   ))}
                 </ul>
 
-                {linkPresence ? (
+                {!linkPresence ? null : (
                   <Link className={styles.bannerLink} href={linkAddress || '#'}>
                     {linkInscription}
                   </Link>
-                ) : (
-                  <ProposalForm
-                    className={styles.bannerLink}
-                    label={linkInscription ?? 'оставить заявку'}
-                  />
                 )}
               </SwiperSlide>
             ),

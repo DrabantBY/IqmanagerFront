@@ -1,7 +1,7 @@
+import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 
-import { ProposalForm } from '@common/components';
 import { useScreenSize } from '@common/hooks';
 
 import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
@@ -17,7 +17,7 @@ type CategoryBannerProps = {
     tag: string;
     headers: { title: string; subtitle: string }[];
     text: string;
-    actionLabel: string;
+    link?: { href: string; label: string };
     bgImage: { mobile: string; desktop: string };
   }>[];
 };
@@ -39,34 +39,34 @@ export const CategoryBanner = ({ data }: CategoryBannerProps) => {
         prevEl: '.swiper-button-prev',
       }}
     >
-      {data.map(
-        ({ tag, headers, text, actionLabel, bgImage }, index: number) => (
-          <SwiperSlide
-            className={styles.bannerSlide}
-            key={index}
-            style={{
-              backgroundImage: `url(${isMobile ? bgImage?.mobile : bgImage?.desktop})`,
-            }}
-          >
-            {tag ? <p className={styles.bannerTag}>{tag}</p> : null}
+      {data.map(({ tag, headers, text, link, bgImage }, index: number) => (
+        <SwiperSlide
+          className={styles.bannerSlide}
+          key={index}
+          style={{
+            backgroundImage: `url(${isMobile ? bgImage?.mobile : bgImage?.desktop})`,
+          }}
+        >
+          {tag ? <p className={styles.bannerTag}>{tag}</p> : null}
 
-            {!headers
-              ? null
-              : headers.map(({ title, subtitle }) => (
-                  <h2 className={styles.bannerTitle} key={title}>
-                    {title}
-                    <span>{subtitle}</span>
-                  </h2>
-                ))}
+          {!headers
+            ? null
+            : headers.map(({ title, subtitle }) => (
+                <h2 className={styles.bannerTitle} key={title}>
+                  {title}
+                  <span>{subtitle}</span>
+                </h2>
+              ))}
 
-            {text ? <p className={styles.bannerSubtitle}>{text}</p> : null}
+          {text ? <p className={styles.bannerSubtitle}>{text}</p> : null}
 
-            {actionLabel ? (
-              <ProposalForm className={styles.bannerBtn} label={actionLabel} />
-            ) : null}
-          </SwiperSlide>
-        ),
-      )}
+          {!link ? null : (
+            <Link className={styles.bannerBtn} href={link.href}>
+              {link.label}
+            </Link>
+          )}
+        </SwiperSlide>
+      ))}
 
       <button type="button" className="swiper-button-next">
         <ArrowNextIcon />

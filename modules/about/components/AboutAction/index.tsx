@@ -1,16 +1,14 @@
 import Link from 'next/link';
 
-import { ProposalForm } from '@common/components';
+import { RegisterBtn } from '@common/ui';
 
 import styles from './styles.module.scss';
-import { RegisterBtn } from '@common/ui';
 
 type AboutActionProps = {
   title: string;
   label: string;
   link?: string | null;
   register?: boolean;
-  proposal?: boolean;
 };
 
 export const AboutAction = ({
@@ -18,7 +16,6 @@ export const AboutAction = ({
   label,
   link = null,
   register = false,
-  proposal = false,
 }: AboutActionProps) => {
   return (
     <section>
@@ -33,10 +30,6 @@ export const AboutAction = ({
             <Link className="aboutPageLink" href={link}>
               {label}
             </Link>
-          )}
-
-          {!proposal ? null : (
-            <ProposalForm className="aboutPageLink" label={label} />
           )}
         </article>
       </div>

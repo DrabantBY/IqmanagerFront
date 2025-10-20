@@ -4,7 +4,6 @@ import { useRouter } from 'next/router';
 
 import OrganizationPhone from './OrganizationPhone';
 import dynamic from 'next/dynamic';
-import { ProposalForm } from '@common/components';
 import LogoIcon from 'public/assets/svg/logo_new.svg';
 
 const DynamicRightMenuButtons = dynamic(() => import('./RightMenuButtons'), {
@@ -42,10 +41,12 @@ const NavPannel = () => {
         О нас
       </Link>
 
-      <ProposalForm
+      <Link
+        href="/application"
         className="w-[150px] h-[25px] lg:w-[206px] lg:h-[35px] cursor-pointer transition-all duration-200 bg-iqGreenColor hover:bg-iqBlueColor hover:text-iqAccentColor text-iqBlueColor flex justify-center items-center rounded-iqXL"
-        label="решите за меня :)"
-      />
+      >
+        решите за меня :)
+      </Link>
 
       <Link
         href="/"

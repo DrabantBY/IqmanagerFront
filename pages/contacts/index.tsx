@@ -1,3 +1,5 @@
+import type { InferGetStaticPropsType, GetStaticProps } from 'next';
+
 import Head from 'next/head';
 
 import { OurMapLocation } from '@googlemaps/OurMapLocation';
@@ -6,22 +8,35 @@ import { ContactLinks } from '@common/components';
 
 import styles from './page.module.scss';
 
-const CONTACTS = [
-  { label: 'Телефон', value: '8 (800) 775 85 66' },
-  {
-    label: 'Электронная почта',
-    value: 'IQmanager@iqmanager.org',
-  },
-  { label: 'Адрес', value: 'г. Москва, ул. Тимура Фрунзе, д. 20' },
-  { label: 'Веб сайт', value: 'iqmanager.org' },
-  {
-    label: 'Время работы офиса для подписания договара',
-    value: 'Понедельник - Пятница. Предварительная запись с 10:00 до 18:00',
-  },
-  { label: 'Выходные дни', value: 'Суббота, Воскресенье' },
-];
+type ContactsPageProps = {
+  contacts: Array<{ label: string; value: string }>;
+};
 
-const ContactsPage = () => (
+export const getStaticProps = (() => {
+  return {
+    props: {
+      contacts: [
+        { label: 'Телефон', value: '8 (800) 775 85 66' },
+        {
+          label: 'Электронная почта',
+          value: 'IQmanager@iqmanager.org',
+        },
+        { label: 'Адрес', value: 'г. Москва, ул. Тимура Фрунзе, д. 20' },
+        { label: 'Веб сайт', value: 'iqmanager.org' },
+        {
+          label: 'Время работы офиса для подписания договара',
+          value:
+            'Понедельник - Пятница. Предварительная запись с 10:00 до 18:00',
+        },
+        { label: 'Выходные дни', value: 'Суббота, Воскресенье' },
+      ],
+    },
+  };
+}) satisfies GetStaticProps<ContactsPageProps>;
+
+const ContactsPage = ({
+  contacts,
+}: InferGetStaticPropsType<typeof getStaticProps>) => (
   <>
     <Head>
       <title>
@@ -41,7 +56,7 @@ const ContactsPage = () => (
           <div>
             <h2 className={styles.contactsTitle}>Контактная информация</h2>
             <ul className={styles.contactsList}>
-              {CONTACTS.map(({ label, value }) => (
+              {contacts.map(({ label, value }) => (
                 <li key={label}>
                   {label}: <span>{value}</span>
                 </li>

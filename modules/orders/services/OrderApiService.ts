@@ -27,9 +27,15 @@ export class OrderApiService {
     });
   }
 
-  static async approveOne(id: string | number) {
-    await ApiService.post(API.CLIENT.ORDERS.APPROVE(id), {
+  static async payTinkoff(id: string | number) {
+    const response = await ApiService.post(API.CLIENT.ORDERS.PAYMENT.TBANK(), {
+      params: { orderId: `${id}` },
       credentials: true,
     });
+
+    return (await response.json()) as {
+      paymentId: string;
+      paymentUrl: string;
+    };
   }
 }

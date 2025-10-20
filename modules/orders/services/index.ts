@@ -11,7 +11,7 @@ export class OrderService {
     return OrderApiService.deleteList(ids, autoReject);
   }
 
-  static approveOne(id: string | number) {
-    return OrderApiService.approveOne(id);
+  static payTinkoff(orderId: string | number) {
+    return OrderApiService.payTinkoff(orderId);
   }
 }

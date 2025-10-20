@@ -1,4 +1,3 @@
-import { TbankBtn } from '@tbank/components/TbankBtn';
 import { SberBtn } from './SberBtn';
 
 import { IBasketItem } from 'components/PAGES/Basket/BasketPageContainer';
@@ -55,7 +54,6 @@ const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
   return (
     <div className="flex flex-col gap-4 mt-4">
       <SberBtn onClick={handlePaymentSber} disabled={loadingSber} />
-      <TbankBtn orderId={basketItem.id} />
     </div>
   );
 };

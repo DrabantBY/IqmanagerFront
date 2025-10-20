@@ -120,43 +120,39 @@ export const API = {
     ORDERS: {
       LIST: () => `${API.CLIENT.BASE()}/api/basket`,
       DELETE: () => `${API.CLIENT.BASE()}/api/delElOr`,
-      APPROVE: (id: string | number) =>
-        `${API.CLIENT.BASE()}/api/placeAnOrder/${id}`,
-    },
 
-    LOCATION: {
-      COUNTRY: (country: string) =>
-        `${API.CLIENT.BASE()}/api/choiceCountry/${country}`,
-      REGION: (region: string, countryId: string | number) =>
-        `${API.CLIENT.BASE()}/api/choiceRegion/${countryId}/${region}`,
-      CITY: (city: string, regionId: string | number) =>
-        `${API.CLIENT.BASE()}/api/choiceCity/${regionId}/${city}`,
+      PAYMENT: {
+        TBANK: () => `${API.CLIENT.BASE()}/api/tbank/init`,
+      },
     },
+  },
 
-    CART: {
-      LIST: () => `${API.CLIENT.BASE()}/api/postsByIds`,
-    },
+  LOCATION: {
+    COUNTRY: (country: string) =>
+      `${API.CLIENT.BASE()}/api/choiceCountry/${country}`,
+    REGION: (region: string, countryId: string | number) =>
+      `${API.CLIENT.BASE()}/api/choiceRegion/${countryId}/${region}`,
+    CITY: (city: string, regionId: string | number) =>
+      `${API.CLIENT.BASE()}/api/choiceCity/${regionId}/${city}`,
+  },
 
-    TBANK: {
-      BASE: () => `${API.CLIENT.BASE()}/api/tbank`,
-      INIT: () => `${API.CLIENT.TBANK.BASE()}/init`,
-    },
+  CART: {
+    LIST: () => `${API.CLIENT.BASE()}/api/postsByIds`,
+  },
 
-    AUTH: {
-      QUERY_CODE: () => `${API.CLIENT.BASE()}/api/getCode`,
-      RESET_CODE: () => `${API.CLIENT.BASE()}/api/pswdResetCode`,
-    },
+  AUTH: {
+    QUERY_CODE: () => `${API.CLIENT.BASE()}/api/getCode`,
+    RESET_CODE: () => `${API.CLIENT.BASE()}/api/pswdResetCode`,
+  },
 
-    CATEGORY: {
-      LIST: () => `${API.CLIENT.BASE()}/api/`,
-      ITEM: (id: string | number) => `${API.CLIENT.BASE()}/api/category/${id}`,
-      HISTORY: (id: string | number) =>
-        `${API.CLIENT.BASE()}/api/history/${id}`,
-    },
+  CATEGORY: {
+    LIST: () => `${API.CLIENT.BASE()}/api/`,
+    ITEM: (id: string | number) => `${API.CLIENT.BASE()}/api/category/${id}`,
+    HISTORY: (id: string | number) => `${API.CLIENT.BASE()}/api/history/${id}`,
+  },
 
-    POSTS: {
-      LIST: () => `${API.CLIENT.BASE()}/api/posts`,
-      POPULAR: () => `${API.CLIENT.BASE()}/api/popularPosts`,
-    },
+  POSTS: {
+    LIST: () => `${API.CLIENT.BASE()}/api/posts`,
+    POPULAR: () => `${API.CLIENT.BASE()}/api/popularPosts`,
   },
 };

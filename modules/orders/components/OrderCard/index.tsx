@@ -44,6 +44,7 @@ export const OrderCard = memo(({ order, ...other }: OrderCardProps) => {
                 orderId={order.id}
                 status={order.status}
                 date={order.dateReject * 1000}
+                callback={other.deleteOrder}
               />
             )}
           </p>

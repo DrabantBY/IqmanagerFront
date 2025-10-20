@@ -12,30 +12,33 @@ type OrderClockProps = {
   orderId: string | number;
   status: ORDER_STATUS_ENUM;
   date: number;
+  callback: (id: string | number) => void;
 };
 
-export const OrderClock = memo(({ orderId, date }: OrderClockProps) => {
-  const [time, setTime] = useState(() => Math.max(0, date - Date.now()));
+export const OrderClock = memo(
+  ({ orderId, date, callback }: OrderClockProps) => {
+    const [time, setTime] = useState(() => Math.max(0, date - Date.now()));
 
-  useEffect(() => {
-    if (time <= 0) return;
+    useEffect(() => {
+      if (time <= 0) return;
 
-    const timer = setInterval(() => {
-      setTime((prevTime) => prevTime - 1000);
-    }, 1000);
+      const timer = setInterval(() => {
+        setTime((prevTime) => prevTime - 1000);
+      }, 1000);
 
-    return () => clearInterval(timer);
-  }, []);
+      return () => clearInterval(timer);
+    }, []);
 
-  useEffect(() => {
-    if (time > 0) {
-      return;
-    }
+    useEffect(() => {
+      if (time > 0) {
+        return;
+      }
 
-    // OrderService.upsertOrder(orderId);
-  }, [time]);
+      callback(orderId);
+    }, [time, orderId]);
 
-  return time <= 0 ? null : (
-    <span className={styles.orderClock}>{formatClock(new Date(time))}</span>
-  );
-});
+    return time <= 0 ? null : (
+      <span className={styles.orderClock}>{formatClock(new Date(time))}</span>
+    );
+  },
+);

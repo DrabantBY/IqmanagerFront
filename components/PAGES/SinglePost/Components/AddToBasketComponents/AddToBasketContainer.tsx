@@ -22,6 +22,7 @@ import { isAdminForBasketRole } from 'utils/isAdminForBasketRole';
 import { LocalesEnum } from '../../../../Modal/LanguageAndLocation/LanguageSelection';
 import { mapPaymentType } from '../../../../NewPostForm/api/newPostFormApi';
 import FancyTable, { ITableEntry } from '../../../../UI/FancyTable/FancyTable';
+import { RegisterBtn } from '@common/ui';
 
 interface Props {
   post: IndividualPost;
@@ -33,6 +34,7 @@ const AddToBasketContainer = ({ post }: Props) => {
 
   const selectedEvent = useSelector((state: AppState) => state.selectedEvent);
   const role = useSelector((state: AppState) => state.header.data.role);
+  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
 
   useEffect(() => {
     if (post.id !== selectedEvent.id) {
@@ -187,7 +189,9 @@ const AddToBasketContainer = ({ post }: Props) => {
 
       <div className="w-full border-b border-slate-200" />
 
-      {isAdminForBasketRole(role) ? <AdminOrderModal /> : <ClientOrderModal />}
+      {isLoggedIn && !isAdminForBasketRole(role) ? <ClientOrderModal /> : null}
+      {isLoggedIn && isAdminForBasketRole(role) ? <AdminOrderModal /> : null}
+      {!isLoggedIn ? <RegisterBtn label="оформить заказ" /> : null}
     </div>
   );
 };

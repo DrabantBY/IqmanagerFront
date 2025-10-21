@@ -16,7 +16,6 @@ export const validationSchema = Yup.object().shape({
   PHONE: Yup.string()
     .matches(/^\d{11}$/, 'номер должен содержать 11 цифр')
     .required('обязательно для заполнения'),
-  COMMENTS: Yup.string().required('обязательно для заполнения'),
   policy: Yup.bool().isTrue(
     'подтвердите ознакомление с политикой конфиденциальности',
   ),

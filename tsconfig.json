@@ -19,6 +19,7 @@
     "plugins": [{ "name": "next" }],
     "baseUrl": ".",
     "paths": {
+      "@banners/*": ["./modules/banners/*"],
       "@application/*": ["./modules/application/*"],
       "@common/*": ["./modules/common/*"],
       "@categories/*": ["./modules/categories/*"],

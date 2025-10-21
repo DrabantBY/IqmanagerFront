@@ -30,6 +30,21 @@ export const BANNERS_DICTIONARY = {
     },
 
     {
+      tag: 'Готовь сани летом, а новогодний праздник — осенью!',
+      headers: [
+        {
+          subtitle: 'Самое время пригласить Деда Мороза',
+        },
+      ],
+
+      link: { href: '/application', label: 'оставить заявку' },
+      bgImage: {
+        mobile: '/assets/category/bg_grandpa_mobile.png',
+        desktop: '/assets/category/bg_grandpa.png',
+      },
+    },
+
+    {
       tag: 'Организуем незабываемые праздники для вас',
       headers: [
         { title: '1000+', subtitle: 'детских праздников' },

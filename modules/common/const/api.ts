@@ -117,6 +117,13 @@ export const API = {
     BITRIX: () =>
       'https://iqmanager.bitrix24.ru/rest/13/y4gpfne9363o6bzz/crm.lead.add',
 
+    CATEGORY: {
+      LIST: () => `${API.CLIENT.BASE()}/api/`,
+      ITEM: (id: string | number) => `${API.CLIENT.BASE()}/api/category/${id}`,
+      HISTORY: (id: string | number) =>
+        `${API.CLIENT.BASE()}/api/history/${id}`,
+    },
+
     ORDERS: {
       LIST: () => `${API.CLIENT.BASE()}/api/basket`,
       DELETE: () => `${API.CLIENT.BASE()}/api/delElOr`,
@@ -125,34 +132,28 @@ export const API = {
         TBANK: () => `${API.CLIENT.BASE()}/api/tbank/init`,
       },
     },
-  },
 
-  LOCATION: {
-    COUNTRY: (country: string) =>
-      `${API.CLIENT.BASE()}/api/choiceCountry/${country}`,
-    REGION: (region: string, countryId: string | number) =>
-      `${API.CLIENT.BASE()}/api/choiceRegion/${countryId}/${region}`,
-    CITY: (city: string, regionId: string | number) =>
-      `${API.CLIENT.BASE()}/api/choiceCity/${regionId}/${city}`,
-  },
+    LOCATION: {
+      COUNTRY: (country: string) =>
+        `${API.CLIENT.BASE()}/api/choiceCountry/${country}`,
+      REGION: (region: string, countryId: string | number) =>
+        `${API.CLIENT.BASE()}/api/choiceRegion/${countryId}/${region}`,
+      CITY: (city: string, regionId: string | number) =>
+        `${API.CLIENT.BASE()}/api/choiceCity/${regionId}/${city}`,
+    },
 
-  CART: {
-    LIST: () => `${API.CLIENT.BASE()}/api/postsByIds`,
-  },
+    CART: {
+      LIST: () => `${API.CLIENT.BASE()}/api/postsByIds`,
+    },
 
-  AUTH: {
-    QUERY_CODE: () => `${API.CLIENT.BASE()}/api/getCode`,
-    RESET_CODE: () => `${API.CLIENT.BASE()}/api/pswdResetCode`,
-  },
+    AUTH: {
+      QUERY_CODE: () => `${API.CLIENT.BASE()}/api/getCode`,
+      RESET_CODE: () => `${API.CLIENT.BASE()}/api/pswdResetCode`,
+    },
 
-  CATEGORY: {
-    LIST: () => `${API.CLIENT.BASE()}/api/`,
-    ITEM: (id: string | number) => `${API.CLIENT.BASE()}/api/category/${id}`,
-    HISTORY: (id: string | number) => `${API.CLIENT.BASE()}/api/history/${id}`,
-  },
-
-  POSTS: {
-    LIST: () => `${API.CLIENT.BASE()}/api/posts`,
-    POPULAR: () => `${API.CLIENT.BASE()}/api/popularPosts`,
+    POSTS: {
+      LIST: () => `${API.CLIENT.BASE()}/api/posts`,
+      POPULAR: () => `${API.CLIENT.BASE()}/api/popularPosts`,
+    },
   },
 };

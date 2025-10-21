@@ -8,6 +8,8 @@ import { API } from '@common/const';
 import { useScreenSize } from '@common/hooks';
 import { divideTextList } from '@common/utils';
 
+import { SantaClausBanner } from '@banners/SantaClausBanner';
+
 import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
 import ArrowPrevIcon from 'public/assets/svg/arrow-prev.svg';
 
@@ -43,6 +45,9 @@ export const BannerSection = ({ banners }: BannerSectionProps) => {
             prevEl: '.swiper-button-prev',
           }}
         >
+          <SwiperSlide>
+            <SantaClausBanner />
+          </SwiperSlide>
           {banners.map(
             ({
               id,

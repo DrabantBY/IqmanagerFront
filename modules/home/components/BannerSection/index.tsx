@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 
-import { API } from '@common/const';
+import { API, SWIPER_DELAY, SWIPER_SPEED } from '@common/const';
 import { useScreenSize } from '@common/hooks';
 import { divideTextList } from '@common/utils';
 
@@ -35,8 +35,9 @@ export const BannerSection = ({ banners }: BannerSectionProps) => {
           modules={[Autoplay, Pagination, Navigation]}
           slidesPerView={1}
           spaceBetween={24}
+          speed={SWIPER_SPEED}
           autoplay={{
-            delay: 5000,
+            delay: SWIPER_DELAY,
           }}
           autoHeight
           pagination={{ clickable: true }}
@@ -48,6 +49,7 @@ export const BannerSection = ({ banners }: BannerSectionProps) => {
           <SwiperSlide>
             <SantaClausBanner />
           </SwiperSlide>
+
           {banners.map(
             ({
               id,

@@ -9,8 +9,16 @@ import { Aside } from '@common/ui';
 import { Breadcrumbs, CategoryList } from '@common/components';
 import { useScreenSize } from '@common/hooks';
 
-import { CategoriesMenu, CategoryBanner } from '@categories/components';
+import { CategoriesMenu } from '@categories/components';
 import { CategoriesService } from '@categories/services';
+
+import { BannerSwiper } from '@banners/BannerSwiper';
+import { LayoutBanner } from '@banners/LayoutBanner';
+import { SantaClausBanner } from '@banners/SantaClausBanner';
+import { ChildrenBanner } from '@banners/ChildrenBanner';
+import { FamilyBanner } from '@banners/FamilyBanner';
+import { PerformerBanner } from '@banners/PerformerBanner';
+import { ChecklistBanner } from '@banners/ChecklistBanner';
 
 import styles from './page.module.scss';
 
@@ -69,9 +77,26 @@ const SubcategoriesPage = ({
 
       <section>
         <div className="__container">
-          {BANNERS_DICTIONARY[currentCategory.id] ? (
-            <CategoryBanner data={BANNERS_DICTIONARY[currentCategory.id]} />
-          ) : null}
+          {currentCategory.id === 1675 ? (
+            <BannerSwiper>
+              <SantaClausBanner />
+              <ChildrenBanner />
+              <FamilyBanner />
+              <ChecklistBanner />
+              <PerformerBanner />
+            </BannerSwiper>
+          ) : (
+            <BannerSwiper>
+              <LayoutBanner
+                text={
+                  BANNERS_DICTIONARY[currentCategory.id] ??
+                  BANNERS_DICTIONARY.nodata
+                }
+                hasAction={!BANNERS_DICTIONARY[currentCategory.id]}
+              />
+              <PerformerBanner />
+            </BannerSwiper>
+          )}
         </div>
       </section>
 

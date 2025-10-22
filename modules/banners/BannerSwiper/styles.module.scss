@@ -1,0 +1,28 @@
+@use 'styles/variables' as vars;
+
+.bannerSwiper {
+  :global(.swiper-button-prev),
+  :global(.swiper-button-next) {
+    display: none;
+
+    svg {
+      height: 18px;
+
+      path {
+        fill: none;
+        stroke: var(--clr-white);
+      }
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+
+  @media screen and (min-width: vars.$md) {
+    :global(.swiper-button-prev),
+    :global(.swiper-button-next) {
+      display: block;
+    }
+  }
+}

@@ -5,6 +5,8 @@ import { Children } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 
+import { SWIPER_SPEED, SWIPER_DELAY } from '@common/const';
+
 import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
 import ArrowPrevIcon from 'public/assets/svg/arrow-prev.svg';
 
@@ -23,8 +25,9 @@ export const BannerSwiper = ({ children }: BannerSwiperProps) => {
       className={styles.bannerSwiper}
       modules={[Autoplay, Navigation]}
       spaceBetween={10}
+      speed={SWIPER_SPEED}
       autoplay={{
-        delay: 5000,
+        delay: SWIPER_DELAY,
       }}
       autoHeight
       navigation={{

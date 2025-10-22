@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
 
+import { SWIPER_DELAY, SWIPER_SPEED } from '@common/const';
 import { Picture } from '@common/ui';
 
 import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
@@ -36,8 +37,9 @@ export const PopularStarsSection = ({
           className={styles.starsSectionSwiper}
           modules={[Autoplay, Navigation]}
           spaceBetween={12}
+          speed={SWIPER_SPEED}
           autoplay={{
-            delay: 3000,
+            delay: SWIPER_DELAY,
           }}
           autoHeight
           navigation={{

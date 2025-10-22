@@ -1,11 +1,15 @@
 .tinkoffBtn {
   block-size: 32px;
-  inline-size: 200px;
+  inline-size: fit-content;
+  padding-inline: 16px;
   display: grid;
   place-items: center;
   border-radius: 20px;
   line-height: 1;
-  font-weight: 600;
   color: var(--clr-black);
   background-color: var(--clr-warning);
+
+  &:hover {
+    opacity: 0.8;
+  }
 }

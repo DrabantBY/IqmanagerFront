@@ -1,7 +1,7 @@
 import { memo } from 'react';
 
 import { ORDER_STATUS_ENUM } from '@orders/enums';
-import { TinkoffPayBtn } from '@orders/components';
+import { SberBankPayBtn, TinkoffPayBtn } from '@orders/components';
 
 import styles from './styles.module.scss';
 
@@ -17,7 +17,10 @@ export const OrderControls = memo(
     return (
       <div className={styles.orderControls}>
         {status === ORDER_STATUS_ENUM.PAYMENT ? (
-          <TinkoffPayBtn orderId={orderId} />
+          <>
+            <TinkoffPayBtn orderId={orderId} />
+            <SberBankPayBtn orderId={orderId} />
+          </>
         ) : null}
 
         <button

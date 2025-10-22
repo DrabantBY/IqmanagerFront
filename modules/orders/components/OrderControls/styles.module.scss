@@ -4,7 +4,6 @@
   gap: 12px;
 }
 
-.orderControlAdd,
 .orderControlDel {
   block-size: 32px;
   padding-inline: 12px;
@@ -15,15 +14,9 @@
   font-weight: 500;
   border-radius: 20px;
   color: var(--clr-white);
-  &:hover {
-    background-color: var(--clr-violet);
-  }
-}
-
-.orderControlAdd {
-  background-color: var(--clr-blue);
-}
-
-.orderControlDel {
   background-color: var(--clr-error);
+
+  &:hover {
+    opacity: 0.8;
+  }
 }

@@ -1,0 +1,20 @@
+.sbBtn {
+  block-size: 32px;
+  inline-size: fit-content;
+  padding-inline: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 20px;
+  line-height: 1;
+  color: var(--clr-white);
+  background-color: var(--clr-success);
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  svg {
+    aspect-ratio: 75 / 28;
+  }
+}

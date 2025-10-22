@@ -1,0 +1,129 @@
+@use 'styles/variables' as vars;
+
+.bannerSection {
+  min-block-size: 580px;
+  padding-block: 32px;
+  padding-inline: 16px;
+  border-radius: 30px;
+  color: var(--clr-white);
+  background-color: var(--clr-blue);
+  text-align: center;
+  text-wrap: balance;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100%;
+  background-image: url('/assets/banners/bg_children_mobile.png');
+
+  @media screen and (min-width: vars.$md) {
+    min-block-size: 410px;
+    padding-inline: 60px;
+    padding-block: 16px;
+    align-content: center;
+    text-align: initial;
+    border-radius: 40px;
+    background-position: right center;
+    background-size: auto 100%;
+    background-image: url('/assets/banners/bg_children.png');
+  }
+}
+
+.bannerTag {
+  margin-block-end: 14px;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.1;
+
+  @media screen and (min-width: vars.$md) {
+    margin-block-end: 20px;
+    max-inline-size: 500px;
+    font-size: 32px;
+    line-height: 1.2;
+  }
+}
+
+.bannerTitle {
+  block-size: 64px;
+  margin-block-end: 14px;
+  align-content: center;
+  justify-content: center;
+  font-size: 22px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--clr-blue);
+  background-color: var(--clr-green);
+  clip-path: polygon(
+    100% 0%,
+    calc(100% - 16px) 50%,
+    100% 100%,
+    0% 100%,
+    16px 50%,
+    0% 0%
+  );
+
+  & > span {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    text-transform: initial;
+  }
+
+  @media screen and (min-width: vars.$md) {
+    block-size: 108px;
+    inline-size: 632px;
+    margin-inline-start: -60px;
+    padding-inline-start: 60px;
+    font-size: 42px;
+    font-weight: 700;
+    clip-path: polygon(
+      100% 0%,
+      calc(100% - 24px) 50%,
+      100% 100%,
+      0% 100%,
+      0% 0%,
+      0% 0%
+    );
+
+    & > span {
+      font-size: 28px;
+    }
+  }
+}
+
+.bannerSubtitle {
+  margin-block-end: 18px;
+  font-size: 14px;
+  font-weight: 400;
+
+  @media screen and (min-width: vars.$md) {
+    max-inline-size: 450px;
+    margin-block-end: 26px;
+    font-size: 22px;
+  }
+}
+
+.bannerAction {
+  block-size: 26px;
+  inline-size: fit-content;
+  display: grid;
+  place-items: center;
+  margin-inline: auto;
+  padding-inline: 12px;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--clr-blue);
+  background-color: var(--clr-green);
+  border-radius: 20px;
+
+  &:hover {
+    background-color: var(--clr-violet);
+  }
+
+  @media screen and (min-width: vars.$md) {
+    block-size: 38px;
+    padding-inline: 18px;
+    margin-inline-start: 0;
+    font-size: 20px;
+  }
+}

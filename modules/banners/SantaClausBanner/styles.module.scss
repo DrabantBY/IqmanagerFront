@@ -12,17 +12,18 @@
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: 100%;
-  background-image: url('/assets/category/bg_grandpa_mobile.png');
+  background-image: url('/assets/banners/bg_grandpa_mobile.png');
 
   @media screen and (min-width: vars.$md) {
-    min-block-size: 400px;
+    min-block-size: 410px;
     padding-inline: 60px;
+    padding-block: 16px;
     align-content: center;
     text-align: initial;
     border-radius: 40px;
     background-position: right center;
     background-size: contain;
-    background-image: url('/assets/category/bg_grandpa.png');
+    background-image: url('/assets/banners/bg_grandpa.png');
   }
 }
 
@@ -47,9 +48,10 @@
   block-size: 38px;
   display: grid;
   place-items: center;
-  margin-block-end: 20px;
+  margin-block-end: 18px;
   font-size: 14px;
   line-height: 1;
+  background-color: var(--clr-blue);
   clip-path: polygon(
     100% 0%,
     calc(100% - 16px) 50%,
@@ -58,8 +60,6 @@
     16px 50%,
     0% 0%
   );
-
-  background-color: var(--clr-blue);
 
   @media screen and (min-width: vars.$md) {
     min-inline-size: 420px;
@@ -94,6 +94,11 @@
   color: var(--clr-blue);
   background-color: var(--clr-green);
   border-radius: 20px;
+
+  &:hover {
+    color: var(--clr-white);
+    background-color: var(--clr-blue);
+  }
 
   @media screen and (min-width: vars.$md) {
     block-size: 38px;

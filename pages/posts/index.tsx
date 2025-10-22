@@ -9,15 +9,22 @@ import { DEFAULT_QUANTITY, BANNERS_DICTIONARY } from '@common/const';
 import { Breadcrumbs, CategoryList, Pagination } from '@common/components';
 import { Aside } from '@common/ui';
 import { useScreenSize } from '@common/hooks';
-import { CategoryBanner } from '@categories/components';
+
 import {
   PostsFilter,
   PostsList,
   Sorting,
   PostsFilterMobile,
   SearchPost,
-  NoPosts,
 } from '@posts/components';
+
+import { BannerSwiper } from '@banners/BannerSwiper';
+import { LayoutBanner } from '@banners/LayoutBanner';
+import { SantaClausBanner } from '@banners/SantaClausBanner';
+import { ChildrenBanner } from '@banners/ChildrenBanner';
+import { FamilyBanner } from '@banners/FamilyBanner';
+import { ChecklistBanner } from '@banners/ChecklistBanner';
+import { PerformerBanner } from '@banners/PerformerBanner';
 
 import { PostsService } from '@posts/services';
 
@@ -83,10 +90,25 @@ const PostsPage = ({
 
       <section>
         <div className="__container">
-          {BANNERS_DICTIONARY[currentCategory.id] ? (
-            <CategoryBanner data={BANNERS_DICTIONARY[currentCategory.id]} />
+          {currentCategory.id === 107242 ? (
+            <BannerSwiper>
+              <SantaClausBanner />
+              <ChildrenBanner />
+              <FamilyBanner />
+              <ChecklistBanner />
+              <PerformerBanner />
+            </BannerSwiper>
           ) : (
-            <CategoryBanner data={BANNERS_DICTIONARY.nodata} />
+            <BannerSwiper>
+              <LayoutBanner
+                text={
+                  BANNERS_DICTIONARY[currentCategory.id] ??
+                  BANNERS_DICTIONARY.nodata
+                }
+                hasAction={!BANNERS_DICTIONARY[currentCategory.id]}
+              />
+              <PerformerBanner />
+            </BannerSwiper>
           )}
         </div>
       </section>
@@ -130,7 +152,11 @@ const PostsPage = ({
               <Sorting pathname="/posts" query={query} mobile={isMobile} />
             </div>
 
-            {posts.length === 0 ? <NoPosts /> : <PostsList posts={posts} />}
+            {posts.length === 0 ? (
+              <LayoutBanner text={BANNERS_DICTIONARY.nodata} hasAction />
+            ) : (
+              <PostsList posts={posts} />
+            )}
 
             {total ? (
               <Pagination

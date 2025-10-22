@@ -48,6 +48,7 @@ export const BannerSection = ({ banners }: BannerSectionProps) => {
           <SwiperSlide>
             <SantaClausBanner />
           </SwiperSlide>
+
           {banners.map(
             ({
               id,

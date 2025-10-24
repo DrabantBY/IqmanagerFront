@@ -15,7 +15,7 @@ type OrdersPageProps = {
   query: Record<string, string | string[] | undefined>;
 };
 
-export const getServerSideProps = (async ({ req, query }) => {
+export const getServerSideProps = (async ({ query }) => {
   return {
     props: {
       query,

@@ -1,6 +1,7 @@
+@use 'styles/variables' as vars;
+
 .orderBody {
   display: grid;
-  grid-template-columns: auto 1fr;
   gap: 12px;
   color: var(--clr-blue);
 
@@ -8,6 +9,10 @@
     border: 0;
     border-top: 1px solid;
     color: var(--clr-blue-op);
+  }
+
+  @media screen and (min-width: vars.$md) {
+    grid-template-columns: auto 1fr;
   }
 }
 

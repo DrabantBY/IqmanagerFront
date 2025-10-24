@@ -1,12 +1,13 @@
 import type { ORDER_STATUS_ENUM } from '@orders/enums';
 
-import { memo, Fragment } from 'react';
+import { memo } from 'react';
 
-import Link from 'next/link';
+import { Aside, SideMenuShell } from '@common/ui';
+import { useScreenSize } from '@common/hooks';
 
-import { Aside } from '@common/ui';
+import { FilterList } from '@orders/components';
 
-import { ORDER_STATUS_LIST, ORDER_STATUS_KEYS } from '@orders/enums';
+import FilterSvg from 'public/assets/svg/filter.svg';
 
 import styles from './styles.module.scss';
 
@@ -15,37 +16,22 @@ type OrderFilterProps = {
 };
 
 export const OrderFilter = memo(({ status }: OrderFilterProps) => {
-  return (
+  const mobile = useScreenSize();
+
+  return mobile ? (
+    <SideMenuShell
+      title="Фильтры"
+      openBtn={(openMenu) => (
+        <button className={styles.menuOpenBtn} type="button" onClick={openMenu}>
+          <FilterSvg width={30} height={20} />
+        </button>
+      )}
+    >
+      {(closeMenu) => <FilterList status={status} callback={closeMenu} />}
+    </SideMenuShell>
+  ) : (
     <Aside>
-      <ul className={styles.orderFilterList}>
-        <hr />
-        <li className={status ? styles.orderFilter : styles.orderFilterActive}>
-          <Link href="/orders" scroll={false}>
-            все статусы
-          </Link>
-        </li>
-        <hr />
-        {ORDER_STATUS_LIST.map((item) => (
-          <Fragment key={item}>
-            <li
-              className={
-                status === item ? styles.orderFilterActive : styles.orderFilter
-              }
-            >
-              <Link
-                href={{
-                  pathname: '/orders',
-                  query: { filter: item, page: 0 },
-                }}
-                scroll={false}
-              >
-                {ORDER_STATUS_KEYS[item]}
-              </Link>
-            </li>
-            <hr />
-          </Fragment>
-        ))}
-      </ul>
+      <FilterList status={status} />
     </Aside>
   );
 });

@@ -55,5 +55,24 @@ export namespace OrderType {
     filter: ORDER_STATUS_ENUM;
     page: string;
     size: string;
+    state: 'return' | 'success' | 'cancel';
+    bankInvoiceId: string;
+    orderNumber: string;
   }>;
+}
+
+export namespace SberType {
+  type InitBody = {
+    orderNumber: number | string;
+    amount: number;
+    features: string;
+    returnUrl: string;
+  };
+
+  type InitResp = {
+    errorCode: string;
+    errorMessage: string;
+    orderId: string;
+    formUrl: string;
+  };
 }

@@ -1,4 +1,6 @@
-import type { OrderType } from '@orders/types';
+import type { OrderType, SberType } from '@orders/types';
+
+import { createWidget } from '@sber-ecom-core/sberpay-widget';
 
 import { OrderApiService } from './OrderApiService';
 
@@ -11,7 +13,21 @@ export class OrderService {
     return OrderApiService.deleteList(ids, autoReject);
   }
 
-  static payTinkoff(orderId: string | number) {
-    return OrderApiService.payTinkoff(orderId);
+  static initTinkPay(orderId: string | number) {
+    return OrderApiService.initTinkPay(orderId);
+  }
+
+  static async initSberPay(body: SberType.InitBody) {
+    const { orderId: bankInvoiceId } = await OrderApiService.initSberPay(body);
+    const widget = createWidget('PRODUCTION');
+
+    widget.open({
+      bankInvoiceId,
+      backUrl: body.returnUrl,
+    });
+  }
+
+  static upsertSberPay(orderId: string | number) {
+    return OrderApiService.upsertSberPay(orderId);
   }
 }

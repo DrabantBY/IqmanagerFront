@@ -1,4 +1,4 @@
-import type { OrderType } from '@orders/types';
+import type { OrderType, SberType } from '@orders/types';
 
 import { API, DEFAULT_PAGE, DEFAULT_QUANTITY } from '@common/const';
 import { ApiService } from '@common/services';
@@ -27,15 +27,37 @@ export class OrderApiService {
     });
   }
 
-  static async payTinkoff(id: string | number) {
-    const response = await ApiService.post(API.CLIENT.ORDERS.PAYMENT.TBANK(), {
-      params: { orderId: `${id}` },
-      credentials: true,
-    });
+  static async initTinkPay(id: string | number) {
+    const response = await ApiService.post(
+      API.CLIENT.ORDERS.PAYMENT.TINK.INIT(),
+      {
+        params: { orderId: `${id}` },
+        credentials: true,
+      },
+    );
 
     return (await response.json()) as {
       paymentId: string;
       paymentUrl: string;
     };
+  }
+
+  static async initSberPay(body: SberType.InitBody) {
+    const response = await ApiService.post(
+      API.CLIENT.ORDERS.PAYMENT.SBER.INIT(),
+      {
+        body: JSON.stringify(body),
+        credentials: true,
+      },
+    );
+
+    return (await response.json()) as SberType.InitResp;
+  }
+
+  static async upsertSberPay(orderId: string | number) {
+    await ApiService.post(API.CLIENT.ORDERS.PAYMENT.SBER.UPSERT(), {
+      body: JSON.stringify({ orderId }),
+      credentials: true,
+    });
   }
 }

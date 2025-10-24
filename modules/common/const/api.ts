@@ -129,7 +129,13 @@ export const API = {
       DELETE: () => `${API.CLIENT.BASE()}/api/delElOr`,
 
       PAYMENT: {
-        TBANK: () => `${API.CLIENT.BASE()}/api/tbank/init`,
+        TINK: {
+          INIT: () => `${API.CLIENT.BASE()}/api/tbank/init`,
+        },
+        SBER: {
+          INIT: () => `${API.CLIENT.BASE()}/api/sberpay/registerOrder`,
+          UPSERT: () => `${API.CLIENT.BASE()}/api/sberpay/updatePaymentOrder`,
+        },
       },
     },
 

@@ -9,7 +9,6 @@ export const formatClock = (
     minute: '2-digit',
     second: '2-digit',
     hour12: false,
-    timeZone: 'UTC',
   };
 
   return new Intl.DateTimeFormat(locale, options).format(date);

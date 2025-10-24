@@ -22,7 +22,7 @@ const ContractTemplate = (props: {
   return (
     <>
       <Head>
-        <title>Договор с заказчиком | IQManager</title>
+        <title>Договор с заказчиком | IQ Manager</title>
         <meta
           name="description"
           content="Договор с заказчиком компании IQmanager. Подробные условия с приложениями для заказчиков."

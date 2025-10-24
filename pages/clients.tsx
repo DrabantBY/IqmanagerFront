@@ -6,7 +6,7 @@ const Clients = () => {
   return (
     <>
       <Head>
-        <title>Наши клиенты | IQManager</title>
+        <title>Наши клиенты | IQ Manager</title>
         <meta
           name="description"
           content="Клиенты компании IQmanager по организации праздников под ключ."

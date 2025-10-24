@@ -91,7 +91,7 @@ export const getClientDropdownItems: getClientDropdownItems = (
   },
   {
     content: 'Заказы',
-    href: '/basket',
+    href: '/orders',
   },
   {
     content: 'Настройки доступа',

@@ -8,7 +8,6 @@ import PurchaseModal from '../../../Modal/PurchaseModal/PurchaseModal';
 interface Props {
   basketItem: IBasketItem;
   refetch?: () => void;
-  // onOrderDeletion: (id: number[]) => void;
 }
 
 const BasketCard = ({ basketItem, refetch }: Props) => {
@@ -23,7 +22,7 @@ const BasketCard = ({ basketItem, refetch }: Props) => {
         />
       )}
       <OrderHead basketItem={basketItem} />
-      {/* <OrderBody basketItem={basketItem} /> */}
+
       <PurchaseModal basketItemData={basketItem} refetch={refetch} />
       <BottomControls
         basketItem={basketItem}

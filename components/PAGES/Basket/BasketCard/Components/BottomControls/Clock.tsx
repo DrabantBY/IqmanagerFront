@@ -1,7 +1,7 @@
 import { memo, useEffect, useState } from 'react';
 
 import { CLOCK_TIME } from '@common/const';
-import { OrdersService } from '@orders/services';
+import { OrderService } from '@orders/services';
 import { useCallbackRef } from '@common/hooks';
 import { formatClock } from '@common/utils';
 
@@ -31,14 +31,12 @@ export const Clock = memo(({ id, status, dateReject }: ClockPropsType) => {
   );
 
   const deleteOrder = useCallbackRef(async () => {
-    const res = await OrdersService.deleteList([id]);
-
-    if (res.ok) {
+    try {
+      await OrderService.deleteList([id]);
       dispatch(incrementBasketToggle());
-      return;
+    } catch (e) {
+      console.error(e);
     }
-
-    console.error(res.status, res.statusText);
   });
 
   useEffect(() => {

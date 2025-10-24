@@ -117,6 +117,28 @@ export const API = {
     BITRIX: () =>
       'https://iqmanager.bitrix24.ru/rest/13/y4gpfne9363o6bzz/crm.lead.add',
 
+    CATEGORY: {
+      LIST: () => `${API.CLIENT.BASE()}/api/`,
+      ITEM: (id: string | number) => `${API.CLIENT.BASE()}/api/category/${id}`,
+      HISTORY: (id: string | number) =>
+        `${API.CLIENT.BASE()}/api/history/${id}`,
+    },
+
+    ORDERS: {
+      LIST: () => `${API.CLIENT.BASE()}/api/basket`,
+      DELETE: () => `${API.CLIENT.BASE()}/api/delElOr`,
+
+      PAYMENT: {
+        TINK: {
+          INIT: () => `${API.CLIENT.BASE()}/api/tbank/init`,
+        },
+        SBER: {
+          INIT: () => `${API.CLIENT.BASE()}/api/sberpay/registerOrder`,
+          UPSERT: () => `${API.CLIENT.BASE()}/api/sberpay/updatePaymentOrder`,
+        },
+      },
+    },
+
     LOCATION: {
       COUNTRY: (country: string) =>
         `${API.CLIENT.BASE()}/api/choiceCountry/${country}`,
@@ -127,27 +149,12 @@ export const API = {
     },
 
     CART: {
-      APPROVE_ORDER: (id: string | number) =>
-        `${API.CLIENT.BASE()}/api/placeAnOrder/${id}`,
-      DELETE_LIST: () => `${API.CLIENT.BASE()}/api/delElOr/`,
       LIST: () => `${API.CLIENT.BASE()}/api/postsByIds`,
-    },
-
-    TBANK: {
-      BASE: () => `${API.CLIENT.BASE()}/api/tbank`,
-      INIT: () => `${API.CLIENT.TBANK.BASE()}/init`,
     },
 
     AUTH: {
       QUERY_CODE: () => `${API.CLIENT.BASE()}/api/getCode`,
       RESET_CODE: () => `${API.CLIENT.BASE()}/api/pswdResetCode`,
-    },
-
-    CATEGORY: {
-      LIST: () => `${API.CLIENT.BASE()}/api/`,
-      ITEM: (id: string | number) => `${API.CLIENT.BASE()}/api/category/${id}`,
-      HISTORY: (id: string | number) =>
-        `${API.CLIENT.BASE()}/api/history/${id}`,
     },
 
     POSTS: {

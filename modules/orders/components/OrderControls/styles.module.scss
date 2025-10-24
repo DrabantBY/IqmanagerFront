@@ -1,0 +1,38 @@
+@use 'styles/variables' as vars;
+
+.orderControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.orderControl {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  @media screen and (min-width: vars.$sm) {
+    justify-content: flex-end;
+  }
+}
+
+.orderControlDel {
+  justify-content: end;
+  block-size: 32px;
+  padding-inline: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 500;
+  border-radius: 20px;
+  color: var(--clr-white);
+  background-color: var(--clr-error);
+
+  &:hover {
+    opacity: 0.8;
+  }
+}

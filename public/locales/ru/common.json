@@ -1,7 +1,7 @@
 {
   "error-with-status": "A ###statusCode### error occurred on server",
   "error-without-status": "An error occurred on the server",
-  "title": "Главная | IQManager",
+  "title": "Главная | IQ Manager",
   "contact-us": "Связаться с нами",
   "something-went-wrong": "Что-то пошло не так",
   "translate-verb": "Перевести",

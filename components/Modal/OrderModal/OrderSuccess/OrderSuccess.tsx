@@ -28,7 +28,7 @@ const OrderSuccess = () => {
     if (isAdmin) {
       router.push('/admin-basket');
     } else {
-      router.push('/basket');
+      router.push('/orders');
     }
   };
   const handleCloseModal = () => {

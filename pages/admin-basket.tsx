@@ -5,7 +5,7 @@ const AdminBasket = () => {
   return (
     <>
       <Head>
-        <title>Заказы | IQManager</title>
+        <title>Заказы | IQ Manager</title>
         <meta
           name="description"
           content={

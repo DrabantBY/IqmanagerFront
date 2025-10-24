@@ -2,7 +2,6 @@ import {
   HeartIcon,
   HomeIcon,
   SearchIcon,
-  ShoppingBagIcon,
   ViewGridIcon,
 } from '@heroicons/react/outline';
 import clsx from 'clsx';
@@ -23,11 +22,7 @@ const Navigation = () => {
       icon: <HomeIcon className="h-6 w-6" />,
       url: `/`,
     },
-    {
-      title: 'Заказы',
-      icon: <ShoppingBagIcon className="h-6 w-6" />,
-      url: `/basket`,
-    },
+
     {
       title: 'Избранное',
       icon: <HeartIcon className="h-6 w-6" />,

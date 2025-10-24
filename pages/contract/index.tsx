@@ -6,7 +6,7 @@ const ContractPage = () => {
   return (
     <>
       <Head>
-        <title>Агентский договор с заказчиком | IQManager</title>
+        <title>Агентский договор с заказчиком | IQ Manager</title>
         <meta
           name="description"
           content="Договор с заказчиком компании IQmanager. Подробные условия с приложениями для заказчиков."

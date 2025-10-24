@@ -8,7 +8,7 @@ import type {
 
 import type { ORDER_STATUS_ENUM } from '@orders/enums';
 
-export namespace OrdersType {
+export namespace OrderType {
   type Data = {
     id: number;
     id_post: number;
@@ -20,6 +20,7 @@ export namespace OrdersType {
     dateOrder: number;
     dateReject: number;
     dateEvent: number;
+    dateEndEvent: number;
     duration: number;
     people: number;
     quantity: number;
@@ -43,5 +44,35 @@ export namespace OrdersType {
     address_post: string;
 
     extra: PostType.Extra[];
+  };
+
+  type List = {
+    basket: Data[];
+    size: number;
+  };
+
+  type QueryParams = Partial<{
+    filter: ORDER_STATUS_ENUM;
+    page: string;
+    size: string;
+    state: 'return' | 'success' | 'cancel';
+    bankInvoiceId: string;
+    orderNumber: string;
+  }>;
+}
+
+export namespace SberType {
+  type InitBody = {
+    orderNumber: number | string;
+    amount: number;
+    features: string;
+    returnUrl: string;
+  };
+
+  type InitResp = {
+    errorCode: string;
+    errorMessage: string;
+    orderId: string;
+    formUrl: string;
   };
 }

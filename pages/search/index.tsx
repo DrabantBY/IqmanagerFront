@@ -48,7 +48,7 @@ const SearchPage = () => {
   return (
     <>
       <Head>
-        <title>{`Поиск: ${data?.searchValue ?? ''}`} | IQManager</title>
+        <title>{`Поиск: ${data?.searchValue ?? ''}`} | IQ Manager</title>
         <meta
           name="description"
           content="Organization of holidays and events in Moscow and the region. You can collect and book the event yourself. We provide constantly updated database of artists and services, the opportunity to place an ad for the service for free."

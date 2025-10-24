@@ -39,7 +39,7 @@ const header = `{
   "search": "Search",
   "error-without-status": "An error occurred on the server",
   "login": "Login",
-  "title": "Home | IQManager",
+  "title": "Home | IQ Manager",
   "description": "English selected"
 }
 `;
@@ -71,7 +71,7 @@ const common = `{
   "to-second-page": "To second page",
   "error-with-status": "A {{statusCode}} error occurred on server",
   "error-without-status": "An error occurred on the server",
-  "title": "Home | IQManager",
+  "title": "Home | IQ Manager",
   "description": "Current locale is English"
 }
 `;

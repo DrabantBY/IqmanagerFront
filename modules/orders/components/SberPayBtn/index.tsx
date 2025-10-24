@@ -21,7 +21,7 @@ export const SberPayBtn = memo((props: SberPayBtnProps) => {
     try {
       await OrderService.initSberPay({
         ...props,
-        returnUrl: `${API.BASE()}:3000/orders?orderNumber=${props.orderNumber}`,
+        returnUrl: `${API.BASE()}/orders?orderNumber=${props.orderNumber}`,
         features: 'FORCE_SSL',
       });
     } catch {

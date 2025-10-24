@@ -1,8 +1,8 @@
 import React, { useState, FormEventHandler, useEffect } from 'react';
-import { useSelector } from 'react-redux';
+
 import ModalWrapper from '../../Components/ModalWrapper';
 import 'tailwindcss/tailwind.css';
-import { AppState, useAppDispatch } from '../../../../store/store';
+import { useAppDispatch } from '../../../../store/store';
 
 import { modalSlice } from '../../../../store/Modal/modalSlice';
 import { useGiveFeedbackMutation } from '../services/giveFeedback';
@@ -12,13 +12,13 @@ const FeedbackForm = () => {
   const [stars, setStars] = useState(1);
   const [text, setText] = useState('');
   const [hoveredStar, setHoveredStar] = useState(0);
-  const orderId = useSelector((state: AppState) => state.basket.id);
+  const orderId = null;
   const dispatch = useAppDispatch();
   const [giveFeedback, { isLoading, error, status }] =
     useGiveFeedbackMutation();
 
   const handleStarClick = (starValue) => {
-    setStars(starValue + 1); // Установить значение звезды от 1 до 5
+    setStars(starValue + 1);
     setHoveredStar(starValue);
   };
 
@@ -100,7 +100,6 @@ const FeedbackForm = () => {
             disabled={isLoading}
             style="FANCY"
             title="Отправить отзыв"
-            // className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
           />
         </div>
       </form>

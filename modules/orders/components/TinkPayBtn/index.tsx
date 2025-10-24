@@ -6,15 +6,15 @@ import { OrderService } from '@orders/services';
 
 import styles from './styles.module.scss';
 
-type TinkoffPayBtnProps = {
+type TinkPayBtnProps = {
   orderId: string | number;
 };
 
-export const TinkoffPayBtn = memo(({ orderId }: TinkoffPayBtnProps) => {
+export const TinkPayBtn = memo(({ orderId }: TinkPayBtnProps) => {
   const { push } = useRouter();
 
   const onClick = async () => {
-    const { paymentUrl } = await OrderService.payTinkoff(orderId);
+    const { paymentUrl } = await OrderService.initTinkPay(orderId);
 
     if (paymentUrl) {
       push(paymentUrl);
@@ -22,7 +22,7 @@ export const TinkoffPayBtn = memo(({ orderId }: TinkoffPayBtnProps) => {
   };
 
   return (
-    <button className={styles.tinkoffBtn} type="button" onClick={onClick}>
+    <button className={styles.tinkBtn} type="button" onClick={onClick}>
       оплата картой
     </button>
   );

@@ -1,15 +1,10 @@
 import React, { Dispatch, SetStateAction } from 'react';
-import {
-  modalSlice,
-  toggleModalOn,
-} from '../../../../../../store/Modal/modalSlice';
+import { toggleModalOn } from '../../../../../../store/Modal/modalSlice';
 import Button from '../../../../../UI/Buttons/Button';
 import { IBasketItem, OrderStatusEnum } from '../../../BasketPageContainer';
 import OrderNote from './OrderNote';
-import { basketAction } from '../../../../../../store/Basket/BasketSlice';
+
 import { useAppDispatch } from '../../../../../../store/store';
-// import { useRequestRefundQuery } from '../../../../../../store/api/iqmApi';
-// import FeedbackForm from "../../../../../Modal/PerformerData/Forms/FeedbackForm";
 
 const BottomControls = ({
   setShowDeleteConfirmation,
@@ -19,10 +14,8 @@ const BottomControls = ({
   basketItem: IBasketItem;
 }) => {
   const dispatch = useAppDispatch();
-  // const { data, isLoading } = useRequestRefundQuery(basketItem.id);
 
   const openFeedbackForm = () => {
-    dispatch(basketAction.setId(basketItem.id));
     dispatch(toggleModalOn('FEEDBACK_FORM'));
   };
 
@@ -39,20 +32,7 @@ const BottomControls = ({
             onClick={openFeedbackForm}
           />
         )}
-        {/* {(basketItem.status === OrderStatusEnum.ADVANCE_PAID ||
-          basketItem.status === OrderStatusEnum.EXECUTED ||
-          basketItem.status === OrderStatusEnum.EXECUTED_REVIEWED ||
-          basketItem.status === OrderStatusEnum.WAITING_EXECUTION ||
-          basketItem.status === OrderStatusEnum.CANCELLED_ADVANCE_OVERDUE ||
-          basketItem.status === OrderStatusEnum.CANCELLED_BY_PERFORMER) && (
-          <Button
-            type="button"
-            style="FANCY"
-            overwriteBtnStyle="w-fit"
-            title={'Запросить возврат'}
-            onClick={}
-          />
-        )} */}
+
         {(basketItem.status === OrderStatusEnum.WAITING_PERFORMER ||
           basketItem.status === OrderStatusEnum.WAITING_PAYMENT) && (
           <Button
@@ -61,43 +41,8 @@ const BottomControls = ({
             title="Отменить заказ"
             onClick={() => setShowDeleteConfirmation(true)}
           />
-          // <button
-          //   onClick={() => setShowDeleteConfirmation(true)}
-          //   className="rounded-full transition-colors shrink-0 h-9 w-9 flex items-center justify-center hover:bg-slate-50"
-          // >
-          //   <TrashIcon className="h-5 w-5 text-slate-500/70" />
-          // </button>
         )}
-        {/* {(basketItem.status === OrderStatusEnum.WAITING_PAYMENT ||
-          basketItem.status === OrderStatusEnum.ADVANCE_PAID) && (
-          <div className="w-fit">
-            <Button style="FANCY" onClick={handleOrder} title={t('pay')} />
-          </div>
-        )} */}
       </div>
-      {/* <Button
-          style="TRANSPARENT"
-          overwriteBtnStyle="w-fit"
-          title={t('details')}
-          onClick={handleOrder}
-        /> */}
-
-      {/* <div className="w-full h-9 mt-3 flex justify-between items-left">
-        <CustomButton
-          style="TRANSPARENT"
-          overwriteBtnStyle="w-fit"
-          title={"Оставить отзыв"}
-          onClick={openFeedbackForm}
-          onClick={() => {
-          openFeedbackForm();}}
-        /> */}
-
-      {/* <button
-        onClick={() => dispatch(toggleModalOn("FEEDBACKFORM"))}
-        className="btn-primary"
-      >
-        open form
-      </button> */}
     </div>
   );
 };

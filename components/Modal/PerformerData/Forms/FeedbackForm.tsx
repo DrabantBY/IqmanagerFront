@@ -1,9 +1,9 @@
 import React, { useState, FormEventHandler, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import ModalWrapper from '../../Components/ModalWrapper';
 import 'tailwindcss/tailwind.css';
 import { AppState, useAppDispatch } from '../../../../store/store';
-import { basketAction } from '../../../../store/Basket/BasketSlice';
+
 import { modalSlice } from '../../../../store/Modal/modalSlice';
 import { useGiveFeedbackMutation } from '../services/giveFeedback';
 import Button from '../../../UI/Buttons/Button';
@@ -38,13 +38,11 @@ const FeedbackForm = () => {
   useEffect(() => {
     console.log({ isLoading, error, status, text });
     if (status === 'fulfilled') {
-      dispatch(basketAction.removeId());
       dispatch(modalSlice.actions.toggleModalOn('SUCCESS'));
       console.log('Отзыв успешно отправлен');
     }
     if (error && 'data' in error) {
       if (error.data === 'Successfully') {
-        dispatch(basketAction.removeId());
         dispatch(modalSlice.actions.toggleModalOn('SUCCESS'));
         console.log('Отзыв успешно отправлен');
       }

@@ -3,7 +3,6 @@ import { SberBtn } from './SberBtn';
 import { IBasketItem } from 'components/PAGES/Basket/BasketPageContainer';
 
 import { useRegisterOrderMutation } from '../api/sberApi';
-import { savePaymentProvider } from 'lib/storage';
 import { getSberWidget } from 'lib/sberpay';
 import { useShowAlert } from '@common/hooks';
 
@@ -12,7 +11,6 @@ const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
     useRegisterOrderMutation();
 
   const handlePaymentSber = async () => {
-    savePaymentProvider('sber');
     const { showAlertError } = useShowAlert();
     const returnUrl = `${location.origin}/basket?section=PAID&order_id=${basketItem.id}`;
 

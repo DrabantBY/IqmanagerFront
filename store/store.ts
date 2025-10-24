@@ -11,7 +11,6 @@ import { sidebarSlice } from './SidebarStore/sidebarSlice';
 import { postByIdSlice } from './Posts/postByIdSlice';
 import { geolocationSlice } from './Geolocation/geolocationSlice';
 import { cmsSlice } from './CMS/cmsSlice';
-import { basketSlice } from './Basket/BasketSlice';
 import { newPostSlice } from '../components/NewPostForm/model/slice/newPostSlice';
 import { avatarDrawerSlice } from '../components/Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 import { orderDrawerSlice } from '../components/PAGES/Posts/model/slice/orderDrawerSlice';
@@ -52,7 +51,6 @@ export const makeStore = () =>
       [geolocationSlice.name]: geolocationSlice.reducer,
       [sidebarSlice.name]: sidebarSlice.reducer,
       [avatarDrawerSlice.name]: avatarDrawerSlice.reducer,
-      [basketSlice.name]: basketSlice.reducer,
       [newPostSlice.name]: newPostSlice.reducer,
       [extraPostSlice.name]: extraPostSlice.reducer,
       [orderDrawerSlice.name]: orderDrawerSlice.reducer,

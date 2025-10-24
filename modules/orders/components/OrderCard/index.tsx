@@ -3,6 +3,8 @@ import type { ORDER_STATUS_ENUM } from '@orders/enums';
 
 import { memo } from 'react';
 
+import Link from 'next/link';
+
 import { Picture } from '@common/ui';
 import { formatTimestamp, formatIntlSuffix } from '@common/utils';
 
@@ -23,11 +25,14 @@ export const OrderCard = memo(({ order, ...other }: OrderCardProps) => {
   return (
     <li className={styles.orderShell}>
       <div className={styles.orderBody}>
-        <Picture
-          classFigure={styles.orderFigure}
-          classImage={styles.orderImage}
-          src={order.image}
-        />
+        <Link href={`/post/${order.id_post}`}>
+          <Picture
+            classFigure={styles.orderFigure}
+            classImage={styles.orderImage}
+            src={order.image}
+          />
+        </Link>
+
         <div className={styles.orderHeader}>
           <h3 className={styles.orderTitle}>{order.name}</h3>
           <hr />
@@ -96,13 +101,13 @@ export const OrderCard = memo(({ order, ...other }: OrderCardProps) => {
           </span>
         </li>
 
-        {/*<li className={styles.orderDataItem}>*/}
-        {/*  Стоимость:*/}
-        {/*  <hr />*/}
-        {/*  <span>*/}
-        {/*    {order.price} {order.currency}*/}
-        {/*  </span>*/}
-        {/*</li>*/}
+        <li className={styles.orderDataItem}>
+          Стоимость:
+          <hr />
+          <span>
+            {order.price} {order.currency}
+          </span>
+        </li>
 
         <li className={styles.orderDataItem}>
           Доставка:
@@ -126,12 +131,17 @@ export const OrderCard = memo(({ order, ...other }: OrderCardProps) => {
           Итого к оплате:
           <hr />
           <span>
-            {order.price} {order.currency}
+            {order.leftToPay} {order.currency}
           </span>
         </li>
       </ul>
 
-      <OrderControls orderId={order.id} status={order.status} {...other} />
+      <OrderControls
+        orderId={order.id}
+        status={order.status}
+        price={order.leftToPay}
+        {...other}
+      />
     </li>
   );
 });

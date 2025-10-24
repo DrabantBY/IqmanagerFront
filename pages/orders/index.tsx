@@ -13,33 +13,18 @@ import styles from './page.module.scss';
 
 type OrdersPageProps = {
   query: Record<string, string | string[] | undefined>;
-  // basket: OrderType.Data[];
-  // total: number;
 };
 
 export const getServerSideProps = (async ({ req, query }) => {
-  // const { guest_session } = req.cookies;
-  // const headers = { 'X-Guest-Session': guest_session };
-  // console.log(headers);
-
-  // const { basket, size } = await OrderService.loadList(
-  //   query as OrderType.QueryParams,
-  //
-  // );
-
   return {
     props: {
       query,
-      // basket,
-      // total: size,
     },
   };
 }) satisfies GetServerSideProps<OrdersPageProps>;
 
 const OrdersPage = ({
   query,
-  // basket,
-  // total,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const { orders, ...callbacks } = useOrderState(query);
 

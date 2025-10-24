@@ -4,8 +4,6 @@ import { memo, useEffect, useState } from 'react';
 
 import { formatClock } from '@common/utils';
 
-import { OrderService } from '@orders/services';
-
 import styles from './styles.module.scss';
 
 type OrderClockProps = {

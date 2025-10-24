@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ALERT_MESSAGES } from '@common/const';
 import { useShowAlert } from '@common/hooks';
 
+import { ORDER_STATUS_KEYS } from '@orders/enums';
 import { OrderService } from '@orders/services';
 
 export const useOrderState = (query: OrderType.QueryParams) => {
@@ -13,9 +14,32 @@ export const useOrderState = (query: OrderType.QueryParams) => {
 
   const [orders, setOrders] = useState<OrderType.List>({ basket: [], size: 0 });
 
+  const loadOrders = useCallback(
+    async ({
+      state,
+      bankInvoiceId,
+      orderNumber,
+      ...rest
+    }: OrderType.QueryParams) => {
+      const data = await OrderService.loadList(rest);
+
+      if (state && orderNumber && bankInvoiceId) {
+        const order = data.basket.find(({ id }) => id === Number(orderNumber));
+
+        if (order && order.status !== ORDER_STATUS_KEYS[state]) {
+          await OrderService.upsertSberPay(bankInvoiceId);
+          order.status = ORDER_STATUS_KEYS[state];
+        }
+      }
+
+      return data;
+    },
+    [],
+  );
+
   useEffect(() => {
-    OrderService.loadList(query).then(setOrders).catch(console.error);
-  }, [query]);
+    loadOrders(query).then(setOrders).catch(console.error);
+  }, [loadOrders, query]);
 
   const upsertStatus = useCallback(
     (id: string | number, status: ORDER_STATUS_ENUM) => {
@@ -44,7 +68,7 @@ export const useOrderState = (query: OrderType.QueryParams) => {
         showAlertError(ALERT_MESSAGES.DELETE_ERROR);
       }
     },
-    [ALERT_MESSAGES],
+    [showAlertError, showAlertSuccess, ALERT_MESSAGES],
   );
 
   const upsertOrder = useCallback(
@@ -59,7 +83,7 @@ export const useOrderState = (query: OrderType.QueryParams) => {
         showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
       }
     },
-    [ALERT_MESSAGES, upsertStatus],
+    [showAlertError, showAlertSuccess, ALERT_MESSAGES, upsertStatus],
   );
 
   return { orders, deleteOrder, upsertOrder };

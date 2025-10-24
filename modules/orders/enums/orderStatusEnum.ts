@@ -43,6 +43,9 @@ export const ORDER_STATUS_KEYS = {
   [ORDER_STATUS_ENUM.EXECUTED]: 'исполнен',
   [ORDER_STATUS_ENUM.CANCELLED]: 'отклонен исполнителем',
   [ORDER_STATUS_ENUM.NOT_PAID]: 'не оплачен',
+  success: ORDER_STATUS_ENUM.EXECUTION,
+  return: ORDER_STATUS_ENUM.PAYMENT,
+  cancel: ORDER_STATUS_ENUM.NOT_PAID,
 };
 
 export const ORDER_STATUS_LIST = [

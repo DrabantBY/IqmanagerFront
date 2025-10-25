@@ -24,6 +24,7 @@
       "@common/*": ["./modules/common/*"],
       "@categories/*": ["./modules/categories/*"],
       "@posts/*": ["./modules/posts/*"],
+      "@post/*": ["./modules/post/*"],
       "@auth/*": ["./modules/auth/*"],
       "@admin/*": ["./modules/admin/*"],
       "@orders/*": ["./modules/orders/*"],

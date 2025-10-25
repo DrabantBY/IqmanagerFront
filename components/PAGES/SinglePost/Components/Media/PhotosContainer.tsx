@@ -1,3 +1,5 @@
+import type { PostType } from '@common/types';
+
 import { ZoomInIcon } from '@heroicons/react/outline';
 import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
@@ -7,9 +9,9 @@ import fallbackBase64Img from '../../../../../utils/fallbackBase64Img';
 import { ImagesModal } from '../../../../ImagesModal/ImagesModal';
 import VideoModal from '../../../../ImagesModal/VideoModal';
 import PreviewCarousel from './PhotosCarousel';
-import VideosCarousel from './VideosCarousel';
 import clsx from 'clsx';
 import { CLIENT_SERVER_BASE } from '../../../../../consts/url';
+import { IframeSlider } from '@post/components';
 
 interface Props {
   photos: ImageType[];
@@ -61,15 +63,9 @@ const PhotosContainer = ({ photos, videos }: Props) => {
             currentPhoto={currentPhoto}
             setCurrentPhoto={scrollTo}
           />
-          {videos.length > 0 && Boolean(videos[0]?.path) && (
-            <VideosCarousel
-              setShowVideoModal={setShowVideoModal}
-              showVideoModal={showVideoModal}
-              videos={videos}
-              selectedVideo={selectedVideo}
-              setSelectedVideo={setSelectedVideo}
-            />
-          )}
+          {videos.length > 0 ? (
+            <IframeSlider videoList={videos as PostType.VideoSet[]} />
+          ) : null}
         </div>
 
         <div className="relative flex items-center">

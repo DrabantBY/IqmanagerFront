@@ -1,0 +1,32 @@
+.iframeFigure {
+  inline-size: 100%;
+  block-size: 70px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  corner-shape: squircle;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-start: 50%;
+    transform: translate(-50%, -50%);
+    inline-size: 32px;
+    aspect-ratio: 1;
+    background-image: url('/assets/png/play.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+  }
+
+  &:hover::after {
+    cursor: pointer;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
+
+.iframeImage {
+  object-fit: cover;
+  object-position: center;
+}

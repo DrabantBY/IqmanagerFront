@@ -9,12 +9,13 @@ import CloseSvg from 'public/assets/svg/close.svg';
 import styles from './styles.module.scss';
 
 type DialogModalShelProps = {
+  title: string;
   openButton: (fh: () => void) => ReactNode;
   children: (fh: () => void) => ReactNode;
 };
 
 export const DialogModalShell = memo(
-  ({ openButton, children }: DialogModalShelProps) => {
+  ({ openButton, children, title }: DialogModalShelProps) => {
     const { dialogRef, state, show, hide } = useDialogState();
 
     return (
@@ -23,7 +24,7 @@ export const DialogModalShell = memo(
         {!state ? null : (
           <dialog ref={dialogRef} className={styles.dialogShell}>
             <h2 className={styles.dialogTitle}>
-              Оставить заявку
+              {title}
               <button type="button" onClick={hide}>
                 <CloseSvg />
               </button>

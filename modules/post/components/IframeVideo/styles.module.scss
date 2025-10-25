@@ -1,0 +1,12 @@
+@use 'styles/variables' as vars;
+
+.iframeVideo {
+  inline-size: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 30px;
+  corner-shape: squircle;
+
+  @media screen and (min-width: vars.$md) {
+    inline-size: 700px;
+  }
+}

@@ -13,6 +13,7 @@ type CardFigureProps = {
   src: string;
   alt?: string;
   sizes?: string;
+  onClick?: () => void;
 };
 
 export const Picture = memo(
@@ -23,12 +24,13 @@ export const Picture = memo(
     src,
     alt = 'picture',
     sizes = '340px',
+    onClick,
   }: CardFigureProps) => {
     return (
-      <figure className={classFigure}>
+      <figure className={classFigure} onClick={onClick}>
         <Image
           className={classImage}
-          src={API.CLIENT.IMAGE(src)}
+          src={src.startsWith('http') ? src : API.CLIENT.IMAGE(src)}
           placeholder="blur"
           blurDataURL={IMAGE_BLUR_DATA}
           alt={alt}

@@ -22,6 +22,12 @@ module.exports = withMDX({
         protocol: 'https',
         hostname: 'rutube.ru',
       },
+
+      {
+        protocol: 'https',
+        hostname: 'preview.rutube.ru',
+      },
+
       {
         protocol: 'https',
         hostname: 'img.youtube.com',

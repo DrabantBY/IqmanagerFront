@@ -3,10 +3,11 @@ import type { PostType } from '@common/types';
 import { memo } from 'react';
 
 import { DialogModalShell, Picture } from '@common/ui';
+import { parsePosterSrc } from '@common/utils';
+
+import { IframeVideo } from '../IframeVideo';
 
 import styles from './styles.module.scss';
-import { IframeVideo } from '@post/components';
-import { parsePosterSrc } from '@common/utils';
 
 type IframeSlideProps = {
   video: PostType.VideoSet;

@@ -1,5 +1,6 @@
 import { Activity, memo, useState } from 'react';
 
+import { Spinner } from '@common/ui';
 import { parseIframeSrc } from '@common/utils';
 
 import styles from './styles.module.scss';
@@ -13,7 +14,11 @@ export const IframeVideo = memo(({ url }: IframeVideoProps) => {
 
   return (
     <>
-      {mode === 'hidden' ? <h2>Loading video ...</h2> : null}
+      {mode === 'hidden' ? (
+        <div className={styles.spinnerShell}>
+          <Spinner />
+        </div>
+      ) : null}
       <Activity mode={mode}>
         <iframe
           className={styles.iframeVideo}

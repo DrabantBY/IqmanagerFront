@@ -1,5 +1,17 @@
 @use 'styles/variables' as vars;
 
+.spinnerShell,
+.iframeVideo {
+  inline-size: 100%;
+  aspect-ratio: 3 / 2;
+  display: grid;
+  place-items: center;
+
+  @media screen and (min-width: vars.$md) {
+    inline-size: 700px;
+  }
+}
+
 .iframeVideo {
   inline-size: 100%;
   aspect-ratio: 3 / 2;

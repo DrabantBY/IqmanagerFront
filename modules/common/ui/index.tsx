@@ -6,3 +6,4 @@ export * from './OrderBtn';
 export * from './Aside';
 export * from './DialogModalShell';
 export * from './RegisterBtn';
+export * from './Spinner';

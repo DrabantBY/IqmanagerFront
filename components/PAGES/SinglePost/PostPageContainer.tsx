@@ -73,7 +73,6 @@ const PostPageContainer = ({ post }: Props) => {
                     ...(post.imagesSet ?? []),
                   ]}
                   videos={post.videoSet ?? []}
-                  width={'400px'}
                 />
                 <div className="flex flex-col md:flex-col w-full gap-y-6">
                   <PostHeader post={post} />

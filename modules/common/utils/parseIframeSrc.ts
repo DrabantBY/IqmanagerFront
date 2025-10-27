@@ -13,5 +13,5 @@ export const parseIframeSrc = (url: string) => {
     return `https://vk.com/video_ext.php?oid=${oid}&id=${id}`;
   }
 
-  return '';
+  return url;
 };

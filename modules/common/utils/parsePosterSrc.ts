@@ -16,5 +16,5 @@ export const parsePosterSrc = (url: string) => {
   if (url.startsWith('https://rutube.ru'))
     return url.replace('video', 'api/video') + '/thumbnail?redirect=1';
 
-  return 'null';
+  return '';
 };

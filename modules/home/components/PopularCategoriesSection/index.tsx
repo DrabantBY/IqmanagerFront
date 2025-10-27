@@ -21,7 +21,7 @@ export const PopularCategoriesSection = ({
       <div className="__container">
         <h2 className={styles.popularSectionTitle}>
           <Link href="/categories">
-            Популярные категории <ArrowNextIcon />
+            Популярные категории <ArrowNextIcon width={18} height={18} />
           </Link>
         </h2>
 
@@ -36,7 +36,7 @@ export const PopularCategoriesSection = ({
                     itsEnd
                       ? {
                           pathname: '/posts',
-                          query: { id },
+                          query: { id, idParent },
                         }
                       : {
                           pathname: `/categories/${idParent}/${id}`,

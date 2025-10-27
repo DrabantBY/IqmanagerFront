@@ -1,0 +1,47 @@
+.spinner {
+  inline-size: 80px;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-areas: 'stack';
+  color: var(--clr-violet);
+
+  &::after,
+  &::before {
+    grid-area: stack;
+    content: '';
+    inline-size: 80px;
+    aspect-ratio: 1 / 1;
+    border-radius: 100%;
+    border: 10px solid currentColor;
+    border-color: currentColor currentColor currentColor transparent;
+    animation-duration: 1.5s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+  }
+
+  &::after {
+    animation-name: after;
+  }
+
+  &::before {
+    animation-name: before;
+  }
+}
+
+@keyframes after {
+  0% {
+    transform: rotate(45deg);
+  }
+  100% {
+    transform: rotate(405deg);
+  }
+}
+
+@keyframes before {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

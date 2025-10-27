@@ -29,7 +29,7 @@ export const PopularStarsSection = ({
       <div className="__container">
         <h2 className={styles.starsSectionTitle}>
           <Link href={{ pathname: '/posts', query: { id: 72271 } }}>
-            Популярные звезды <ArrowNextIcon />
+            Популярные звезды <ArrowNextIcon width={18} height={18} />
           </Link>
         </h2>
 

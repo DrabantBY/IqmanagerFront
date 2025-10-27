@@ -1,0 +1,88 @@
+.mainSwiper,
+.gallerySwiper {
+  margin-block-end: 8px;
+}
+
+.mainSwiper {
+  :global(.swiper-pagination-bullet) {
+    opacity: initial;
+    background-color: var(--clr-dark);
+  }
+
+  :global(.swiper-pagination-bullet-active) {
+    background-color: var(--clr-blue);
+  }
+}
+
+.gallerySwiper {
+  :global(.swiper-slide-thumb-active) img {
+    filter: initial;
+  }
+}
+
+.mainFigure,
+.galleryFigure {
+  inline-size: 100%;
+  position: relative;
+  overflow: hidden;
+  corner-shape: squircle;
+}
+
+.mainFigure {
+  block-size: 310px;
+  border-radius: 30px;
+  cursor: pointer;
+
+  &::after {
+    display: none;
+    inline-size: 40px;
+    aspect-ratio: 1;
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 100%;
+    transform: translate(-120%, 20%);
+    border-radius: 100%;
+    opacity: 0.5;
+    background-image: url('/assets/svg/zoom.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: var(--clr-dark);
+  }
+
+  &:hover::after {
+    display: block;
+  }
+}
+
+.galleryFigure {
+  block-size: 50px;
+  border-radius: 16px;
+}
+
+.mainImage,
+.galleryImage {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.galleryImage {
+  cursor: pointer;
+  filter: grayscale(100%);
+
+  &:hover {
+    filter: initial;
+  }
+}
+
+.zoomFigure {
+  width: calc(100dvw - 90px);
+  height: calc(100dvh - 140px);
+  position: relative;
+  overflow: hidden;
+}
+
+.zoomImage {
+  object-fit: contain;
+  object-position: center top;
+}

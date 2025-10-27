@@ -6,7 +6,7 @@ import { memo, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Thumbs } from 'swiper/modules';
 
-import { Picture } from '@common/ui';
+import { DialogModalShell, Picture } from '@common/ui';
 
 import 'swiper/css';
 import 'swiper/css/pagination';
@@ -34,13 +34,29 @@ export const GallerySlider = memo(({ imageList }: GallerySliderProps) => {
       >
         {imageList.map(({ id, path }) => (
           <SwiperSlide key={id}>
-            <Picture
-              classFigure={styles.mainFigure}
-              classImage={styles.mainImage}
-              src={path}
-              alt="main picture"
-              sizes="410px"
-            />
+            <DialogModalShell
+              title="Полное изображение"
+              openButton={(openModal) => (
+                <Picture
+                  classFigure={styles.mainFigure}
+                  classImage={styles.mainImage}
+                  src={path}
+                  alt="main picture"
+                  sizes="410px"
+                  onClick={openModal}
+                />
+              )}
+            >
+              {() => (
+                <Picture
+                  classFigure={styles.zoomFigure}
+                  classImage={styles.zoomImage}
+                  src={path}
+                  alt="zoom picture"
+                  sizes="410px"
+                />
+              )}
+            </DialogModalShell>
           </SwiperSlide>
         ))}
       </Swiper>

@@ -74,3 +74,15 @@
     filter: initial;
   }
 }
+
+.zoomFigure {
+  width: calc(100dvw - 90px);
+  height: calc(100dvh - 140px);
+  position: relative;
+  overflow: hidden;
+}
+
+.zoomImage {
+  object-fit: contain;
+  object-position: center top;
+}

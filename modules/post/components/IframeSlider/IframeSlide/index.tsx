@@ -24,6 +24,7 @@ export const IframeSlide = memo(({ video }: IframeSlideProps) => {
           src={video.preview?.previewKey ?? parsePosterSrc(video.path)}
           alt="video preview"
           sizes="100px"
+          unoptimized
           onClick={openModal}
         />
       )}

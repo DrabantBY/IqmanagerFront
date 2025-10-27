@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { ReactNode, useRef } from 'react';
 
 import { memo } from 'react';
 
@@ -10,6 +10,7 @@ type CardFigureProps = {
   children?: ReactNode;
   classFigure: string;
   classImage: string;
+  unoptimized?: boolean;
   src: string;
   alt?: string;
   sizes?: string;
@@ -24,11 +25,15 @@ export const Picture = memo(
     src,
     alt = 'picture',
     sizes = '340px',
+    unoptimized = false,
     onClick,
   }: CardFigureProps) => {
+    const refImage = useRef<HTMLImageElement | null>(null);
+
     return (
       <figure className={classFigure} onClick={onClick}>
         <Image
+          ref={refImage}
           className={classImage}
           src={src.startsWith('http') ? src : API.CLIENT.IMAGE(src)}
           placeholder="blur"
@@ -36,6 +41,10 @@ export const Picture = memo(
           alt={alt}
           fill
           sizes={sizes}
+          unoptimized={unoptimized}
+          onError={(e) => {
+            e.currentTarget.src = '/assets/img/bg_default.jpg';
+          }}
         />
         {children}
       </figure>

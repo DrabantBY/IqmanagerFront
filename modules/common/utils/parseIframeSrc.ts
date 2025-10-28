@@ -1,5 +1,3 @@
-import { API } from '@common/const';
-
 export const parseIframeSrc = (url: string) => {
   if (url.startsWith('https://www.youtube.com'))
     return url.replace('watch?v=', 'embed/');
@@ -14,8 +12,6 @@ export const parseIframeSrc = (url: string) => {
     const [oid, id] = url.match(/-?\d+/g) ?? [];
     return `https://vk.com/video_ext.php?oid=${oid}&id=${id}`;
   }
-
-  if (url.endsWith('.mp4')) return API.CLIENT.VIDEO(url);
 
   return url;
 };

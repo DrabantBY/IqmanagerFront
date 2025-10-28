@@ -3,9 +3,10 @@ import type { PostType } from '@common/types';
 import { memo } from 'react';
 
 import { DialogModalShell, Picture } from '@common/ui';
-import { parsePosterSrc } from '@common/utils';
+import { checkVideoExt, parsePosterSrc } from '@common/utils';
 
 import { IframeVideo } from '../IframeVideo';
+import { VideoPlayer } from '../VideoPlayer';
 
 import styles from './styles.module.scss';
 
@@ -29,7 +30,13 @@ export const IframeSlide = memo(({ video }: IframeSlideProps) => {
         />
       )}
     >
-      {() => <IframeVideo url={video.path} />}
+      {() =>
+        checkVideoExt(video.path) ? (
+          <VideoPlayer src={video.path} />
+        ) : (
+          <IframeVideo url={video.path} />
+        )
+      }
     </DialogModalShell>
   );
 });

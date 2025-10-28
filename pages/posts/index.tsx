@@ -41,6 +41,15 @@ type PostsPageProps = {
 };
 
 export const getServerSideProps = (async ({ query }) => {
+  if (!query.id || !query.idParent) {
+    return {
+      redirect: {
+        destination: '/categories',
+        permanent: true,
+      },
+    };
+  }
+
   const [
     { posts, totalCount },
     breadcrumbs,

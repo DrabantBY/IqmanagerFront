@@ -1,0 +1,18 @@
+@use 'styles/variables' as vars;
+
+.videoShell {
+  inline-size: 100%;
+  aspect-ratio: 3 / 2;
+
+  @media screen and (min-width: vars.$md) {
+    inline-size: 700px;
+  }
+}
+
+.videoPlayer {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  border-radius: 30px;
+  corner-shape: squircle;
+}

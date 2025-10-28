@@ -110,7 +110,8 @@ export const API = {
 
   CLIENT: {
     BASE: () => `${API.BASE()}${process.env.NEXT_PUBLIC_CLIENT_URL}`,
-    IMAGE: (src: string) => `${API.CLIENT.BASE()}/api/downloadImage?key=${src}`,
+    IMAGE: (key: string) => `${API.CLIENT.BASE()}/api/downloadImage?key=${key}`,
+    VIDEO: (key: string) => `${API.CLIENT.BASE()}/api/video?key=${key}`,
     POPULAR: () => `${API.CLIENT.BASE()}/api/pop`,
     STARS: () => `${API.CLIENT.BASE()}/api/stars`,
     BANNERS: () => `${API.CLIENT.BASE()}/api/getAllBanners`,

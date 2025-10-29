@@ -14,11 +14,6 @@ class MyDocument extends Document {
           <Script strategy="afterInteractive" src="/scripts/marquiz.js" />
           <Script strategy="afterInteractive" src="/scripts/mailru.js" />
           <Script strategy="afterInteractive" src="/scripts/yandex.js" />
-          <Script strategy="afterInteractive" src="/scripts/roistat.js" />
-          <Script
-            strategy="afterInteractive"
-            src="https://gettotop.ru/analytics/track_utm.js"
-          />
           <noscript>
             <img
               src="https://mc.yandex.ru/watch/50062642"
@@ -39,6 +34,11 @@ class MyDocument extends Document {
           <Main />
           <NextScript />
           <Script strategy="afterInteractive" src="/scripts/widjet.js" />
+          <Script strategy="afterInteractive" src="/scripts/roistat.js" />
+          <Script
+            strategy="afterInteractive"
+            src="https://gettotop.ru/analytics/track_utm.js"
+          />
         </body>
       </Html>
     );

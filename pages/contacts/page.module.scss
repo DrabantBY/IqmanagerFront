@@ -32,8 +32,13 @@
       grid-template-columns: 250px 1fr;
     }
 
-    & > span:last-child {
+    & > span,
+    & > a {
       font-weight: initial;
+    }
+
+    & > a {
+      text-decoration: underline;
     }
   }
 

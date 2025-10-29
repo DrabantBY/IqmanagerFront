@@ -71,6 +71,7 @@ export namespace CommonType {
 
 export namespace BitrixType {
   type Body = Partial<{
+    ADDRESS: string;
     NAME: string;
     PHONE: string;
     EMAIL: string;

@@ -12,6 +12,8 @@ import { fetchOrder } from 'utils/fetchOrder';
 import { ExtraTypesEnum } from 'store/Posts/postByIdSlice';
 import { useShowAlert } from '@common/hooks';
 
+import { BitrixService } from '@common/services';
+
 interface AddOrderOptions {
   distance?: number | null;
   userId?: number;
@@ -66,7 +68,13 @@ export const useAddOrder = () => {
     const url = buildUrl(opts.distance ?? undefined, opts.userId);
 
     try {
-      const data = await fetchOrder(url, order);
+      const [data] = await Promise.all([
+        fetchOrder(url, order),
+        BitrixService.insertLead({
+          ADDRESS: order.address,
+          COMMENTS: `комментарий=${order.eventTitle} ${order.comment}; дата=${order.dateEvent}; объявление=${order.idPost}`,
+        }),
+      ]);
 
       let idToAdd: number | null = null;
       let saveToLS = false;

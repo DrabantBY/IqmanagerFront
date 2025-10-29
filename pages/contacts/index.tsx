@@ -1,6 +1,7 @@
 import type { InferGetStaticPropsType, GetStaticProps } from 'next';
 
 import Head from 'next/head';
+import Link from 'next/link';
 
 import { OurMapLocation } from '@googlemaps/OurMapLocation';
 
@@ -16,7 +17,6 @@ export const getStaticProps = (() => {
   return {
     props: {
       contacts: [
-        { label: 'Телефон', value: '8 (800) 775 85 66' },
         {
           label: 'Электронная почта',
           value: 'IQmanager@iqmanager.org',
@@ -56,6 +56,12 @@ const ContactsPage = ({
           <div>
             <h2 className={styles.contactsTitle}>Контактная информация</h2>
             <ul className={styles.contactsList}>
+              <li>
+                Телефон:
+                <Link className="roistat-phone" href="tel:+88007758566">
+                  8 (800) 775 85 66
+                </Link>
+              </li>
               {contacts.map(({ label, value }) => (
                 <li key={label}>
                   {label}: <span>{value}</span>

@@ -12,3 +12,4 @@ export * from './Pagination';
 export * from './CartLink';
 export * from './CartSwitch';
 export * from './ContactLinks';
+export * from './IframePlayer';

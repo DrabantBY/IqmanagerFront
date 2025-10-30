@@ -12,7 +12,7 @@ type VideoButtonProps = {
 
 export const VideoButton = ({ id, change, multiple }: VideoButtonProps) => {
   return (
-    <Tooltip title="добавить видео файл" placement="left" arrow>
+    <Tooltip title="добавить видео файл до 200MB" placement="left" arrow>
       <Fab size="small" color="info" component="label">
         <VideoCallOutlinedIcon />
         <input

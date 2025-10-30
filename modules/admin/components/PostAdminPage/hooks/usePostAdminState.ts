@@ -8,7 +8,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { ALERT_MESSAGES, DEFAULT_PAGE, DEFAULT_QUANTITY } from '@common/const';
 import { useShowAlert } from '@common/hooks';
 
-import { POST_FILTER_FORM_VALUE, POST_STATUS_ENUM } from '../const';
+import {
+  POST_FILTER_FORM_VALUE,
+  POST_STATUS_ENUM,
+  VIDEO_FILE_SIZE,
+} from '../const';
 import { PostAdminService } from '../services';
 
 export const usePostAdminState = () => {
@@ -339,6 +343,11 @@ export const usePostAdminState = () => {
 
       const formData = new FormData();
       for (const file of target.files) {
+        if (file.size > VIDEO_FILE_SIZE) {
+          showAlertError('Размер файла превышает 200MB');
+          return;
+        }
+
         formData.append('key', file);
       }
 

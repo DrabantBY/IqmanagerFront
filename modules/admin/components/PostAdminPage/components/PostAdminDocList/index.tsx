@@ -1,5 +1,5 @@
 import type { ChangeEvent } from 'react';
-import type { AdminPostType } from '../../types';
+import type { PostType } from '@common/types';
 
 import { memo } from 'react';
 
@@ -15,7 +15,7 @@ import DifferenceOutlinedIcon from '@mui/icons-material/DifferenceOutlined';
 
 type PostAdminDocListProps = {
   postId: string | number;
-  list: AdminPostType.DocumentData[];
+  list: PostType.DocSet[];
   action: (
     e: ChangeEvent<HTMLInputElement>,
     id: string | number,

@@ -143,7 +143,7 @@ export class PostAdminApiService {
       },
     );
 
-    return (await response.json()) as AdminPostType.ImageData[];
+    return (await response.json()) as PostType.ImageSet[];
   }
 
   static async deleteImage(postId: string | number, imageId: string | number) {
@@ -161,7 +161,7 @@ export class PostAdminApiService {
       },
     );
 
-    return (await response.json()) as AdminPostType.DocumentData[];
+    return (await response.json()) as PostType.DocSet[];
   }
 
   static async deleteDoc(postId: string | number, docId: string | number) {
@@ -179,7 +179,7 @@ export class PostAdminApiService {
       },
     );
 
-    return (await response.json()) as AdminPostType.VideoData;
+    return (await response.json()) as PostType.VideoSet;
   }
 
   static async deleteVideo(id: string | number) {

@@ -94,8 +94,6 @@ export namespace BitrixType {
 }
 
 export namespace PostType {
-  type ImageSet = { id: number; path: string };
-
   type VideoPreview = {
     id: number;
     previewKey: string;
@@ -106,6 +104,14 @@ export namespace PostType {
     path: string;
     preview: VideoPreview | null;
   };
+
+  type DocSet = {
+    id: number;
+    path: string;
+    name: string | null;
+  };
+
+  type ImageSet = { id: number; path: string };
 
   type Rate = {
     id: number;

@@ -8,7 +8,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { ALERT_MESSAGES, DEFAULT_PAGE, DEFAULT_QUANTITY } from '@common/const';
 import { useShowAlert } from '@common/hooks';
 
-import { POST_FILTER_FORM_VALUE, POST_STATUS_ENUM } from '../const';
+import {
+  POST_FILTER_FORM_VALUE,
+  POST_STATUS_ENUM,
+  VIDEO_FILE_SIZE,
+} from '../const';
 import { PostAdminService } from '../services';
 
 export const usePostAdminState = () => {
@@ -330,12 +334,47 @@ export const usePostAdminState = () => {
     [showAlertError, showAlertError, ALERT_MESSAGES],
   );
 
-  const upsertVideo = useCallback(
+  const upsertVideoFile = useCallback(
+    async ({ target }: ChangeEvent<HTMLInputElement>, id: string | number) => {
+      if (!target.files || target.files.length === 0) {
+        showAlertInfo('Данные не выбраны');
+        return;
+      }
+
+      const formData = new FormData();
+      for (const file of target.files) {
+        if (file.size > VIDEO_FILE_SIZE) {
+          showAlertError('Размер файла превышает 200MB');
+          return;
+        }
+
+        formData.append('key', file);
+      }
+
+      try {
+        const video = await PostAdminService.upsertVideoFile(id, formData);
+
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === id
+              ? { ...item, videoSet: [...item.videoSet, video] }
+              : item,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
+      }
+    },
+    [showAlertSuccess, showAlertError, showAlertInfo, ALERT_MESSAGES],
+  );
+
+  const upsertVideoLink = useCallback(
     async (e: FormEvent<HTMLFormElement>, id: string | number) => {
       try {
         e.preventDefault();
         const { value } = e.currentTarget.elements['video'];
-        const video = await PostAdminService.upsertVideo(id, value);
+        const video = await PostAdminService.upsertVideoLink(id, value);
 
         setState((prevState) =>
           prevState.map((item) =>
@@ -451,7 +490,8 @@ export const usePostAdminState = () => {
     deleteImage,
     upsertDocs,
     deleteDoc,
-    upsertVideo,
+    upsertVideoLink,
+    upsertVideoFile,
     deleteVideo,
     upsertExtra,
     upsertRate,

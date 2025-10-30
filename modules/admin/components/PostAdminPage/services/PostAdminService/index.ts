@@ -77,8 +77,12 @@ export class PostAdminService {
     return PostAdminApiService.deleteDoc(postId, docId);
   }
 
-  static upsertVideo(id: string | number, video: string) {
-    return PostAdminApiService.upsertVideo(id, video);
+  static upsertVideoLink(id: string | number, video: string) {
+    return PostAdminApiService.upsertVideoLink(id, video);
+  }
+
+  static upsertVideoFile(id: string | number, body: FormData) {
+    return PostAdminApiService.upsertVideoFile(id, body);
   }
 
   static deleteVideo(id: string | number) {

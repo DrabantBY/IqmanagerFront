@@ -41,7 +41,8 @@ export const PostAdminPage = () => {
     deleteImage,
     upsertDocs,
     deleteDoc,
-    upsertVideo,
+    upsertVideoLink,
+    upsertVideoFile,
     deleteVideo,
     upsertExtra,
     upsertRate,
@@ -86,7 +87,8 @@ export const PostAdminPage = () => {
                 <PostAdminVideoForm
                   postId={post.id}
                   list={post.videoSet}
-                  action={upsertVideo}
+                  linkAction={upsertVideoLink}
+                  fileAction={upsertVideoFile}
                   remove={deleteVideo}
                 />
               </Grid>

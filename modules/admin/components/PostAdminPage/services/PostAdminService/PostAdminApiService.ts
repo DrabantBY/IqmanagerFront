@@ -143,7 +143,7 @@ export class PostAdminApiService {
       },
     );
 
-    return (await response.json()) as AdminPostType.ImageData[];
+    return (await response.json()) as PostType.ImageSet[];
   }
 
   static async deleteImage(postId: string | number, imageId: string | number) {
@@ -161,7 +161,7 @@ export class PostAdminApiService {
       },
     );
 
-    return (await response.json()) as AdminPostType.DocumentData[];
+    return (await response.json()) as PostType.DocSet[];
   }
 
   static async deleteDoc(postId: string | number, docId: string | number) {
@@ -170,16 +170,28 @@ export class PostAdminApiService {
     });
   }
 
-  static async upsertVideo(postId: string | number, video: string) {
+  static async upsertVideoLink(postId: string | number, video: string) {
     const response = await ApiService.post(
-      API.ADMIN.POSTS.UPSERT_VIDEO(postId),
+      API.ADMIN.POSTS.UPSERT_VIDEO_LINK(postId),
       {
         credentials: true,
         params: { video },
       },
     );
 
-    return (await response.json()) as AdminPostType.VideoData;
+    return (await response.json()) as PostType.VideoSet;
+  }
+
+  static async upsertVideoFile(postId: string | number, body: FormData) {
+    const response = await ApiService.post(
+      API.ADMIN.POSTS.UPSERT_VIDEO_FILE(postId),
+      {
+        credentials: true,
+        body,
+      },
+    );
+
+    return (await response.json()) as PostType.VideoSet;
   }
 
   static async deleteVideo(id: string | number) {

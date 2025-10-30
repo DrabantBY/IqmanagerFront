@@ -7,3 +7,5 @@ export * from './Aside';
 export * from './DialogModalShell';
 export * from './RegisterBtn';
 export * from './Spinner';
+export * from './IframeVideo';
+export * from './VideoPlayer';

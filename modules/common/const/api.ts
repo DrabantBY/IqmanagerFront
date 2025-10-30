@@ -36,8 +36,10 @@ export const API = {
         `${API.ADMIN.BASE()}/api/addImageToSet/${id}`,
       DELETE_IMAGE: (postId: string | number, imageId: string | number) =>
         `${API.ADMIN.BASE()}/api/deleteImageFromPost/${postId}/image/${imageId}`,
-      UPSERT_VIDEO: (id: string | number) =>
+      UPSERT_VIDEO_LINK: (id: string | number) =>
         `${API.ADMIN.BASE()}/api/addVideoToSet/${id}`,
+      UPSERT_VIDEO_FILE: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/addVideo/${id}`,
       DELETE_VIDEO: (id: string | number) =>
         `${API.ADMIN.BASE()}/api/deleteVideoFromPost/${id}`,
       UPSERT_DOCS: (id: string | number) =>

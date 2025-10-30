@@ -1,5 +1,5 @@
 import type { ChangeEvent } from 'react';
-import type { AdminPostType } from '../types';
+import type { PostType } from '@common/types';
 
 import { memo } from 'react';
 
@@ -13,7 +13,7 @@ import CollectionsOutlinedIcon from '@mui/icons-material/CollectionsOutlined';
 
 type PostAdminImgListProps = {
   postId: string | number;
-  list: AdminPostType.ImageData[];
+  list: PostType.ImageSet[];
   action: (
     e: ChangeEvent<HTMLInputElement>,
     id: string | number,

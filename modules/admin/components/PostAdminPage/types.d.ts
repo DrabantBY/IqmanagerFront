@@ -27,19 +27,6 @@ export namespace AdminPostType {
 
   type FetchResponse = { post: Data[]; size: number };
 
-  type ImageData = { id: number; path: string };
-
-  type DocumentData = {
-    id: number;
-    path: string;
-    name: string | null;
-  };
-
-  type VideoData = {
-    id: number;
-    path: string;
-  };
-
   type Conditions = {
     id: number;
     minTime: number;
@@ -76,9 +63,9 @@ export namespace AdminPostType {
     dateCreation: string;
     dateEdit: string;
     mainImage: string;
-    imagesSet: ImageData[];
-    videoSet: VideoData[];
-    pdfSet: DocumentData[];
+    imagesSet: PostType.ImageSet[];
+    videoSet: PostType.VideoSet[];
+    pdfSet: PostType.DocSet[];
     conditions: Conditions;
     extra: PostType.Extra[];
   };

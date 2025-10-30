@@ -1,9 +1,9 @@
 import type { FormEvent } from 'react';
-import type { AdminPostType } from '../../types';
+import type { PostType } from '@common/types';
 
 import { useId, memo } from 'react';
 
-import { AdminDialog } from '@admin/ui';
+import { AdminDialog, VideoButton } from '@admin/ui';
 
 import { PostAdminVideoItem } from './PostAdminVideoItem';
 
@@ -20,13 +20,20 @@ import VideoLibraryOutlinedIcon from '@mui/icons-material/VideoLibraryOutlined';
 
 type PostAdminVideoListProps = {
   postId: string | number;
-  list: AdminPostType.VideoData[];
-  action: (e: FormEvent<HTMLFormElement>, id: string | number) => void;
+  list: PostType.VideoSet[];
+  linkAction: (e: FormEvent<HTMLFormElement>, id: string | number) => void;
+  fileAction: (e: FormEvent<HTMLInputElement>, id: string | number) => void;
   remove: (videoId: string | number, postId: string | number) => void;
 };
 
 export const PostAdminVideoForm = memo(
-  ({ postId, list, action, remove }: PostAdminVideoListProps) => {
+  ({
+    postId,
+    list,
+    linkAction,
+    fileAction,
+    remove,
+  }: PostAdminVideoListProps) => {
     const formId = useId();
 
     return (
@@ -39,6 +46,7 @@ export const PostAdminVideoForm = memo(
             </Fab>
           </Tooltip>
         )}
+        actionBtn={<VideoButton id={postId} change={fileAction} />}
       >
         {(closeDialog) => (
           <>
@@ -47,7 +55,7 @@ export const PostAdminVideoForm = memo(
                 id={formId}
                 component="form"
                 onSubmit={(e) => {
-                  action(e, postId);
+                  linkAction(e, postId);
                   closeDialog();
                 }}
                 sx={{
@@ -67,12 +75,11 @@ export const PostAdminVideoForm = memo(
               </Box>
 
               <List dense>
-                {list.map(({ id, path }) => (
+                {list.map((video) => (
                   <PostAdminVideoItem
-                    key={id}
+                    key={video.id}
                     postId={postId}
-                    videoId={id}
-                    path={path}
+                    video={video}
                     remove={remove}
                   />
                 ))}

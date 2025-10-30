@@ -11,7 +11,7 @@ import { Provider } from 'react-redux';
 const DynamicModal = dynamic(() => import('../components/Modal/Modal'));
 
 import { Alert } from '@common/components';
-import { ScreenSizeProvider } from '@common/providers';
+import { ScreenSizeProvider, LoadingStateProvider } from '@common/providers';
 
 import { EmojiSadIcon } from '@heroicons/react/outline';
 
@@ -44,66 +44,75 @@ const App = ({ Component, ...rest }: AppProps) => {
     <>
       <Provider store={store}>
         <ScreenSizeProvider>
-          <Head>
-            <meta charSet="UTF-8" />
-            <meta name="web_author" content="IQmanager" />
-            <meta name="mobile-web-app-capable" content="yes" />
-            <meta name="msapplication-TileColor" content="#FFFFFF" />
-            <meta name="msapplication-TileImage" content="/favicon-144.png" />
-            <meta
-              name="viewport"
-              content="width=device-width, initial-scale=1"
-            />
+          <LoadingStateProvider>
+            <Head>
+              <meta charSet="UTF-8" />
+              <meta name="web_author" content="IQmanager" />
+              <meta name="mobile-web-app-capable" content="yes" />
+              <meta name="msapplication-TileColor" content="#FFFFFF" />
+              <meta name="msapplication-TileImage" content="/favicon-144.png" />
+              <meta
+                name="viewport"
+                content="width=device-width, initial-scale=1"
+              />
 
-            <link rel="apple-touch-icon" href="/web-app-manifest-192x192.png" />
-            <link rel="icon" href="/favicon-new.ico?v=2" type="image/x-icon" />
-            <link
-              rel="icon"
-              type="image/png"
-              sizes="32x32"
-              href="/favicon-32-new.png?v=2"
-            />
-            <link
-              rel="icon"
-              type="image/png"
-              sizes="16x16"
-              href="/favicon-16-new.png?v=2"
-            />
-            <link
-              rel="icon"
-              type="image/png"
-              sizes="192x192"
-              href="/web-app-manifest-192x192.png"
-            />
-            <link
-              rel="icon"
-              type="image/png"
-              sizes="512x512"
-              href="/web-app-manifest-512x512.png"
-            />
-            <link
-              rel="shortcut icon"
-              href="/favicon-new.ico?v=2"
-              type="image/x-icon"
-            />
-          </Head>
+              <link
+                rel="apple-touch-icon"
+                href="/web-app-manifest-192x192.png"
+              />
+              <link
+                rel="icon"
+                href="/favicon-new.ico?v=2"
+                type="image/x-icon"
+              />
+              <link
+                rel="icon"
+                type="image/png"
+                sizes="32x32"
+                href="/favicon-32-new.png?v=2"
+              />
+              <link
+                rel="icon"
+                type="image/png"
+                sizes="16x16"
+                href="/favicon-16-new.png?v=2"
+              />
+              <link
+                rel="icon"
+                type="image/png"
+                sizes="192x192"
+                href="/web-app-manifest-192x192.png"
+              />
+              <link
+                rel="icon"
+                type="image/png"
+                sizes="512x512"
+                href="/web-app-manifest-512x512.png"
+              />
+              <link
+                rel="shortcut icon"
+                href="/favicon-new.ico?v=2"
+                type="image/x-icon"
+              />
+            </Head>
 
-          <ErrorBoundary FallbackComponent={<ErrorFallback />}>
-            <Alert />
-            <DynamicModal />
+            <ErrorBoundary FallbackComponent={<ErrorFallback />}>
+              <Alert />
+              <DynamicModal />
 
-            {isCMSPage ? (
-              <AdminLayout>
-                <Component {...props.pageProps} />
-                <CookieBanner />
-              </AdminLayout>
-            ) : (
-              <ClientLayout>
-                <Component {...props.pageProps} />
-                <CookieBanner />
-              </ClientLayout>
-            )}
-          </ErrorBoundary>
+              {isCMSPage ? (
+                <AdminLayout>
+                  <Component {...props.pageProps} />
+                  <CookieBanner />
+                </AdminLayout>
+              ) : (
+                <ClientLayout>
+                  <Component {...props.pageProps} />
+                  <CookieBanner />
+                </ClientLayout>
+              )}
+            </ErrorBoundary>
+          </LoadingStateProvider>
         </ScreenSizeProvider>
       </Provider>
     </>

@@ -8,3 +8,5 @@ export * from './useDialogState';
 export * from './useBitrixLead';
 export * from './useCartIds';
 export * from './useScreenSize';
+export * from './useLoadingStart';
+export * from './useLoadingState';

@@ -170,12 +170,24 @@ export class PostAdminApiService {
     });
   }
 
-  static async upsertVideo(postId: string | number, video: string) {
+  static async upsertVideoLink(postId: string | number, video: string) {
     const response = await ApiService.post(
-      API.ADMIN.POSTS.UPSERT_VIDEO(postId),
+      API.ADMIN.POSTS.UPSERT_VIDEO_LINK(postId),
       {
         credentials: true,
         params: { video },
+      },
+    );
+
+    return (await response.json()) as PostType.VideoSet;
+  }
+
+  static async upsertVideoFile(postId: string | number, body: FormData) {
+    const response = await ApiService.post(
+      API.ADMIN.POSTS.UPSERT_VIDEO_FILE(postId),
+      {
+        credentials: true,
+        body,
       },
     );
 

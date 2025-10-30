@@ -3,7 +3,7 @@ import type { PostType } from '@common/types';
 
 import { useId, memo } from 'react';
 
-import { AdminDialog } from '@admin/ui';
+import { AdminDialog, VideoButton } from '@admin/ui';
 
 import { PostAdminVideoItem } from './PostAdminVideoItem';
 
@@ -21,12 +21,19 @@ import VideoLibraryOutlinedIcon from '@mui/icons-material/VideoLibraryOutlined';
 type PostAdminVideoListProps = {
   postId: string | number;
   list: PostType.VideoSet[];
-  action: (e: FormEvent<HTMLFormElement>, id: string | number) => void;
+  linkAction: (e: FormEvent<HTMLFormElement>, id: string | number) => void;
+  fileAction: (e: FormEvent<HTMLInputElement>, id: string | number) => void;
   remove: (videoId: string | number, postId: string | number) => void;
 };
 
 export const PostAdminVideoForm = memo(
-  ({ postId, list, action, remove }: PostAdminVideoListProps) => {
+  ({
+    postId,
+    list,
+    linkAction,
+    fileAction,
+    remove,
+  }: PostAdminVideoListProps) => {
     const formId = useId();
 
     return (
@@ -39,6 +46,7 @@ export const PostAdminVideoForm = memo(
             </Fab>
           </Tooltip>
         )}
+        actionBtn={<VideoButton id={postId} change={fileAction} />}
       >
         {(closeDialog) => (
           <>
@@ -47,7 +55,7 @@ export const PostAdminVideoForm = memo(
                 id={formId}
                 component="form"
                 onSubmit={(e) => {
-                  action(e, postId);
+                  linkAction(e, postId);
                   closeDialog();
                 }}
                 sx={{

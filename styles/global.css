@@ -414,8 +414,12 @@ div[class*='__container'] {
   }
 }
 
+dialog {
+    outline: none;
+}
+
 dialog::backdrop {
-   backdrop-filter: blur(5px);
+   background-color: rgba(0, 0, 0, 0.3);
 }
 
 input, textarea {

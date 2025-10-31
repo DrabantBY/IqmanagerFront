@@ -1,8 +1,9 @@
+import type { MouseEvent } from 'react';
 import type { CommonType } from '@common/types';
 
 import { useCallback, useEffect, useState } from 'react';
 
-import { resetCartIds } from '@common/redux';
+import { resetCartIds, deleteCartId } from '@common/redux';
 import { getLocalStorage } from '@common/utils';
 
 import { CartService } from '@cart/services';
@@ -20,8 +21,11 @@ export const usePostsCartState = () => {
   }, []);
 
   const deletePost = useCallback(
-    (postId: string | number) =>
-      setPosts((prevPosts) => prevPosts.filter(({ id }) => id !== postId)),
+    (e: MouseEvent<HTMLButtonElement>, postId: string | number) => {
+      e.preventDefault();
+      dispatch(deleteCartId(postId));
+      setPosts((prevPosts) => prevPosts.filter(({ id }) => id !== postId));
+    },
     [],
   );
 

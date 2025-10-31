@@ -1,28 +1,29 @@
 .postCartDel,
 .postCartAdd {
-  flex-grow: 1;
   block-size: 34px;
-  padding-inline: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  font-size: 14px;
   line-height: 1;
-  font-weight: 500;
-  border-radius: 20px;
+  color: var(--clr-white);
 
   &:hover {
-    background-color: var(--clr-violet);
+    opacity: 0.8;
   }
 }
 
 .postCartDel {
-  color: var(--clr-blue);
-  background-color: var(--clr-green);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--clr-error);
 }
 
 .postCartAdd {
-  color: var(--clr-white);
+  flex-grow: 1;
+  padding-inline: 12px;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 20px;
   background-color: var(--clr-blue);
 }

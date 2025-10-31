@@ -1,5 +1,40 @@
 @use 'styles/variables' as vars;
 
+.cartHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-block: 32px;
+}
+
+.cartTitle {
+  position: relative;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--clr-blue);
+
+  &::after {
+    content: attr(data-count);
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-start: 100%;
+    transform: translateY(50%);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--clr-violet);
+  }
+
+  @media screen and (min-width: vars.$md) {
+    font-size: 48px;
+
+    &::after {
+      font-size: 24px;
+    }
+  }
+}
+
 .cartList {
   display: grid;
 
@@ -21,7 +56,7 @@
   }
 }
 
-.cartTitle {
+.cartMessage {
   inline-size: fit-content;
   margin-inline: auto;
   font-size: 24px;
@@ -31,17 +66,22 @@
 
 .cartClear {
   block-size: 32px;
-  padding-inline: 12px;
-  margin-block-end: 12px;
+  padding-inline: 22px;
   display: grid;
   place-items: center;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--clr-white);
   background-color: var(--clr-error);
   border-radius: 20px;
 
   &:hover {
-    background-color: var(--clr-violet);
+    opacity: 0.8;
+  }
+
+  @media screen and (min-width: vars.$md) {
+    block-size: 42px;
+    inline-size: 260px;
+    font-size: 18px;
   }
 }

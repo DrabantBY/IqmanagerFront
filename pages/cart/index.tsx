@@ -1,6 +1,6 @@
 import Head from 'next/head';
 
-import { PostCard, CartSwitch } from '@common/components';
+import { PostCard } from '@common/components';
 
 import { CartAction } from '@cart/components';
 import { usePostsCartState } from '@cart/hooks';
@@ -23,24 +23,29 @@ const CartPage = () => {
         <div className="__container">
           {posts.length > 0 ? (
             <>
-              <button
-                className={styles.cartClear}
-                type="button"
-                onClick={deleteCart}
-              >
-                очистить корзину
-              </button>
+              <div className={styles.cartHeader}>
+                <h1 className={styles.cartTitle} data-count={posts.length}>
+                  Корзина
+                </h1>
+                <button
+                  className={styles.cartClear}
+                  type="button"
+                  onClick={deleteCart}
+                >
+                  Очистить корзину
+                </button>
+              </div>
+
               <ul className={styles.cartList}>
                 {posts.map((post) => (
                   <PostCard key={post.id} post={post}>
-                    <CartSwitch postId={post.id} callback={deletePost} />
-                    <CartAction postId={post.id} />
+                    <CartAction postId={post.id} deletePost={deletePost} />
                   </PostCard>
                 ))}
               </ul>
             </>
           ) : (
-            <h2 className={styles.cartTitle}>Ваша корзина пуста</h2>
+            <h2 className={styles.cartMessage}>Ваша корзина пуста</h2>
           )}
         </div>
       </section>

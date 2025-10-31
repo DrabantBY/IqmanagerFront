@@ -1,13 +1,12 @@
-import styles from './styles.module.scss';
+import { VK_SRC } from '@about/const';
 
-const YOUTUBE_SRC =
-  'https://www.youtube.com/embed/cfiZyG8SNEI?controls=1&mute=0&rel=0';
+import styles from './styles.module.scss';
 
 export const VideoResume = () => {
   return (
     <section>
       <div className="__container">
-        <iframe className={styles.aboutVideoIframe} src={YOUTUBE_SRC} />
+        <iframe className={styles.aboutVideoIframe} src={VK_SRC} />
       </div>
     </section>
   );

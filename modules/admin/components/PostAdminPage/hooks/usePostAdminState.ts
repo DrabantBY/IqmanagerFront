@@ -6,7 +6,7 @@ import type { AdminPostType } from '../types';
 import { useCallback, useEffect, useState } from 'react';
 
 import { ALERT_MESSAGES, DEFAULT_PAGE, DEFAULT_QUANTITY } from '@common/const';
-import { useShowAlert } from '@common/hooks';
+import { useShowAlert, useLoadingStart } from '@common/hooks';
 
 import {
   POST_FILTER_FORM_VALUE,
@@ -24,6 +24,7 @@ export const usePostAdminState = () => {
   const [total, setTotal] = useState<number>(0);
 
   const { showAlertSuccess, showAlertError, showAlertInfo } = useShowAlert();
+  const startLoading = useLoadingStart();
 
   const upsertPartProps = useCallback(
     (id: number, chunk: Partial<AdminPostType.Description>) => {
@@ -335,36 +336,38 @@ export const usePostAdminState = () => {
   );
 
   const upsertVideoFile = useCallback(
-    async ({ target }: ChangeEvent<HTMLInputElement>, id: string | number) => {
-      if (!target.files || target.files.length === 0) {
-        showAlertInfo('Данные не выбраны');
-        return;
-      }
-
-      const formData = new FormData();
-      for (const file of target.files) {
-        if (file.size > VIDEO_FILE_SIZE) {
-          showAlertError('Размер файла превышает 200MB');
+    ({ target }: ChangeEvent<HTMLInputElement>, id: string | number) => {
+      startLoading(async () => {
+        if (!target.files || target.files.length === 0) {
+          showAlertInfo('Данные не выбраны');
           return;
         }
 
-        formData.append('key', file);
-      }
+        const formData = new FormData();
+        for (const file of target.files) {
+          if (file.size > VIDEO_FILE_SIZE) {
+            showAlertError('Размер файла превышает 200MB');
+            return;
+          }
 
-      try {
-        const video = await PostAdminService.upsertVideoFile(id, formData);
+          formData.append('key', file);
+        }
 
-        setState((prevState) =>
-          prevState.map((item) =>
-            item.id === id
-              ? { ...item, videoSet: [...item.videoSet, video] }
-              : item,
-          ),
-        );
-        showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
-      } catch {
-        showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
-      }
+        try {
+          const video = await PostAdminService.upsertVideoFile(id, formData);
+
+          setState((prevState) =>
+            prevState.map((item) =>
+              item.id === id
+                ? { ...item, videoSet: [...item.videoSet, video] }
+                : item,
+            ),
+          );
+          showAlertSuccess(ALERT_MESSAGES.UPSERT_SUCCESS);
+        } catch {
+          showAlertError(ALERT_MESSAGES.UPSERT_ERROR);
+        }
+      });
     },
     [showAlertSuccess, showAlertError, showAlertInfo, ALERT_MESSAGES],
   );

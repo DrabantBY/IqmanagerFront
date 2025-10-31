@@ -7,8 +7,9 @@ type LoadingStateProviderProps = {
 };
 
 export const LoadingStateContext = createContext<boolean>(false);
-export const LoadingStartContext =
-  createContext<TransitionStartFunction | null>(null);
+export const LoadingStartContext = createContext<TransitionStartFunction>(
+  () => {},
+);
 
 export const LoadingStateProvider = ({
   children,

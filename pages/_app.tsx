@@ -10,8 +10,9 @@ import { Provider } from 'react-redux';
 
 const DynamicModal = dynamic(() => import('../components/Modal/Modal'));
 
-import { Alert } from '@common/components';
 import { ScreenSizeProvider, LoadingStateProvider } from '@common/providers';
+import { Alert } from '@common/components';
+import { Loader } from '@common/ui';
 
 import { EmojiSadIcon } from '@heroicons/react/outline';
 
@@ -98,6 +99,7 @@ const App = ({ Component, ...rest }: AppProps) => {
 
             <ErrorBoundary FallbackComponent={<ErrorFallback />}>
               <Alert />
+              <Loader />
               <DynamicModal />
 
               {isCMSPage ? (

@@ -9,3 +9,4 @@ export * from './RegisterBtn';
 export * from './Spinner';
 export * from './IframeVideo';
 export * from './VideoPlayer';
+export * from './Loader';

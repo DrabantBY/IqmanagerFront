@@ -1,4 +1,4 @@
-import { CheckIcon } from '@heroicons/react/outline';
+import CheckIcon from 'public/assets/svg/check.svg';
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { toggleModalOff } from '../../../store/Modal/modalSlice';

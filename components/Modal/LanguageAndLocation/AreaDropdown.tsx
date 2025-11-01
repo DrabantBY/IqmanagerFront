@@ -1,4 +1,4 @@
-import { CheckIcon } from '@heroicons/react/solid';
+import CheckIcon from 'public/assets/svg/check.svg';
 import clsx from 'clsx';
 import { CityType, CountryType, RegionType } from '../../../store/api/iqmApi';
 

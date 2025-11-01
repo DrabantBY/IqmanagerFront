@@ -1,4 +1,4 @@
-import { HeartIcon } from '@heroicons/react/outline';
+import HeartIcon from 'public/assets/svg/heart.svg';
 import clsx from 'clsx';
 
 interface LikeProps {

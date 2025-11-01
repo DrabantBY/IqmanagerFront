@@ -1,4 +1,4 @@
-import { SearchIcon } from '@heroicons/react/outline';
+import SearchIcon from 'public/assets/svg/search.svg';
 import clsx from 'clsx';
 import { useRouter } from 'next/router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';

@@ -1,5 +1,4 @@
-import { ViewGridIcon } from '@heroicons/react/outline';
-import { ChevronRightIcon } from '@heroicons/react/solid';
+import ChevronRightIcon from 'public/assets/svg/next.svg';
 import clsx from 'clsx';
 
 import Link from 'next/link';
@@ -41,7 +40,6 @@ const Breadcrumb = ({ data, origin }: Props) => {
                 'w-fit transition-colors flex flex-row justify-center mb-1 items-center last:text-indigo-800 hover:text-indigo-900 py-2 rounded cursor-pointer',
               )}
             >
-              {entry[1] === 0 && <ViewGridIcon className="h-5 w-5 mr-2 " />}
               {entry[0]}
             </Link>
 

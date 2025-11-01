@@ -1,4 +1,5 @@
-import { CheckIcon, XIcon } from '@heroicons/react/solid';
+import CheckIcon from 'public/assets/svg/check.svg';
+import XIcon from 'public/assets/svg/close.svg';
 import { FieldProps } from 'formik';
 import { getMapValueByString } from '../../../../utils/getMapValueByString';
 import clsx from 'clsx';

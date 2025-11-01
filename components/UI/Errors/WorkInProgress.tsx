@@ -1,4 +1,4 @@
-import { CogIcon } from '@heroicons/react/solid';
+import CogIcon from 'public/assets/svg/cog.svg';
 import { useRouter } from 'next/router';
 import Button from '../Buttons/Button';
 import ErrorContainer from './ErrorContainer';

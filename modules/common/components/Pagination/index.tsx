@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
-import ArrowPrev from 'public/assets/svg/arrow-prev.svg';
-import ArrowNext from 'public/assets/svg/arrow-next.svg';
+import ArrowPrev from 'public/assets/svg/prev.svg';
+import ArrowNext from 'public/assets/svg/next.svg';
 
 import styles from './styles.module.scss';
 

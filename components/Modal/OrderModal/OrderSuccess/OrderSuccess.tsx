@@ -1,4 +1,4 @@
-import { CheckIcon } from '@heroicons/react/outline';
+import CheckIcon from 'public/assets/svg/check.svg';
 import { useRouter } from 'next/router';
 import { useDispatch, useSelector } from 'react-redux';
 import { useScreenSize } from '@common/hooks';

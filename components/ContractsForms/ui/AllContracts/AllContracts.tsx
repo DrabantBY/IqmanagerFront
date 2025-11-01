@@ -1,4 +1,4 @@
-import { EmojiSadIcon } from '@heroicons/react/outline';
+import EmojiSadIcon from 'public/assets/svg/emoji-sad.svg';
 import ErrorContainer from '../../../UI/Errors/ErrorContainer';
 import { useGetAllContractsQuery } from '../../../Modal/PerformerData/model/api/contractFormApi';
 import { LoaderSmall } from '../../../UI/Loaders/LoaderSmall';

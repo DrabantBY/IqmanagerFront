@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { XIcon } from '@heroicons/react/solid';
+import XIcon from 'public/assets/svg/close.svg';
 import { VideoType } from '../../../store/Posts/postByIdSlice';
 import { Input } from '../../UI/Input/Input';
 import VideoModal from '../../ImagesModal/VideoModal';

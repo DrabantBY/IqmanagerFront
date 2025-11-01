@@ -85,7 +85,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  gap: 8px;
   font-size: 16px;
   font-weight: 500;
   text-wrap: balance;
@@ -99,10 +99,6 @@
     color: var(--clr-violet);
     background-color: #d9e0ff;
     border-radius: 20px;
-
-    svg {
-      width: 34px;
-    }
   }
 }
 

@@ -6,7 +6,7 @@ import Parameters from './Components/Parameters';
 import PostsMenu from './Components/PostsMenu/PostsMenu';
 import Pagination from './Components/Pagination';
 import ErrorContainer from '../../UI/Errors/ErrorContainer';
-import { SearchIcon } from '@heroicons/react/outline';
+import SearchIcon from 'public/assets/svg/search.svg';
 
 import PageHeader from '../../UI/PageHeader';
 

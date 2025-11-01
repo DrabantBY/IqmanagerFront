@@ -1,6 +1,7 @@
 import { Dialog, Transition } from '@headlessui/react';
-import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/outline';
-import { XCircleIcon } from '@heroicons/react/solid';
+import PrevIcon from 'public/assets/svg/prev.svg';
+import NextIcon from 'public/assets/svg/next.svg';
+import XCircleIcon from 'public/assets/svg/close.svg';
 
 import clsx from 'clsx';
 import Image from 'next/image';
@@ -134,7 +135,7 @@ export const ImagesModal = ({
                   <ImageWindow currentImage={currentImage} images={images} />
                   {/* CONTROLS */}
                   <div className="relative bg-slate-50 rounded-xl max-w-2xl mt-10 bottom-0 md:px-0 w-full h-20 flex justify-between items-center">
-                    <ChevronLeftIcon
+                    <PrevIcon
                       onClick={handlePrevImage}
                       // RELATIVE CONTAINER
                       className={clsx(
@@ -178,7 +179,7 @@ export const ImagesModal = ({
                         </div>
                       ))}
                     </div>
-                    <ChevronRightIcon
+                    <NextIcon
                       onClick={handleNextImage}
                       className={clsx(
                         {

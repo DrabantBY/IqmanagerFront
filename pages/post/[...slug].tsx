@@ -5,7 +5,7 @@ import { LoaderMain } from '../../components/UI/Loaders/LoaderMain';
 import { fetchPostById } from '../../store/Posts/postByIdSlice';
 import PostPageContainer from '../../components/PAGES/SinglePost/PostPageContainer';
 import ErrorContainer from '../../components/UI/Errors/ErrorContainer';
-import { EmojiSadIcon } from '@heroicons/react/outline';
+import EmojiSadIcon from 'public/assets/svg/emoji-sad.svg';
 import { LocalesEnum } from '../../components/Modal/LanguageAndLocation/LanguageSelection';
 import Head from 'next/head';
 

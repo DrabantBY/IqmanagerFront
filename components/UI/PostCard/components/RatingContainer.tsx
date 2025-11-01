@@ -1,5 +1,5 @@
-import { StarIcon, ThumbUpIcon } from '@heroicons/react/solid';
-import PercentIcon from '@mui/icons-material/Percent';
+import StarIcon from 'public/assets/svg/star.svg';
+
 import clsx from 'clsx';
 import React from 'react';
 interface Props {

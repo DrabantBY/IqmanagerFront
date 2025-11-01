@@ -1,7 +1,7 @@
 import React, { FC, Fragment, ReactNode } from 'react';
 import clsx from 'clsx';
 import { Dialog, Transition } from '@headlessui/react';
-import { XCircleIcon } from '@heroicons/react/solid';
+import XCircleIcon from 'public/assets/svg/close.svg';
 
 interface ModalProps {
   className?: string;

@@ -1,4 +1,5 @@
-import { DocumentTextIcon, PlusIcon } from '@heroicons/react/outline';
+import FileIcon from 'public/assets/svg/file.svg';
+import PlusIcon from 'public/assets/svg/plus.svg';
 import clsx from 'clsx';
 import { useRouter } from 'next/router';
 import { memo, useState } from 'react';
@@ -142,7 +143,7 @@ const ExtraCard = ({ item, extra, mode, postCurrency }: Props) => {
                 }}
                 className="border-indigo-900/20 hover:bg-slate-100 h-8 w-8 border-2 rounded-full flex shrink-0 items-center justify-center overflow-hidden"
               >
-                <DocumentTextIcon className="h-5 w-5 outline-white" />
+                <FileIcon className="h-5 w-5 outline-white" />
               </div>
             )}
             <div

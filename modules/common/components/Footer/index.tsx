@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { ContactLinks } from '@common/components';
 
-import LogoIcon from 'public/assets/svg/logo_new.svg';
+import LogoIcon from 'public/assets/svg/logo.svg';
 import VkIcon from 'public/assets/footer/vk.svg';
 import TelegramIcon from 'public/assets/footer/telegram.svg';
 import TiktokIcon from 'public/assets/footer/tiktok.svg';

@@ -8,9 +8,9 @@ import { Autoplay, Navigation } from 'swiper/modules';
 import { SWIPER_DELAY, SWIPER_SPEED } from '@common/const';
 import { Picture } from '@common/ui';
 
+import NextIcon from 'public/assets/svg/next.svg';
+import PrevIcon from 'public/assets/svg/prev.svg';
 import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
-import ArrowPrevIcon from 'public/assets/svg/arrow-prev.svg';
-import LongArrowNextIcon from 'public/assets/svg/long-arrow-next.svg';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -29,7 +29,7 @@ export const PopularStarsSection = ({
       <div className="__container">
         <h2 className={styles.starsSectionTitle}>
           <Link href={{ pathname: '/posts', query: { id: 72271 } }}>
-            Популярные звезды <ArrowNextIcon width={18} height={18} />
+            Популярные звезды <NextIcon width={18} height={18} />
           </Link>
         </h2>
 
@@ -72,8 +72,9 @@ export const PopularStarsSection = ({
 
                 <h3 className={styles.starsSectionSubtitle}>
                   {name}
+
                   <span>
-                    <LongArrowNextIcon />
+                    <ArrowNextIcon width={34} height={24} />
                   </span>
                 </h3>
               </Link>
@@ -81,10 +82,10 @@ export const PopularStarsSection = ({
           ))}
 
           <button type="button" className="swiper-button-next">
-            <ArrowNextIcon />
+            <NextIcon />
           </button>
           <button type="button" className="swiper-button-prev">
-            <ArrowPrevIcon />
+            <PrevIcon />
           </button>
         </Swiper>
 

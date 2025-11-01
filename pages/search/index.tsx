@@ -1,4 +1,4 @@
-import { EmojiSadIcon } from '@heroicons/react/outline';
+import EmojiSadIcon from 'public/assets/svg/emoji-sad.svg';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';

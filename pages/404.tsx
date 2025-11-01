@@ -1,5 +1,5 @@
 import ErrorContainer from '../components/UI/Errors/ErrorContainer';
-import { CogIcon } from '@heroicons/react/outline';
+import CogIcon from 'public/assets/svg/cog.svg';
 import Head from 'next/head';
 import Button from '../components/UI/Buttons/Button';
 import { useRouter } from 'next/router';
@@ -14,7 +14,7 @@ const Custom404 = () => {
       </Head>
       <ErrorContainer
         title="404 - Страница не найдена :("
-        icon={<CogIcon />}
+        icon={<CogIcon width={128} height={128} />}
         button={
           <Button
             onClick={() => {

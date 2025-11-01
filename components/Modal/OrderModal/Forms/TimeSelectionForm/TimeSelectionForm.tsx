@@ -1,4 +1,6 @@
-import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/solid';
+import ArrowLeftIcon from 'public/assets/svg/arrow-prev.svg';
+import ArrowRightIcon from 'public/assets/svg/arrow-next.svg';
+
 import clsx from 'clsx';
 import { useField, useFormikContext } from 'formik';
 
@@ -19,6 +21,7 @@ import { LoaderSmall } from '../../../../UI/Loaders/LoaderSmall';
 import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
 import { HourMinuteButton } from './components/HourMinuteButton';
 import { getDayInfo } from '../../util/helpers';
+import { ArrowRight } from '@mui/icons-material';
 
 const TimeSelectionForm = () => {
   const [date, , dateHelpers] = useField('date');

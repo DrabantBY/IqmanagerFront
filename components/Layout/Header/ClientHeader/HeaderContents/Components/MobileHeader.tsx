@@ -1,4 +1,4 @@
-import LogoIcon from 'public/assets/svg/logo_new.svg';
+import LogoIcon from 'public/assets/svg/logo.svg';
 import Link from 'next/link';
 
 import { MobileMenu } from '@common/components';

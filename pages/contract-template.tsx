@@ -1,4 +1,4 @@
-import { DocumentDownloadIcon } from '@heroicons/react/outline';
+import FileUpload from 'public/assets/svg/file-upload.svg';
 import fs from 'fs';
 import Head from 'next/head';
 import React from 'react';
@@ -42,7 +42,7 @@ const ContractTemplate = (props: {
                   key={`document-${index}`}
                   className="flex flex-col p-3 gap-y-2 items-center transition-colors bg-iqDarkGradientColor rounded-iqM hover:bg-iqGradientColor cursor-pointer group"
                 >
-                  <DocumentDownloadIcon className="h-8 w-8 mb-2 transition-colors text-white" />
+                  <FileUpload className="h-8 w-8 mb-2 transition-colors text-white" />
                   <span className="smallText text-center group-hover:text-white transition-colors">
                     {doc.name}
                   </span>

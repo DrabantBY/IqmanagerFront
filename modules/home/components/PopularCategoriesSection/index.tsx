@@ -4,8 +4,8 @@ import Link from 'next/link';
 
 import { Picture } from '@common/ui';
 
+import NextIcon from 'public/assets/svg/next.svg';
 import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
-import LongArrowNextIcon from 'public/assets/svg/long-arrow-next.svg';
 
 import styles from './styles.module.scss';
 
@@ -21,7 +21,7 @@ export const PopularCategoriesSection = ({
       <div className="__container">
         <h2 className={styles.popularSectionTitle}>
           <Link href="/categories">
-            Популярные категории <ArrowNextIcon width={18} height={18} />
+            Популярные категории <NextIcon width={18} height={18} />
           </Link>
         </h2>
 
@@ -54,7 +54,7 @@ export const PopularCategoriesSection = ({
                     {categoryNames}
 
                     <span>
-                      <LongArrowNextIcon />
+                      <ArrowNextIcon width={34} height={24} />
                     </span>
                   </h3>
                 </Link>

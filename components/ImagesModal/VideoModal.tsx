@@ -1,7 +1,7 @@
 import { Dialog, Transition } from '@headlessui/react';
 import { VideoType } from '../../store/Posts/postByIdSlice';
 import { Dispatch, Fragment, SetStateAction, useState } from 'react';
-import { XCircleIcon } from '@heroicons/react/solid';
+import XCircleIcon from 'public/assets/svg/close.svg';
 import AspectImage from '../UI/Images/AspectImage';
 import VideoPlayer from '../VideoPlayer/ui/VideoPlayer';
 interface Props {

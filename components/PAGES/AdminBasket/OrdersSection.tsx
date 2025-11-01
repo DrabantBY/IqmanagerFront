@@ -1,4 +1,4 @@
-import { SearchIcon } from '@heroicons/react/outline';
+import SearchIcon from 'public/assets/svg/search.svg';
 import ErrorContainer from 'components/UI/Errors/ErrorContainer';
 import LoaderAbsolute from 'components/UI/Loaders/LoaderAbsolute';
 

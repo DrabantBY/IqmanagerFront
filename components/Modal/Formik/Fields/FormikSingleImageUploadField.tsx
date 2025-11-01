@@ -1,4 +1,4 @@
-import { HandIcon } from '@heroicons/react/outline';
+import HandIcon from 'public/assets/svg/hand.svg';
 import { useFormikContext } from 'formik';
 import Image from 'next/image';
 import React, { ChangeEvent, ReactNode, useRef, useState } from 'react';

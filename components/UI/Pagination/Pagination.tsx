@@ -1,10 +1,11 @@
-import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/outline';
+import ArrowLeftIcon from 'public/assets/svg/arrow-prev.svg';
+import ArrowRightIcon from 'public/assets/svg/arrow-next.svg';
 import clsx from 'clsx';
 
 interface Props {
   totalSize: number;
   elemsPerPage: number;
-  currentPage: number;           
+  currentPage: number;
   handlePageChange: (newPage: number) => void;
 }
 
@@ -34,7 +35,12 @@ const Pagination = ({
           { 'opacity-50 cursor-not-allowed': currentPage === 0 },
         )}
       >
-        <ArrowLeftIcon width={20} height={20} strokeWidth={4} className="stroke-iqGradientColor" />
+        <ArrowLeftIcon
+          width={20}
+          height={20}
+          strokeWidth={4}
+          className="stroke-iqGradientColor"
+        />
       </button>
 
       {/* все страницы – перенесутся сами, когда закончитcя ширина */}
@@ -62,7 +68,12 @@ const Pagination = ({
           { 'opacity-50 cursor-not-allowed': currentPage === totalPages - 1 },
         )}
       >
-        <ArrowRightIcon width={20} height={20} strokeWidth={4} className="stroke-iqGradientColor" />
+        <ArrowRightIcon
+          width={20}
+          height={20}
+          strokeWidth={4}
+          className="stroke-iqGradientColor"
+        />
       </button>
     </div>
   );

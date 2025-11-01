@@ -1,4 +1,4 @@
-import { DeviceMobileIcon } from '@heroicons/react/outline';
+import DeviceMobileIcon from 'public/assets/svg/mobile.svg';
 import clsx from 'clsx';
 
 import React, { useState } from 'react';

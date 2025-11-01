@@ -1,4 +1,4 @@
-import { StarIcon } from '@heroicons/react/solid';
+import StarIcon from 'public/assets/svg/star.svg';
 import clsx from 'clsx';
 import { Dispatch, SetStateAction, useState } from 'react';
 

@@ -1,4 +1,4 @@
-import { XCircleIcon } from '@heroicons/react/solid';
+import XCircleIcon from 'public/assets/svg/close.svg';
 import { useFormikContext } from 'formik';
 
 import Image from 'next/image';

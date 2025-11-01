@@ -1,5 +1,13 @@
+.aboutVideoShell {
+  max-inline-size: 1000px;
+  aspect-ratio: 5 / 3;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+}
+
 .aboutVideoIframe {
   inline-size: 100%;
-  aspect-ratio: 3 / 2;
+  block-size: 100%;
   border-radius: 30px;
 }

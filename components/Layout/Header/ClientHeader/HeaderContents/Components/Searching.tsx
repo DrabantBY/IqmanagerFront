@@ -1,6 +1,6 @@
 import React from 'react';
 import { toggleModalOn } from '../../../../../../store/Modal/modalSlice';
-import { SearchIcon } from '../../../../../UI/Icons';
+import SearchIcon from 'public/assets/svg/search.svg';
 import { useAppDispatch } from '../../../../../../store/store';
 import clsx from 'clsx';
 import st from './Components.module.scss';

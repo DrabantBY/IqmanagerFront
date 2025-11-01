@@ -16,7 +16,7 @@ import { toggleModalOn } from '../../../store/Modal/modalSlice';
 import { AppState, useAppDispatch } from '../../../store/store';
 import Drawer, { Anchor } from '../../UI/Drawer/Drawer';
 import { Dropdown } from '../../UI/Dropdown/Dropdown';
-import { UserIcon } from '../../UI/Icons';
+import UserIcon from 'public/assets/svg/user.svg';
 import { AvatarItem } from '../../UI/types/avatarItem';
 import {
   getAdminDropdownItems,

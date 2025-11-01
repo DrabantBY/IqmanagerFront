@@ -5,7 +5,7 @@ import { ChangeEvent, useEffect, useState } from 'react';
 import { ExtraTypesEnum } from '../../../store/Posts/postByIdSlice';
 import fallbackBase64Img from '../../../utils/fallbackBase64Img';
 import Button from '../../UI/Buttons/Button';
-import { CloseIcon } from '../../UI/Icons';
+import CloseIcon from 'public/assets/svg/close.svg';
 import { Input } from '../../UI/Input/Input';
 import { LoaderSmall } from '../../UI/Loaders/LoaderSmall';
 import { Select } from '../../UI/Select/Select';

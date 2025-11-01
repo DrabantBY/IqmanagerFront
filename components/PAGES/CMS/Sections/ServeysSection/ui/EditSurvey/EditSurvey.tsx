@@ -8,7 +8,7 @@ import {
 } from '../../api/serveyApi';
 import { Dialog, DialogTitle, DialogContent, IconButton } from '@mui/material';
 import { EditSurveyRequest } from '../../model/types';
-import { CloseIcon } from 'components/UI/Icons';
+import CloseIcon from 'public/assets/svg/close.svg';
 import SurveyForm from '../SurveyForm/SurveyForm';
 import { ErorrComponent } from 'components/UI/ErrorComponent/ErorrComponent';
 import { FC, useMemo, useState } from 'react';

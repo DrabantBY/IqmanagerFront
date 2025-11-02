@@ -15,7 +15,7 @@ import GetPerformerPhoneModal from './GetPerformerPhoneModal/GetPerformerPhoneMo
 import clsx from 'clsx';
 import ProceedPerformerRegistrationForm from './Auth/ProceedRegistrationForm/ProceedPerformerRegistrationForm';
 import FeedbackForm from './PerformerData/Forms/FeedbackForm';
-import { CloseIcon } from '../UI/Icons';
+import CloseIcon from 'public/assets/svg/close.svg';
 import PerformerResetPassword from './Auth/ResetPassword/PerformerResetPassword/PerformerResetPassword';
 import LoginFormGeneral from './Auth/LoginForm/LoginFormGeneral';
 import RegistrationFormGeneral from './Auth/RegistrationForm/RegistrationFormGeneral';

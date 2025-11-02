@@ -1,12 +1,6 @@
-const withMDX = require('@next/mdx')({
-  extension: /\.mdx?$/,
-  options: {
-    remarkPlugins: [],
-    rehypePlugins: [],
-  },
-});
+import type { NextConfig } from 'next';
 
-module.exports = withMDX({
+const nextConfig: NextConfig = {
   output: 'standalone',
   images: {
     remotePatterns: [
@@ -44,7 +38,7 @@ module.exports = withMDX({
       },
     ],
   },
-  pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
+
   async headers() {
     return [
       {
@@ -82,4 +76,6 @@ module.exports = withMDX({
 
     return config;
   },
-});
+};
+
+export default nextConfig;

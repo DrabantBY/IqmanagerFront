@@ -30,7 +30,7 @@ import CustomFormikPhoneField from '../../Formik/Fields/CustomFormikPhoneField';
 
 import ModalHeader from '../../Components/ModalHeader';
 import ModalWrapper from '../../Components/ModalWrapper';
-import { CloseIcon } from '../../../UI/Icons';
+import CloseIcon from 'public/assets/svg/close.svg';
 import { useShowAlert } from '@common/hooks';
 
 interface RegistrationFormProps {

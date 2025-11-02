@@ -1,4 +1,4 @@
-import { CloseIcon } from '../Icons';
+import CloseIcon from 'public/assets/svg/close.svg';
 
 export interface BackOficceDataItemProps {
   title: string;

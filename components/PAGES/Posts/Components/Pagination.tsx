@@ -1,5 +1,6 @@
 // TRANSLATION DONE
-import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/outline';
+import ArrowLeftIcon from 'public/assets/svg/arrow-prev.svg';
+import ArrowRightIcon from 'public/assets/svg/arrow-next.svg';
 import clsx from 'clsx';
 import Link from 'next/link';
 import { useRouter } from 'next/router';

@@ -1,4 +1,4 @@
-import { CheckIcon } from '@heroicons/react/outline';
+import CheckIcon from 'public/assets/svg/check.svg';
 import clsx from 'clsx';
 import { Field, useField } from 'formik';
 import { useEffect } from 'react';

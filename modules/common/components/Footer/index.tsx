@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { ContactLinks } from '@common/components';
 
-import LogoIcon from 'public/assets/svg/logo_new.svg';
+import LogoIcon from 'public/assets/svg/logo.svg';
 import VkIcon from 'public/assets/footer/vk.svg';
 import TelegramIcon from 'public/assets/footer/telegram.svg';
 import TiktokIcon from 'public/assets/footer/tiktok.svg';
@@ -42,7 +42,7 @@ const NAV_ROUTES = [
   { href: '/clients', label: 'Клиенты' },
   { href: '/policy', label: 'Политика конфиденциальности' },
   { href: '/requisites', label: 'Реквизиты' },
-  { href: '/contract-template/', label: 'Договор с заказчиком' },
+  { href: '/contract', label: 'Договор с заказчиком' },
 ];
 
 export const Footer = () => {

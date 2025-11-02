@@ -15,8 +15,8 @@ import { PaymentType } from '../../../NewPostForm/model/types/post';
 import { mapPaymentType } from '../../../NewPostForm/api/newPostFormApi';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 import HoverIcon from '../../HoverIcon/HoverIcon';
-import { ThumbUpIcon } from '@heroicons/react/outline';
-import { StarIcon } from '@heroicons/react/solid';
+import ThumbUpIcon from 'public/assets/svg/like.svg';
+import StarIcon from 'public/assets/svg/star.svg';
 import PercentIcon from '@mui/icons-material/Percent';
 
 export interface CardContentDataInterface extends Post {

@@ -1,4 +1,5 @@
-import { UserIcon, XIcon } from '@heroicons/react/outline';
+import XIcon from 'public/assets/svg/close.svg';
+import UsersIcon from 'public/assets/svg/user.svg';
 
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -64,7 +65,7 @@ const PerformerPromptHeader = () => {
             className="font-medium  justify-between flex py-[6px] px-3 transition-colors hover:bg-neutral-700 rounded shadow-white text-sm cursor-pointer mr-6 hover:text-white text-white"
           >
             <div>Вход для исполнителя</div>
-            <UserIcon className="ml-2 h-5 w-5 text-white" />
+            {/*<UserIcon className="ml-2 h-5 w-5 text-white" />*/}
           </div>
           {/* </Link> */}
           <div onClick={hidePrompt} className="pl-2 cursor-pointer">

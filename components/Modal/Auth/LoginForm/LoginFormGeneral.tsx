@@ -26,7 +26,7 @@ import {
 import { toggleModalOn } from '../../../../store/Modal/modalSlice';
 import { AppState, useAppDispatch } from '../../../../store/store';
 import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
-import { CloseIcon } from '../../../UI/Icons';
+import CloseIcon from 'public/assets/svg/close.svg';
 import ModalHeader from '../../Components/ModalHeader';
 import ModalWrapper from '../../Components/ModalWrapper';
 import CustomFormikInputField from '../../Formik/Fields/CustomFormikInputField';

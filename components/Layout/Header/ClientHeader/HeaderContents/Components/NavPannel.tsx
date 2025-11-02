@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 
 import OrganizationPhone from './OrganizationPhone';
 import dynamic from 'next/dynamic';
-import LogoIcon from 'public/assets/svg/logo_new.svg';
+import LogoIcon from 'public/assets/svg/logo.svg';
 
 const DynamicRightMenuButtons = dynamic(() => import('./RightMenuButtons'), {
   ssr: false,

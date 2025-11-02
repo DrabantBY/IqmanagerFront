@@ -9,7 +9,7 @@ import { divideTextList, formatCurrency, formatSuffix } from '@common/utils';
 import LikeSvg from 'public/assets/svg/like.svg';
 import PercentSvg from 'public/assets/svg/persent.svg';
 import StarSvg from 'public/assets/svg/star.svg';
-import ReviewSvg from 'public/assets/svg/review.svg';
+import ChatIcon from 'public/assets/svg/chat.svg';
 
 import styles from './styles.module.scss';
 
@@ -65,7 +65,7 @@ export const PostCard = ({ children, post }: PostCardProps) => {
             </span>
 
             <span>
-              <ReviewSvg /> {formatSuffix(post.comments, 'отзыв')}
+              <ChatIcon /> {formatSuffix(post.comments, 'отзыв')}
             </span>
           </div>
 

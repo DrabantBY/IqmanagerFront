@@ -1,10 +1,9 @@
 'use client';
-import { ChevronDownIcon } from '@heroicons/react/outline';
+import ChevronDownIcon from 'public/assets/svg/down.svg';
 import clsx from 'clsx';
 import { JSX, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import useEmblaCarousel from 'embla-carousel-react';
-
 
 export interface Panel {
   title: string;
@@ -26,9 +25,8 @@ const TabsContainer = ({ panels, isSelect = false }: TabsContainerProps) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: false,
     dragFree: false,
-    watchDrag: false
+    watchDrag: false,
   });
-  
 
   useEffect(() => {
     setSelectedPanel(

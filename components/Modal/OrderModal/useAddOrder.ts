@@ -22,7 +22,7 @@ interface AddOrderOptions {
 export const useAddOrder = () => {
   const [isLoading, setIsLoading] = useState(false);
 
-  const { showAlertError } = useShowAlert();
+  const { showAlertSuccess, showAlertError } = useShowAlert();
   const dispatch = useAppDispatch();
   const isMobile = useScreenSize();
   const { setIsOrderDrawerOpen, setOrderDrawerChildren } =
@@ -80,6 +80,9 @@ export const useAddOrder = () => {
       let saveToLS = false;
       if (data === 'Successfully') {
         idToAdd = order.idPost;
+        showAlertSuccess(
+          'Заказ подтверждён и ожидает ответа исполнителя, переходите в раздел заказов',
+        );
       } else if (!Number.isNaN(+data) && +data >= 0) {
         idToAdd = +data;
         saveToLS = true;

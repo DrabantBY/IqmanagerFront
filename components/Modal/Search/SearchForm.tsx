@@ -1,4 +1,5 @@
-import { EmojiSadIcon, SearchIcon } from '@heroicons/react/outline';
+import EmojiSadIcon from 'public/assets/svg/emoji-sad.svg';
+import SearchIcon from 'public/assets/svg/search.svg';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import React, { ChangeEvent, useEffect, useRef, useState } from 'react';

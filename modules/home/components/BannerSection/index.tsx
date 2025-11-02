@@ -10,8 +10,8 @@ import { divideTextList } from '@common/utils';
 
 import { SantaClausBanner } from '@banners/SantaClausBanner';
 
-import ArrowNextIcon from 'public/assets/svg/arrow-next.svg';
-import ArrowPrevIcon from 'public/assets/svg/arrow-prev.svg';
+import ArrowNextIcon from 'public/assets/svg/next.svg';
+import ArrowPrevIcon from 'public/assets/svg/prev.svg';
 
 import 'swiper/css';
 import 'swiper/css/pagination';

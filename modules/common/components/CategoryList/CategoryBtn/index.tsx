@@ -5,8 +5,8 @@ import { memo } from 'react';
 import { useOutsideClick } from '@common/hooks';
 import { CategoryItem } from '../CategoryItem';
 
-import ArrowDownIcon from 'public/assets/svg/arrow-down.svg';
-import ArrowUpIcon from 'public/assets/svg/arrow-up.svg';
+import DownIcon from 'public/assets/svg/down.svg';
+import UpIcon from 'public/assets/svg/up.svg';
 
 import styles from './styles.module.scss';
 
@@ -33,14 +33,14 @@ export const CategoryBtn = memo(
           />
         ))}
         <button className={styles.categoryBtn} type="button">
-          Скрыть <ArrowUpIcon />
+          Скрыть <UpIcon />
         </button>
         <hr />
       </>
     ) : (
       <>
         <button className={styles.categoryBtn} type="button" onClick={show}>
-          Еще <ArrowDownIcon />
+          Еще <DownIcon />
         </button>
         <hr />
       </>

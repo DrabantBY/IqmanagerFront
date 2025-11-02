@@ -1,4 +1,5 @@
-import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/solid';
+import ArrowLeftIcon from 'public/assets/svg/arrow-prev.svg';
+import ArrowRightIcon from 'public/assets/svg/arrow-next.svg';
 import clsx from 'clsx';
 import { useField } from 'formik';
 import { useRouter } from 'next/router';
@@ -15,7 +16,11 @@ import {
   mapDatesToStatusClassName,
   transformEventStatus,
 } from '../../model/utils/transformEvent';
-import { DateType, DayTypeEnum, getDayInfo } from 'components/Modal/OrderModal/util/helpers';
+import {
+  DateType,
+  DayTypeEnum,
+  getDayInfo,
+} from 'components/Modal/OrderModal/util/helpers';
 
 const PerformerCalendar = ({
   currentCalendar,

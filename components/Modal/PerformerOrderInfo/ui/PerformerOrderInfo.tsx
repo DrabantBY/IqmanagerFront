@@ -7,7 +7,7 @@ import { AppState } from '../../../../store/store';
 import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 import { mapDeliveryType } from '../../../NewPostForm/api/newPostFormApi';
 import { mapOrderStatus } from '../../../PAGES/Backoffice/Sections/OrdersSection/model/utils/mapOrderStatus';
-import { CloseIcon } from '../../../UI/Icons';
+import CloseIcon from 'public/assets/svg/close.svg';
 import ModalHeader from '../../Components/ModalHeader';
 import ModalWrapper from '../../Components/ModalWrapper';
 import Image from 'next/image';

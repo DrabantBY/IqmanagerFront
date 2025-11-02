@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useSelector } from 'react-redux';
 import { AppState } from '../../../../../../store/store';
-import { HeartIcon } from '../../../../../UI/Icons';
+import HeartIcon from 'public/assets/svg/heart.svg';
 import clsx from 'clsx';
 import st from './Components.module.scss';
 

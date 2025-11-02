@@ -1,5 +1,4 @@
-import { CalendarIcon } from '@heroicons/react/outline';
-import React from 'react';
+import type { ChangeEvent } from 'react';
 
 function DatePicker({
   date,
@@ -8,7 +7,7 @@ function DatePicker({
   date: string | null;
   setDate: (date: string | null) => void;
 }) {
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const selectedDate = event.target.value
       ? new Date(event.target.value).toISOString()
       : null;

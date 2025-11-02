@@ -15,7 +15,7 @@ import { useScreenSize } from '@common/hooks';
 import { useAvatarDrawerActions } from '../../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 import { useCancelFormAction } from '../../../../hooks/useCancelAvatarDrawer';
-import { CloseIcon } from '../../../UI/Icons';
+import CloseIcon from 'public/assets/svg/close.svg';
 import { FormikPhoneVerificationField } from '../RegistrationForm/RegistrationFormGeneral';
 import { useShowAlert } from '@common/hooks';
 

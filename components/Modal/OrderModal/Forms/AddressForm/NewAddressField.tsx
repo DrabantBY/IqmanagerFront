@@ -1,4 +1,4 @@
-import { TrashIcon } from '@heroicons/react/outline';
+import TrashIcon from 'public/assets/svg/trash.svg';
 import clsx from 'clsx';
 
 import React, { useEffect, useState } from 'react';

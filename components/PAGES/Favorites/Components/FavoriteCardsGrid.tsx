@@ -1,4 +1,4 @@
-import { SearchIcon } from '@heroicons/react/outline';
+import SearchIcon from 'public/assets/svg/search.svg';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useWait } from '../../../../hooks/useWait';

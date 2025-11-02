@@ -1,4 +1,4 @@
-import { ThumbUpIcon } from '@heroicons/react/outline';
+import ThumbUpIcon from 'public/assets/svg/like.svg';
 import clsx from 'clsx';
 
 import { useRouter } from 'next/router';
@@ -6,7 +6,7 @@ import { IndividualPost } from '../../../../store/Posts/postByIdSlice';
 import { formatNumReviews } from '../../../../utils/formatNumReviews';
 import { formatViews } from '../../../../utils/formatViews';
 import HoverIcon from '../../../UI/HoverIcon/HoverIcon';
-import { StarIcon } from '@heroicons/react/solid';
+import StarIcon from 'public/assets/svg/star.svg';
 import PercentIcon from '@mui/icons-material/Percent';
 // import PageHeader from '../../../UI/PageHeader';
 import RatingContainer from '../../../UI/PostCard/components/RatingContainer';

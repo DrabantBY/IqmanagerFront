@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { Dispatch, SetStateAction, Fragment } from 'react';
 import { Listbox, Transition } from '@headlessui/react';
 
-import { ChevronDownIcon } from '@heroicons/react/outline';
+import ChevronDownIcon from 'public/assets/svg/down.svg';
 
 interface Props {
   setShowMobileMenu: Dispatch<SetStateAction<boolean>>;

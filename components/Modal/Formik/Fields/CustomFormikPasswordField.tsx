@@ -1,10 +1,8 @@
-import {
-  CheckIcon,
-  EyeIcon,
-  EyeOffIcon,
-  // LockClosedIcon,
-  XIcon,
-} from '@heroicons/react/outline';
+import EyeOnIcon from 'public/assets/svg/eye-on.svg';
+import EyeOffIcon from 'public/assets/svg/eye-off.svg';
+import CloseIcon from 'public/assets/svg/close.svg';
+import CheckIcon from 'public/assets/svg/check.svg';
+
 import clsx from 'clsx';
 import { FieldProps, useFormikContext } from 'formik';
 import { getMapValueByString } from '../../../../utils/getMapValueByString';
@@ -76,7 +74,7 @@ const CustomFormikPasswordField:
               className="w-[54px] cursor-pointer border-l px-2 h-full flex items-center justify-center shrink-0"
             >
               {showPassword && (
-                <EyeIcon className="h-6 p-[2px] pointer-events-none w-6  text-slate-400" />
+                <EyeOnIcon className="h-6 p-[2px] pointer-events-none w-6  text-slate-400" />
               )}
               {!showPassword && (
                 <EyeOffIcon className="h-6 p-[2px] pointer-events-none w-6  text-slate-400" />
@@ -89,7 +87,7 @@ const CustomFormikPasswordField:
                 <CheckIcon className="pointer-events-none hidden md:block absolute animate-fadein h-6 w-6 text-green-500 top-2 right-2 md:-right-10" />
               )}
               {errorCheck && touchedCheck && (
-                <XIcon className="pointer-events-none hidden md:block absolute animate-fadein h-6 w-6 text-red-500 top-2 right-2 md:-right-10" />
+                <CloseIcon className="pointer-events-none hidden md:block absolute animate-fadein h-6 w-6 text-red-500 top-2 right-2 md:-right-10" />
               )}
             </>
           )}

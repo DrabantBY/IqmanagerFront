@@ -14,7 +14,7 @@ import { ScreenSizeProvider, LoadingStateProvider } from '@common/providers';
 import { Alert } from '@common/components';
 import { Loader } from '@common/ui';
 
-import { EmojiSadIcon } from '@heroicons/react/outline';
+import EmojiSadIcon from 'public/assets/svg/emoji-sad.svg';
 
 import { wrapper } from 'store/store';
 

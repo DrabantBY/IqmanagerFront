@@ -1,5 +1,7 @@
-import { XIcon } from '@heroicons/react/outline';
-import { TrendingDownIcon, TrendingUpIcon } from '@heroicons/react/solid';
+import XIcon from 'public/assets/svg/close.svg';
+import DownIcon from 'public/assets/svg/down.svg';
+import UpIcon from 'public/assets/svg/up.svg';
+
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { AppState } from '../../../../../../../store/store';
@@ -40,15 +42,11 @@ const CalendarNoteIndicator = ({ status }: { status: ButtonStatusType[] }) => {
         <XIcon className={`${baseStyle} shrink-0 bg-red-500 text-white`} />
       )}
       {getStatus === CalendarStatusEnum.PRICE_UP && (
-        <TrendingUpIcon
-          className={`${baseStyle} shrink-0 text-white bg-blue-500`}
-        />
+        <UpIcon className={`${baseStyle} shrink-0 text-white bg-blue-500`} />
       )}
       {(getStatus === CalendarStatusEnum.PRICE_DOWN ||
         getStatus === CalendarStatusEnum.PRICE_DOWN_FOR_AGENT) && (
-        <TrendingDownIcon
-          className={`${baseStyle} shrink-0 text-white bg-green-500`}
-        />
+        <DownIcon className={`${baseStyle} shrink-0 text-white bg-green-500`} />
       )}
     </>
   );

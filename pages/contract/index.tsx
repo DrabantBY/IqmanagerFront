@@ -2,6 +2,8 @@ import Head from 'next/head';
 
 import { PublicOffer } from '@contracts/components';
 
+export const getStaticProps = () => ({ props: {} });
+
 const ContractPage = () => {
   return (
     <>

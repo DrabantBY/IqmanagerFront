@@ -42,7 +42,7 @@ const NAV_ROUTES = [
   { href: '/clients', label: 'Клиенты' },
   { href: '/policy', label: 'Политика конфиденциальности' },
   { href: '/requisites', label: 'Реквизиты' },
-  { href: '/contract-template/', label: 'Договор с заказчиком' },
+  { href: '/contract', label: 'Договор с заказчиком' },
 ];
 
 export const Footer = () => {

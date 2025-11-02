@@ -2,6 +2,8 @@ import Head from 'next/head';
 
 import { PrivacyPolicy } from '@contracts/components';
 
+export const getStaticProps = () => ({ props: {} });
+
 const PolicyPage = () => {
   return (
     <>

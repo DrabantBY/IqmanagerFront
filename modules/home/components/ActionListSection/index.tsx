@@ -1,43 +1,27 @@
 import { Fragment } from 'react';
 
-import styles from './styles.module.scss';
+import { ACTIONS } from '@home/const';
 
-const steps = [
-  {
-    title: 'Выбираешь услугу',
-    description:
-      'В каталоге выбираете то, что актуально для вас и добавляете в корзину',
-  },
-  {
-    title: 'Смотришь расписание',
-    description:
-      'После выбора артиста будет доступно его расписание. Выбираете свободное окно',
-  },
-  {
-    title: 'Заключаешь договор',
-    description:
-      'Все просто и прозрачно. Договор заключается онлайн, быстро и удобно. Вы заполняете анкету — мы присылаем договор.',
-  },
-];
+import styles from './styles.module.scss';
 
 export const ActionListSection = () => {
   return (
     <section id="action-list">
-      <div className={`${styles.sectionShell} __container`}>
-        <h2 className={styles.sectionTitle}>Как это работает?</h2>
-
-        <ul className={styles.sectionList}>
-          {steps.map(({ title, description }, index) => (
-            <Fragment key={index}>
-              <li className={styles.sectionItem}>
-                {title}
-                <span>{description}</span>
-              </li>
-
-              {index === steps.length - 1 ? null : <hr />}
-            </Fragment>
-          ))}
-        </ul>
+      <div className="__container">
+        <div className={styles.sectionShell}>
+          <h2 className={styles.sectionTitle}>Как это работает?</h2>
+          <ul className={styles.sectionList}>
+            {ACTIONS.map(({ title, description }, index) => (
+              <Fragment key={index}>
+                <li className={styles.sectionItem}>
+                  {title}
+                  <span>{description}</span>
+                </li>
+                {index === ACTIONS.length - 1 ? null : <hr />}
+              </Fragment>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

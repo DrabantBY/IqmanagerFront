@@ -1,13 +1,14 @@
 import Link from 'next/link';
 
+import { ROUTES } from '@common/const';
 import { ContactLinks } from '@common/components';
 
 import LogoIcon from 'public/assets/svg/logo.svg';
-import VkIcon from 'public/assets/footer/vk.svg';
-import TelegramIcon from 'public/assets/footer/telegram.svg';
-import TiktokIcon from 'public/assets/footer/tiktok.svg';
-import YoutubeIcon from 'public/assets/footer/youtube.svg';
-import OkIcon from 'public/assets/footer/ok.svg';
+import VkIcon from 'public/assets/svg/footer/vk.svg';
+import TelegramIcon from 'public/assets/svg/footer/telegram.svg';
+import TiktokIcon from 'public/assets/svg/footer/tiktok.svg';
+import YoutubeIcon from 'public/assets/svg/footer/youtube.svg';
+import OkIcon from 'public/assets/svg/footer/ok.svg';
 
 import styles from './styles.module.scss';
 
@@ -35,16 +36,6 @@ const SOCIAL_LINKS = [
   },
 ];
 
-const NAV_ROUTES = [
-  { href: '/categories', label: 'Каталог' },
-  { href: '/about', label: 'О нас' },
-  { href: '/partners', label: 'Партнеры' },
-  { href: '/clients', label: 'Клиенты' },
-  { href: '/policy', label: 'Политика конфиденциальности' },
-  { href: '/requisites', label: 'Реквизиты' },
-  { href: '/contract', label: 'Договор с заказчиком' },
-];
-
 export const Footer = () => {
   return (
     <footer>
@@ -69,7 +60,7 @@ export const Footer = () => {
           <div className={styles.footerBody}>
             <nav>
               <ul className={styles.footerNavList}>
-                {NAV_ROUTES.map(({ href, label }, index) => (
+                {ROUTES.map(({ href, label }, index) => (
                   <li key={index}>
                     <Link href={href}>{label}</Link>
                   </li>

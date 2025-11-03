@@ -27,10 +27,6 @@
     padding-block: 8px;
     border-radius: 12px;
     background-color: var(--clr-blue);
-
-    &:last-child {
-      grid-column: 2 / 3;
-    }
   }
 
   @media screen and (min-width: vars.$sm) {

@@ -4,9 +4,11 @@ import dynamic from 'next/dynamic';
 
 import { Footer } from '@layout/components';
 
-const Header = dynamic(() => import('./Header/ClientHeader/Header'), {
-  ssr: false,
-});
+// const Header = dynamic(() => import('./Header/ClientHeader/Header'), {
+//   ssr: false,
+// });
+
+import { Header } from '@layout/components';
 
 interface ILayoutProps {
   children?: React.ReactNode;

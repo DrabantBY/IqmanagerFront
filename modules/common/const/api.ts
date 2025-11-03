@@ -120,6 +120,8 @@ export const API = {
     BITRIX: () =>
       'https://iqmanager.bitrix24.ru/rest/13/y4gpfne9363o6bzz/crm.lead.add',
 
+    LOGOUT: () => `${API.CLIENT.BASE()}/api/logout`,
+
     CATEGORY: {
       LIST: () => `${API.CLIENT.BASE()}/api/`,
       ITEM: (id: string | number) => `${API.CLIENT.BASE()}/api/category/${id}`,

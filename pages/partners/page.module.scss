@@ -19,52 +19,6 @@
 
   @media screen and (min-width: vars.$md) {
     font-size: 48px;
+    margin-block-end: 32px;
   }
-}
-
-.partnersList {
-  max-inline-size: 720px;
-  margin-inline: auto;
-  margin-block-end: 24px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  row-gap: 16px;
-  column-gap: 8px;
-
-  & > li {
-    block-size: 56px;
-    padding-inline: 16px;
-    padding-block: 4px;
-    border-radius: 12px;
-    background-color: var(--clr-blue);
-
-    &:hover {
-      background-color: var(--clr-blue-op);
-    }
-  }
-
-  @media screen and (min-width: vars.$md) {
-    row-gap: 8px;
-    column-gap: 16px;
-
-    & > li {
-      block-size: 96px;
-    }
-  }
-}
-
-.partnersLink {
-  display: block;
-  block-size: 100%;
-}
-
-.partnersFigure {
-  position: relative;
-  overflow: hidden;
-  block-size: 100%;
-}
-
-.partnersImage {
-  object-fit: contain;
-  object-position: center;
 }

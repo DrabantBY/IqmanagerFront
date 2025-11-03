@@ -11,6 +11,12 @@ export namespace BreadcrumbsType {
 }
 
 export namespace CommonType {
+  type PartnerLink = {
+    href: string;
+    alt: string;
+    src: string;
+  };
+
   type Post = {
     id: number;
     name: string;

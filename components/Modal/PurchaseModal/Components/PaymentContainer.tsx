@@ -1,31 +1,14 @@
-import { SberBtn } from './SberBtn';
-
 import { IBasketItem } from 'components/PAGES/Basket/BasketPageContainer';
 
-import { useRegisterOrderMutation } from '../api/sberApi';
 import { getSberWidget } from 'lib/sberpay';
 import { useShowAlert } from '@common/hooks';
 
 const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
-  const [createSberPayment, { isLoading: loadingSber }] =
-    useRegisterOrderMutation();
-
   const handlePaymentSber = async () => {
     const { showAlertError } = useShowAlert();
     const returnUrl = `${location.origin}/basket?section=PAID&order_id=${basketItem.id}`;
 
     try {
-      const reg = await createSberPayment({
-        amount: Math.round(basketItem.leftToPay * 100), // SberPay expects amount in kopecks not rubles
-        orderNumber: String(basketItem.id),
-        returnUrl,
-        features: 'FORCE_SSL',
-      }).unwrap();
-
-      if (reg.errorCode !== 0) {
-        throw new Error(reg.errorMessage || 'Ошибка регистрации заказа');
-      }
-      openWidgetAndSave(reg.orderId);
     } catch (err: any) {
       const raw =
         err?.data?.errorMessage ||
@@ -49,11 +32,7 @@ const PaymentContainer = ({ basketItem }: { basketItem: IBasketItem }) => {
     }
   };
 
-  return (
-    <div className="flex flex-col gap-4 mt-4">
-      <SberBtn onClick={handlePaymentSber} disabled={loadingSber} />
-    </div>
-  );
+  return <div className="flex flex-col gap-4 mt-4"></div>;
 };
 
 export default PaymentContainer;

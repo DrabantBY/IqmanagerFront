@@ -1,7 +1,8 @@
 import Link from 'next/link';
 
-import { ROUTES } from '@common/const';
 import { ContactLinks } from '@common/components';
+
+import { ROUTES } from '@layout/const';
 
 import LogoIcon from 'public/assets/svg/logo.svg';
 import VkIcon from 'public/assets/svg/footer/vk.svg';

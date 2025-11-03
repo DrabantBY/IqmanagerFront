@@ -1,11 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2023",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": false,
@@ -19,9 +15,7 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "preserve",
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "plugins": [
       {
         "name": "next"
@@ -29,59 +23,24 @@
     ],
     "baseUrl": ".",
     "paths": {
-      "@banners/*": [
-        "./modules/banners/*"
-      ],
-      "@application/*": [
-        "./modules/application/*"
-      ],
-      "@common/*": [
-        "./modules/common/*"
-      ],
-      "@categories/*": [
-        "./modules/categories/*"
-      ],
-      "@posts/*": [
-        "./modules/posts/*"
-      ],
-      "@post/*": [
-        "./modules/post/*"
-      ],
-      "@auth/*": [
-        "./modules/auth/*"
-      ],
-      "@admin/*": [
-        "./modules/admin/*"
-      ],
-      "@orders/*": [
-        "./modules/orders/*"
-      ],
-      "@home/*": [
-        "./modules/home/*"
-      ],
-      "@contracts/*": [
-        "./modules/contracts/*"
-      ],
-      "@about/*": [
-        "./modules/about/*"
-      ],
-      "@tbank/*": [
-        "./modules/tbank/*"
-      ],
-      "@cart/*": [
-        "./modules/cart/*"
-      ],
-      "@googlemaps/*": [
-        "./modules/googlemaps/*"
-      ]
+      "@banners/*": ["./modules/banners/*"],
+      "@application/*": ["./modules/application/*"],
+      "@common/*": ["./modules/common/*"],
+      "@categories/*": ["./modules/categories/*"],
+      "@posts/*": ["./modules/posts/*"],
+      "@post/*": ["./modules/post/*"],
+      "@auth/*": ["./modules/auth/*"],
+      "@admin/*": ["./modules/admin/*"],
+      "@orders/*": ["./modules/orders/*"],
+      "@home/*": ["./modules/home/*"],
+      "@contracts/*": ["./modules/contracts/*"],
+      "@about/*": ["./modules/about/*"],
+      "@tbank/*": ["./modules/tbank/*"],
+      "@cart/*": ["./modules/cart/*"],
+      "@layout/*": ["./modules/layout/*"],
+      "@googlemaps/*": ["./modules/googlemaps/*"]
     }
   },
-  "exclude": [
-    "node_modules"
-  ],
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx"
-  ]
+  "exclude": ["node_modules"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"]
 }

@@ -21,6 +21,18 @@
     }
   }
 
+  & > li {
+    block-size: 56px;
+    padding-inline: 16px;
+    padding-block: 8px;
+    border-radius: 12px;
+    background-color: var(--clr-blue);
+
+    &:last-child {
+      grid-column: 2 / 3;
+    }
+  }
+
   @media screen and (min-width: vars.$sm) {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -49,4 +61,22 @@
 .partnersImage {
   object-fit: contain;
   object-position: center;
+}
+
+.partnersToggle {
+  block-size: 34px;
+  inline-size: 210px;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--clr-blue);
+  background-color: var(--clr-green);
+  border-radius: 20px;
+
+  &:hover {
+    color: var(--clr-green);
+    background-color: var(--clr-blue);
+  }
 }

@@ -13,7 +13,7 @@ import {
   ClientsSection,
 } from '@home/components';
 
-type HomePagePropsType = {
+type HomePageProps = {
   categories: HomeTypes.PopularCategory[];
   stars: HomeTypes.PopularStar[];
   banners: HomeTypes.Banner[];
@@ -29,9 +29,9 @@ export const getServerSideProps = (async () => {
       banners,
     },
   };
-}) satisfies GetServerSideProps<HomePagePropsType>;
+}) satisfies GetServerSideProps<HomePageProps>;
 
-const HomePage = ({ categories, stars, banners }: HomePagePropsType) => {
+const HomePage = ({ categories, stars, banners }: HomePageProps) => {
   return (
     <>
       <Head>
@@ -47,15 +47,10 @@ const HomePage = ({ categories, stars, banners }: HomePagePropsType) => {
       </Head>
 
       <BannerSection banners={banners} />
-
       <ShowcaseSection />
-
       <PopularCategoriesSection categories={categories} />
-
       <PopularStarsSection stars={stars} />
-
       <ActionListSection />
-
       <ClientsSection />
     </>
   );

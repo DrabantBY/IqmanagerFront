@@ -38,7 +38,7 @@ const PartnersPage = ({
           <div className={styles.partnersShell}>
             <h1 className={styles.partnersTitle}>Наши клиенты</h1>
             <nav>
-              <PartnerList partners={partners} />
+              <PartnerList partners={partners} size={12} />
             </nav>
           </div>
         </div>

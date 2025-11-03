@@ -9,7 +9,7 @@ export const ClientsSection = () => {
       <div className="__container">
         <div className={styles.clientsShell}>
           <h2 className={styles.clientsTitle}>Наши клиенты</h2>
-          <PartnerList partners={CLIENTS} />
+          <PartnerList partners={CLIENTS} size={12} />
         </div>
       </div>
     </section>

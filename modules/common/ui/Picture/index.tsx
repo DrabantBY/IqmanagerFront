@@ -35,7 +35,11 @@ export const Picture = memo(
         <Image
           ref={refImage}
           className={classImage}
-          src={src.startsWith('http') ? src : API.CLIENT.IMAGE(src)}
+          src={
+            src.startsWith('http') || src.startsWith('/assets')
+              ? src
+              : API.CLIENT.IMAGE(src)
+          }
           placeholder="blur"
           blurDataURL={IMAGE_BLUR_DATA}
           alt={alt}

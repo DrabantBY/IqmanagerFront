@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   output: 'standalone',
   images: {
     remotePatterns: [
@@ -6,10 +6,12 @@ export default {
         protocol: 'https',
         hostname: 'iqmanager.org',
       },
+
       {
         protocol: 'https',
         hostname: 'www.iqmanager.org',
       },
+
       {
         protocol: 'https',
         hostname: 'rutube.ru',

@@ -1,0 +1,24 @@
+@use 'styles/variables' as vars;
+
+.partnersShell {
+  max-inline-size: 980px;
+  margin-inline: auto;
+  padding-block: 32px;
+  padding-inline: 32px;
+  color: var(--clr-white);
+  background-color: var(--clr-violet);
+  border-radius: 30px;
+}
+
+.partnersTitle {
+  margin-block-end: 24px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+
+  @media screen and (min-width: vars.$md) {
+    font-size: 48px;
+    margin-block-end: 32px;
+  }
+}

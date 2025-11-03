@@ -16,7 +16,11 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "types": ["node"],
-    "plugins": [{ "name": "next" }],
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
     "baseUrl": ".",
     "paths": {
       "@banners/*": ["./modules/banners/*"],
@@ -33,20 +37,10 @@
       "@about/*": ["./modules/about/*"],
       "@tbank/*": ["./modules/tbank/*"],
       "@cart/*": ["./modules/cart/*"],
+      "@layout/*": ["./modules/layout/*"],
       "@googlemaps/*": ["./modules/googlemaps/*"]
     }
   },
-
-  "include": [
-    "next-env.d.ts",
-    "/types",
-    "**/*.ts",
-    "**/*.tsx",
-    "components/Modal/OrderModal",
-    "components/Modal/OrderModal/Forms",
-    "**/*.js",
-    ".next/types/**/*.ts"
-  ],
-
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"]
 }

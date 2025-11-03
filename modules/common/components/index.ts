@@ -1,6 +1,5 @@
 export * from './Breadcrumbs';
 export * from './MobileMenu';
-export * from './Footer';
 export * from './Alert';
 export * from './InputRange';
 export * from './InputField';
@@ -13,3 +12,4 @@ export * from './CartLink';
 export * from './CartSwitch';
 export * from './ContactLinks';
 export * from './IframePlayer';
+export * from './PartnerList';

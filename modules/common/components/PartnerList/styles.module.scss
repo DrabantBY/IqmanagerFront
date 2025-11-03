@@ -1,0 +1,78 @@
+@use 'styles/variables' as vars;
+
+.partnersList {
+  max-inline-size: 720px;
+  margin-inline: auto;
+  margin-block-end: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  row-gap: 16px;
+  column-gap: 8px;
+
+  & > li {
+    block-size: 56px;
+    padding-inline: 16px;
+    padding-block: 8px;
+    border-radius: 12px;
+    background-color: var(--clr-blue);
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+
+  & > li {
+    block-size: 56px;
+    padding-inline: 16px;
+    padding-block: 8px;
+    border-radius: 12px;
+    background-color: var(--clr-blue);
+  }
+
+  @media screen and (min-width: vars.$sm) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media screen and (min-width: vars.$md) {
+    row-gap: 8px;
+    column-gap: 16px;
+
+    & > li {
+      block-size: 96px;
+    }
+  }
+}
+
+.partnersLink {
+  display: block;
+  block-size: 100%;
+}
+
+.partnersFigure {
+  position: relative;
+  overflow: hidden;
+  block-size: 100%;
+}
+
+.partnersImage {
+  object-fit: contain;
+  object-position: center;
+}
+
+.partnersToggle {
+  block-size: 34px;
+  inline-size: 210px;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--clr-blue);
+  background-color: var(--clr-green);
+  border-radius: 20px;
+
+  &:hover {
+    color: var(--clr-green);
+    background-color: var(--clr-blue);
+  }
+}

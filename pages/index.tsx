@@ -3,8 +3,6 @@ import type { HomeTypes } from '@home/types';
 
 import Head from 'next/head';
 
-import { CLIENTS } from 'consts/clients';
-
 import { HomeService } from '@home/services';
 import {
   BannerSection,
@@ -12,9 +10,8 @@ import {
   PopularStarsSection,
   ShowcaseSection,
   ActionListSection,
+  ClientsSection,
 } from '@home/components';
-
-import { LogosGrid } from 'components/UI/LogosGrid/LogosGrid';
 
 type HomePagePropsType = {
   categories: HomeTypes.PopularCategory[];
@@ -42,7 +39,7 @@ const HomePage = ({ categories, stars, banners }: HomePagePropsType) => {
           IQManager | Каталог артистов на праздник. Артисты и шоу на праздник.
           База артистов
         </title>
-        <meta name="apple-mobile-web-app-title" content="IQManager" />
+        <meta name="apple-mobile-web-app-title" content="IQ Manager" />
         <meta
           name="description"
           content="Первый интернет-магазин артистов в России! Большая база, оригинальные жанры на любой праздник: для детских и взрослых мероприятий"
@@ -59,7 +56,7 @@ const HomePage = ({ categories, stars, banners }: HomePagePropsType) => {
 
       <ActionListSection />
 
-      <LogosGrid title="Наши клиенты" data={CLIENTS} cardsAmount={12} />
+      <ClientsSection />
     </>
   );
 };

@@ -14,3 +14,4 @@ export * from './getLocalStorage';
 export * from './parseIframeSrc';
 export * from './parsePosterSrc';
 export * from './checkVideoExt';
+export * from './atobTokenJwt';

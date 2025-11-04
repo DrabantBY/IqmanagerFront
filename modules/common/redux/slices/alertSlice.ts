@@ -17,7 +17,7 @@ const alertSlice = createSlice({
     hideAlert: () => ({ alert: null }),
   },
   selectors: {
-    selectAlert: (state) => state.alert,
+    selectAlert: ({ alert }) => alert,
   },
 });
 

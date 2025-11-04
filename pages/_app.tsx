@@ -13,6 +13,7 @@ const DynamicModal = dynamic(() => import('../components/Modal/Modal'));
 import { ScreenSizeProvider, LoadingStateProvider } from '@common/providers';
 import { Alert } from '@common/components';
 import { Loader } from '@common/ui';
+import { loadUserThunk } from '@common/redux';
 
 import EmojiSadIcon from 'public/assets/svg/emoji-sad.svg';
 
@@ -33,6 +34,8 @@ const App = ({ Component, ...rest }: AppProps) => {
   const isCMSPage = asPath.includes('/cmspage');
 
   useEffect(() => {
+    store.dispatch(loadUserThunk());
+
     if (sessionStorage.getItem('redirectAfterLogin')) {
       sessionStorage.removeItem('redirectAfterLogin');
     }

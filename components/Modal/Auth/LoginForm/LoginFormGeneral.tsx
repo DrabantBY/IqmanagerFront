@@ -186,7 +186,7 @@ const LoginFormGeneral = () => {
 
     if (resToken.ok) {
       const tokenData = await resToken.json();
-      localStorage.setItem('token', tokenData.token);
+      localStorage.setItem('token', tokenData.token.split('.')[1]);
       return tokenData;
     } else {
       console.error('Ошибка при получении токена');

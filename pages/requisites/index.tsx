@@ -57,7 +57,7 @@ const RequisitesPage = ({
         />
       </Head>
       <div className="__container">
-        <h2 className={styles.requisiteTitle}>Реквизиты компании</h2>
+        <h1 className="pageTitle">Реквизиты компании</h1>
         <ul className={styles.requisiteList}>
           {requisites.map(({ label, value }, i) => (
             <li className={styles.requisiteItem} key={i}>

@@ -479,6 +479,21 @@ button:disabled {
 }
 
 
+.pageTitle {
+    margin-block-end: 24px;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    color: var(--clr-blue);
+
+    @media screen and (min-width: 750px) {
+        font-size: 48px;
+        margin-block-end: 32px;
+    }
+}
+
+
 .aboutPageTitle {
     font-size: 32px;
     font-weight: 700;

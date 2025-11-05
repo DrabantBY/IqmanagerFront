@@ -45,7 +45,7 @@ const HomePage = ({ categories, stars, banners }: HomePageProps) => {
           content="Первый интернет-магазин артистов в России! Большая база, оригинальные жанры на любой праздник: для детских и взрослых мероприятий"
         />
       </Head>
-
+      <h1 className="pageTitle">Главная</h1>
       <BannerSection banners={banners} />
       <ShowcaseSection />
       <PopularCategoriesSection categories={categories} />

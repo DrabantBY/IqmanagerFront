@@ -11,7 +11,7 @@ interface PopularPostsProps {
 export const PopularPosts = ({ posts }: PopularPostsProps) => {
   return (
     <section className={styles.popularPostsShell}>
-      <h1 className={styles.popularPostsTitle}>Популярно сейчас</h1>
+      <h2 className={styles.popularPostsTitle}>Популярно сейчас</h2>
 
       <ul className={styles.popularPostsList}>
         {posts.map((post) => (

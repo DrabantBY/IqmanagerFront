@@ -13,6 +13,7 @@ const ApplicationPage = () => {
       </Head>
       <section>
         <div className="__container">
+          <h1 className="pageTitle">Ваша заявка</h1>
           <ApplicationFormik />
         </div>
       </section>

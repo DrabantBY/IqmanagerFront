@@ -99,6 +99,8 @@ const PostsPage = ({
 
       <section>
         <div className="__container">
+          <h1 className="pageTitle">{currentCategory.categoryNames}</h1>
+
           {currentCategory.id === 107242 ? (
             <BannerSwiper>
               <SantaClausBanner />

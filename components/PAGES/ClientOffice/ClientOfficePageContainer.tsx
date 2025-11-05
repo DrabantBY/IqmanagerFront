@@ -4,8 +4,6 @@ import { useSelector } from 'react-redux';
 import { useWait } from '../../../hooks/useWait';
 import { AppState } from '../../../store/store';
 import ResetPassword from '../../Modal/Auth/ResetPassword/ResetPassword';
-import { LoaderMain } from '../../UI/Loaders/LoaderMain';
-import PageHeader from '../../UI/PageHeader';
 import TabsContainer, { Panel } from '../../UI/TabsContainer/TabsContainer';
 import FavoritesContainer from './FavoritesSection/FavoritesContainer/FavoritesContainer';
 import UserDataPanel from './UserDataPanel/UserDataPanel';
@@ -54,9 +52,9 @@ const ClientOfficePageContainer = () => {
 
   return (
     <div className="w-full animate-fadein max-w-8xl mx-auto h-auto min-h-[500px] relative mb-32">
+      <h1 className="pageTitle">Личный кабинет</h1>
       {isLoggedIn && !wait && !isloading && (
         <>
-          <PageHeader title="Личный кабинет" />
           <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
             <div className="office__container">
               <TabsContainer panels={panels} />
@@ -64,15 +62,6 @@ const ClientOfficePageContainer = () => {
           </section>
         </>
       )}
-      {/* //TODO нужно либо добавить крестик к формам (а не модалке) или же вообще здеьс не логин форм, а редерект какой-то на главную */}
-      {/* {!isLoggedIn && !wait && !isloading && (
-        <div className="max-w-4xl mx-auto flex items-center justify-center">
-          <div className="sm:bg-white p-2 sm:py-8 sm:px-14 lg:px-20 sm:shadow-md rounded-xl sm:mt-32">
-            <LoginForm />
-          </div>
-        </div>
-      )} */}
-      {(isloading || wait) && <LoaderMain />}
     </div>
   );
 };

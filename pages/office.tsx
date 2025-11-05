@@ -73,7 +73,7 @@ const Office = ({ isCalendar }: OfficeProps) => {
         <meta name="mobile-web-app-capable" content="yes" />
         {isCalendar ? (
           <>
-            <title>IQКалендарь</title>
+            <title>IQ Календарь</title>
             <meta name="mobile-web-app-title" content="IQКалендарь" />
           </>
         ) : (

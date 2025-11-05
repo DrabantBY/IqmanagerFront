@@ -51,6 +51,7 @@ const ContactsPage = ({
 
     <section>
       <div className="__container">
+        <h1 className="pageTitle">Наши контакты</h1>
         <div className={styles.contactsBody}>
           <OurMapLocation />
           <div>

@@ -15,6 +15,8 @@ const ContractPage = () => {
         />
       </Head>
 
+      <h1 className="pageTitle">Наши договоры</h1>
+
       <PublicOffer />
     </>
   );

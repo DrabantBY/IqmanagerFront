@@ -8,8 +8,6 @@ import Pagination from './Components/Pagination';
 import ErrorContainer from '../../UI/Errors/ErrorContainer';
 import SearchIcon from 'public/assets/svg/search.svg';
 
-import PageHeader from '../../UI/PageHeader';
-
 export interface PostsState {
   postsList?: Post[];
   postsNumber?: number;
@@ -85,23 +83,6 @@ const SearchPageContainer = ({ data, pageOptions }: Props) => {
 
   return (
     <>
-      {/* className={clsx(
-        {
-          'h-0 overflow-hidden': showMobileMenu,
-          'h-full min-h-screen': !showMobileMenu,
-        },
-        'w-full animate-fadein flex flex-col max-w-8xl',
-      )} */}
-      {/* PAGE HEADER */}
-      <PageHeader
-        title={`Поиск: ${data.searchValue}`}
-        subtitle={`Результаты: ${data.numPosts}`}
-      />
-      {/* <div className="md:ml-4 text-slate-500/80 text-sm">
-          {t('results')}: {data.numPosts}
-        </div> */}
-      {/* </PageHeader> */}
-      {/*PAGE BODY */}
       <div className="posts__container lg:pb-[189px] md:pb-[109px] sm:pb-[77px]">
         <div className="flex w-full justify-between items-start 2xl:flex-row sm:flex-col-reverse 2xl:mb-[48px] md:mb-[38px] sm:mb-6 gap-x-2">
           <div className="flex gap-x-2 items-start relative md:flex-row sm:flex-col-reverse gap-y-2">

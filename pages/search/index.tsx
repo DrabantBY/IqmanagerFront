@@ -4,7 +4,6 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import SearchPageContainer from '../../components/PAGES/Posts/SearchPageContainer';
 import ErrorContainer from '../../components/UI/Errors/ErrorContainer';
-import { LoaderMain } from '../../components/UI/Loaders/LoaderMain';
 import { useSearchPostsQuery } from '../../store/api/iqmApi';
 
 const SearchPage = () => {
@@ -29,7 +28,7 @@ const SearchPage = () => {
     minStars,
     date,
   };
-  const { data, isLoading, error } = useSearchPostsQuery(
+  const { data, error } = useSearchPostsQuery(
     {
       searchEntry: searchValue,
       page: currentPage,
@@ -54,7 +53,8 @@ const SearchPage = () => {
           content="Organization of holidays and events in Moscow and the region. You can collect and book the event yourself. We provide constantly updated database of artists and services, the opportunity to place an ad for the service for free."
         />
       </Head>
-      {isLoading && <LoaderMain />}
+
+      <h1 className="pageTitle">Результаты поиска</h1>
       {data && <SearchPageContainer data={data} pageOptions={pageOptions} />}
       {error && (
         <ErrorContainer title="Произошла ошибка" icon={<EmojiSadIcon />} />

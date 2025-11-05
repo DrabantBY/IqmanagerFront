@@ -76,6 +76,8 @@ const AboutPage = () => {
           content="На странице вы сможете почитать подробно компании IQmanager по организации праздников под ключ в Москве. Короткое видео о нас, история, описание проекта"
         />
       </Head>
+
+      <h1 className="pageTitle">О нас</h1>
       <VideoResume />
       <OurNavigation />
       <OurProject />

@@ -14,6 +14,7 @@ const PolicyPage = () => {
           content="Политика конфиденциальности IQmanager. Актуальная информация для клиентов."
         />
       </Head>
+      <h1 className="pageTitle">Политика конфиденциальности</h1>
       <PrivacyPolicy />
     </>
   );

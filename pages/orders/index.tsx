@@ -37,6 +37,8 @@ const OrdersPage = ({
 
       <section>
         <div className="__container">
+          <h1 className="pageTitle">Ваши заказы</h1>
+
           <div className={styles.orderBody}>
             <OrderFilter status={query.filter as ORDER_STATUS_ENUM} />
 

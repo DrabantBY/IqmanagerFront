@@ -1,5 +1,4 @@
 import React from 'react';
-import PageHeader from '../../UI/PageHeader';
 import TabsContainer, { Panel } from '../../UI/TabsContainer/TabsContainer';
 import PersonalSection from './Sections/PersonalSection/PersonalSection';
 import AuthSection from './Sections/AuthSection/AuthSection';
@@ -31,7 +30,7 @@ const BackofficePageContainer = () => {
   ];
   return (
     <div className="animate-fadein">
-      <PageHeader title="Кабинет исполнителя"></PageHeader>
+      <h1 className="pageTitle">Кабинет исполнителя</h1>
       <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
         <div className="office__container">
           <TabsContainer panels={panels} />

@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import type { CommonType } from '@common/types';
+import type { PostType } from '@common/types';
 
 import { useCallback, useEffect, useState } from 'react';
 
@@ -11,7 +11,7 @@ import { CartService } from '@cart/services';
 import { useAppDispatch } from 'store/store';
 
 export const usePostsCartState = () => {
-  const [posts, setPosts] = useState<CommonType.Post[]>([]);
+  const [posts, setPosts] = useState<PostType.Card[]>([]);
   const dispatch = useAppDispatch();
 
   useEffect(() => {

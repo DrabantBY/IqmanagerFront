@@ -163,6 +163,7 @@ export const API = {
     POSTS: {
       LIST: () => `${API.CLIENT.BASE()}/api/posts`,
       POPULAR: () => `${API.CLIENT.BASE()}/api/popularPosts`,
+      ITEM: (id: string | number) => `${API.CLIENT.BASE()}/api/post/${id}`,
     },
   },
 };

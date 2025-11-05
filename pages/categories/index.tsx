@@ -1,5 +1,5 @@
 import type { InferGetServerSidePropsType, GetServerSideProps } from 'next';
-import type { CommonType } from '@common/types';
+import type { PostType } from '@common/types';
 import type { CategoriesType } from '@categories/types';
 
 import Head from 'next/head';
@@ -13,7 +13,7 @@ import styles from './page.module.scss';
 
 type CategoriesPageProps = {
   list: CategoriesType.Data[];
-  posts: CommonType.Post[];
+  posts: PostType.Card[];
 };
 
 export const getServerSideProps = (async () => {

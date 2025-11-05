@@ -1,6 +1,7 @@
 import type { ChangeEvent, FormEvent, MouseEvent } from 'react';
 
 import type { PostType } from '@common/types';
+import type { STATUS_TYPE_ENUM } from '@common/enums';
 import type { AdminPostType } from '../types';
 
 import { useCallback, useEffect, useState } from 'react';
@@ -8,11 +9,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ALERT_MESSAGES, DEFAULT_PAGE, DEFAULT_QUANTITY } from '@common/const';
 import { useShowAlert, useLoadingStart } from '@common/hooks';
 
-import {
-  POST_FILTER_FORM_VALUE,
-  POST_STATUS_ENUM,
-  VIDEO_FILE_SIZE,
-} from '../const';
+import { POST_FILTER_FORM_VALUE, VIDEO_FILE_SIZE } from '../const';
 import { PostAdminService } from '../services';
 
 export const usePostAdminState = () => {
@@ -153,7 +150,7 @@ export const usePostAdminState = () => {
   );
 
   const upsertStatus = useCallback(
-    async (id: string | number, status: POST_STATUS_ENUM) => {
+    async (id: string | number, status: STATUS_TYPE_ENUM) => {
       try {
         await PostAdminService.upsertStatus(id, status);
         setState((prevState) =>

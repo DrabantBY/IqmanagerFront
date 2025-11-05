@@ -1,6 +1,8 @@
+import type { STATUS_TYPE_ENUM } from '@common/enums';
+
 import { memo, useState } from 'react';
 
-import { POST_STATUS_LIST, POST_STATUS_ENUM } from '../const';
+import { POST_STATUS_LIST } from '../const';
 
 import Fab from '@mui/material/Fab';
 import Menu from '@mui/material/Menu';
@@ -10,8 +12,8 @@ import FactCheckOutlinedIcon from '@mui/icons-material/FactCheckOutlined';
 
 type PostAdminStatusMenuProps = {
   postId: string | number;
-  defaultValue: POST_STATUS_ENUM;
-  action: (id: string | number, status: POST_STATUS_ENUM) => Promise<void>;
+  defaultValue: STATUS_TYPE_ENUM;
+  action: (id: string | number, status: STATUS_TYPE_ENUM) => Promise<void>;
 };
 
 export const PostAdminStatusMenu = memo(

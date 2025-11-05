@@ -1,4 +1,4 @@
-import type { CommonType } from '@common/types';
+import type { PostType } from '@common/types';
 import type { PostsType } from '@posts/types';
 
 import {
@@ -22,6 +22,6 @@ export class PostsApiService {
 
     const response = await ApiService.get(API.CLIENT.POSTS.LIST(), { params });
 
-    return (await response.json()) as CommonType.Posts;
+    return (await response.json()) as PostType.List;
   }
 }

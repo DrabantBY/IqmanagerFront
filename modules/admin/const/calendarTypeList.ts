@@ -1,7 +1,4 @@
-export enum CALENDAR_TYPE_ENUM {
-  GENERAL = 'GENERAL',
-  POST_SINGLE = 'POST_SINGLE',
-}
+import { CALENDAR_TYPE_ENUM } from '@common/enums';
 
 export const CALENDAR_TYPE_LIST = [
   { value: CALENDAR_TYPE_ENUM.GENERAL, label: 'основной' },

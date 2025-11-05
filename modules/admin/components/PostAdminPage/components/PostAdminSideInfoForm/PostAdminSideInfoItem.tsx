@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react';
-import type { AdminPostType } from '../../types';
+import type { PostType } from '@common/types';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -11,7 +11,7 @@ import DriveFileRenameOutlineOutlinedIcon from '@mui/icons-material/DriveFileRen
 
 type PostAdminSideInfoItemProps = {
   postId: string | number;
-  sideInfo?: AdminPostType.SideInfo;
+  sideInfo?: PostType.SideInfo;
   submitForm: (e: FormEvent<HTMLFormElement>, postId: string | number) => void;
   removeForm: (id: string | number) => void;
 };

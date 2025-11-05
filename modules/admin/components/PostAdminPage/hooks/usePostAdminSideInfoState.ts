@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react';
-import type { AdminPostType } from '../types';
+import type { PostType } from '@common/types';
 
 import { useState, useEffect, useCallback } from 'react';
 
@@ -10,7 +10,7 @@ import { PostAdminSideInfoService } from '../services';
 
 export const usePostAdminSideInfoState = (postId: string | number) => {
   const [activeId, setActiveId] = useState<number | string | null>(null);
-  const [sideInfo, setSideInfo] = useState<AdminPostType.SideInfo[]>([]);
+  const [sideInfo, setSideInfo] = useState<PostType.SideInfo[]>([]);
   const { showAlertSuccess, showAlertError } = useShowAlert();
 
   useEffect(() => {
@@ -28,9 +28,7 @@ export const usePostAdminSideInfoState = (postId: string | number) => {
         e.preventDefault();
         const formData = new FormData(e.currentTarget);
         e.currentTarget.reset();
-        const body = Object.fromEntries(
-          formData,
-        ) as Partial<AdminPostType.SideInfo>;
+        const body = Object.fromEntries(formData) as Partial<PostType.SideInfo>;
 
         const newSideInfo = await PostAdminSideInfoService.insertOne(
           postId,
@@ -52,9 +50,7 @@ export const usePostAdminSideInfoState = (postId: string | number) => {
       try {
         e.preventDefault();
         const formData = new FormData(e.currentTarget);
-        const body = Object.fromEntries(
-          formData,
-        ) as Partial<AdminPostType.SideInfo>;
+        const body = Object.fromEntries(formData) as Partial<PostType.SideInfo>;
 
         const newSideInfo = await PostAdminSideInfoService.upsertOne(
           postId,

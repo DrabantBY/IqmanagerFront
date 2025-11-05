@@ -1,4 +1,4 @@
-import type { CommonType } from '@common/types';
+import type { PostType } from '@common/types';
 
 import { API } from '@common/const';
 
@@ -10,6 +10,6 @@ export class CartApiService {
       params: { postIds: ids.join(',') },
     });
 
-    return (await response.json()) as CommonType.Post[];
+    return (await response.json()) as PostType.Card[];
   }
 }

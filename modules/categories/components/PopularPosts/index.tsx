@@ -1,11 +1,11 @@
-import type { CommonType } from '@common/types';
+import type { PostType } from '@common/types';
 
 import { PostCard, CartSwitch } from '@common/components';
 
 import styles from './styles.module.scss';
 
 interface PopularPostsProps {
-  posts: CommonType.Post[];
+  posts: PostType.Card[];
 }
 
 export const PopularPosts = ({ posts }: PopularPostsProps) => {

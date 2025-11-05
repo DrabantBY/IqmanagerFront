@@ -1,5 +1,5 @@
 import type { InferGetServerSidePropsType, GetServerSideProps } from 'next';
-import type { BreadcrumbsType, CommonType } from '@common/types';
+import type { BreadcrumbsType, PostType } from '@common/types';
 import type { PostsType } from '@posts/types';
 import type { CategoriesType } from '@categories/types';
 
@@ -32,7 +32,7 @@ import styles from './page.module.scss';
 
 type PostsPageProps = {
   query: Record<string, string | string[] | undefined>;
-  posts: CommonType.Post[];
+  posts: PostType.Card[];
   total: number;
   breadcrumbs: BreadcrumbsType.Data;
   currentCategory: CategoriesType.Data;

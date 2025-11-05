@@ -2,7 +2,6 @@ import { nanoid } from '@reduxjs/toolkit';
 import Image from 'next/image';
 import { ChangeEvent, useEffect, useState } from 'react';
 
-import { ExtraTypesEnum } from '../../../store/Posts/postByIdSlice';
 import fallbackBase64Img from '../../../utils/fallbackBase64Img';
 import Button from '../../UI/Buttons/Button';
 import CloseIcon from 'public/assets/svg/close.svg';
@@ -32,20 +31,21 @@ import {
 } from '../model/types/post';
 import { CLIENT_SERVER_BASE } from '../../../consts/url';
 import { useShowAlert } from '@common/hooks';
+import { EXTRA_TYPE_ENUM } from '@common/enums';
 
-const mapExtraType: Record<ExtraTypesEnum, string> = {
+const mapExtraType: Record<EXTRA_TYPE_ENUM, string> = {
   SELECT_SINGLE: 'Возможно выбрать один из вариантов',
   SELECT_MULTIPLE: 'Возможно выбрать несколько вариантов',
 };
 
 const extraTypeOptions = [
   {
-    label: mapExtraType[ExtraTypesEnum.SELECT_SINGLE],
-    value: ExtraTypesEnum.SELECT_SINGLE,
+    label: mapExtraType[EXTRA_TYPE_ENUM.SINGLE],
+    value: EXTRA_TYPE_ENUM.SINGLE,
   },
   {
-    label: mapExtraType[ExtraTypesEnum.SELECT_MULTIPLE],
-    value: ExtraTypesEnum.SELECT_MULTIPLE,
+    label: mapExtraType[EXTRA_TYPE_ENUM.MULTIPLE],
+    value: EXTRA_TYPE_ENUM.MULTIPLE,
   },
 ];
 
@@ -119,7 +119,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
     });
   };
 
-  const onChangeExtraType = (value: ExtraTypesEnum) => {
+  const onChangeExtraType = (value: EXTRA_TYPE_ENUM) => {
     extraPostActions.setField({ key: 'type', value });
   };
 
@@ -129,7 +129,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
       key: 'ratesAndServices',
       value: {
         ...formFields.ratesAndServices,
-        [tempId]: { name: '', price: 0, image: undefined },
+        [tempId]: { id: 0, name: '', price: 0, image: null },
       },
     });
     setIsVisibleExtra(true);
@@ -173,7 +173,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
         ...formFields.ratesAndServices,
         [key]: {
           ...formFields.ratesAndServices[key],
-          image: undefined,
+          image: null,
         },
       },
     });
@@ -305,7 +305,7 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
       }
 
       if (ratesWithId.length > 0) {
-        const updateRatesRes = await updateRates({
+        await updateRates({
           ratesAndServices: sanitazedRatesWithId,
           postId: postId,
         }).unwrap();
@@ -444,12 +444,6 @@ export const ExtraPostForm = (props: ExtraPostFormProps) => {
       return;
     } else {
       if (actionVariant === 'edit' && extraId) {
-        if (typeof extraId !== 'number') {
-          showAlertError('Ошибка: не указан ID доп. условий');
-
-          return;
-        }
-
         const updateExtraArg = {
           extra: {
             type: formFields.type,

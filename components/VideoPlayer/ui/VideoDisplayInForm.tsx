@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import XIcon from 'public/assets/svg/close.svg';
-import { VideoType } from '../../../store/Posts/postByIdSlice';
 import { Input } from '../../UI/Input/Input';
 import VideoModal from '../../ImagesModal/VideoModal';
 import Button from '../../UI/Buttons/Button';
 import VideoList from './components/VideoList';
+import type { PostType } from '@common/types';
 
 interface VideosDisplayInFormProps {
-  videos: VideoType[];
+  videos: PostType.VideoSet[];
   onDeleteVideoLink: (id: number) => void;
   onChangeVideoLink: (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -31,7 +31,7 @@ const VideosDisplayInForm = ({
   action,
 }: VideosDisplayInFormProps) => {
   const [showVideoModal, setShowVideoModal] = useState(false);
-  const [selectedVideo, _] = useState<VideoType | null>(null);
+  const [selectedVideo, _] = useState<PostType.VideoSet | null>(null);
 
   const isExternalVideo = (path: string) =>
     path.includes('youtube.com') ||
@@ -39,16 +39,11 @@ const VideosDisplayInForm = ({
     path.includes('rutube.ru');
 
   const externalVideos = videos.filter(
-    (video) =>
-      typeof video.path === 'string' &&
-      (isExternalVideo(video.path) || video.path.trim() === ''),
+    (video) => isExternalVideo(video.path) || video.path.trim() === '',
   );
 
   const internalVideos = videos.filter(
-    (video) =>
-      typeof video.path === 'string' &&
-      !isExternalVideo(video.path) &&
-      video.path.trim() !== '',
+    (video) => !isExternalVideo(video.path) && video.path.trim() !== '',
   );
 
   return (

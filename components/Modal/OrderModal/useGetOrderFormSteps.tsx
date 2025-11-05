@@ -1,4 +1,3 @@
-import { IndividualPost, PostTypes } from '../../../store/Posts/postByIdSlice';
 import * as Yup from 'yup';
 import TimeSelectionForm, {
   CalendarDataType,
@@ -11,9 +10,11 @@ import DateSelectionForm from './Forms/DateSelectionForm/DateSelectionForm';
 import AddressForm from './Forms/AddressForm/AddressForm';
 import CommentsForm from './Forms/CommentsForm/CommentsForm';
 import ConfirmationForm from './Forms/ConfirmationForm/ConfirmationForm';
+import type { PostType } from '@common/types';
+import { POST_TYPE_ENUM } from '@common/enums';
 
 export const useGetOrderFormSteps = (
-  postData?: IndividualPost,
+  postData?: PostType.Description,
   calendarData?: CalendarDataType[],
   stepNames?: {
     [key in OrderStepsEnum]: string;
@@ -31,7 +32,7 @@ export const useGetOrderFormSteps = (
     if (postData.conditions?.askTheNumberOfPeople) {
       steps.push(OrderStepsEnum.people);
     }
-    if (postData.postType === PostTypes.PRODUCT) {
+    if (postData.postType === POST_TYPE_ENUM.PRODUCT) {
       steps.push(OrderStepsEnum.items);
     }
     if (postData.extra?.length > 0) {
@@ -105,7 +106,7 @@ enum OrderStepsEnum {
   confirmation = 'confirmation',
 }
 
-const getValidationSchemas = (postData: IndividualPost) => {
+const getValidationSchemas = (postData: PostType.Description) => {
   const res: {
     [key in OrderStepsEnum]: Yup.AnySchema;
   } = {

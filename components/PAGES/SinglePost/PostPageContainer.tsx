@@ -3,7 +3,6 @@ import { useEffect, useMemo } from 'react';
 import clsx from 'clsx';
 
 import { useAppDispatch } from 'store/store';
-import { IndividualPost } from 'store/Posts/postByIdSlice';
 import {
   selectedEventSlice,
   setSelectedEventId,
@@ -21,9 +20,10 @@ import DetailsSection from './Sections/DetailsSection/DetailsSection';
 import PostReviews from './Sections/PostReviews/PostReviews';
 
 import TabsContainer, { Panel } from '../../UI/TabsContainer/TabsContainer';
+import type { PostType } from '@common/types';
 
 interface Props {
-  post: IndividualPost;
+  post: PostType.Description;
 }
 
 const PostPageContainer = ({ post }: Props) => {
@@ -69,7 +69,7 @@ const PostPageContainer = ({ post }: Props) => {
               <div className="flex flex-col gap-y-6 md:flex-row gap-x-6 justify-center bg-white md:rounded-iqL sm:rounded-iqM xl:py-6 xl:px-6 md:pt-2 md:pl-2 md:pr-[18px] md:pb-[18px] sm:px-2 sm:pt-2 sm:pb-6">
                 <PhotosContainer
                   photos={[
-                    { id: post.image, path: post.image },
+                    { id: post.id, path: post.image },
                     ...(post.imagesSet ?? []),
                   ]}
                   videos={post.videoSet ?? []}

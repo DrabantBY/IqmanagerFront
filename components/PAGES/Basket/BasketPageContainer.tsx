@@ -1,11 +1,11 @@
-import {
-  DeliveryTypes,
-  ExtraType,
-  ExtraTypesEnum,
-  PaymentTypes,
-  PostTypes,
-} from '../../../store/Posts/postByIdSlice';
 import { CurrencyEnum } from '../../../utils/currency/getCurrencyIcon';
+import {
+  DELIVERY_TYPE_ENUM,
+  EXTRA_TYPE_ENUM,
+  PAYMENT_TYPE_ENUM,
+  POST_TYPE_ENUM,
+} from '@common/enums';
+import { PostType } from '@common/types';
 
 export interface IBasketItem {
   id: number;
@@ -26,14 +26,14 @@ export interface IBasketItem {
   priceDelivery: number;
   like: boolean;
   address_post: string;
-  postType: PostTypes;
-  paymentType: PaymentTypes;
+  postType: POST_TYPE_ENUM;
+  paymentType: PAYMENT_TYPE_ENUM;
   prepayment: number;
-  deliveryType: DeliveryTypes;
+  deliveryType: DELIVERY_TYPE_ENUM;
   country: string;
   region: string;
   city: string;
-  extra: ExtraType[];
+  extra: PostType.Extra[];
   currency: CurrencyEnum;
 }
 
@@ -48,7 +48,7 @@ export interface IOrderItem {
   quantity: number;
   extra: {
     title: string;
-    type: ExtraTypesEnum;
+    type: EXTRA_TYPE_ENUM;
     idRatesAndService: number[];
   }[];
 }

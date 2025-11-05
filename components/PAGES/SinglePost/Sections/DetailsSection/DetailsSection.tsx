@@ -1,13 +1,11 @@
-import {
-  IndividualPost,
-  PostTypes,
-} from '../../../../../store/Posts/postByIdSlice';
 import DeliveryContainer from './DeliveryContainer';
 import PostAddressContainer from './PostAddressContainer';
 import PricingContainer from './PricingContainer';
+import { PostType } from '@common/types';
+import { POST_TYPE_ENUM } from '@common/enums';
 
 interface Props {
-  post: IndividualPost;
+  post: PostType.Description;
 }
 const DetailsSection = ({ post }: Props) => {
   return (
@@ -19,7 +17,9 @@ const DetailsSection = ({ post }: Props) => {
         country={post.country}
         region={post.region}
       />
-      {post.postType !== PostTypes.RENT && <DeliveryContainer post={post} />}
+      {post.postType !== POST_TYPE_ENUM.RENT && (
+        <DeliveryContainer post={post} />
+      )}
     </div>
   );
 };

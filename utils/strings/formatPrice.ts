@@ -4,7 +4,7 @@ import { toReadableNumber } from './toReadableNumber';
 
 export const formatPrice = (
   price: number,
-  currency: CurrencyEnum,
+  currency: string,
   locale: LocalesEnum,
 ) => {
   let str = `${toReadableNumber(price)} ${getCurrencyIcon(currency)}`;

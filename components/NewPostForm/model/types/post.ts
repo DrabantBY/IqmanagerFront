@@ -1,11 +1,4 @@
-import {
-  ConditionsType,
-  ExtraType,
-  ImageType,
-  PDFType,
-  RatesAndServicesType,
-  VideoType,
-} from '../../../../store/Posts/postByIdSlice';
+import type { PostType } from '@common/types';
 
 export interface Category {
   id: number;
@@ -57,10 +50,10 @@ export interface PostSchema {
   country: string;
   region: string;
   city: string;
-  imagesSet?: ImageType[];
-  videoSet?: VideoType[];
-  pdfSet?: PDFType[];
-  videos: VideoType[] | string[];
+  imagesSet?: PostType.ImageSet[];
+  videoSet?: PostType.VideoSet[];
+  pdfSet?: PostType.DocSet[];
+  videos: PostType.VideoSet[] | string[];
   calendarType: 'GENERAL' | 'POST_SINGLE';
 }
 
@@ -74,15 +67,7 @@ export interface PostSchemaResponse extends PostSchema {
 export interface ExtraNewPostSchema
   extends PerformerExtraType,
     PerformerConditionsType {
-  ratesAndServices?: Record<
-    string,
-    {
-      name: string;
-      price: number;
-      id?: number;
-      image?: string;
-    }
-  >;
+  ratesAndServices?: Record<string, PostType.Rate>;
 }
 
 export interface Errors {
@@ -103,12 +88,12 @@ export interface Errors {
   city?: string;
 }
 
-export type PerformerRatesAndServicesType = Omit<
-  RatesAndServicesType,
-  'id' | 'image'
+export type PerformerRatesAndServicesType = Omit<PostType.Rate, 'id' | 'image'>;
+export type PerformerExtraType = Omit<
+  PostType.Extra,
+  'id' | 'ratesAndServices'
 >;
-export type PerformerExtraType = Omit<ExtraType, 'id' | 'ratesAndServices'>;
-export type PerformerConditionsType = Omit<ConditionsType, 'id'>;
+export type PerformerConditionsType = Omit<PostType.Conditions, 'id'>;
 
 interface UploadVideoResponse {
   success: boolean;

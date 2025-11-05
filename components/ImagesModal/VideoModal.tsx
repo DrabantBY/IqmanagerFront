@@ -1,18 +1,20 @@
 import { Dialog, Transition } from '@headlessui/react';
-import { VideoType } from '../../store/Posts/postByIdSlice';
+
 import { Dispatch, Fragment, SetStateAction, useState } from 'react';
 import XCircleIcon from 'public/assets/svg/close.svg';
-import AspectImage from '../UI/Images/AspectImage';
+
 import VideoPlayer from '../VideoPlayer/ui/VideoPlayer';
+import type { PostType } from '@common/types';
+
 interface Props {
-  data: VideoType;
+  data: PostType.VideoSet;
   showVideoModal: boolean;
   setShowVideoModal: Dispatch<SetStateAction<boolean>>;
 }
 
 const VideoModal = ({ data, showVideoModal, setShowVideoModal }: Props) => {
   const [videoError, setVideoError] = useState(false);
-  const [customVideo, setCustomVideo] = useState<VideoType | null>(null);
+
   const closeModal = () => {
     setShowVideoModal(false);
   };
@@ -72,7 +74,6 @@ const VideoModal = ({ data, showVideoModal, setShowVideoModal }: Props) => {
                       className="w-full h-full rounded-md"
                       src={embedUrl}
                       title="Video player"
-                      frameBorder="0"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
                       onError={() => setVideoError(true)}

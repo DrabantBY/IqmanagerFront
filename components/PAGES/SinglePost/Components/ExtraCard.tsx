@@ -4,25 +4,22 @@ import clsx from 'clsx';
 import { useRouter } from 'next/router';
 import { memo, useState } from 'react';
 import { useSelector } from 'react-redux';
-import {
-  ExtraType,
-  ExtraTypesEnum,
-  ImageType,
-  RatesAndServicesType,
-} from '../../../../store/Posts/postByIdSlice';
+
 import '../../../../store/SelectedEvent/selectedEventSlice';
 import { setSelectedEventExtraById } from '../../../../store/SelectedEvent/selectedEventSlice';
 import { AppState, useAppDispatch } from '../../../../store/store';
-import { CurrencyEnum } from '../../../../utils/currency/getCurrencyIcon';
+
 import { formatPrice } from '../../../../utils/strings/formatPrice';
 import { ImagesModal } from '../../../ImagesModal/ImagesModal';
 import { LocalesEnum } from '../../../Modal/LanguageAndLocation/LanguageSelection';
+import type { PostType } from '@common/types';
+import { EXTRA_TYPE_ENUM } from '@common/enums';
 
 interface Props {
-  item: RatesAndServicesType;
-  mode: ExtraTypesEnum;
-  extra: ExtraType;
-  postCurrency: CurrencyEnum;
+  item: PostType.Rate;
+  mode: EXTRA_TYPE_ENUM;
+  extra: PostType.Extra;
+  postCurrency: string;
 }
 
 const ExtraCard = ({ item, extra, mode, postCurrency }: Props) => {
@@ -42,11 +39,11 @@ const ExtraCard = ({ item, extra, mode, postCurrency }: Props) => {
   };
 
   const [showImagesModal, setShowImagesModal] = useState(false);
-  const [images, setImages] = useState<ImageType[]>([]);
+  const [images, setImages] = useState<PostType.ImageSet[]>([]);
   const [selectedImage, setSelectedImage] = useState(0);
 
   const handleSelect = () => {
-    if (mode === ExtraTypesEnum.SELECT_MULTIPLE) {
+    if (mode === EXTRA_TYPE_ENUM.MULTIPLE) {
       if (!extraSelected()) {
         const newRatesAndServices = () => {
           const extraItem = selectedEvent.extras.find(

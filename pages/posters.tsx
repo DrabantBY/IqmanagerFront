@@ -8,9 +8,10 @@ import AspectImage from '../components/UI/Images/AspectImage';
 import { LoaderMain } from '../components/UI/Loaders/LoaderMain';
 import PageHeader from '../components/UI/PageHeader';
 import { useGetPostersQuery } from '../store/api/footerApi';
-import { ImageType } from '../store/Posts/postByIdSlice';
+
 import fallbackBase64Img from '../utils/fallbackBase64Img';
 import { CLIENT_SERVER_BASE } from '../consts/url';
+import type { PostType } from '@common/types';
 
 const Posters = () => {
   const { data, isLoading, error } = useGetPostersQuery(null);
@@ -18,7 +19,7 @@ const Posters = () => {
   const [showImagesModal, setShowImagesModal] = useState(false);
   const [selectedImage, setSelectedImage] = useState(0);
 
-  const images: ImageType[] = data
+  const images: PostType.ImageSet[] = data
     ? data.map((item) => ({
         id: item.id,
         path: item.path,

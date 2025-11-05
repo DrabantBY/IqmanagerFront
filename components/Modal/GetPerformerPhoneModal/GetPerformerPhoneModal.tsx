@@ -3,7 +3,7 @@ import clsx from 'clsx';
 
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { CLIENT_SERVER_BASE } from '../../../consts/url';
+
 import { useScreenSize } from '@common/hooks';
 import { toggleModalOn } from '../../../store/Modal/modalSlice';
 import { AppState } from '../../../store/store';
@@ -13,7 +13,6 @@ import ModalHeader from '../Components/ModalHeader';
 import ModalWrapper from '../Components/ModalWrapper';
 
 const GetPerformerPhoneModal = () => {
-  const currentPost = useSelector((state: AppState) => state.postById.postData);
   const dispatch = useDispatch();
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
   const [phoneValue, setPhoneValue] = useState('');
@@ -23,30 +22,6 @@ const GetPerformerPhoneModal = () => {
   const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
 
   const isMobile = useScreenSize();
-
-  if (!currentPost) {
-    return <></>;
-  }
-
-  const handleFetchFreePhone = async () => {
-    try {
-      setLoading(true);
-      const res = await fetch(
-        `${CLIENT_SERVER_BASE}/api/getPhone?postId=${currentPost.id}&performerId=${currentPost.performerId}`,
-        {
-          credentials: 'include',
-        },
-      );
-      if (res.ok) {
-        const data = await res.text();
-        setShowSkeleton(false);
-        setPhoneValue(data);
-      }
-    } catch (error) {
-      console.log(error);
-    }
-    setLoading(false);
-  };
 
   const handleLogin = () => {
     if (isMobile) {
@@ -85,7 +60,6 @@ const GetPerformerPhoneModal = () => {
                 type="button"
                 style="PRIMARY"
                 isLoading={loading}
-                onClick={handleFetchFreePhone}
                 title="Показать номер"
               />
             </div>

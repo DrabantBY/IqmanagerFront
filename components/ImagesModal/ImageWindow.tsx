@@ -1,12 +1,13 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import { ImageType } from '../../store/Posts/postByIdSlice';
+
 import fallbackBase64Img from '../../utils/fallbackBase64Img';
 import AspectImage from '../UI/Images/AspectImage';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
+import type { PostType } from '@common/types';
 
 interface Props {
-  images: ImageType[];
+  images: PostType.ImageSet[];
   currentImage: number;
 }
 const ImageWindow = ({ images, currentImage }: Props) => {

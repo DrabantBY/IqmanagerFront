@@ -9,10 +9,10 @@ import { useAppDispatch } from 'store/store';
 import { useOrderDrawerActions } from 'components/PAGES/Posts/model/slice/orderDrawerSlice';
 import { addLSOrderElement } from 'hooks/lsBasket/LSBasket';
 import { fetchOrder } from 'utils/fetchOrder';
-import { ExtraTypesEnum } from 'store/Posts/postByIdSlice';
 import { useShowAlert } from '@common/hooks';
 
 import { BitrixService } from '@common/services';
+import { EXTRA_TYPE_ENUM } from '@common/enums';
 
 interface AddOrderOptions {
   distance?: number | null;
@@ -112,7 +112,11 @@ export interface OrderElement {
   dateEvent: number | string;
   duration: number;
   eventTitle: string;
-  extra: { title: string; type: ExtraTypesEnum; idRatesAndService: number[] }[];
+  extra: {
+    title: string;
+    type: EXTRA_TYPE_ENUM;
+    idRatesAndService: number[];
+  }[];
   idPost: number;
   people: number;
   quantity: number;

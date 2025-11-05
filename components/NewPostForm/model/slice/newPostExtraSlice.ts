@@ -1,13 +1,13 @@
 import { nanoid, PayloadAction } from '@reduxjs/toolkit';
 import { ExtraNewPostSchema, PerformerConditionsType } from '../types/post';
 import { buildSlice } from '../../../../store/lib/buildSlice/buildSlice';
-import { ExtraTypesEnum } from '../../../../store/Posts/postByIdSlice';
+
 import { PerformerPostByIdResponce } from '../../api/newPostFormApi';
+import { EXTRA_TYPE_ENUM } from '@common/enums';
 
 const initialState: ExtraNewPostSchema = {
-  // extra: [],
   ratesAndServices: {},
-  type: ExtraTypesEnum.SELECT_SINGLE,
+  type: EXTRA_TYPE_ENUM.SINGLE,
   title: 'Тариф',
   minTime: 0,
   maxTime: 0,
@@ -64,7 +64,7 @@ const extraPost = buildSlice({
         }
       }
     },
-    clearForm: () => ({ ...initialState })
+    clearForm: () => ({ ...initialState }),
   },
 });
 

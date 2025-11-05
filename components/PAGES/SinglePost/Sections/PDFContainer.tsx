@@ -1,13 +1,13 @@
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 
-import { PDFType } from '../../../../store/Posts/postByIdSlice';
 import DownloadIcon from '@mui/icons-material/Download';
 import IconButton from '@mui/material/IconButton';
 
 import { useShowAlert } from '@common/hooks';
+import type { PostType } from '@common/types';
 
 interface Props {
-  pdfSet: PDFType[];
+  pdfSet: PostType.DocSet[];
 }
 
 const PDFContainer = ({ pdfSet }: Props) => {
@@ -15,25 +15,12 @@ const PDFContainer = ({ pdfSet }: Props) => {
 
   const handleDownloadClick = async (path: string, name: string) => {
     try {
-      // const response = await fetch(
-      //   `${CLIENT_SERVER_BASE}/api/downloadPdf?key=${path}`,
-      //   {
-      //     method: 'GET',
-      //     credentials: 'include',
-      //   },
-      // );
-
-      // if (!response.ok) throw new Error('Failed to download');
-
-      // const res = await response.blob();
-      // const url = window.URL.createObjectURL(res);
       const link = document.createElement('a');
       link.href = `${CLIENT_SERVER_BASE}/api/downloadPdf?key=${path}`;
       link.setAttribute('download', `document_${name}`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      // window.URL.revokeObjectURL(url);
     } catch (e) {
       showAlertError('Ошибка загрузки файла');
     }
@@ -49,7 +36,7 @@ const PDFContainer = ({ pdfSet }: Props) => {
             className="relative h-auto w-fit mr-4 text-iqPurple border-b border-transparent flex items-center"
           >
             <span className="mr-2 text-sm">
-              {item?.name?.length > 0 ? item.name : `Document ${index + 1}`}
+              {item.name || `Document ${index + 1}`}
             </span>
             <IconButton
               onClick={() =>

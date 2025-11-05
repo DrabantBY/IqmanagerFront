@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { IBasketItem } from '../../components/PAGES/Basket/BasketPageContainer';
-import { ImageType, VideoType } from '../Posts/postByIdSlice';
+import type { PostType } from '@common/types';
 
 export type modalContentType =
   | string
@@ -32,8 +32,8 @@ export interface ModalState {
   open: boolean;
   content: modalContentType;
   data: {
-    images?: ImageType[];
-    videos?: VideoType[];
+    images?: PostType.ImageSet[];
+    videos?: PostType.VideoSet[];
     orderData?: IBasketItem | null;
   };
 }
@@ -53,12 +53,12 @@ export interface IModalAction {
 }
 export interface ISetModalVideos {
   payload: {
-    data: VideoType[];
+    data: PostType.VideoSet[];
   };
 }
 export interface ISetModalImages {
   payload: {
-    data: ImageType[];
+    data: PostType.ImageSet[];
   };
 }
 export interface ISetOrderData {

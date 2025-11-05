@@ -1,12 +1,13 @@
 // TRANSLATION DONE
 
 import { useState } from 'react';
-import { CommentType } from '../../../../../store/Posts/postByIdSlice';
+
 import Button from '../../../../UI/Buttons/Button';
 import ReviewCard from './ReviewCard';
+import type { PostType } from '@common/types';
 
 interface Props {
-  comments: CommentType[];
+  comments: PostType.Comment[];
   isTitle?: boolean;
 }
 

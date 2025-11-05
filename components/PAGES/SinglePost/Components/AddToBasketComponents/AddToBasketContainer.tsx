@@ -2,11 +2,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 
-import {
-  ExtraTypesEnum,
-  IndividualPost,
-  PaymentTypes,
-} from 'store/Posts/postByIdSlice';
+import { EXTRA_TYPE_ENUM } from '@common/enums';
 import {
   selectedEventSlice,
   setSelectedEventId,
@@ -23,9 +19,11 @@ import { LocalesEnum } from '../../../../Modal/LanguageAndLocation/LanguageSelec
 import { mapPaymentType } from '../../../../NewPostForm/api/newPostFormApi';
 import FancyTable, { ITableEntry } from '../../../../UI/FancyTable/FancyTable';
 import { RegisterBtn } from '@common/ui';
+import type { PostType } from '@common/types';
+import { PAYMENT_TYPE_ENUM } from '@common/enums';
 
 interface Props {
-  post: IndividualPost;
+  post: PostType.Description;
 }
 
 const AddToBasketContainer = ({ post }: Props) => {
@@ -45,7 +43,7 @@ const AddToBasketContainer = ({ post }: Props) => {
 
   const services = useMemo(() => {
     return selectedEvent.extras.filter(
-      (item) => item.type === ExtraTypesEnum.SELECT_MULTIPLE,
+      (item) => item.type === EXTRA_TYPE_ENUM.MULTIPLE,
     );
   }, [selectedEvent.extras]);
 
@@ -53,38 +51,38 @@ const AddToBasketContainer = ({ post }: Props) => {
     let basePrice = post.price;
     if (
       selectedEvent.extras.filter(
-        (item) => item.type === ExtraTypesEnum.SELECT_SINGLE,
+        (item) => item.type === EXTRA_TYPE_ENUM.SINGLE,
       ).length > 0
     ) {
       basePrice = selectedEvent.extras.filter(
-        (item) => item.type === ExtraTypesEnum.SELECT_SINGLE,
+        (item) => item.type === EXTRA_TYPE_ENUM.SINGLE,
       )[0].ratesAndServices[0]?.price;
 
       return `${formatPrice(basePrice, post.currency, locale as LocalesEnum)}${
-        post.paymentType === PaymentTypes.HOURS ||
-        post.paymentType === PaymentTypes.HOURS_AND_FIX
+        post.paymentType === PAYMENT_TYPE_ENUM.HOURS ||
+        post.paymentType === PAYMENT_TYPE_ENUM.MIX
           ? `/час`
           : ''
       } `;
     }
-    if (post.paymentType === PaymentTypes.FIX) {
+    if (post.paymentType === PAYMENT_TYPE_ENUM.FIX) {
       return `${formatPrice(basePrice, post.currency, locale as LocalesEnum)}`;
     }
-    if (post.paymentType === PaymentTypes.HOURS_AND_FIX) {
+    if (post.paymentType === PAYMENT_TYPE_ENUM.MIX) {
       return `${formatPrice(
         basePrice,
         post.currency,
         locale as LocalesEnum,
       )}/час`;
     }
-    if (post.paymentType === PaymentTypes.PEOPLE) {
+    if (post.paymentType === PAYMENT_TYPE_ENUM.PEOPLE) {
       return `${formatPrice(
         basePrice,
         post.currency,
         locale as LocalesEnum,
       )} за чел.`;
     }
-    if (post.paymentType === PaymentTypes.HOURS) {
+    if (post.paymentType === PAYMENT_TYPE_ENUM.HOURS) {
       return `${formatPrice(
         basePrice,
         post.currency,
@@ -97,11 +95,11 @@ const AddToBasketContainer = ({ post }: Props) => {
     let extrasPrice = 0;
     if (
       selectedEvent.extras.filter(
-        (item) => item.type === ExtraTypesEnum.SELECT_MULTIPLE,
+        (item) => item.type === EXTRA_TYPE_ENUM.MULTIPLE,
       ).length > 0
     ) {
       selectedEvent.extras
-        .filter((item) => item.type === ExtraTypesEnum.SELECT_MULTIPLE)
+        .filter((item) => item.type === EXTRA_TYPE_ENUM.MULTIPLE)
         .forEach((largeExtra) => {
           largeExtra.ratesAndServices.forEach(
             (extra) => (extrasPrice += extra.price),
@@ -113,7 +111,7 @@ const AddToBasketContainer = ({ post }: Props) => {
 
   const tarifName = (() => {
     const selectedTarif = selectedEvent.extras.filter(
-      (item) => item.type === ExtraTypesEnum.SELECT_SINGLE,
+      (item) => item.type === EXTRA_TYPE_ENUM.SINGLE,
     );
     if (selectedTarif.length > 0) {
       if (
@@ -127,7 +125,7 @@ const AddToBasketContainer = ({ post }: Props) => {
   const extraNames = (() => {
     const list: string[] = [];
     const selectedExtras = selectedEvent.extras.filter(
-      (item) => item.type === ExtraTypesEnum.SELECT_MULTIPLE,
+      (item) => item.type === EXTRA_TYPE_ENUM.MULTIPLE,
     );
     if (selectedExtras.length > 0) {
       selectedExtras.forEach((item) => {

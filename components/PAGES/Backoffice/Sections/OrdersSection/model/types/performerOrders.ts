@@ -1,9 +1,7 @@
-import {
-  DeliveryTypes,
-  ExtraType,
-} from '../../../../../../../store/Posts/postByIdSlice';
 import { CurrencyEnum } from '../../../../../../../utils/currency/getCurrencyIcon';
 import { OrderStatusEnum } from '../../../../../Basket/BasketPageContainer';
+import type { DELIVERY_TYPE_ENUM } from '@common/enums';
+import type { PostType } from '@common/types';
 
 export interface Order {
   id: number;
@@ -17,7 +15,7 @@ export interface Order {
   quantity: number;
   status: OrderStatusEnum;
   address: string;
-  deliveryType: DeliveryTypes;
+  deliveryType: DELIVERY_TYPE_ENUM;
   id_post: number;
   fullNameClient: string;
   phoneClient: string;
@@ -25,12 +23,8 @@ export interface Order {
   comment: string;
   priceDelivery: number;
   currency: CurrencyEnum;
-  extra: ExtraType[];
+  extra: PostType.Extra[];
   postName: string;
-}
-
-export interface PerformerOrders {
-  orders: Order[];
 }
 
 export type TakeOrderStatus =

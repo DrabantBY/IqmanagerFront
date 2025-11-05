@@ -8,13 +8,14 @@ import { FormikStepper } from 'components/Modal/Formik/FormikStepper';
 import clsx from 'clsx';
 import * as Yup from 'yup';
 import { OrderFormValuesType } from '../Forms/ConfirmationForm/ConfirmationForm';
-import { IndividualPost } from 'store/Posts/postByIdSlice';
+
 import { CalendarDataType } from '../Forms/TimeSelectionForm/TimeSelectionForm';
+import type { PostType } from '@common/types';
 
 export interface OrderFormBaseProps {
   steps: FormStepsType;
   onSubmit: (values: OrderFormValuesType) => Promise<void>;
-  postData: IndividualPost;
+  postData: PostType.Description;
   calendarData: CalendarDataType[];
   fullWidth: boolean;
   postError: FetchBaseQueryError | SerializedError | undefined;

@@ -15,9 +15,10 @@ import { CLIENT_SERVER_BASE } from '../../consts/url';
 
 import { CurrencyEnum } from '../../utils/currency/getCurrencyIcon';
 import type { CategoriesType } from '@categories/types';
-import { IndividualPost } from '../Posts/postByIdSlice';
+
 import { Post } from '../Posts/postsSlice';
 import type { AnyAction } from 'redux';
+import type { PostType } from '@common/types';
 
 type UserDataType = {
   id: number;
@@ -137,7 +138,7 @@ export const iqmanagerApi = createApi({
     }),
     //
     getPostById: builder.query<
-      IndividualPost,
+      PostType.Description,
       { id: number; language: LocalesEnum }
     >({
       query: (args) => `/api/post/${args.id}?lg=${args.language}`,
@@ -248,9 +249,7 @@ export const {
   useGetFavoritesQuery,
   useGetBasketQuery,
   useGetUserDataQuery,
-  useGetPurchasedPhonesQuery,
   useGetOrderByTransactionIdQuery,
-  useAddPaymentMutation,
 } = iqmanagerApi;
 
 export type CountryType = {

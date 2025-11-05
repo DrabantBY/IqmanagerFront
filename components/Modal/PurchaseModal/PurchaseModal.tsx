@@ -2,20 +2,11 @@ import { useRouter } from 'next/router';
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 
-import { useShowAlert } from '@common/hooks';
-
 import {
   modalSlice,
   toggleModalOff,
   toggleModalOn,
 } from 'store/Modal/modalSlice';
-
-import {
-  DeliveryTypes,
-  ExtraType,
-  ExtraTypesEnum,
-  PostTypes,
-} from 'store/Posts/postByIdSlice';
 
 import { AppState, useAppDispatch } from 'store/store';
 import { formatPrice } from 'utils/strings/formatPrice';
@@ -30,19 +21,23 @@ import FancyTable, { ITableEntry } from '../../UI/FancyTable/FancyTable';
 import { LocalesEnum } from '../LanguageAndLocation/LanguageSelection';
 import PaymentContainer from './Components/PaymentContainer';
 
-import { incrementBasketToggle } from '../../../store/HeaderData/headerSlice';
+import {
+  DELIVERY_TYPE_ENUM,
+  EXTRA_TYPE_ENUM,
+  POST_TYPE_ENUM,
+} from '@common/enums';
+import { PostType } from '@common/types';
 
 interface PurchaseModalProps {
   basketItemData: IBasketItem;
   refetch?: () => void;
 }
 
-const PurchaseModal = ({ basketItemData, refetch }: PurchaseModalProps) => {
+const PurchaseModal = ({ basketItemData }: PurchaseModalProps) => {
   const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
   const dispatch = useAppDispatch();
   const locale = useRouter().locale;
   const tableData = formatData(basketItemData, locale as LocalesEnum);
-  const { showAlertSuccess } = useShowAlert();
 
   const priceTableData: ITableEntry[] = [
     {
@@ -75,7 +70,7 @@ const PurchaseModal = ({ basketItemData, refetch }: PurchaseModalProps) => {
     const checkOrderDate = () => {
       const offset = new Date().getTimezoneOffset() * 60 * 1000;
       if (
-        basketItemData.postType !== PostTypes.PRODUCT &&
+        basketItemData.postType !== POST_TYPE_ENUM.PRODUCT &&
         (basketItemData.dateEvent - offset) * 1000 < Number(new Date())
       ) {
         dispatch(toggleModalOff());
@@ -174,7 +169,7 @@ const formatData = (basketItem: IBasketItem, locale: LocalesEnum) => {
       values: [`${basketItem.address.replaceAll('|', ' -> ')}`],
     });
   }
-  if (basketItem.deliveryType === DeliveryTypes.NO_DELIVERY) {
+  if (basketItem.deliveryType === DELIVERY_TYPE_ENUM.NONE) {
     data.push({
       title: 'Адрес исполнителя',
       values: [`${basketItem.address_post}`],
@@ -222,12 +217,12 @@ const formatData = (basketItem: IBasketItem, locale: LocalesEnum) => {
   return data;
 };
 
-const getTariff = (extra: ExtraType[]): TariffType => {
+const getTariff = (extra: PostType.Extra[]): TariffType => {
   const tariff: TariffType = { name: '', price: 0 };
   extra.forEach((item) => {
     if (
       item &&
-      item.type === ExtraTypesEnum.SELECT_SINGLE &&
+      item.type === EXTRA_TYPE_ENUM.SINGLE &&
       item.ratesAndServices.length > 0
     ) {
       tariff.name = item.ratesAndServices[0].name;
@@ -237,14 +232,14 @@ const getTariff = (extra: ExtraType[]): TariffType => {
   return tariff;
 };
 
-const getServices = (extra: ExtraType[]) => {
+const getServices = (extra: PostType.Extra[]) => {
   const services: {
     name: string;
     price: number;
     id: number;
   }[] = [];
   extra.forEach((item) => {
-    if (item && item.type === ExtraTypesEnum.SELECT_MULTIPLE) {
+    if (item && item.type === EXTRA_TYPE_ENUM.MULTIPLE) {
       item.ratesAndServices.forEach((extra) => {
         services.push({
           name: extra.name,

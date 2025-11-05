@@ -2,7 +2,7 @@ import ThumbUpIcon from 'public/assets/svg/like.svg';
 import clsx from 'clsx';
 
 import { useRouter } from 'next/router';
-import { IndividualPost } from '../../../../store/Posts/postByIdSlice';
+
 import { formatNumReviews } from '../../../../utils/formatNumReviews';
 import { formatViews } from '../../../../utils/formatViews';
 import HoverIcon from '../../../UI/HoverIcon/HoverIcon';
@@ -10,10 +10,11 @@ import StarIcon from 'public/assets/svg/star.svg';
 import PercentIcon from '@mui/icons-material/Percent';
 // import PageHeader from '../../../UI/PageHeader';
 import RatingContainer from '../../../UI/PostCard/components/RatingContainer';
+import type { PostType } from '@common/types';
 // import Breadcrumb from '../../Categories/Breadcrumb';
 
 interface Props {
-  post: IndividualPost;
+  post: PostType.Description;
 }
 const PostHeader = ({ post }: Props) => {
   const router = useRouter();
@@ -57,7 +58,7 @@ const PostHeader = ({ post }: Props) => {
             {/* REVIEWS */}
             <div className="flex">
               <a
-                href="#reviews"
+                href="#"
                 className={clsx(
                   {
                     'text-iqGray hover:text-iqGradientColor cursor-pointer transition-colors':

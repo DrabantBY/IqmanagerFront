@@ -12,15 +12,16 @@ import React, {
   useEffect,
   useState,
 } from 'react';
-import { ImageType } from '../../store/Posts/postByIdSlice';
+
 import fallbackBase64Img from '../../utils/fallbackBase64Img';
 import ImageWindow from './ImageWindow';
 import { CLIENT_SERVER_BASE } from '../../consts/url';
+import type { PostType } from '@common/types';
 
 interface Props {
   showImagesModal: boolean;
   setShowImagesModal: Dispatch<SetStateAction<boolean>>;
-  images: ImageType[];
+  images: PostType.ImageSet[];
   selectedImage: number;
 }
 export const ImagesModal = ({

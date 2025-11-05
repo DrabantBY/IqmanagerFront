@@ -23,6 +23,7 @@ export const loadUserThunk = createAsyncThunk('user/load', async () => {
   if (!token) return initialState;
   const { role } = atobTokenJwt(token);
   const user = await SignService.user(role);
+  user.favorites ??= [];
   user.logged = true;
   return user;
 });

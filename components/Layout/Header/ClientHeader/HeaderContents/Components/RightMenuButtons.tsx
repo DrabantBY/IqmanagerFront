@@ -5,10 +5,10 @@ import HeartIcon from 'public/assets/svg/heart.svg';
 import clsx from 'clsx';
 import st from './Components.module.scss';
 
-import Searching from './Searching';
+import { Searching } from './Searching';
 import { AvatarDropdown } from '../../../../AvatarDropdown/AvatarDropdown';
 
-import { CartLink } from '@common/components';
+import { CartLink } from '@layout/components';
 
 const RightMenuButtons = () => {
   const headerData = useSelector((state: AppState) => state.header);

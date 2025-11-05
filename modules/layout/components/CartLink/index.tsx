@@ -18,7 +18,7 @@ export const CartLink = () => {
       target="_blank"
       data-count={cartIds.length}
     >
-      <CartIcon width={25} height={25} />
+      <CartIcon width={28} height={28} />
     </Link>
   );
 };

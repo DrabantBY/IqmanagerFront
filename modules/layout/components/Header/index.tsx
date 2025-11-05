@@ -1,4 +1,4 @@
-import { MobList, NavList } from '@layout/components';
+import { MobList, NavAction, NavList } from '@layout/components';
 
 import styles from './styles.module.scss';
 
@@ -9,6 +9,7 @@ export const Header = () => {
         <div className={styles.headerShell}>
           <MobList menu={[]} />
           <NavList />
+          <NavAction />
         </div>
       </div>
     </header>

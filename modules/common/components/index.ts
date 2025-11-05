@@ -8,7 +8,6 @@ export * from './SearchLocation';
 export * from './CategoryList';
 export * from './PostCard';
 export * from './Pagination';
-export * from './CartLink';
 export * from './CartSwitch';
 export * from './ContactLinks';
 export * from './IframePlayer';

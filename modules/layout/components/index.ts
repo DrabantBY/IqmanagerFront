@@ -3,3 +3,8 @@ export * from './Header';
 export * from './Logo';
 export * from './NavList';
 export * from './MobList';
+export * from './NavAction';
+export * from './CartLink';
+export * from './FavoritesLink';
+export * from './SearchBtn';
+export * from './UserPopover';

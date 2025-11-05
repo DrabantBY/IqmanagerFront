@@ -69,6 +69,7 @@ const Header = () => {
         if (res.ok) {
           sessionStorage.setItem('justLoggedOut', 'true');
           sessionStorage.removeItem('sessionLoggedIn');
+          localStorage.removeItem('token');
           dispatch(headerSlice.actions.clearHeader());
           router.push('/');
           document.cookie = 'userRole=; path=/; max-age=0';
@@ -116,44 +117,44 @@ const Header = () => {
     }
   }, [dispatch, isLoggedIn]);
 
-  useEffect(() => {
-    if (isLoggedIn && !headerName && !isMobile) {
-      if (role === 'ROLE_PERFORMER') {
-        dispatch(toggleModalOn('PERFORMER_REGISTER_PERSONAL_DATA'));
-      } else if (role === 'ROLE_USER') {
-        dispatch(toggleModalOn('REGISTER_PERSONAL_DATA'));
-      } else {
-        return;
-      }
-    } else if (isLoggedIn && !headerName && isMobile) {
-      if (role === 'ROLE_PERFORMER') {
-        setDrawerChildren('PERFORMER_REGISTER_PERSONAL_DATA');
-        setIsDrawerOpen(true);
-      } else if (role === 'ROLE_USER') {
-        setDrawerChildren('REGISTER_PERSONAL_DATA');
-        setIsDrawerOpen(true);
-      } else {
-        return;
-      }
-    }
-  }, [
-    dispatch,
-    headerName,
-    role,
-    isLoggedIn,
-    currentURL,
-    isMobile,
-    setDrawerChildren,
-    setIsDrawerOpen,
-  ]);
+  // useEffect(() => {
+  //   if (isLoggedIn && !headerName && !isMobile) {
+  //     if (role === 'ROLE_PERFORMER') {
+  //       dispatch(toggleModalOn('PERFORMER_REGISTER_PERSONAL_DATA'));
+  //     } else if (role === 'ROLE_USER') {
+  //       dispatch(toggleModalOn('REGISTER_PERSONAL_DATA'));
+  //     } else {
+  //       return;
+  //     }
+  //   } else if (isLoggedIn && !headerName && isMobile) {
+  //     if (role === 'ROLE_PERFORMER') {
+  //       setDrawerChildren('PERFORMER_REGISTER_PERSONAL_DATA');
+  //       setIsDrawerOpen(true);
+  //     } else if (role === 'ROLE_USER') {
+  //       setDrawerChildren('REGISTER_PERSONAL_DATA');
+  //       setIsDrawerOpen(true);
+  //     } else {
+  //       return;
+  //     }
+  //   }
+  // }, [
+  //   dispatch,
+  //   headerName,
+  //   role,
+  //   isLoggedIn,
+  //   currentURL,
+  //   isMobile,
+  //   setDrawerChildren,
+  //   setIsDrawerOpen,
+  // ]);
 
   // refetch basket ids and favs in header if basketToggle changes
-  useEffect(() => {
-    if (refetchBasketToggle === 0) {
-      return;
-    }
-    dispatch(updateHeaderBasketAndFavs());
-  }, [dispatch, refetchBasketToggle]);
+  // useEffect(() => {
+  //   if (refetchBasketToggle === 0) {
+  //     return;
+  //   }
+  //   dispatch(updateHeaderBasketAndFavs());
+  // }, [dispatch, refetchBasketToggle]);
 
   return (
     <>

@@ -32,7 +32,7 @@ export const loginUserThunk = createAsyncThunk(
   'user/login',
   async (body: AuthType.QueryBody) => {
     const { message, header } = await SignService.in(body);
-    localStorage.setItem('token', message);
+    localStorage.setItem('token', message.split('.')[1]);
     header.logged = true;
     return header;
   },

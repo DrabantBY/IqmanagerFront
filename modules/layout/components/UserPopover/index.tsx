@@ -61,6 +61,7 @@ export const UserPopover = memo(({ role, name }: UserPopoverProps) => {
           <li>
             <SignOutBtn
               label="Выйти"
+              role={role}
               className={styles.userPopoverBtn}
               callback={hidePopover}
             />

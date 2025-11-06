@@ -42,6 +42,6 @@ export class SignApiService {
       },
     );
 
-    return (await response.json()) as AuthType.QueryReply;
+    return (await response.json()) as AuthType.User;
   }
 }

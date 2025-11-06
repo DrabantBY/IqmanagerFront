@@ -1,5 +1,6 @@
 import type { PayloadAction } from '@reduxjs/toolkit';
 import type { AuthType } from '@auth/types';
+import type { ROLE_TYPE_ENUM } from '@common/enums';
 
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
@@ -27,10 +28,23 @@ export const loadUserThunk = createAsyncThunk('user/load', async () => {
   return user;
 });
 
-export const logoutUserThunk = createAsyncThunk('user/logout', async () => {
-  await SignService.out();
-  localStorage.removeItem('token');
-});
+export const loginUserThunk = createAsyncThunk(
+  'user/login',
+  async (args: { role: ROLE_TYPE_ENUM; body: AuthType.QueryBody }) => {
+    const { message, ...data } = await SignService.in(args.role, args.body);
+    localStorage.setItem('token', message!);
+    data.logged = true;
+    return data;
+  },
+);
+
+export const logoutUserThunk = createAsyncThunk(
+  'user/logout',
+  async (role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[]) => {
+    await SignService.out(role);
+    localStorage.removeItem('token');
+  },
+);
 
 const userSlice = createSlice({
   name: 'user',
@@ -44,13 +58,11 @@ const userSlice = createSlice({
   },
 
   extraReducers: (builder) => {
-    builder.addCase(loadUserThunk.fulfilled, (_, { payload }) => {
-      return payload;
-    });
+    builder.addCase(loadUserThunk.fulfilled, (_, { payload }) => payload);
 
-    builder.addCase(logoutUserThunk.fulfilled, () => {
-      return initialState;
-    });
+    builder.addCase(loginUserThunk.fulfilled, (_, { payload }) => payload);
+
+    builder.addCase(logoutUserThunk.fulfilled, () => initialState);
   },
 
   selectors: {

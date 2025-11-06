@@ -22,24 +22,14 @@ export const SmsBtn = memo(
     const { showAlertError, showAlertWarning } = useShowAlert();
 
     const onClick = async () => {
-      const response = await AuthService.fetchSmsCode(
-        phone,
-        isPerformer,
-        isReset,
-      );
-
-      if (response.ok) {
+      try {
+        await AuthService.fetchSmsCode(phone, isPerformer, isReset);
         callback();
-        return;
+      } catch (e: unknown) {
+        if (e instanceof Error && e.message === 'Error code: 409')
+          showAlertWarning('Аккаунт с таким номером уже существует');
+        else showAlertError('Произошла ошибка получения SMS-кода.');
       }
-
-      if (response.status === 409) {
-        showAlertWarning('Аккаунт с таким номером уже существует');
-
-        return;
-      }
-
-      showAlertError('Произошла ошибка получения SMS-кода.');
     };
 
     return (

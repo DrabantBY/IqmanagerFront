@@ -1,14 +1,10 @@
 import type { AuthType } from '@auth/types';
 
 import { API } from '@common/const';
-import { ApiService } from '@common/services';
 import { ROLE_TYPE_ENUM } from '@common/enums';
+import { ApiService } from '@common/services';
 
 export class SignApiService {
-  static async logout() {
-    await ApiService.post(API.CLIENT.LOGOUT());
-  }
-
   static async user(role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[]) {
     const response = await ApiService.get(
       role === ROLE_TYPE_ENUM.CUSTOMER
@@ -20,5 +16,32 @@ export class SignApiService {
     );
 
     return (await response.json()) as AuthType.User;
+  }
+
+  static async logout(role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[]) {
+    await ApiService.post(
+      role === ROLE_TYPE_ENUM.CUSTOMER
+        ? API.CLIENT.LOGOUT()
+        : role === ROLE_TYPE_ENUM.PERFORMER
+          ? API.PERFORMER.LOGOUT()
+          : API.ADMIN.LOGOUT(),
+      { credentials: true },
+    );
+  }
+
+  static async login(role: ROLE_TYPE_ENUM, body: AuthType.QueryBody) {
+    const response = await ApiService.post(
+      role === ROLE_TYPE_ENUM.CUSTOMER
+        ? API.CLIENT.LOGIN()
+        : role === ROLE_TYPE_ENUM.PERFORMER
+          ? API.PERFORMER.LOGIN()
+          : API.ADMIN.LOGIN(),
+      {
+        body: JSON.stringify(body),
+        credentials: true,
+      },
+    );
+
+    return (await response.json()) as AuthType.QueryReply;
   }
 }

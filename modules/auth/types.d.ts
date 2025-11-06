@@ -4,7 +4,7 @@ export namespace AuthType {
   type User = {
     name: null | string;
     role: null | ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[];
-    logged: boolean;
+    logged?: boolean;
     agent?: boolean;
     favorites?: number[];
     blockStatus?: boolean;
@@ -18,5 +18,14 @@ export namespace AuthType {
     role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[];
     exp: number;
     iat: number;
+  };
+
+  type QueryBody = {
+    username: string;
+    password: string;
+  };
+
+  type QueryReply = User & {
+    message: string;
   };
 }

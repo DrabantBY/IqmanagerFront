@@ -5,6 +5,8 @@ export const API = {
     BASE: () => `${API.BASE()}${process.env.NEXT_PUBLIC_ADMIN_URL}`,
     DOCS: (key: string) => `${API.ADMIN.BASE()}/api/downloadPdf?key=${key}`,
     USER: () => `${API.ADMIN.BASE()}/api/header`,
+    LOGOUT: () => `${API.ADMIN.BASE()}/api/logout`,
+    LOGIN: () => `${API.ADMIN.BASE()}/api/authenticate`,
 
     TEMPLATES: {
       LIST: () => `${API.ADMIN.BASE()}/api/getTemplates`,
@@ -105,6 +107,8 @@ export const API = {
   PERFORMER: {
     BASE: () => `${API.BASE()}${process.env.NEXT_PUBLIC_PERFORMER_URL}`,
     USER: () => `${API.PERFORMER.BASE()}/api/header`,
+    LOGOUT: () => `${API.PERFORMER.BASE()}/api/logout`,
+    LOGIN: () => `${API.PERFORMER.BASE()}/api/authenticate`,
 
     AUTH: {
       QUERY_CODE: () => `${API.PERFORMER.BASE()}/api/getCode`,
@@ -121,6 +125,7 @@ export const API = {
     BANNERS: () => `${API.CLIENT.BASE()}/api/getAllBanners`,
     USER: () => `${API.CLIENT.BASE()}/api/header`,
     LOGOUT: () => `${API.CLIENT.BASE()}/api/logout`,
+    LOGIN: () => `${API.CLIENT.BASE()}/api/authenticate`,
 
     BITRIX: () =>
       'https://iqmanager.bitrix24.ru/rest/13/y4gpfne9363o6bzz/crm.lead.add',

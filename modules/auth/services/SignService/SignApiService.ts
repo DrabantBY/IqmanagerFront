@@ -1,4 +1,4 @@
-import type { CommonType } from '@common/types';
+import type { AuthType } from '@auth/types';
 
 import { API } from '@common/const';
 import { ApiService } from '@common/services';
@@ -19,6 +19,6 @@ export class SignApiService {
       { credentials: true },
     );
 
-    return (await response.json()) as CommonType.User;
+    return (await response.json()) as AuthType.User;
   }
 }

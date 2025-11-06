@@ -1,4 +1,4 @@
-import type { CommonType } from '@common/types';
+import type { AuthType } from '@auth/types';
 
 export const atobTokenJwt = (tokenPayload: string) => {
   const base64Str = tokenPayload.replace(/[-_]/g, (s) =>
@@ -9,5 +9,5 @@ export const atobTokenJwt = (tokenPayload: string) => {
   console.log(tokenPayload);
   return JSON.parse(
     atob(base64Str.padEnd(size, '=')),
-  ) as CommonType.TokenJwtPayload;
+  ) as AuthType.TokenJwtPayload;
 };

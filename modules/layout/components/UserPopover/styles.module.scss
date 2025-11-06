@@ -27,7 +27,13 @@
     padding-inline: 16px;
     padding-block: 10px;
 
-    &:hover {
+    &:first-child {
+      font-weight: 700;
+      color: var(--clr-white);
+      background-color: var(--clr-blue);
+    }
+
+    &:hover:not(:first-child) {
       color: var(--clr-blue);
     }
   }

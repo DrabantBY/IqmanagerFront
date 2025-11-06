@@ -4,7 +4,6 @@ import {
   PAYMENT_TYPE_ENUM,
   POST_TYPE_ENUM,
   STATUS_TYPE_ENUM,
-  ROLE_TYPE_ENUM,
 } from '@common/enums';
 
 export namespace BreadcrumbsType {
@@ -55,25 +54,6 @@ export namespace CommonType {
     id: number;
     city: string;
     region: number;
-  };
-
-  type User = {
-    name: null | string;
-    role: null | ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[];
-    agent?: boolean;
-    favorites?: number[];
-    blockStatus?: boolean;
-    region?: null | string;
-    country?: null | string;
-    city?: null | string;
-    logged?: boolean;
-  };
-
-  type TokenJwtPayload = {
-    sub: string;
-    role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[];
-    exp: number;
-    iat: number;
   };
 }
 

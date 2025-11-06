@@ -1,12 +1,12 @@
 import type { PayloadAction } from '@reduxjs/toolkit';
-import type { CommonType } from '@common/types';
+import type { AuthType } from '@auth/types';
 
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 import { SignService } from '@auth/services';
-import { atobTokenJwt } from '@common/utils';
+import { atobTokenJwt } from '@auth/utils';
 
-const initialState: CommonType.User = {
+const initialState: AuthType.User = {
   name: null,
   agent: false,
   favorites: [],
@@ -38,7 +38,7 @@ const userSlice = createSlice({
   reducers: {
     upsertUser: (
       state,
-      { payload }: PayloadAction<Partial<CommonType.User>>,
+      { payload }: PayloadAction<Partial<AuthType.User>>,
     ) => ({ ...state, ...payload }),
     resetUser: () => initialState,
   },

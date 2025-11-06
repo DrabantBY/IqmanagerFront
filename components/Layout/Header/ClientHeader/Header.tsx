@@ -81,41 +81,41 @@ const Header = () => {
     [dispatch, router],
   );
 
-  useEffect(() => {
-    const baseUrl =
-      role === 'ROLE_USER'
-        ? `${CLIENT_SERVER_BASE}`
-        : role === 'ROLE_PERFORMER'
-          ? `${PERFORMER_SERVER_BASE}`
-          : `${ADMIN_SERVER_BASE}`;
+  // useEffect(() => {
+  //   const baseUrl =
+  //     role === 'ROLE_USER'
+  //       ? `${CLIENT_SERVER_BASE}`
+  //       : role === 'ROLE_PERFORMER'
+  //         ? `${PERFORMER_SERVER_BASE}`
+  //         : `${ADMIN_SERVER_BASE}`;
+  //
+  //   if (isBlocked) {
+  //     showAlertInfo('Вы заблокированы на этом сайте');
+  //
+  //     handleLogout(baseUrl);
+  //     return;
+  //   }
+  // }, [isBlocked, role, dispatch, handleLogout]);
 
-    if (isBlocked) {
-      showAlertInfo('Вы заблокированы на этом сайте');
+  // useEffect(() => {
+  //   let userRole = localStorage.getItem(USER_ROLE);
+  //   if (userRole) {
+  //     try {
+  //       userRole = JSON.parse(userRole);
+  //     } catch {
+  //       console.log('Error parsing userRole from localStorage');
+  //       userRole = null;
+  //     }
+  //   }
+  //   dispatch(fetchHeaderData(userRole as Role));
+  // }, [dispatch]);
 
-      handleLogout(baseUrl);
-      return;
-    }
-  }, [isBlocked, role, dispatch, handleLogout]);
-
-  useEffect(() => {
-    let userRole = localStorage.getItem(USER_ROLE);
-    if (userRole) {
-      try {
-        userRole = JSON.parse(userRole);
-      } catch {
-        console.log('Error parsing userRole from localStorage');
-        userRole = null;
-      }
-    }
-    dispatch(fetchHeaderData(userRole as Role));
-  }, [dispatch]);
-
-  useEffect(() => {
-    if (!isLoggedIn) {
-      dispatch(setFavoritesIds(getLsFavoritesIds() ?? []));
-      dispatch(setBasketIds(getLSBasketIds() ?? []));
-    }
-  }, [dispatch, isLoggedIn]);
+  // useEffect(() => {
+  //   if (!isLoggedIn) {
+  //     dispatch(setFavoritesIds(getLsFavoritesIds() ?? []));
+  //     dispatch(setBasketIds(getLSBasketIds() ?? []));
+  //   }
+  // }, [dispatch, isLoggedIn]);
 
   // useEffect(() => {
   //   if (isLoggedIn && !headerName && !isMobile) {

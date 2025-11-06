@@ -2,8 +2,8 @@ import type { MouseEvent } from 'react';
 
 import { memo } from 'react';
 
-import { RegisterBtn, OrderBtn } from '@common/ui';
-
+import { OrderBtn } from '@common/ui';
+import { SignUpBtn } from '@auth/components';
 import { AppState, useAppSelector } from 'store/store';
 
 import CloseIcon from 'public/assets/svg/close.svg';
@@ -32,7 +32,7 @@ export const CartAction = memo(({ postId, deletePost }: CartActionProps) => {
           label="заказать"
         />
       ) : (
-        <RegisterBtn className={styles.cartAction} label="заказать" />
+        <SignUpBtn className={styles.cartAction} label="заказать" />
       )}
       <button
         className={styles.cartActionDel}

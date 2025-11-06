@@ -3,7 +3,7 @@ import type { CommonType } from '@common/types';
 
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-import { SignService } from '@common/services';
+import { SignService } from '@auth/services';
 import { atobTokenJwt } from '@common/utils';
 
 const initialState: CommonType.User = {
@@ -23,9 +23,13 @@ export const loadUserThunk = createAsyncThunk('user/load', async () => {
   if (!token) return initialState;
   const { role } = atobTokenJwt(token);
   const user = await SignService.user(role);
-  user.favorites ??= [];
   user.logged = true;
   return user;
+});
+
+export const logoutUserThunk = createAsyncThunk('user/logout', async () => {
+  await SignService.out();
+  localStorage.removeItem('token');
 });
 
 const userSlice = createSlice({
@@ -42,6 +46,10 @@ const userSlice = createSlice({
   extraReducers: (builder) => {
     builder.addCase(loadUserThunk.fulfilled, (_, { payload }) => {
       return payload;
+    });
+
+    builder.addCase(logoutUserThunk.fulfilled, () => {
+      return initialState;
     });
   },
 

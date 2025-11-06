@@ -20,21 +20,18 @@ export const NavAction = () => {
       <li>
         <SearchBtn />
       </li>
-
-      {role === ROLE_TYPE_ENUM.CUSTOMER || role === null ? (
-        <>
-          <li>
-            <FavoritesLink size={favorites.length} />
-          </li>
-
-          <li>
-            <CartLink />
-          </li>
-        </>
+      {role === ROLE_TYPE_ENUM.CUSTOMER ? (
+        <li>
+          <FavoritesLink size={favorites?.length} />
+        </li>
       ) : null}
-
+      {role === ROLE_TYPE_ENUM.CUSTOMER || role === null ? (
+        <li>
+          <CartLink />
+        </li>
+      ) : null}
       <li>
-        <UserPopover />
+        <UserPopover role={role} name={name} />
       </li>
     </ul>
   );

@@ -6,10 +6,10 @@ import Link from 'next/link';
 import HeartIcon from 'public/assets/svg/heart.svg';
 
 type FavoritesLinkProps = {
-  size: number;
+  size?: number;
 };
 
-export const FavoritesLink = memo(({ size }: FavoritesLinkProps) => {
+export const FavoritesLink = memo(({ size = 0 }: FavoritesLinkProps) => {
   return (
     <Link
       className={styles.favoritesLink}

@@ -13,12 +13,12 @@ import styles from './styles.module.scss';
 type SignUpBtnProps = {
   label: string;
   className?: string;
-  popoverTarget?: string;
-  popoverTargetAction?: 'hide' | 'toggle' | 'show';
+  type?: 'LOGIN' | 'REGISTER';
+  callback?: () => void;
 };
 
 export const SignUpBtn = memo(
-  ({ className, label, ...other }: SignUpBtnProps) => {
+  ({ className, label, type = 'REGISTER', callback }: SignUpBtnProps) => {
     const dispatch = useAppDispatch();
 
     const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
@@ -28,18 +28,19 @@ export const SignUpBtn = memo(
     const openForm = (e: MouseEvent<HTMLButtonElement>) => {
       e.preventDefault();
       if (isMobile) {
-        setDrawerChildren('REGISTER');
+        setDrawerChildren(type);
         setIsDrawerOpen(true);
       } else {
-        dispatch(toggleModalOn('REGISTER'));
+        dispatch(toggleModalOn(type));
       }
+
+      if (callback) callback();
     };
 
     return (
       <button
         type="button"
         className={className || styles.signUpBtn}
-        {...other}
         onClick={openForm}
       >
         {label}

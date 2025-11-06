@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useCallback, useRef } from 'react';
 
 import { ROLE_TYPE_ENUM } from '@common/enums';
 
@@ -14,6 +14,12 @@ type UserPopoverProps = {
 };
 
 export const UserPopover = memo(({ role, name }: UserPopoverProps) => {
+  const popoverRef = useRef<HTMLUListElement | null>(null);
+
+  const hidePopover = useCallback(() => {
+    popoverRef.current?.hidePopover();
+  }, []);
+
   return (
     <>
       <button
@@ -24,37 +30,39 @@ export const UserPopover = memo(({ role, name }: UserPopoverProps) => {
         <UserIcon width={28} height={28} />
       </button>
 
-      <ul className={styles.userPopoverList} id="user-popover" popover="auto">
+      <ul
+        ref={popoverRef}
+        className={styles.userPopoverList}
+        id="user-popover"
+        popover="auto"
+      >
         <li>{name ?? 'Гость'}</li>
 
         {role === null ? (
           <>
             <li>
-              <button
+              <SignUpBtn
+                label="Вход"
                 className={styles.userPopoverBtn}
-                popoverTarget="user-popover"
-                popoverTargetAction="hide"
-                type="button"
-              >
-                Вход
-              </button>
+                callback={hidePopover}
+                type="LOGIN"
+              />
             </li>
             <li>
               <SignUpBtn
                 label="Регистрация"
                 className={styles.userPopoverBtn}
-                popoverTarget="user-popover"
-                popoverTargetAction="hide"
+                callback={hidePopover}
+                type="REGISTER"
               />
             </li>
           </>
         ) : (
           <li>
             <SignOutBtn
-              className={styles.userPopoverBtn}
-              popoverTarget="user-popover"
-              popoverTargetAction="hide"
               label="Выйти"
+              className={styles.userPopoverBtn}
+              callback={hidePopover}
             />
           </li>
         )}

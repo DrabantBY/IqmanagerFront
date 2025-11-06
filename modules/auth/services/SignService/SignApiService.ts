@@ -29,7 +29,7 @@ export class SignApiService {
     );
   }
 
-  static async login(role: ROLE_TYPE_ENUM, body: AuthType.QueryBody) {
+  static async login({ role, password, phone }: AuthType.QueryBody) {
     const response = await ApiService.post(
       role === ROLE_TYPE_ENUM.CUSTOMER
         ? API.CLIENT.LOGIN()
@@ -37,11 +37,14 @@ export class SignApiService {
           ? API.PERFORMER.LOGIN()
           : API.ADMIN.LOGIN(),
       {
-        body: JSON.stringify(body),
+        body: JSON.stringify({ username: phone, password }), //TODO fix server request
         credentials: true,
       },
     );
 
-    return (await response.json()) as AuthType.User;
+    return (await response.json()) as {
+      message: string;
+      header: AuthType.User;
+    };
   }
 }

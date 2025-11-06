@@ -11,7 +11,6 @@ export namespace AuthType {
     region?: null | string;
     country?: null | string;
     city?: null | string;
-    message?: string;
   };
 
   type TokenJwtPayload = {
@@ -24,5 +23,7 @@ export namespace AuthType {
   type QueryBody = {
     username: string;
     password: string;
+    phone: string;
+    role: ROLE_TYPE_ENUM;
   };
 }

@@ -2,7 +2,7 @@ import { memo, useCallback, useRef } from 'react';
 
 import { ROLE_TYPE_ENUM } from '@common/enums';
 
-import { SignOutBtn, SignUpBtn } from '@auth/components';
+import { SignInBtn, SignOutBtn, SignUpBtn } from '@auth/components';
 
 import UserIcon from 'public/assets/svg/user.svg';
 
@@ -41,11 +41,10 @@ export const UserPopover = memo(({ role, name }: UserPopoverProps) => {
         {role === null ? (
           <>
             <li>
-              <SignUpBtn
-                label="Вход"
+              <SignInBtn
+                label="Авторизация"
                 className={styles.userPopoverBtn}
                 callback={hidePopover}
-                type="LOGIN"
               />
             </li>
             <li>

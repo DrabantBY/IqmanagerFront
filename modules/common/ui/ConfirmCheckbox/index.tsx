@@ -8,11 +8,12 @@ type ConfirmCheckboxPropsType = {
   children?: ReactNode;
   name: string;
   type?: 'checkbox' | 'radio';
+  value?: string;
 };
 
 export const ConfirmCheckbox = memo(
-  ({ children, name, type = 'checkbox' }: ConfirmCheckboxPropsType) => {
-    const [field, meta] = useField({ name, type });
+  ({ children, name, type = 'checkbox', value }: ConfirmCheckboxPropsType) => {
+    const [field, meta] = useField({ name, type, value });
 
     return (
       <div>

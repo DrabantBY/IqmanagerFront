@@ -12,7 +12,7 @@ export class SignService {
     return SignApiService.user(role);
   }
 
-  static in(role: ROLE_TYPE_ENUM, body: AuthType.QueryBody) {
-    return SignApiService.login(role, body);
+  static in(body: AuthType.QueryBody) {
+    return SignApiService.login(body);
   }
 }

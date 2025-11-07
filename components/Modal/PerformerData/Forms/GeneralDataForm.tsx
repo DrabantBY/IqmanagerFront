@@ -50,7 +50,7 @@ const GeneralDataForm = ({ debug = false }: Props) => {
         regionFieldName="region"
       />
 
-      <ConfirmCheckbox name="policy">
+      <ConfirmCheckbox name="policy" type="checkbox">
         Ознакомлен(а) с&nbsp;
         <Link href="/policy" target="_blank">
           Политикой конфиденциальности

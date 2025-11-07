@@ -61,7 +61,7 @@ export const ApplicationFormik = () => {
             </span>
           </div>
 
-          <ConfirmCheckbox name="policy">
+          <ConfirmCheckbox name="policy" type="checkbox">
             Ознакомлен(а) с{' '}
             <Link href="/policy" target="_blank">
               Политикой конфиденциальности

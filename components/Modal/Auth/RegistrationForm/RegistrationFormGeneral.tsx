@@ -272,7 +272,7 @@ const RegistrationFormGeneral = () => {
                       isPerformer={selectedRole === 'ROLE_PERFORMER'}
                     />
                   )}
-                <ConfirmCheckbox name="policy">
+                <ConfirmCheckbox name="policy" type="checkbox">
                   Ознакомлен(а) с&nbsp;
                   <Link href="/policy" target="_blank">
                     Политикой конфиденциальности
@@ -280,7 +280,7 @@ const RegistrationFormGeneral = () => {
                   &nbsp;и даю согласие на обработку моих персональных данных
                 </ConfirmCheckbox>
                 {isClient ? (
-                  <ConfirmCheckbox name="contract">
+                  <ConfirmCheckbox name="contract" type="checkbox">
                     Принимаю условия&nbsp;
                     <Link href="/contract" target="_blank">
                       Публичного договора-оферты

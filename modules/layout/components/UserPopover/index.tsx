@@ -1,6 +1,10 @@
 import { memo, useCallback, useRef } from 'react';
 
+import Link from 'next/link';
+
 import { ROLE_TYPE_ENUM } from '@common/enums';
+
+import { ROLE_LINK_LIST } from '@layout/const';
 
 import { SignInBtn, SignOutBtn, SignUpBtn } from '@auth/components';
 
@@ -56,14 +60,24 @@ export const UserPopover = memo(({ role, name }: UserPopoverProps) => {
             </li>
           </>
         ) : (
-          <li>
-            <SignOutBtn
-              label="Выйти"
-              role={role}
-              className={styles.userPopoverBtn}
-              callback={hidePopover}
-            />
-          </li>
+          <>
+            {ROLE_LINK_LIST[
+              Array.isArray(role) ? ROLE_TYPE_ENUM.ADMIN : role
+            ].map(({ href, label }) => (
+              <li>
+                <Link href={href}>{label}</Link>
+              </li>
+            ))}
+
+            <li>
+              <SignOutBtn
+                label="Выйти"
+                role={role}
+                className={styles.userPopoverBtn}
+                callback={hidePopover}
+              />
+            </li>
+          </>
         )}
       </ul>
     </>

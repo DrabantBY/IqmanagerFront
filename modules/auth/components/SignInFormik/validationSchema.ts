@@ -13,10 +13,12 @@ export const initialValues: AuthType.QueryBody = {
 
 export const validationSchema = Yup.object().shape({
   username: Yup.string()
-    .matches(/^[a-zа-я]{2,18}$/i, 'имя должно содержать от 2 до 18 букв')
+    .matches(/^[a-zа-я]{2,18}$/i, 'должно содержать от 2 до 18 букв')
     .required('обязательно для заполнения'),
   phone: Yup.string()
-    .matches(/^\+\d{11}$/, 'номер должен содержать знак + и 11 цифр')
+    .matches(/^\+\d{11}$/, 'должен содержать знак + и 11 цифр')
     .required('обязательно для заполнения'),
-  password: Yup.string().required('обязательно для заполнения'),
+  password: Yup.string()
+    .min(4, 'не менее 4 символов')
+    .required('обязательно для заполнения'),
 });

@@ -1,3 +1,5 @@
+import dynamic from 'next/dynamic';
+
 import { ROLE_TYPE_ENUM } from '@common/enums';
 import { selectUserState } from '@common/redux';
 
@@ -11,6 +13,11 @@ import {
 import { useAppSelector } from 'store/store';
 
 import styles from './styles.module.scss';
+
+const NoSsrCartLink = dynamic(
+  () => import('@layout/components/CartLink').then(({ CartLink }) => CartLink),
+  { ssr: false },
+);
 
 export const NavAction = () => {
   const { name, role, favorites, logged } = useAppSelector(selectUserState);
@@ -27,7 +34,7 @@ export const NavAction = () => {
       ) : null}
       {role === ROLE_TYPE_ENUM.CUSTOMER || role === null ? (
         <li>
-          <CartLink />
+          <NoSsrCartLink />
         </li>
       ) : null}
       <li>

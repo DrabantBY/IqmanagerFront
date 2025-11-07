@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { useRouter } from 'next/router';
 
 import { memo } from 'react';
 
@@ -16,13 +16,14 @@ type CartSwitchProps = {
 
 export const CartSwitch = memo(({ postId, callback }: CartSwitchProps) => {
   const { hasCart, insertId, deleteId } = useCartIds(postId, callback);
+  const { push } = useRouter();
 
   return (
     <>
       {hasCart ? (
-        <Link className={styles.postCartAdd} href="/cart">
+        <button className={styles.postCartAdd} onClick={() => push('/cart')}>
           <CartIcon width={20} height={20} /> перейти
-        </Link>
+        </button>
       ) : (
         <button type="button" className={styles.postCartAdd} onClick={insertId}>
           <CartIcon width={20} height={20} /> добавить

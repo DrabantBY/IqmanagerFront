@@ -45,7 +45,7 @@ export const ApplicationFormik = () => {
               placeholder="Телефон"
             />
             <span className={styles.formikError}>
-              <ErrorMessage className={styles.formikError} name="PHONE" />
+              <ErrorMessage name="PHONE" />
             </span>
           </div>
 
@@ -57,7 +57,7 @@ export const ApplicationFormik = () => {
               placeholder="Комментарий"
             />
             <span className={styles.formikError}>
-              <ErrorMessage className={styles.formikError} name="COMMENTS" />
+              <ErrorMessage name="COMMENTS" />
             </span>
           </div>
 

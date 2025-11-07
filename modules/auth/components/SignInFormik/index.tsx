@@ -4,6 +4,8 @@ import { ROLE_TYPE_ENUM } from '@common/enums';
 import { loginUserThunk } from '@common/redux';
 import { ConfirmCheckbox } from '@common/ui';
 
+import { PasswordField } from '@auth/components';
+
 import { initialValues, validationSchema } from './validationSchema';
 import { useAppDispatch } from 'store/store';
 
@@ -44,22 +46,17 @@ export const SignInFormik = () => {
               placeholder="Телефон"
             />
             <span className={styles.formikError}>
-              <ErrorMessage className={styles.formikError} name="phone" />
+              <ErrorMessage name="phone" />
             </span>
           </div>
 
-          <div className={styles.formikField}>
-            <Field
-              type="password"
-              inputMode="string"
-              className={styles.formikInput}
-              name="password"
-              placeholder="Пароль"
-            />
-            <span className={styles.formikError}>
-              <ErrorMessage className={styles.formikError} name="password" />
-            </span>
-          </div>
+          <PasswordField
+            fieldClassName={styles.formikField}
+            name="password"
+            inputMode="text"
+            placeholder="Пароль"
+            errorClassName={styles.formikError}
+          />
 
           <div className={styles.formikRadioField}>
             <ConfirmCheckbox

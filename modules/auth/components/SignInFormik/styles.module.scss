@@ -17,6 +17,7 @@
 }
 
 .formikField:has(input) {
+  position: relative;
   block-size: 52px;
 }
 

@@ -3,6 +3,8 @@ import type { AuthType } from '@auth/types';
 
 import { createSlice } from '@reduxjs/toolkit';
 
+import { loadUserThunk, loginUserThunk, logoutUserThunk } from '@common/redux';
+
 const initialState: AuthType.User = {
   name: null,
   agent: false,
@@ -18,11 +20,19 @@ const initialState: AuthType.User = {
 const userSlice = createSlice({
   name: 'user',
   initialState,
-  reducers: {
-    insertUser: (_, { payload }: PayloadAction<AuthType.User>) => payload,
-    resetUser: () => initialState,
+  reducers: {},
+  extraReducers: ({ addCase }) => {
+    (addCase(
+      loadUserThunk.fulfilled,
+      (_, { payload }: PayloadAction<AuthType.User | undefined>) =>
+        payload ?? initialState,
+    ),
+      addCase(
+        loginUserThunk.fulfilled,
+        (_, { payload }: PayloadAction<AuthType.User | undefined>) => payload,
+      ),
+      addCase(logoutUserThunk.fulfilled, () => initialState));
   },
-
   selectors: {
     selectUserState: (state) => state,
     selectUserRole: ({ role }) => role,
@@ -32,7 +42,7 @@ const userSlice = createSlice({
 });
 
 export const userReducer = userSlice.reducer;
-export const { insertUser, resetUser } = userSlice.actions;
+
 export const {
   selectUserState,
   selectUserRole,

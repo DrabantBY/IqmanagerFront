@@ -3,7 +3,7 @@ import type { ROLE_TYPE_ENUM } from '@common/enums';
 
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { showError, showSuccess, insertUser, resetUser } from '@common/redux';
+import { showError, showSuccess } from '@common/redux';
 
 import { SignService } from '@auth/services';
 import { atobTokenJwt } from '@auth/utils';
@@ -19,7 +19,7 @@ export const loadUserThunk = createAsyncThunk(
       const { role } = atobTokenJwt(token);
       const user = await SignService.user(role);
       user.logged = true;
-      dispatch(insertUser(user));
+      return user;
     } catch {
       dispatch(showError('ошибка загрузки данных пользователя'));
     }
@@ -33,8 +33,8 @@ export const loginUserThunk = createAsyncThunk(
       const { message, header } = await SignService.in(body);
       localStorage.setItem('token', message.split('.')[1]);
       header.logged = true;
-      dispatch(insertUser(header));
       dispatch(showSuccess(`Добро пожаловать, ${header.name}!`));
+      return header;
     } catch {
       dispatch(showError('Ошибка авторизации'));
     }
@@ -47,7 +47,6 @@ export const logoutUserThunk = createAsyncThunk(
     try {
       await SignService.out(role);
       localStorage.removeItem('token');
-      dispatch(resetUser());
     } catch {
       dispatch(showError('Ошибка выхода из приложения'));
     }

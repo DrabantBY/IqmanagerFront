@@ -12,6 +12,10 @@
     overlay 0.2s;
   transition-behavior: allow-discrete;
 
+  &::backdrop {
+    background-color: transparent;
+  }
+
   &[open] {
     transform: translate(-110%, -120%);
 
@@ -31,6 +35,7 @@
   text-align: center;
   text-wrap: balance;
   border-radius: 6px;
+  color: var(--clr-white);
 }
 
 .alertError {
@@ -46,6 +51,5 @@
 }
 
 .alertInfo {
-  color: var(--clr-white);
   background-color: var(--clr-black);
 }

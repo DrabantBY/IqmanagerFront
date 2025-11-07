@@ -16,7 +16,7 @@ export const ConfirmCheckbox = memo(
     const [field, meta] = useField(other);
 
     return (
-      <div>
+      <div className={styles.checkboxField}>
         <label className={styles.checkboxLabel}>
           <input
             className={styles.checkboxInput}

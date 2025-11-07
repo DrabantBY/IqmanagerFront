@@ -6,11 +6,12 @@ import { ROLE_TYPE_ENUM } from '@common/enums';
 
 import { ROLE_LINK_LIST } from '@layout/const';
 
-import { SignInBtn, SignOutBtn, SignUpBtn } from '@auth/components';
+import { LogoutBtn, SignupBtn } from '@auth/components';
 
 import UserIcon from 'public/assets/svg/user.svg';
 
 import styles from './styles.module.scss';
+import { DIALOG_TYPE_ENUM } from '@layout/enums';
 
 type UserPopoverProps = {
   name: string | null;
@@ -45,17 +46,17 @@ export const UserPopover = memo(({ role, name }: UserPopoverProps) => {
         {role === null ? (
           <>
             <li>
-              <SignInBtn
+              <SignupBtn
+                type={DIALOG_TYPE_ENUM.SIGN_IN}
                 label="Авторизация"
                 className={styles.userPopoverBtn}
               />
             </li>
             <li>
-              <SignUpBtn
+              <SignupBtn
                 label="Регистрация"
                 className={styles.userPopoverBtn}
-                callback={hidePopover}
-                type="REGISTER"
+                type={DIALOG_TYPE_ENUM.SIGN_UP}
               />
             </li>
           </>
@@ -64,13 +65,13 @@ export const UserPopover = memo(({ role, name }: UserPopoverProps) => {
             {ROLE_LINK_LIST[
               Array.isArray(role) ? ROLE_TYPE_ENUM.ADMIN : role
             ].map(({ href, label }) => (
-              <li>
+              <li key={label}>
                 <Link href={href}>{label}</Link>
               </li>
             ))}
 
             <li>
-              <SignOutBtn
+              <LogoutBtn
                 label="Выйти"
                 role={role}
                 className={styles.userPopoverBtn}

@@ -4,6 +4,7 @@ export namespace AuthType {
   type User = {
     name: null | string;
     role: null | ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[];
+    phone?: string;
     logged?: boolean;
     agent?: boolean;
     favorites?: number[];
@@ -20,10 +21,18 @@ export namespace AuthType {
     iat: number;
   };
 
-  type QueryBody = {
+  type LoginQueryBody = {
     username: string;
     password: string;
-    phone: string;
+    role: ROLE_TYPE_ENUM;
+  };
+
+  type SignupQueryBody = {
+    name: string;
+    lastName: string;
+    login: string;
+    password: string;
+    code: string;
     role: ROLE_TYPE_ENUM;
   };
 }

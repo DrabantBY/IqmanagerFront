@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { SignUpBtn } from '@auth/components';
+import { SignupBtn } from '@auth/components';
 
 import styles from './styles.module.scss';
 
@@ -23,7 +23,7 @@ export const AboutAction = ({
         <article className={styles.aboutActionShell}>
           <h2 className="aboutPageTitle">{title}</h2>
           {!register ? null : (
-            <SignUpBtn className="aboutPageLink" label={label} />
+            <SignupBtn className="aboutPageLink" label={label} />
           )}
 
           {!link ? null : (

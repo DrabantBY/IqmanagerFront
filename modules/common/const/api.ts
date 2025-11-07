@@ -109,6 +109,7 @@ export const API = {
     USER: () => `${API.PERFORMER.BASE()}/api/header`,
     LOGOUT: () => `${API.PERFORMER.BASE()}/api/logout`,
     LOGIN: () => `${API.PERFORMER.BASE()}/api/authenticate`,
+    SIGNUP: () => `${API.PERFORMER.BASE()}/api/register`,
 
     AUTH: {
       QUERY_CODE: () => `${API.PERFORMER.BASE()}/api/getCode`,
@@ -126,6 +127,7 @@ export const API = {
     USER: () => `${API.CLIENT.BASE()}/api/header`,
     LOGOUT: () => `${API.CLIENT.BASE()}/api/logout`,
     LOGIN: () => `${API.CLIENT.BASE()}/api/authenticate`,
+    SIGNUP: () => `${API.CLIENT.BASE()}/api/register`,
 
     BITRIX: () =>
       'https://iqmanager.bitrix24.ru/rest/13/y4gpfne9363o6bzz/crm.lead.add',

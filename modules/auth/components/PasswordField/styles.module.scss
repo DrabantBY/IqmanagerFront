@@ -7,11 +7,10 @@
   line-height: 1;
   inline-size: 100%;
   block-size: 34px;
-  padding-inline-start: 10px;
-  padding-inline-end: 36px;
+  padding-inline-start: 24px;
+  padding-inline-end: 52px;
   border: 1px solid currentColor;
   border-radius: 20px;
-  corner-shape: squircle;
 
   &[type='password'] {
     letter-spacing: 2px;
@@ -45,7 +44,7 @@
 .passwordBtn {
   position: absolute;
   inset-block-start: 7px;
-  inset-inline-end: 8px;
+  inset-inline-end: 24px;
   display: grid;
   place-items: center;
 

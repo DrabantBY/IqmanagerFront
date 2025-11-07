@@ -1,6 +1,26 @@
+import type { AuthType } from '@auth/types';
+import type { ROLE_TYPE_ENUM } from '@common/enums';
+
 import { AuthApiService } from './AuthApiService';
 
 export class AuthService {
+  static logout(role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[]) {
+    return AuthApiService.logout(role);
+  }
+
+  static user(role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[]) {
+    return AuthApiService.user(role);
+  }
+
+  static login(body: AuthType.LoginQueryBody) {
+    return AuthApiService.login(body);
+  }
+
+  // static async signup(body: AuthType.SignupQueryBody) {
+  //   const data1 = await AuthApiService.signup(body);
+  //   return await AuthApiService.login(data1);
+  // }
+
   static fetchSmsCode(
     phone: string | number,
     isPerformer: boolean,

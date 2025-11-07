@@ -6,7 +6,7 @@ export const atobTokenJwt = (tokenPayload: string) => {
   );
 
   const size = base64Str.length + 4 - (base64Str.length % 4 || 4);
-  console.log(tokenPayload);
+
   return JSON.parse(
     atob(base64Str.padEnd(size, '=')),
   ) as AuthType.TokenJwtPayload;

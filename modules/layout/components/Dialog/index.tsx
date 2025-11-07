@@ -4,7 +4,7 @@ import { selectDialogType, resetDialogState } from '@common/redux';
 
 import { DIALOG_TYPE_ENUM } from '@layout/enums';
 
-import { SignInFormik } from '@auth/components';
+import { LoginFormik, SignupFormik } from '@auth/components';
 
 import { useAppDispatch, useAppSelector } from 'store/store';
 
@@ -26,6 +26,7 @@ export const Dialog = () => {
     <dialog ref={dialogRef} className={styles.dialogShell}>
       <h2 className={styles.dialogTitle}>
         {type === DIALOG_TYPE_ENUM.SIGN_IN ? 'Авторизация' : null}
+        {type === DIALOG_TYPE_ENUM.SIGN_UP ? 'Регистрация' : null}
         <button
           type="button"
           onClick={() => {
@@ -36,7 +37,8 @@ export const Dialog = () => {
           <CloseSvg width={24} height={24} />
         </button>
       </h2>
-      {type === DIALOG_TYPE_ENUM.SIGN_IN ? <SignInFormik /> : null}
+      {type === DIALOG_TYPE_ENUM.SIGN_IN ? <LoginFormik /> : null}
+      {type === DIALOG_TYPE_ENUM.SIGN_UP ? <SignupFormik /> : null}
     </dialog>
   ) : null;
 };

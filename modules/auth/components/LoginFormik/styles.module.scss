@@ -1,0 +1,103 @@
+.formikForm {
+  max-inline-size: 500px;
+  margin-inline: auto;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--clr-blue);
+  background-color: var(--clr-dark);
+  border-radius: 20px;
+  corner-shape: squircle;
+}
+
+.formikTitle {
+  margin-block-end: 24px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.formikField:has(input) {
+  position: relative;
+  block-size: 52px;
+}
+
+.formikRadioField {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.formikError {
+  display: block;
+  inline-size: fit-content;
+  margin-inline-start: auto;
+  margin-inline-end: 12px;
+  line-height: 1;
+  font-size: 12px;
+  color: var(--clr-error);
+}
+
+.formikInput {
+  line-height: 1;
+  inline-size: 100%;
+  block-size: 34px;
+  padding-inline: 24px;
+  border: 1px solid currentColor;
+  border-radius: 20px;
+
+  &:focus {
+    color: var(--clr-violet);
+    caret-color: currentColor;
+    border-color: currentColor;
+  }
+
+  &::placeholder {
+    color: var(--clr-violet) !important;
+  }
+}
+
+.formikControls {
+  margin-block-start: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.formikReset,
+.formikSubmit {
+  display: grid;
+  place-items: center;
+  block-size: 34px;
+  padding-inline: 20px;
+  border-radius: 20px;
+}
+
+.formikReset {
+  border: 1px solid currentColor;
+  margin-inline-start: auto;
+
+  &:hover:not(:disabled) {
+    background-color: var(--clr-violet);
+    border-color: var(--clr-violet);
+  }
+}
+
+.formikSubmit {
+  color: var(--clr-white);
+  background-color: var(--clr-blue);
+
+  &:hover:not(:disabled) {
+    color: var(--clr-white);
+    background-color: var(--clr-violet);
+  }
+
+  &:disabled {
+    color: var(--clr-blue-op);
+    background-color: var(--clr-violet-op);
+  }
+}

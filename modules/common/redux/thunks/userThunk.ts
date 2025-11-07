@@ -3,9 +3,10 @@ import type { ROLE_TYPE_ENUM } from '@common/enums';
 
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
+import { AuthService } from '@auth/services';
+
 import { showError, showSuccess, resetDialogState } from '@common/redux';
 
-import { SignService } from '@auth/services';
 import { atobTokenJwt } from '@auth/utils';
 
 export const loadUserThunk = createAsyncThunk(
@@ -17,7 +18,7 @@ export const loadUserThunk = createAsyncThunk(
 
     try {
       const { role } = atobTokenJwt(token);
-      const user = await SignService.user(role);
+      const user = await AuthService.user(role);
       user.logged = true;
       return user;
     } catch {
@@ -28,10 +29,10 @@ export const loadUserThunk = createAsyncThunk(
 
 export const loginUserThunk = createAsyncThunk(
   'user/login',
-  async (body: AuthType.QueryBody, { dispatch }) => {
+  async (body: AuthType.LoginQueryBody, { dispatch }) => {
     try {
-      const { message, header } = await SignService.in(body);
-      localStorage.setItem('token', message.split('.')[1]);
+      const { token, header } = await AuthService.login(body);
+      localStorage.setItem('token', token.split('.')[1]);
       header.logged = true;
       dispatch(showSuccess(`Добро пожаловать, ${header.name}!`));
       dispatch(resetDialogState());
@@ -46,7 +47,7 @@ export const logoutUserThunk = createAsyncThunk(
   'user/logout',
   async (role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[], { dispatch }) => {
     try {
-      await SignService.out(role);
+      await AuthService.logout(role);
       localStorage.removeItem('token');
     } catch {
       dispatch(showError('Ошибка выхода из приложения'));

@@ -21,16 +21,11 @@
   block-size: 52px;
 }
 
-.formikField:has(textarea) {
-  min-block-size: 70px;
-}
-
 .formikRadioField {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 32px;
 }
 
 .formikError {
@@ -47,10 +42,9 @@
   line-height: 1;
   inline-size: 100%;
   block-size: 34px;
-  padding-inline-start: 10px;
+  padding-inline: 24px;
   border: 1px solid currentColor;
   border-radius: 20px;
-  corner-shape: squircle;
 
   &:focus {
     color: var(--clr-violet);
@@ -63,21 +57,11 @@
   }
 }
 
-textarea.formikInput {
-  block-size: initial;
-  min-block-size: 50px;
-  padding-block: 10px;
-  padding-inline: 10px;
-  resize: none;
-  field-sizing: content;
-  corner-shape: squircle;
-}
-
 .formikControls {
+  margin-block-start: 20px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  margin-block-start: 20px;
   gap: 12px;
   font-size: 16px;
   line-height: 1;

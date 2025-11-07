@@ -8,15 +8,15 @@ import { logoutUserThunk } from '@common/redux';
 
 import { useAppDispatch } from 'store/store';
 
-type SignOutBtnProps = {
+type LogoutBtnProps = {
   label: string;
   role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[];
   className?: string;
   callback?: () => void;
 };
 
-export const SignOutBtn = memo(
-  ({ label, className, callback, role }: SignOutBtnProps) => {
+export const LogoutBtn = memo(
+  ({ label, className, callback, role }: LogoutBtnProps) => {
     const dispatch = useAppDispatch();
     const { push } = useRouter();
 

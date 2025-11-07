@@ -1,7 +1,7 @@
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 
 import { ROLE_TYPE_ENUM } from '@common/enums';
-import { loginUserThunk } from '@common/redux';
+
 import { ConfirmCheckbox } from '@common/ui';
 
 import { PasswordField } from '@auth/components';
@@ -10,53 +10,83 @@ import { initialValues, validationSchema } from './validationSchema';
 import { useAppDispatch } from 'store/store';
 
 import styles from './styles.module.scss';
+import Link from 'next/link';
+import { Activity } from 'react';
 
-export const SignInFormik = () => {
+export const SignupFormik = () => {
   const dispatch = useAppDispatch();
 
   return (
     <Formik
       initialValues={initialValues}
       validationSchema={validationSchema}
-      onSubmit={(value) => dispatch(loginUserThunk(value))}
+      onSubmit={(value) => console.log(value)}
       onReset={() => initialValues}
     >
-      {({ isValid, dirty }) => (
+      {({ values, isValid, dirty }) => (
         <Form className={styles.formikForm}>
           <div className={styles.formikField}>
             <Field
-              type="text"
+              type="string"
               inputMode="text"
               className={styles.formikInput}
-              name="username"
+              name="name"
               placeholder="Имя"
             />
-
             <span className={styles.formikError}>
-              <ErrorMessage name="username" />
+              <ErrorMessage name="name" />
             </span>
           </div>
-
+          <div className={styles.formikField}>
+            <Field
+              type="string"
+              inputMode="text"
+              className={styles.formikInput}
+              name="lastName"
+              placeholder="Фамилия"
+            />
+            <span className={styles.formikError}>
+              <ErrorMessage name="lastName" />
+            </span>
+          </div>
           <div className={styles.formikField}>
             <Field
               type="string"
               inputMode="numeric"
               className={styles.formikInput}
-              name="phone"
+              name="login"
               placeholder="Телефон"
             />
             <span className={styles.formikError}>
-              <ErrorMessage name="phone" />
+              <ErrorMessage name="login" />
             </span>
           </div>
-
           <PasswordField
             fieldClassName={styles.formikField}
             name="password"
             inputMode="text"
-            placeholder="Пароль"
+            placeholder="Придумайте пароль"
             errorClassName={styles.formikError}
           />
+          <PasswordField
+            fieldClassName={styles.formikField}
+            name="confirm"
+            inputMode="text"
+            placeholder="Повторите пароль"
+            errorClassName={styles.formikError}
+          />
+          <div className={styles.formikField}>
+            <Field
+              type="string"
+              inputMode="text"
+              className={styles.formikInput}
+              name="code"
+              placeholder="Код sms"
+            />
+            <span className={styles.formikError}>
+              <ErrorMessage name="code" />
+            </span>
+          </div>
 
           <div className={styles.formikRadioField}>
             <ConfirmCheckbox
@@ -66,6 +96,7 @@ export const SignInFormik = () => {
             >
               Заказчик
             </ConfirmCheckbox>
+
             <ConfirmCheckbox
               name="role"
               type="radio"
@@ -73,14 +104,28 @@ export const SignInFormik = () => {
             >
               Исполнитель
             </ConfirmCheckbox>
-            <ConfirmCheckbox
-              name="role"
-              type="radio"
-              value={ROLE_TYPE_ENUM.ADMIN}
-            >
-              Модератор
-            </ConfirmCheckbox>
           </div>
+
+          <ConfirmCheckbox name="policy" type="checkbox">
+            Принимаю{' '}
+            <Link href="/policy" target="_blank">
+              Политику конфиденциальности
+            </Link>{' '}
+            и даю согласие на обработку моих персональных данных
+          </ConfirmCheckbox>
+
+          <Activity
+            mode={
+              values.role === ROLE_TYPE_ENUM.CUSTOMER ? 'visible' : 'hidden'
+            }
+          >
+            <ConfirmCheckbox name="contract" type="checkbox">
+              Принимаю условия{' '}
+              <Link href="/contract" target="_blank">
+                Публичного договора-оферты
+              </Link>
+            </ConfirmCheckbox>
+          </Activity>
 
           <div className={styles.formikControls}>
             <button className={styles.formikReset} type="reset">

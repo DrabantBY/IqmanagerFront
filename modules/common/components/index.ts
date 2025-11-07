@@ -1,6 +1,5 @@
 export * from './Breadcrumbs';
 export * from './MobileMenu';
-export * from './Alert';
 export * from './InputRange';
 export * from './InputField';
 export * from './Calendar';

@@ -3,7 +3,7 @@ import type { ROLE_TYPE_ENUM } from '@common/enums';
 
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { showError, showSuccess } from '@common/redux';
+import { showError, showSuccess, resetDialogState } from '@common/redux';
 
 import { SignService } from '@auth/services';
 import { atobTokenJwt } from '@auth/utils';
@@ -34,6 +34,7 @@ export const loginUserThunk = createAsyncThunk(
       localStorage.setItem('token', message.split('.')[1]);
       header.logged = true;
       dispatch(showSuccess(`Добро пожаловать, ${header.name}!`));
+      dispatch(resetDialogState());
       return header;
     } catch {
       dispatch(showError('Ошибка авторизации'));

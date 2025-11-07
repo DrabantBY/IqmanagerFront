@@ -8,3 +8,5 @@ export * from './CartLink';
 export * from './FavoritesLink';
 export * from './SearchBtn';
 export * from './UserPopover';
+export * from './Alert';
+export * from './Dialog';

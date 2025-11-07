@@ -1,7 +1,10 @@
 import { memo } from 'react';
 
-import { DialogModalShell } from '@common/ui';
-import { SignInFormik } from '@auth/components';
+import { upsertDialogState } from '@common/redux';
+
+import { useAppDispatch } from 'store/store';
+
+import { DIALOG_TYPE_ENUM } from '@layout/enums';
 
 import styles from './styles.module.scss';
 
@@ -11,20 +14,15 @@ type SignInBtnProps = {
 };
 
 export const SignInBtn = memo(({ className, label }: SignInBtnProps) => {
+  const dispatch = useAppDispatch();
+
   return (
-    <DialogModalShell
-      title="Авторизация"
-      openButton={(openDialog) => (
-        <button
-          type="button"
-          className={className || styles.signUpBtn}
-          onClick={openDialog}
-        >
-          {label}
-        </button>
-      )}
+    <button
+      type="button"
+      className={className || styles.signUpBtn}
+      onClick={() => dispatch(upsertDialogState(DIALOG_TYPE_ENUM.SIGN_IN))}
     >
-      {() => <SignInFormik />}
-    </DialogModalShell>
+      {label}
+    </button>
   );
 });

@@ -11,7 +11,7 @@ import { Provider } from 'react-redux';
 const DynamicModal = dynamic(() => import('../components/Modal/Modal'));
 
 import { ScreenSizeProvider, LoadingStateProvider } from '@common/providers';
-import { Alert } from '@common/components';
+import { Alert, Dialog } from '@layout/components';
 import { Loader } from '@common/ui';
 import { loadUserThunk } from '@common/redux';
 
@@ -101,6 +101,7 @@ const App = ({ Component, ...rest }: AppProps) => {
             </Head>
 
             <ErrorBoundary FallbackComponent={<ErrorFallback />}>
+              <Dialog />
               <Alert />
               <Loader />
               <DynamicModal />

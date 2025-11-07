@@ -5,7 +5,7 @@ import { modalContentType, toggleModalOff } from '../../store/Modal/modalSlice';
 import { Dialog, Transition } from '@headlessui/react';
 import LanguageSelection from './LanguageAndLocation/LanguageSelection';
 import ModalSuccess from './Components/ModalSuccess';
-// import NewOrderModal from './OrderModal/OrderModal';
+
 import LocationSelectionForm from './LanguageAndLocation/LocationSelectionModal';
 import SearchForm from './Search/SearchForm';
 import ProceedRegistrationForm from './Auth/ProceedRegistrationForm/ProceedRegistrationForm';
@@ -17,7 +17,6 @@ import ProceedPerformerRegistrationForm from './Auth/ProceedRegistrationForm/Pro
 import FeedbackForm from './PerformerData/Forms/FeedbackForm';
 import CloseIcon from 'public/assets/svg/close.svg';
 import PerformerResetPassword from './Auth/ResetPassword/PerformerResetPassword/PerformerResetPassword';
-import LoginFormGeneral from './Auth/LoginForm/LoginFormGeneral';
 import RegistrationFormGeneral from './Auth/RegistrationForm/RegistrationFormGeneral';
 import PerformerOrderInfo from './PerformerOrderInfo/ui/PerformerOrderInfo';
 import AdminOrderModal from './OrderModal/AdminOrderModal';
@@ -65,8 +64,7 @@ const Modal = () => {
     switch (content) {
       case 'REGISTER_PERSONAL_DATA':
         return <ProceedRegistrationForm />;
-      case 'LOGIN':
-        return <LoginFormGeneral />;
+
       case 'REGISTER':
         return <RegistrationFormGeneral />;
       case 'PERFORMER_REGISTER_PERSONAL_DATA':

@@ -1,11 +1,7 @@
 import type { PayloadAction } from '@reduxjs/toolkit';
 import type { AuthType } from '@auth/types';
-import type { ROLE_TYPE_ENUM } from '@common/enums';
 
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-
-import { SignService } from '@auth/services';
-import { atobTokenJwt } from '@auth/utils';
+import { createSlice } from '@reduxjs/toolkit';
 
 const initialState: AuthType.User = {
   name: null,
@@ -19,50 +15,12 @@ const initialState: AuthType.User = {
   logged: false,
 };
 
-export const loadUserThunk = createAsyncThunk('user/load', async () => {
-  const token = localStorage.getItem('token');
-  if (!token) return initialState;
-  const { role } = atobTokenJwt(token);
-  const user = await SignService.user(role);
-  user.logged = true;
-  return user;
-});
-
-export const loginUserThunk = createAsyncThunk(
-  'user/login',
-  async (body: AuthType.QueryBody) => {
-    const { message, header } = await SignService.in(body);
-    localStorage.setItem('token', message.split('.')[1]);
-    header.logged = true;
-    return header;
-  },
-);
-
-export const logoutUserThunk = createAsyncThunk(
-  'user/logout',
-  async (role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[]) => {
-    await SignService.out(role);
-    localStorage.removeItem('token');
-  },
-);
-
 const userSlice = createSlice({
   name: 'user',
   initialState,
   reducers: {
-    upsertUser: (
-      state,
-      { payload }: PayloadAction<Partial<AuthType.User>>,
-    ) => ({ ...state, ...payload }),
+    insertUser: (_, { payload }: PayloadAction<AuthType.User>) => payload,
     resetUser: () => initialState,
-  },
-
-  extraReducers: (builder) => {
-    builder.addCase(loadUserThunk.fulfilled, (_, { payload }) => payload);
-
-    builder.addCase(loginUserThunk.fulfilled, (_, { payload }) => payload);
-
-    builder.addCase(logoutUserThunk.fulfilled, () => initialState);
   },
 
   selectors: {
@@ -74,7 +32,7 @@ const userSlice = createSlice({
 });
 
 export const userReducer = userSlice.reducer;
-export const { upsertUser, resetUser } = userSlice.actions;
+export const { insertUser, resetUser } = userSlice.actions;
 export const {
   selectUserState,
   selectUserRole,

@@ -14,10 +14,11 @@ import ListItemButton from '@mui/material/ListItemButton';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
 
-import { AppState } from 'store/store';
 import { CmsSectionsEnum } from 'store/CMS/cmsSectionsEnum';
 
 import { transformToPermissions } from '@admin/utils';
+
+import { selectUserRole } from '@common/redux';
 
 const LazyPostPage = dynamic(
   () =>
@@ -120,7 +121,7 @@ const Sections = {
 };
 
 export const CmsWrapper = () => {
-  const role = useSelector((state: AppState) => state.header.data.role);
+  const role = useSelector(selectUserRole);
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
 

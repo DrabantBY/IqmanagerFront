@@ -1,17 +1,13 @@
 import type { CmsSectionsEnum } from 'store/CMS/cmsSectionsEnum';
 
+import { ROLE_TYPE_ENUM } from '@common/enums';
+
 import { ADMIN_PERMISSIONS } from '@admin/const';
 
 export const transformToPermissions = (
-  roles: string[] | string | null,
+  arr: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[] | null,
 ): CmsSectionsEnum[] => {
-  if (!roles || roles.length === 0) {
-    return [];
-  }
-
-  if (!Array.isArray(roles)) {
-    return ADMIN_PERMISSIONS[roles] ?? [];
-  }
-
-  return [...new Set(roles.flatMap((role) => ADMIN_PERMISSIONS[role]))];
+  return !Array.isArray(arr) || arr.length === 0
+    ? []
+    : [...new Set(arr.flatMap((item) => ADMIN_PERMISSIONS[item]))];
 };

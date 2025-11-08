@@ -38,6 +38,7 @@ export class AuthApiService {
           : API.ADMIN.LOGIN(),
       {
         body: JSON.stringify(body),
+        credentials: true,
       },
     );
 
@@ -54,6 +55,7 @@ export class AuthApiService {
         : API.PERFORMER.SIGNUP(),
       {
         body: JSON.stringify(body),
+        credentials: true,
       },
     );
 

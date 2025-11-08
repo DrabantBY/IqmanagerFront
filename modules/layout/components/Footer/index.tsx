@@ -20,7 +20,7 @@ const SOCIAL_LINKS = [
   },
   {
     svg: <VkIcon />,
-    href: 'https://vk.com/iq_manager_org?from=groups',
+    href: 'https://vk.com/iq_manager_org',
   },
   {
     svg: <OkIcon />,

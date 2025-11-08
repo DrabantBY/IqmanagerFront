@@ -1,6 +1,8 @@
 import Document, { Html, Head, Main, NextScript } from 'next/document';
 import Script from 'next/script';
 
+import { ORGANISATION_JSON_LD } from 'public/scripts/jsonLd';
+
 class MyDocument extends Document {
   static async getInitialProps(ctx) {
     const initialProps = await Document.getInitialProps(ctx);
@@ -38,6 +40,12 @@ class MyDocument extends Document {
           <Script
             strategy="afterInteractive"
             src="https://gettotop.ru/analytics/track_utm.js"
+          />
+          <Script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: ORGANISATION_JSON_LD,
+            }}
           />
         </body>
       </Html>

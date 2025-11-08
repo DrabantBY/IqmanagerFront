@@ -1,17 +1,20 @@
 import type { AppProps } from 'next/app';
-import type { ReactNode, JSX } from 'react';
 
-import dynamic from 'next/dynamic';
+import { ReactNode, JSX, useInsertionEffect } from 'react';
+
 import Head from 'next/head';
+import dynamic from 'next/dynamic';
 
 import { useRouter } from 'next/router';
-import { useEffect, Component } from 'react';
+import { Component } from 'react';
 import { Provider } from 'react-redux';
 
 const DynamicModal = dynamic(() => import('../components/Modal/Modal'));
 
 import { ScreenSizeProvider, LoadingStateProvider } from '@common/providers';
-import { Alert, Dialog } from '@layout/components';
+
+import { Alert, Dialog, Footer, Header } from '@layout/components';
+
 import { Loader } from '@common/ui';
 import { loadUserThunk } from '@common/redux';
 
@@ -22,9 +25,6 @@ import { wrapper } from 'store/store';
 import ErrorContainer from 'components/UI/Errors/ErrorContainer';
 import CookieBanner from 'components/CookieBanner/CookieBanner';
 
-import { ClientLayout } from 'components/Layout/ClientLayout';
-import { AdminLayout } from 'components/Layout/AdminLayout';
-
 import 'styles/global.css';
 import 'tailwindcss/tailwind.css';
 
@@ -33,15 +33,8 @@ const App = ({ Component, ...rest }: AppProps) => {
   const { asPath } = useRouter();
   const isCMSPage = asPath.includes('/cmspage');
 
-  useEffect(() => {
+  useInsertionEffect(() => {
     store.dispatch(loadUserThunk());
-
-    if (sessionStorage.getItem('redirectAfterLogin')) {
-      sessionStorage.removeItem('redirectAfterLogin');
-    }
-    if (sessionStorage.getItem('justLoggedOut')) {
-      sessionStorage.removeItem('justLoggedOut');
-    }
   }, []);
 
   return (
@@ -107,16 +100,20 @@ const App = ({ Component, ...rest }: AppProps) => {
               <DynamicModal />
 
               {isCMSPage ? (
-                <AdminLayout>
+                <>
                   <Component {...props.pageProps} />
-                  <CookieBanner />
-                </AdminLayout>
+                </>
               ) : (
-                <ClientLayout>
-                  <Component {...props.pageProps} />
-                  <CookieBanner />
-                </ClientLayout>
+                <>
+                  <Header />
+                  <main>
+                    <Component {...props.pageProps} />
+                  </main>
+                  <Footer />
+                </>
               )}
+
+              <CookieBanner />
             </ErrorBoundary>
           </LoadingStateProvider>
         </ScreenSizeProvider>

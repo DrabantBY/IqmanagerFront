@@ -12,7 +12,6 @@ import { postsSlice } from './Posts/postsSlice';
 import { selectedEventSlice } from './SelectedEvent/selectedEventSlice';
 
 import { modalSlice } from './Modal/modalSlice';
-import { sidebarSlice } from './SidebarStore/sidebarSlice';
 
 import { geolocationSlice } from './Geolocation/geolocationSlice';
 import { cmsSlice } from './CMS/cmsSlice';
@@ -53,7 +52,6 @@ export const makeStore = () =>
       [headerSlice.name]: headerSlice.reducer,
       [modalSlice.name]: modalSlice.reducer,
       [geolocationSlice.name]: geolocationSlice.reducer,
-      [sidebarSlice.name]: sidebarSlice.reducer,
       [avatarDrawerSlice.name]: avatarDrawerSlice.reducer,
       [newPostSlice.name]: newPostSlice.reducer,
       [extraPostSlice.name]: extraPostSlice.reducer,

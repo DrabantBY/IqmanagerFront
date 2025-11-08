@@ -29,28 +29,13 @@ const Office = ({ isCalendar }: OfficeProps) => {
     : 'Личный кабинет клиента IQManager';
 
   useEffect(() => {
-    if (isLoggedIn) {
-      sessionStorage.setItem('sessionLoggedIn', 'true');
-    }
-
     if (isCalendar && !isLoggedIn) {
-      const justLoggedOut = sessionStorage.getItem('justLoggedOut');
-      const sessionLoggedIn = sessionStorage.getItem('sessionLoggedIn');
-
-      if (justLoggedOut !== 'true' && sessionLoggedIn !== 'true') {
-        if (isMobile) {
-          dispatch(toggleModalOff());
-          setDrawerChildren('LOGIN');
-          setIsDrawerOpen(true);
-        } else {
-          dispatch(toggleModalOn('LOGIN'));
-        }
-        sessionStorage.setItem(
-          'redirectAfterLogin',
-          '/office?section=calendar',
-        );
+      if (isMobile) {
+        dispatch(toggleModalOff());
+        setDrawerChildren('LOGIN');
+        setIsDrawerOpen(true);
       } else {
-        sessionStorage.removeItem('justLoggedOut');
+        dispatch(toggleModalOn('LOGIN'));
       }
     }
   }, [

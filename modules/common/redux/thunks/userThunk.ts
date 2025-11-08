@@ -1,12 +1,11 @@
-import type { AuthType } from '@auth/types';
 import type { ROLE_TYPE_ENUM } from '@common/enums';
+import type { AuthType } from '@auth/types';
 
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { AuthService } from '@auth/services';
-
 import { showError, showSuccess, resetDialogState } from '@common/redux';
 
+import { AuthService } from '@auth/services';
 import { atobTokenJwt } from '@auth/utils';
 
 export const loadUserThunk = createAsyncThunk(
@@ -22,7 +21,27 @@ export const loadUserThunk = createAsyncThunk(
       user.logged = true;
       return user;
     } catch {
-      dispatch(showError('ошибка загрузки данных пользователя'));
+      dispatch(showError('Ошибка загрузки данных пользователя'));
+    }
+  },
+);
+
+export const signupUserThunk = createAsyncThunk(
+  'user/signup',
+  async (body: AuthType.SignupQueryBody, { dispatch }) => {
+    try {
+      const { token, header } = await AuthService.signup(body);
+      localStorage.setItem('token', token.split('.')[1]);
+      header.logged = true;
+      dispatch(
+        showSuccess(
+          `Добро пожаловать, ${header.name}! Вы успешно прошли регистрацию!`,
+        ),
+      );
+      dispatch(resetDialogState());
+      return header;
+    } catch {
+      dispatch(showError('Ошибка регистрации'));
     }
   },
 );

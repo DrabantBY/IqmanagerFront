@@ -38,7 +38,6 @@ export class AuthApiService {
           : API.ADMIN.LOGIN(),
       {
         body: JSON.stringify(body),
-        credentials: true,
       },
     );
 
@@ -52,15 +51,13 @@ export class AuthApiService {
     const response = await ApiService.post(
       role === ROLE_TYPE_ENUM.CUSTOMER
         ? API.CLIENT.SIGNUP()
-        : role === ROLE_TYPE_ENUM.PERFORMER
-          ? API.PERFORMER.SIGNUP()
-          : '',
+        : API.PERFORMER.SIGNUP(),
       {
         body: JSON.stringify(body),
       },
     );
 
-    return (await response.json()) as unknown;
+    return (await response.json()) as AuthType.SignupQueryReply;
   }
 
   static async querySmsCode(phone: string | number, isPerformer: boolean) {

@@ -16,10 +16,14 @@ export class AuthService {
     return AuthApiService.login(body);
   }
 
-  // static async signup(body: AuthType.SignupQueryBody) {
-  //   const data1 = await AuthApiService.signup(body);
-  //   return await AuthApiService.login(data1);
-  // }
+  static async signup(body: AuthType.SignupQueryBody) {
+    const { phone, role } = await AuthApiService.signup(body);
+    return await AuthApiService.login({
+      username: phone,
+      password: body.password,
+      role,
+    });
+  }
 
   static fetchSmsCode(
     phone: string | number,

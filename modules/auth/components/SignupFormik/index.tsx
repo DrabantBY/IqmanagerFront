@@ -16,6 +16,7 @@ import { initialValues, validationSchema } from './validationSchema';
 import { useAppDispatch } from 'store/store';
 
 import styles from './styles.module.scss';
+import { signupUserThunk } from '@common/redux';
 
 export const SignupFormik = () => {
   const dispatch = useAppDispatch();
@@ -24,7 +25,11 @@ export const SignupFormik = () => {
     <Formik
       initialValues={initialValues}
       validationSchema={validationSchema}
-      onSubmit={(value) => console.log(value)}
+      onSubmit={({ name, lastName, login, password, code, role }) =>
+        dispatch(
+          signupUserThunk({ name, lastName, login, password, code, role }),
+        )
+      }
       onReset={() => initialValues}
     >
       {({ values, isValid, dirty }) => (

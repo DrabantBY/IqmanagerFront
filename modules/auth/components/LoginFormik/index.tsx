@@ -1,10 +1,12 @@
-import { Formik, Form, Field, ErrorMessage } from 'formik';
+import { ErrorMessage, Field, Form, Formik } from 'formik';
+
+import { DIALOG_TYPE_ENUM } from '@layout/enums';
 
 import { ROLE_TYPE_ENUM } from '@common/enums';
 import { loginUserThunk } from '@common/redux';
 import { ConfirmCheckbox } from '@common/ui';
 
-import { PasswordField } from '@auth/components';
+import { PasswordField, SignupBtn } from '@auth/components';
 
 import { initialValues, validationSchema } from './validationSchema';
 import { useAppDispatch } from 'store/store';
@@ -79,6 +81,14 @@ export const LoginFormik = () => {
             >
               отправить
             </button>
+          </div>
+
+          <div>
+            <SignupBtn
+              className={styles.formikSignup}
+              label="Если нет аккаунта"
+              type={DIALOG_TYPE_ENUM.SIGN_UP}
+            />
           </div>
         </Form>
       )}

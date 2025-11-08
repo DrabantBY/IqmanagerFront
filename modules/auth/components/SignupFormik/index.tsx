@@ -1,17 +1,21 @@
+import Link from 'next/link';
+
+import { Activity } from 'react';
+
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 
 import { ROLE_TYPE_ENUM } from '@common/enums';
-
 import { ConfirmCheckbox } from '@common/ui';
 
-import { PasswordField } from '@auth/components';
+import { DIALOG_TYPE_ENUM } from '@layout/enums';
+
+import { PasswordField, SignupBtn } from '@auth/components';
 
 import { initialValues, validationSchema } from './validationSchema';
+
 import { useAppDispatch } from 'store/store';
 
 import styles from './styles.module.scss';
-import Link from 'next/link';
-import { Activity } from 'react';
 
 export const SignupFormik = () => {
   const dispatch = useAppDispatch();
@@ -138,6 +142,14 @@ export const SignupFormik = () => {
             >
               отправить
             </button>
+          </div>
+
+          <div>
+            <SignupBtn
+              className={styles.formikLogin}
+              label="Уже есть аккаунт"
+              type={DIALOG_TYPE_ENUM.SIGN_IN}
+            />
           </div>
         </Form>
       )}

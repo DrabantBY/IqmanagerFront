@@ -22,7 +22,10 @@ export const SignupBtn = memo(
       <button
         type="button"
         className={className || styles.signupBtn}
-        onClick={() => dispatch(upsertDialogState(type))}
+        onClick={(e) => {
+          e.preventDefault();
+          dispatch(upsertDialogState(type));
+        }}
       >
         {label}
       </button>

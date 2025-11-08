@@ -100,3 +100,14 @@
     background-color: var(--clr-violet-op);
   }
 }
+
+.formikLogin {
+  display: block;
+  font-weight: 600;
+  color: var(--clr-violet);
+
+  &:hover {
+    color: var(--clr-blue);
+    text-decoration: underline;
+  }
+}

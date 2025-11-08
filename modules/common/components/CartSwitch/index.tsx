@@ -21,7 +21,13 @@ export const CartSwitch = memo(({ postId, callback }: CartSwitchProps) => {
   return (
     <>
       {hasCart ? (
-        <button className={styles.postCartAdd} onClick={() => push('/cart')}>
+        <button
+          className={styles.postCartAdd}
+          onClick={(e) => {
+            e.preventDefault();
+            push('/cart');
+          }}
+        >
           <CartIcon width={20} height={20} /> перейти
         </button>
       ) : (

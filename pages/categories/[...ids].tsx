@@ -77,8 +77,6 @@ const SubcategoriesPage = ({
 
       <section>
         <div className="__container">
-          <h1 className="pageTitle">{currentCategory.categoryNames}</h1>
-
           {currentCategory.id === 1675 ? (
             <BannerSwiper>
               <SantaClausBanner />
@@ -103,6 +101,8 @@ const SubcategoriesPage = ({
       </section>
 
       <section>
+        <h1 className="pageTitle">{currentCategory.categoryNames}</h1>
+
         <div className={`${styles.categoryShell} __container`}>
           <Aside title="Все категории">
             <CategoryList list={list} activeId={activeId} hasPopular />
@@ -113,12 +113,7 @@ const SubcategoriesPage = ({
               <Breadcrumbs links={breadcrumbs.links} mobile={isMobile} />
             </div>
 
-            <CategoriesMenu
-              menu={subCategories}
-              title={breadcrumbs.title}
-              path={breadcrumbs.path}
-              mobile={isMobile}
-            />
+            <CategoriesMenu menu={subCategories} path={breadcrumbs.path} />
           </div>
         </div>
       </section>

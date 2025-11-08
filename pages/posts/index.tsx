@@ -99,8 +99,6 @@ const PostsPage = ({
 
       <section>
         <div className="__container">
-          <h1 className="pageTitle">{currentCategory.categoryNames}</h1>
-
           {currentCategory.id === 107242 ? (
             <BannerSwiper>
               <SantaClausBanner />
@@ -125,57 +123,57 @@ const PostsPage = ({
       </section>
 
       <section>
-        <div className={`${styles.postsShell} __container`}>
-          <h2 className={styles.postsMobileTitle}>
-            {breadcrumbs.links.at(-1)?.label}
-          </h2>
+        <div className="__container">
+          <h1 className="pageTitle">{currentCategory.categoryNames}</h1>
 
-          {isMobile ? null : (
-            <Aside title="Фильтры">
-              <SearchPost initialValues={query as PostsType.QueryParams} />
+          <div className={styles.postsShell}>
+            {isMobile ? null : (
+              <Aside title="Фильтры">
+                <SearchPost initialValues={query as PostsType.QueryParams} />
 
-              <CategoryList
-                list={subCategories}
-                activeId={currentCategory.id}
-                title={parentCategory.categoryNames}
-                size={5}
-                path={breadcrumbs.path}
-              />
-              <PostsFilter initialValues={query as PostsType.QueryParams} />
-            </Aside>
-          )}
-
-          <div className={styles.postsBody}>
-            <div className={styles.postsHeader}>
-              {isMobile ? (
-                <PostsFilterMobile
-                  initialValues={query as PostsType.QueryParams}
+                <CategoryList
+                  list={subCategories}
+                  activeId={currentCategory.id}
+                  title={parentCategory.categoryNames}
+                  size={5}
+                  path={breadcrumbs.path}
                 />
-              ) : null}
-
-              <Breadcrumbs
-                links={[
-                  { label: 'Все категории', href: '' },
-                  ...breadcrumbs.links,
-                ]}
-                mobile={isMobile}
-              />
-              <Sorting pathname="/posts" query={query} mobile={isMobile} />
-            </div>
-
-            {posts.length === 0 ? (
-              <LayoutBanner text={BANNERS_DICTIONARY.nodata} hasAction />
-            ) : (
-              <PostsList posts={posts} />
+                <PostsFilter initialValues={query as PostsType.QueryParams} />
+              </Aside>
             )}
 
-            {total ? (
-              <Pagination
-                length={Math.ceil(total / DEFAULT_QUANTITY)}
-                query={query}
-                pathname="/posts"
-              />
-            ) : null}
+            <div className={styles.postsBody}>
+              <div className={styles.postsHeader}>
+                {isMobile ? (
+                  <PostsFilterMobile
+                    initialValues={query as PostsType.QueryParams}
+                  />
+                ) : null}
+
+                <Breadcrumbs
+                  links={[
+                    { label: 'Все категории', href: '' },
+                    ...breadcrumbs.links,
+                  ]}
+                  mobile={isMobile}
+                />
+                <Sorting pathname="/posts" query={query} mobile={isMobile} />
+              </div>
+
+              {posts.length === 0 ? (
+                <LayoutBanner text={BANNERS_DICTIONARY.nodata} hasAction />
+              ) : (
+                <PostsList posts={posts} />
+              )}
+
+              {total ? (
+                <Pagination
+                  length={Math.ceil(total / DEFAULT_QUANTITY)}
+                  query={query}
+                  pathname="/posts"
+                />
+              ) : null}
+            </div>
           </div>
         </div>
       </section>

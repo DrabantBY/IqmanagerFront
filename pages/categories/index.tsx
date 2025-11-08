@@ -41,7 +41,6 @@ const CategoriesPage = ({
       </Head>
       <section>
         <div className="__container">
-          <h1 className="pageTitle">Категории</h1>
           <div className={styles.categoryShell}>
             <Aside title="Все категории">
               <CategoryList list={list} hasPopular />

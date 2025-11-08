@@ -16,6 +16,7 @@ type PasswordFieldProps = {
   errorClassName?: string;
   placeholder?: string;
   inputMode?: CommonType.InputMode;
+  autoComplete?: 'current-password' | 'new-password';
 };
 
 export const PasswordField = memo(

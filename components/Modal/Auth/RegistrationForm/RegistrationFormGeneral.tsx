@@ -11,8 +11,6 @@ import clsx from 'clsx';
 
 import { CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from 'consts/url';
 
-import { SmsBtn } from '@auth/components';
-
 import { useCancelFormAction } from 'hooks/useCancelAvatarDrawer';
 import { useScreenSize } from '@common/hooks';
 
@@ -71,15 +69,6 @@ export const FormikPhoneVerificationField = ({
           type="text"
           name="verificationCode"
           className={clsx('inputModal', 'inputContainer', 'px-2 outline-none')}
-        />
-      )}
-
-      {values['codeSent'] ? null : (
-        <SmsBtn
-          phone={values['phone']}
-          callback={callback}
-          isReset={isPasswordReset}
-          isPerformer={isPerformer}
         />
       )}
     </div>

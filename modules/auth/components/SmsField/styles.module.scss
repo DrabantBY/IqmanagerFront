@@ -1,0 +1,44 @@
+.smsCodeInput {
+  line-height: 1;
+  inline-size: 100%;
+  block-size: 34px;
+  padding-inline-start: 24px;
+  padding-inline-end: 120px;
+  border: 1px solid currentColor;
+  border-radius: 20px;
+
+  &:focus {
+    color: var(--clr-violet);
+    caret-color: currentColor;
+    border-color: currentColor;
+  }
+
+  &::placeholder {
+    color: var(--clr-violet) !important;
+  }
+}
+
+.smsCodeBtn {
+  block-size: 26px;
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: 4px;
+  padding-inline: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--clr-blue);
+  border-radius: 20px;
+  background-color: var(--clr-green);
+
+  &:hover:not(:disabled) {
+    opacity: 0.8;
+  }
+
+  &:disabled {
+    color: var(--clr-blue);
+    background-color: var(--clr-violet);
+    opacity: 0.7;
+  }
+}

@@ -24,7 +24,7 @@ export namespace AuthType {
   type LoginQueryBody = {
     username: string;
     password: string;
-    role: ROLE_TYPE_ENUM;
+    role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[];
   };
 
   type SignupQueryBody = {
@@ -33,6 +33,13 @@ export namespace AuthType {
     login: string;
     password: string;
     code: string;
-    role: ROLE_TYPE_ENUM;
+    role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[];
+  };
+
+  type SignupQueryReply = {
+    username: string;
+    lastname: string;
+    phone: string;
+    role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[];
   };
 }

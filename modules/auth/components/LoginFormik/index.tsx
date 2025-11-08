@@ -27,9 +27,9 @@ export const LoginFormik = () => {
         <Form className={styles.formikForm}>
           <div className={styles.formikField}>
             <Field
+              className={styles.formikInput}
               type="string"
               inputMode="numeric"
-              className={styles.formikInput}
               name="username"
               placeholder="Телефон"
             />
@@ -40,10 +40,11 @@ export const LoginFormik = () => {
 
           <PasswordField
             fieldClassName={styles.formikField}
+            errorClassName={styles.formikError}
             name="password"
             inputMode="text"
             placeholder="Пароль"
-            errorClassName={styles.formikError}
+            autoComplete="current-password"
           />
 
           <div className={styles.formikRadioField}>

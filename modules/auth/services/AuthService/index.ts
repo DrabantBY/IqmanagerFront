@@ -25,13 +25,7 @@ export class AuthService {
     });
   }
 
-  static fetchSmsCode(
-    phone: string | number,
-    isPerformer: boolean,
-    isReset: boolean,
-  ) {
-    return isReset
-      ? AuthApiService.resetSmsCode(phone, isPerformer)
-      : AuthApiService.querySmsCode(phone, isPerformer);
+  static fetchSmsCode(phone: string, role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[]) {
+    return AuthApiService.fetchSmsCode(phone, role);
   }
 }

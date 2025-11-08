@@ -60,21 +60,32 @@ export class AuthApiService {
     return (await response.json()) as AuthType.SignupQueryReply;
   }
 
-  static async querySmsCode(phone: string | number, isPerformer: boolean) {
+  static async fetchSmsCode(
+    phone: string,
+    role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[],
+  ) {
     await ApiService.get(
-      isPerformer
-        ? API.PERFORMER.AUTH.QUERY_CODE()
-        : API.CLIENT.AUTH.QUERY_CODE(),
-      { params: { p: `${phone}` }, credentials: isPerformer },
+      role === ROLE_TYPE_ENUM.CUSTOMER
+        ? API.CLIENT.AUTH.QUERY_CODE()
+        : API.PERFORMER.AUTH.QUERY_CODE(),
+      {
+        params: { p: `${phone}` },
+      },
     );
   }
 
-  static async resetSmsCode(phone: string | number, isPerformer: boolean) {
+  static async resetSmsCode(
+    phone: string,
+    role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[],
+  ) {
     await ApiService.get(
-      isPerformer
-        ? API.PERFORMER.AUTH.RESET_CODE()
-        : API.CLIENT.AUTH.RESET_CODE(),
-      { params: { p: `${phone}` }, credentials: isPerformer },
+      role === ROLE_TYPE_ENUM.CUSTOMER
+        ? API.CLIENT.AUTH.RESET_CODE()
+        : API.PERFORMER.AUTH.RESET_CODE(),
+      {
+        params: { p: `${phone}` },
+        credentials: role === ROLE_TYPE_ENUM.PERFORMER,
+      },
     );
   }
 }

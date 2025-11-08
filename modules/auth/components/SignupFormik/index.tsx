@@ -9,7 +9,7 @@ import { ConfirmCheckbox } from '@common/ui';
 
 import { DIALOG_TYPE_ENUM } from '@layout/enums';
 
-import { PasswordField, SignupBtn } from '@auth/components';
+import { PasswordField, SignupBtn, SmsField } from '@auth/components';
 
 import { initialValues, validationSchema } from './validationSchema';
 
@@ -34,69 +34,6 @@ export const SignupFormik = () => {
     >
       {({ values, isValid, dirty }) => (
         <Form className={styles.formikForm}>
-          <div className={styles.formikField}>
-            <Field
-              type="string"
-              inputMode="text"
-              className={styles.formikInput}
-              name="name"
-              placeholder="Имя"
-            />
-            <span className={styles.formikError}>
-              <ErrorMessage name="name" />
-            </span>
-          </div>
-          <div className={styles.formikField}>
-            <Field
-              type="string"
-              inputMode="text"
-              className={styles.formikInput}
-              name="lastName"
-              placeholder="Фамилия"
-            />
-            <span className={styles.formikError}>
-              <ErrorMessage name="lastName" />
-            </span>
-          </div>
-          <div className={styles.formikField}>
-            <Field
-              type="string"
-              inputMode="numeric"
-              className={styles.formikInput}
-              name="login"
-              placeholder="Телефон"
-            />
-            <span className={styles.formikError}>
-              <ErrorMessage name="login" />
-            </span>
-          </div>
-          <PasswordField
-            fieldClassName={styles.formikField}
-            name="password"
-            inputMode="text"
-            placeholder="Придумайте пароль"
-            errorClassName={styles.formikError}
-          />
-          <PasswordField
-            fieldClassName={styles.formikField}
-            name="confirm"
-            inputMode="text"
-            placeholder="Повторите пароль"
-            errorClassName={styles.formikError}
-          />
-          <div className={styles.formikField}>
-            <Field
-              type="string"
-              inputMode="text"
-              className={styles.formikInput}
-              name="code"
-              placeholder="Код sms"
-            />
-            <span className={styles.formikError}>
-              <ErrorMessage name="code" />
-            </span>
-          </div>
-
           <div className={styles.formikRadioField}>
             <ConfirmCheckbox
               name="role"
@@ -114,6 +51,69 @@ export const SignupFormik = () => {
               Исполнитель
             </ConfirmCheckbox>
           </div>
+
+          <div className={styles.formikField}>
+            <Field
+              className={styles.formikInput}
+              type="string"
+              inputMode="text"
+              name="name"
+              placeholder="Имя"
+            />
+            <span className={styles.formikError}>
+              <ErrorMessage name="name" />
+            </span>
+          </div>
+          <div className={styles.formikField}>
+            <Field
+              className={styles.formikInput}
+              type="string"
+              inputMode="text"
+              name="lastName"
+              placeholder="Фамилия"
+            />
+            <span className={styles.formikError}>
+              <ErrorMessage name="lastName" />
+            </span>
+          </div>
+          <div className={styles.formikField}>
+            <Field
+              className={styles.formikInput}
+              type="string"
+              inputMode="numeric"
+              name="login"
+              placeholder="Телефон"
+            />
+            <span className={styles.formikError}>
+              <ErrorMessage name="login" />
+            </span>
+          </div>
+
+          <PasswordField
+            fieldClassName={styles.formikField}
+            errorClassName={styles.formikError}
+            name="password"
+            inputMode="text"
+            placeholder="Придумайте пароль"
+            autoComplete="new-password"
+          />
+
+          <PasswordField
+            fieldClassName={styles.formikField}
+            errorClassName={styles.formikError}
+            name="confirm"
+            inputMode="text"
+            placeholder="Повторите пароль"
+            autoComplete="new-password"
+          />
+
+          <SmsField
+            fieldClassName={styles.formikField}
+            errorClassName={styles.formikError}
+            name="code"
+            inputMode="text"
+            placeholder="Код sms"
+          />
 
           <ConfirmCheckbox name="policy" type="checkbox">
             Принимаю{' '}

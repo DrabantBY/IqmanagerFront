@@ -9,8 +9,8 @@ import { LocalesEnum } from '../../../Modal/LanguageAndLocation/LanguageSelectio
 import RatingContainer from './RatingContainer';
 import { ReactNode, useCallback } from 'react';
 import { Post } from '../../../../store/Posts/postsSlice';
-import { useSelector } from 'react-redux';
-import { AppState } from '../../../../store/store';
+
+import { useAppSelector } from '../../../../store/store';
 import { PaymentType } from '../../../NewPostForm/model/types/post';
 import { mapPaymentType } from '../../../NewPostForm/api/newPostFormApi';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
@@ -18,6 +18,7 @@ import HoverIcon from '../../HoverIcon/HoverIcon';
 import ThumbUpIcon from 'public/assets/svg/like.svg';
 import StarIcon from 'public/assets/svg/star.svg';
 import PercentIcon from '@mui/icons-material/Percent';
+import { selectUserRole } from '@common/redux';
 
 export interface CardContentDataInterface extends Post {
   id: number;
@@ -42,8 +43,8 @@ interface Props {
 
 const CardContent = ({ data, categoryId, controlBtn }: Props) => {
   const { locale } = useRouter();
-  const userRole = useSelector((state: AppState) => state.header.data.role);
-  const isUserPerformer = userRole === 'ROLE_PERFORMER';
+  const role = useAppSelector(selectUserRole);
+  const isUserPerformer = role === 'ROLE_PERFORMER';
   const { asPath } = useRouter();
   const isSectionAdvertisements = asPath === '/office?section=advertisements';
 

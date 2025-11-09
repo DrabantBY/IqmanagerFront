@@ -1,18 +1,20 @@
 import CheckIcon from 'public/assets/svg/check.svg';
 import { useRouter } from 'next/router';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { useScreenSize } from '@common/hooks';
 import { toggleModalOff } from '../../../../store/Modal/modalSlice';
 import { useOrderDrawerActions } from '../../../PAGES/Posts/model/slice/orderDrawerSlice';
 import Button from '../../../UI/Buttons/Button';
 import ModalWrapper from '../../Components/ModalWrapper';
-import { AppState } from 'store/store';
+
 import { isAdminForBasketRole } from 'utils/isAdminForBasketRole';
+import { selectUserRole } from '@common/redux';
+import { useAppSelector } from 'store/store';
 
 const OrderSuccess = () => {
   const dispatch = useDispatch();
   const router = useRouter();
-  const role = useSelector((state: AppState) => state.header.data.role);
+  const role = useAppSelector(selectUserRole);
   const isAdmin = isAdminForBasketRole(role);
 
   const isMobile = useScreenSize();

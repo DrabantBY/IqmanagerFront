@@ -1,17 +1,18 @@
-import React, { Dispatch, SetStateAction } from 'react';
-import { useSelector } from 'react-redux';
+import { Dispatch, SetStateAction } from 'react';
+
 import { CLIENT_SERVER_BASE } from '../../../../../consts/url';
 import {
   incrementBasketToggle,
   setBasketIds,
-} from '../../../../../store/HeaderData/headerSlice';
+} from 'store/HeaderData/headerSlice';
 
-import { AppState, useAppDispatch } from '../../../../../store/store';
+import { AppState, useAppDispatch, useAppSelector } from 'store/store';
 import Button from '../../../../UI/Buttons/Button';
 import { IBasketItem } from '../../BasketPageContainer';
 import { isAdminForBasketRole } from 'utils/isAdminForBasketRole';
 import { useDeleteOrderElementMutation } from 'store/api/adminBasketApi';
 import { useShowAlert } from '@common/hooks';
+import { selectUserLogged, selectUserRole } from '@common/redux';
 
 const DeleteConfirmation = ({
   basketItem,
@@ -22,12 +23,12 @@ const DeleteConfirmation = ({
   setShowDeleteConfirmation: Dispatch<SetStateAction<boolean>>;
   refetch?: () => void;
 }) => {
-  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const role = useSelector((state: AppState) => state.header.data.role);
+  const logged = useAppSelector(selectUserLogged);
+  const role = useAppSelector(selectUserRole);
   const isAdmin = isAdminForBasketRole(role);
   const [deleteOrderElement] = useDeleteOrderElementMutation();
 
-  const basketIds = useSelector(
+  const basketIds = useAppSelector(
     (state: AppState) => state.header.data.basketIds,
   );
 
@@ -39,7 +40,7 @@ const DeleteConfirmation = ({
         if (isAdmin) {
           const res = await deleteOrderElement({ id: basketItem.id }).unwrap();
           if (res !== 'Successfully') {
-            throw new Error();
+            console.error(res);
           }
           dispatch(incrementBasketToggle());
         } else {
@@ -69,7 +70,7 @@ const DeleteConfirmation = ({
       dispatch(setBasketIds(basketIds.filter((id) => id !== basketItem.id)));
     };
 
-    if (isLoggedIn) {
+    if (logged) {
       await deleteLoggedInOrderElement();
     } else {
       deleteOfflineOrderElement();

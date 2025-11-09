@@ -1,6 +1,5 @@
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
-import { useSelector } from 'react-redux';
 
 import {
   modalSlice,
@@ -8,7 +7,7 @@ import {
   toggleModalOn,
 } from 'store/Modal/modalSlice';
 
-import { AppState, useAppDispatch } from 'store/store';
+import { useAppDispatch, useAppSelector } from 'store/store';
 import { formatPrice } from 'utils/strings/formatPrice';
 import { toValidDateInOrder } from 'utils/validateDateInOrder';
 
@@ -27,6 +26,7 @@ import {
   POST_TYPE_ENUM,
 } from '@common/enums';
 import { PostType } from '@common/types';
+import { selectUserLogged } from '@common/redux';
 
 interface PurchaseModalProps {
   basketItemData: IBasketItem;
@@ -34,7 +34,7 @@ interface PurchaseModalProps {
 }
 
 const PurchaseModal = ({ basketItemData }: PurchaseModalProps) => {
-  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
+  const logged = useAppSelector(selectUserLogged);
   const dispatch = useAppDispatch();
   const locale = useRouter().locale;
   const tableData = formatData(basketItemData, locale as LocalesEnum);
@@ -96,7 +96,7 @@ const PurchaseModal = ({ basketItemData }: PurchaseModalProps) => {
       <div className="w-full mt-2 mb-2 lg:mb-0 lg:mt-0 lg:w-1/2 h-full flex flex-col justify-between">
         <FancyTable data={priceTableData} compact />
 
-        {!isLoggedIn ? (
+        {!logged ? (
           <div className="w-full bg-slate-100 h-full flex my-4 rounded-md flex-col items-center justify-center p-4">
             <div className="mb-3">
               Для подтверждения заказа необходимо авторизоваться

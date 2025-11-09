@@ -1,27 +1,26 @@
 import { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
+
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 import { setFavoritesIds } from '../../../../store/HeaderData/headerSlice';
 
-import { AppState, useAppDispatch } from '../../../../store/store';
+import { AppState, useAppDispatch, useAppSelector } from 'store/store';
 import Button from '../../../UI/Buttons/Button';
 import { useShowAlert } from '@common/hooks';
+import { selectUserLogged } from '@common/redux';
 
 const FavoritesMenu = () => {
   const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
   const dispatch = useAppDispatch();
   const { showAlertError } = useShowAlert();
 
-  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const basketCount = useSelector(
-    (state: AppState) => state.header.data.basketCount,
-  );
-  const favoritesCount = useSelector(
+  const logged = useAppSelector(selectUserLogged);
+
+  const favoritesCount = useAppSelector(
     (state: AppState) => state.header.data.favoritesCount,
   );
 
   const handleDeleteAll = async () => {
-    if (!isLoggedIn) {
+    if (!logged) {
       localStorage.setItem(
         'lsFavorites',
         JSON.stringify({
@@ -50,7 +49,7 @@ const FavoritesMenu = () => {
 
   useEffect(() => {
     setShowDeleteConfirmation(false);
-  }, [isLoggedIn, basketCount, favoritesCount]);
+  }, [logged, favoritesCount]);
 
   return (
     <div className="flex animate-fadein flex-col md:flex-row w-full h-auto  items-left justify-start md:items-center md:justify-start mb-6 md:mb-6">

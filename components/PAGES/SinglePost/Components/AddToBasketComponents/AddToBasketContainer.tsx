@@ -1,13 +1,12 @@
 import { useRouter } from 'next/router';
 import { useEffect, useMemo } from 'react';
-import { useSelector } from 'react-redux';
 
 import { EXTRA_TYPE_ENUM } from '@common/enums';
 import {
   selectedEventSlice,
   setSelectedEventId,
 } from 'store/SelectedEvent/selectedEventSlice';
-import { AppState, useAppDispatch } from 'store/store';
+import { AppState, useAppDispatch, useAppSelector } from 'store/store';
 
 import ClientOrderModal from 'components/Modal/OrderModal/ClientOrderModal';
 import AdminOrderModal from 'components/Modal/OrderModal/AdminOrderModal';
@@ -21,6 +20,7 @@ import FancyTable, { ITableEntry } from '../../../../UI/FancyTable/FancyTable';
 import { SignupBtn } from '@auth/components';
 import type { PostType } from '@common/types';
 import { PAYMENT_TYPE_ENUM } from '@common/enums';
+import { selectUserLogged, selectUserRole } from '@common/redux';
 
 interface Props {
   post: PostType.Description;
@@ -30,9 +30,11 @@ const AddToBasketContainer = ({ post }: Props) => {
   const locale = useRouter().locale;
   const dispatch = useAppDispatch();
 
-  const selectedEvent = useSelector((state: AppState) => state.selectedEvent);
-  const role = useSelector((state: AppState) => state.header.data.role);
-  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
+  const selectedEvent = useAppSelector(
+    (state: AppState) => state.selectedEvent,
+  );
+  const role = useAppSelector(selectUserRole);
+  const logged = useAppSelector(selectUserLogged);
 
   useEffect(() => {
     if (post.id !== selectedEvent.id) {
@@ -186,9 +188,9 @@ const AddToBasketContainer = ({ post }: Props) => {
       )}
 
       <div className="w-full border-b border-slate-200" />
-      {isLoggedIn && !isAdminForBasketRole(role) ? <ClientOrderModal /> : null}
-      {isLoggedIn && isAdminForBasketRole(role) ? <AdminOrderModal /> : null}
-      {!isLoggedIn ? <SignupBtn label="оформить заказ" /> : null}
+      {logged && !isAdminForBasketRole(role) ? <ClientOrderModal /> : null}
+      {logged && isAdminForBasketRole(role) ? <AdminOrderModal /> : null}
+      {!logged ? <SignupBtn label="оформить заказ" /> : null}
     </div>
   );
 };

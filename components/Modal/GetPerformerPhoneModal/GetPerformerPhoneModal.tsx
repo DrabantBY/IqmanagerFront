@@ -6,15 +6,15 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { useScreenSize } from '@common/hooks';
 import { toggleModalOn } from '../../../store/Modal/modalSlice';
-import { AppState } from '../../../store/store';
 import { useAvatarDrawerActions } from '../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 import Button from '../../UI/Buttons/Button';
 import ModalHeader from '../Components/ModalHeader';
 import ModalWrapper from '../Components/ModalWrapper';
+import { selectUserLogged } from '@common/redux';
 
 const GetPerformerPhoneModal = () => {
   const dispatch = useDispatch();
-  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
+  const logged = useSelector(selectUserLogged);
   const [phoneValue, setPhoneValue] = useState('');
   const [loading, setLoading] = useState(false);
   const [showSkeleton, setShowSkeleton] = useState(true);
@@ -39,7 +39,7 @@ const GetPerformerPhoneModal = () => {
         <DeviceMobileIcon className="hidden md:block h-7 w-7 ml-2" />
       </ModalHeader>
 
-      {isLoggedIn ? (
+      {logged ? (
         <div>
           <div className="w-full pb-6 h-auto flex flex-col space-y-5 items-center justify-center ">
             <div

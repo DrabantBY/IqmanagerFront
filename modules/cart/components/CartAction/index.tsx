@@ -4,11 +4,12 @@ import { memo } from 'react';
 
 import { OrderBtn } from '@common/ui';
 import { SignupBtn } from '@auth/components';
-import { AppState, useAppSelector } from 'store/store';
+import { useAppSelector } from 'store/store';
 
 import CloseIcon from 'public/assets/svg/close.svg';
 
 import styles from './styles.module.scss';
+import { selectUserLogged } from '@common/redux';
 
 type CartActionProps = {
   postId: string | number;
@@ -19,13 +20,11 @@ type CartActionProps = {
 };
 
 export const CartAction = memo(({ postId, deletePost }: CartActionProps) => {
-  const isLoggedIn = useAppSelector(
-    (state: AppState) => state.header.isLoggedIn,
-  );
+  const logged = useAppSelector(selectUserLogged);
 
   return (
     <>
-      {isLoggedIn ? (
+      {logged ? (
         <OrderBtn
           className={styles.cartAction}
           postId={postId}

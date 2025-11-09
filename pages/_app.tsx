@@ -1,6 +1,6 @@
 import type { AppProps } from 'next/app';
 
-import { ReactNode, JSX, useInsertionEffect } from 'react';
+import { ReactNode, JSX, useEffect } from 'react';
 
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
@@ -33,7 +33,7 @@ const App = ({ Component, ...rest }: AppProps) => {
   const { asPath } = useRouter();
   const isCMSPage = asPath.includes('/cmspage');
 
-  useInsertionEffect(() => {
+  useEffect(() => {
     store.dispatch(loadUserThunk());
   }, []);
 

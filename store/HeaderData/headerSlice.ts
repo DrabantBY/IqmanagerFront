@@ -3,7 +3,7 @@ import { HYDRATE } from 'next-redux-wrapper';
 import { getLSBasketIds } from '../../hooks/lsBasket/LSBasket';
 import { getLsFavoritesIds } from '../../hooks/lsFavorites/LSFavorites';
 import { isServer } from '../../utils/isServer';
-import { AppState, AppThunk } from '../store';
+import { AppThunk } from '../store';
 import { USER_ROLE } from '../../consts/localStorage';
 import {
   ADMIN_SERVER_BASE,
@@ -139,7 +139,6 @@ export const headerSlice = createSlice({
     ) => {
       state.error = action.payload.data;
     },
-    clearHeader: () => initialState,
   },
 
   extraReducers: (builder) => {
@@ -180,41 +179,7 @@ export const setBasketIds =
       }),
     );
   };
-export const updateHeaderBasketAndFavs = (): AppThunk => async (dispatch) => {
-  try {
-    dispatch(
-      headerSlice.actions.setLoading({
-        data: true,
-      }),
-    );
-    dispatch(
-      headerSlice.actions.setError({
-        data: '',
-      }),
-    );
 
-    const res = await fetch(`${CLIENT_SERVER_BASE}/api/header`, {
-      method: 'GET',
-      credentials: 'include',
-    });
-    const data: HeaderApiData = (await res.json()) as HeaderApiData;
-    if (res.ok) {
-      dispatch(headerSlice.actions.setBasketIds({ data: data.basket ?? [] }));
-      dispatch(headerSlice.actions.setFavoritesIds({ data: data.favorites }));
-    }
-  } catch (error) {
-    dispatch(
-      headerSlice.actions.setLoading({
-        data: true,
-      }),
-    );
-    dispatch(
-      headerSlice.actions.setError({
-        data: 'Failed to update data',
-      }),
-    );
-  }
-};
 export const setFavoritesIds =
   (ids: number[]): AppThunk =>
   (dispatch) => {
@@ -349,10 +314,6 @@ export const fetchHeaderData =
     }
   };
 
-export const getHeaderData = () => (state: AppState) =>
-  state?.[headerSlice.name].data;
-export const clearHeader = () => () => headerSlice.actions.clearHeader();
-
 export type UserRole = 'ROLE_PERFORMER' | 'ROLE_USER';
 export type AdminRoles =
   | 'SUPER_ADMIN'
@@ -392,15 +353,4 @@ export interface HeaderDataState {
 
 export interface ISetHeader {
   payload: HeaderDataState;
-}
-
-export interface IUpdateHeader {
-  payload: {
-    basket?: number | null;
-    favorites?: number | null;
-    name?: string | null;
-    agent?: boolean;
-    role?: string | null;
-    blockStatus?: boolean | null;
-  };
 }

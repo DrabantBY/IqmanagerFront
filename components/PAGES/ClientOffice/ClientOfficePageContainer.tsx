@@ -1,16 +1,17 @@
 import { useRouter } from 'next/router';
-import React from 'react';
-import { useSelector } from 'react-redux';
+
 import { useWait } from '../../../hooks/useWait';
-import { AppState } from '../../../store/store';
+
 import ResetPassword from '../../Modal/Auth/ResetPassword/ResetPassword';
 import TabsContainer, { Panel } from '../../UI/TabsContainer/TabsContainer';
 import FavoritesContainer from './FavoritesSection/FavoritesContainer/FavoritesContainer';
 import UserDataPanel from './UserDataPanel/UserDataPanel';
+import { selectUserLogged } from '@common/redux';
+import { useAppSelector } from 'store/store';
 
 const ClientOfficePageContainer = () => {
-  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const isloading = useSelector((state: AppState) => state.header.loading);
+  const logged = useAppSelector(selectUserLogged);
+
   const { push } = useRouter();
 
   const panels: Panel[] = [
@@ -46,14 +47,14 @@ const ClientOfficePageContainer = () => {
 
   const { wait } = useWait();
 
-  if (!isLoggedIn && !wait && !isloading) {
+  if (!logged && !wait) {
     push('/');
   }
 
   return (
     <div className="w-full animate-fadein max-w-8xl mx-auto h-auto min-h-[500px] relative mb-32">
       <h1 className="pageTitle">Личный кабинет</h1>
-      {isLoggedIn && !wait && !isloading && (
+      {logged && !wait && (
         <>
           <section className="lg:pb-[189px] md:pb-[109px] sm:pb-[48px]">
             <div className="office__container">

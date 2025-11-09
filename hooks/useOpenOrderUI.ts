@@ -1,14 +1,20 @@
+import type { AppState } from 'store/store';
+
 import { useCallback } from 'react';
-import { useSelector } from 'react-redux';
-import { AppState, useAppDispatch } from 'store/store';
-import { modalContentType, toggleModalOn } from 'store/Modal/modalSlice';
-import { useOrderDrawerActions } from 'components/PAGES/Posts/model/slice/orderDrawerSlice';
+
+import { ROLE_TYPE_ENUM } from '@common/enums';
 import { useScreenSize } from '@common/hooks';
+import { selectUserLogged, selectUserRole } from '@common/redux';
+
 import {
   selectedEventSlice,
   setSelectedEventId,
 } from 'store/SelectedEvent/selectedEventSlice';
+import { useAppSelector, useAppDispatch } from 'store/store';
+import { modalContentType, toggleModalOn } from 'store/Modal/modalSlice';
+
 import { isAdminForBasketRole } from 'utils/isAdminForBasketRole';
+import { useOrderDrawerActions } from 'components/PAGES/Posts/model/slice/orderDrawerSlice';
 import { OrderChildrenType } from 'components/PAGES/Posts/model/libs/getOrderDrawerChildren';
 
 export const useOpenOrderUI = () => {
@@ -18,20 +24,22 @@ export const useOpenOrderUI = () => {
   const { setIsOrderDrawerOpen, setOrderDrawerChildren } =
     useOrderDrawerActions();
 
-  const selectedEvent = useSelector((state: AppState) => state.selectedEvent);
-  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const userRole = useSelector((state: AppState) => state.header.data.role);
-  const isUserClient = userRole === 'ROLE_USER';
-  const isAdmin = isAdminForBasketRole(userRole);
+  const selectedEvent = useAppSelector(
+    (state: AppState) => state.selectedEvent,
+  );
+  const logged = useAppSelector(selectUserLogged);
+  const role = useAppSelector(selectUserRole);
+  const isUserClient = role === ROLE_TYPE_ENUM.CUSTOMER || role === null;
+  const isAdmin = isAdminForBasketRole(role);
 
   const uiPresets: { modal: modalContentType; drawer: OrderChildrenType } =
     isAdmin
       ? { modal: 'ORDER_ADMIN', drawer: 'ORDER_CONTENT_ADMIN' }
       : { modal: 'ORDER', drawer: 'ORDER_CONTENT' };
 
-  const open = useCallback(
+  return useCallback(
     (postId: number) => {
-      if (!(isUserClient || isAdmin) || !isLoggedIn) return;
+      if (!(isUserClient || isAdmin) || !logged) return;
 
       if (postId !== selectedEvent.id) {
         dispatch(selectedEventSlice.actions.reset());
@@ -47,7 +55,7 @@ export const useOpenOrderUI = () => {
     },
     [
       isMobile,
-      isLoggedIn,
+      logged,
       isUserClient,
       isAdmin,
       selectedEvent,
@@ -57,6 +65,4 @@ export const useOpenOrderUI = () => {
       setOrderDrawerChildren,
     ],
   );
-
-  return open;
 };

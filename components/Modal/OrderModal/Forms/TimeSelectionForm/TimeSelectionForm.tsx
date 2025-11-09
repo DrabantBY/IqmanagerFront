@@ -6,13 +6,13 @@ import { useField, useFormikContext } from 'formik';
 
 import { useRouter } from 'next/router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { AppState, useAppSelector } from 'store/store';
 import {
   useGetBasketQuery,
   useGetCalendarDataByIdQuery,
   useGetPostByIdQuery,
-} from '../../../../../store/api/iqmApi';
-import { AppState } from '../../../../../store/store';
+} from 'store/api/iqmApi';
+
 import { toTitleCase } from '../../../../../utils/strings/toTitleCase';
 import { OrderStatusEnum } from '../../../../PAGES/Basket/BasketPageContainer';
 import ErrorContainer from '../../../../UI/Errors/ErrorContainer';
@@ -21,28 +21,23 @@ import { LoaderSmall } from '../../../../UI/Loaders/LoaderSmall';
 import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
 import { HourMinuteButton } from './components/HourMinuteButton';
 import { getDayInfo } from '../../util/helpers';
-import { ArrowRight } from '@mui/icons-material';
+import { selectUserLogged, selectUserRole } from '@common/redux';
+import { ROLE_TYPE_ENUM } from '@common/enums';
 
 const TimeSelectionForm = () => {
   const [date, , dateHelpers] = useField('date');
   const stepMinutes = 15;
   const locale = useRouter().locale;
   const [time, timeMeta, timeHelpers] = useField('time');
-  const basketIds = useSelector(
-    (state: AppState) => state.header.data.basketIds,
-  );
-  const refetchBasketToggle = useSelector(
-    (state: AppState) => state.header.refetchBasketToggle,
-  );
-  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
+
+  const logged = useAppSelector(selectUserLogged);
   const [selectedDate, setSelectedDate] = useState(
     new Date(date.value.year, date.value.month, date.value.date),
   );
 
   const { data: basketData, isLoading: basketLoading } = useGetBasketQuery(
     {
-      ids: isLoggedIn ? undefined : basketIds,
-      refetchToggle: refetchBasketToggle,
+      ids: logged ? undefined : [],
       orderStatuses: [
         OrderStatusEnum.WAITING_EXECUTION,
         OrderStatusEnum.WAITING_PAYMENT,
@@ -60,12 +55,12 @@ const TimeSelectionForm = () => {
     },
   );
 
-  const selectedEventId = useSelector(
+  const selectedEventId = useAppSelector(
     (state: AppState) => state.selectedEvent.id,
   );
 
-  const userRole = useSelector((state: AppState) => state.header.data.role);
-  const isUserClient = userRole === 'ROLE_USER';
+  const role = useAppSelector(selectUserRole);
+  const isUserClient = role === ROLE_TYPE_ENUM.CUSTOMER || role === null;
   const postInBasket =
     isUserClient && !basketLoading
       ? basketData?.basket?.some((el) => el.id_post === selectedEventId)
@@ -205,17 +200,15 @@ const TimeSelectionForm = () => {
       return false;
     }
     const endStampInfo = getDayInfo(new Date(time.value.endStamp));
-    if (
+
+    return (
       endStampInfo.year === date.value.year &&
       endStampInfo.month === date.value.month &&
       endStampInfo.date === date.value.date
-    ) {
-      return true;
-    }
-    return false;
+    );
   })();
 
-  const header = useSelector((state: AppState) => state.header);
+  const header = useAppSelector((state: AppState) => state.header);
   const isAgent = header.data.agent;
   // const offsetMilliseconds = new Date().getTimezoneOffset() * 60;
 

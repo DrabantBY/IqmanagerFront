@@ -1,7 +1,7 @@
 import React from 'react';
 import TabsContainer, { Panel } from '../../UI/TabsContainer/TabsContainer';
 import PersonalSection from './Sections/PersonalSection/PersonalSection';
-import AuthSection from './Sections/AuthSection/AuthSection';
+
 import CalendarSection from './Sections/CalendarSection/CalendarSection';
 import ContractsSection from './Sections/ContractsSection/ContractsSection';
 import OrdersSection from './Sections/OrdersSection/OrdersSection';
@@ -22,11 +22,6 @@ const BackofficePageContainer = () => {
     },
     { title: 'Календарь', component: <CalendarSection />, query: 'calendar' },
     { title: 'Заказы', component: <OrdersSection />, query: 'orders' },
-    {
-      title: 'Настройки доступа',
-      component: <AuthSection />,
-      query: 'settings',
-    },
   ];
   return (
     <div className="animate-fadein">

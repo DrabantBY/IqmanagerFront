@@ -2,7 +2,6 @@ import { useRouter } from 'next/router';
 
 import { useWait } from '../../../hooks/useWait';
 
-import ResetPassword from '../../Modal/Auth/ResetPassword/ResetPassword';
 import TabsContainer, { Panel } from '../../UI/TabsContainer/TabsContainer';
 import FavoritesContainer from './FavoritesSection/FavoritesContainer/FavoritesContainer';
 import UserDataPanel from './UserDataPanel/UserDataPanel';
@@ -17,32 +16,14 @@ const ClientOfficePageContainer = () => {
   const panels: Panel[] = [
     {
       title: 'Мои данные',
-      component: (
-        // <div className="w-fit md:py-4 md:mt-16 mx-auto sm:p-6 md:rounded-xl md:px-10 md:bg-white md:shadow ">
-        <UserDataPanel />
-        // </div>
-      ),
+      component: <UserDataPanel />,
       query: 'personal',
     },
-    {
-      title: 'Избранное',
-      component: <FavoritesContainer />,
-      query: 'favorites',
-    },
-    {
-      title: 'Настройки доступа',
-      component: (
-        <div className="animate-fadein flex flex-col items-center bg-white md:w-1/2 sm:w-full mx-auto py-4 md:px-0 sm:px-2 rounded-iqXS relative">
-          <h3 className="mb-6 mt-6 boldText">Изменение пароля</h3>
-          <ResetPassword
-            showHeader={false}
-            showFooter={false}
-            showCloseIcon={false}
-          />
-        </div>
-      ),
-      query: 'settings',
-    },
+    // {
+    //   title: 'Избранное',
+    //   component: <FavoritesContainer />,
+    //   query: 'favorites',
+    // },
   ];
 
   const { wait } = useWait();

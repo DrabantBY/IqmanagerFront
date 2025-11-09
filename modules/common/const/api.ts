@@ -3,10 +3,13 @@ export const API = {
 
   ADMIN: {
     BASE: () => `${API.BASE()}${process.env.NEXT_PUBLIC_ADMIN_URL}`,
-    DOCS: (key: string) => `${API.ADMIN.BASE()}/api/downloadPdf?key=${key}`,
     USER: () => `${API.ADMIN.BASE()}/api/header`,
-    LOGOUT: () => `${API.ADMIN.BASE()}/api/logout`,
-    LOGIN: () => `${API.ADMIN.BASE()}/api/authenticate`,
+    DOCS: (key: string) => `${API.ADMIN.BASE()}/api/downloadPdf?key=${key}`,
+
+    AUTH: {
+      LOGIN: () => `${API.ADMIN.BASE()}/api/authenticate`,
+      LOGOUT: () => `${API.ADMIN.BASE()}/api/logout`,
+    },
 
     TEMPLATES: {
       LIST: () => `${API.ADMIN.BASE()}/api/getTemplates`,
@@ -107,27 +110,25 @@ export const API = {
   PERFORMER: {
     BASE: () => `${API.BASE()}${process.env.NEXT_PUBLIC_PERFORMER_URL}`,
     USER: () => `${API.PERFORMER.BASE()}/api/header`,
-    LOGOUT: () => `${API.PERFORMER.BASE()}/api/logout`,
-    LOGIN: () => `${API.PERFORMER.BASE()}/api/authenticate`,
-    SIGNUP: () => `${API.PERFORMER.BASE()}/api/register`,
 
     AUTH: {
+      LOGIN: () => `${API.PERFORMER.BASE()}/api/authenticate`,
+      SIGNUP: () => `${API.PERFORMER.BASE()}/api/register`,
+      LOGOUT: () => `${API.PERFORMER.BASE()}/api/logout`,
       QUERY_CODE: () => `${API.PERFORMER.BASE()}/api/getCode`,
       RESET_CODE: () => `${API.PERFORMER.BASE()}/api/pswdResetCode`,
+      RESET_PASSWORD: () => `${API.PERFORMER.BASE()}/api/resetPassword`,
     },
   },
 
   CLIENT: {
     BASE: () => `${API.BASE()}${process.env.NEXT_PUBLIC_CLIENT_URL}`,
+    USER: () => `${API.CLIENT.BASE()}/api/header`,
     IMAGE: (key: string) => `${API.CLIENT.BASE()}/api/downloadImage?key=${key}`,
     VIDEO: (key: string) => `${API.CLIENT.BASE()}/api/video?key=${key}`,
     POPULAR: () => `${API.CLIENT.BASE()}/api/pop`,
-    STARS: () => `${API.CLIENT.BASE()}/api/stars`,
     BANNERS: () => `${API.CLIENT.BASE()}/api/getAllBanners`,
-    USER: () => `${API.CLIENT.BASE()}/api/header`,
-    LOGOUT: () => `${API.CLIENT.BASE()}/api/logout`,
-    LOGIN: () => `${API.CLIENT.BASE()}/api/authenticate`,
-    SIGNUP: () => `${API.CLIENT.BASE()}/api/register`,
+    STARS: () => `${API.CLIENT.BASE()}/api/stars`,
 
     BITRIX: () =>
       'https://iqmanager.bitrix24.ru/rest/13/y4gpfne9363o6bzz/crm.lead.add',
@@ -168,8 +169,12 @@ export const API = {
     },
 
     AUTH: {
+      LOGIN: () => `${API.CLIENT.BASE()}/api/authenticate`,
+      SIGNUP: () => `${API.CLIENT.BASE()}/api/register`,
+      LOGOUT: () => `${API.CLIENT.BASE()}/api/logout`,
       QUERY_CODE: () => `${API.CLIENT.BASE()}/api/getCode`,
       RESET_CODE: () => `${API.CLIENT.BASE()}/api/pswdResetCode`,
+      RESET_PASSWORD: () => `${API.CLIENT.BASE()}/api/resetPassword`,
     },
 
     POSTS: {

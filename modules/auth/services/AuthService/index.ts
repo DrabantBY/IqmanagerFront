@@ -28,4 +28,12 @@ export class AuthService {
   static fetchSmsCode(phone: string, role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[]) {
     return AuthApiService.fetchSmsCode(phone, role);
   }
+
+  static resetSmsCode(phone: string, role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[]) {
+    return AuthApiService.resetSmsCode(phone, role);
+  }
+
+  static resetPassword(body: AuthType.ResetQueryBody) {
+    return AuthApiService.resetPassword(body);
+  }
 }

@@ -29,7 +29,7 @@ export const UserPopover = memo(({ role, name }: UserPopoverProps) => {
     <>
       <button
         popoverTarget="user-popover"
-        className={styles.userPopoverBtn}
+        className={styles.userPopoverIcon}
         type="button"
       >
         <UserIcon width={28} height={28} />
@@ -50,13 +50,13 @@ export const UserPopover = memo(({ role, name }: UserPopoverProps) => {
               <SignupBtn
                 type={DIALOG_TYPE_ENUM.SIGN_IN}
                 label="Авторизация"
-                className={styles.userPopoverBtn}
+                className={styles.userPopoverAction}
               />
             </li>
             <li>
               <SignupBtn
                 label="Регистрация"
-                className={styles.userPopoverBtn}
+                className={styles.userPopoverAction}
                 type={DIALOG_TYPE_ENUM.SIGN_UP}
               />
             </li>
@@ -67,7 +67,9 @@ export const UserPopover = memo(({ role, name }: UserPopoverProps) => {
               Array.isArray(role) ? ROLE_TYPE_ENUM.ADMIN : role
             ].map(({ href, label }) => (
               <li key={label}>
-                <Link href={href}>{label}</Link>
+                <Link className={styles.userPopoverAction} href={href}>
+                  {label}
+                </Link>
               </li>
             ))}
           </>
@@ -77,7 +79,7 @@ export const UserPopover = memo(({ role, name }: UserPopoverProps) => {
           <li>
             <SignupBtn
               label={role === null ? 'Забыл(а) пароль' : 'Смена пароля'}
-              className={styles.userPopoverBtn}
+              className={styles.userPopoverAction}
               type={DIALOG_TYPE_ENUM.RESET}
             />
           </li>
@@ -88,7 +90,7 @@ export const UserPopover = memo(({ role, name }: UserPopoverProps) => {
             <LogoutBtn
               label="Выйти"
               role={role}
-              className={styles.userPopoverBtn}
+              className={styles.userPopoverAction}
             />
           </li>
         )}

@@ -54,14 +54,6 @@ export const ResetFormik = () => {
             </span>
           </div>
 
-          <SmsField
-            fieldClassName={styles.formikField}
-            errorClassName={styles.formikError}
-            name="code"
-            inputMode="text"
-            placeholder="Код sms"
-          />
-
           <PasswordField
             fieldClassName={styles.formikField}
             errorClassName={styles.formikError}
@@ -78,6 +70,14 @@ export const ResetFormik = () => {
             inputMode="text"
             placeholder="Повторите пароль"
             autoComplete="new-password"
+          />
+
+          <SmsField
+            fieldClassName={styles.formikField}
+            errorClassName={styles.formikError}
+            name="code"
+            inputMode="text"
+            placeholder="Код sms"
           />
 
           <div className={styles.formikControls}>

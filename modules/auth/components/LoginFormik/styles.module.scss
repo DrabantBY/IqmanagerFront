@@ -112,3 +112,11 @@
     text-decoration: underline;
   }
 }
+
+.formikFooter {
+  margin-block-start: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}

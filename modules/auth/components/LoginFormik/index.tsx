@@ -84,7 +84,7 @@ export const LoginFormik = () => {
             </button>
           </div>
 
-          <div>
+          <div className={styles.formikFooter}>
             <SignupBtn
               className={styles.formikSignup}
               label="Нет аккаунта"

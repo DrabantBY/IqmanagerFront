@@ -40,6 +40,7 @@ export const UserPopover = memo(({ role, name }: UserPopoverProps) => {
         className={styles.userPopoverList}
         id="user-popover"
         popover="auto"
+        onClick={hidePopover}
       >
         <li>{name ?? 'Гость'}</li>
 
@@ -69,16 +70,27 @@ export const UserPopover = memo(({ role, name }: UserPopoverProps) => {
                 <Link href={href}>{label}</Link>
               </li>
             ))}
-
-            <li>
-              <LogoutBtn
-                label="Выйти"
-                role={role}
-                className={styles.userPopoverBtn}
-                callback={hidePopover}
-              />
-            </li>
           </>
+        )}
+
+        {Array.isArray(role) ? null : (
+          <li>
+            <SignupBtn
+              label={role === null ? 'Забыл(а) пароль' : 'Смена пароля'}
+              className={styles.userPopoverBtn}
+              type={DIALOG_TYPE_ENUM.RESET}
+            />
+          </li>
+        )}
+
+        {role === null ? null : (
+          <li>
+            <LogoutBtn
+              label="Выйти"
+              role={role}
+              className={styles.userPopoverBtn}
+            />
+          </li>
         )}
       </ul>
     </>

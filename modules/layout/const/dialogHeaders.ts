@@ -3,5 +3,5 @@ import { DIALOG_TYPE_ENUM } from '@layout/enums';
 export const DIALOG_HEADERS = {
   [DIALOG_TYPE_ENUM.SIGN_IN]: 'Авторизация',
   [DIALOG_TYPE_ENUM.SIGN_UP]: 'Регистрация',
-  [DIALOG_TYPE_ENUM.RESET]: 'Сброс пароля',
+  [DIALOG_TYPE_ENUM.RESET]: 'Смена пароля',
 };

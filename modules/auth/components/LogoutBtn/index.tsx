@@ -12,26 +12,22 @@ type LogoutBtnProps = {
   label: string;
   role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[];
   className?: string;
-  callback?: () => void;
 };
 
-export const LogoutBtn = memo(
-  ({ label, className, callback, role }: LogoutBtnProps) => {
-    const dispatch = useAppDispatch();
-    const { push } = useRouter();
+export const LogoutBtn = memo(({ label, className, role }: LogoutBtnProps) => {
+  const dispatch = useAppDispatch();
+  const { push } = useRouter();
 
-    return (
-      <button
-        className={className}
-        type="button"
-        onClick={() => {
-          if (callback) callback();
-          dispatch(logoutUserThunk(role));
-          push('/');
-        }}
-      >
-        {label}
-      </button>
-    );
-  },
-);
+  return (
+    <button
+      className={className}
+      type="button"
+      onClick={() => {
+        dispatch(logoutUserThunk(role));
+        push('/');
+      }}
+    >
+      {label}
+    </button>
+  );
+});

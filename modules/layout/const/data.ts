@@ -13,8 +13,7 @@ export const ROUTES = [
 export const ROLE_LINK_LIST = {
   [ROLE_TYPE_ENUM.CUSTOMER]: [
     { href: '/office?section=personal', label: 'Данные' },
-    { href: '/orders', label: 'Ваши заказы' },
-    { href: '/office?section=settings', label: 'Настройки' },
+    { href: '/orders', label: 'Заказы' },
   ],
 
   [ROLE_TYPE_ENUM.PERFORMER]: [
@@ -23,7 +22,6 @@ export const ROLE_LINK_LIST = {
     { href: '/office?section=advertisements', label: 'Объявления' },
     { href: '/office?section=calendar', label: 'Календарь' },
     { href: '/office?section=orders', label: 'Заказы' },
-    { href: '/office?section=settings', label: 'Настройки' },
   ],
 
   [ROLE_TYPE_ENUM.ADMIN]: [{ href: '/cmspage', label: 'Модерация' }],

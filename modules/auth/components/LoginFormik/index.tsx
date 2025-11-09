@@ -87,8 +87,13 @@ export const LoginFormik = () => {
           <div>
             <SignupBtn
               className={styles.formikSignup}
-              label="Если нет аккаунта"
+              label="Нет аккаунта"
               type={DIALOG_TYPE_ENUM.SIGN_UP}
+            />
+            <SignupBtn
+              className={styles.formikSignup}
+              label="Забыл(a) пароль"
+              type={DIALOG_TYPE_ENUM.RESET}
             />
           </div>
         </Form>

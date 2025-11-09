@@ -42,4 +42,11 @@ export namespace AuthType {
     phone: string;
     role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[];
   };
+
+  type ResetQueryBody = {
+    login: string;
+    password: string;
+    code: string;
+    role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[];
+  };
 }

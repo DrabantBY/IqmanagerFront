@@ -2,9 +2,10 @@ import { useRef, useEffect } from 'react';
 
 import { selectDialogType, resetDialogState } from '@common/redux';
 
+import { DIALOG_HEADERS } from '@layout/const';
 import { DIALOG_TYPE_ENUM } from '@layout/enums';
 
-import { LoginFormik, SignupFormik } from '@auth/components';
+import { LoginFormik, ResetFormik, SignupFormik } from '@auth/components';
 
 import { useAppDispatch, useAppSelector } from 'store/store';
 
@@ -25,8 +26,8 @@ export const Dialog = () => {
   return type ? (
     <dialog ref={dialogRef} className={styles.dialogShell}>
       <h2 className={styles.dialogTitle}>
-        {type === DIALOG_TYPE_ENUM.SIGN_IN ? 'Авторизация' : null}
-        {type === DIALOG_TYPE_ENUM.SIGN_UP ? 'Регистрация' : null}
+        {DIALOG_HEADERS[type]}
+
         <button
           type="button"
           onClick={() => {
@@ -39,6 +40,7 @@ export const Dialog = () => {
       </h2>
       {type === DIALOG_TYPE_ENUM.SIGN_IN ? <LoginFormik /> : null}
       {type === DIALOG_TYPE_ENUM.SIGN_UP ? <SignupFormik /> : null}
+      {type === DIALOG_TYPE_ENUM.RESET ? <ResetFormik /> : null}
     </dialog>
   ) : null;
 };

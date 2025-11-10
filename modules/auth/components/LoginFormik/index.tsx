@@ -31,7 +31,7 @@ export const LoginFormik = () => {
               type="string"
               inputMode="numeric"
               name="username"
-              placeholder="Телефон"
+              placeholder="Логин"
             />
             <span className={styles.formikError}>
               <ErrorMessage name="username" />

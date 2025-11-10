@@ -6,17 +6,12 @@ import {
   STATUS_TYPE_ENUM,
 } from '@common/enums';
 
-export namespace BreadcrumbsType {
-  type Item = [string, string];
-
-  type Data = {
-    title: string;
+export namespace CommonType {
+  type Breadcrumbs = {
     path: string;
     links: { label: string; href: string }[];
   };
-}
 
-export namespace CommonType {
   type PartnerLink = {
     href: string;
     alt: string;

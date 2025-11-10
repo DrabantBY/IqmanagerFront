@@ -1,5 +1,5 @@
 import type { InferGetServerSidePropsType, GetServerSideProps } from 'next';
-import type { BreadcrumbsType, PostType } from '@common/types';
+import type { CommonType, PostType } from '@common/types';
 import type { PostsType } from '@posts/types';
 import type { CategoriesType } from '@categories/types';
 
@@ -9,6 +9,7 @@ import { DEFAULT_QUANTITY, BANNERS_DICTIONARY } from '@common/const';
 import { Breadcrumbs, CategoryList, Pagination } from '@common/components';
 import { Aside } from '@common/ui';
 import { useScreenSize } from '@common/hooks';
+import { parseHistory } from '@common/utils';
 
 import {
   PostsFilter,
@@ -34,7 +35,7 @@ type PostsPageProps = {
   query: Record<string, string | string[] | undefined>;
   posts: PostType.Card[];
   total: number;
-  breadcrumbs: BreadcrumbsType.Data;
+  breadcrumbs: CommonType.Breadcrumbs | null;
   currentCategory: CategoriesType.Data;
   parentCategory: CategoriesType.Data;
   subCategories: CategoriesType.Data[];
@@ -52,7 +53,6 @@ export const getServerSideProps = (async ({ query }) => {
 
   const [
     { posts, totalCount },
-    breadcrumbs,
     { currentCategory: parentCategory, subCategories },
   ] = await PostsService.loadPostsPageData(query as PostsType.QueryParams);
 
@@ -60,7 +60,7 @@ export const getServerSideProps = (async ({ query }) => {
     props: {
       query,
       posts,
-      breadcrumbs,
+      breadcrumbs: parseHistory(parentCategory.history),
       total: totalCount,
       currentCategory: subCategories.find(({ id }) => id === Number(query.id))!,
       parentCategory,
@@ -136,7 +136,7 @@ const PostsPage = ({
                   activeId={currentCategory.id}
                   title={parentCategory.categoryNames}
                   size={5}
-                  path={breadcrumbs.path}
+                  path={breadcrumbs?.path}
                 />
                 <PostsFilter initialValues={query as PostsType.QueryParams} />
               </Aside>
@@ -153,7 +153,7 @@ const PostsPage = ({
                 <Breadcrumbs
                   links={[
                     { label: 'Все категории', href: '' },
-                    ...breadcrumbs.links,
+                    ...(breadcrumbs?.links ?? []),
                   ]}
                   mobile={isMobile}
                 />

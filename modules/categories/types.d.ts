@@ -10,7 +10,7 @@ export namespace CategoriesType {
     metaTitle: string | null;
     metaDescription: string | null;
     blurImage: string | null;
-    history: string | null;
+    history: [string, string][] | null;
     title: string | null;
   };
 

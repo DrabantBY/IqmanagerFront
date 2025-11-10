@@ -8,7 +8,7 @@ export * from './sortWords';
 export * from './divideTextList';
 export * from './pickObjProps';
 export * from './debounce';
-export * from './parseBreadcumbs';
+export * from './parseHistory';
 export * from './formatSuffix';
 export * from './getLocalStorage';
 export * from './parseIframeSrc';

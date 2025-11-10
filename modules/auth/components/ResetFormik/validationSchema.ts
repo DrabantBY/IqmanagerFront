@@ -14,7 +14,7 @@ export const initialValues: AuthType.ResetQueryBody & { confirm: string } = {
 
 export const validationSchema = Yup.object().shape({
   login: Yup.string()
-    .matches(/^\+\d{11}$/, 'только знак + и 11 цифр')
+    // .matches(/^\+\d{11}$/, 'только знак + и 11 цифр')
     .required('обязательно для заполнения'),
   code: Yup.string().required('обязательно для заполнения'),
   password: Yup.string()

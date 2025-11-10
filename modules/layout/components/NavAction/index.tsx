@@ -27,11 +27,11 @@ export const NavAction = () => {
       <li>
         <SearchBtn />
       </li>
-      {role === ROLE_TYPE_ENUM.CUSTOMER ? (
-        <li>
-          <FavoritesLink size={favorites?.length} />
-        </li>
-      ) : null}
+      {/*{role === ROLE_TYPE_ENUM.CUSTOMER ? (*/}
+      {/*  <li>*/}
+      {/*    <FavoritesLink size={favorites?.length} />*/}
+      {/*  </li>*/}
+      {/*) : null}*/}
       {role === ROLE_TYPE_ENUM.CUSTOMER || role === null ? (
         <li>
           <NoSsrCartLink />

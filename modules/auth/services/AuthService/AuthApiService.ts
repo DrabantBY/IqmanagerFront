@@ -29,7 +29,7 @@ export class AuthApiService {
     );
   }
 
-  static async login({ role, ...body }: AuthType.LoginQueryBody) {
+  static async login({ role, username, password }: AuthType.LoginQueryBody) {
     const response = await ApiService.post(
       role === ROLE_TYPE_ENUM.CUSTOMER
         ? API.CLIENT.AUTH.LOGIN()
@@ -37,7 +37,10 @@ export class AuthApiService {
           ? API.PERFORMER.AUTH.LOGIN()
           : API.ADMIN.AUTH.LOGIN(),
       {
-        body: JSON.stringify(body),
+        body: JSON.stringify({
+          password,
+          username: username.replace(/\s/g, ''),
+        }),
         credentials: true,
       },
     );
@@ -48,13 +51,13 @@ export class AuthApiService {
     };
   }
 
-  static async signup({ role, ...body }: AuthType.SignupQueryBody) {
+  static async signup({ role, login, ...body }: AuthType.SignupQueryBody) {
     const response = await ApiService.post(
       role === ROLE_TYPE_ENUM.CUSTOMER
         ? API.CLIENT.AUTH.SIGNUP()
         : API.PERFORMER.AUTH.SIGNUP(),
       {
-        body: JSON.stringify(body),
+        body: JSON.stringify({ ...body, login: login.replace(/\s/g, '') }),
         credentials: true,
       },
     );
@@ -71,7 +74,7 @@ export class AuthApiService {
         ? API.CLIENT.AUTH.QUERY_CODE()
         : API.PERFORMER.AUTH.QUERY_CODE(),
       {
-        params: { p: `${phone}` },
+        params: { p: `${phone.replace(/\s/g, '')}` },
         credentials: true,
       },
     );
@@ -86,19 +89,23 @@ export class AuthApiService {
         ? API.CLIENT.AUTH.RESET_CODE()
         : API.PERFORMER.AUTH.RESET_CODE(),
       {
-        params: { p: `${phone}` },
+        params: { p: `${phone.replace(/\s/g, '')}` },
         credentials: true,
       },
     );
   }
 
-  static async resetPassword({ role, ...other }: AuthType.ResetQueryBody) {
+  static async resetPassword({
+    role,
+    login,
+    ...other
+  }: AuthType.ResetQueryBody) {
     await ApiService.post(
       role === ROLE_TYPE_ENUM.CUSTOMER
         ? API.CLIENT.AUTH.RESET_PASSWORD()
         : API.PERFORMER.AUTH.RESET_PASSWORD(),
       {
-        body: JSON.stringify(other),
+        body: JSON.stringify({ ...other, login: login.replace(/\s/g, '') }),
         credentials: true,
       },
     );

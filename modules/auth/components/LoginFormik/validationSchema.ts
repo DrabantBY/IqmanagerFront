@@ -12,7 +12,7 @@ export const initialValues: AuthType.LoginQueryBody = {
 
 export const validationSchema = Yup.object().shape({
   username: Yup.string()
-    .matches(/^\+\d{11}$/, 'только знак + и 11 цифр')
+    // .matches(/^\+\d{11}$/, 'только знак + и 11 цифр')
     .required('обязательно для заполнения'),
   password: Yup.string()
     .min(4, 'не менее 4 символов')

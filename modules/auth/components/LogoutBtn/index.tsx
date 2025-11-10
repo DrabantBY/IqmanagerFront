@@ -23,8 +23,8 @@ export const LogoutBtn = memo(({ label, className, role }: LogoutBtnProps) => {
       className={className}
       type="button"
       onClick={() => {
-        dispatch(logoutUserThunk(role));
         push('/');
+        dispatch(logoutUserThunk(role));
       }}
     >
       {label}

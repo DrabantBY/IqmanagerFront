@@ -13,7 +13,7 @@ export const FavoritesLink = memo(({ size = 0 }: FavoritesLinkProps) => {
   return (
     <Link
       className={styles.favoritesLink}
-      href="/office?section=favorites"
+      href="/favorites"
       target="_blank"
       data-count={size}
     >

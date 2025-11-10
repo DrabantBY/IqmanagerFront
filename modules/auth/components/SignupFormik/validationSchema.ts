@@ -28,7 +28,7 @@ export const validationSchema = Yup.object().shape({
     .matches(/^[a-zа-я]{2,18}$/i, 'содержит от 2 до 18 букв')
     .required('обязательно для заполнения'),
   login: Yup.string()
-    .matches(/^\+\d{11}$/, 'только знак + и 11 цифр')
+    // .matches(/^\+\d{11}$/, 'только знак + и 11 цифр')
     .required('обязательно для заполнения'),
   password: Yup.string()
     .min(4, 'не менее 4 символов')

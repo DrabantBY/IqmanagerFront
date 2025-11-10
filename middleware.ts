@@ -7,14 +7,11 @@ import { atobTokenJwt } from '@auth/utils';
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get('access_token');
-  const role = token
-    ? (atobTokenJwt(token.value.split('.')[1]).role ?? []) //TODO token payload key roles or role
-    : null;
+  const role = token ? atobTokenJwt(token.value.split('.')[1]).role : null;
 
   if (
-    pathname.startsWith('/cmspage') &&
-    !Array.isArray(role)
-    //TODO add || role.length === 0
+    (pathname.startsWith('/cmspage') && !Array.isArray(role)) ||
+    (Array.isArray(role) && role.length === 0)
   )
     return NextResponse.redirect(new URL('/', request.url));
 

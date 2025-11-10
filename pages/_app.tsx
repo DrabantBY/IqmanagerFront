@@ -4,29 +4,34 @@ import { ReactNode, JSX, useEffect } from 'react';
 
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
-
 import { useRouter } from 'next/router';
+import { Inter_Tight } from 'next/font/google';
+
 import { Component } from 'react';
 import { Provider } from 'react-redux';
 
-const DynamicModal = dynamic(() => import('../components/Modal/Modal'));
-
+import { loadUserThunk } from '@common/redux';
 import { ScreenSizeProvider, LoadingStateProvider } from '@common/providers';
+import { Loader } from '@common/ui';
 
 import { Alert, Dialog, Footer, Header } from '@layout/components';
 
-import { Loader } from '@common/ui';
-import { loadUserThunk } from '@common/redux';
-
 import EmojiSadIcon from 'public/assets/svg/emoji-sad.svg';
-
-import { wrapper } from 'store/store';
 
 import ErrorContainer from 'components/UI/Errors/ErrorContainer';
 import CookieBanner from 'components/CookieBanner/CookieBanner';
 
+import { wrapper } from 'store/store';
+
 import 'styles/global.css';
 import 'tailwindcss/tailwind.css';
+
+const DynamicModal = dynamic(() => import('../components/Modal/Modal'));
+
+const font = Inter_Tight({
+  weight: ['400', '500', '600', '700'],
+  subsets: ['cyrillic', 'latin'],
+});
 
 const App = ({ Component, ...rest }: AppProps) => {
   const { store, props } = wrapper.useWrappedStore(rest);
@@ -39,6 +44,11 @@ const App = ({ Component, ...rest }: AppProps) => {
 
   return (
     <>
+      <style jsx global>{`
+        html {
+          font-family: ${font.style.fontFamily};
+        }
+      `}</style>
       <Provider store={store}>
         <ScreenSizeProvider>
           <LoadingStateProvider>
@@ -74,6 +84,7 @@ const App = ({ Component, ...rest }: AppProps) => {
                 sizes="16x16"
                 href="/favicon-16-new.png?v=2"
               />
+
               <link
                 rel="icon"
                 type="image/png"

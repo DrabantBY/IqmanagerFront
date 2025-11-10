@@ -1,13 +1,12 @@
 import type { AppProps } from 'next/app';
 
-import { ReactNode, JSX, useEffect } from 'react';
-
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
+import Script from 'next/script';
 import { useRouter } from 'next/router';
 import { Inter_Tight } from 'next/font/google';
 
-import { Component } from 'react';
+import { Component, ReactNode, JSX, useEffect } from 'react';
 import { Provider } from 'react-redux';
 
 import { loadUserThunk } from '@common/redux';
@@ -16,6 +15,7 @@ import { Loader } from '@common/ui';
 
 import { Alert, Dialog, Footer, Header } from '@layout/components';
 
+import { ORGANISATION_JSON_LD } from 'public/scripts/jsonLd';
 import EmojiSadIcon from 'public/assets/svg/emoji-sad.svg';
 
 import ErrorContainer from 'components/UI/Errors/ErrorContainer';
@@ -44,66 +44,31 @@ const App = ({ Component, ...rest }: AppProps) => {
 
   return (
     <>
+      <Head>
+        <title>IQ Manager</title>
+        <meta name="description" content="Маркетплейс мероприятий номер 1" />
+      </Head>
       <style jsx global>{`
         html {
           font-family: ${font.style.fontFamily};
         }
       `}</style>
+      <Script src="/scripts/marquiz.js" />
+      <Script src="/scripts/mailru.js" />
+      <Script src="/scripts/yandex.js" />
+      <Script src="/scripts/roistat.js" />
+      <Script src="/scripts/utm.js" />
+      <Script src="/scripts/widjet.js" />
+      <Script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: ORGANISATION_JSON_LD,
+        }}
+      />
+
       <Provider store={store}>
         <ScreenSizeProvider>
           <LoadingStateProvider>
-            <Head>
-              <meta charSet="UTF-8" />
-              <meta name="web_author" content="IQmanager" />
-              <meta name="mobile-web-app-capable" content="yes" />
-              <meta name="msapplication-TileColor" content="#FFFFFF" />
-              <meta name="msapplication-TileImage" content="/favicon-144.png" />
-              <meta
-                name="viewport"
-                content="width=device-width, initial-scale=1"
-              />
-
-              <link
-                rel="apple-touch-icon"
-                href="/web-app-manifest-192x192.png"
-              />
-              <link
-                rel="icon"
-                href="/favicon-new.ico?v=2"
-                type="image/x-icon"
-              />
-              <link
-                rel="icon"
-                type="image/png"
-                sizes="32x32"
-                href="/favicon-32-new.png?v=2"
-              />
-              <link
-                rel="icon"
-                type="image/png"
-                sizes="16x16"
-                href="/favicon-16-new.png?v=2"
-              />
-
-              <link
-                rel="icon"
-                type="image/png"
-                sizes="192x192"
-                href="/web-app-manifest-192x192.png"
-              />
-              <link
-                rel="icon"
-                type="image/png"
-                sizes="512x512"
-                href="/web-app-manifest-512x512.png"
-              />
-              <link
-                rel="shortcut icon"
-                href="/favicon-new.ico?v=2"
-                type="image/x-icon"
-              />
-            </Head>
-
             <ErrorBoundary FallbackComponent={<ErrorFallback />}>
               <Dialog />
               <Alert />

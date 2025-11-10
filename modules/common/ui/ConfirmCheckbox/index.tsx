@@ -7,17 +7,22 @@ import styles from './styles.module.scss';
 type ConfirmCheckboxPropsType = {
   children?: ReactNode;
   name: string;
-  type?: 'checkbox' | 'radio';
+  type: 'checkbox' | 'radio';
+  value?: string;
 };
 
 export const ConfirmCheckbox = memo(
-  ({ children, name, type = 'checkbox' }: ConfirmCheckboxPropsType) => {
-    const [field, meta] = useField({ name, type });
+  ({ children, ...other }: ConfirmCheckboxPropsType) => {
+    const [field, meta] = useField(other);
 
     return (
-      <div>
+      <div className={styles.checkboxField}>
         <label className={styles.checkboxLabel}>
-          <input className={styles.checkboxInput} {...field} type={type} />
+          <input
+            className={styles.checkboxInput}
+            {...field}
+            type={other.type}
+          />
           <span className={styles.checkboxChild}>{children}</span>
         </label>
 

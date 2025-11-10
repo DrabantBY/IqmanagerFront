@@ -1,9 +1,9 @@
 import type { PostType } from '@common/types';
+import type { STATUS_TYPE_ENUM } from '@common/enums';
 import type { AdminPostType } from '../../types';
 
 import { API } from '@common/const';
 import { ApiService } from '@common/services';
-import { POST_STATUS_ENUM } from '@admin/components/PostAdminPage/const';
 
 export class PostAdminApiService {
   static async fetchList(params: Partial<AdminPostType.Filters>) {
@@ -56,7 +56,7 @@ export class PostAdminApiService {
     });
   }
 
-  static async upsertStatus(id: string | number, status: POST_STATUS_ENUM) {
+  static async upsertStatus(id: string | number, status: STATUS_TYPE_ENUM) {
     await ApiService.patch(API.ADMIN.POSTS.UPSERT_STATUS(id), {
       credentials: true,
       params: { status },

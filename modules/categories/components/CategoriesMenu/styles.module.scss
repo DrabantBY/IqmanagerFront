@@ -1,34 +1,14 @@
 @use 'styles/variables' as vars;
 
-.menuSection {
+.menuList {
   padding-block: 16px;
   padding-inline: 16px;
-
-  color: var(--clr-blue);
-  background-color: var(--clr-dark);
   border-radius: 20px;
   align-self: self-start;
-
-  @media screen and (min-width: vars.$lg) {
-    padding-block-start: 30px;
-    padding-inline: 45px;
-    padding-block-end: 70px;
-  }
-}
-
-.menuTitle {
-  font-size: 24px;
-  font-weight: 600;
-  margin-block-end: 40px;
-
-  @media screen and (min-width: vars.$lg) {
-    font-size: 36px;
-  }
-}
-
-.menuList {
   column-rule: 1px solid currentColor;
   font-size: 20px;
+  color: var(--clr-blue);
+  background-color: var(--clr-dark);
 
   li:hover {
     color: var(--clr-violet);
@@ -49,13 +29,16 @@
     column-count: 2;
     column-gap: 30px;
 
-    > li:not(:first-child) {
+    & > li:not(:first-child) {
       margin-block-start: 16px;
     }
+  }
 
-    @media screen and (min-width: vars.$lg) {
-      column-count: 3;
-      column-gap: 60px;
-    }
+  @media screen and (min-width: vars.$lg) {
+    column-count: 3;
+    column-gap: 60px;
+    padding-block-start: 30px;
+    padding-inline: 45px;
+    padding-block-end: 70px;
   }
 }

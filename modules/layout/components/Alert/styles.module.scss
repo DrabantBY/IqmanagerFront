@@ -1,0 +1,55 @@
+.alertDialog {
+  inset-inline-start: 100%;
+  inset-block-start: 100%;
+  transform: translate(0, 0);
+  font-size: 16px;
+  font-weight: 700;
+  background-color: transparent;
+
+  transition:
+    transform 0.2s,
+    display 0.2s,
+    overlay 0.2s;
+  transition-behavior: allow-discrete;
+
+  &::backdrop {
+    background-color: transparent;
+  }
+
+  &[open] {
+    transform: translate(-110%, -120%);
+
+    @starting-style {
+      transform: translate(0, 0);
+    }
+  }
+}
+
+.alertError,
+.alertSuccess,
+.alertWarning,
+.alertInfo {
+  inline-size: 320px;
+  padding-block: 32px;
+  padding-inline: 32px;
+  text-align: center;
+  text-wrap: balance;
+  border-radius: 6px;
+  color: var(--clr-white);
+}
+
+.alertError {
+  background-color: var(--clr-error);
+}
+
+.alertSuccess {
+  background-color: var(--clr-success);
+}
+
+.alertWarning {
+  background-color: var(--clr-warning);
+}
+
+.alertInfo {
+  background-color: var(--clr-black);
+}

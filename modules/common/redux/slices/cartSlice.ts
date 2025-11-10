@@ -26,6 +26,7 @@ const cartSlice = createSlice({
       return [];
     },
   },
+
   selectors: {
     selectCartIds: (state) => state,
   },

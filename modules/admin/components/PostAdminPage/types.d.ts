@@ -4,11 +4,9 @@ import type {
   POST_TYPE_ENUM,
   PAYMENT_TYPE_ENUM,
   DELIVERY_TYPE_ENUM,
+  STATUS_TYPE_ENUM,
+  CALENDAR_TYPE_ENUM,
 } from '@common/enums';
-
-import type { CALENDAR_TYPE_ENUM } from '@admin/const';
-
-import { POST_STATUS_ENUM } from './const';
 
 export namespace AdminPostType {
   type Filters = {
@@ -27,25 +25,6 @@ export namespace AdminPostType {
 
   type FetchResponse = { post: Data[]; size: number };
 
-  type Conditions = {
-    id: number;
-    minTime: number;
-    maxTime: number;
-    radius: number;
-    minPerson: number;
-    maxPerson: number;
-    additionalPrice: number;
-    askForTheAddress: boolean;
-    askTheNumberOfPeople: boolean;
-    askTheDuration: boolean;
-  };
-
-  type SideInfo = {
-    id: number;
-    value: string;
-    label: string;
-  };
-
   type Data = {
     id: number;
     name: string;
@@ -58,7 +37,7 @@ export namespace AdminPostType {
     lowPrice: boolean;
     star: boolean;
     likeIq: boolean;
-    status: POST_STATUS_ENUM;
+    status: STATUS_TYPE_ENUM;
     blocked: boolean;
     dateCreation: string;
     dateEdit: string;
@@ -66,7 +45,7 @@ export namespace AdminPostType {
     imagesSet: PostType.ImageSet[];
     videoSet: PostType.VideoSet[];
     pdfSet: PostType.DocSet[];
-    conditions: Conditions;
+    conditions: PostType.Conditions;
     extra: PostType.Extra[];
   };
 

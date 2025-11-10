@@ -1,4 +1,4 @@
-import type { AdminPostType } from '../../types';
+import type { PostType } from '@common/types';
 import { PostAdminSideInfoApiService } from './PostAdminSideInfoApiServide';
 
 export class PostAdminSideInfoService {
@@ -6,11 +6,11 @@ export class PostAdminSideInfoService {
     return PostAdminSideInfoApiService.fetchList(id);
   }
 
-  static insertOne(id: string | number, body: Partial<AdminPostType.SideInfo>) {
+  static insertOne(id: string | number, body: Partial<PostType.SideInfo>) {
     return PostAdminSideInfoApiService.insertOne(id, body);
   }
 
-  static upsertOne(id: string | number, body: Partial<AdminPostType.SideInfo>) {
+  static upsertOne(id: string | number, body: Partial<PostType.SideInfo>) {
     return PostAdminSideInfoApiService.upsertOne(id, body);
   }
 

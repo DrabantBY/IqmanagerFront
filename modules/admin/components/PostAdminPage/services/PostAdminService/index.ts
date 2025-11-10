@@ -1,7 +1,7 @@
 import type { PostType } from '@common/types';
+import type { STATUS_TYPE_ENUM } from '@common/enums';
 import type { AdminPostType } from '../../types';
 
-import { POST_STATUS_ENUM } from '../../const';
 import { PostAdminApiService } from './PostAdminApiService';
 
 export class PostAdminService {
@@ -33,7 +33,7 @@ export class PostAdminService {
     return PostAdminApiService.upsertStar(id);
   }
 
-  static upsertStatus(id: string | number, status: POST_STATUS_ENUM) {
+  static upsertStatus(id: string | number, status: STATUS_TYPE_ENUM) {
     return PostAdminApiService.upsertStatus(id, status);
   }
 

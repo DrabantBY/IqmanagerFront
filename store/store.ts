@@ -1,14 +1,18 @@
 import { configureStore, ThunkAction } from '@reduxjs/toolkit';
 import { Action } from 'redux';
-import { alertReducer, cartReducer } from '@common/redux';
+import {
+  alertReducer,
+  cartReducer,
+  userReducer,
+  dialogReducer,
+} from '@common/redux';
 
 import { headerSlice } from './HeaderData/headerSlice';
 import { postsSlice } from './Posts/postsSlice';
 import { selectedEventSlice } from './SelectedEvent/selectedEventSlice';
 
 import { modalSlice } from './Modal/modalSlice';
-import { sidebarSlice } from './SidebarStore/sidebarSlice';
-import { postByIdSlice } from './Posts/postByIdSlice';
+
 import { geolocationSlice } from './Geolocation/geolocationSlice';
 import { cmsSlice } from './CMS/cmsSlice';
 import { newPostSlice } from '../components/NewPostForm/model/slice/newPostSlice';
@@ -34,6 +38,8 @@ export const makeStore = () =>
     reducer: {
       alert: alertReducer,
       cart: cartReducer,
+      user: userReducer,
+      dialog: dialogReducer,
       [cmsSlice.name]: cmsSlice.reducer,
       [iqmanagerApi.reducerPath]: iqmanagerApi.reducer,
       [cmsApi.reducerPath]: cmsApi.reducer,
@@ -44,10 +50,8 @@ export const makeStore = () =>
       [selectedEventSlice.name]: selectedEventSlice.reducer,
       [postsSlice.name]: postsSlice.reducer,
       [headerSlice.name]: headerSlice.reducer,
-      [postByIdSlice.name]: postByIdSlice.reducer,
       [modalSlice.name]: modalSlice.reducer,
       [geolocationSlice.name]: geolocationSlice.reducer,
-      [sidebarSlice.name]: sidebarSlice.reducer,
       [avatarDrawerSlice.name]: avatarDrawerSlice.reducer,
       [newPostSlice.name]: newPostSlice.reducer,
       [extraPostSlice.name]: extraPostSlice.reducer,

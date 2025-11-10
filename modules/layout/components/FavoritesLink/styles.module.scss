@@ -1,0 +1,33 @@
+.favoritesLink {
+  position: relative;
+  block-size: 28px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--clr-blue);
+
+  &:hover {
+    color: var(--clr-violet);
+  }
+
+  &[data-count='0']::after {
+    display: none;
+  }
+
+  &::after {
+    content: attr(data-count);
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-start: 100%;
+    transform: translate(-50%, 14px);
+    block-size: 18px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    line-height: 16px;
+    border-radius: 100%;
+    color: var(--clr-blue);
+    background-color: var(--clr-green);
+  }
+}

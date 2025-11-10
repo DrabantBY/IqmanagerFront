@@ -1,3 +1,3 @@
 export * from './permissions';
-export * from './calendarTypeEnum';
+export * from './calendarTypeList';
 export * from './selectBoolData';

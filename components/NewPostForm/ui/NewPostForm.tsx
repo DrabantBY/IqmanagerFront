@@ -1,5 +1,5 @@
 import { ChangeEvent, useEffect, useState, useMemo } from 'react';
-
+import type { PostType as MyPost } from '@common/types';
 import Button from '../../UI/Buttons/Button';
 import { Input } from '../../UI/Input/Input';
 import { LoaderMain } from '../../UI/Loaders/LoaderMain';
@@ -7,7 +7,6 @@ import { LoaderSmall } from '../../UI/Loaders/LoaderSmall';
 import { Select } from '../../UI/Select/Select';
 import TextArea from '../../UI/TextArea/TextArea';
 import {
-  useAddVideoSetMutation,
   useCreatePostMutation,
   useDeleteImageFromPostMutation,
   useDeleteMainImageMutation,
@@ -38,7 +37,7 @@ import {
 import AreaSelectionInput from './AreaSelectionInput.tsx/AreaSelectionInput';
 import { ExtraPostForm } from './ExtraPostForm';
 import { CLIENT_SERVER_BASE, PERFORMER_SERVER_BASE } from '../../../consts/url';
-import { VideoType } from '../../../store/Posts/postByIdSlice';
+
 import ErrorMessages from './ErrorMessage';
 import { useCalendarsWithPostSelectQuery } from '../../PAGES/Backoffice/Sections/CalendarSection/model/api/calendarEventApi';
 import SubcategoriesComponent from './SubcategoriesComponent/SubcategoriesComponent';
@@ -142,7 +141,6 @@ export const NewPostForm = (props: NewPostFormProps) => {
   const [deleteMainImage] = useDeleteMainImageMutation();
 
   const [uploadPdfSet] = useUploadPdfSetMutation();
-  const [addVideoSet] = useAddVideoSetMutation();
   const [uploadVideo] = useUploadVideoMutation();
   const [deleteVideo] = useDeleteVideoMutation();
   const [uploadVideoPreview] = useUploadVideoPreviewMutation();
@@ -435,12 +433,15 @@ export const NewPostForm = (props: NewPostFormProps) => {
     const tempId = Number(new Date());
     newPostActions.setField({
       key: 'videos',
-      value: [...(formFields.videos as VideoType[]), { id: tempId, path: '' }],
+      value: [
+        ...(formFields.videos as MyPost.VideoSet[]),
+        { id: tempId, path: '' },
+      ],
     });
   };
 
   const onDeleteVideoLink = (id: number) => {
-    const filteredVideo = (formFields.videos as VideoType[]).filter(
+    const filteredVideo = (formFields.videos as MyPost.VideoSet[]).filter(
       (video) => video.id !== id,
     );
     newPostActions.setField({ key: 'videos', value: filteredVideo });
@@ -448,7 +449,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
 
   const onDeleteVideo = (key: string, id: number) => {
     setVideoKeys((prev) => [...prev, key]);
-    const filteredVideo = (formFields.videos as VideoType[]).filter(
+    const filteredVideo = (formFields.videos as MyPost.VideoSet[]).filter(
       (video) => video.id !== id,
     );
     newPostActions.setField({ key: 'videos', value: filteredVideo });
@@ -550,8 +551,6 @@ export const NewPostForm = (props: NewPostFormProps) => {
         setTimeout(() => {
           window.URL.revokeObjectURL(url);
         }, 100);
-      } else {
-        throw new Error('Invalid response data');
       }
     } catch (e) {
       showAlertError('Ошибка загрузки файла');
@@ -627,46 +626,22 @@ export const NewPostForm = (props: NewPostFormProps) => {
     }
   };
 
-  const needToFixDeliveryPrice = () => {
-    if (formFields.deliveryType === 'FIXED' && formFields.postType !== 'RENT')
-      return true;
-    if (
-      formFields.deliveryType === 'FIXED_AND_PER_KILOMETER' &&
-      formFields.postType !== 'RENT'
-    )
-      return true;
-    if (
-      formFields.deliveryType === 'FIXED_PLUS_FIXED' &&
-      formFields.postType !== 'RENT'
-    )
-      return true;
-    if (
-      formFields.deliveryType === 'FREE_LIMITED_FIXED' &&
-      formFields.postType !== 'RENT'
-    )
-      return true;
+  const needToFixDeliveryPrice = () =>
+    (formFields.deliveryType === 'FIXED' && formFields.postType !== 'RENT') ||
+    (formFields.deliveryType === 'FIXED_AND_PER_KILOMETER' &&
+      formFields.postType !== 'RENT') ||
+    (formFields.deliveryType === 'FIXED_PLUS_FIXED' &&
+      formFields.postType !== 'RENT') ||
+    (formFields.deliveryType === 'FREE_LIMITED_FIXED' &&
+      formFields.postType !== 'RENT');
 
-    return false;
-  };
-
-  const needForKilometerDeliveryPrice = () => {
-    if (
-      formFields.deliveryType === 'FIXED_AND_PER_KILOMETER' &&
-      formFields.postType !== 'RENT'
-    )
-      return true;
-    if (
-      formFields.deliveryType === 'FREE_LIMITED_KILOMETER' &&
-      formFields.postType !== 'RENT'
-    )
-      return true;
-    if (
-      formFields.deliveryType === 'PER_KILOMETER' &&
-      formFields.postType !== 'RENT'
-    )
-      return true;
-    return false;
-  };
+  const needForKilometerDeliveryPrice = () =>
+    (formFields.deliveryType === 'FIXED_AND_PER_KILOMETER' &&
+      formFields.postType !== 'RENT') ||
+    (formFields.deliveryType === 'FREE_LIMITED_KILOMETER' &&
+      formFields.postType !== 'RENT') ||
+    (formFields.deliveryType === 'PER_KILOMETER' &&
+      formFields.postType !== 'RENT');
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
@@ -846,7 +821,7 @@ export const NewPostForm = (props: NewPostFormProps) => {
               {formFields.pdfSet?.map((pdf) => (
                 <PDFPreview
                   key={pdf.id}
-                  fileName={pdf.name}
+                  fileName={pdf.name ?? ''}
                   onRemove={() => onRemovePDF(Number(pdf.id))}
                   onDownload={() => handleDownloadFile(pdf)}
                 />

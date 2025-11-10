@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import styles from './styles.module.scss';
 
-type BreadcrumbsPropsType = {
+type BreadcrumbsProps = {
   links: { label: string; href: string }[];
   root?: string;
   mobile?: boolean;
@@ -12,7 +12,7 @@ export const Breadcrumbs = ({
   links,
   root = '/categories',
   mobile = false,
-}: BreadcrumbsPropsType) => {
+}: BreadcrumbsProps) => {
   const routes = mobile
     ? [
         {

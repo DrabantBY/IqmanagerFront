@@ -1,19 +1,14 @@
 import { useFormikContext } from 'formik';
-// import { useRouter } from 'next/router';
+
 import React, { useCallback, useEffect } from 'react';
 import { useSelector } from 'react-redux';
-// import { useGetPostByIdQuery } from '../../../../../store/api/iqmApi';
-import { IndividualPost } from '../../../../../store/Posts/postByIdSlice';
+
 import { AppState } from '../../../../../store/store';
 import ExtrasContainer from '../../../../PAGES/SinglePost/Sections/ExtrasContainer';
-// import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
+import type { PostType } from '@common/types';
 
-const ExtraSelectionForm = (props: { postData: IndividualPost }) => {
-  // const locale = useRouter().locale;
+const ExtraSelectionForm = (props: { postData: PostType.Description }) => {
   const { setFieldValue } = useFormikContext();
-  // const selectedEventId = useSelector(
-  //   (state: AppState) => state.selectedEvent.id,
-  // );
 
   const selectedExtras = useSelector(
     (state: AppState) => state.selectedEvent.extras,

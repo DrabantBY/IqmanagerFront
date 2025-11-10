@@ -1,11 +1,11 @@
 import { useRouter } from 'next/router';
-import { CommentType } from '../../../../../store/Posts/postByIdSlice';
 import formatEventDate from '../../../../../utils/formatEventDate';
 import { LocalesEnum } from '../../../../Modal/LanguageAndLocation/LanguageSelection';
 import RatingContainer from '../../../../UI/PostCard/components/RatingContainer';
+import type { PostType } from '@common/types';
 
 interface Props {
-  comment: CommentType;
+  comment: PostType.Comment;
 }
 const ReviewCard = ({ comment }: Props) => {
   const { locale } = useRouter();

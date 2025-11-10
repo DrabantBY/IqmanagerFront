@@ -5,7 +5,11 @@ const Cmspage = () => {
   return (
     <>
       <Head>
-        <title>IQManager | CMS</title>
+        <title>Модерация | IQ Manager</title>
+        <meta
+          name="description"
+          content="страница управления данными сайта iqmanager.org"
+        />
       </Head>
       <CmsWrapper />
     </>

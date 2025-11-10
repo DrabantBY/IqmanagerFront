@@ -1,6 +1,6 @@
 import type { InferGetServerSidePropsType, GetServerSideProps } from 'next';
+import type { CommonType } from '@common/types';
 import type { CategoriesType } from '@categories/types';
-import type { BreadcrumbsType } from '@common/types';
 
 import Head from 'next/head';
 
@@ -8,6 +8,7 @@ import { BANNERS_DICTIONARY } from '@common/const';
 import { Aside } from '@common/ui';
 import { Breadcrumbs, CategoryList } from '@common/components';
 import { useScreenSize } from '@common/hooks';
+import { parseHistory } from '@common/utils';
 
 import { CategoriesMenu } from '@categories/components';
 import { CategoriesService } from '@categories/services';
@@ -27,7 +28,7 @@ type SubcategoriesPageProps = {
   list: CategoriesType.Data[];
   currentCategory: CategoriesType.Data;
   subCategories: CategoriesType.Data[];
-  breadcrumbs: BreadcrumbsType.Data;
+  breadcrumbs: CommonType.Breadcrumbs | null;
 };
 
 export const getServerSideProps = (async ({ params }) => {
@@ -35,7 +36,7 @@ export const getServerSideProps = (async ({ params }) => {
 
   const currentId = ids.at(-1)!;
 
-  const [list, { currentCategory, subCategories }, breadcrumbs] =
+  const [list, { currentCategory, subCategories }] =
     await CategoriesService.loadSubcategoriesPageData(currentId);
 
   return {
@@ -44,7 +45,7 @@ export const getServerSideProps = (async ({ params }) => {
       list,
       currentCategory,
       subCategories,
-      breadcrumbs,
+      breadcrumbs: parseHistory(currentCategory.history),
     },
   };
 }) satisfies GetServerSideProps<SubcategoriesPageProps>;
@@ -77,8 +78,6 @@ const SubcategoriesPage = ({
 
       <section>
         <div className="__container">
-          <h1 className="pageTitle">{currentCategory.categoryNames}</h1>
-
           {currentCategory.id === 1675 ? (
             <BannerSwiper>
               <SantaClausBanner />
@@ -103,23 +102,21 @@ const SubcategoriesPage = ({
       </section>
 
       <section>
+        <h1 className="pageTitle">{currentCategory.categoryNames}</h1>
+
         <div className={`${styles.categoryShell} __container`}>
           <Aside title="Все категории">
             <CategoryList list={list} activeId={activeId} hasPopular />
           </Aside>
 
-          <div>
-            <div className={styles.categoryHeader}>
-              <Breadcrumbs links={breadcrumbs.links} mobile={isMobile} />
+          {breadcrumbs ? (
+            <div>
+              <div className={styles.categoryHeader}>
+                <Breadcrumbs links={breadcrumbs.links} mobile={isMobile} />
+              </div>
+              <CategoriesMenu menu={subCategories} path={breadcrumbs.path} />
             </div>
-
-            <CategoriesMenu
-              menu={subCategories}
-              title={breadcrumbs.title}
-              path={breadcrumbs.path}
-              mobile={isMobile}
-            />
-          </div>
+          ) : null}
         </div>
       </section>
     </>

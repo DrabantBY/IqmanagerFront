@@ -45,7 +45,7 @@ export const ApplicationFormik = () => {
               placeholder="Телефон"
             />
             <span className={styles.formikError}>
-              <ErrorMessage className={styles.formikError} name="PHONE" />
+              <ErrorMessage name="PHONE" />
             </span>
           </div>
 
@@ -57,11 +57,11 @@ export const ApplicationFormik = () => {
               placeholder="Комментарий"
             />
             <span className={styles.formikError}>
-              <ErrorMessage className={styles.formikError} name="COMMENTS" />
+              <ErrorMessage name="COMMENTS" />
             </span>
           </div>
 
-          <ConfirmCheckbox name="policy">
+          <ConfirmCheckbox name="policy" type="checkbox">
             Ознакомлен(а) с{' '}
             <Link href="/policy" target="_blank">
               Политикой конфиденциальности

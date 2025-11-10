@@ -32,7 +32,7 @@ export class ApiService {
     });
 
     if (!response.ok) {
-      throw new Error(`Error code: ${response.status}`);
+      throw new Error(`${response.status}`);
     }
 
     return response;

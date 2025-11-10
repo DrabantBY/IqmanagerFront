@@ -1,6 +1,11 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { LocationType } from '../../components/Layout/Header/ClientHeader/Header';
 import { DEFAULT_USER_ADDRESS } from '../../consts/ymaps';
+
+export interface LocationType {
+  country: string;
+  region: string;
+  city: string;
+}
 
 export interface GeolocationState {
   coordinates: {

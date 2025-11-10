@@ -1,0 +1,16 @@
+.signupBtn {
+  block-size: 34px;
+  inline-size: fit-content;
+  display: grid;
+  place-items: center;
+  padding-inline: 12px;
+  font-size: 16px;
+  line-height: 1;
+  border-radius: 20px;
+  color: var(--clr-white);
+  background-color: var(--clr-blue);
+
+  &:hover {
+    background-color: var(--clr-violet);
+  }
+}

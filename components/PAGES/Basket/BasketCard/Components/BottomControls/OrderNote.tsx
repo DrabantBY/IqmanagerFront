@@ -1,7 +1,8 @@
 import React from 'react';
-import { PostTypes } from '../../../../../../store/Posts/postByIdSlice';
+
 import { IBasketItem, OrderStatusEnum } from '../../../BasketPageContainer';
 import { Clock } from './Clock';
+import { POST_TYPE_ENUM } from '@common/enums';
 
 const OrderNote = ({ basketItem }: { basketItem: IBasketItem }) => {
   switch (basketItem.status) {
@@ -60,7 +61,7 @@ const OrderNote = ({ basketItem }: { basketItem: IBasketItem }) => {
       return (
         <div className="bg-iqBlue p-3 w-[66%] text-center h-auto rounded-md smallText">
           <div>Ожидаем подтверждение исполнителем</div>
-          {basketItem.postType !== PostTypes.PRODUCT && (
+          {basketItem.postType !== POST_TYPE_ENUM.PRODUCT && (
             <>
               <div className="mt-3 smallText">До отмены заказа осталось:</div>
               <div className="w-fit mx-auto">
@@ -74,7 +75,7 @@ const OrderNote = ({ basketItem }: { basketItem: IBasketItem }) => {
       return (
         <div className="bg-iqBlue p-3 w-[66%] text-center h-auto rounded-md smallText">
           <div>Оплатите заказ</div>
-          {basketItem.postType !== PostTypes.PRODUCT && (
+          {basketItem.postType !== POST_TYPE_ENUM.PRODUCT && (
             <>
               <div className="mt-3">До отмены заказа осталось:</div>
               <div className="w-fit mx-auto">
@@ -88,7 +89,7 @@ const OrderNote = ({ basketItem }: { basketItem: IBasketItem }) => {
       return (
         <div className="bg-iqBlue p-3 w-[66%] text-center h-auto rounded-md smallText">
           <div>Внесен аванс. Оплатите оставшуюся часть цены</div>
-          {basketItem.postType !== PostTypes.PRODUCT && (
+          {basketItem.postType !== POST_TYPE_ENUM.PRODUCT && (
             <>
               <div className="mt-3">До отмены заказа осталось:</div>
               <div className="w-fit mx-auto">

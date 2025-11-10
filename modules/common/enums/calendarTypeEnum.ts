@@ -1,0 +1,4 @@
+export enum CALENDAR_TYPE_ENUM {
+  GENERAL = 'GENERAL',
+  POST_SINGLE = 'POST_SINGLE',
+}

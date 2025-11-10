@@ -3,14 +3,7 @@ import { useFormikContext } from 'formik';
 import { useRouter } from 'next/router';
 import { useSelector } from 'react-redux';
 import { useGetPostByIdQuery } from '../../../../../store/api/iqmApi';
-import {
-  DeliveryTypes,
-  ExtraType,
-  ExtraTypesEnum,
-  IndividualPost,
-  PaymentTypes,
-  PostTypes,
-} from '../../../../../store/Posts/postByIdSlice';
+
 import { AppState } from '../../../../../store/store';
 import { formatPrice } from '../../../../../utils/strings/formatPrice';
 import truncateString from '../../../../../utils/strings/truncateString';
@@ -18,6 +11,13 @@ import FancyTable, { ITableEntry } from '../../../../UI/FancyTable/FancyTable';
 import { LoaderMain } from '../../../../UI/Loaders/LoaderMain';
 import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
 import { formatTimestamp } from '../TimeSelectionForm/TimeSelectionForm';
+import {
+  DELIVERY_TYPE_ENUM,
+  EXTRA_TYPE_ENUM,
+  PAYMENT_TYPE_ENUM,
+  POST_TYPE_ENUM,
+} from '@common/enums';
+import { PostType } from '@common/types';
 
 const ConfirmationForm = () => {
   const { values: formValues } = useFormikContext<OrderFormValuesType>();
@@ -97,12 +97,12 @@ const ConfirmationForm = () => {
       const services: string[] = [];
 
       formValues.extras?.forEach((entry) => {
-        if (entry.type === ExtraTypesEnum.SELECT_SINGLE) {
+        if (entry.type === EXTRA_TYPE_ENUM.SINGLE) {
           tariff = entry.ratesAndServices[0]?.name ?? '';
         }
       });
       formValues.extras.forEach((entry) => {
-        if (entry.type === ExtraTypesEnum.SELECT_MULTIPLE) {
+        if (entry.type === EXTRA_TYPE_ENUM.MULTIPLE) {
           entry.ratesAndServices.forEach((extra) => {
             services.push(extra.name);
           });
@@ -128,7 +128,7 @@ const ConfirmationForm = () => {
     data.push({
       title: 'Адрес',
       values: [
-        postData.deliveryType === DeliveryTypes.NO_DELIVERY
+        postData.deliveryType === DELIVERY_TYPE_ENUM.NONE
           ? (postData.address ?? '')
           : (formValues.address?.join('  ->  ') ?? ''),
       ],
@@ -153,7 +153,8 @@ const ConfirmationForm = () => {
     });
     if (selectedEvent.priceDelivery) {
       data.push({
-        title: postData.postType === PostTypes.PRODUCT ? 'Доставка' : 'Выезд',
+        title:
+          postData.postType === POST_TYPE_ENUM.PRODUCT ? 'Доставка' : 'Выезд',
         values: [
           `${formatPrice(
             selectedEvent.priceDelivery,
@@ -197,14 +198,14 @@ export default ConfirmationForm;
 
 const calculatePrice = (
   formValues: OrderFormValuesType,
-  postData: IndividualPost,
+  postData: PostType.Description,
   distance: number,
 ) => {
   let sum = 0;
   let basePrice = postData.price;
   if (formValues.extras) {
     formValues.extras.forEach((largeExtra) => {
-      if (largeExtra.type === ExtraTypesEnum.SELECT_SINGLE) {
+      if (largeExtra.type === EXTRA_TYPE_ENUM.SINGLE) {
         basePrice = largeExtra.ratesAndServices[0].price;
       }
     });
@@ -220,13 +221,13 @@ const calculatePrice = (
   }
 
   // CALCULATE PRICE
-  if (postData.paymentType === PaymentTypes.PEOPLE && formValues.people) {
+  if (postData.paymentType === PAYMENT_TYPE_ENUM.PEOPLE && formValues.people) {
     sum += basePrice * formValues.people.numPeople;
-  } else if (postData.paymentType === PaymentTypes.HOURS && duration) {
+  } else if (postData.paymentType === PAYMENT_TYPE_ENUM.HOURS && duration) {
     sum += basePrice * duration;
-  } else if (postData.paymentType === PaymentTypes.FIX) {
+  } else if (postData.paymentType === PAYMENT_TYPE_ENUM.FIX) {
     if (
-      postData.postType === PostTypes.PRODUCT &&
+      postData.postType === POST_TYPE_ENUM.PRODUCT &&
       formValues.items &&
       formValues.items.numItems
     ) {
@@ -234,7 +235,7 @@ const calculatePrice = (
     } else {
       sum += basePrice;
     }
-  } else if (postData.paymentType === PaymentTypes.HOURS_AND_FIX) {
+  } else if (postData.paymentType === PAYMENT_TYPE_ENUM.MIX) {
     sum += basePrice;
     if (postData.conditions?.additionalPrice != null) {
       sum += postData.conditions.additionalPrice * duration;
@@ -244,7 +245,7 @@ const calculatePrice = (
   // CALCUCATE SELECTED EXTRAS
   if (formValues.extras) {
     formValues.extras.forEach((largeExtra) => {
-      if (largeExtra.type === ExtraTypesEnum.SELECT_MULTIPLE) {
+      if (largeExtra.type === EXTRA_TYPE_ENUM.MULTIPLE) {
         let currentExtrasSum = 0;
         largeExtra.ratesAndServices.forEach(
           (extra) => (currentExtrasSum += extra.price),
@@ -255,16 +256,16 @@ const calculatePrice = (
   }
 
   // Calculate price for delivery
-  if (postData.deliveryType === DeliveryTypes.FIXED) {
+  if (postData.deliveryType === DELIVERY_TYPE_ENUM.FIXED) {
     sum += postData.priceForDeliveryFix;
   }
 
-  if (postData.deliveryType === DeliveryTypes.FIXED_AND_PER_KILOMETER) {
+  if (postData.deliveryType === DELIVERY_TYPE_ENUM.FIXED_PER_KM) {
     sum += postData.priceForDeliveryFix;
     sum += postData.priceForDeliveryKm * distance;
   }
 
-  if (postData.deliveryType === DeliveryTypes.FIXED_PLUS_FIXED) {
+  if (postData.deliveryType === DELIVERY_TYPE_ENUM.FIXED_SUM) {
     if (
       postData.conditions?.radius !== undefined &&
       postData.conditions.radius !== null &&
@@ -276,7 +277,7 @@ const calculatePrice = (
     }
   }
 
-  if (postData.deliveryType === DeliveryTypes.FREE_LIMITED_FIXED) {
+  if (postData.deliveryType === DELIVERY_TYPE_ENUM.FREE_FIXED) {
     if (
       postData.conditions?.radius !== undefined &&
       postData.conditions.radius !== null &&
@@ -286,7 +287,7 @@ const calculatePrice = (
     }
   }
 
-  if (postData.deliveryType === DeliveryTypes.FREE_LIMITED_KILOMETER) {
+  if (postData.deliveryType === DELIVERY_TYPE_ENUM.FREE_PER_KM) {
     if (
       postData.conditions?.radius !== undefined &&
       postData.conditions.radius !== null &&
@@ -296,7 +297,7 @@ const calculatePrice = (
     }
   }
 
-  if (postData.deliveryType === DeliveryTypes.PER_KILOMETER) {
+  if (postData.deliveryType === DELIVERY_TYPE_ENUM.PER_KM) {
     sum += postData.priceForDeliveryKm * distance;
   }
 
@@ -321,7 +322,7 @@ export interface OrderFormValuesType {
   people?: {
     numPeople: number;
   };
-  extras?: ExtraType[];
+  extras?: PostType.Extra[];
   items?: {
     numItems: number;
   };

@@ -1,6 +1,5 @@
 export * from './Breadcrumbs';
 export * from './MobileMenu';
-export * from './Alert';
 export * from './InputRange';
 export * from './InputField';
 export * from './Calendar';
@@ -8,7 +7,6 @@ export * from './SearchLocation';
 export * from './CategoryList';
 export * from './PostCard';
 export * from './Pagination';
-export * from './CartLink';
 export * from './CartSwitch';
 export * from './ContactLinks';
 export * from './IframePlayer';

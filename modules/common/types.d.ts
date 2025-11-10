@@ -1,44 +1,21 @@
-import type { EXTRA_TYPE_ENUM } from '@common/enums';
+import {
+  DELIVERY_TYPE_ENUM,
+  EXTRA_TYPE_ENUM,
+  PAYMENT_TYPE_ENUM,
+  POST_TYPE_ENUM,
+  STATUS_TYPE_ENUM,
+} from '@common/enums';
 
-export namespace BreadcrumbsType {
-  type Item = [string, string];
-
-  type Data = {
-    title: string;
+export namespace CommonType {
+  type Breadcrumbs = {
     path: string;
     links: { label: string; href: string }[];
   };
-}
 
-export namespace CommonType {
   type PartnerLink = {
     href: string;
     alt: string;
     src: string;
-  };
-
-  type Post = {
-    id: number;
-    name: string;
-    title: string;
-    image: string;
-    blurImage: string;
-    address: string;
-    views: number;
-    comments: number;
-    like: boolean;
-    stars: number;
-    star: boolean;
-    lowPrice: boolean;
-    price: number;
-    currency: string;
-    paymentType: string;
-    status: string;
-  };
-
-  type Posts = {
-    posts: Post[];
-    totalCount: number;
   };
 
   type InputMode =
@@ -100,6 +77,51 @@ export namespace BitrixType {
 }
 
 export namespace PostType {
+  type Card = {
+    id: number;
+    name: string;
+    title: string;
+    image: string;
+    blurImage: string;
+    address: string;
+    views: number;
+    comments: number;
+    like: boolean;
+    stars: number;
+    star: boolean;
+    lowPrice: boolean;
+    price: number;
+    currency: string;
+    paymentType: PAYMENT_TYPE_ENUM;
+    status: STATUS_TYPE_ENUM;
+  };
+
+  type List = {
+    posts: Card[];
+    totalCount: number;
+  };
+
+  type Description = Card & {
+    performerId: number;
+    prepayment: number;
+    priceForDeliveryFix: number;
+    priceForDeliveryKm: number;
+    country: string;
+    region: string;
+    city: string;
+    postType: POST_TYPE_ENUM;
+    deliveryType: DELIVERY_TYPE_ENUM;
+    imagesSet: ImageSet[];
+    videoSet: VideoSet[];
+    pdfSet: DocSet[];
+    extra: Extra[];
+    comments: Comment[];
+    conditions: Conditions;
+    history: BreadcrumbsType.Item[] | null;
+    dateCreation: null | string;
+    dateEdit: null | string;
+  };
+
   type VideoPreview = {
     id: number;
     previewKey: string;
@@ -119,6 +141,25 @@ export namespace PostType {
 
   type ImageSet = { id: number; path: string };
 
+  type Conditions = {
+    id: number;
+    minTime: number;
+    maxTime: number;
+    radius: number;
+    minPerson: number;
+    maxPerson: number;
+    additionalPrice: number;
+    askForTheAddress: boolean;
+    askTheNumberOfPeople: boolean;
+    askTheDuration: boolean;
+  };
+
+  type SideInfo = {
+    id: number;
+    value: string;
+    label: string;
+  };
+
   type Rate = {
     id: number;
     name: string;
@@ -131,5 +172,13 @@ export namespace PostType {
     type: EXTRA_TYPE_ENUM;
     title: string;
     ratesAndServices: Rate[];
+  };
+
+  type Comment = {
+    id: number;
+    name: string;
+    text: string;
+    stars: number;
+    date: number;
   };
 }

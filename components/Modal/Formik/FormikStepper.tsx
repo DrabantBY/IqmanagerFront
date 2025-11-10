@@ -1,16 +1,10 @@
 import clsx from 'clsx';
-import { Children, ReactElement, useCallback, useState } from 'react';
+import { Children, ReactElement, useState } from 'react';
 import { Form, Formik, FormikConfig, FormikValues } from 'formik';
-
-import { useScreenSize, useShowAlert } from '@common/hooks';
 
 import Button from '../../UI/Buttons/Button';
 import ModalFooter from '../Components/ModalFooter';
 import FormProgressBar from './FormProgressBar';
-import { AppState, useAppDispatch, useAppSelector } from 'store/store';
-import { toggleModalOn } from 'store/Modal/modalSlice';
-
-import { useAvatarDrawerActions } from '../../Layout/AvatarDropdown/model/slice/avatarDrawerSlice';
 
 type FormikStepperProps = FormikConfig<FormikValues> & {
   resetToFirstStep?: boolean;
@@ -22,27 +16,7 @@ export function FormikStepper({
   resetToFirstStep,
   ...props
 }: FormikStepperProps) {
-  const dispatch = useAppDispatch();
-  const { showAlertWarning } = useShowAlert();
-  const isLoggedIn = useAppSelector(
-    (state: AppState) => state.header.isLoggedIn,
-  );
-  const mobile = useScreenSize();
-
-  const { setIsDrawerOpen, setDrawerChildren } = useAvatarDrawerActions();
-
   const [step, setStep] = useState(0);
-
-  const alertIsNoLogged = useCallback(() => {
-    showAlertWarning('Для начала Вам необходимо авторизоваться');
-
-    if (mobile) {
-      setIsDrawerOpen(true);
-      setDrawerChildren('REGISTER');
-    } else {
-      dispatch(toggleModalOn('REGISTER'));
-    }
-  }, [mobile, showAlertWarning]);
 
   const childrenArray = Children.toArray(children) as ReactElement[];
   const currentChild = childrenArray[step] as ReactElement<{
@@ -61,11 +35,6 @@ export function FormikStepper({
         {...props}
         validationSchema={currentChild?.props.validationSchema}
         onSubmit={async (values, helpers) => {
-          // if (!isLoggedIn) {
-          //   alertIsNoLogged();
-          //   return;
-          // }
-
           if (isLastStep()) {
             await props.onSubmit(values, helpers);
             isLastStep() && resetToFirstStep && setStep(0);

@@ -2,10 +2,13 @@ import type { InferGetStaticPropsType, GetStaticProps } from 'next';
 
 import Head from 'next/head';
 import Link from 'next/link';
+import Script from 'next/script';
 
 import { OurMapLocation } from '@googlemaps/OurMapLocation';
 
 import { ContactLinks } from '@common/components';
+
+import { BUSINESS_JSON_LD } from 'public/scripts/jsonLd';
 
 import styles from './page.module.scss';
 
@@ -36,45 +39,54 @@ export const getStaticProps = (() => {
 
 const ContactsPage = ({
   contacts,
-}: InferGetStaticPropsType<typeof getStaticProps>) => (
-  <>
-    <Head>
-      <title>
-        Контакты компании IQmanager: адрес офиса в Москве, карта, телефон для
-        связи
-      </title>
-      <meta
-        name="description"
-        content="Подробная контактная информация компании IQmanager. Адрес офиса в Москве с картой, режим работы. Телефоны служб для клиентов, e-mail, факс."
-      />
-    </Head>
+}: InferGetStaticPropsType<typeof getStaticProps>) => {
+  return (
+    <>
+      <Head>
+        <title>
+          Контакты компании IQmanager: адрес офиса в Москве, карта, телефон для
+          связи
+        </title>
+        <meta
+          name="description"
+          content="Подробная контактная информация компании IQmanager. Адрес офиса в Москве с картой, режим работы. Телефоны служб для клиентов, e-mail, факс."
+        />
+      </Head>
 
-    <section>
-      <div className="__container">
-        <h1 className="pageTitle">Наши контакты</h1>
-        <div className={styles.contactsBody}>
-          <OurMapLocation />
-          <div>
-            <h2 className={styles.contactsTitle}>Контактная информация</h2>
-            <ul className={styles.contactsList}>
-              <li>
-                Телефон:
-                <Link className="roistat-phone" href="tel:+88007758566">
-                  8 (800) 775 85 66
-                </Link>
-              </li>
-              {contacts.map(({ label, value }) => (
-                <li key={label}>
-                  {label}: <span>{value}</span>
+      <section>
+        <div className="__container">
+          <h1 className="pageTitle">Наши контакты</h1>
+          <div className={styles.contactsBody}>
+            <OurMapLocation />
+            <div>
+              <h2 className={styles.contactsTitle}>Контактная информация</h2>
+              <ul className={styles.contactsList}>
+                <li>
+                  Телефон:
+                  <Link className="roistat-phone" href="tel:+88007758566">
+                    8 (800) 775 85 66
+                  </Link>
                 </li>
-              ))}
-            </ul>
-            <ContactLinks />
+                {contacts.map(({ label, value }) => (
+                  <li key={label}>
+                    {label}: <span>{value}</span>
+                  </li>
+                ))}
+              </ul>
+              <ContactLinks />
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  </>
-);
+      </section>
+
+      <Script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: BUSINESS_JSON_LD,
+        }}
+      />
+    </>
+  );
+};
 
 export default ContactsPage;

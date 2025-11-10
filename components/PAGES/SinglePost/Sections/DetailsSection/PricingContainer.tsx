@@ -1,15 +1,13 @@
 import { useRouter } from 'next/router';
-import {
-  IndividualPost,
-  PaymentTypes,
-} from '../../../../../store/Posts/postByIdSlice';
 import { formatPrice } from '../../../../../utils/strings/formatPrice';
 import { LocalesEnum } from '../../../../Modal/LanguageAndLocation/LanguageSelection';
 import { mapPaymentType } from '../../../../NewPostForm/api/newPostFormApi';
 import FancyTable, { ITableEntry } from '../../../../UI/FancyTable/FancyTable';
+import type { PostType } from '@common/types';
+import { PAYMENT_TYPE_ENUM } from '@common/enums';
 
 interface Props {
-  post: IndividualPost;
+  post: PostType.Description;
 }
 
 const PricingContainer = ({ post }: Props) => {
@@ -19,26 +17,26 @@ const PricingContainer = ({ post }: Props) => {
     data.push({
       title: 'Стоимость',
       values: [
-        post.paymentType === PaymentTypes.FIX
+        post.paymentType === PAYMENT_TYPE_ENUM.FIX
           ? `${formatPrice(post.price, post.currency, locale as LocalesEnum)}`
-          : post.paymentType === PaymentTypes.PEOPLE
+          : post.paymentType === PAYMENT_TYPE_ENUM.PEOPLE
             ? `от ${formatPrice(
                 post.price,
                 post.currency,
                 locale as LocalesEnum,
               )} за чел.`
-            : post.paymentType === PaymentTypes.HOURS
+            : post.paymentType === PAYMENT_TYPE_ENUM.HOURS
               ? `${formatPrice(
                   post.price,
                   post.currency,
                   locale as LocalesEnum,
                 )}/час`
-              : post.paymentType === PaymentTypes.HOURS_AND_FIX
+              : post.paymentType === PAYMENT_TYPE_ENUM.MIX
                 ? `${formatPrice(post.price, post.currency, locale as LocalesEnum)}`
                 : '',
       ],
     });
-    if (post.paymentType === PaymentTypes.HOURS_AND_FIX) {
+    if (post.paymentType === PAYMENT_TYPE_ENUM.MIX) {
       data.push({
         title: 'Доплата',
         values: [
@@ -54,12 +52,6 @@ const PricingContainer = ({ post }: Props) => {
       title: 'Тип оплаты',
       values: [mapPaymentType[post.paymentType]],
     });
-    // if (post.prepayment) {
-    //   data.push({
-    //     title: t('prepayment'),
-    //     values: [`${post.prepayment}%`],
-    //   });
-    // }
 
     if (post.conditions?.minPerson || post.conditions?.maxPerson) {
       data.push({

@@ -1,4 +1,3 @@
-import { BreadcrumbsService } from '@common/services';
 import { CategoriesApiService } from './CategoriesApiService';
 
 export class CategoriesService {
@@ -13,7 +12,6 @@ export class CategoriesService {
     return Promise.all([
       CategoriesApiService.fetchList(),
       CategoriesApiService.fetchOne(id),
-      BreadcrumbsService.fetchList(id),
     ]);
   }
 

@@ -22,7 +22,7 @@ const initialState: PostSchema = {
   imagesSet: [],
   pdfSet: [],
   videoSet: [],
-  videos: [{ id: 0, path: '' }],
+  videos: [{ id: 0, path: '', preview: null }],
   image: '',
   template: null,
   calendarType: 'GENERAL',
@@ -54,14 +54,14 @@ const newPost = buildSlice({
           state.videos =
             Array.isArray(videos) && videos.length > 0
               ? videos
-              : [{ id: 0, path: '' }];
+              : [{ id: 0, path: '', preview: null }];
           continue;
         }
 
         state[key] = payload[key];
       }
     },
-    clearForm: () => ({ ...initialState })
+    clearForm: () => ({ ...initialState }),
   },
 });
 

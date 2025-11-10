@@ -1,12 +1,13 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { HYDRATE } from 'next-redux-wrapper';
-import { ExtraType } from '../Posts/postByIdSlice';
+
 import { AppThunk } from '../store';
+import type { PostType } from '@common/types';
 
 export interface SelectedEvent {
   id: number | null;
   address: string[] | null;
-  extras: ExtraType[];
+  extras: PostType.Extra[];
   priceDelivery: number;
 }
 
@@ -40,7 +41,7 @@ export const selectedEventSlice = createSlice({
       state,
       action: {
         payload: {
-          data: ExtraType;
+          data: PostType.Extra;
           extraId: number;
         };
       },
@@ -96,7 +97,7 @@ export const setSelectedEventId =
     );
   };
 export const setSelectedEventExtraById =
-  (extras: ExtraType, extraId: number): AppThunk =>
+  (extras: PostType.Extra, extraId: number): AppThunk =>
   (dispatch) => {
     dispatch(
       selectedEventSlice.actions.setEventExtraById({

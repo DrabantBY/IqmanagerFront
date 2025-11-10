@@ -5,10 +5,8 @@ import { useSelector } from 'react-redux';
 import { useGetPostByIdQuery } from '../../../../../store/api/iqmApi';
 import { setRouteDistance } from '../../../../../store/Geolocation/geolocationSlice';
 
-import { DeliveryTypes } from '../../../../../store/Posts/postByIdSlice';
 import { AppState, useAppDispatch } from '../../../../../store/store';
-// import { getGeoCoordsByAdress } from '../../../../../utils/getGeoCoordsByAdress/getGeoCoordsByAdress';
-// import { useFetchPointCoords } from '../../../../GoogleMap/useFetchPointCoords';
+
 import { useUserCoords } from '../../../../YandexMap/model/selectors/getUserCoords';
 
 import { LocalesEnum } from '../../../LanguageAndLocation/LanguageSelection';
@@ -18,6 +16,7 @@ import { OrderFormValuesType } from '../ConfirmationForm/ConfirmationForm';
 import { MapLocation } from '@googlemaps/MapLocation';
 
 import styles from './styles.module.scss';
+import { DELIVERY_TYPE_ENUM } from '@common/enums';
 
 const AddressForm = () => {
   const locale = useRouter().locale;
@@ -88,7 +87,7 @@ const AddressForm = () => {
           />
 
           <div className="w-full h-auto flex text-sm">
-            {postData.deliveryType === DeliveryTypes.NO_DELIVERY && (
+            {postData.deliveryType === DELIVERY_TYPE_ENUM.NONE && (
               <div className="my-3">
                 <div className="w-full text-left mb-2 text">
                   Услуга оказывается по адресу, обозначенному маркером:
@@ -98,7 +97,7 @@ const AddressForm = () => {
                 </div>
               </div>
             )}
-            {postData.deliveryType !== DeliveryTypes.NO_DELIVERY &&
+            {postData.deliveryType !== DELIVERY_TYPE_ENUM.NONE &&
               postData.address && (
                 <div className="my-3 flex w-full">
                   <div className="smallText w-1/4 shrink-0">Выезд из:</div>
@@ -114,9 +113,6 @@ const AddressForm = () => {
                 setAddresses={setAddresses}
                 addresses={addresses}
                 type={'POINT'}
-                // type={
-                //   postData.postType === PostTypes.TRANSPORT ? 'ROUTE' : 'POINT'
-                // }
               />
             </div>
           )}

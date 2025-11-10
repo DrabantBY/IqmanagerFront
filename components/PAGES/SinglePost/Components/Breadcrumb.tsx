@@ -6,7 +6,7 @@ import { useRouter } from 'next/router';
 import React, { Fragment } from 'react';
 
 interface Props {
-  data: [string, number][];
+  data: [string, string][];
   currentId?: number | null;
   origin: 'POST_PAGE' | 'CATEGORIES_PAGE';
 }
@@ -22,7 +22,7 @@ const Breadcrumb = ({ data, origin }: Props) => {
           if (index === formattedData.length - 1 && origin === 'POST_PAGE') {
             return `/posts/${entry[1]}/0?lg=${router.locale}`;
           } else {
-            return entry[1] === 0
+            return entry[1] === '0'
               ? `/categories`
               : `/categories/${entry[1]}?lg=${router.locale}`;
           }
@@ -57,13 +57,13 @@ export default Breadcrumb;
 
 export const formatData = (
   categoriesString: string,
-  data: [string, number][],
+  data: [string, string][],
 ) => {
   const trimmedData = data.filter((item) => {
     return item[0] && item[1] && item[0] !== 'root';
   });
-  const dataWithMainCategory: [string, number][] = [
-    [categoriesString, 0],
+  const dataWithMainCategory: [string, string][] = [
+    [categoriesString, '0'],
     ...trimmedData.reverse(),
   ];
   return dataWithMainCategory;

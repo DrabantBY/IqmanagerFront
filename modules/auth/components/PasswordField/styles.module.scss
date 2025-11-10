@@ -1,0 +1,54 @@
+.passwordField {
+  position: relative;
+  block-size: 52px;
+}
+
+.passwordInput {
+  line-height: 1;
+  inline-size: 100%;
+  block-size: 34px;
+  padding-inline-start: 24px;
+  padding-inline-end: 52px;
+  border: 1px solid currentColor;
+  border-radius: 20px;
+
+  &[type='password'] {
+    letter-spacing: 2px;
+
+    &::placeholder {
+      letter-spacing: initial;
+    }
+  }
+
+  &:focus {
+    color: var(--clr-violet);
+    caret-color: currentColor;
+    border-color: currentColor;
+  }
+
+  &::placeholder {
+    color: var(--clr-violet) !important;
+  }
+}
+
+.passwordError {
+  display: block;
+  inline-size: fit-content;
+  margin-inline-start: auto;
+  margin-inline-end: 12px;
+  line-height: 1;
+  font-size: 12px;
+  color: var(--clr-error);
+}
+
+.passwordBtn {
+  position: absolute;
+  inset-block-start: 7px;
+  inset-inline-end: 24px;
+  display: grid;
+  place-items: center;
+
+  &:hover {
+    color: var(--clr-violet);
+  }
+}

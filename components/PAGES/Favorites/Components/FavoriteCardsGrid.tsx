@@ -1,9 +1,10 @@
 import SearchIcon from 'public/assets/svg/search.svg';
 import React, { useCallback, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+
+import { selectUserFavorites, selectUserLogged } from '@common/redux';
 import { useWait } from '../../../../hooks/useWait';
-import { useGetFavoritesQuery } from '../../../../store/api/iqmApi';
-import { AppState } from '../../../../store/store';
+import { useGetFavoritesQuery } from 'store/api/iqmApi';
+import { useAppDispatch, useAppSelector } from 'store/store';
 import { Drawer } from '../../../UI/Drawer';
 import ErrorContainer from '../../../UI/Errors/ErrorContainer';
 import LoaderAbsolute from '../../../UI/Loaders/LoaderAbsolute';
@@ -14,12 +15,10 @@ import { useOrderDrawerState } from '../../Posts/model/selectors/orderDrawerSele
 import { useOrderDrawerActions } from '../../Posts/model/slice/orderDrawerSlice';
 
 const FavoriteCardsGrid = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
-  const isLoggedIn = useSelector((state: AppState) => state.header.isLoggedIn);
-  const favorites = useSelector(
-    (state: AppState) => state.header.data.favoritesIds,
-  );
+  const logged = useAppSelector(selectUserLogged);
+  const favorites = useAppSelector(selectUserFavorites);
   const { wait } = useWait(400);
   const { isOpen, children: drawerChildrenContent } = useOrderDrawerState();
   const { setIsOrderDrawerOpen } = useOrderDrawerActions();
@@ -33,7 +32,7 @@ const FavoriteCardsGrid = () => {
 
   const { data, isLoading, error } = useGetFavoritesQuery(
     {
-      favoritesArray: !isLoggedIn ? undefined : favorites,
+      favoritesArray: !logged ? undefined : favorites,
     },
     {
       refetchOnMountOrArgChange: true,

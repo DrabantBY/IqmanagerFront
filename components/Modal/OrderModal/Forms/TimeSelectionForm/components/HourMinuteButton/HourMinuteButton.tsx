@@ -3,7 +3,6 @@ import { useField } from 'formik';
 import { useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
-import { ConditionsType } from 'store/Posts/postByIdSlice';
 import { AppState } from 'store/store';
 import {
   CalendarDataType,
@@ -15,6 +14,7 @@ import CalendarNoteIndicator from './CalendarNoteIndicator';
 import CalendarNotePopup from './CalendarNotePopup';
 import IntervalStartIndicator from './IntervalStartIndicator';
 import { useShowAlert } from '@common/hooks';
+import type { PostType } from '@common/types';
 
 export const HourMinuteButton = ({
   interval,
@@ -25,7 +25,7 @@ export const HourMinuteButton = ({
 }: {
   interval: TimeIntervalType;
   calendarData: CalendarDataType[];
-  conditions: ConditionsType;
+  conditions: PostType.Conditions;
   index: number;
   isDisabled?: boolean;
 }) => {

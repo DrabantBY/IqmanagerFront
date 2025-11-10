@@ -2,11 +2,9 @@ import type { PostType } from '@common/types';
 
 import { GallerySlider, IframeSlider } from '@post/components';
 
-import { ImageType, VideoType } from 'store/Posts/postByIdSlice';
-
 interface Props {
-  photos: ImageType[];
-  videos: VideoType[];
+  photos: PostType.ImageSet[];
+  videos: PostType.VideoSet[];
 }
 const PhotosContainer = ({ photos, videos }: Props) => {
   return (

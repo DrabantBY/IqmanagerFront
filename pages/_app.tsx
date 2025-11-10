@@ -1,31 +1,37 @@
 import type { AppProps } from 'next/app';
-import type { ReactNode, JSX } from 'react';
 
-import dynamic from 'next/dynamic';
 import Head from 'next/head';
-
+import dynamic from 'next/dynamic';
+import Script from 'next/script';
 import { useRouter } from 'next/router';
-import { useEffect, Component } from 'react';
+import { Inter_Tight } from 'next/font/google';
+
+import { Component, ReactNode, JSX, useEffect } from 'react';
 import { Provider } from 'react-redux';
 
-const DynamicModal = dynamic(() => import('../components/Modal/Modal'));
-
+import { loadUserThunk } from '@common/redux';
 import { ScreenSizeProvider, LoadingStateProvider } from '@common/providers';
-import { Alert } from '@common/components';
 import { Loader } from '@common/ui';
 
-import EmojiSadIcon from 'public/assets/svg/emoji-sad.svg';
+import { Alert, Dialog, Footer, Header } from '@layout/components';
 
-import { wrapper } from 'store/store';
+import { ORGANISATION_JSON_LD } from 'public/scripts/jsonLd';
+import EmojiSadIcon from 'public/assets/svg/emoji-sad.svg';
 
 import ErrorContainer from 'components/UI/Errors/ErrorContainer';
 import CookieBanner from 'components/CookieBanner/CookieBanner';
 
-import { ClientLayout } from 'components/Layout/ClientLayout';
-import { AdminLayout } from 'components/Layout/AdminLayout';
+import { wrapper } from 'store/store';
 
 import 'styles/global.css';
 import 'tailwindcss/tailwind.css';
+
+const DynamicModal = dynamic(() => import('../components/Modal/Modal'));
+
+const font = Inter_Tight({
+  weight: ['400', '500', '600', '700'],
+  subsets: ['cyrillic', 'latin'],
+});
 
 const App = ({ Component, ...rest }: AppProps) => {
   const { store, props } = wrapper.useWrappedStore(rest);
@@ -33,86 +39,57 @@ const App = ({ Component, ...rest }: AppProps) => {
   const isCMSPage = asPath.includes('/cmspage');
 
   useEffect(() => {
-    if (sessionStorage.getItem('redirectAfterLogin')) {
-      sessionStorage.removeItem('redirectAfterLogin');
-    }
-    if (sessionStorage.getItem('justLoggedOut')) {
-      sessionStorage.removeItem('justLoggedOut');
-    }
+    store.dispatch(loadUserThunk());
   }, []);
 
   return (
     <>
+      <Head>
+        <title>IQ Manager</title>
+        <meta name="description" content="Маркетплейс мероприятий номер 1" />
+      </Head>
+      <style jsx global>{`
+        html {
+          font-family: ${font.style.fontFamily};
+        }
+      `}</style>
+      <Script src="/scripts/marquiz.js" />
+      <Script src="/scripts/mailru.js" />
+      <Script src="/scripts/yandex.js" />
+      <Script src="/scripts/roistat.js" />
+      <Script src="/scripts/utm.js" />
+      <Script src="/scripts/widjet.js" />
+      <Script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: ORGANISATION_JSON_LD,
+        }}
+      />
+
       <Provider store={store}>
         <ScreenSizeProvider>
           <LoadingStateProvider>
-            <Head>
-              <meta charSet="UTF-8" />
-              <meta name="web_author" content="IQmanager" />
-              <meta name="mobile-web-app-capable" content="yes" />
-              <meta name="msapplication-TileColor" content="#FFFFFF" />
-              <meta name="msapplication-TileImage" content="/favicon-144.png" />
-              <meta
-                name="viewport"
-                content="width=device-width, initial-scale=1"
-              />
-
-              <link
-                rel="apple-touch-icon"
-                href="/web-app-manifest-192x192.png"
-              />
-              <link
-                rel="icon"
-                href="/favicon-new.ico?v=2"
-                type="image/x-icon"
-              />
-              <link
-                rel="icon"
-                type="image/png"
-                sizes="32x32"
-                href="/favicon-32-new.png?v=2"
-              />
-              <link
-                rel="icon"
-                type="image/png"
-                sizes="16x16"
-                href="/favicon-16-new.png?v=2"
-              />
-              <link
-                rel="icon"
-                type="image/png"
-                sizes="192x192"
-                href="/web-app-manifest-192x192.png"
-              />
-              <link
-                rel="icon"
-                type="image/png"
-                sizes="512x512"
-                href="/web-app-manifest-512x512.png"
-              />
-              <link
-                rel="shortcut icon"
-                href="/favicon-new.ico?v=2"
-                type="image/x-icon"
-              />
-            </Head>
-
             <ErrorBoundary FallbackComponent={<ErrorFallback />}>
+              <Dialog />
               <Alert />
               <Loader />
               <DynamicModal />
 
               {isCMSPage ? (
-                <AdminLayout>
+                <>
                   <Component {...props.pageProps} />
-                  <CookieBanner />
-                </AdminLayout>
+                </>
               ) : (
-                <ClientLayout>
-                  <Component {...props.pageProps} />
-                  <CookieBanner />
-                </ClientLayout>
+                <>
+                  <Header />
+                  <main>
+                    <Component {...props.pageProps} />
+                  </main>
+                  <Footer />
+                </>
               )}
+
+              <CookieBanner />
             </ErrorBoundary>
           </LoadingStateProvider>
         </ScreenSizeProvider>

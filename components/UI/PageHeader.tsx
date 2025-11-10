@@ -10,7 +10,7 @@ interface Props {
   subtitle?: string;
   bannerClassName?: string;
   className?: string;
-  categoryTree?: [string, number][];
+  categoryTree?: [string, string][];
   categoryTitle?: string;
 }
 const PageHeader = ({

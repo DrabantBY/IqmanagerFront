@@ -1,8 +1,5 @@
-import { performerApi } from '../../../store/api/performerApi';
-import {
-  IndividualPost,
-  RatesAndServicesType,
-} from '../../../store/Posts/postByIdSlice';
+import { performerApi } from 'store/api/performerApi';
+
 import {
   Category,
   DeliveryType,
@@ -15,6 +12,8 @@ import {
   PostType,
   Subcategory,
 } from '../model/types/post';
+
+import type { PostType as MyPost } from '@common/types';
 
 export const mapPostType: Record<PostType, string> = {
   SERVICES: 'Услуги',
@@ -68,7 +67,7 @@ export interface RatesAndServicesArg {
   id: number;
 }
 export interface UpdateRatesAndServicesArg {
-  ratesAndServices: RatesAndServicesType[];
+  ratesAndServices: MyPost.Rate[];
   postId: number;
 }
 
@@ -85,10 +84,10 @@ export interface ConditionsArg {
   conditions: PerformerConditionsType;
   id: number;
 }
-export interface PerformerPostByIdResponce extends IndividualPost {
+export type PerformerPostByIdResponce = MyPost.Description & {
   template: number;
   categories: Subcategory[];
-}
+};
 
 const newPostFormApi = performerApi.injectEndpoints({
   endpoints: (build) => ({

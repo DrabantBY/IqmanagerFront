@@ -1,0 +1,71 @@
+@use 'styles/variables' as vars;
+
+.navShell {
+  flex-grow: 1;
+}
+
+.navList {
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+
+  & > li:not(.navLogo) {
+    display: none;
+  }
+
+  @media screen and (min-width: vars.$md) {
+    justify-content: space-between;
+
+    & > li:not(.navLogo) {
+      display: block;
+    }
+  }
+
+  @media screen and (min-width: vars.$xl) {
+    font-size: 20px;
+  }
+}
+
+.navApplication,
+.navLink {
+  block-size: 34px;
+  display: grid;
+  place-items: center;
+}
+
+.navLink {
+  &:hover {
+    color: var(--clr-violet);
+  }
+
+  @media screen and (min-width: vars.$xl) {
+    &[href^='tel'] {
+      font-weight: 700;
+      font-size: 16px;
+    }
+  }
+}
+
+.navApplication {
+  padding-inline: 16px;
+  border-radius: 20px;
+  background-color: var(--clr-green);
+
+  &:hover {
+    color: var(--clr-blue);
+    background-color: var(--clr-violet);
+  }
+}
+
+.navLogo {
+  justify-self: center;
+  &:hover {
+    svg {
+      transform: scale(1.1);
+    }
+  }
+}

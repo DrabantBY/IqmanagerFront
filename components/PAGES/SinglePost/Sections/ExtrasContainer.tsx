@@ -1,19 +1,16 @@
 import { useCallback, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 
-import {
-  ExtraType,
-  ExtraTypesEnum,
-} from '../../../../store/Posts/postByIdSlice';
 import { setSelectedEventExtraById } from '../../../../store/SelectedEvent/selectedEventSlice';
 import { AppState, useAppDispatch } from '../../../../store/store';
-import { CurrencyEnum } from '../../../../utils/currency/getCurrencyIcon';
 import ExtraCard from '../Components/ExtraCard';
+import type { PostType } from '@common/types';
+import { EXTRA_TYPE_ENUM } from '@common/enums';
 
 interface Props {
-  extra: ExtraType;
+  extra: PostType.Extra;
   mode?: 'MODAL' | 'NORMAL';
-  postCurrency: CurrencyEnum;
+  postCurrency: string;
 }
 
 const ExtrasContainer = ({ extra, postCurrency }: Props) => {
@@ -21,7 +18,7 @@ const ExtrasContainer = ({ extra, postCurrency }: Props) => {
   const dispatch = useAppDispatch();
 
   const checkTariff = useCallback(() => {
-    if (extra.type === ExtraTypesEnum.SELECT_SINGLE) {
+    if (extra.type === EXTRA_TYPE_ENUM.SINGLE) {
       const cheapestExtra = extra.ratesAndServices
         .slice()
         .sort((a, b) => a.price - b.price)[0];
@@ -42,9 +39,8 @@ const ExtrasContainer = ({ extra, postCurrency }: Props) => {
 
   useEffect(() => {
     const tariffSelected =
-      selectedEvent.extras.filter(
-        ({ type }) => type === ExtraTypesEnum.SELECT_SINGLE,
-      ).length > 0;
+      selectedEvent.extras.filter(({ type }) => type === EXTRA_TYPE_ENUM.SINGLE)
+        .length > 0;
 
     try {
       if (!tariffSelected || selectedEvent.extras.length === 0) {
@@ -67,7 +63,7 @@ const ExtrasContainer = ({ extra, postCurrency }: Props) => {
           <h2 className="boldText textGradient text-center">{extra.title}</h2>
         </div>
         <span className="smallText">
-          {extra.type === ExtraTypesEnum.SELECT_SINGLE
+          {extra.type === EXTRA_TYPE_ENUM.SINGLE
             ? 'Выберите только один вариант'
             : 'Выберите несколько'}
         </span>

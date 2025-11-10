@@ -1,0 +1,13 @@
+import type { AuthType } from '@auth/types';
+
+export const atobTokenJwt = (tokenPayload: string) => {
+  const base64Str = tokenPayload.replace(/[-_]/g, (s) =>
+    s === '-' ? '+' : '/',
+  );
+
+  const size = base64Str.length + 4 - (base64Str.length % 4 || 4);
+
+  return JSON.parse(
+    atob(base64Str.padEnd(size, '=')),
+  ) as AuthType.TokenJwtPayload;
+};

@@ -1,0 +1,49 @@
+.userPopoverIcon {
+  anchor-name: --user;
+  block-size: 28px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--clr-blue);
+  &:hover {
+    color: var(--clr-violet);
+  }
+}
+
+.userPopoverAction {
+  display: block;
+  padding-inline: 16px;
+  padding-block: 10px;
+  align-content: center;
+  inline-size: 100%;
+
+  &:hover {
+    color: var(--clr-blue);
+  }
+}
+
+.userPopoverList {
+  position-anchor: --user;
+  position-area: end span-start;
+  margin-block-start: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  color: var(--clr-violet);
+  border: 1px solid var(--clr-blue);
+  border-radius: 14px;
+  background-color: var(--clr-dark);
+
+  & > li:first-child {
+    padding-inline: 16px;
+    padding-block: 10px;
+    font-weight: 700;
+    color: var(--clr-white);
+    background-color: var(--clr-blue);
+  }
+
+  li:has(+ li) {
+    border-bottom: 1px solid var(--clr-violet-op);
+  }
+}

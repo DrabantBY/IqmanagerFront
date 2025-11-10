@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { CommonType } from '@common/types';
+import type { PostType } from '@common/types';
 
 import Link from 'next/link';
 
@@ -15,7 +15,7 @@ import styles from './styles.module.scss';
 
 type PostCardProps = {
   children: ReactNode;
-  post: CommonType.Post;
+  post: PostType.Card;
 };
 
 export const PostCard = ({ children, post }: PostCardProps) => {

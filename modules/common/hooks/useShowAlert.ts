@@ -1,7 +1,6 @@
 import { useCallback } from 'react';
 
-import { ALERT_DELAY } from '@common/const';
-import { showAlert } from '@common/redux';
+import { showSuccess, showInfo, showError, showWarning } from '@common/redux';
 
 import { useAppDispatch } from 'store/store';
 
@@ -9,19 +8,19 @@ export const useShowAlert = () => {
   const dispatch = useAppDispatch();
 
   const showAlertSuccess = useCallback((message: string) => {
-    dispatch(showAlert({ type: 'SUCCESS', message, delay: ALERT_DELAY }));
-  }, []);
-
-  const showAlertError = useCallback((message: string) => {
-    dispatch(showAlert({ type: 'ERROR', message, delay: ALERT_DELAY }));
-  }, []);
-
-  const showAlertWarning = useCallback((message: string) => {
-    dispatch(showAlert({ type: 'WARNING', message, delay: ALERT_DELAY }));
+    dispatch(showSuccess(message));
   }, []);
 
   const showAlertInfo = useCallback((message: string) => {
-    dispatch(showAlert({ type: 'INFO', message, delay: ALERT_DELAY }));
+    dispatch(showInfo(message));
+  }, []);
+
+  const showAlertError = useCallback((message: string) => {
+    dispatch(showError(message));
+  }, []);
+
+  const showAlertWarning = useCallback((message: string) => {
+    dispatch(showWarning(message));
   }, []);
 
   return { showAlertSuccess, showAlertError, showAlertWarning, showAlertInfo };

@@ -1,4 +1,4 @@
-export const getCurrencyIcon = (key: CurrencyEnum) => {
+export const getCurrencyIcon = (key: string) => {
   const str = CurrenciesMap[key] ? CurrenciesMap[key] : key;
   return `${str}${key !== CurrencyEnum.RUB ? ` (${key})` : ''}`;
 };

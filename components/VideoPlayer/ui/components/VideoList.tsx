@@ -4,14 +4,15 @@ import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import CloseIcon from '@mui/icons-material/Close';
 import UploadIcon from '@mui/icons-material/Upload';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import { VideoType } from '../../../../store/Posts/postByIdSlice';
+
 import VideoModal from '../../../ImagesModal/VideoModal';
 import { CLIENT_SERVER_BASE } from '../../../../consts/url';
 import fallbackBase64Img from '../../../../utils/fallbackBase64Img';
 import UndoIcon from '@mui/icons-material/Undo';
+import type { PostType } from '@common/types';
 
 interface VideoListProps {
-  videos: VideoType[];
+  videos: PostType.VideoSet[];
   onDeleteVideo: (key: string, id: number) => void;
   onPreviewChange: (data: { videoId: number; preview: File }) => void;
   onPreviewRemove: (videoId: number) => void;
@@ -23,7 +24,9 @@ const VideoList = ({
   onPreviewChange,
   onPreviewRemove,
 }: VideoListProps) => {
-  const [selectedVideo, setSelectedVideo] = useState<VideoType | null>(null);
+  const [selectedVideo, setSelectedVideo] = useState<PostType.VideoSet | null>(
+    null,
+  );
   const [showVideoModal, setShowVideoModal] = useState(false);
   const [updatedPreviews, setUpdatedPreviews] = useState<
     Record<number, boolean>

@@ -1,0 +1,38 @@
+@use 'styles/variables' as vars;
+
+.mobBtn {
+  display: block;
+
+  &:hover {
+    color: var(--clr-violet);
+  }
+
+  @media screen and (min-width: vars.$md) {
+    display: none;
+  }
+}
+
+.mobLink {
+  display: flex;
+  align-items: center;
+  &:hover {
+    color: var(--clr-violet);
+  }
+}
+
+.mobApplication {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 36px;
+  margin-block-start: 12px;
+  background-color: var(--clr-green);
+  border-radius: 20px;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--clr-blue);
+
+  &:hover {
+    background-color: var(--clr-violet);
+  }
+}

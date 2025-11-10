@@ -1,34 +1,31 @@
+import { DELIVERY_TYPE_ENUM, POST_TYPE_ENUM } from '@common/enums';
 import { useRouter } from 'next/router';
-import {
-  DeliveryTypes,
-  IndividualPost,
-  PostTypes,
-} from '../../../../../store/Posts/postByIdSlice';
 import { formatPrice } from '../../../../../utils/strings/formatPrice';
 import { LocalesEnum } from '../../../../Modal/LanguageAndLocation/LanguageSelection';
 import { mapDeliveryType } from '../../../../NewPostForm/api/newPostFormApi';
 import FancyTable, { ITableEntry } from '../../../../UI/FancyTable/FancyTable';
+import type { PostType } from '@common/types';
 
 interface Props {
-  post: IndividualPost;
+  post: PostType.Description;
 }
 
 const DeliveryContainer = ({ post }: Props) => {
   const locale = useRouter().locale;
   const formatBasePrice = () => {
     if (
-      post.deliveryType === DeliveryTypes.FREE_LIMITED_FIXED ||
-      post.deliveryType === DeliveryTypes.FREE_LIMITED_KILOMETER ||
-      post.deliveryType === DeliveryTypes.FREE_UNLIMITED
+      post.deliveryType === DELIVERY_TYPE_ENUM.FREE_FIXED ||
+      post.deliveryType === DELIVERY_TYPE_ENUM.FREE_PER_KM ||
+      post.deliveryType === DELIVERY_TYPE_ENUM.FREE
     ) {
       return 'Бесплатно (в пределах ###radius### км. от ###address###)'
         .replace('###radius###', post.conditions?.radius?.toString() ?? '0')
         .replace('###address###', post.address ?? '');
     }
     if (
-      post.deliveryType === DeliveryTypes.FIXED ||
-      post.deliveryType === DeliveryTypes.FIXED_AND_PER_KILOMETER ||
-      post.deliveryType === DeliveryTypes.FIXED_PLUS_FIXED
+      post.deliveryType === DELIVERY_TYPE_ENUM.FIXED ||
+      post.deliveryType === DELIVERY_TYPE_ENUM.FIXED_PER_KM ||
+      post.deliveryType === DELIVERY_TYPE_ENUM.FIXED_SUM
     ) {
       return `${formatPrice(
         post.priceForDeliveryFix,
@@ -36,7 +33,7 @@ const DeliveryContainer = ({ post }: Props) => {
         locale as LocalesEnum,
       )}`;
     }
-    if (post.deliveryType === DeliveryTypes.PER_KILOMETER) {
+    if (post.deliveryType === DELIVERY_TYPE_ENUM.PER_KM) {
       return `${formatPrice(
         post.priceForDeliveryKm,
         post.currency,
@@ -47,8 +44,8 @@ const DeliveryContainer = ({ post }: Props) => {
   };
   const formatAdditionalPrice = () => {
     if (
-      post.deliveryType === DeliveryTypes.FIXED_AND_PER_KILOMETER ||
-      post.deliveryType === DeliveryTypes.FREE_LIMITED_KILOMETER
+      post.deliveryType === DELIVERY_TYPE_ENUM.FIXED_PER_KM ||
+      post.deliveryType === DELIVERY_TYPE_ENUM.FREE_PER_KM
     ) {
       return '###price### за километр (при выезде за ###radius### км. от ###address###)'
         .replace('###radius###', post.conditions?.radius?.toString() ?? '0')
@@ -65,8 +62,8 @@ const DeliveryContainer = ({ post }: Props) => {
         );
     }
     if (
-      post.deliveryType === DeliveryTypes.FREE_LIMITED_FIXED ||
-      post.deliveryType === DeliveryTypes.FIXED_PLUS_FIXED
+      post.deliveryType === DELIVERY_TYPE_ENUM.FREE_FIXED ||
+      post.deliveryType === DELIVERY_TYPE_ENUM.FIXED_SUM
     ) {
       return '###price### (при выезде за ###radius### км. от ###address###)'
         .replace(
@@ -85,7 +82,7 @@ const DeliveryContainer = ({ post }: Props) => {
 
   const formatData = () => {
     const data: ITableEntry[] = [];
-    if (post.deliveryType === DeliveryTypes.NO_DELIVERY) {
+    if (post.deliveryType === DELIVERY_TYPE_ENUM.NONE) {
       data.push({
         title: 'Доставка',
         values: ['отсутствует'],
@@ -98,10 +95,10 @@ const DeliveryContainer = ({ post }: Props) => {
     }
 
     if (
-      post.deliveryType === DeliveryTypes.FIXED_AND_PER_KILOMETER ||
-      post.deliveryType === DeliveryTypes.FREE_LIMITED_KILOMETER ||
-      post.deliveryType === DeliveryTypes.FREE_LIMITED_FIXED ||
-      post.deliveryType === DeliveryTypes.FIXED_PLUS_FIXED
+      post.deliveryType === DELIVERY_TYPE_ENUM.FIXED_PER_KM ||
+      post.deliveryType === DELIVERY_TYPE_ENUM.FREE_PER_KM ||
+      post.deliveryType === DELIVERY_TYPE_ENUM.FREE_FIXED ||
+      post.deliveryType === DELIVERY_TYPE_ENUM.FIXED_SUM
     ) {
       data.push({
         title: 'Доплата',
@@ -110,7 +107,7 @@ const DeliveryContainer = ({ post }: Props) => {
     }
     data.push({
       title: 'Тип доставки',
-      values: [mapDeliveryType[post.deliveryType ?? DeliveryTypes.NO_DELIVERY]],
+      values: [mapDeliveryType[post.deliveryType ?? DELIVERY_TYPE_ENUM.NONE]],
     });
 
     return data;
@@ -122,7 +119,7 @@ const DeliveryContainer = ({ post }: Props) => {
       noBold={true}
       data={formatData()}
       tableHeader={
-        post.postType === PostTypes.PRODUCT
+        post.postType === POST_TYPE_ENUM.PRODUCT
           ? 'Стоимость доставки'
           : 'Стоимость выезда'
       }

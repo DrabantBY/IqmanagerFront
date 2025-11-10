@@ -12,7 +12,7 @@ export const ORGANISATION_JSON_LD = JSON.stringify({
   contactPoint: [
     {
       '@type': 'ContactPoint',
-      telephone: '+8-800-775-85-66',
+      telephone: '+7-966-132-26-77',
       contactType: 'customer support',
       areaServed: 'RU',
       availableLanguage: ['ru'],
@@ -35,7 +35,7 @@ export const BUSINESS_JSON_LD = JSON.stringify({
   name: 'IQ Manager (Москва)',
   image: 'https://iqmanager.org/office.webp',
   url: 'https://iqmanager.org/contacts',
-  telephone: '+8-800-775-85-66',
+  telephone: '+7-966-132-26-77',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'г. Москва',

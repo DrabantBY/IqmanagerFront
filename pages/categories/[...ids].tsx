@@ -21,6 +21,8 @@ import { FamilyBanner } from '@banners/FamilyBanner';
 import { PerformerBanner } from '@banners/PerformerBanner';
 import { ChecklistBanner } from '@banners/ChecklistBanner';
 
+import { BREADCRUMBS_JSON_LD } from 'public/scripts/jsonLd';
+
 import styles from './page.module.scss';
 
 type SubcategoriesPageProps = {
@@ -29,6 +31,7 @@ type SubcategoriesPageProps = {
   currentCategory: CategoriesType.Data;
   subCategories: CategoriesType.Data[];
   breadcrumbs: CommonType.Breadcrumbs | null;
+  seoBreadcrumbs: string;
 };
 
 export const getServerSideProps = (async ({ params }) => {
@@ -39,13 +42,21 @@ export const getServerSideProps = (async ({ params }) => {
   const [list, { currentCategory, subCategories }] =
     await CategoriesService.loadSubcategoriesPageData(currentId);
 
+  const breadcrumbs = parseHistory(currentCategory.history);
+
+  const seoBreadcrumbs = BREADCRUMBS_JSON_LD(
+    'categories',
+    breadcrumbs?.links ?? [],
+  );
+
   return {
     props: {
       activeId: Number(ids[0]),
       list,
       currentCategory,
       subCategories,
-      breadcrumbs: parseHistory(currentCategory.history),
+      breadcrumbs,
+      seoBreadcrumbs,
     },
   };
 }) satisfies GetServerSideProps<SubcategoriesPageProps>;
@@ -56,6 +67,7 @@ const SubcategoriesPage = ({
   currentCategory,
   subCategories,
   breadcrumbs,
+  seoBreadcrumbs,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const isMobile = useScreenSize();
 
@@ -73,6 +85,13 @@ const SubcategoriesPage = ({
             currentCategory.metaDescription ||
             `список разделов категории ${currentCategory.categoryNames}`
           }
+        />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: seoBreadcrumbs,
+          }}
         />
       </Head>
 

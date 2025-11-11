@@ -27,7 +27,7 @@ export const getStaticProps = (() => {
             '142301, Московская обл., м. о. Чехов, г. Чехов, ул. Монтажная, д. 3',
         },
         { label: 'Email:', value: 'IQmanager@iqmanager.org' },
-        { label: 'Телефон:', value: '8 800 775 85 66' },
+        { label: 'Телефон:', value: '7 800 775 85 66' },
         {
           label: 'Генеральный директор:',
           value: 'Маланичев Роман Александрович',

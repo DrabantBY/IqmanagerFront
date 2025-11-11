@@ -15,7 +15,7 @@ export class CategoriesApiService {
     return (await response.json()) as CategoriesType.Category;
   }
 
-  static async getPopularPosts() {
+  static async fetchPopularList() {
     const response = await ApiService.get(API.CLIENT.POSTS.POPULAR());
     return (await response.json()) as PostType.Card[];
   }

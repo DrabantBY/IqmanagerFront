@@ -1,11 +1,8 @@
 import { CategoriesApiService } from './CategoriesApiService';
 
 export class CategoriesService {
-  static loadCategoriesPageData() {
-    return Promise.all([
-      CategoriesApiService.fetchList(),
-      CategoriesApiService.getPopularPosts(),
-    ]);
+  static loadPopularList() {
+    return CategoriesApiService.fetchPopularList();
   }
 
   static loadList() {

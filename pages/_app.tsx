@@ -48,18 +48,19 @@ const App = ({ Component, ...rest }: AppProps) => {
       <Head>
         <title>IQ Manager</title>
         <meta name="description" content="Маркетплейс мероприятий номер 1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       <style jsx global>{`
         html {
           font-family: ${font.style.fontFamily};
         }
       `}</style>
-      {/*<Script src="/scripts/marquiz.js" />*/}
-      {/*<Script src="/scripts/mailru.js" />*/}
-      {/*<Script src="/scripts/yandex.js" />*/}
-      {/*<Script src="/scripts/roistat.js" />*/}
-      {/*<Script src="/scripts/utm.js" />*/}
-      {/*<Script src="/scripts/widjet.js" />*/}
+      <Script src="/scripts/marquiz.js" />
+      <Script src="/scripts/mailru.js" />
+      <Script src="/scripts/yandex.js" />
+      <Script src="/scripts/roistat.js" />
+      <Script src="/scripts/utm.js" />
+      <Script src="/scripts/widjet.js" />
       <Script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -1,33 +1,29 @@
 import type { InferGetServerSidePropsType, GetServerSideProps } from 'next';
 import type { PostType } from '@common/types';
-import type { CategoriesType } from '@categories/types';
 
 import Head from 'next/head';
 
 import { Aside } from '@common/ui';
-import { CategoryList } from '@common/components';
-import { PopularPosts } from '@categories/components';
+
+import { PopularMenu, PopularPosts } from '@categories/components';
 import { CategoriesService } from '@categories/services';
 
 import styles from './page.module.scss';
 
 type CategoriesPageProps = {
-  list: CategoriesType.Data[];
   posts: PostType.Card[];
 };
 
 export const getServerSideProps = (async () => {
-  const [list, posts] = await CategoriesService.loadCategoriesPageData();
+  const posts = await CategoriesService.loadPopularList();
   return {
     props: {
-      list,
       posts,
     },
   };
 }) satisfies GetServerSideProps<CategoriesPageProps>;
 
 const CategoriesPage = ({
-  list,
   posts,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   return (
@@ -43,7 +39,7 @@ const CategoriesPage = ({
         <div className="__container">
           <div className={styles.categoryShell}>
             <Aside title="Все категории">
-              <CategoryList list={list} hasPopular />
+              <PopularMenu />
             </Aside>
             <PopularPosts posts={posts} />
           </div>

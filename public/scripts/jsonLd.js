@@ -50,3 +50,32 @@ export const BUSINESS_JSON_LD = JSON.stringify({
     longitude: 37.66921307205599,
   },
 });
+
+export const BREADCRUMBS_JSON_LD = (pathname, links) =>
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: links.reduce(
+      (acc, { label, href }, index) => {
+        if (index === links.length - 1)
+          acc.push({ '@type': 'ListItem', position: index + 2, name: label });
+        else
+          acc.push({
+            '@type': 'ListItem',
+            position: index + 2,
+            name: label,
+            item: `https://iqmanager.org/${pathname}${href}`,
+          });
+
+        return acc;
+      },
+      [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Главная',
+          item: 'https://iqmanager.org',
+        },
+      ],
+    ),
+  });

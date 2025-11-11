@@ -30,6 +30,7 @@ import { PerformerBanner } from '@banners/PerformerBanner';
 import { PostsService } from '@posts/services';
 
 import styles from './page.module.scss';
+import { BREADCRUMBS_JSON_LD } from '../../public/scripts/jsonLd';
 
 type PostsPageProps = {
   query: Record<string, string | string[] | undefined>;
@@ -39,6 +40,7 @@ type PostsPageProps = {
   currentCategory: CategoriesType.Data;
   parentCategory: CategoriesType.Data;
   subCategories: CategoriesType.Data[];
+  seoBreadcrumbs: string;
 };
 
 export const getServerSideProps = (async ({ query }) => {
@@ -50,21 +52,32 @@ export const getServerSideProps = (async ({ query }) => {
       },
     };
   }
-
   const [
     { posts, totalCount },
     { currentCategory: parentCategory, subCategories },
   ] = await PostsService.loadPostsPageData(query as PostsType.QueryParams);
 
+  const breadcrumbs = parseHistory(parentCategory.history);
+
+  const currentCategory = subCategories.find(
+    ({ id }) => id === Number(query.id),
+  )!;
+
+  const seoBreadcrumbs = BREADCRUMBS_JSON_LD('categories', [
+    ...(breadcrumbs?.links ?? []),
+    { label: currentCategory.categoryNames, href: '' },
+  ]);
+
   return {
     props: {
       query,
       posts,
-      breadcrumbs: parseHistory(parentCategory.history),
+      breadcrumbs,
       total: totalCount,
-      currentCategory: subCategories.find(({ id }) => id === Number(query.id))!,
+      currentCategory,
       parentCategory,
       subCategories,
+      seoBreadcrumbs,
     },
   };
 }) satisfies GetServerSideProps<PostsPageProps>;
@@ -77,6 +90,7 @@ const PostsPage = ({
   currentCategory,
   parentCategory,
   subCategories,
+  seoBreadcrumbs,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const isMobile = useScreenSize();
 
@@ -94,6 +108,13 @@ const PostsPage = ({
             currentCategory.metaDescription ||
             `список объявлений категории ${currentCategory.categoryNames}`
           }
+        />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: seoBreadcrumbs,
+          }}
         />
       </Head>
 

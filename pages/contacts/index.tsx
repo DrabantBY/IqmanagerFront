@@ -52,7 +52,12 @@ const ContactsPage = ({
           content="Подробная контактная информация компании IQmanager. Адрес офиса в Москве с картой, режим работы. Телефоны служб для клиентов, e-mail, факс."
         />
       </Head>
-
+      <Script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: BUSINESS_JSON_LD,
+        }}
+      />
       <section>
         <div className="__container">
           <h1 className="pageTitle">Наши контакты</h1>
@@ -66,6 +71,12 @@ const ContactsPage = ({
                   <Link className="roistat-phone" href="tel:+88007758566">
                     8 (800) 775 85 66
                   </Link>
+                  <Link
+                    className={styles.contactsPhone}
+                    href="tel:+79661322677"
+                  >
+                    7 (966) 132 26 77
+                  </Link>
                 </li>
                 {contacts.map(({ label, value }) => (
                   <li key={label}>
@@ -78,13 +89,6 @@ const ContactsPage = ({
           </div>
         </div>
       </section>
-
-      <Script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: BUSINESS_JSON_LD,
-        }}
-      />
     </>
   );
 };

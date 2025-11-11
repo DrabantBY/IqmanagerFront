@@ -56,17 +56,12 @@ const PostPageContainer = ({ post }: Props) => {
 
   return (
     post && (
-      <div
-        id="POST_PAGE_CONTAINER"
-        className={clsx(
-          'post__container h-auto w-full flex flex-row sm:mb-[48px] md:mb-[109px] lg:mb-[189px]',
-        )}
-      >
+      <div className="h-auto w-full flex flex-row md:mb-[109px] lg:mb-[189px]">
         <div className="flex flex-col gap-y-6 h-auto w-full">
           <Breadcrumb data={post.history ?? []} origin="POST_PAGE" />
           <div className="flex w-full gap-x-6 gap-y-6 lg:flex-row sm:flex-col">
             <div className="flex flex-col lg:w-[65%] lg:gap-y-12 md:gap-y-9 sm:gap-y-6 justify-start">
-              <div className="flex flex-col gap-y-6 md:flex-row gap-x-6 justify-center bg-white md:rounded-iqL sm:rounded-iqM xl:py-6 xl:px-6 md:pt-2 md:pl-2 md:pr-[18px] md:pb-[18px] sm:px-2 sm:pt-2 sm:pb-6">
+              <div className="flex flex-col gap-y-6 md:flex-row gap-x-6 justify-center bg-white md:rounded-iqL sm:rounded-iqM">
                 <PhotosContainer
                   photos={[
                     { id: post.id, path: post.image },

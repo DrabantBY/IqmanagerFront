@@ -8,6 +8,10 @@ export class CategoriesService {
     ]);
   }
 
+  static loadList() {
+    return CategoriesApiService.fetchList();
+  }
+
   static loadSubcategoriesPageData(id: number | string) {
     return Promise.all([
       CategoriesApiService.fetchList(),

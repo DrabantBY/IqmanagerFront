@@ -9,7 +9,7 @@ import { Inter_Tight } from 'next/font/google';
 import { Component, ReactNode, JSX, useEffect } from 'react';
 import { Provider } from 'react-redux';
 
-import { loadUserThunk } from '@common/redux';
+import { loadMenuThunk, loadUserThunk } from '@common/redux';
 import { ScreenSizeProvider, LoadingStateProvider } from '@common/providers';
 import { Loader } from '@common/ui';
 
@@ -40,6 +40,7 @@ const App = ({ Component, ...rest }: AppProps) => {
 
   useEffect(() => {
     store.dispatch(loadUserThunk());
+    store.dispatch(loadMenuThunk());
   }, []);
 
   return (
@@ -53,12 +54,12 @@ const App = ({ Component, ...rest }: AppProps) => {
           font-family: ${font.style.fontFamily};
         }
       `}</style>
-      <Script src="/scripts/marquiz.js" />
-      <Script src="/scripts/mailru.js" />
-      <Script src="/scripts/yandex.js" />
-      <Script src="/scripts/roistat.js" />
-      <Script src="/scripts/utm.js" />
-      <Script src="/scripts/widjet.js" />
+      {/*<Script src="/scripts/marquiz.js" />*/}
+      {/*<Script src="/scripts/mailru.js" />*/}
+      {/*<Script src="/scripts/yandex.js" />*/}
+      {/*<Script src="/scripts/roistat.js" />*/}
+      {/*<Script src="/scripts/utm.js" />*/}
+      {/*<Script src="/scripts/widjet.js" />*/}
       <Script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

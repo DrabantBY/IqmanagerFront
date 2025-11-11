@@ -7,7 +7,7 @@ export const Header = () => {
     <header>
       <div className="__container">
         <div className={styles.headerShell}>
-          <MobList menu={[]} />
+          <MobList />
           <NavList />
           <NavAction />
         </div>

@@ -1,19 +1,17 @@
-import type { CategoriesType } from '@categories/types';
-
 import Link from 'next/link';
 
+import { selectMenu } from '@common/redux';
 import { SideMenuShell } from '@common/ui';
 import { CategoryList } from '@common/components';
 
 import MenuSvg from 'public/assets/svg/menu.svg';
 
 import styles from './styles.module.scss';
+import { useAppSelector } from 'store/store';
 
-type MobListProps = {
-  menu: CategoriesType.Data[];
-};
+export const MobList = () => {
+  const menu = useAppSelector(selectMenu);
 
-export const MobList = ({ menu }: MobListProps) => {
   return (
     <SideMenuShell
       title="Меню"

@@ -5,6 +5,7 @@ import {
   cartReducer,
   userReducer,
   dialogReducer,
+  menuReducer,
 } from '@common/redux';
 
 import { headerSlice } from './HeaderData/headerSlice';
@@ -39,6 +40,7 @@ export const makeStore = () =>
       alert: alertReducer,
       cart: cartReducer,
       user: userReducer,
+      menu: menuReducer,
       dialog: dialogReducer,
       [cmsSlice.name]: cmsSlice.reducer,
       [iqmanagerApi.reducerPath]: iqmanagerApi.reducer,

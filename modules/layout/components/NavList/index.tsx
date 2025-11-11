@@ -39,9 +39,9 @@ export const NavList = () => {
         <li>
           <Link
             className={`roistat-phone ${styles.navLink}`}
-            href="tel:+88007758566"
+            href="tel:+78007758566"
           >
-            8 (800) 775 85 66
+            7 (800) 775 85 66
           </Link>
         </li>
       </ul>

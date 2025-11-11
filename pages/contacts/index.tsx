@@ -68,8 +68,8 @@ const ContactsPage = ({
               <ul className={styles.contactsList}>
                 <li>
                   Телефон:
-                  <Link className="roistat-phone" href="tel:+88007758566">
-                    8 (800) 775 85 66
+                  <Link className="roistat-phone" href="tel:+78007758566">
+                    7 (800) 775 85 66
                   </Link>
                   <Link
                     className={styles.contactsPhone}

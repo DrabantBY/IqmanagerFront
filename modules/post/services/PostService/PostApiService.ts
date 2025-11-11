@@ -4,8 +4,14 @@ import { API } from '@common/const';
 import { ApiService } from '@common/services';
 
 export class PostApiService {
-  static async fetchOne(id: string | number) {
-    const response = await ApiService.get(API.CLIENT.POSTS.ITEM(id));
+  static async fetchOne(
+    id: string | number,
+    categoryId: string | number,
+    lg: string,
+  ) {
+    const response = await ApiService.get(API.CLIENT.POSTS.ITEM(id), {
+      params: { categoryId: `${categoryId}`, lg },
+    });
 
     return (await response.json()) as PostType.Description;
   }

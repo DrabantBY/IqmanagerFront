@@ -2,8 +2,6 @@ import clsx from 'clsx';
 
 import type { ReactNode } from 'react';
 
-import { formatData } from '../PAGES/SinglePost/Components/Breadcrumb';
-
 interface Props {
   breadcrumb?: ReactNode;
   title: string;
@@ -22,12 +20,6 @@ const PageHeader = ({
   categoryTree,
   categoryTitle = '',
 }: Props) => {
-  let mainCategory: string | undefined = undefined;
-
-  if (categoryTree) {
-    mainCategory = formatData('Категории', categoryTree)[1][0];
-  }
-
   return (
     <div className={clsx('flex mb-4 flex-col w-full h-auto', className)}>
       {bannerClassName && (
@@ -38,11 +30,6 @@ const PageHeader = ({
             'flex flex-col items-baseline w-full mb-4 gap-2',
           )}
         >
-          {mainCategory && (
-            <h2 className="bigTitle text-white xl:max-w-[593px] md:max-w-[478px] sm:max-w-[231px] text-center mx-auto">
-              {mainCategory}
-            </h2>
-          )}
           {categoryTitle && (
             <h3 className="subtitle text-white mt-4 text-center w-full">
               {categoryTitle}

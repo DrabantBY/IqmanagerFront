@@ -69,13 +69,13 @@ const ContactsPage = ({
                 <li>
                   Телефон:
                   <Link className="roistat-phone" href="tel:+78007758566">
-                    7 (800) 775 85 66
+                    +7 (800) 775-85-66
                   </Link>
                   <Link
                     className={styles.contactsPhone}
                     href="tel:+79661322677"
                   >
-                    7 (966) 132 26 77
+                    +7 (966) 132-26-77
                   </Link>
                 </li>
                 {contacts.map(({ label, value }) => (

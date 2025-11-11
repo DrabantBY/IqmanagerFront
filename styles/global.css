@@ -181,12 +181,7 @@ input::-webkit-inner-spin-button {
 }
 
 
-@media (max-width: 748.99px) {
-  .post__container {
-    padding-left: 4px;
-    padding-right: 4px;
-  }
-}
+
 
 .inputModal {
   position: relative;

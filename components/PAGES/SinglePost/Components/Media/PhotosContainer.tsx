@@ -8,7 +8,7 @@ interface Props {
 }
 const PhotosContainer = ({ photos, videos }: Props) => {
   return (
-    <div className="shrink-0 w-full md:max-w-[410px]">
+    <div className="mx-auto max-w-[350px] md:max-w-[410px]">
       <div>
         {photos.length > 0 ? (
           <GallerySlider imageList={photos as PostType.ImageSet[]} />

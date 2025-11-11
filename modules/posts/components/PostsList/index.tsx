@@ -6,13 +6,14 @@ import styles from './styles.module.scss';
 
 type PostsListProps = {
   posts: PostType.Card[];
+  categoryId: string | number;
 };
 
-export const PostsList = ({ posts }: PostsListProps) => {
+export const PostsList = ({ posts, categoryId }: PostsListProps) => {
   return (
     <ul className={styles.postsList}>
       {posts.map((post) => (
-        <PostCard key={post.id} post={post}>
+        <PostCard key={post.id} post={post} categoryId={categoryId}>
           <CartSwitch postId={post.id} />
         </PostCard>
       ))}

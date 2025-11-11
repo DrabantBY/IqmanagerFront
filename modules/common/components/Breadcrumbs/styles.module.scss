@@ -28,11 +28,6 @@
     margin-inline-end: 12px;
   }
 
-  & > li:last-child:not(:first-child) {
-    pointer-events: none;
-    color: var(--clr-cyan);
-  }
-
   a:hover {
     color: var(--clr-cyan);
   }

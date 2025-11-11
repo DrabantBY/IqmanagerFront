@@ -16,12 +16,20 @@ import styles from './styles.module.scss';
 type PostCardProps = {
   children: ReactNode;
   post: PostType.Card;
+  categoryId?: string | number;
 };
 
-export const PostCard = ({ children, post }: PostCardProps) => {
+export const PostCard = ({
+  children,
+  post,
+  categoryId = -1,
+}: PostCardProps) => {
   return (
     <li>
-      <Link className={styles.postCardShell} href={`/post/${post.id}`}>
+      <Link
+        className={styles.postCardShell}
+        href={{ pathname: `/post/${post.id}`, query: { categoryId } }}
+      >
         <Picture
           classFigure={styles.postCardFigure}
           classImage={styles.postCardImage}

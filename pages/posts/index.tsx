@@ -184,7 +184,7 @@ const PostsPage = ({
               {posts.length === 0 ? (
                 <LayoutBanner text={BANNERS_DICTIONARY.nodata} hasAction />
               ) : (
-                <PostsList posts={posts} />
+                <PostsList posts={posts} categoryId={currentCategory.id} />
               )}
 
               {total ? (

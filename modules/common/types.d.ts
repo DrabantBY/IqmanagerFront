@@ -117,9 +117,10 @@ export namespace PostType {
     extra: Extra[];
     comments: Comment[];
     conditions: Conditions;
-    history: BreadcrumbsType.Item[] | null;
-    dateCreation: null | string;
-    dateEdit: null | string;
+    history: [string, string][] | null;
+    categoryName: string | null;
+    dateCreation: string | null;
+    dateEdit: string | null;
   };
 
   type VideoPreview = {

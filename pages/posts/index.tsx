@@ -29,8 +29,9 @@ import { PerformerBanner } from '@banners/PerformerBanner';
 
 import { PostsService } from '@posts/services';
 
+import { BREADCRUMBS_JSON_LD } from 'public/scripts/jsonLd';
+
 import styles from './page.module.scss';
-import { BREADCRUMBS_JSON_LD } from '../../public/scripts/jsonLd';
 
 type PostsPageProps = {
   query: Record<string, string | string[] | undefined>;
@@ -64,7 +65,7 @@ export const getServerSideProps = (async ({ query }) => {
   )!;
 
   const seoBreadcrumbs = BREADCRUMBS_JSON_LD([
-    ...(breadcrumbs?.links ?? []),
+    ...breadcrumbs.links,
     { label: currentCategory.categoryNames, href: '' },
   ]);
 

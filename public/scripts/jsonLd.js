@@ -51,31 +51,55 @@ export const BUSINESS_JSON_LD = JSON.stringify({
   },
 });
 
-export const BREADCRUMBS_JSON_LD = (pathname, links) =>
+export const BREADCRUMBS_JSON_LD = (links) =>
   JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: links.reduce(
-      (acc, { label, href }, index) => {
-        if (index === links.length - 1)
-          acc.push({ '@type': 'ListItem', position: index + 2, name: label });
-        else
-          acc.push({
-            '@type': 'ListItem',
-            position: index + 2,
-            name: label,
-            item: `https://iqmanager.org/${pathname}${href}`,
-          });
-
-        return acc;
-      },
-      [
-        {
+    itemListElement: links.reduce((acc, { label, href }, index) => {
+      if (index === links.length - 1)
+        acc.push({ '@type': 'ListItem', position: index + 1, name: label });
+      else
+        acc.push({
           '@type': 'ListItem',
-          position: 1,
-          name: 'Главная',
-          item: 'https://iqmanager.org',
-        },
-      ],
-    ),
+          position: index + 1,
+          name: label,
+          item: `https://iqmanager.org${href}`,
+        });
+
+      return acc;
+    }, []),
+  });
+
+export const ARTICLE_JSON_LD = (
+  id,
+  categoryId,
+  name,
+  title,
+  image,
+  dateCreation,
+  dateEdit,
+  categoryName,
+) =>
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    mainEntityOfPage: `https://iqmanager.org/post/${id}?categoryId=${categoryId}`,
+    headline: name,
+    description: title,
+    image: `https://iqmanager.org${image}`,
+    datePublished: dateCreation,
+    dateModified: dateEdit,
+    author: { '@type': 'Organization', name: 'IQ Manager' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'IQ Manager',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://iqmanager.org/logo.png',
+        width: 112,
+        height: 112,
+      },
+    },
+    articleSection: categoryName ?? 'Популярно сейчас',
+    inLanguage: 'ru',
   });

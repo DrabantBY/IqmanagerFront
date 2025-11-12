@@ -53,54 +53,45 @@ const PostPageContainer = ({ post }: Props) => {
 
   return (
     post && (
-      <div className="h-auto w-full flex flex-row md:mb-[109px] lg:mb-[189px]">
-        <div className="flex w-full gap-x-6 gap-y-6 lg:flex-row sm:flex-col">
-          <div className="flex flex-col lg:w-[65%] lg:gap-y-12 md:gap-y-9 sm:gap-y-6 justify-start">
-            <div className="flex flex-col gap-y-6 md:flex-row gap-x-6 justify-center bg-white md:rounded-iqL sm:rounded-iqM">
-              <PhotosContainer
-                photos={[
-                  { id: post.id, path: post.image },
-                  ...(post.imagesSet ?? []),
-                ]}
-                videos={post.videoSet ?? []}
-              />
-              <div className="flex flex-col md:flex-col w-full gap-y-6">
-                <PostHeader post={post} />
-                <TranslatableDescription description={post.title} />
-                {/* PDFS */}
-                {post.pdfSet && post.pdfSet.length > 0 && (
-                  <PDFContainer pdfSet={post.pdfSet} />
-                )}
-              </div>
-            </div>
-            <div
-              id="extras_container"
-              className="flex self-start w-full h-auto flex-col gap-y-2"
-            >
-              {post.extra?.map((extra, index) => {
-                const isExtra = extra.ratesAndServices.length > 0;
-                if (!isExtra) return null;
-                return (
-                  <ExtrasContainer
-                    postCurrency={post.currency}
-                    mode="NORMAL"
-                    extra={extra}
-                    key={`post-extra-section-${extra.title}-${index}`}
-                  />
-                );
-              })}
-            </div>
+      <div className="lg:flex gap-2 mt-4">
+        <div>
+          <div>
+            <PhotosContainer
+              photos={[
+                { id: post.id, path: post.image },
+                ...(post.imagesSet ?? []),
+              ]}
+              videos={post.videoSet ?? []}
+            />
+            <div className="mt-4">
+              <PostHeader post={post} />
+              <TranslatableDescription description={post.title} />
 
-            {/* TABS */}
-            <TabsContainer panels={Panels} />
+              {post.pdfSet && post.pdfSet.length > 0 && (
+                <PDFContainer pdfSet={post.pdfSet} />
+              )}
+            </div>
           </div>
-          <aside
-            id="bascket_container"
-            className="w-full lg:w-[35%] h-max bg-white md:rounded-iqL sm:rounded-iqM p-6"
-          >
-            <AddToBasketContainer post={post} />
-          </aside>
+          <div>
+            {post.extra?.map((extra, index) => {
+              const isExtra = extra.ratesAndServices.length > 0;
+              if (!isExtra) return null;
+              return (
+                <ExtrasContainer
+                  postCurrency={post.currency}
+                  mode="NORMAL"
+                  extra={extra}
+                  key={`post-extra-section-${extra.title}-${index}`}
+                />
+              );
+            })}
+          </div>
+
+          <TabsContainer panels={Panels} />
         </div>
+        <aside className="lg:min-w-[400px] xl:min-w-[500px]">
+          <AddToBasketContainer post={post} />
+        </aside>
       </div>
     )
   );

@@ -8,16 +8,14 @@ interface Props {
 }
 const PhotosContainer = ({ photos, videos }: Props) => {
   return (
-    <div className="mx-auto max-w-[350px] md:max-w-[410px]">
-      <div>
-        {photos.length > 0 ? (
-          <GallerySlider imageList={photos as PostType.ImageSet[]} />
-        ) : null}
+    <div className="m-auto max-w-[350px] md:max-w-[600px]">
+      {photos.length > 0 ? (
+        <GallerySlider imageList={photos as PostType.ImageSet[]} />
+      ) : null}
 
-        {videos.length > 0 ? (
-          <IframeSlider videoList={videos as PostType.VideoSet[]} />
-        ) : null}
-      </div>
+      {videos.length > 0 ? (
+        <IframeSlider videoList={videos as PostType.VideoSet[]} />
+      ) : null}
     </div>
   );
 };

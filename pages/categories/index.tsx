@@ -29,11 +29,8 @@ const CategoriesPage = ({
   return (
     <>
       <Head>
-        <title>Все категории | IQ Manager</title>
-        <meta
-          name="description"
-          content="список всех категорий и популярных объявлений"
-        />
+        <title>Популярно сейчас | IQ Manager</title>
+        <meta name="description" content="список популярных объявлений" />
       </Head>
       <section>
         <div className="__container">

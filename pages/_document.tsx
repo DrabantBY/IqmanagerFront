@@ -4,7 +4,6 @@ export default function Document() {
   return (
     <Html>
       <Head>
-        <meta charSet="UTF-8" />
         <meta name="mobile-web-app-capable" content="yes" />
         <link rel="icon" href="/favicon-new.ico?v=2" type="image/x-icon" />
         <link

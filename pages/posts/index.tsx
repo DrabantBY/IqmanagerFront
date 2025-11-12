@@ -36,7 +36,7 @@ type PostsPageProps = {
   query: Record<string, string | string[] | undefined>;
   posts: PostType.Card[];
   total: number;
-  breadcrumbs: CommonType.Breadcrumbs | null;
+  breadcrumbs: CommonType.Breadcrumbs;
   currentCategory: CategoriesType.Data;
   parentCategory: CategoriesType.Data;
   subCategories: CategoriesType.Data[];
@@ -63,7 +63,7 @@ export const getServerSideProps = (async ({ query }) => {
     ({ id }) => id === Number(query.id),
   )!;
 
-  const seoBreadcrumbs = BREADCRUMBS_JSON_LD('categories', [
+  const seoBreadcrumbs = BREADCRUMBS_JSON_LD([
     ...(breadcrumbs?.links ?? []),
     { label: currentCategory.categoryNames, href: '' },
   ]);
@@ -171,13 +171,7 @@ const PostsPage = ({
                   />
                 ) : null}
 
-                <Breadcrumbs
-                  links={[
-                    { label: 'Все категории', href: '' },
-                    ...(breadcrumbs?.links ?? []),
-                  ]}
-                  mobile={isMobile}
-                />
+                <Breadcrumbs links={breadcrumbs.links} mobile={isMobile} />
                 <Sorting pathname="/posts" query={query} mobile={isMobile} />
               </div>
 

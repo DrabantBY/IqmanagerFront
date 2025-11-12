@@ -30,7 +30,7 @@ type SubcategoriesPageProps = {
   list: CategoriesType.Data[];
   currentCategory: CategoriesType.Data;
   subCategories: CategoriesType.Data[];
-  breadcrumbs: CommonType.Breadcrumbs | null;
+  breadcrumbs: CommonType.Breadcrumbs;
   seoBreadcrumbs: string;
 };
 
@@ -44,10 +44,7 @@ export const getServerSideProps = (async ({ params }) => {
 
   const breadcrumbs = parseHistory(currentCategory.history);
 
-  const seoBreadcrumbs = BREADCRUMBS_JSON_LD(
-    'categories',
-    breadcrumbs?.links ?? [],
-  );
+  const seoBreadcrumbs = BREADCRUMBS_JSON_LD(breadcrumbs?.links ?? []);
 
   return {
     props: {
@@ -128,14 +125,12 @@ const SubcategoriesPage = ({
             <CategoryList list={list} activeId={activeId} hasPopular />
           </Aside>
 
-          {breadcrumbs ? (
-            <div>
-              <div className={styles.categoryHeader}>
-                <Breadcrumbs links={breadcrumbs.links} mobile={isMobile} />
-              </div>
-              <CategoriesMenu menu={subCategories} path={breadcrumbs.path} />
+          <div>
+            <div className={styles.categoryHeader}>
+              <Breadcrumbs links={breadcrumbs.links} mobile={isMobile} />
             </div>
-          ) : null}
+            <CategoriesMenu menu={subCategories} path={breadcrumbs.path} />
+          </div>
         </div>
       </section>
     </>

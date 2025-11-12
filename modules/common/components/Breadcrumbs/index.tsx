@@ -6,13 +6,10 @@ type BreadcrumbsProps = {
   links: { label: string; href: string }[];
   root?: string;
   mobile?: boolean;
+  hasPosts?: boolean;
 };
 
-export const Breadcrumbs = ({
-  links,
-  root = '/categories',
-  mobile = false,
-}: BreadcrumbsProps) => {
+export const Breadcrumbs = ({ links, mobile = false }: BreadcrumbsProps) => {
   const routes = mobile
     ? [
         {
@@ -25,17 +22,13 @@ export const Breadcrumbs = ({
   return (
     <div id="breadcrumbs" className={styles.breadcrumbsShell}>
       <ul className={styles.breadcrumbsList}>
-        {routes.map(({ label, href }, index) => {
-          const link = `${root}${href}`;
-
-          return (
-            <li key={index}>
-              <Link href={link} scroll={false}>
-                {index === routes.length - 1 ? label : `${label} /`}
-              </Link>
-            </li>
-          );
-        })}
+        {routes.map(({ label, href }, index) => (
+          <li key={index}>
+            <Link href={href} scroll={false}>
+              {index === routes.length - 1 ? label : `${label} /`}
+            </Link>
+          </li>
+        ))}
       </ul>
     </div>
   );

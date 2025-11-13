@@ -129,7 +129,7 @@ export const API = {
     POPULAR: () => `${API.CLIENT.BASE()}/api/pop`,
     BANNERS: () => `${API.CLIENT.BASE()}/api/getAllBanners`,
     STARS: () => `${API.CLIENT.BASE()}/api/stars`,
-
+    SEARCH: () => `${API.CLIENT.BASE()}/api/search`,
     BITRIX: () =>
       'https://iqmanager.bitrix24.ru/rest/13/y4gpfne9363o6bzz/crm.lead.add',
 

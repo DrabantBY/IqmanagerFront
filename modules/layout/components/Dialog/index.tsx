@@ -6,6 +6,7 @@ import { DIALOG_HEADERS } from '@layout/const';
 import { DIALOG_TYPE_ENUM } from '@layout/enums';
 
 import { LoginFormik, ResetFormik, SignupFormik } from '@auth/components';
+import { MainSearch } from '@search/components';
 
 import { useAppDispatch, useAppSelector } from 'store/store';
 
@@ -41,6 +42,7 @@ export const Dialog = () => {
       {type === DIALOG_TYPE_ENUM.SIGN_IN ? <LoginFormik /> : null}
       {type === DIALOG_TYPE_ENUM.SIGN_UP ? <SignupFormik /> : null}
       {type === DIALOG_TYPE_ENUM.RESET ? <ResetFormik /> : null}
+      {type === DIALOG_TYPE_ENUM.SEARCH ? <MainSearch /> : null}
     </dialog>
   ) : null;
 };

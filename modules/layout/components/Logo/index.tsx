@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import LogoIcon from 'public/assets/svg/logo.svg';
+import LogoIcon from 'public/logo.svg';
 
 import styles from './styles.module.scss';
 

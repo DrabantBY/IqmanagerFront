@@ -5,7 +5,7 @@ export const ORGANISATION_JSON_LD = JSON.stringify({
   url: 'https://iqmanager.org',
   logo: {
     '@type': 'ImageObject',
-    url: 'https://iqmanager.org/logo.png',
+    url: 'https://iqmanager.org/logo.svg',
     width: 112,
     height: 112,
   },
@@ -33,7 +33,7 @@ export const BUSINESS_JSON_LD = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: 'IQ Manager (Москва)',
-  image: 'https://iqmanager.org/office.webp',
+  image: 'https://iqmanager.org/office.jpg',
   url: 'https://iqmanager.org/contacts',
   telephone: '+7-966-132-26-77',
   address: {
@@ -95,7 +95,7 @@ export const ARTICLE_JSON_LD = (
       name: 'IQ Manager',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://iqmanager.org/logo.png',
+        url: 'https://iqmanager.org/logo.svg',
         width: 112,
         height: 112,
       },

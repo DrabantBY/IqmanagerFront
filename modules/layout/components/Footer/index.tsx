@@ -4,7 +4,7 @@ import { ContactLinks } from '@common/components';
 
 import { ROUTES } from '@layout/const';
 
-import LogoIcon from 'public/assets/svg/logo.svg';
+import LogoIcon from 'public/logo.svg';
 import VkIcon from 'public/assets/svg/footer/vk.svg';
 import TelegramIcon from 'public/assets/svg/footer/telegram.svg';
 import TiktokIcon from 'public/assets/svg/footer/tiktok.svg';

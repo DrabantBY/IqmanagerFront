@@ -136,8 +136,6 @@ export const API = {
     CATEGORY: {
       LIST: () => `${API.CLIENT.BASE()}/api/`,
       ITEM: (id: string | number) => `${API.CLIENT.BASE()}/api/category/${id}`,
-      HISTORY: (id: string | number) =>
-        `${API.CLIENT.BASE()}/api/history/${id}`,
     },
 
     ORDERS: {

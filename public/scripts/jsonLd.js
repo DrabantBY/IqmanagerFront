@@ -1,3 +1,5 @@
+import { API } from '@common/const';
+
 export const ORGANISATION_JSON_LD = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -86,7 +88,7 @@ export const ARTICLE_JSON_LD = (
     mainEntityOfPage: `https://iqmanager.org/post/${id}?categoryId=${categoryId}`,
     headline: name,
     description: title,
-    image: `https://iqmanager.org${image}`,
+    image: API.CLIENT.IMAGE(image),
     datePublished: dateCreation,
     dateModified: dateEdit,
     author: { '@type': 'Organization', name: 'IQ Manager' },

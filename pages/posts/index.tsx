@@ -42,6 +42,7 @@ type PostsPageProps = {
   parentCategory: CategoriesType.Data;
   subCategories: CategoriesType.Data[];
   seoBreadcrumbs: string;
+  seoTagUrl: string;
 };
 
 export const getServerSideProps = (async ({ query }) => {
@@ -53,6 +54,7 @@ export const getServerSideProps = (async ({ query }) => {
       },
     };
   }
+
   const [
     { posts, totalCount },
     { currentCategory: parentCategory, subCategories },
@@ -79,6 +81,7 @@ export const getServerSideProps = (async ({ query }) => {
       parentCategory,
       subCategories,
       seoBreadcrumbs,
+      seoTagUrl: `https://iqmanager.org/posts?id=${query.id}&idParent=${query.idParent}`,
     },
   };
 }) satisfies GetServerSideProps<PostsPageProps>;
@@ -92,13 +95,18 @@ const PostsPage = ({
   parentCategory,
   subCategories,
   seoBreadcrumbs,
+  seoTagUrl,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const isMobile = useScreenSize();
+
+  const amountPage = Math.ceil(total / DEFAULT_QUANTITY);
+  const isFirstPage = !(Number(query.page) > 1);
+  const isLastPage = (Number(query.page) || 1) === amountPage;
 
   return (
     <>
       <Head>
-        <title>{`${currentCategory.categoryNames}${Number(query.page) > 1 ? ` - Страница ${Number(query.page)} из ${Math.ceil(total / DEFAULT_QUANTITY)} (${total})` : ''} | IQ Manager`}</title>
+        <title>{`${currentCategory.categoryNames}${isFirstPage ? '' : ` - Страница ${Number(query.page)} из ${amountPage} (${total})`} | IQ Manager`}</title>
         <meta
           name="description"
           content={
@@ -106,6 +114,29 @@ const PostsPage = ({
             `список объявлений категории ${currentCategory.categoryNames}`
           }
         />
+        <link rel="first" href={`${seoTagUrl}&page=1`} />
+        <link
+          rel="canonical"
+          href={`${seoTagUrl}&page=${Number(query.page) || 1}`}
+        />
+
+        {isFirstPage ? null : (
+          <link
+            rel="prev"
+            href={`${seoTagUrl}&page=${Number(query.page) - 1}`}
+          />
+        )}
+
+        {isLastPage ? null : (
+          <>
+            <link
+              rel="next"
+              href={`${seoTagUrl}&page=${(Number(query.page) || 1) + 1}`}
+            />
+
+            <link rel="last" href={`${seoTagUrl}&page=${amountPage}`} />
+          </>
+        )}
 
         <script
           type="application/ld+json"
@@ -142,7 +173,7 @@ const PostsPage = ({
 
       <section>
         <div className="__container">
-          <h1 className="pageTitle">{`${currentCategory.categoryNames}${Number(query.page) > 1 ? ` - Страница ${Number(query.page)}` : ''}`}</h1>
+          <h1 className="pageTitle">{`${currentCategory.categoryNames}${isFirstPage ? '' : ` - Страница ${Number(query.page)}`}`}</h1>
 
           <div className={styles.postsShell}>
             {isMobile ? null : (
@@ -180,7 +211,7 @@ const PostsPage = ({
 
               {total ? (
                 <Pagination
-                  length={Math.ceil(total / DEFAULT_QUANTITY)}
+                  length={amountPage}
                   query={query}
                   pathname="/posts"
                 />

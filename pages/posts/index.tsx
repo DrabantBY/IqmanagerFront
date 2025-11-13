@@ -98,11 +98,7 @@ const PostsPage = ({
   return (
     <>
       <Head>
-        <title>
-          {/manager\s*$/i.test(currentCategory.metaTitle ?? '')
-            ? currentCategory.metaTitle
-            : `${currentCategory.metaTitle || currentCategory.categoryNames} | IQ Manager`}
-        </title>
+        <title>{`${currentCategory.categoryNames}${Number(query.page) > 1 ? ` - Страница ${Number(query.page)} из ${Math.ceil(total / DEFAULT_QUANTITY)} (${total})` : ''} | IQ Manager`}</title>
         <meta
           name="description"
           content={
@@ -146,7 +142,7 @@ const PostsPage = ({
 
       <section>
         <div className="__container">
-          <h1 className="pageTitle">{currentCategory.categoryNames}</h1>
+          <h1 className="pageTitle">{`${currentCategory.categoryNames}${Number(query.page) > 1 ? ` - Страница ${Number(query.page)}` : ''}`}</h1>
 
           <div className={styles.postsShell}>
             {isMobile ? null : (

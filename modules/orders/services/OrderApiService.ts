@@ -1,12 +1,12 @@
 import type { OrderType, SberType } from '@orders/types';
 
-import { API, DEFAULT_PAGE, DEFAULT_QUANTITY } from '@common/const';
+import { API, DEFAULT_QUANTITY } from '@common/const';
 import { ApiService } from '@common/services';
 
 export class OrderApiService {
   static async fetchList(data: OrderType.QueryParams) {
     const params = { ...data };
-    params.page ??= `${DEFAULT_PAGE}`;
+    params.page = `${(Number(params.page) || 1) - 1}`;
     params.size ??= `${DEFAULT_QUANTITY}`;
 
     const response = await ApiService.get(API.CLIENT.ORDERS.LIST(), {

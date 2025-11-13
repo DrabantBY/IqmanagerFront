@@ -18,7 +18,7 @@ export const Pagination = ({ pathname, length, query }: PaginationProps) => {
         <Link
           href={{
             pathname,
-            query: { ...query, page: Number(query.page ?? 1) - 1 },
+            query: { ...query, page: (Number(query.page) || 2) - 1 },
           }}
           scroll={false}
         >
@@ -28,14 +28,14 @@ export const Pagination = ({ pathname, length, query }: PaginationProps) => {
       {Array.from({ length }, (_, i) => (
         <li
           className={
-            Number(query.page ?? '0') === i
+            (Number(query.page) || 1) === i + 1
               ? styles.paginationItemActive
               : styles.paginationItem
           }
           key={i}
         >
           <Link
-            href={{ pathname, query: { ...query, page: i } }}
+            href={{ pathname, query: { ...query, page: i + 1 } }}
             scroll={false}
           >
             {i + 1}
@@ -47,7 +47,7 @@ export const Pagination = ({ pathname, length, query }: PaginationProps) => {
         <Link
           href={{
             pathname,
-            query: { ...query, page: Number(query.page ?? 0) + 1 },
+            query: { ...query, page: (Number(query.page) || 1) + 1 },
           }}
           scroll={false}
         >

@@ -16,7 +16,7 @@ _tmr.push({
     var s = d.getElementsByTagName('script')[0];
     s.parentNode.insertBefore(ts, s);
   };
-  if (w.opera == '[object Opera]') {
+  if (w.opera === '[object Opera]') {
     d.addEventListener('DOMContentLoaded', f, false);
   } else {
     f();

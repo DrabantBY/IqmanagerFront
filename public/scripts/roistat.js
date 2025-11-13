@@ -1,7 +1,7 @@
 (function (w, d, s, h, id) {
   w.roistatProjectId = id;
   w.roistatHost = h;
-  var p = d.location.protocol == 'https:' ? 'https://' : 'http://';
+  var p = d.location.protocol === 'https:' ? 'https://' : 'http://';
   var u = /^.*roistat_visit=[^;]+(.*)?$/.test(d.cookie)
     ? '/dist/module.js'
     : '/api/site/1.0/' +

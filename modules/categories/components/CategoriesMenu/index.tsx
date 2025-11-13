@@ -16,7 +16,7 @@ export const CategoriesMenu = ({ menu, path }: CategoriesMenuProps) => {
     <ul className={styles.menuList}>
       {menu.map(({ id, idParent, categoryNames, itsEnd }, index) => {
         const href = itsEnd
-          ? { pathname: '/posts', query: { id, idParent } }
+          ? { pathname: '/posts', query: { id, idParent, page: 1 } }
           : `/categories${path}/${id}`;
 
         return (

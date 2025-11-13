@@ -8,8 +8,8 @@ export const ORGANISATION_JSON_LD = JSON.stringify({
   logo: {
     '@type': 'ImageObject',
     url: 'https://iqmanager.org/logo.svg',
-    width: 112,
-    height: 112,
+    width: 206,
+    height: 193,
   },
   contactPoint: [
     {
@@ -98,8 +98,8 @@ export const ARTICLE_JSON_LD = (
       logo: {
         '@type': 'ImageObject',
         url: 'https://iqmanager.org/logo.svg',
-        width: 112,
-        height: 112,
+        width: 206,
+        height: 193,
       },
     },
     articleSection: categoryName ?? 'Популярно сейчас',

@@ -8,10 +8,9 @@ import { formatViews } from '../../../../utils/formatViews';
 import HoverIcon from '../../../UI/HoverIcon/HoverIcon';
 import StarIcon from 'public/assets/svg/star.svg';
 import PercentIcon from '@mui/icons-material/Percent';
-// import PageHeader from '../../../UI/PageHeader';
+
 import RatingContainer from '../../../UI/PostCard/components/RatingContainer';
 import type { PostType } from '@common/types';
-// import Breadcrumb from '../../Categories/Breadcrumb';
 
 interface Props {
   post: PostType.Description;

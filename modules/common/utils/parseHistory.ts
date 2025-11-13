@@ -29,7 +29,7 @@ export const parseHistory = (
         label,
         href:
           hasPosts && index === 0
-            ? `/posts/?id=${arr[0][1]}&idParent=${arr[1][1]}`
+            ? `/posts/?id=${arr[0][1]}&idParent=${arr[1][1]}&page=1`
             : `${pathname}${acc.path}`,
       });
     }

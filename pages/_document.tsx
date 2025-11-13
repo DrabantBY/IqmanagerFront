@@ -5,18 +5,18 @@ export default function Document() {
     <Html>
       <Head>
         <meta name="mobile-web-app-capable" content="yes" />
-        <link rel="icon" href="/favicon-new.ico?v=2" type="image/x-icon" />
+        <link rel="icon" href="/favicon.ico" type="image/x-icon" />
         <link
           rel="icon"
           type="image/png"
           sizes="32x32"
-          href="/favicon-32-new.png?v=2"
+          href="/favicon-32.png"
         />
         <link
           rel="icon"
           type="image/png"
           sizes="16x16"
-          href="/favicon-16-new.png?v=2"
+          href="/favicon-16.png"
         />
       </Head>
       <body>

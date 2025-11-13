@@ -1,13 +1,14 @@
 .day {
   inline-size: 28px;
   block-size: 28px;
+  font-size: 14px;
+  line-height: 1;
 }
 
 .label {
-  display: block;
+  display: grid;
   block-size: 100%;
-  text-align: center;
-  align-content: center;
+  place-items: center;
   cursor: pointer;
   border-radius: 100%;
 

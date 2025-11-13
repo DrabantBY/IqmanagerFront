@@ -19,7 +19,7 @@ export const CategoryItem = memo(
     const href = category.itsEnd
       ? {
           pathname: '/posts',
-          query: { idParent: category.idParent, id: category.id },
+          query: { idParent: category.idParent, id: category.id, page: 1 },
         }
       : `/categories${path?.replace(/\/\d+$|^$/, `/${category.id}`)}`;
 

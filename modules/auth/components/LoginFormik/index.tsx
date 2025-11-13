@@ -1,12 +1,13 @@
 import { ErrorMessage, Field, Form, Formik } from 'formik';
 
 import { DIALOG_TYPE_ENUM } from '@layout/enums';
+import { DialogBtn } from '@layout/components';
 
 import { ROLE_TYPE_ENUM } from '@common/enums';
 import { loginUserThunk } from '@common/redux';
 import { ConfirmCheckbox } from '@common/ui';
 
-import { PasswordField, SignupBtn } from '@auth/components';
+import { PasswordField } from '@auth/components';
 
 import { initialValues, validationSchema } from './validationSchema';
 import { useAppDispatch } from 'store/store';
@@ -85,12 +86,12 @@ export const LoginFormik = () => {
           </div>
 
           <div className={styles.formikFooter}>
-            <SignupBtn
+            <DialogBtn
               className={styles.formikSignup}
               label="Нет аккаунта"
               type={DIALOG_TYPE_ENUM.SIGN_UP}
             />
-            <SignupBtn
+            <DialogBtn
               className={styles.formikSignup}
               label="Забыл(a) пароль"
               type={DIALOG_TYPE_ENUM.RESET}

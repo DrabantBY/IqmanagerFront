@@ -6,7 +6,7 @@ export * from './MobList';
 export * from './NavAction';
 export * from './CartLink';
 export * from './FavoritesLink';
-export * from './SearchBtn';
 export * from './UserPopover';
 export * from './Alert';
 export * from './Dialog';
+export * from './DialogBtn';

@@ -8,8 +8,9 @@ import { ROLE_TYPE_ENUM } from '@common/enums';
 import { ConfirmCheckbox } from '@common/ui';
 
 import { DIALOG_TYPE_ENUM } from '@layout/enums';
+import { DialogBtn } from '@layout/components';
 
-import { PasswordField, SignupBtn, SmsField } from '@auth/components';
+import { PasswordField, SmsField } from '@auth/components';
 
 import { initialValues, validationSchema } from './validationSchema';
 
@@ -150,7 +151,7 @@ export const SignupFormik = () => {
           </div>
 
           <div className={styles.formikFooter}>
-            <SignupBtn
+            <DialogBtn
               className={styles.formikLogin}
               label="Уже есть аккаунт"
               type={DIALOG_TYPE_ENUM.SIGN_IN}

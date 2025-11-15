@@ -1,5 +1,25 @@
+@use 'styles/variables' as vars;
+
 .logoLink {
+  justify-self: center;
+
+  & > svg {
+    width: 96px;
+    height: 90px;
+  }
+
   &:hover {
     color: var(--clr-violet);
+
+    svg {
+      transform: scale(1.1);
+    }
+  }
+
+  @media screen and (width > vars.$lg) {
+    & > svg {
+      width: 128px;
+      height: 120px;
+    }
   }
 }

@@ -15,7 +15,7 @@ export const Logo = ({
 }: LogoProps) => {
   return (
     <Link className={className} href={href}>
-      <LogoIcon width={130} height={138} />
+      <LogoIcon />
     </Link>
   );
 };

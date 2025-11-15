@@ -36,10 +36,8 @@ export const SearchList = memo(({ posts, onClick }: SearchListProps) => {
             />
 
             <span className={styles.postBody}>
-              <span className={styles.postAddress}>{post.address}</span>
-              <span className={styles.postTitle}>{post.name}</span>
-              <hr />
               <span className={styles.postRating}>
+                {formatCurrency(post.price, post.currency)}
                 <span>
                   <StarSvg /> {post.stars}
                 </span>
@@ -47,21 +45,18 @@ export const SearchList = memo(({ posts, onClick }: SearchListProps) => {
                 <span>
                   <ChatIcon /> {post.comments}
                 </span>
-              </span>
-
-              <span className={styles.postLabels}>
                 {post.like ? (
-                  <span>
+                  <span className={styles.postLabel}>
                     <LikeSvg />
                   </span>
                 ) : null}
                 {post.lowPrice ? (
-                  <span>
+                  <span className={styles.postLabel}>
                     <PercentSvg />
                   </span>
                 ) : null}
-                {formatCurrency(post.price, post.currency)}
               </span>
+              <span className={styles.postTitle}>{post.name}</span>
             </span>
           </Link>
         </li>

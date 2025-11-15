@@ -14,7 +14,7 @@ type MainSearchProps = {
 };
 
 export const MainSearch = memo(({ callback }: MainSearchProps) => {
-  const { posts, totalCount, value, onInput } = useMainSearch();
+  const { posts, total, value, onInput } = useMainSearch();
 
   return (
     <div>
@@ -26,10 +26,10 @@ export const MainSearch = memo(({ callback }: MainSearchProps) => {
         onInput={onInput}
       />
 
-      {totalCount > 0 ? (
+      {total > 0 ? (
         <div className={styles.searchCount}>
-          Найдено: {totalCount}
-          {totalCount > 5 ? (
+          Найдено: {total}
+          {total > 5 ? (
             <Link
               onClick={callback}
               className={styles.searchLink}
@@ -41,9 +41,11 @@ export const MainSearch = memo(({ callback }: MainSearchProps) => {
         </div>
       ) : null}
 
-      <SearchList posts={posts} onClick={callback} />
-
-      {totalCount === 0 ? <NoData title="Тут ничего нет" /> : null}
+      {total === 0 ? (
+        <NoData title="Тут ничего нет" />
+      ) : (
+        <SearchList posts={posts} onClick={callback} />
+      )}
     </div>
   );
 });

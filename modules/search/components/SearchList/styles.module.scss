@@ -18,13 +18,9 @@
 }
 
 .postLink {
-  block-size: 48px;
+  block-size: 36px;
   display: flex;
   gap: 12px;
-
-  &:hover img {
-    filter: grayscale(0);
-  }
 }
 
 .postFigure {
@@ -39,23 +35,17 @@
 .postImage {
   object-fit: cover;
   object-position: center top;
-
-  @media screen and (width > vars.$md) {
-    filter: grayscale(1);
-  }
 }
 
 .postBody {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 4px;
   line-height: 1;
-  text-wrap: pretty;
 }
 
 .postTitle {
-  inline-size: 200px;
+  inline-size: 230px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -63,7 +53,7 @@
   font-weight: 700;
 
   @media screen and (width > vars.$sm) {
-    inline-size: 300px;
+    inline-size: 330px;
   }
 }
 
@@ -80,11 +70,4 @@
     justify-content: center;
     gap: 6px;
   }
-}
-
-.postLabel {
-  block-size: 24px;
-  aspect-ratio: 1;
-  background-color: var(--clr-green);
-  border-radius: 50%;
 }

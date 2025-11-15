@@ -22,7 +22,7 @@ type SearchListProps = {
 export const SearchList = memo(({ posts, onClick }: SearchListProps) => {
   return (
     <ul className={styles.postList} onClick={onClick}>
-      {posts.slice(0, 4).map((post) => (
+      {posts.slice(0, 5).map((post) => (
         <li key={post.id}>
           <Link
             className={styles.postLink}
@@ -46,12 +46,12 @@ export const SearchList = memo(({ posts, onClick }: SearchListProps) => {
                   <ChatIcon /> {post.comments}
                 </span>
                 {post.like ? (
-                  <span className={styles.postLabel}>
+                  <span>
                     <LikeSvg />
                   </span>
                 ) : null}
                 {post.lowPrice ? (
-                  <span className={styles.postLabel}>
+                  <span>
                     <PercentSvg />
                   </span>
                 ) : null}

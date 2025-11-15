@@ -3,7 +3,7 @@ import { HYDRATE } from 'next-redux-wrapper';
 import { getLSBasketIds } from '../../hooks/lsBasket/LSBasket';
 import { getLsFavoritesIds } from '../../hooks/lsFavorites/LSFavorites';
 import { isServer } from '../../utils/isServer';
-import { AppThunk } from '../store';
+
 import { USER_ROLE } from '../../consts/localStorage';
 import {
   ADMIN_SERVER_BASE,
@@ -166,153 +166,139 @@ interface HeaderApiData {
   city?: string;
 }
 
-export const incrementBasketToggle = (): AppThunk => (dispatch) => {
+export const incrementBasketToggle = () => (dispatch) => {
   dispatch(headerSlice.actions.incrementRefetchBasketToggle());
 };
 
-export const setBasketIds =
-  (ids: number[]): AppThunk =>
-  (dispatch) => {
+export const setBasketIds = (ids: number[]) => (dispatch) => {
+  dispatch(
+    headerSlice.actions.setBasketIds({
+      data: ids,
+    }),
+  );
+};
+
+export const setFavoritesIds = (ids: number[]) => (dispatch) => {
+  dispatch(
+    headerSlice.actions.setFavoritesIds({
+      data: ids,
+    }),
+  );
+};
+
+export const addBasketId = (id: number) => (dispatch) => {
+  dispatch(headerSlice.actions.addBasketId(id));
+};
+export const removeBasketId = (id: number) => (dispatch) => {
+  dispatch(
+    headerSlice.actions.removeBasketId({
+      data: id,
+    }),
+  );
+};
+export const addFavoriteId = (id: number) => (dispatch) => {
+  dispatch(
+    headerSlice.actions.addFavoriteId({
+      data: id,
+    }),
+  );
+};
+export const removeFavoriteId = (id: number) => (dispatch) => {
+  dispatch(
+    headerSlice.actions.removeFavoriteId({
+      data: id,
+    }),
+  );
+};
+
+export const fetchHeaderData = (role: Role) => async (dispatch) => {
+  try {
     dispatch(
-      headerSlice.actions.setBasketIds({
-        data: ids,
+      headerSlice.actions.setHeader({
+        loading: true,
+        error: null,
+        data: initialState.data,
+        isLoggedIn: false,
+        // triedToFetch: false,
+        refetchBasketToggle: 0,
       }),
     );
-  };
 
-export const setFavoritesIds =
-  (ids: number[]): AppThunk =>
-  (dispatch) => {
-    dispatch(
-      headerSlice.actions.setFavoritesIds({
-        data: ids,
-      }),
-    );
-  };
+    const baseUrl = Array.isArray(role)
+      ? ADMIN_SERVER_BASE
+      : role === 'ROLE_PERFORMER'
+        ? PERFORMER_SERVER_BASE
+        : CLIENT_SERVER_BASE;
 
-export const addBasketId =
-  (id: number): AppThunk =>
-  (dispatch) => {
-    dispatch(headerSlice.actions.addBasketId(id));
-  };
-export const removeBasketId =
-  (id: number): AppThunk =>
-  (dispatch) => {
-    dispatch(
-      headerSlice.actions.removeBasketId({
-        data: id,
-      }),
-    );
-  };
-export const addFavoriteId =
-  (id: number): AppThunk =>
-  (dispatch) => {
-    dispatch(
-      headerSlice.actions.addFavoriteId({
-        data: id,
-      }),
-    );
-  };
-export const removeFavoriteId =
-  (id: number): AppThunk =>
-  (dispatch) => {
-    dispatch(
-      headerSlice.actions.removeFavoriteId({
-        data: id,
-      }),
-    );
-  };
+    const res = await fetch(`${baseUrl}/api/header`, {
+      method: 'GET',
+      credentials: 'include',
+    });
+    const data: HeaderApiData = (await res.json()) as HeaderApiData;
 
-export const fetchHeaderData =
-  (role: Role): AppThunk =>
-  async (dispatch) => {
-    try {
-      dispatch(
-        headerSlice.actions.setHeader({
-          loading: true,
-          error: null,
-          data: initialState.data,
-          isLoggedIn: false,
-          // triedToFetch: false,
-          refetchBasketToggle: 0,
-        }),
-      );
+    const userRole = data.role;
 
-      const baseUrl = Array.isArray(role)
-        ? ADMIN_SERVER_BASE
-        : role === 'ROLE_PERFORMER'
-          ? PERFORMER_SERVER_BASE
-          : CLIENT_SERVER_BASE;
-
-      const res = await fetch(`${baseUrl}/api/header`, {
-        method: 'GET',
-        credentials: 'include',
-      });
-      const data: HeaderApiData = (await res.json()) as HeaderApiData;
-
-      const userRole = data.role;
-
-      if (Array.isArray(userRole)) {
-        localStorage.setItem(USER_ROLE, JSON.stringify(userRole));
-        document.cookie = `userRole=${encodeURIComponent(JSON.stringify(userRole))}; path=/`;
-      } else {
-        const serialized = serializeRole(userRole);
-        localStorage.setItem(USER_ROLE, serialized);
-        document.cookie = `userRole=${encodeURIComponent(serialized)}; path=/`;
-      }
-      // if(Array.isArray(data.role)) {
-      //   userRole = data.role[0];
-      // }else {
-      //   userRole = data.role;
-      // }
-
-      // localStorage.setItem(USER_ROLE, userRole);
-      // document.cookie = `userRole=${encodeURIComponent(userRole)}; path=/`;
-
-      dispatch(
-        headerSlice.actions.setHeader({
-          data: {
-            basketCount: data.basket?.length ?? 0,
-            favoritesCount: data.favorites?.length,
-            agent: data.agent,
-            name: data.name,
-            role: data.role,
-            blockStatus: data.blockStatus,
-            basketIds: data.basket ?? [],
-            favoritesIds: data.favorites ?? [],
-            country: data.country || '',
-            region: data.region || '',
-            city: data.city || '',
-          },
-          error: null,
-          loading: false,
-          isLoggedIn: !!localStorage.getItem('token'),
-          // triedToFetch: true,
-          refetchBasketToggle: 0,
-        }),
-      );
-    } catch (error) {
-      // console.log(error)
-      dispatch(
-        headerSlice.actions.setHeader({
-          data: initialState.data,
-          error: 'failed to fetch header data',
-          loading: false,
-          isLoggedIn: false,
-          // triedToFetch: true,
-          refetchBasketToggle: 0,
-        }),
-      );
-      // if login failed, it means user is not logged in, so header data get updated from localStorage:
-      if (!isServer) {
-        const favorites = getLsFavoritesIds() ?? [];
-        const basket = getLSBasketIds() ?? [];
-
-        dispatch(setFavoritesIds(favorites));
-        dispatch(setBasketIds(basket));
-      }
+    if (Array.isArray(userRole)) {
+      localStorage.setItem(USER_ROLE, JSON.stringify(userRole));
+      document.cookie = `userRole=${encodeURIComponent(JSON.stringify(userRole))}; path=/`;
+    } else {
+      const serialized = serializeRole(userRole);
+      localStorage.setItem(USER_ROLE, serialized);
+      document.cookie = `userRole=${encodeURIComponent(serialized)}; path=/`;
     }
-  };
+    // if(Array.isArray(data.role)) {
+    //   userRole = data.role[0];
+    // }else {
+    //   userRole = data.role;
+    // }
+
+    // localStorage.setItem(USER_ROLE, userRole);
+    // document.cookie = `userRole=${encodeURIComponent(userRole)}; path=/`;
+
+    dispatch(
+      headerSlice.actions.setHeader({
+        data: {
+          basketCount: data.basket?.length ?? 0,
+          favoritesCount: data.favorites?.length,
+          agent: data.agent,
+          name: data.name,
+          role: data.role,
+          blockStatus: data.blockStatus,
+          basketIds: data.basket ?? [],
+          favoritesIds: data.favorites ?? [],
+          country: data.country || '',
+          region: data.region || '',
+          city: data.city || '',
+        },
+        error: null,
+        loading: false,
+        isLoggedIn: !!localStorage.getItem('token'),
+        // triedToFetch: true,
+        refetchBasketToggle: 0,
+      }),
+    );
+  } catch (error) {
+    // console.log(error)
+    dispatch(
+      headerSlice.actions.setHeader({
+        data: initialState.data,
+        error: 'failed to fetch header data',
+        loading: false,
+        isLoggedIn: false,
+        // triedToFetch: true,
+        refetchBasketToggle: 0,
+      }),
+    );
+    // if login failed, it means user is not logged in, so header data get updated from localStorage:
+    if (!isServer) {
+      const favorites = getLsFavoritesIds() ?? [];
+      const basket = getLSBasketIds() ?? [];
+
+      dispatch(setFavoritesIds(favorites));
+      dispatch(setBasketIds(basket));
+    }
+  }
+};
 
 export type UserRole = 'ROLE_PERFORMER' | 'ROLE_USER';
 export type AdminRoles =

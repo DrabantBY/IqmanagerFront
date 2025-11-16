@@ -5,11 +5,12 @@ import styles from './styles.module.scss';
 
 type NoDataProps = {
   title: string;
+  className?: string;
 };
 
-export const NoData = memo(({ title }: NoDataProps) => {
+export const NoData = memo(({ title, className }: NoDataProps) => {
   return (
-    <section className={styles.noDataShell}>
+    <section className={className ?? styles.noDataShell}>
       <Picture
         classFigure={styles.noDataFigure}
         classImage={styles.noDataImage}

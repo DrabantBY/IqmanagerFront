@@ -6,6 +6,12 @@
   column-gap: 10px;
 }
 
+.searchNoData {
+  block-size: 80%;
+  align-content: center;
+  color: var(--clr-blue);
+}
+
 .searchHeader {
   display: flex;
   align-items: center;

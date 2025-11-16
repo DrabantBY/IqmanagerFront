@@ -33,7 +33,7 @@ export const MainSearch = memo(({ callback }: MainSearchProps) => {
             <Link
               onClick={callback}
               className={styles.searchLink}
-              href={{ pathname: '/search', query: { request: value } }}
+              href={{ pathname: '/search', query: { request: value, page: 1 } }}
             >
               cмотреть все
             </Link>

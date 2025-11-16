@@ -6,15 +6,21 @@ import Head from 'next/head';
 
 import { DEFAULT_QUANTITY } from '@common/const';
 import { Aside } from '@common/ui';
-import { Pagination } from '@common/components';
+import { NoData, Pagination } from '@common/components';
 import { useScreenSize } from '@common/hooks';
 
+import { Sorting } from '@posts/components';
+
+import {
+  SearchCards,
+  SearchFilter,
+  SearchFilterMobile,
+} from '@search/components';
 import { SearchService } from '@search/services';
+
 import { BREADCRUMBS_JSON_LD } from 'public/scripts/jsonLd';
 
 import styles from './page.module.scss';
-import { Sorting } from '@posts/components';
-import { SearchCards } from '@search/components';
 
 type SearchPageProps = {
   query: Record<string, string | string[] | undefined>;
@@ -63,31 +69,38 @@ const SearchPage = ({
           <div className={styles.searchShell}>
             {mobile ? null : (
               <Aside title="Фильтры">
-                null
-                {/*<PostsFilter initialValues={query as PostsType.QueryParams} />*/}
+                <SearchFilter
+                  initialValues={query as unknown as SearchType.Params}
+                />
               </Aside>
             )}
 
             <div className={styles.searchBody}>
               <div className={styles.searchHeader}>
-                {/*{mobile ? (*/}
-                {/*  <PostsFilterMobile*/}
-                {/*    initialValues={query as PostsType.QueryParams}*/}
-                {/*  />*/}
-                {/*) : null}*/}
+                {mobile ? (
+                  <SearchFilterMobile
+                    initialValues={query as unknown as SearchType.Params}
+                  />
+                ) : null}
 
-                <Sorting pathname="/posts" query={query} mobile={mobile} />
+                <Sorting pathname="/search" query={query} mobile={mobile} />
               </div>
 
-              {posts.length === 0 ? null : <SearchCards posts={posts} />}
-
-              {total ? (
-                <Pagination
-                  length={Math.ceil(total / DEFAULT_QUANTITY)}
-                  query={query}
-                  pathname="/posts"
+              {total === 0 ? (
+                <NoData
+                  className={styles.searchNoData}
+                  title="Что искалось, не нашлось..."
                 />
-              ) : null}
+              ) : (
+                <>
+                  <SearchCards posts={posts} />{' '}
+                  <Pagination
+                    length={Math.ceil(total / DEFAULT_QUANTITY)}
+                    query={query}
+                    pathname="/search"
+                  />
+                </>
+              )}
             </div>
           </div>
         </div>

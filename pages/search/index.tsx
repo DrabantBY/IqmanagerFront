@@ -3,6 +3,7 @@ import type { PostType } from '@common/types';
 import type { SearchType } from '@search/types';
 
 import Head from 'next/head';
+import Script from 'next/script';
 
 import { DEFAULT_QUANTITY } from '@common/const';
 import { Aside } from '@common/ui';
@@ -18,7 +19,7 @@ import {
 } from '@search/components';
 import { SearchService } from '@search/services';
 
-import { BREADCRUMBS_JSON_LD } from 'public/scripts/jsonLd';
+import { SEARCH_JSON_LD } from 'public/scripts/jsonLd';
 
 import styles from './page.module.scss';
 
@@ -34,12 +35,14 @@ export const getServerSideProps = (async ({ query }) => {
     query as unknown as SearchType.Params,
   );
 
+  const seoSearch = SEARCH_JSON_LD(query?.request ?? '');
+
   return {
     props: {
       query,
       posts,
       total,
-      seoSearch: '',
+      seoSearch,
     },
   };
 }) satisfies GetServerSideProps<SearchPageProps>;
@@ -61,6 +64,13 @@ const SearchPage = ({
           content="страница результатов поиска объявлений"
         />
       </Head>
+
+      <Script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: seoSearch,
+        }}
+      />
 
       <section>
         <div className="__container">

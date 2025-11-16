@@ -105,3 +105,17 @@ export const ARTICLE_JSON_LD = (
     articleSection: categoryName ?? 'Популярно сейчас',
     inLanguage: 'ru',
   });
+
+export const SEARCH_JSON_LD = (value) =>
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    url: 'https://iqmanager.org',
+    name: 'IQ Manager',
+    inLanguage: 'ru',
+    potentialAction: {
+      '@type': 'SearchAction',
+      'query-input': 'required name=request',
+      target: `https://iqmanager.org/search?request=${value}`,
+    },
+  });

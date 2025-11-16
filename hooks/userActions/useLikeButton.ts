@@ -5,7 +5,6 @@ import { CLIENT_SERVER_BASE } from '../../consts/url';
 import { addFavoriteId, removeFavoriteId } from 'store/HeaderData/headerSlice';
 
 import { useAppDispatch } from 'store/store';
-import { useLSFavorites } from '../lsFavorites/LSFavorites';
 import { checkLocalStorage } from '../useCheckLocalStorage';
 import { useShowAlert } from '@common/hooks';
 import { selectUserLogged, selectUserFavorites } from '@common/redux';
@@ -16,7 +15,6 @@ export const useLikeButton = () => {
   checkLocalStorage();
   const logged = useAppSelector(selectUserLogged);
   const favoritesIds = useAppSelector(selectUserFavorites) ?? [];
-  const { getLsFavoritesIds, setLsFavoritesIds } = useLSFavorites();
   const dispatch = useAppDispatch();
 
   // ONLINE LOGIC
@@ -70,14 +68,10 @@ export const useLikeButton = () => {
 
   // OFFLINE LOGIC
   const likeLoggedOut = (id: number) => {
-    const currentFavorites = getLsFavoritesIds() ?? [];
-    setLsFavoritesIds([...currentFavorites, id]);
     dispatch(addFavoriteId(id));
   };
 
   const dislikeLoggedOut = (id: number) => {
-    const currentFavorites = getLsFavoritesIds() ?? [];
-    setLsFavoritesIds(currentFavorites.filter((i) => i !== id));
     dispatch(removeFavoriteId(id));
   };
 

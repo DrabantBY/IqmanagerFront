@@ -1,8 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { HYDRATE } from 'next-redux-wrapper';
-import { getLSBasketIds } from '../../hooks/lsBasket/LSBasket';
-import { getLsFavoritesIds } from '../../hooks/lsFavorites/LSFavorites';
-import { isServer } from '../../utils/isServer';
 
 import { USER_ROLE } from '../../consts/localStorage';
 import {
@@ -289,14 +286,6 @@ export const fetchHeaderData = (role: Role) => async (dispatch) => {
         refetchBasketToggle: 0,
       }),
     );
-    // if login failed, it means user is not logged in, so header data get updated from localStorage:
-    if (!isServer) {
-      const favorites = getLsFavoritesIds() ?? [];
-      const basket = getLSBasketIds() ?? [];
-
-      dispatch(setFavoritesIds(favorites));
-      dispatch(setBasketIds(basket));
-    }
   }
 };
 

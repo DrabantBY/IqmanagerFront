@@ -7,7 +7,6 @@ import LanguageSelection from './LanguageAndLocation/LanguageSelection';
 import ModalSuccess from './Components/ModalSuccess';
 
 import LocationSelectionForm from './LanguageAndLocation/LocationSelectionModal';
-import SearchForm from './Search/SearchForm';
 import ProceedRegistrationForm from './Auth/ProceedRegistrationForm/ProceedRegistrationForm';
 import OrderSuccess from './OrderModal/OrderSuccess/OrderSuccess';
 import GetPerformerPhoneModal from './GetPerformerPhoneModal/GetPerformerPhoneModal';
@@ -77,8 +76,6 @@ const Modal = () => {
         return <GetPerformerPhoneModal />;
       case 'ORDER_SUCCESS':
         return <OrderSuccess />;
-      case 'SEARCH':
-        return <SearchForm onClose={closeModal} />;
       case 'FEEDBACK_FORM':
         return <FeedbackForm />;
       case 'PERFORMER_ORDER_INFO':

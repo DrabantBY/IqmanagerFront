@@ -1,7 +1,13 @@
-export namespace MainSearchType {
+export namespace SearchType {
   type Params = {
-    s: string;
-    p?: string;
-    q?: string;
+    request: string;
+    page?: string;
+    quantity?: string;
+    min?: string;
+    max?: string;
+    stars?: string;
+    order?: string;
+    date?: string;
+    signal?: AbortSignal | null;
   };
 }

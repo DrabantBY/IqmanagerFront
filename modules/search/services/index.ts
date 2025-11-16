@@ -1,12 +1,9 @@
-import type { MainSearchType } from '@search/types';
+import type { SearchType } from '@search/types';
 
 import { SearchApiService } from './SearchApiService';
 
 export class SearchService {
-  static fetchList(
-    params: MainSearchType.Params,
-    signal: AbortSignal | null = null,
-  ) {
-    return SearchApiService.fetchList({ ...params }, signal);
+  static fetchList(params: SearchType.Params) {
+    return SearchApiService.fetchList(params);
   }
 }

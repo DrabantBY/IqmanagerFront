@@ -1,16 +1,13 @@
 import { type PostType } from '@common/types';
-import type { MainSearchType } from '../types';
+import type { SearchType } from '../types';
 
 import { API, DEFAULT_QUANTITY } from '@common/const';
 import { ApiService } from '@common/services';
 
 export class SearchApiService {
-  static async fetchList(
-    params: MainSearchType.Params,
-    signal: AbortSignal | null,
-  ) {
-    params.p = `${(Number(params.p) || 1) - 1}`;
-    params.q ??= `${DEFAULT_QUANTITY}`;
+  static async fetchList({ signal = null, ...params }: SearchType.Params) {
+    params.page = `${(Number(params.page) || 1) - 1}`;
+    params.quantity ??= `${DEFAULT_QUANTITY}`;
     const response = await ApiService.get(API.CLIENT.SEARCH(), {
       params,
       signal,

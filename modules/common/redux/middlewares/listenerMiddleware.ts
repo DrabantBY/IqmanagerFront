@@ -28,7 +28,7 @@ listenerMiddleware.startListening.withTypes<AppState, AppDispatch>()({
 
     await dispatch(
       searchThunk({
-        s: getState().search.value,
+        request: getState().search.value,
         signal: abortController.signal,
       }),
     );

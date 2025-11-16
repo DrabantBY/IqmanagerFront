@@ -1,159 +1,99 @@
-import EmojiSadIcon from 'public/assets/svg/emoji-sad.svg';
+import type { GetServerSideProps, InferGetServerSidePropsType } from 'next';
+import type { PostType } from '@common/types';
+import type { SearchType } from '@search/types';
+
 import Head from 'next/head';
-import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
-import SearchPageContainer from '../../components/PAGES/Posts/SearchPageContainer';
-import ErrorContainer from '../../components/UI/Errors/ErrorContainer';
-import { useSearchPostsQuery } from '../../store/api/iqmApi';
 
-const SearchPage = () => {
-  const {
-    currentPage,
-    maxPrice,
-    minPrice,
-    minStars,
-    postsPerPage,
-    searchValue,
-    sorting,
-    date,
-  } = useSearchPageOptions();
+import { DEFAULT_QUANTITY } from '@common/const';
+import { Aside } from '@common/ui';
+import { Pagination } from '@common/components';
+import { useScreenSize } from '@common/hooks';
 
-  const pageOptions = {
-    sorting,
-    currentPage,
-    postsPerPage,
-    searchValue,
-    minPrice,
-    maxPrice,
-    minStars,
-    date,
-  };
-  const { data, error } = useSearchPostsQuery(
-    {
-      searchEntry: searchValue,
-      page: currentPage,
-      maxPrice: maxPrice,
-      minPrice: minPrice,
-      minStars: minStars,
-      quantity: postsPerPage,
-      sortingType: sorting,
-      date,
-    },
-    {
-      skip: !searchValue,
-    },
+import { SearchService } from '@search/services';
+import { BREADCRUMBS_JSON_LD } from 'public/scripts/jsonLd';
+
+import styles from './page.module.scss';
+import { Sorting } from '@posts/components';
+import { SearchCards } from '@search/components';
+
+type SearchPageProps = {
+  query: Record<string, string | string[] | undefined>;
+  posts: PostType.Card[];
+  total: number;
+  seoSearch: string;
+};
+
+export const getServerSideProps = (async ({ query }) => {
+  const { posts, totalCount: total } = await SearchService.fetchList(
+    query as unknown as SearchType.Params,
   );
+
+  return {
+    props: {
+      query,
+      posts,
+      total,
+      seoSearch: '',
+    },
+  };
+}) satisfies GetServerSideProps<SearchPageProps>;
+
+const SearchPage = ({
+  query,
+  posts,
+  total,
+  seoSearch,
+}: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+  const mobile = useScreenSize();
 
   return (
     <>
       <Head>
-        <title>{`Поиск: ${data?.searchValue ?? ''}`} | IQ Manager</title>
+        <title>Поиск | IQ Manager</title>
         <meta
           name="description"
-          content="Organization of holidays and events in Moscow and the region. You can collect and book the event yourself. We provide constantly updated database of artists and services, the opportunity to place an ad for the service for free."
+          content="страница результатов поиска объявлений"
         />
       </Head>
 
-      <h1 className="pageTitle">Результаты поиска</h1>
-      {data && <SearchPageContainer data={data} pageOptions={pageOptions} />}
-      {error && (
-        <ErrorContainer title="Произошла ошибка" icon={<EmojiSadIcon />} />
-      )}
+      <section>
+        <div className="__container">
+          <h1 className="pageTitle">Страница поиска</h1>
+
+          <div className={styles.searchShell}>
+            {mobile ? null : (
+              <Aside title="Фильтры">
+                null
+                {/*<PostsFilter initialValues={query as PostsType.QueryParams} />*/}
+              </Aside>
+            )}
+
+            <div className={styles.searchBody}>
+              <div className={styles.searchHeader}>
+                {/*{mobile ? (*/}
+                {/*  <PostsFilterMobile*/}
+                {/*    initialValues={query as PostsType.QueryParams}*/}
+                {/*  />*/}
+                {/*) : null}*/}
+
+                <Sorting pathname="/posts" query={query} mobile={mobile} />
+              </div>
+
+              {posts.length === 0 ? null : <SearchCards posts={posts} />}
+
+              {total ? (
+                <Pagination
+                  length={Math.ceil(total / DEFAULT_QUANTITY)}
+                  query={query}
+                  pathname="/posts"
+                />
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 };
 
 export default SearchPage;
-
-const parseURLQuery = (query: string | string[] | undefined): string => {
-  if (typeof query === 'string') return query;
-  if (Array.isArray(query)) return query[0];
-  return '';
-};
-
-const useSearchPageOptions = () => {
-  const router = useRouter();
-  const [searchValue, setSearchValue] = useState<string>(() => {
-    return parseURLQuery(router.query.value);
-  });
-  const [currentPage, setCurrentPage] = useState<number>(() => {
-    return parseInt(parseURLQuery(router.query.p)) >= 0
-      ? parseInt(parseURLQuery(router.query.p))
-      : 0;
-  });
-  const [postsPerPage, setPostsPerPage] = useState<number>(() => {
-    return parseInt(parseURLQuery(router.query.perPage)) >= 8
-      ? parseInt(parseURLQuery(router.query.perPage))
-      : 10;
-  });
-  const [sorting, setSorting] = useState<string>(() => {
-    const sortingOptions = [
-      'price,asc',
-      'price,desc',
-      'stars,asc',
-      'stars,desc',
-      'views,asc',
-      'views,desc',
-    ];
-    const value = parseURLQuery(router.query.order);
-
-    return sortingOptions.includes(value) ? value : 'price,asc';
-  });
-  const [minPrice, setMinPrice] = useState<number>(() => {
-    const value = parseURLQuery(router.query.minPrice);
-    return parseInt(value);
-  });
-  const [maxPrice, setMaxPrice] = useState<number>(() => {
-    const value = parseURLQuery(router.query.maxPrice);
-    return parseInt(value);
-  });
-  const [minStars, setMinStars] = useState<number>(() => {
-    const value = parseURLQuery(router.query.minRating);
-    return parseInt(value);
-  });
-  const [date, setDate] = useState<string>(() => {
-    return parseURLQuery(router.query.date);
-  });
-
-  useEffect(() => {
-    setSearchValue(parseURLQuery(router.query.value));
-    setCurrentPage(
-      parseInt(parseURLQuery(router.query.p)) >= 0
-        ? parseInt(parseURLQuery(router.query.p))
-        : 0,
-    );
-    setPostsPerPage(
-      parseInt(parseURLQuery(router.query.perPage)) >= 8
-        ? parseInt(parseURLQuery(router.query.perPage))
-        : 10,
-    );
-    setSorting(() => {
-      const sortingOptions = [
-        'price,asc',
-        'price,desc',
-        'stars,asc',
-        'stars,desc',
-        'views,asc',
-        'views,desc',
-      ];
-      const value = parseURLQuery(router.query.order);
-
-      return sortingOptions.includes(value) ? (value as any) : 'price,asc';
-    });
-    setMinPrice(parseInt(parseURLQuery(router.query.minPrice)));
-    setMaxPrice(parseInt(parseURLQuery(router.query.maxPrice)));
-    setMinStars(parseInt(parseURLQuery(router.query.minRating)));
-    setDate(parseURLQuery(router.query.date));
-  }, [router?.query]);
-
-  return {
-    searchValue,
-    sorting,
-    postsPerPage,
-    currentPage,
-    minPrice,
-    minStars,
-    maxPrice,
-    date,
-  };
-};

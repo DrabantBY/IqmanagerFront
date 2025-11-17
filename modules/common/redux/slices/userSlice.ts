@@ -25,7 +25,19 @@ const initialState: AuthType.User = {
 const userSlice = createSlice({
   name: 'user',
   initialState,
-  reducers: {},
+  reducers: {
+    insertFavoriteItem: (state, { payload }: PayloadAction<number>) => {
+      state.favorites?.push(payload);
+    },
+
+    removeFavoriteList: (state) => {
+      state.favorites = [];
+    },
+
+    removeFavoriteItem: (state, { payload }: PayloadAction<number>) => {
+      state.favorites = state.favorites?.filter((id) => id !== payload);
+    },
+  },
   extraReducers: ({ addCase }) => {
     (addCase(
       loadUserThunk.fulfilled,
@@ -54,6 +66,8 @@ const userSlice = createSlice({
 });
 
 export const userReducer = userSlice.reducer;
+export const { insertFavoriteItem, removeFavoriteList, removeFavoriteItem } =
+  userSlice.actions;
 
 export const {
   selectUserState,

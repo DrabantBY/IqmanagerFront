@@ -1,8 +1,8 @@
 import { FavoritesApiService } from './FavoritesApiService';
 
 export class FavoritesService {
-  static loadList() {
-    return FavoritesApiService.fetchList();
+  static loadList(headers: { Cookie: string }) {
+    return FavoritesApiService.fetchList(headers);
   }
 
   static loadOne(id: string | number) {

@@ -3,7 +3,6 @@ import { useRouter } from 'next/router';
 import { useWait } from '../../../hooks/useWait';
 
 import TabsContainer, { Panel } from '../../UI/TabsContainer/TabsContainer';
-import FavoritesContainer from './FavoritesSection/FavoritesContainer/FavoritesContainer';
 import UserDataPanel from './UserDataPanel/UserDataPanel';
 import { selectUserLogged } from '@common/redux';
 import { useAppSelector } from 'store/store';
@@ -19,11 +18,6 @@ const ClientOfficePageContainer = () => {
       component: <UserDataPanel />,
       query: 'personal',
     },
-    // {
-    //   title: 'Избранное',
-    //   component: <FavoritesContainer />,
-    //   query: 'favorites',
-    // },
   ];
 
   const { wait } = useWait();

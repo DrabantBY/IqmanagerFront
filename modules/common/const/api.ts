@@ -132,6 +132,8 @@ export const API = {
     SEARCH: () => `${API.CLIENT.BASE()}/api/search`,
     BITRIX: () =>
       'https://iqmanager.bitrix24.ru/rest/13/y4gpfne9363o6bzz/crm.lead.add',
+    FAVORITES: (id: string | number = '') =>
+      `${API.CLIENT.BASE()}/api/favorites/${id}`,
 
     CATEGORY: {
       LIST: () => `${API.CLIENT.BASE()}/api/`,

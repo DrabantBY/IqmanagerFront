@@ -1,15 +1,8 @@
 import Head from 'next/head';
 
-import { NoData, PostCard } from '@common/components';
-
-import { CartAction } from '@cart/components';
-import { usePostsCartState } from '@cart/hooks';
-
-import styles from './page.module.scss';
+import { CartList } from '@cart/components';
 
 const CartPage = () => {
-  const { posts, deletePost, deleteCart } = usePostsCartState();
-
   return (
     <>
       <Head>
@@ -21,32 +14,7 @@ const CartPage = () => {
       </Head>
       <section>
         <div className="__container">
-          {posts.length > 0 ? (
-            <>
-              <div className={styles.cartHeader}>
-                <h1 className={styles.cartTitle} data-count={posts.length}>
-                  Корзина
-                </h1>
-                <button
-                  className={styles.cartClear}
-                  type="button"
-                  onClick={deleteCart}
-                >
-                  Очистить корзину
-                </button>
-              </div>
-
-              <ul className={styles.cartList}>
-                {posts.map((post) => (
-                  <PostCard key={post.id} post={post}>
-                    <CartAction postId={post.id} deletePost={deletePost} />
-                  </PostCard>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <NoData />
-          )}
+          <CartList />
         </div>
       </section>
     </>

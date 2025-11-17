@@ -6,7 +6,7 @@ import styles from './styles.module.scss';
 
 export const NavList = () => {
   return (
-    <nav className={styles.navShell}>
+    <nav>
       <ul className={styles.navList}>
         <li>
           <Link className={styles.navLink} href="/categories">
@@ -15,14 +15,14 @@ export const NavList = () => {
         </li>
 
         <li>
-          <Link className={styles.navLink} href="/about">
-            о нас
+          <Link className={styles.navApplication} href="/application">
+            решите за меня :)
           </Link>
         </li>
 
         <li>
-          <Link className={styles.navApplication} href="/application">
-            решите за меня :)
+          <Link className={styles.navLink} href="/about">
+            о нас
           </Link>
         </li>
 

@@ -1,0 +1,9 @@
+.menuOpenBtn {
+  flex-grow: 1;
+  display: flex;
+  color: var(--clr-blue);
+
+  &:hover {
+    color: var(--clr-violet);
+  }
+}

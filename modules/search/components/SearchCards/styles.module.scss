@@ -1,0 +1,22 @@
+@use 'styles/variables' as vars;
+
+.searchCards {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: var(--clr-violet);
+
+  @media screen and (min-width: vars.$sm) {
+    justify-items: initial;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media screen and (min-width: vars.$md) {
+    grid-column: -2 / -1;
+  }
+
+  @media screen and (min-width: vars.$xl) {
+    grid-template-columns: initial;
+  }
+}

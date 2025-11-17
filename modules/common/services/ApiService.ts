@@ -3,6 +3,7 @@ type RequestParamsType = {
   headers?: Record<string, string>;
   credentials?: boolean;
   body?: BodyInit;
+  signal?: AbortSignal | null;
 };
 
 export class ApiService {
@@ -29,6 +30,7 @@ export class ApiService {
           : { ...this.#defaultHeader, ...options?.headers },
       credentials: options?.credentials ? 'include' : 'same-origin',
       body: options?.body,
+      signal: options?.signal,
     });
 
     if (!response.ok) {

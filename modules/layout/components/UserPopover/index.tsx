@@ -5,8 +5,9 @@ import Link from 'next/link';
 import { ROLE_TYPE_ENUM } from '@common/enums';
 
 import { ROLE_LINK_LIST } from '@layout/const';
+import { DialogBtn } from '@layout/components';
 
-import { LogoutBtn, SignupBtn } from '@auth/components';
+import { LogoutBtn } from '@auth/components';
 
 import UserIcon from 'public/assets/svg/user.svg';
 
@@ -47,14 +48,14 @@ export const UserPopover = memo(({ role, name }: UserPopoverProps) => {
         {role === null ? (
           <>
             <li>
-              <SignupBtn
+              <DialogBtn
                 type={DIALOG_TYPE_ENUM.SIGN_IN}
                 label="Авторизация"
                 className={styles.userPopoverAction}
               />
             </li>
             <li>
-              <SignupBtn
+              <DialogBtn
                 label="Регистрация"
                 className={styles.userPopoverAction}
                 type={DIALOG_TYPE_ENUM.SIGN_UP}
@@ -77,7 +78,7 @@ export const UserPopover = memo(({ role, name }: UserPopoverProps) => {
 
         {Array.isArray(role) ? null : (
           <li>
-            <SignupBtn
+            <DialogBtn
               label={role === null ? 'Забыл(а) пароль' : 'Смена пароля'}
               className={styles.userPopoverAction}
               type={DIALOG_TYPE_ENUM.RESET}

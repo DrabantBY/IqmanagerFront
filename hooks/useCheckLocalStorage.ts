@@ -1,13 +1,10 @@
 import { isServer } from '../utils/isServer';
-import { checkLSBasket } from './lsBasket/checkLSBasket';
-import { checkLSFavorites } from './lsFavorites/checkLSFavorites';
 
 export const checkLocalStorage = () => {
   if (isServer) {
     return;
   }
-  checkLSFavorites();
-  checkLSBasket();
+
   checkLSLocation();
   checkLSLanguage;
 };

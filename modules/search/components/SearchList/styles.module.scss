@@ -1,0 +1,73 @@
+@use 'styles/variables' as vars;
+
+.postList {
+  line-height: 1;
+
+  & > li {
+    padding-block: 8px;
+    padding-inline: 8px;
+
+    &:not(:last-child) {
+      border-bottom: 1px solid currentColor;
+    }
+  }
+
+  li + li {
+    margin-block-start: 4px;
+  }
+}
+
+.postLink {
+  block-size: 36px;
+  display: flex;
+  gap: 12px;
+}
+
+.postFigure {
+  position: relative;
+  block-size: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 20px;
+  corner-shape: squircle;
+}
+
+.postImage {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.postBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1;
+}
+
+.postTitle {
+  inline-size: 230px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 16px;
+  font-weight: 700;
+
+  @media screen and (width > vars.$sm) {
+    inline-size: 330px;
+  }
+}
+
+.postRating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+
+  & > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+}

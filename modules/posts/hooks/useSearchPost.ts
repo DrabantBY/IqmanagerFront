@@ -2,7 +2,7 @@ import type { ChangeEvent } from 'react';
 import type { PostsType } from '@posts/types';
 
 import { useRouter } from 'next/navigation';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useCallback } from 'react';
 
 import { debounce } from '@common/utils';
 
@@ -29,13 +29,16 @@ export const useSearchPost = (data: string = '') => {
     [debounce],
   );
 
-  const handleOnInput = (
-    e: ChangeEvent<HTMLInputElement>,
-    initialValues: PostsType.QueryParams,
-  ) => {
-    setValue(e.target.value);
-    searchPost(e.target.value, initialValues);
-  };
+  const handleOnInput = useCallback(
+    (
+      e: ChangeEvent<HTMLInputElement>,
+      initialValues: PostsType.QueryParams,
+    ) => {
+      setValue(e.target.value);
+      searchPost(e.target.value, initialValues);
+    },
+    [searchPost],
+  );
 
   return { value, handleOnInput };
 };

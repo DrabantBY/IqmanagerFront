@@ -38,6 +38,7 @@
       "@tbank/*": ["./modules/tbank/*"],
       "@cart/*": ["./modules/cart/*"],
       "@layout/*": ["./modules/layout/*"],
+      "@search/*": ["./modules/search/*"],
       "@googlemaps/*": ["./modules/googlemaps/*"]
     }
   },

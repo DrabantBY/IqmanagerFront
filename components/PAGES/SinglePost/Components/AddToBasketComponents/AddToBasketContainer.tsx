@@ -17,10 +17,11 @@ import { isAdminForBasketRole } from 'utils/isAdminForBasketRole';
 import { LocalesEnum } from '../../../../Modal/LanguageAndLocation/LanguageSelection';
 import { mapPaymentType } from '../../../../NewPostForm/api/newPostFormApi';
 import FancyTable, { ITableEntry } from '../../../../UI/FancyTable/FancyTable';
-import { SignupBtn } from '@auth/components';
 import type { PostType } from '@common/types';
 import { PAYMENT_TYPE_ENUM } from '@common/enums';
 import { selectUserLogged, selectUserRole } from '@common/redux';
+
+import { DialogBtn } from '@layout/components';
 
 interface Props {
   post: PostType.Description;
@@ -190,7 +191,7 @@ const AddToBasketContainer = ({ post }: Props) => {
       <div className="w-full border-b border-slate-200" />
       {logged && !isAdminForBasketRole(role) ? <ClientOrderModal /> : null}
       {logged && isAdminForBasketRole(role) ? <AdminOrderModal /> : null}
-      {!logged ? <SignupBtn label="оформить заказ" /> : null}
+      {!logged ? <DialogBtn label="оформить заказ" /> : null}
     </div>
   );
 };

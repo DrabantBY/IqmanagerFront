@@ -3,12 +3,8 @@ import dynamic from 'next/dynamic';
 import { ROLE_TYPE_ENUM } from '@common/enums';
 import { selectUserState } from '@common/redux';
 
-import {
-  CartLink,
-  FavoritesLink,
-  SearchBtn,
-  UserPopover,
-} from '@layout/components';
+import { CartLink, FavoritesLink, UserPopover } from '@layout/components';
+import { SearchBtn } from '@search/components';
 
 import { useAppSelector } from 'store/store';
 

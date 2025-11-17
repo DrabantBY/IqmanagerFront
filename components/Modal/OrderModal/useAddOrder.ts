@@ -7,7 +7,6 @@ import { toggleModalOn } from 'store/Modal/modalSlice';
 
 import { useAppDispatch } from 'store/store';
 import { useOrderDrawerActions } from 'components/PAGES/Posts/model/slice/orderDrawerSlice';
-import { addLSOrderElement } from 'hooks/lsBasket/LSBasket';
 import { fetchOrder } from 'utils/fetchOrder';
 import { useShowAlert } from '@common/hooks';
 
@@ -77,7 +76,7 @@ export const useAddOrder = () => {
       ]);
 
       let idToAdd: number | null = null;
-      let saveToLS = false;
+
       if (data === 'Successfully') {
         idToAdd = order.idPost;
         showAlertSuccess(
@@ -85,14 +84,13 @@ export const useAddOrder = () => {
         );
       } else if (!Number.isNaN(+data) && +data >= 0) {
         idToAdd = +data;
-        saveToLS = true;
       } else {
         showAlertError('Ошибка при добавлении заказа');
       }
 
       if (idToAdd !== null) {
         dispatch(addBasketId(idToAdd));
-        if (saveToLS) addLSOrderElement(idToAdd);
+
         handleSuccessUI();
       }
     } catch (error) {

@@ -2,12 +2,13 @@
 
 .mobBtn {
   display: block;
+  align-self: start;
 
   &:hover {
     color: var(--clr-violet);
   }
 
-  @media screen and (min-width: vars.$md) {
+  @media screen and (width > vars.$md) {
     display: none;
   }
 }

@@ -1,0 +1,36 @@
+@use 'styles/variables' as vars;
+
+.searchShell {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+}
+
+.searchNoData {
+  block-size: 80%;
+  align-content: center;
+  color: var(--clr-blue);
+}
+
+.searchHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block-end: 28px;
+
+  @media screen and (min-width: vars.$md) {
+    flex-wrap: wrap;
+    margin-block-start: 8px;
+    margin-block-end: 20px;
+    justify-content: space-between;
+    align-self: flex-start;
+  }
+}
+
+.searchBody {
+  grid-column: 1/-1;
+
+  @media screen and (min-width: vars.$md) {
+    grid-column: initial;
+  }
+}

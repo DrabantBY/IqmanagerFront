@@ -1,7 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { HYDRATE } from 'next-redux-wrapper';
 
-import { AppThunk } from '../store';
 import type { PostType } from '@common/types';
 
 export interface SelectedEvent {
@@ -87,18 +86,15 @@ export const selectedEventSlice = createSlice({
 
 export const { setEventId } = selectedEventSlice.actions;
 
-export const setSelectedEventId =
-  (id: number): AppThunk =>
-  (dispatch) => {
-    dispatch(
-      selectedEventSlice.actions.setEventId({
-        data: id,
-      }),
-    );
-  };
+export const setSelectedEventId = (id: number) => (dispatch) => {
+  dispatch(
+    selectedEventSlice.actions.setEventId({
+      data: id,
+    }),
+  );
+};
 export const setSelectedEventExtraById =
-  (extras: PostType.Extra, extraId: number): AppThunk =>
-  (dispatch) => {
+  (extras: PostType.Extra, extraId: number) => (dispatch) => {
     dispatch(
       selectedEventSlice.actions.setEventExtraById({
         data: extras,
@@ -107,12 +103,10 @@ export const setSelectedEventExtraById =
     );
   };
 
-export const setSelectedEventAddress =
-  (addresses: string[]): AppThunk =>
-  (dispatch) => {
-    dispatch(
-      selectedEventSlice.actions.setAddress({
-        data: addresses,
-      }),
-    );
-  };
+export const setSelectedEventAddress = (addresses: string[]) => (dispatch) => {
+  dispatch(
+    selectedEventSlice.actions.setAddress({
+      data: addresses,
+    }),
+  );
+};

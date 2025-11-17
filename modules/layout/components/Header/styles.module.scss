@@ -1,8 +1,12 @@
+@use 'styles/variables' as vars;
+
 .headerShell {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   color: var(--clr-blue);
   padding-block: 32px;
+
+  @media screen and (width > vars.$md) {
+    grid-template-columns: 1fr 150px;
+  }
 }

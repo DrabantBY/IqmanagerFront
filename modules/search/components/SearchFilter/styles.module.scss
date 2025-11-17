@@ -1,0 +1,48 @@
+@use 'styles/variables' as vars;
+
+.searchForm {
+  hr {
+    margin-block-start: 30px;
+    margin-block-end: 8px;
+  }
+
+  fieldset[name='price'] {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 6px;
+    row-gap: 16px;
+
+    & > input {
+      font-size: 12px;
+    }
+
+    & > div {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.searchSubtitle {
+  font-size: 20px;
+  font-weight: 500;
+  margin-block-end: 20px;
+}
+
+.searchBtnSubmit {
+  display: block;
+  block-size: 34px;
+  inline-size: 100%;
+  margin-block-start: 20px;
+  align-content: center;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--clr-white);
+  background-color: var(--clr-blue);
+  border-radius: 20px;
+
+  &:hover {
+    color: var(--clr-white);
+    background-color: var(--clr-violet);
+  }
+}

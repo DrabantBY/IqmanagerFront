@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { ContactLinks } from '@common/components';
 
 import { ROUTES } from '@layout/const';
+import { Logo } from '@layout/components';
 
-import LogoIcon from 'public/logo.svg';
 import VkIcon from 'public/assets/svg/footer/vk.svg';
 import TelegramIcon from 'public/assets/svg/footer/telegram.svg';
 import TiktokIcon from 'public/assets/svg/footer/tiktok.svg';
@@ -79,9 +79,9 @@ export const Footer = () => {
               <ContactLinks />
             </address>
 
-            <Link className={styles.footerLogo} href="/">
-              <LogoIcon fill="white" />
-            </Link>
+            <span className={styles.footerLogo}>
+              <Logo />
+            </span>
           </div>
         </section>
       </div>

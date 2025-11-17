@@ -1,6 +1,6 @@
 import type { FavoriteType } from '@favorites/types';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import { ALERT_MESSAGES } from '@common/const';
 import { useShowAlert } from '@common/hooks';

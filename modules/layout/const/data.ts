@@ -13,6 +13,7 @@ export const ROUTES = [
 export const ROLE_LINK_LIST = {
   [ROLE_TYPE_ENUM.CUSTOMER]: [
     { href: '/office?section=personal', label: 'Данные' },
+    { href: '/favorites', label: 'Избранные' },
     { href: '/orders', label: 'Заказы' },
   ],
 

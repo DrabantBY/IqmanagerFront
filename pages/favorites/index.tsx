@@ -3,6 +3,8 @@ import type { FavoriteType } from '@favorites/types';
 
 import Head from 'next/head';
 
+import { NoData } from '@common/components';
+
 import { FavoriteList } from '@favorites/components';
 import { FavoritesService } from '@favorites/services';
 
@@ -32,8 +34,7 @@ const FavoritesPage = ({
       </Head>
       <section>
         <div className="__container">
-          <h1 className="pageTitle">Избранное</h1>
-          <FavoriteList posts={posts} />
+          {posts.length > 0 ? <FavoriteList posts={posts} /> : <NoData />}
         </div>
       </section>
     </>

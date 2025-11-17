@@ -1,6 +1,6 @@
 import Head from 'next/head';
 
-import { PostCard } from '@common/components';
+import { NoData, PostCard } from '@common/components';
 
 import { CartAction } from '@cart/components';
 import { usePostsCartState } from '@cart/hooks';
@@ -45,7 +45,7 @@ const CartPage = () => {
               </ul>
             </>
           ) : (
-            <h2 className={styles.cartMessage}>Ваша корзина пуста</h2>
+            <NoData />
           )}
         </div>
       </section>

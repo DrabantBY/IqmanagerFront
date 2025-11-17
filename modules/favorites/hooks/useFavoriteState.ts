@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import type { FavoriteType } from '@favorites/types';
 
 import { useCallback, useState } from 'react';
@@ -26,15 +27,20 @@ export const useFavoriteState = (data: FavoriteType.Data[]) => {
     }
   }, []);
 
-  const deleteOne = useCallback(async (id: number) => {
-    try {
-      await FavoritesService.deleteOne(id);
-      dispatch(removeFavoriteItem(id));
-      setState([]);
-    } catch {
-      showAlertError(ALERT_MESSAGES.DELETE_ERROR);
-    }
-  }, []);
+  const deleteOne = useCallback(
+    async (e: MouseEvent<HTMLButtonElement>, id: number) => {
+      e.preventDefault();
+
+      try {
+        await FavoritesService.deleteOne(id);
+        dispatch(removeFavoriteItem(id));
+        setState((prev) => prev.filter((item) => item.id !== id));
+      } catch {
+        showAlertError(ALERT_MESSAGES.DELETE_ERROR);
+      }
+    },
+    [],
+  );
 
   return { state, deleteAll, deleteOne };
 };

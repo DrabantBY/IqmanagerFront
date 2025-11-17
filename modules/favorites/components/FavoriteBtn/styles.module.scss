@@ -1,0 +1,27 @@
+.favoriteInsertAction,
+.favoriteRemoveAction {
+  block-size: 34px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  border-radius: 100%;
+  color: var(--clr-green);
+  background-color: var(--clr-blue);
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.favoriteRemoveAction {
+  & > svg path {
+    fill: currentColor;
+  }
+}
+
+.favoriteInsertAction {
+  & > svg path {
+    fill: none;
+  }
+}

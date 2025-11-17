@@ -5,7 +5,7 @@ import { useCallback, useState } from 'react';
 
 import { ALERT_MESSAGES } from '@common/const';
 import { useShowAlert } from '@common/hooks';
-import { removeFavoriteItem, removeFavoriteList } from '@common/redux';
+import { removeFavoriteId, removeFavoriteIds } from '@common/redux';
 
 import { FavoritesService } from '@favorites/services';
 
@@ -19,9 +19,9 @@ export const useFavoriteState = (data: FavoriteType.Data[]) => {
 
   const deleteAll = useCallback(async () => {
     try {
-      await FavoritesService.deleteList();
-      dispatch(removeFavoriteList());
       setState([]);
+      dispatch(removeFavoriteIds());
+      await FavoritesService.deleteList();
     } catch {
       showAlertError(ALERT_MESSAGES.DELETE_ERROR);
     }
@@ -32,9 +32,9 @@ export const useFavoriteState = (data: FavoriteType.Data[]) => {
       e.preventDefault();
 
       try {
-        await FavoritesService.deleteOne(id);
-        dispatch(removeFavoriteItem(id));
         setState((prev) => prev.filter((item) => item.id !== id));
+        dispatch(removeFavoriteId(id));
+        await FavoritesService.deleteOne(id);
       } catch {
         showAlertError(ALERT_MESSAGES.DELETE_ERROR);
       }

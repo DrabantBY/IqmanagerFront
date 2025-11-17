@@ -8,6 +8,7 @@ import CartIcon from 'public/assets/svg/cart.svg';
 import CloseIcon from 'public/assets/svg/close.svg';
 
 import styles from './styles.module.scss';
+import { FavoriteBtn } from '@favorites/components';
 
 type CartSwitchProps = {
   postId: string | number;
@@ -41,6 +42,7 @@ export const CartSwitch = memo(({ postId, callback }: CartSwitchProps) => {
           <CloseIcon width={20} height={20} />
         </button>
       )}
+      <FavoriteBtn postId={postId as number} />
     </>
   );
 });

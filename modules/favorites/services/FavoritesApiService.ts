@@ -17,10 +17,9 @@ export class FavoritesApiService {
   }
 
   static async insertOne(id: string | number) {
-    const response = await ApiService.post(API.CLIENT.FAVORITES(id), {
+    await ApiService.post(API.CLIENT.FAVORITES(id), {
       credentials: true,
     });
-    return (await response.json()) as FavoriteType.Data;
   }
 
   static async deleteList() {

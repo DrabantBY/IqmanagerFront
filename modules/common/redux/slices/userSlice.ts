@@ -26,15 +26,15 @@ const userSlice = createSlice({
   name: 'user',
   initialState,
   reducers: {
-    insertFavoriteItem: (state, { payload }: PayloadAction<number>) => {
+    insertFavoriteId: (state, { payload }: PayloadAction<number | string>) => {
       state.favorites?.push(payload);
     },
 
-    removeFavoriteList: (state) => {
+    removeFavoriteIds: (state) => {
       state.favorites = [];
     },
 
-    removeFavoriteItem: (state, { payload }: PayloadAction<number>) => {
+    removeFavoriteId: (state, { payload }: PayloadAction<number | string>) => {
       state.favorites = state.favorites?.filter((id) => id !== payload);
     },
   },
@@ -66,7 +66,7 @@ const userSlice = createSlice({
 });
 
 export const userReducer = userSlice.reducer;
-export const { insertFavoriteItem, removeFavoriteList, removeFavoriteItem } =
+export const { insertFavoriteId, removeFavoriteIds, removeFavoriteId } =
   userSlice.actions;
 
 export const {

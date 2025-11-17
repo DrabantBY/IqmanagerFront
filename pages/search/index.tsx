@@ -31,9 +31,9 @@ type SearchPageProps = {
 };
 
 export const getServerSideProps = (async ({ query }) => {
-  const { posts, totalCount: total } = await SearchService.fetchList(
-    query as unknown as SearchType.Params,
-  );
+  const { posts, totalCount: total } = query.request
+    ? await SearchService.fetchList(query as unknown as SearchType.Params)
+    : { posts: [], totalCount: 0 };
 
   const seoSearch = SEARCH_JSON_LD(query?.request ?? '');
 

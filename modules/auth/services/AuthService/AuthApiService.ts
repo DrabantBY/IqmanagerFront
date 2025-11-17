@@ -51,13 +51,13 @@ export class AuthApiService {
     };
   }
 
-  static async signup({ role, login, ...body }: AuthType.SignupQueryBody) {
+  static async signup({ role, ...body }: AuthType.SignupQueryBody) {
     const response = await ApiService.post(
       role === ROLE_TYPE_ENUM.CUSTOMER
         ? API.CLIENT.AUTH.SIGNUP()
         : API.PERFORMER.AUTH.SIGNUP(),
       {
-        body: JSON.stringify({ ...body, login: login.replace(/\s/g, '') }),
+        body: JSON.stringify(body),
         credentials: true,
       },
     );
@@ -66,7 +66,7 @@ export class AuthApiService {
   }
 
   static async fetchSmsCode(
-    phone: string,
+    p: string,
     role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[],
   ) {
     await ApiService.get(
@@ -74,14 +74,14 @@ export class AuthApiService {
         ? API.CLIENT.AUTH.QUERY_CODE()
         : API.PERFORMER.AUTH.QUERY_CODE(),
       {
-        params: { p: `${phone.replace(/\s/g, '')}` },
+        params: { p },
         credentials: true,
       },
     );
   }
 
   static async resetSmsCode(
-    phone: string,
+    p: string,
     role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[],
   ) {
     await ApiService.get(
@@ -89,23 +89,19 @@ export class AuthApiService {
         ? API.CLIENT.AUTH.RESET_CODE()
         : API.PERFORMER.AUTH.RESET_CODE(),
       {
-        params: { p: `${phone.replace(/\s/g, '')}` },
+        params: { p },
         credentials: true,
       },
     );
   }
 
-  static async resetPassword({
-    role,
-    login,
-    ...other
-  }: AuthType.ResetQueryBody) {
+  static async resetPassword({ role, ...body }: AuthType.ResetQueryBody) {
     await ApiService.post(
       role === ROLE_TYPE_ENUM.CUSTOMER
         ? API.CLIENT.AUTH.RESET_PASSWORD()
         : API.PERFORMER.AUTH.RESET_PASSWORD(),
       {
-        body: JSON.stringify({ ...other, login: login.replace(/\s/g, '') }),
+        body: JSON.stringify(body),
         credentials: true,
       },
     );

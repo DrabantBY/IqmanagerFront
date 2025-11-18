@@ -1,5 +1,6 @@
 import type { AuthType } from '@auth/types';
 import type { PayloadAction } from '@reduxjs/toolkit';
+import type { AppState } from 'store/store';
 
 import { createSlice } from '@reduxjs/toolkit';
 
@@ -78,3 +79,8 @@ export const {
   selectUserFavorites,
   selectUserPhone,
 } = userSlice.selectors;
+
+export const selectIsFavorite =
+  (id: string | number) =>
+  ({ user }: AppState) =>
+    user.favorites?.includes(id);

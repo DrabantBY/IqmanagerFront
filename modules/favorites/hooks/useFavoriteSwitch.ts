@@ -3,9 +3,9 @@ import type { MouseEvent } from 'react';
 import { useCallback } from 'react';
 
 import {
-  selectUserFavorites,
   insertFavoriteId,
   removeFavoriteId,
+  selectIsFavorite,
 } from '@common/redux';
 import { useShowAlert } from '@common/hooks';
 
@@ -15,9 +15,8 @@ import { useAppSelector, useAppDispatch } from 'store/store';
 
 export const useFavoriteSwitch = (id: number | string) => {
   const { showAlertError } = useShowAlert();
-  const favorites = useAppSelector(selectUserFavorites) ?? [];
-  const isFavorite = favorites.includes(id);
   const dispatch = useAppDispatch();
+  const isFavorite = useAppSelector(selectIsFavorite(id));
 
   const insertFavorite = useCallback(async (id: string | number) => {
     try {

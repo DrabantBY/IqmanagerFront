@@ -62,6 +62,7 @@ const userSlice = createSlice({
     selectUserLogged: ({ logged }) => logged,
     selectUserName: ({ name }) => name,
     selectUserFavorites: ({ favorites }) => favorites,
+    selectUserPhone: ({ phone }) => phone,
   },
 });
 
@@ -75,4 +76,5 @@ export const {
   selectUserName,
   selectUserLogged,
   selectUserFavorites,
+  selectUserPhone,
 } = userSlice.selectors;

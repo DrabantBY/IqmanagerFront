@@ -7,7 +7,7 @@ import {
   dialogReducer,
   menuReducer,
   searchReducer,
-  listenerMiddleware,
+  listenerSearchMiddleware,
 } from '@common/redux';
 
 import { headerSlice } from './HeaderData/headerSlice';
@@ -68,7 +68,7 @@ export const makeStore = () =>
     },
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware()
-        .prepend(listenerMiddleware.middleware)
+        .prepend(listenerSearchMiddleware.middleware)
         .concat(
           iqmanagerApi.middleware,
           categoriesApi.middleware,

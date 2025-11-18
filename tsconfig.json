@@ -28,6 +28,7 @@
       "@common/*": ["./modules/common/*"],
       "@categories/*": ["./modules/categories/*"],
       "@posts/*": ["./modules/posts/*"],
+      "@favorites/*": ["./modules/favorites/*"],
       "@post/*": ["./modules/post/*"],
       "@auth/*": ["./modules/auth/*"],
       "@admin/*": ["./modules/admin/*"],

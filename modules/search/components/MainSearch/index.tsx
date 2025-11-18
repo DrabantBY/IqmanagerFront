@@ -42,7 +42,7 @@ export const MainSearch = memo(({ callback }: MainSearchProps) => {
       ) : null}
 
       {total === 0 ? (
-        <NoData title="Тут ничего нет" />
+        <NoData />
       ) : (
         <SearchList posts={posts} onClick={callback} />
       )}

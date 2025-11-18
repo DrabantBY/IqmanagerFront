@@ -1,13 +1,40 @@
+import type { GetServerSideProps, InferGetServerSidePropsType } from 'next';
+import type { FavoriteType } from '@favorites/types';
+
 import Head from 'next/head';
 
-const FavoritesPage = () => {
+import { FavoriteList } from '@favorites/components';
+import { FavoritesService } from '@favorites/services';
+
+type FavoritesPageProps = {
+  posts: FavoriteType.Data[];
+};
+
+export const getServerSideProps = (async ({ req }) => {
+  const headers = { Cookie: `access_token=${req.cookies['access_token']}` };
+  const posts = await FavoritesService.loadList(headers);
+
+  return {
+    props: {
+      posts,
+    },
+  };
+}) satisfies GetServerSideProps<FavoritesPageProps>;
+
+const FavoritesPage = ({
+  posts,
+}: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   return (
     <>
       <Head>
         <title>Избранное | IQ Manager</title>
-        <meta name="description" content="Понравившиеся вам предложения" />
+        <meta name="description" content="Понравившиеся вам объявления" />
       </Head>
-      <h1 className="pageTitle">Избранное</h1>
+      <section>
+        <div className="__container">
+          <FavoriteList posts={posts} />
+        </div>
+      </section>
     </>
   );
 };

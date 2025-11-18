@@ -5,13 +5,14 @@ import { useScreenSize } from '@common/hooks';
 import { addBasketId } from 'store/HeaderData/headerSlice';
 import { toggleModalOn } from 'store/Modal/modalSlice';
 
-import { useAppDispatch } from 'store/store';
+import { useAppDispatch, useAppSelector } from 'store/store';
 import { useOrderDrawerActions } from 'components/PAGES/Posts/model/slice/orderDrawerSlice';
 import { fetchOrder } from 'utils/fetchOrder';
 import { useShowAlert } from '@common/hooks';
 
 import { BitrixService } from '@common/services';
 import { EXTRA_TYPE_ENUM } from '@common/enums';
+import { selectUserName, selectUserPhone } from '@common/redux';
 
 interface AddOrderOptions {
   distance?: number | null;
@@ -20,6 +21,8 @@ interface AddOrderOptions {
 
 export const useAddOrder = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const name = useAppSelector(selectUserName);
+  const phone = useAppSelector(selectUserPhone);
 
   const { showAlertSuccess, showAlertError } = useShowAlert();
   const dispatch = useAppDispatch();
@@ -70,8 +73,12 @@ export const useAddOrder = () => {
       const [data] = await Promise.all([
         fetchOrder(url, order),
         BitrixService.insertLead({
-          ADDRESS: order.address,
-          COMMENTS: `комментарий=${order.eventTitle} ${order.comment}; дата=${order.dateEvent}; объявление=${order.idPost}`,
+          COMMENTS: `[комментарий: ${order.eventTitle} ${order.comment}]; 
+                     [дата: ${order.dateEvent}]; 
+                     [объявление: ${order.idPost}];
+                     [адрес: ${order.address}];
+                     [имя заказчика: ${name}];
+                     [телефон заказчика: ${phone}];`,
         }),
       ]);
 

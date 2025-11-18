@@ -26,7 +26,7 @@
     color: var(--clr-violet);
   }
 
-  @media screen and (min-width: vars.$md) {
+  @media screen and (width > vars.$md) {
     font-size: 48px;
 
     &::after {
@@ -42,26 +42,18 @@
   gap: 10px;
   color: var(--clr-violet);
 
-  @media screen and (min-width: vars.$sm) {
+  @media screen and (width > vars.$sm) {
     justify-items: initial;
     grid-template-columns: repeat(2, 1fr);
   }
 
-  @media screen and (min-width: vars.$md) {
+  @media screen and (width > vars.$md) {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  @media screen and (min-width: vars.$xl) {
+  @media screen and (width > vars.$xl) {
     grid-template-columns: initial;
   }
-}
-
-.cartMessage {
-  inline-size: fit-content;
-  margin-inline: auto;
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--clr-violet);
 }
 
 .cartClear {
@@ -79,9 +71,37 @@
     opacity: 0.8;
   }
 
-  @media screen and (min-width: vars.$md) {
+  @media screen and (width > vars.$md) {
     block-size: 42px;
     inline-size: 260px;
     font-size: 18px;
   }
+}
+
+.cartOrderAction,
+.cartRemoveAction {
+  block-size: 34px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  color: var(--clr-white);
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.cartOrderAction {
+  flex-grow: 1;
+  padding-inline: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 20px;
+  background-color: var(--clr-blue);
+}
+
+.cartRemoveAction {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--clr-error);
 }

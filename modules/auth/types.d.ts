@@ -7,18 +7,11 @@ export namespace AuthType {
     phone?: string;
     logged?: boolean;
     agent?: boolean;
-    favorites?: number[];
+    favorites?: Array<number | string>;
     blockStatus?: boolean;
     region?: null | string;
     country?: null | string;
     city?: null | string;
-  };
-
-  type TokenJwtPayload = {
-    sub: string;
-    role: ROLE_TYPE_ENUM | ROLE_TYPE_ENUM[];
-    exp: number;
-    iat: number;
   };
 
   type LoginQueryBody = {

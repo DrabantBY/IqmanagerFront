@@ -10,29 +10,30 @@ import { CartService } from '@cart/services';
 
 import { useAppDispatch } from 'store/store';
 
-export const usePostsCartState = () => {
-  const [posts, setPosts] = useState<PostType.Card[]>([]);
+export const useCartState = () => {
   const dispatch = useAppDispatch();
+
+  const [cart, setCart] = useState<PostType.Card[]>([]);
 
   useEffect(() => {
     const ids = getLocalStorage<Array<string | number>>('cartIds', []);
     if (ids.length === 0) return;
-    CartService.loadList(ids).then(setPosts).catch(console.error);
+    CartService.loadList(ids).then(setCart).catch(console.error);
   }, []);
 
-  const deletePost = useCallback(
+  const deleteAll = useCallback(() => {
+    dispatch(resetCartIds());
+    setCart(() => []);
+  }, []);
+
+  const deleteItem = useCallback(
     (e: MouseEvent<HTMLButtonElement>, postId: string | number) => {
       e.preventDefault();
       dispatch(deleteCartId(postId));
-      setPosts((prevPosts) => prevPosts.filter(({ id }) => id !== postId));
+      setCart((prev) => prev.filter(({ id }) => id !== postId));
     },
     [],
   );
 
-  const deleteCart = useCallback(() => {
-    dispatch(resetCartIds());
-    setPosts(() => []);
-  }, []);
-
-  return { posts, deletePost, deleteCart };
+  return { cart, deleteItem, deleteAll };
 };

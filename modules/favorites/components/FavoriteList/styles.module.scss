@@ -1,0 +1,81 @@
+@use 'styles/variables' as vars;
+
+.favoritesHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block: 32px;
+}
+
+.favoritesTitle {
+  position: relative;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--clr-blue);
+
+  &::after {
+    content: attr(data-count);
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-start: 100%;
+    transform: translateY(50%);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--clr-violet);
+  }
+
+  @media screen and (width > vars.$md) {
+    font-size: 48px;
+
+    &::after {
+      font-size: 24px;
+    }
+  }
+}
+
+.favoritesClear {
+  block-size: 32px;
+  padding-inline: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--clr-white);
+  background-color: var(--clr-error);
+  border-radius: 20px;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  @media screen and (width > vars.$md) {
+    block-size: 42px;
+    padding-inline: 22px;
+    inline-size: 260px;
+    font-size: 18px;
+  }
+}
+
+.favoritesList {
+  display: grid;
+  gap: 12px;
+  color: var(--clr-blue);
+
+  @media screen and (width > vars.$xs) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media screen and (width > vars.$md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media screen and (width > vars.$lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  @media screen and (width > vars.$xl) {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

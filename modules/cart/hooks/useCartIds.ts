@@ -11,6 +11,7 @@ export const useCartIds = (
   postId: string | number,
   callback?: (postId: string | number) => void,
 ) => {
+  const dispatch = useAppDispatch();
   const [hasCart, setHasCart] = useState<boolean>(false);
 
   useEffect(() => {
@@ -21,8 +22,6 @@ export const useCartIds = (
     if (!hasPostId) return;
     setHasCart(hasPostId);
   }, [postId]);
-
-  const dispatch = useAppDispatch();
 
   const insertId = useCallback(
     (e: MouseEvent<HTMLButtonElement>) => {

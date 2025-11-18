@@ -36,7 +36,7 @@ export const Picture = memo(
           ref={refImage}
           className={classImage}
           src={
-            src.startsWith('http') || src.startsWith('/assets')
+            src?.startsWith('http') || src?.startsWith('/assets')
               ? src
               : API.CLIENT.IMAGE(src)
           }

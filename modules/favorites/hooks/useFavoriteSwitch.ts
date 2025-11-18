@@ -14,7 +14,7 @@ import { FavoritesService } from '@favorites/services';
 import { useAppSelector, useAppDispatch } from 'store/store';
 
 export const useFavoriteSwitch = (id: number | string) => {
-  const { showAlertSuccess, showAlertError } = useShowAlert();
+  const { showAlertError } = useShowAlert();
   const favorites = useAppSelector(selectUserFavorites) ?? [];
   const isFavorite = favorites.includes(id);
   const dispatch = useAppDispatch();
@@ -23,7 +23,6 @@ export const useFavoriteSwitch = (id: number | string) => {
     try {
       dispatch(insertFavoriteId(id));
       await FavoritesService.insertOne(id);
-      showAlertSuccess('Объявление добавлено в избранные');
     } catch {
       showAlertError('Ошибка добавления объявления в избранные');
     }
@@ -33,7 +32,6 @@ export const useFavoriteSwitch = (id: number | string) => {
     try {
       dispatch(removeFavoriteId(id));
       await FavoritesService.deleteOne(id);
-      showAlertSuccess('Объявление удалено из избранных');
     } catch {
       showAlertError('Ошибка удаления объявления из избранных');
     }

@@ -28,7 +28,6 @@ listenerSearchMiddleware.startListening.withTypes<
 
     if (extra.controller) {
       extra.controller.abort();
-      extra.controller = null;
     }
 
     extra.controller = new AbortController();

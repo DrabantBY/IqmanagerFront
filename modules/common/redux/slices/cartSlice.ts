@@ -20,7 +20,6 @@ const cartSlice = createSlice({
       localStorage.setItem('cartIds', JSON.stringify(newCartIds));
       return newCartIds;
     },
-
     resetCartIds: () => {
       localStorage.removeItem('cartIds');
       return [];

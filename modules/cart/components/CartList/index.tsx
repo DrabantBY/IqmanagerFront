@@ -1,16 +1,22 @@
 import { OrderBtn } from '@common/ui';
 import { NoData, PostCard } from '@common/components';
+import { selectUserRole } from '@common/redux';
 
 import { DialogBtn } from '@layout/components';
 
 import { useCartState } from '@cart/hooks';
+
+import { FavoriteBtn } from '@favorites/components';
+
+import { useAppSelector } from 'store/store';
 
 import CloseIcon from 'public/assets/svg/close.svg';
 
 import styles from './styles.module.scss';
 
 export const CartList = () => {
-  const { cart, role, deleteItem, deleteAll } = useCartState();
+  const role = useAppSelector(selectUserRole);
+  const { cart, deleteItem, deleteAll } = useCartState();
 
   return cart.length > 0 ? (
     <>
@@ -29,11 +35,14 @@ export const CartList = () => {
             {role === null ? (
               <DialogBtn className={styles.cartOrderAction} label="заказать" />
             ) : (
-              <OrderBtn
-                className={styles.cartOrderAction}
-                postId={post.id}
-                label="заказать"
-              />
+              <>
+                <OrderBtn
+                  className={styles.cartOrderAction}
+                  postId={post.id}
+                  label="заказать"
+                />
+                <FavoriteBtn postId={post.id} />
+              </>
             )}
 
             <button

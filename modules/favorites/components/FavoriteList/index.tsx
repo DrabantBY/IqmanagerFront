@@ -1,8 +1,11 @@
-import { FavoriteType } from '@favorites/types';
+import type { FavoriteType } from '@favorites/types';
+
+import { NoData } from '@common/components';
+
+import { FavoriteCard } from '@favorites/components';
 import { useFavoriteState } from '@favorites/hooks';
 
 import styles from './styles.module.scss';
-import { FavoriteCard } from '@favorites/components';
 
 type FavoriteListProps = {
   posts: FavoriteType.Data[];
@@ -10,8 +13,8 @@ type FavoriteListProps = {
 
 export const FavoriteList = ({ posts }: FavoriteListProps) => {
   const { state, deleteAll, deleteOne } = useFavoriteState(posts);
-  console.log(state);
-  return (
+
+  return state.length > 0 ? (
     <>
       <div className={styles.favoritesHeader}>
         <h1 className={styles.favoritesTitle} data-count={state.length}>
@@ -31,5 +34,7 @@ export const FavoriteList = ({ posts }: FavoriteListProps) => {
         ))}
       </ul>
     </>
+  ) : (
+    <NoData />
   );
 };

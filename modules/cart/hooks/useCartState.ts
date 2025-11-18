@@ -3,17 +3,15 @@ import type { PostType } from '@common/types';
 
 import { useCallback, useEffect, useState } from 'react';
 
-import { resetCartIds, deleteCartId, selectUserRole } from '@common/redux';
+import { resetCartIds, deleteCartId } from '@common/redux';
 import { getLocalStorage } from '@common/utils';
 
 import { CartService } from '@cart/services';
 
-import { useAppDispatch, useAppSelector } from 'store/store';
+import { useAppDispatch } from 'store/store';
 
 export const useCartState = () => {
   const dispatch = useAppDispatch();
-
-  const role = useAppSelector(selectUserRole);
 
   const [cart, setCart] = useState<PostType.Card[]>([]);
 
@@ -37,5 +35,5 @@ export const useCartState = () => {
     [],
   );
 
-  return { cart, role, deleteItem, deleteAll };
+  return { cart, deleteItem, deleteAll };
 };

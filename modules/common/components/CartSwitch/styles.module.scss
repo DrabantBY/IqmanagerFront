@@ -1,5 +1,5 @@
-.postCartDel,
-.postCartAdd {
+.cartRemoveAction,
+.cartInsertAction {
   block-size: 34px;
   display: flex;
   align-items: center;
@@ -7,18 +7,23 @@
   line-height: 1;
   color: var(--clr-white);
 
-  &:hover {
+  &:hover:not(:disabled) {
     opacity: 0.8;
+  }
+
+  &:disabled {
+    color: var(--clr-blue-op);
+    background-color: var(--clr-violet-op);
   }
 }
 
-.postCartDel {
+.cartRemoveAction {
   aspect-ratio: 1;
   border-radius: 50%;
   background-color: var(--clr-error);
 }
 
-.postCartAdd {
+.cartInsertAction {
   flex-grow: 1;
   padding-inline: 12px;
   gap: 8px;

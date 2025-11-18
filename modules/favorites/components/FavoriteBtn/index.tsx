@@ -7,7 +7,7 @@ import HeartIcon from 'public/assets/svg/heart.svg';
 import styles from './styles.module.scss';
 
 type FavoriteBtnProps = {
-  postId: number;
+  postId: number | string;
 };
 
 export const FavoriteBtn = memo(({ postId }: FavoriteBtnProps) => {

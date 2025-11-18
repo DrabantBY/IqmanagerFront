@@ -4,28 +4,39 @@ import { searchThunk } from '@common/redux';
 
 import { AppDispatch, AppState } from 'store/store';
 
-export const listenerSearchMiddleware = createListenerMiddleware();
+type SearchExtraApi = {
+  controller: AbortController | null;
+};
 
-var abortController: AbortController | null = null;
+export const listenerSearchMiddleware = createListenerMiddleware({
+  extra: { controller: null },
+});
 
-listenerSearchMiddleware.startListening.withTypes<AppState, AppDispatch>()({
+listenerSearchMiddleware.startListening.withTypes<
+  AppState,
+  AppDispatch,
+  SearchExtraApi
+>()({
   predicate: (_, current, prev) => current.search.value !== prev.search.value,
-  effect: async (_, { getState, cancelActiveListeners, delay, dispatch }) => {
+  effect: async (
+    _,
+    { getState, cancelActiveListeners, delay, dispatch, extra },
+  ) => {
     cancelActiveListeners();
 
     await delay(400);
 
-    if (abortController) {
-      abortController.abort();
-      abortController = null;
+    if (extra.controller) {
+      extra.controller.abort();
+      extra.controller = null;
     }
 
-    abortController = new AbortController();
+    extra.controller = new AbortController();
 
     await dispatch(
       searchThunk({
         request: getState().search.value,
-        signal: abortController.signal,
+        signal: extra.controller.signal,
       }),
     );
   },

@@ -11,14 +11,12 @@ const cartSlice = createSlice({
   initialState,
   reducers: {
     insertCartId: (state, { payload }: PayloadAction<number | string>) => {
-      const newCartIds = [...state, payload];
-      localStorage.setItem('cartIds', JSON.stringify(newCartIds));
-      return newCartIds;
+      state.push(payload);
+      localStorage.setItem('cartIds', JSON.stringify(state));
     },
     deleteCartId: (state, { payload }: PayloadAction<number | string>) => {
-      const newCartIds = state.filter((id) => id !== payload);
-      localStorage.setItem('cartIds', JSON.stringify(newCartIds));
-      return newCartIds;
+      state = state.filter((id) => id !== payload);
+      localStorage.setItem('cartIds', JSON.stringify(state));
     },
     resetCartIds: () => {
       localStorage.removeItem('cartIds');

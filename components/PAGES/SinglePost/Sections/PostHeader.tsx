@@ -4,7 +4,6 @@ import clsx from 'clsx';
 import { useRouter } from 'next/router';
 
 import { formatNumReviews } from '../../../../utils/formatNumReviews';
-import { formatViews } from '../../../../utils/formatViews';
 import HoverIcon from '../../../UI/HoverIcon/HoverIcon';
 import StarIcon from 'public/assets/svg/star.svg';
 import PercentIcon from '@mui/icons-material/Percent';
@@ -26,13 +25,6 @@ const PostHeader = ({ post }: Props) => {
       <h1 className="title md:mb-[18px] xl:mb-6">{post.name}</h1>
       <div className="flex flex-col gap-y-2 w-full">
         <div className="flex items-center justify-between w-full">
-          {/* NUMBER OF VIEWS */}
-          <span className="smallText">
-            {currentLocale === 'ru'
-              ? formatViews(post.views)
-              : `Просмотры: ${post.views}`}
-          </span>
-          {/* POST NUMBER */}
           <span className="smallText">Номер объявления: {post.id}</span>
         </div>
         <div className="smallText text-iqDarkGray">{post.address}</div>

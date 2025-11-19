@@ -14,8 +14,9 @@ export const FavoriteProposal = () => {
   const [proposals, setProposals] = useState<CommonType.Proposal[]>([]);
 
   useEffect(() => {
+    if (favorites.length === 0) return;
     CartService.loadProposal(favorites).then(setProposals).catch(console.error);
   }, [favorites]);
 
-  return <ProposalList proposals={proposals} />;
+  return favorites.length === 0 ? null : <ProposalList proposals={proposals} />;
 };

@@ -45,6 +45,8 @@ export const ProposalList = ({ proposals }: ProposalListProps) => {
           1240: {
             slidesPerView: 5,
           },
+
+          1440: { slidesPerView: 6 },
         }}
       >
         {proposals.map(({ id, name, price, title, mainImage }) => (

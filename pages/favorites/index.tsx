@@ -1,28 +1,8 @@
-import type { GetServerSideProps, InferGetServerSidePropsType } from 'next';
-import type { FavoriteType } from '@favorites/types';
-
 import Head from 'next/head';
 
-import { FavoriteList } from '@favorites/components';
-import { FavoritesService } from '@favorites/services';
+import { FavoriteList, FavoriteProposal } from '@favorites/components';
 
-type FavoritesPageProps = {
-  posts: FavoriteType.Data[];
-};
-
-export const getServerSideProps = (async () => {
-  const posts = await FavoritesService.loadList();
-
-  return {
-    props: {
-      posts,
-    },
-  };
-}) satisfies GetServerSideProps<FavoritesPageProps>;
-
-const FavoritesPage = ({
-  posts,
-}: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const FavoritesPage = () => {
   return (
     <>
       <Head>
@@ -31,7 +11,13 @@ const FavoritesPage = ({
       </Head>
       <section>
         <div className="__container">
-          <FavoriteList posts={posts} />
+          <FavoriteList />
+        </div>
+      </section>
+
+      <section>
+        <div className="__container">
+          <FavoriteProposal />
         </div>
       </section>
     </>

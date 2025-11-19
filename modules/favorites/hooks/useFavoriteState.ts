@@ -1,16 +1,22 @@
-import type { MouseEvent } from 'react';
+import { MouseEvent, useEffect } from 'react';
 import type { FavoriteType } from '@favorites/types';
 
 import { useCallback, useState } from 'react';
 
 import { removeFavoriteId, removeFavoriteIds } from '@common/redux';
 
+import { FavoritesService } from '@favorites/services';
+
 import { useAppDispatch } from 'store/store';
 
-export const useFavoriteState = (data: FavoriteType.Data[]) => {
+export const useFavoriteState = () => {
   const dispatch = useAppDispatch();
 
-  const [state, setState] = useState<FavoriteType.Data[]>(data);
+  const [state, setState] = useState<FavoriteType.Data[]>([]);
+
+  useEffect(() => {
+    FavoritesService.loadList().then(setState).catch(console.error);
+  }, []);
 
   const deleteAll = useCallback(async () => {
     setState([]);

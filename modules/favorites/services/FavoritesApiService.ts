@@ -4,8 +4,10 @@ import { API } from '@common/const';
 import { ApiService } from '@common/services';
 
 export class FavoritesApiService {
-  static async fetchList(headers: { Cookie: string }) {
-    const response = await ApiService.get(API.CLIENT.FAVORITES(), { headers });
+  static async fetchList() {
+    const response = await ApiService.get(API.CLIENT.FAVORITES(), {
+      credentials: true,
+    });
     return (await response.json()) as FavoriteType.Data[];
   }
 

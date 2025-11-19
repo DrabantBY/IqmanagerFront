@@ -1,6 +1,6 @@
 import { createListenerMiddleware } from '@reduxjs/toolkit';
 
-import { searchThunk } from '@common/redux';
+import { searchThunk, upsertSearchValue } from '@common/redux';
 
 import { AppDispatch, AppState } from 'store/store';
 
@@ -17,10 +17,10 @@ listenerSearchMiddleware.startListening.withTypes<
   AppDispatch,
   SearchExtraApi
 >()({
-  predicate: (_, current, prev) => current.search.value !== prev.search.value,
+  predicate: ({ type }) => type === upsertSearchValue.type,
   effect: async (
-    _,
-    { getState, cancelActiveListeners, delay, dispatch, extra },
+    { payload }: ReturnType<typeof upsertSearchValue>,
+    { cancelActiveListeners, delay, dispatch, extra },
   ) => {
     cancelActiveListeners();
 
@@ -34,7 +34,7 @@ listenerSearchMiddleware.startListening.withTypes<
 
     await dispatch(
       searchThunk({
-        request: getState().search.value,
+        request: payload,
         signal: extra.controller.signal,
       }),
     );

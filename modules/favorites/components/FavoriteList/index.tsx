@@ -1,5 +1,3 @@
-import type { FavoriteType } from '@favorites/types';
-
 import { NoData } from '@common/components';
 
 import { FavoriteCard } from '@favorites/components';
@@ -7,12 +5,8 @@ import { useFavoriteState } from '@favorites/hooks';
 
 import styles from './styles.module.scss';
 
-type FavoriteListProps = {
-  posts: FavoriteType.Data[];
-};
-
-export const FavoriteList = ({ posts }: FavoriteListProps) => {
-  const { state, deleteAll, deleteOne } = useFavoriteState(posts);
+export const FavoriteList = () => {
+  const { state, deleteAll, deleteOne } = useFavoriteState();
 
   return state.length > 0 ? (
     <>

@@ -3,7 +3,6 @@ import { cmsApi } from './cmsApi';
 import { performerApi } from './performerApi';
 import { clientApi } from './userApi';
 import { categoriesApi } from './categoriesApi';
-import { footerApi } from './footerApi';
 import { adminBasketApi } from './adminBasketApi';
 
 export {
@@ -12,6 +11,5 @@ export {
   performerApi,
   clientApi,
   categoriesApi,
-  footerApi,
   adminBasketApi,
 };

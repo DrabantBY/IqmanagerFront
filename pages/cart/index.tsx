@@ -1,6 +1,6 @@
 import Head from 'next/head';
 
-import { CartList } from '@cart/components';
+import { CartList, CartProposal } from '@cart/components';
 
 const CartPage = () => {
   return (
@@ -15,6 +15,12 @@ const CartPage = () => {
       <section>
         <div className="__container">
           <CartList />
+        </div>
+      </section>
+
+      <section>
+        <div className="__container">
+          <CartProposal />
         </div>
       </section>
     </>

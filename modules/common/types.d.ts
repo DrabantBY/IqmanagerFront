@@ -18,6 +18,14 @@ export namespace CommonType {
     src: string;
   };
 
+  type Proposal = {
+    id: string | number;
+    name: string;
+    title: string;
+    price: number;
+    mainImage: string;
+  };
+
   type InputMode =
     | 'search'
     | 'text'

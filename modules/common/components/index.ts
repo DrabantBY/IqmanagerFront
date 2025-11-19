@@ -12,3 +12,4 @@ export * from './ContactLinks';
 export * from './IframePlayer';
 export * from './PartnerList';
 export * from './NoData';
+export * from './ProposalList';

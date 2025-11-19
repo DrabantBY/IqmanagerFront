@@ -20,7 +20,7 @@ export class PostApiService {
     postId: string | number,
     categoryId: string | number,
   ) {
-    const response = await ApiService.post(
+    const response = await ApiService.get(
       API.CLIENT.POSTS.PROPOSAL(postId, categoryId),
     );
 

@@ -1,7 +1,7 @@
 import { PostApiService } from './PostApiService';
 
 export class PostService {
-  static load(
+  static loadPostDetails(
     id: string | number,
     categoryId: string | number = -1,
     lg: string = 'en',
@@ -9,7 +9,10 @@ export class PostService {
     return PostApiService.fetchOne(id, categoryId, lg);
   }
 
-  static loadProposal(postId: string | number, categoryId: string | number) {
+  static loadPostProposals(
+    postId: string | number,
+    categoryId: string | number,
+  ) {
     return PostApiService.fetchProposal(postId, categoryId);
   }
 }

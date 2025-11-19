@@ -4,7 +4,7 @@ import type { CommonType, PostType } from '@common/types';
 import Head from 'next/head';
 import Script from 'next/script';
 
-import { Breadcrumbs } from '@common/components';
+import { Breadcrumbs, ProposalList } from '@common/components';
 import { PostService } from '@post/services';
 import { parseHistory } from '@common/utils';
 
@@ -15,6 +15,7 @@ import PostPageContainer from '../../components/PAGES/SinglePost/PostPageContain
 type PostPageProps = {
   post: PostType.Description;
   breadcrumbs: CommonType.Breadcrumbs;
+  proposals: CommonType.Proposal[];
   seoBreadcrumbs: string;
   seoPost: string;
 };
@@ -22,10 +23,13 @@ type PostPageProps = {
 export const getServerSideProps = (async ({ params, query }) => {
   const { id } = params as { id: string };
 
-  const post = await PostService.load(
-    id,
-    query.categoryId as string | undefined,
-  );
+  const [post, proposals] = await Promise.all([
+    PostService.loadPostDetails(id, query.categoryId as string | undefined),
+    PostService.loadPostProposals(
+      id,
+      (query.categoryId as string | undefined) ?? 1665,
+    ),
+  ]);
 
   const breadcrumbs = parseHistory(post.history, { hasPosts: true });
 
@@ -49,6 +53,7 @@ export const getServerSideProps = (async ({ params, query }) => {
     props: {
       post,
       breadcrumbs,
+      proposals,
       seoBreadcrumbs,
       seoPost,
     },
@@ -58,6 +63,7 @@ export const getServerSideProps = (async ({ params, query }) => {
 const PostPage = ({
   post,
   breadcrumbs,
+  proposals,
   seoBreadcrumbs,
   seoPost,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
@@ -81,12 +87,19 @@ const PostPage = ({
           __html: seoPost,
         }}
       />
+      <section>
+        <div className="__container">
+          <h1 className="pageTitle">{post.name}</h1>
+          <Breadcrumbs links={breadcrumbs.links} />
+          <PostPageContainer post={post} />
+        </div>
+      </section>
 
-      <div className="__container">
-        <h1 className="pageTitle">{post.name}</h1>
-        <Breadcrumbs links={breadcrumbs.links} />
-        <PostPageContainer post={post} />
-      </div>
+      <section>
+        <div className="__container">
+          <ProposalList proposals={proposals} />
+        </div>
+      </section>
     </>
   );
 };

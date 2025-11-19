@@ -31,7 +31,6 @@ import {
   performerApi,
   clientApi,
   categoriesApi,
-  footerApi,
   adminBasketApi,
 } from './api';
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
@@ -52,7 +51,6 @@ export const makeStore = () =>
       [performerApi.reducerPath]: performerApi.reducer,
       [clientApi.reducerPath]: clientApi.reducer,
       [categoriesApi.reducerPath]: categoriesApi.reducer,
-      [footerApi.reducerPath]: footerApi.reducer,
       [selectedEventSlice.name]: selectedEventSlice.reducer,
       [postsSlice.name]: postsSlice.reducer,
       [headerSlice.name]: headerSlice.reducer,
@@ -76,7 +74,6 @@ export const makeStore = () =>
         .concat(
           iqmanagerApi.middleware,
           categoriesApi.middleware,
-          footerApi.middleware,
           clientApi.middleware,
           performerApi.middleware,
           cmsApi.middleware,

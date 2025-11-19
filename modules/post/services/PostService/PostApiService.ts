@@ -1,4 +1,4 @@
-import type { PostType } from '@common/types';
+import { CommonType, PostType } from '@common/types';
 
 import { API } from '@common/const';
 import { ApiService } from '@common/services';
@@ -14,5 +14,16 @@ export class PostApiService {
     });
 
     return (await response.json()) as PostType.Description;
+  }
+
+  static async fetchProposal(
+    postId: string | number,
+    categoryId: string | number,
+  ) {
+    const response = await ApiService.post(
+      API.CLIENT.POSTS.PROPOSAL(postId, categoryId),
+    );
+
+    return (await response.json()) as CommonType.Proposal[];
   }
 }

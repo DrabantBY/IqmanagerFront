@@ -166,6 +166,7 @@ export const API = {
 
     CART: {
       LIST: () => `${API.CLIENT.BASE()}/api/postsByIds`,
+      PROPOSAL: () => `${API.CLIENT.BASE()}/api/recommendation/basket`,
     },
 
     AUTH: {
@@ -181,6 +182,8 @@ export const API = {
       LIST: () => `${API.CLIENT.BASE()}/api/posts`,
       POPULAR: () => `${API.CLIENT.BASE()}/api/popularPosts`,
       ITEM: (id: string | number) => `${API.CLIENT.BASE()}/api/post/${id}`,
+      PROPOSAL: (postId: string | number, categoryId: string | number) =>
+        `${API.CLIENT.BASE()}/api/recommendation/post/${postId}/${categoryId}`,
     },
   },
 };

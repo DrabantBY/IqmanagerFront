@@ -8,4 +8,8 @@ export class PostService {
   ) {
     return PostApiService.fetchOne(id, categoryId, lg);
   }
+
+  static loadProposal(postId: string | number, categoryId: string | number) {
+    return PostApiService.fetchProposal(postId, categoryId);
+  }
 }

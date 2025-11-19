@@ -8,6 +8,7 @@ import {
   menuReducer,
   searchReducer,
   listenerSearchMiddleware,
+  listenerFavoritesMiddleware,
 } from '@common/redux';
 
 import { headerSlice } from './HeaderData/headerSlice';
@@ -68,7 +69,10 @@ export const makeStore = () =>
     },
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware()
-        .prepend(listenerSearchMiddleware.middleware)
+        .prepend(
+          listenerSearchMiddleware.middleware,
+          listenerFavoritesMiddleware.middleware,
+        )
         .concat(
           iqmanagerApi.middleware,
           categoriesApi.middleware,

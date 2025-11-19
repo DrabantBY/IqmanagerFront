@@ -10,19 +10,8 @@ type FavoritesPageProps = {
   posts: FavoriteType.Data[];
 };
 
-export const getServerSideProps = (async ({ req }) => {
-  const headers = { Cookie: `access_token=${req.cookies['access_token']}` };
-  const posts = await FavoritesService.loadList(headers);
-
-  const diagnostic = {
-    cookies: req.cookies,
-    headers: req.headers,
-    nodeEnv: process.env.NODE_ENV,
-    hasAccessToken: !!req.cookies['access_token'],
-  };
-
-  console.log('Diagnostic:', diagnostic);
-  console.log('Headers', headers);
+export const getServerSideProps = (async () => {
+  const posts = await FavoritesService.loadList();
 
   return {
     props: {

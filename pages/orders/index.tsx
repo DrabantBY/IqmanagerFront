@@ -39,23 +39,21 @@ const OrdersPage = ({
         <div className="__container">
           <h1 className="pageTitle">Ваши заказы</h1>
 
-          <div className={styles.orderBody}>
-            <OrderFilter status={query.filter as ORDER_STATUS_ENUM} />
+          <OrderFilter status={query.filter as ORDER_STATUS_ENUM} />
 
-            <ul className={styles.orderList}>
-              {orders.basket.map((order) => (
-                <OrderCard key={order.id} order={order} {...callbacks} />
-              ))}
-            </ul>
+          <ul className={styles.orderList}>
+            {orders.basket.map((order) => (
+              <OrderCard key={order.id} order={order} {...callbacks} />
+            ))}
+          </ul>
 
-            {orders.size === 0 ? null : (
-              <Pagination
-                pathname="/orders"
-                query={query}
-                length={Math.ceil(orders.size / DEFAULT_QUANTITY)}
-              />
-            )}
-          </div>
+          {orders.size === 0 ? null : (
+            <Pagination
+              pathname="/orders"
+              query={query}
+              length={Math.ceil(orders.size / DEFAULT_QUANTITY)}
+            />
+          )}
         </div>
       </section>
     </>

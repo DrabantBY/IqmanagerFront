@@ -1,9 +1,48 @@
-.menuOpenBtn {
-  flex-grow: 1;
-  display: flex;
-  color: var(--clr-blue);
+.orderPopoverTab {
+  anchor-name: --order;
+  block-size: 32px;
+  padding-inline: 16px;
+  margin-block-end: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--clr-white);
+  border-radius: 20px;
+  background-color: var(--clr-blue);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
 
   &:hover {
-    color: var(--clr-violet);
+    background-color: var(--clr-violet);
+  }
+}
+
+.orderPopoverLink {
+  inline-size: 100%;
+  display: block;
+  padding-inline: 16px;
+  padding-block: 10px;
+  align-content: center;
+
+  &:hover {
+    color: var(--clr-blue);
+  }
+}
+
+.orderPopoverList {
+  position-anchor: --order;
+  position-area: end span-end;
+  margin-block-start: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  color: var(--clr-violet);
+  border: 1px solid var(--clr-blue);
+  border-radius: 14px;
+  background-color: var(--clr-dark);
+
+  li:has(+ li) {
+    border-bottom: 1px solid var(--clr-violet-op);
   }
 }

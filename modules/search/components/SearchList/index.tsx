@@ -26,7 +26,7 @@ export const SearchList = memo(({ posts, onClick }: SearchListProps) => {
         <li key={post.id}>
           <Link
             className={styles.postLink}
-            href={{ pathname: `/post/${post.id}`, query: { categoryId: -1 } }}
+            href={{ pathname: `/post/${post.id}`, query: { categoryId: 1665 } }}
           >
             <Picture
               classFigure={styles.postFigure}

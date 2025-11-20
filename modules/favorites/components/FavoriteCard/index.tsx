@@ -25,7 +25,10 @@ export const FavoriteCard = memo(
       <li>
         <Link
           className={styles.favoriteShell}
-          href={{ pathname: `/post/${favorite.id}`, query: { categoryId: -1 } }}
+          href={{
+            pathname: `/post/${favorite.id}`,
+            query: { categoryId: 1665 },
+          }}
         >
           <Picture
             classFigure={styles.favoriteFigure}

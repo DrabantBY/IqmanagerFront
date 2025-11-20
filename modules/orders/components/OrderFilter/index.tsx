@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { memo } from 'react';
+import { memo, useCallback, useRef } from 'react';
 
 import {
   ORDER_STATUS_ENUM,
@@ -15,6 +15,12 @@ type OrderFilterProps = {
 };
 
 export const OrderFilter = memo(({ status }: OrderFilterProps) => {
+  const popoverRef = useRef<HTMLUListElement | null>(null);
+
+  const hidePopover = useCallback(() => {
+    popoverRef.current?.hidePopover();
+  }, []);
+
   return (
     <>
       <button
@@ -25,7 +31,13 @@ export const OrderFilter = memo(({ status }: OrderFilterProps) => {
         {status ? ORDER_STATUS_KEYS[status] : 'все заказы'}
       </button>
 
-      <ul className={styles.orderPopoverList} id="order-popover" popover="auto">
+      <ul
+        ref={popoverRef}
+        className={styles.orderPopoverList}
+        id="order-popover"
+        popover="auto"
+        onClick={hidePopover}
+      >
         {status ? (
           <li>
             <Link

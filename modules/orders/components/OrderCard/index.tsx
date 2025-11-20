@@ -11,6 +11,10 @@ import { formatTimestamp, formatIntlSuffix } from '@common/utils';
 import { ORDER_STATUS_WAIT, ORDER_STATUS_KEYS } from '@orders/enums';
 import { OrderClock, OrderControls } from '@orders/components';
 
+import { FavoriteBtn } from '@favorites/components';
+
+import CloseIcon from 'public/assets/svg/close.svg';
+
 import styles from './styles.module.scss';
 
 type OrderCardProps = {
@@ -19,7 +23,7 @@ type OrderCardProps = {
   upsertOrder: (id: string | number, status: ORDER_STATUS_ENUM) => void;
 };
 
-export const OrderCard = memo(({ order, ...other }: OrderCardProps) => {
+export const OrderCard = memo(({ order, deleteOrder }: OrderCardProps) => {
   const isWaiting = ORDER_STATUS_WAIT.has(order.status);
 
   return (
@@ -36,7 +40,20 @@ export const OrderCard = memo(({ order, ...other }: OrderCardProps) => {
         <div className={styles.orderHeader}>
           <h3 className={styles.orderTitle}>{order.name}</h3>
           <hr />
-          <p className={styles.orderId}>Заказ: {order.id}</p>
+          <p className={styles.orderId}>
+            Заказ: {order.id}
+            <span>
+              <FavoriteBtn postId={order.id_post} />
+
+              <button
+                className={styles.orderDeleteAction}
+                type="button"
+                onClick={() => deleteOrder(order.id)}
+              >
+                <CloseIcon width={20} height={20} />
+              </button>
+            </span>
+          </p>
           <hr />
           <p className={styles.orderStatus}>
             {ORDER_STATUS_KEYS[order.status]}
@@ -46,7 +63,7 @@ export const OrderCard = memo(({ order, ...other }: OrderCardProps) => {
                 orderId={order.id}
                 status={order.status}
                 date={order.dateReject * 1000}
-                callback={other.deleteOrder}
+                callback={deleteOrder}
               />
             )}
           </p>
@@ -140,7 +157,6 @@ export const OrderCard = memo(({ order, ...other }: OrderCardProps) => {
         orderId={order.id}
         status={order.status}
         price={order.leftToPay}
-        {...other}
       />
     </li>
   );

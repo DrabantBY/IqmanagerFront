@@ -1,7 +1,0 @@
-@use 'styles/variables' as vars;
-
-.orderList {
-  & > li:not(:first-child) {
-    margin-block: 12px;
-  }
-}

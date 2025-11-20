@@ -22,7 +22,7 @@ type PostCardProps = {
 export const PostCard = ({
   children,
   post,
-  categoryId = -1,
+  categoryId = 1665,
 }: PostCardProps) => {
   return (
     <li>

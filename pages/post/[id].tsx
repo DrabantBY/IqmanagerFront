@@ -25,10 +25,7 @@ export const getServerSideProps = (async ({ params, query }) => {
 
   const [post, proposals] = await Promise.all([
     PostService.loadPostDetails(id, query.categoryId as string | undefined),
-    PostService.loadPostProposals(
-      id,
-      (query.categoryId as string | undefined) ?? 1665,
-    ),
+    PostService.loadPostProposals(id, query.categoryId as string | undefined),
   ]);
 
   const breadcrumbs = parseHistory(post.history, { hasPosts: true });
@@ -95,11 +92,7 @@ const PostPage = ({
         </div>
       </section>
 
-      <section>
-        <div className="__container">
-          <ProposalList proposals={proposals} />
-        </div>
-      </section>
+      <ProposalList proposals={proposals} />
     </>
   );
 };

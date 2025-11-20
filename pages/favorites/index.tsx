@@ -15,11 +15,7 @@ const FavoritesPage = () => {
         </div>
       </section>
 
-      <section>
-        <div className="__container">
-          <FavoriteProposal />
-        </div>
-      </section>
+      <FavoriteProposal />
     </>
   );
 };

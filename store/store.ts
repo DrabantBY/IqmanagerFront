@@ -14,9 +14,7 @@ import {
 import { headerSlice } from './HeaderData/headerSlice';
 import { postsSlice } from './Posts/postsSlice';
 import { selectedEventSlice } from './SelectedEvent/selectedEventSlice';
-
 import { modalSlice } from './Modal/modalSlice';
-
 import { geolocationSlice } from './Geolocation/geolocationSlice';
 import { cmsSlice } from './CMS/cmsSlice';
 import { newPostSlice } from '../components/NewPostForm/model/slice/newPostSlice';
@@ -62,7 +60,6 @@ export const makeStore = () =>
       [orderDrawerSlice.name]: orderDrawerSlice.reducer,
       [paymentSlice.name]: paymentSlice.reducer,
       [ordersSlice.name]: ordersSlice.reducer,
-
       [adminBasketApi.reducerPath]: adminBasketApi.reducer,
     },
     middleware: (getDefaultMiddleware) =>

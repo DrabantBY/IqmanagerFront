@@ -1,6 +1,12 @@
 import Head from 'next/head';
+import dynamic from 'next/dynamic';
 
-import { CartList, CartProposal } from '@cart/components';
+import { CartList } from '@cart/components';
+
+const CartProposalNoSSR = dynamic(
+  () => import('@cart/components').then(({ CartProposal }) => CartProposal),
+  { ssr: false },
+);
 
 const CartPage = () => {
   return (
@@ -17,12 +23,7 @@ const CartPage = () => {
           <CartList />
         </div>
       </section>
-
-      <section>
-        <div className="__container">
-          <CartProposal />
-        </div>
-      </section>
+      <CartProposalNoSSR />
     </>
   );
 };

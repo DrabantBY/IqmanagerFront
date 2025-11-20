@@ -9,28 +9,12 @@ type OrderControlsProps = {
   orderId: string | number;
   status: ORDER_STATUS_ENUM;
   price: number;
-  deleteOrder: (id: string | number) => void;
-  upsertOrder: (id: string | number, status: ORDER_STATUS_ENUM) => void;
 };
 
 export const OrderControls = memo(
-  ({
-    orderId,
-    status,
-    price,
-    deleteOrder,
-    upsertOrder,
-  }: OrderControlsProps) => {
+  ({ orderId, status, price }: OrderControlsProps) => {
     return (
       <div className={styles.orderControls}>
-        <button
-          className={styles.orderControlDel}
-          type="button"
-          onClick={() => deleteOrder(orderId)}
-        >
-          удалить заказ
-        </button>
-
         {status === ORDER_STATUS_ENUM.PAYMENT ? (
           <div className={styles.orderControl}>
             <TinkPayBtn orderId={orderId} />

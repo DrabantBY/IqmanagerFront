@@ -1,13 +1,12 @@
-import type { ORDER_STATUS_ENUM } from '@orders/enums';
+import Link from 'next/link';
 
-import { memo } from 'react';
+import { memo, useCallback, useRef } from 'react';
 
-import { Aside, SideMenuShell } from '@common/ui';
-import { useScreenSize } from '@common/hooks';
-
-import { FilterList } from '@orders/components';
-
-import FilterSvg from 'public/assets/svg/filter.svg';
+import {
+  ORDER_STATUS_ENUM,
+  ORDER_STATUS_KEYS,
+  ORDER_STATUS_LIST,
+} from '@orders/enums';
 
 import styles from './styles.module.scss';
 
@@ -16,22 +15,58 @@ type OrderFilterProps = {
 };
 
 export const OrderFilter = memo(({ status }: OrderFilterProps) => {
-  const mobile = useScreenSize();
+  const popoverRef = useRef<HTMLUListElement | null>(null);
 
-  return mobile ? (
-    <SideMenuShell
-      title="Фильтры"
-      openBtn={(openMenu) => (
-        <button className={styles.menuOpenBtn} type="button" onClick={openMenu}>
-          <FilterSvg width={30} height={20} />
-        </button>
-      )}
-    >
-      {(closeMenu) => <FilterList status={status} callback={closeMenu} />}
-    </SideMenuShell>
-  ) : (
-    <Aside>
-      <FilterList status={status} />
-    </Aside>
+  const hidePopover = useCallback(() => {
+    popoverRef.current?.hidePopover();
+  }, []);
+
+  return (
+    <>
+      <button
+        popoverTarget="order-popover"
+        className={styles.orderPopoverTab}
+        type="button"
+      >
+        {status ? ORDER_STATUS_KEYS[status] : 'все заказы'}
+      </button>
+
+      <ul
+        ref={popoverRef}
+        className={styles.orderPopoverList}
+        id="order-popover"
+        popover="auto"
+        onClick={hidePopover}
+      >
+        {status ? (
+          <li>
+            <Link
+              className={styles.orderPopoverLink}
+              href="/orders"
+              scroll={false}
+            >
+              все заказы
+            </Link>
+          </li>
+        ) : null}
+
+        {ORDER_STATUS_LIST.map((item) =>
+          item === status ? null : (
+            <li key={item}>
+              <Link
+                className={styles.orderPopoverLink}
+                href={{
+                  pathname: '/orders',
+                  query: { filter: item, page: 1 },
+                }}
+                scroll={false}
+              >
+                {ORDER_STATUS_KEYS[item]}
+              </Link>
+            </li>
+          ),
+        )}
+      </ul>
+    </>
   );
 });

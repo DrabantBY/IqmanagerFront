@@ -1,0 +1,6 @@
+.orderList {
+  color: var(--clr-blue);
+  & > li:not(:first-child) {
+    margin-block-start: 12px;
+  }
+}

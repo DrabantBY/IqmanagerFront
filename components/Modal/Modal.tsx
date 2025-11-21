@@ -8,7 +8,6 @@ import ModalSuccess from './Components/ModalSuccess';
 
 import LocationSelectionForm from './LanguageAndLocation/LocationSelectionModal';
 import ProceedRegistrationForm from './Auth/ProceedRegistrationForm/ProceedRegistrationForm';
-import OrderSuccess from './OrderModal/OrderSuccess/OrderSuccess';
 import GetPerformerPhoneModal from './GetPerformerPhoneModal/GetPerformerPhoneModal';
 import clsx from 'clsx';
 import ProceedPerformerRegistrationForm from './Auth/ProceedRegistrationForm/ProceedPerformerRegistrationForm';
@@ -74,8 +73,6 @@ const Modal = () => {
         return <AdminOrderModal />;
       case 'GET_PERFORMER_PHONE':
         return <GetPerformerPhoneModal />;
-      case 'ORDER_SUCCESS':
-        return <OrderSuccess />;
       case 'FEEDBACK_FORM':
         return <FeedbackForm />;
       case 'PERFORMER_ORDER_INFO':

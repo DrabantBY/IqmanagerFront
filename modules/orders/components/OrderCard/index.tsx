@@ -62,7 +62,7 @@ export const OrderCard = memo(({ order, deleteOrder }: OrderCardProps) => {
               <OrderClock
                 orderId={order.id}
                 status={order.status}
-                date={order.dateReject * 1000}
+                date={order.dateReject }
                 callback={deleteOrder}
               />
             )}
@@ -100,13 +100,13 @@ export const OrderCard = memo(({ order, deleteOrder }: OrderCardProps) => {
         <li className={styles.orderDataItem}>
           Начало:
           <hr />
-          <span>{formatTimestamp(order.dateEvent * 1000)}</span>
+          <span>{formatTimestamp(order.dateEvent )}</span>
         </li>
 
         <li className={styles.orderDataItem}>
           Окончание:
           <hr />
-          <span>{formatTimestamp(order.dateEndEvent * 1000)}</span>
+          <span>{formatTimestamp(order.dateEndEvent )}</span>
         </li>
 
         <li className={styles.orderDataItem}>

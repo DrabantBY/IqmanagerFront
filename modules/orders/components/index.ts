@@ -5,3 +5,4 @@ export * from './OrderClock';
 export * from './TinkPayBtn';
 export * from './SberPayBtn';
 export * from './OrderList';
+export * from './OrderSuccess';

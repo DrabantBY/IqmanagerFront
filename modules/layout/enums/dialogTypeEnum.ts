@@ -3,4 +3,5 @@ export enum DIALOG_TYPE_ENUM {
   SIGN_UP = 'SIGN_UP',
   RESET = 'RESET',
   SEARCH = 'SEARCH',
+  ORDER = 'ORDER',
 }

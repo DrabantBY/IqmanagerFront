@@ -1,0 +1,27 @@
+.successShell {
+  font-size: 16px;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.successControls {
+  margin-block-start: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.successAction {
+  block-size: 34px;
+  display: grid;
+  place-items: center;
+  padding-inline: 16px;
+  color: var(--clr-white);
+  background-color: var(--clr-blue);
+  border-radius: 20px;
+
+  &:hover {
+    background-color: var(--clr-violet);
+  }
+}

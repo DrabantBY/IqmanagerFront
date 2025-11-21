@@ -6,6 +6,7 @@ import { DIALOG_HEADERS } from '@layout/const';
 import { DIALOG_TYPE_ENUM } from '@layout/enums';
 
 import { LoginFormik, ResetFormik, SignupFormik } from '@auth/components';
+import { OrderSuccess } from '@orders/components';
 import { MainSearch } from '@search/components';
 
 import { useAppDispatch, useAppSelector } from 'store/store';
@@ -31,7 +32,7 @@ export const Dialog = () => {
   return type ? (
     <dialog ref={dialogRef} className={styles.dialogShell}>
       <h2 className={styles.dialogTitle}>
-        {DIALOG_HEADERS[type]}
+        {DIALOG_HEADERS[type] ?? null}
 
         <button type="button" onClick={closeDialog}>
           <CloseSvg width={24} height={24} />
@@ -42,6 +43,9 @@ export const Dialog = () => {
       {type === DIALOG_TYPE_ENUM.RESET ? <ResetFormik /> : null}
       {type === DIALOG_TYPE_ENUM.SEARCH ? (
         <MainSearch callback={closeDialog} />
+      ) : null}
+      {type === DIALOG_TYPE_ENUM.ORDER ? (
+        <OrderSuccess callback={closeDialog} />
       ) : null}
     </dialog>
   ) : null;

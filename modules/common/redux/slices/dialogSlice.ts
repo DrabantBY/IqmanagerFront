@@ -12,13 +12,15 @@ const dialogSlice = createSlice({
   initialState,
   reducers: {
     upsertDialogState: (
-      _,
+      state,
       { payload }: PayloadAction<DIALOG_TYPE_ENUM | null>,
-    ) => ({
-      type: payload,
-    }),
+    ) => {
+      state.type = payload;
+    },
 
-    resetDialogState: () => initialState,
+    resetDialogState: (state) => {
+      state.type = null;
+    },
   },
   selectors: {
     selectDialogType: ({ type }) => type,

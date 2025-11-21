@@ -5,4 +5,5 @@ export const DIALOG_HEADERS = {
   [DIALOG_TYPE_ENUM.SIGN_UP]: 'Регистрация',
   [DIALOG_TYPE_ENUM.RESET]: 'Смена пароля',
   [DIALOG_TYPE_ENUM.SEARCH]: 'Поиск объявлений',
+  [DIALOG_TYPE_ENUM.ORDER]: 'Заказ успешно создан',
 };

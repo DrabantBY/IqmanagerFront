@@ -33,7 +33,6 @@ export const Dialog = () => {
     <dialog ref={dialogRef} className={styles.dialogShell}>
       <h2 className={styles.dialogTitle}>
         {DIALOG_HEADERS[type] ?? null}
-
         <button type="button" onClick={closeDialog}>
           <CloseSvg width={24} height={24} />
         </button>

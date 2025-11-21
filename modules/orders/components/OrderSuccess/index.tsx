@@ -9,8 +9,8 @@ type OpenDialogProps = {
 export const OrderSuccess = ({ callback }: OpenDialogProps) => {
   return (
     <div className={styles.successShell}>
-      Информация о заказе отправлена исполнителю и ожидает подтверждения.
-      Желаете перейти в раздел заказов или остаться в корзине?
+      Заказ отправлен исполнителю и ожидает подтверждения. Желаете перейти в
+      раздел заказов или остаться в корзине?
       <div className={styles.successControls}>
         <button
           className={styles.successAction}

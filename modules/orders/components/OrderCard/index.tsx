@@ -58,14 +58,7 @@ export const OrderCard = memo(({ order, deleteOrder }: OrderCardProps) => {
           <p className={styles.orderStatus}>
             {ORDER_STATUS_KEYS[order.status]}
 
-            {!isWaiting ? null : (
-              <OrderClock
-                orderId={order.id}
-                status={order.status}
-                date={order.dateReject }
-                callback={deleteOrder}
-              />
-            )}
+            {!isWaiting ? null : <OrderClock date={order.dateReject} />}
           </p>
         </div>
       </div>
@@ -100,13 +93,13 @@ export const OrderCard = memo(({ order, deleteOrder }: OrderCardProps) => {
         <li className={styles.orderDataItem}>
           Начало:
           <hr />
-          <span>{formatTimestamp(order.dateEvent )}</span>
+          <span>{formatTimestamp(order.dateEvent)}</span>
         </li>
 
         <li className={styles.orderDataItem}>
           Окончание:
           <hr />
-          <span>{formatTimestamp(order.dateEndEvent )}</span>
+          <span>{formatTimestamp(order.dateEndEvent)}</span>
         </li>
 
         <li className={styles.orderDataItem}>

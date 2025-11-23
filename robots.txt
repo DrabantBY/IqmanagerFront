@@ -1,0 +1,42 @@
+User-agent: *
+Allow: /*.css$
+Allow: /*.js$
+Allow: /assets/
+Allow: /static/
+Allow: /uploads/
+
+Disallow: /admin/
+Disallow: /cgi-bin/
+Disallow: /tmp/
+
+Disallow: /*?categoryid=*
+Disallow: /*&categoryid=*
+Disallow: /*?id=*
+Disallow: /*&id=*
+Disallow: /*?idparent=*
+Disallow: /*&idparent=*
+Disallow: /*?page=*
+Disallow: /*&page=*
+Disallow: /*?order=*
+Disallow: /*&order=*
+
+Disallow: /*?utm_*
+Disallow: /*&utm_*
+Disallow: /*?gclid=*
+Disallow: /*&gclid=*
+Disallow: /*?yclid=*
+Disallow: /*&yclid=*
+Disallow: /*?fbclid=*
+Disallow: /*&fbclid=*
+Disallow: /*?_ga=*
+Disallow: /*&_ga=*
+Disallow: /*?_gl=*
+Disallow: /*&_gl=*
+
+Sitemap: https://iqmanager.org/sitemap.xml
+
+Host: iqmanager.org
+
+Clean-param: categoryid&id&idparent&order&page /
+Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&utm_referrer /
+Clean-param: gclid&yclid&fbclid&_ga&_gl /

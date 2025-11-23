@@ -30,7 +30,7 @@ export const LoginFormik = () => {
             <Field
               className={styles.formikInput}
               type="string"
-              inputMode="numeric"
+              inputMode="text"
               name="username"
               placeholder="Логин"
             />

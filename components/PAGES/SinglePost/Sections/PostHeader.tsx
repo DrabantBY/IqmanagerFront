@@ -22,7 +22,7 @@ const PostHeader = ({ post }: Props) => {
       id="post__pageHeader"
       className="flex w-full h-auto flex-col mb-4 lg:mb-0 pb-2"
     >
-      <h1 className="title md:mb-[18px] xl:mb-6">{post.name}</h1>
+      <h2 className="title md:mb-[18px] xl:mb-6">{post.name}</h2>
       <div className="flex flex-col gap-y-2 w-full">
         <div className="flex items-center justify-between w-full">
           <span className="smallText">Номер объявления: {post.id}</span>

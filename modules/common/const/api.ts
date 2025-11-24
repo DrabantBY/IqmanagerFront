@@ -6,6 +6,19 @@ export const API = {
     USER: () => `${API.ADMIN.BASE()}/api/header`,
     DOCS: (key: string) => `${API.ADMIN.BASE()}/api/downloadPdf?key=${key}`,
 
+    PROJECT: {
+      LIST: () => `${API.ADMIN.BASE()}/api/project`,
+      INSERT_ONE: () => `${API.ADMIN.BASE()}/api/project`,
+      UPSERT_ONE: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/project/${id}`,
+      DELETE_ONE: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/project/${id}`,
+      DELETE_IMAGE: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/project/photo/${id}`,
+      DELETE_MAIN_IMAGE: (id: string | number) =>
+        `${API.ADMIN.BASE()}/api/project/photo/main/${id}`,
+    },
+
     AUTH: {
       LOGIN: () => `${API.ADMIN.BASE()}/api/authenticate`,
       LOGOUT: () => `${API.ADMIN.BASE()}/api/logout`,

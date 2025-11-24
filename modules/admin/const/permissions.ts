@@ -23,6 +23,7 @@ export const ADMIN_PERMISSIONS = Object.freeze({
     CmsSectionsEnum.PROMOS,
     CmsSectionsEnum.REGIONS,
     CmsSectionsEnum.SURVEYS,
+    CmsSectionsEnum.PROJECTS,
   ],
   [ROLE_TYPE_ENUM.SUPER]: [
     CmsSectionsEnum.POSTS,
@@ -42,5 +43,6 @@ export const ADMIN_PERMISSIONS = Object.freeze({
     CmsSectionsEnum.RIGHTS_MANAGEMENT,
     CmsSectionsEnum.PROMOS,
     CmsSectionsEnum.SURVEYS,
+    CmsSectionsEnum.PROJECTS,
   ],
 });

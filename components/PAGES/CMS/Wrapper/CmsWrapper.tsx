@@ -60,6 +60,14 @@ const LazyPopularPage = dynamic(
   { ssr: false },
 );
 
+const LazyProjectsPage = dynamic(
+  () =>
+    import('@admin/components/ProjectAdminPage').then(
+      ({ ProjectAdminPage }) => ProjectAdminPage,
+    ),
+  { ssr: false },
+);
+
 // Dynamic imports for CMS sections
 const RequestsSection = dynamic(
   () => import('../Sections/RequestsSection/RequestsSection'),
@@ -101,6 +109,7 @@ const ServeysSection = dynamic(
 );
 
 const Sections = {
+  [CmsSectionsEnum.PROJECTS]: <LazyProjectsPage />,
   [CmsSectionsEnum.POSTS]: <LazyPostPage />,
   [CmsSectionsEnum.CATEGORIES]: <LazyCategoryPage />,
   [CmsSectionsEnum.POPULAR]: <LazyPopularPage />,

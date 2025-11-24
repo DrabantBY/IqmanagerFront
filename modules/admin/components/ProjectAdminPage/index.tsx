@@ -1,0 +1,57 @@
+import type { CommonType } from '@common/types';
+import {
+  AddButton,
+  AdminTable,
+  DeleteButton,
+  EditButton,
+  ImageButton,
+} from '@admin/ui';
+
+import { PROJECT_HEADERS } from './const';
+import { ProjectAdminForm } from './components';
+import { useProjectAdminState } from './hooks';
+
+import Grid from '@mui/material/Grid';
+
+export const ProjectAdminPage = () => {
+  const { state, insertRow, deleteRow, upsertRow, deleteMainImage } =
+    useProjectAdminState();
+
+  return (
+    <>
+      <ProjectAdminForm
+        title="Добавить проект"
+        submitLabel="Добавить"
+        submitForm={insertRow}
+      >
+        {(openDialog) => <AddButton onClick={openDialog} />}
+      </ProjectAdminForm>
+
+      {state.length > 0 ? (
+        <AdminTable<CommonType.Project>
+          rows={PROJECT_HEADERS}
+          list={state}
+          deleteImage={deleteMainImage}
+        >
+          {(project) => (
+            <>
+              <Grid size={1}>
+                <ProjectAdminForm
+                  title="Редактировать проект"
+                  submitLabel="Редактировать"
+                  submitForm={(e) => upsertRow(e, project.id)}
+                  initialValues={project}
+                >
+                  {(openDialog) => <EditButton onClick={openDialog} />}
+                </ProjectAdminForm>
+              </Grid>
+              <Grid size={1}>
+                <DeleteButton id={project.id} remove={deleteRow} />
+              </Grid>
+            </>
+          )}
+        </AdminTable>
+      ) : null}
+    </>
+  );
+};

@@ -82,6 +82,7 @@ const SubcategoriesPage = ({
             currentCategory.metaDescription ||
             `список разделов категории ${currentCategory.categoryNames}`
           }
+          data-next-head=""
         />
 
         <script

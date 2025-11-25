@@ -127,6 +127,7 @@ export namespace PostType {
     country: string;
     region: string;
     city: string;
+    shortDescription?: string;
     postType: POST_TYPE_ENUM;
     deliveryType: DELIVERY_TYPE_ENUM;
     imagesSet: ImageSet[];

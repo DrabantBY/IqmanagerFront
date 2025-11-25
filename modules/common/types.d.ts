@@ -7,6 +7,16 @@ import {
 } from '@common/enums';
 
 export namespace CommonType {
+  type ProjectImage = { id: number; imagePath: string };
+
+  type Project = {
+    id: number;
+    projectName: string;
+    description: string;
+    mainPhoto: string;
+    photos: ProjectImage[];
+  };
+
   type Breadcrumbs = {
     path: string;
     links: { label: string; href: string }[];

@@ -62,7 +62,7 @@ export const AdminTable = <T extends { id: string | number }>({
                     <TableCell key={index}>
                       <ImageCell
                         id={item.id}
-                        deleteImage={deleteImage ?? (() => {})}
+                        deleteImage={deleteImage}
                         imageName={item[key]}
                       />
                     </TableCell>

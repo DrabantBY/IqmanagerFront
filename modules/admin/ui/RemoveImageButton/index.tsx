@@ -6,7 +6,7 @@ import HideImageOutlinedIcon from '@mui/icons-material/HideImageOutlined';
 
 type CloseButtonProps = {
   className?: string;
-  onClick: () => void;
+  onClick?: () => void;
 };
 
 export const RemoveImageButton = memo((props: CloseButtonProps) => {

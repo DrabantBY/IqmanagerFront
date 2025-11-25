@@ -57,7 +57,6 @@ export const OrderCard = memo(({ order, deleteOrder }: OrderCardProps) => {
           <hr />
           <p className={styles.orderStatus}>
             {ORDER_STATUS_KEYS[order.status]}
-
             {!isWaiting ? null : <OrderClock date={order.dateReject} />}
           </p>
         </div>

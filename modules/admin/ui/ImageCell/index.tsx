@@ -9,7 +9,7 @@ type ImageCellProps = {
   id: string | number;
   imageId?: string | number;
   imageName: string;
-  deleteImage: (id: string | number, imageId?: string | number) => void;
+  deleteImage?: (id: string | number, imageId?: string | number) => void;
 };
 
 export const ImageCell = memo(
@@ -23,7 +23,7 @@ export const ImageCell = memo(
       >
         <RemoveImageButton
           className={styles.imageCellDelete}
-          onClick={() => deleteImage(id, imageId)}
+          onClick={deleteImage ? () => deleteImage(id, imageId) : undefined}
         />
       </Picture>
     );

@@ -16,4 +16,5 @@ export enum CmsSectionsEnum {
   PROMOS = 'Промо акции',
   SURVEYS = 'Опросы',
   FEEDBACK = 'Отзывы',
+  PROJECTS = 'Проекты',
 }

@@ -83,5 +83,34 @@ export const useProjectAdminState = () => {
     [showAlertSuccess, showAlertError, ALERT_MESSAGES],
   );
 
-  return { state, insertRow, upsertRow, deleteRow, deleteMainImage };
+  const deleteOtherImage = useCallback(
+    async (projectId, imageId: string | number) => {
+      try {
+        await ProjectAdminService.deleteImage(imageId);
+        setState((prevState) =>
+          prevState.map((item) =>
+            item.id === projectId
+              ? {
+                  ...item,
+                  photos: item.photos.filter(({ id }) => id !== imageId),
+                }
+              : item,
+          ),
+        );
+        showAlertSuccess(ALERT_MESSAGES.DELETE_SUCCESS);
+      } catch {
+        showAlertError(ALERT_MESSAGES.DELETE_ERROR);
+      }
+    },
+    [showAlertSuccess, showAlertError, ALERT_MESSAGES],
+  );
+
+  return {
+    state,
+    insertRow,
+    upsertRow,
+    deleteRow,
+    deleteMainImage,
+    deleteOtherImage,
+  };
 };

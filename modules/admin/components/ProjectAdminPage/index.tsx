@@ -1,21 +1,22 @@
 import type { CommonType } from '@common/types';
-import {
-  AddButton,
-  AdminTable,
-  DeleteButton,
-  EditButton,
-  ImageButton,
-} from '@admin/ui';
+import { AddButton, AdminTable, DeleteButton, EditButton } from '@admin/ui';
 
 import { PROJECT_HEADERS } from './const';
-import { ProjectAdminForm } from './components';
+import { ProjectAdminForm, ProjectAdminImgList } from './components';
 import { useProjectAdminState } from './hooks';
 
 import Grid from '@mui/material/Grid';
 
 export const ProjectAdminPage = () => {
-  const { state, insertRow, deleteRow, upsertRow, deleteMainImage } =
-    useProjectAdminState();
+  const {
+    state,
+    insertRow,
+    deleteRow,
+    upsertRow,
+    deleteMainImage,
+    deleteOtherImage,
+  } = useProjectAdminState();
+  useProjectAdminState();
 
   return (
     <>
@@ -44,6 +45,13 @@ export const ProjectAdminPage = () => {
                 >
                   {(openDialog) => <EditButton onClick={openDialog} />}
                 </ProjectAdminForm>
+              </Grid>
+              <Grid size={1}>
+                <ProjectAdminImgList
+                  projectId={project.id}
+                  list={project.photos}
+                  remove={deleteOtherImage}
+                />
               </Grid>
               <Grid size={1}>
                 <DeleteButton id={project.id} remove={deleteRow} />

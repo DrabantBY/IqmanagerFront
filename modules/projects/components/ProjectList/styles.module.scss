@@ -13,8 +13,7 @@
   @media screen and (width > vars.$md) {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    column-gap: 16px;
-    row-gap: 32px;
+    gap: 48px 16px;
     font-size: 32px;
 
     li + li {
@@ -29,7 +28,7 @@
   position: relative;
   inline-size: 100%;
   aspect-ratio: 175 / 67;
-  border-radius: 20px;
+  border-radius: 30px;
   corner-shape: squircle;
 }
 

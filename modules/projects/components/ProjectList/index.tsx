@@ -20,7 +20,7 @@ export const ProjectList = ({ projects }: ProjectListProps) => {
               classImage={styles.projectImage}
               src={mainPhoto}
               alt="project picture"
-              sizes="350px"
+              sizes="(min-width: 750px) 1200px, 350px"
             />
             {projectName}
           </Link>

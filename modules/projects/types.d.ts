@@ -3,6 +3,7 @@ export namespace ProjectType {
     id: number;
     projectName: string;
     mainPhoto: string;
+    description?: string;
     photos?: string[];
   };
 

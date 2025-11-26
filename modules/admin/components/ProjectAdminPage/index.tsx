@@ -1,4 +1,4 @@
-import type { CommonType } from '@common/types';
+import type { AdminProjectType } from './types';
 import { AddButton, AdminTable, DeleteButton, EditButton } from '@admin/ui';
 
 import { PROJECT_HEADERS } from './const';
@@ -29,7 +29,7 @@ export const ProjectAdminPage = () => {
       </ProjectAdminForm>
 
       {state.length > 0 ? (
-        <AdminTable<CommonType.Project>
+        <AdminTable<AdminProjectType.Data>
           rows={PROJECT_HEADERS}
           list={state}
           deleteImage={deleteMainImage}

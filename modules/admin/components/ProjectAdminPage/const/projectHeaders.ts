@@ -3,5 +3,4 @@ export const PROJECT_HEADERS = Object.freeze({
   projectName: 'название',
   description: 'описание',
   mainPhoto: 'основное изображение',
-  // photos: 'остальные изображения',
 });

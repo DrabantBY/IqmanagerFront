@@ -1,4 +1,4 @@
-import type { CommonType } from '@common/types';
+import type { AdminProjectType } from '../types';
 
 import { API } from '@common/const';
 import { ApiService } from '@common/services';
@@ -9,7 +9,7 @@ export class ProjectAdminApiService {
       credentials: true,
     });
 
-    return (await response.json()) as CommonType.Project[];
+    return (await response.json()) as AdminProjectType.Data[];
   }
 
   static async insertOne(body: FormData) {
@@ -18,7 +18,7 @@ export class ProjectAdminApiService {
       credentials: true,
     });
 
-    return (await response.json()) as CommonType.Project;
+    return (await response.json()) as AdminProjectType.Data;
   }
 
   static async upsertOne(id: string | number, body: FormData) {
@@ -27,7 +27,7 @@ export class ProjectAdminApiService {
       credentials: true,
     });
 
-    return (await response.json()) as CommonType.Project;
+    return (await response.json()) as AdminProjectType.Data;
   }
 
   static async deleteOne(id: string | number) {

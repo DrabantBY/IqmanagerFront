@@ -68,11 +68,7 @@ const PostPage = ({
     <>
       <Head>
         <title>{`${post.name} - ${post.categoryName ?? 'популярно сейчас'} | IQ Manager`}</title>
-        <meta
-          name="description"
-          content={post?.shortDescription}
-          data-next-head=""
-        />
+        <meta name="description" content={post?.shortDescription} />
       </Head>
 
       <Script

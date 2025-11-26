@@ -113,7 +113,6 @@ const PostsPage = ({
             currentCategory.metaDescription ||
             `список объявлений категории ${currentCategory.categoryNames}`
           }
-          data-next-head=""
         />
         <link rel="first" href={`${seoTagUrl}&page=1`} />
         <link

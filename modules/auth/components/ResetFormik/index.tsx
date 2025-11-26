@@ -44,8 +44,8 @@ export const ResetFormik = () => {
           <div className={styles.formikField}>
             <Field
               className={styles.formikInput}
-              type="string"
-              inputMode="text"
+              type="tel"
+              inputMode="tel"
               name="login"
               placeholder="Телефон"
             />
@@ -76,7 +76,7 @@ export const ResetFormik = () => {
             fieldClassName={styles.formikField}
             errorClassName={styles.formikError}
             name="code"
-            inputMode="text"
+            inputMode="numeric"
             placeholder="Код sms"
           />
 

@@ -1,0 +1,33 @@
+@use 'styles/variables' as vars;
+
+.projectImageList {
+  display: grid;
+  gap: 32px;
+
+  & > li:nth-child(3n + 1) .projectFigure {
+    aspect-ratio: 175 / 98;
+  }
+
+  @media screen and (width > vars.$md) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 20px;
+
+    & > li:nth-child(3n + 1) {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.projectFigure {
+  overflow: hidden;
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  border-radius: 30px;
+  corner-shape: squircle;
+}
+
+.projectImage {
+  object-fit: cover;
+  object-position: center;
+}

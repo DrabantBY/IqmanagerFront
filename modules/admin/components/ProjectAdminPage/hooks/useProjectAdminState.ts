@@ -1,4 +1,4 @@
-import type { CommonType } from '@common/types';
+import type { AdminProjectType } from '../types';
 import type { FormEvent } from 'react';
 
 import { useCallback, useEffect, useState } from 'react';
@@ -10,7 +10,7 @@ import { ProjectAdminService } from '../services';
 
 export const useProjectAdminState = () => {
   const { showAlertSuccess, showAlertError } = useShowAlert();
-  const [state, setState] = useState<CommonType.Project[]>([]);
+  const [state, setState] = useState<AdminProjectType.Data[]>([]);
 
   useEffect(() => {
     ProjectAdminService.loadList().then(setState).catch(console.error);

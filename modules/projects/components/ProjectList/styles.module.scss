@@ -1,0 +1,39 @@
+@use 'styles/variables' as vars;
+
+.projectList {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--clr-blue);
+
+  li + li {
+    margin-block-start: 24px;
+  }
+
+  @media screen and (width > vars.$md) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 16px;
+    row-gap: 32px;
+    font-size: 32px;
+
+    li + li {
+      margin-block-start: initial;
+    }
+  }
+}
+
+.projectFigure {
+  margin-block-end: 16px;
+  overflow: hidden;
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 175 / 67;
+  border-radius: 20px;
+  corner-shape: squircle;
+}
+
+.projectImage {
+  object-fit: cover;
+  object-position: center;
+}

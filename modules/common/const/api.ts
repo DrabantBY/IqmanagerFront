@@ -148,6 +148,11 @@ export const API = {
     FAVORITES: (id: string | number = '') =>
       `${API.CLIENT.BASE()}/api/favorites/${id}`,
 
+    PROJECT: {
+      LIST: () => `${API.CLIENT.BASE()}/api/project`,
+      ITEM: (id: string | number) => `${API.CLIENT.BASE()}/api/project/${id}`,
+    },
+
     CATEGORY: {
       LIST: () => `${API.CLIENT.BASE()}/api/`,
       ITEM: (id: string | number) => `${API.CLIENT.BASE()}/api/category/${id}`,

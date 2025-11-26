@@ -40,6 +40,7 @@
       "@cart/*": ["./modules/cart/*"],
       "@layout/*": ["./modules/layout/*"],
       "@search/*": ["./modules/search/*"],
+      "@projects/*": ["./modules/projects/*"],
       "@googlemaps/*": ["./modules/googlemaps/*"]
     }
   },

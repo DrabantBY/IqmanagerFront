@@ -5,9 +5,10 @@ export const ROUTES = [
   { href: '/about', label: 'О нас' },
   { href: '/partners', label: 'Партнеры' },
   { href: '/clients', label: 'Клиенты' },
-  { href: '/policy', label: 'Политика конфиденциальности' },
-  { href: '/requisites', label: 'Реквизиты' },
   { href: '/contract', label: 'Договор с заказчиком' },
+  { href: '/requisites', label: 'Реквизиты' },
+  { href: '/policy', label: 'Политика конфиденциальности' },
+  { href: '/projects', label: 'Наши проекты' },
 ];
 
 export const ROLE_LINK_LIST = {

@@ -40,7 +40,7 @@ const ProjectPage = ({
   return (
     <>
       <Head>
-        <title>{project.projectName} | IQ Manager</title>
+        <title>{`${project.projectName} | IQ Manager`}</title>
         <meta
           name="description"
           content={`Детальное описание мероприятия ${project.projectName}`}

@@ -1,4 +1,4 @@
-import type { CommonType } from '@common/types';
+import type { AdminProjectType } from '../types';
 
 import { memo } from 'react';
 
@@ -12,7 +12,7 @@ import CollectionsOutlinedIcon from '@mui/icons-material/CollectionsOutlined';
 
 type ProjectAdminImgListProps = {
   projectId: string | number;
-  list: CommonType.ProjectImage[];
+  list: AdminProjectType.Image[];
   remove: (
     projectId: string | number,
     imageId: string | number,

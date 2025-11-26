@@ -1,5 +1,5 @@
 import type { FormEvent, ReactNode } from 'react';
-import type { CommonType } from '@common/types';
+import type { AdminProjectType } from '../types';
 
 import { memo, useId } from 'react';
 
@@ -18,7 +18,7 @@ type ProjectAdminFormProps = {
   children: (fn: () => void) => ReactNode;
   submitForm: (e: FormEvent<HTMLFormElement>) => Promise<void>;
   submitLabel: string;
-  initialValues?: CommonType.Project;
+  initialValues?: AdminProjectType.Data;
 };
 
 export const ProjectAdminForm = memo(

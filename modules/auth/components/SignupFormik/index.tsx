@@ -80,8 +80,8 @@ export const SignupFormik = () => {
           <div className={styles.formikField}>
             <Field
               className={styles.formikInput}
-              type="string"
-              inputMode="numeric"
+              type="tel"
+              inputMode="tel"
               name="login"
               placeholder="Телефон"
             />
@@ -112,7 +112,7 @@ export const SignupFormik = () => {
             fieldClassName={styles.formikField}
             errorClassName={styles.formikError}
             name="code"
-            inputMode="text"
+            inputMode="numeric"
             placeholder="Код sms"
           />
 
